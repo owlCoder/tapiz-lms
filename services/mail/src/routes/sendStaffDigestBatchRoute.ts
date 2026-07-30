@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { staffDigestTemplate, staffDigestText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { messagesFor, resolveEmailLocale } from "../core/i18n";
 import { getSmtpFrom, getTransporter } from "../core/mailer";
 import type { DigestCadence, SendStaffDigestBatchBody } from "../models/SendDigestBatchBody";
 import { parseJsonBody } from "../utils/requestBody";
@@ -19,15 +20,12 @@ const MAX_RECIPIENTS = 100;
 
 const CADENCES: readonly DigestCadence[] = ["daily", "weekly"];
 
-const SUBJECT_LINE: Record<DigestCadence, string> = {
-  daily: "Dnevni pregled nastave",
-  weekly: "Nedeljni izveštaj prisustva",
-};
-
 sendStaffDigestBatchRouter.post("/", async (c) => {
   const parsed = await parseJsonBody<SendStaffDigestBatchBody>(c);
   if (!parsed.ok) return parsed.response;
   const { cadence, recipients, appName, preferencesUrl } = parsed.body;
+  // Batch-level default; each recipient may override it with their own language below.
+  const batchLocale = resolveEmailLocale(parsed.body.locale);
 
   if (!CADENCES.includes(cadence)) {
     return c.json({ error: "Invalid cadence", details: "cadence must be 'daily' or 'weekly'" }, 400);
@@ -76,13 +74,18 @@ sendStaffDigestBatchRouter.post("/", async (c) => {
     // Paced so a digest run does not arrive as one burst; no-op before the first send.
     await throttle();
 
+    // Resolved per recipient: one cron run fans out to a whole faculty, which routinely mixes
+    // languages. Falls back to the batch locale, then to `sr`.
+    const locale = resolveEmailLocale(recipient.locale ?? batchLocale);
+    const t = messagesFor(locale);
+
     try {
       await transporter.sendMail({
         from,
         to: recipient.to,
-        subject: `${name} — ${SUBJECT_LINE[cadence]}`,
-        html: staffDigestTemplate(cadence, recipient.subjects, name, preferencesUrl),
-        text: staffDigestText(cadence, recipient.subjects),
+        subject: cadence === "daily" ? t.staffDigest.subjectDaily(name) : t.staffDigest.subjectWeekly(name),
+        html: staffDigestTemplate(cadence, recipient.subjects, name, preferencesUrl, locale),
+        text: staffDigestText(cadence, recipient.subjects, locale),
       } as SMTPTransport.Options);
       sent++;
     } catch (err) {

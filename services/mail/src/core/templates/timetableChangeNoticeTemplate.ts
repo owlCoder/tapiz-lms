@@ -9,51 +9,52 @@ import {
   emailHeader,
   emailInstruction,
 } from "../emailLayout";
+import { messagesFor, type EmailLocale, type EmailMessages } from "../i18n";
 import type { TimetableChangeNoticeKind } from "../../models/SendTimetableChangeNoticeBody";
 
-const CHANGE_TYPE_LABEL: Record<string, string> = {
-  swap_instructor: "zamena izvođača",
-  change_room: "promena prostorije",
-  change_time: "promena termina",
-  cancel_entry: "otkazivanje termina",
-  other: "izmena",
-};
-
-const COPY: Record<TimetableChangeNoticeKind, { badge: string; lead: string }> = {
-  approved: {
-    badge: "Zahtev za izmenu rasporeda odobren",
-    lead: "Vaš zahtev za izmenu rasporeda je odobren i primenjen na raspored.",
-  },
-  rejected: {
-    badge: "Zahtev za izmenu rasporeda odbijen",
-    lead: "Vaš zahtev za izmenu rasporeda je odbijen.",
-  },
-};
+/**
+ * Names the change type, falling back to the raw value for a type this service does not know.
+ *
+ * The fallback is deliberate: `changeType` is a free string on the wire, so a type added in the LMS
+ * before it is added here should still produce a readable mail rather than an empty dash.
+ */
+function changeTypeLabel(changeType: string, t: EmailMessages): string {
+  return t.timetableChange.changeType[changeType] ?? changeType;
+}
 
 export function timetableChangeNoticeTemplate(
   kind: TimetableChangeNoticeKind,
   subjectName: string,
   changeType: string,
+  /** Free-text note written by the approver — user content, never translated. */
   decisionNote: string | undefined,
   appName = "Tapiz Labs",
+  locale: EmailLocale = "sr",
 ): string {
-  const { badge, lead } = COPY[kind];
+  const t = messagesFor(locale);
+  const { badge, lead } = t.timetableChange[kind];
   const accent = kind === "approved" ? LIGHT.success : LIGHT.danger;
   const accentSoft = kind === "approved" ? LIGHT.successSoft : LIGHT.dangerSoft;
-  const typeLabel = CHANGE_TYPE_LABEL[changeType] ?? changeType;
+  const typeLabel = changeTypeLabel(changeType, t);
 
   return (
-    emailDocumentOpen(`${badge} · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Raspored nastave`, badge, accent, accentSoft, accent) +
+    emailDocumentOpen(t.timetableChange.documentTitle(badge, appName)) +
+    emailHeader(
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.timetableChange.headerTitle}`,
+      badge,
+      accent,
+      accentSoft,
+      accent,
+    ) +
     emailContentOpen() +
-    emailGreeting("Poštovani,") +
+    emailGreeting(t.common.greetingFormal) +
     emailInstruction(
       `${lead}<br /><br /><strong>${subjectName}</strong> — ${typeLabel}` +
         (decisionNote ? `<br /><br />${decisionNote}` : ""),
       accent,
     ) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
@@ -63,15 +64,15 @@ export function timetableChangeNoticeText(
   subjectName: string,
   changeType: string,
   decisionNote?: string,
+  locale: EmailLocale = "sr",
 ): string {
-  const { lead } = COPY[kind];
-  const typeLabel = CHANGE_TYPE_LABEL[changeType] ?? changeType;
+  const t = messagesFor(locale);
   return [
-    "Poštovani,",
+    t.common.greetingFormal,
     "",
-    lead,
+    t.timetableChange[kind].lead,
     "",
-    `${subjectName} — ${typeLabel}`,
+    `${subjectName} — ${changeTypeLabel(changeType, t)}`,
     ...(decisionNote ? ["", decisionNote] : []),
   ].join("\n");
 }

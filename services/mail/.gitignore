@@ -3,3 +3,6 @@ dist/
 .env
 *.local
 *-lock.json
+
+# Local email gallery output (`npm run gallery`) — a dev preview, regenerated on demand.
+.gallery/

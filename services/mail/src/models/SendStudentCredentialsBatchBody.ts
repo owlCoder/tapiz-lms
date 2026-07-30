@@ -1,3 +1,5 @@
+import type { EmailLocale } from "../core/emailLayout";
+
 export interface StudentCredentialsRecipient {
   to: string;
   firstName: string;
@@ -16,6 +18,13 @@ export interface StudentCredentialsRecipient {
   temporaryPassword?: string;
   /** One-time set-password URL. Preferred over `temporaryPassword` once the API sends it. */
   setPasswordLink?: string;
+  /**
+   * This student's language. Overrides the batch-level `locale`.
+   *
+   * Per recipient because one roster import covers a whole cohort, and language is a property of
+   * the student, not of the import.
+   */
+  locale?: EmailLocale;
 }
 
 export interface SendStudentCredentialsBatchBody {
@@ -24,4 +33,9 @@ export interface SendStudentCredentialsBatchBody {
   facultyName?: string | null;
   appName?: string;
   logoUrl?: string | null;
+  /**
+   * Default language for recipients that do not carry their own `locale`. Optional and additive:
+   * omitting it renders in `sr`, so callers that predate this field keep working unchanged.
+   */
+  locale?: EmailLocale;
 }

@@ -12,6 +12,10 @@ import {
   emailLinkFallback,
   emailWarning,
 } from "../emailLayout";
+import { messagesFor, type EmailLocale } from "../i18n";
+
+/** Days a one-time set-password link stays valid. Mirrors the TTL the LMS applies when issuing it. */
+const LINK_TTL_DAYS = 7;
 
 export interface StudentCredentials {
   firstName: string;
@@ -33,39 +37,40 @@ export function studentCredentialsTemplate(
   facultyName?: string | null,
   appName = "Tapiz",
   logoUrl?: string | null,
+  locale: EmailLocale = "sr",
 ): string {
+  const t = messagesFor(locale);
+  // `facultyName` is an institution name — placed as sent, never translated.
   const openedBy = facultyName
-    ? `Vaš nalog je otvorio ${facultyName}.`
-    : "Vaš nalog je otvorila Vaša ustanova.";
+    ? t.studentCredentials.openedByFaculty(facultyName)
+    : t.studentCredentials.openedByInstitution;
 
   return (
-    emailDocumentOpen(`Vaš nalog · ${appName}`) +
+    emailDocumentOpen(t.studentCredentials.documentTitle(appName)) +
     emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · Dobrodošli`,
-      "Još jedan korak do pristupa",
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.studentCredentials.headerTitle}`,
+      t.studentCredentials.badge,
       undefined,
       undefined,
       undefined,
       logoUrl,
     ) +
     emailContentOpen() +
-    emailGreeting(`Poštovani/a ${credentials.firstName},`) +
-    emailInstruction(
-      `${openedBy} Preostalo je još samo da izaberete svoju lozinku i nalog je spreman za korišćenje.`,
-    ) +
+    emailGreeting(t.common.greetingNamed(credentials.firstName)) +
+    emailInstruction(`${openedBy} ${t.studentCredentials.instructionTail}`) +
     /* html */ `
       <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:12px;padding:18px 20px;margin:20px 0 24px;">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">Korisničko ime</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">${t.studentCredentials.usernameLabel}</div>
         <div style="font-size:15px;color:${LIGHT.textPrimary};word-break:break-all;">${credentials.email}</div>
       </div>
     ` +
-    emailButton(credentials.setPasswordLink, "Postavite lozinku") +
-    emailLinkFallback(credentials.setPasswordLink) +
+    emailButton(credentials.setPasswordLink, t.studentCredentials.button) +
+    emailLinkFallback(credentials.setPasswordLink, t.common.linkFallback) +
     emailWarning(
-      `Link važi 7 dana i može se iskoristiti samo jednom. Nemojte ga prosleđivati drugima. Ako istekne, novi možete zatražiti na <a href="${loginUrl}" style="color:${LIGHT.primary};">stranici za prijavu</a>.`,
+      t.studentCredentials.warning(LINK_TTL_DAYS, loginUrl, `color:${LIGHT.primary};`),
     ) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
@@ -75,20 +80,23 @@ export function studentCredentialsText(
   loginUrl: string,
   facultyName?: string | null,
   appName = "Tapiz",
+  locale: EmailLocale = "sr",
 ): string {
+  const t = messagesFor(locale);
   return [
-    `Poštovani/a ${credentials.firstName},`,
+    t.common.greetingNamed(credentials.firstName),
     "",
     facultyName
-      ? `Vaš nalog na platformi ${appName} otvorio je ${facultyName}.`
-      : `Vaš nalog na platformi ${appName} otvorila je Vaša ustanova.`,
+      ? t.studentCredentials.textOpenedByFaculty(appName, facultyName)
+      : t.studentCredentials.textOpenedByInstitution(appName),
     "",
-    `Korisničko ime: ${credentials.email}`,
+    t.studentCredentials.textUsername(credentials.email),
     "",
-    "Preostalo je još samo da izaberete svoju lozinku. Otvorite sledeći link:",
+    t.studentCredentials.textLinkIntro,
+    // The URL gets a line of its own so mail clients autolink it without swallowing punctuation.
     credentials.setPasswordLink,
     "",
-    "Link važi 7 dana i može se iskoristiti samo jednom. Nemojte ga prosleđivati drugima.",
-    `Ako istekne, novi možete zatražiti na stranici za prijavu: ${loginUrl}`,
+    t.studentCredentials.textWarning(LINK_TTL_DAYS),
+    t.studentCredentials.textExpiredHint(loginUrl),
   ].join("\n");
 }

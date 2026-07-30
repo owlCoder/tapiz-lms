@@ -26,20 +26,66 @@ src/
 ├── app.ts                      # Hono app — route mounting, middleware, docs
 ├── index.ts                    # Local dev entry point
 ├── core/
-│   ├── colors.ts               # Warm brown HEX palette (matches frontend CSS vars)
+│   ├── colors.ts               # HEX palette (matches frontend CSS vars)
 │   ├── docs.ts                 # OpenAPI-style HTML docs page
 │   ├── mailer.ts               # Nodemailer transporter singleton + SMTP_FROM
-│   ├── emailTemplates.ts       # Styled HTML email templates
+│   ├── emailLayout.ts          # Shared inline-styled shell (header, footer, button, …)
+│   ├── emailTemplates.ts       # Barrel re-exporting every template + its plaintext twin
+│   ├── templates/              # One file per email use case (16 templates)
+│   ├── i18n/                   # Message catalogues + locale-aware formatting
+│   │   ├── index.ts            #   messagesFor / localeAndMessages
+│   │   ├── format.ts           #   dates, times, money, plural rules
+│   │   └── messages.<loc>.ts   #   one catalogue per locale; `sr` is the contract
 │   ├── Result.ts               # Ok / Err result type
 │   └── valkeyClient.ts         # ioredis singleton
 ├── middleware/
 │   ├── errorHandler.ts         # Global Hono error handler
 │   └── rateLimiter.ts          # 10 req / 15 min per IP, Valkey-backed
-└── routes/
-    └── send2faRoute.ts         # POST /api/mail/send-2fa
+├── models/                     # Request body types, one per route
+├── routes/                     # One router per endpoint
+└── tools/
+    └── generateGallery.ts      # `npm run gallery` — local preview, not deployed
 api/
 └── index.ts                    # Vercel serverless handler (Node → Web Request bridge)
 ```
+
+---
+
+## Localization
+
+Every email renders in five languages — `sr` (Latin, default), `sr-Cyrl`, `en`, `hu`, `fr` — matching
+the LMS's own `languageSchema`.
+
+Pass an optional `locale` on any request body:
+
+```jsonc
+{ "to": "ana@example.ac.rs", "code": "123456", "locale": "fr" }
+```
+
+The field is **additive**: omitting it, or sending an unrecognised value, renders the mail in `sr`.
+An invalid locale is never a `400` — a mistyped language must not cost someone their sign-in code.
+
+The batch routes (`send-student-credentials-batch`, `send-staff-digest-batch`,
+`send-student-digest-batch`) also accept `locale` **per recipient**, which wins over the batch-level
+value. One roster import or cron run routinely spans several languages.
+
+What is *not* translated, in any locale: subject names, people's names, faculty and institution
+names, project names, and free-text notes written by a user. Those are placed verbatim.
+
+### Previewing
+
+```bash
+npm run gallery   # renders every template × every locale into .gallery/
+```
+
+Open `.gallery/index.html`. Output is gitignored and excluded from `dist/`. Use it to check what the
+tests cannot: overflowing headings, wrapped button labels, and clipped badges, which differ by
+language.
+
+### Adding a string
+
+Add the key to `src/core/i18n/messages.sr.ts` first — `EmailMessages` is inferred from that file, so
+the other four catalogues fail to compile until they define it too.
 
 ---
 

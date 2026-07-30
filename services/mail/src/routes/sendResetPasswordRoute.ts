@@ -1,7 +1,8 @@
 // src/routes/sendResetPasswordRoute.ts
 import { Hono } from "hono";
-import { passwordResetTemplate } from "../core/emailTemplates";
+import { passwordResetTemplate, passwordResetText } from "../core/emailTemplates";
 import { EMAIL_REGEX, URL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendResetPasswordBody } from "../models/SendResetPasswordBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -31,22 +32,14 @@ sendResetPasswordRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Resetovanje lozinke`,
-    html: passwordResetTemplate(link, name, logoUrl),
-    text: [
-      "Poštovani korisniče,",
-      "",
-      `Zahtevano je resetovanje lozinke za nalog na ${name}.`,
-      "Kliknite na sledeći link kako biste postavili novu lozinku:",
-      "",
-      `${link}`,
-      "",
-      "Ako niste Vi zahtevali resetovanje lozinke, ignorišite ovaj email.",
-      "Link važi narednih 30 minuta.",
-    ].join("\n"),
+    subject: t.passwordReset.subject(name),
+    html: passwordResetTemplate(link, name, logoUrl, locale),
+    text: passwordResetText(link, name, locale),
     successMessage: "Reset password email sent successfully",
     logLabel: "Reset password email sent",
   });

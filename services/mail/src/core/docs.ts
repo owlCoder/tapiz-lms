@@ -97,6 +97,7 @@ export const docsHtml = /* html */ `<!DOCTYPE html>
     <div class="meta">
       <span class="chip">v${VERSION}</span>
       <span class="chip">GET /api/health</span>
+      <span class="chip" title="Optional &quot;locale&quot; on any request body; defaults to sr">sr · sr-Cyrl · en · hu · fr</span>
     </div>
 
     <a class="docs" href="${DOCS_URL}">API documentation →</a>

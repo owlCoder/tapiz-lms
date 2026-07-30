@@ -9,57 +9,47 @@ import {
   emailHeader,
   emailInstruction,
 } from "../emailLayout";
+import { formatShortDate, formatTime, messagesFor, type EmailLocale } from "../i18n";
 import type { ResourceBookingNoticeKind } from "../../models/SendResourceBookingNoticeBody";
 
-function formatRange(startTime: string, endTime: string): string {
-  const start = new Date(startTime);
-  const end = new Date(endTime);
-  const dateFmt = new Intl.DateTimeFormat("sr-Latn-RS", { day: "2-digit", month: "2-digit", year: "numeric" });
-  const timeFmt = new Intl.DateTimeFormat("sr-Latn-RS", { hour: "2-digit", minute: "2-digit" });
-  return `${dateFmt.format(start)} · ${timeFmt.format(start)}–${timeFmt.format(end)}`;
+/** `31.12.2026. · 09:00–10:30`, in the recipient's locale and in Belgrade time. */
+function formatRange(startTime: string, endTime: string, locale: EmailLocale): string {
+  const date = formatShortDate(startTime, locale);
+  const from = formatTime(startTime, locale);
+  const to = formatTime(endTime, locale);
+  if (!date || !from || !to) return "";
+  return `${date} · ${from}–${to}`;
 }
-
-const COPY: Record<ResourceBookingNoticeKind, { badge: string; subject: string; lead: string }> = {
-  rejected: {
-    badge: "Zahtev za rezervaciju odbijen",
-    subject: "Zahtev za rezervaciju je odbijen",
-    lead: "Vaš zahtev za rezervaciju resursa je odbijen.",
-  },
-  cancelled: {
-    badge: "Rezervacija otkazana",
-    subject: "Rezervacija resursa je otkazana",
-    lead: "Rezervacija resursa je otkazana.",
-  },
-  approved: {
-    badge: "Zahtev za rezervaciju odobren",
-    subject: "Zahtev za rezervaciju je odobren",
-    lead: "Vaš zahtev za rezervaciju resursa je odobren i sada je potvrđen.",
-  },
-};
 
 export function resourceBookingNoticeTemplate(
   kind: ResourceBookingNoticeKind,
+  /** Room or equipment name from the LMS — user data, placed verbatim. */
   resourceName: string,
   startTime: string,
   endTime: string,
   appName = "Tapiz Labs",
+  locale: EmailLocale = "sr",
 ): string {
-  const { badge, lead } = COPY[kind];
+  const t = messagesFor(locale);
+  const { badge, lead } = t.resourceBooking[kind];
   const accent = kind === "approved" ? LIGHT.success : kind === "rejected" ? LIGHT.danger : LIGHT.warning;
   const accentSoft = kind === "approved" ? LIGHT.successSoft : kind === "rejected" ? LIGHT.dangerSoft : LIGHT.warningSoft;
-  const range = formatRange(startTime, endTime);
+  const range = formatRange(startTime, endTime, locale);
 
   return (
-    emailDocumentOpen(`${badge} · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Rezervacija resursa`, badge, accent, accentSoft, accent) +
-    emailContentOpen() +
-    emailGreeting("Poštovani,") +
-    emailInstruction(
-      `${lead}<br /><br /><strong>${resourceName}</strong><br />${range}`,
+    emailDocumentOpen(t.resourceBooking.documentTitle(badge, appName)) +
+    emailHeader(
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.resourceBooking.headerTitle}`,
+      badge,
+      accent,
+      accentSoft,
       accent,
     ) +
+    emailContentOpen() +
+    emailGreeting(t.common.greetingFormal) +
+    emailInstruction(`${lead}<br /><br /><strong>${resourceName}</strong><br />${range}`, accent) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
@@ -69,14 +59,15 @@ export function resourceBookingNoticeText(
   resourceName: string,
   startTime: string,
   endTime: string,
+  locale: EmailLocale = "sr",
 ): string {
-  const { lead } = COPY[kind];
+  const t = messagesFor(locale);
   return [
-    "Poštovani,",
+    t.common.greetingFormal,
     "",
-    lead,
+    t.resourceBooking[kind].lead,
     "",
     resourceName,
-    formatRange(startTime, endTime),
+    formatRange(startTime, endTime, locale),
   ].join("\n");
 }

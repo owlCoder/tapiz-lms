@@ -12,7 +12,8 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*", "api/**/*"],
-  // Tests are typechecked by `npm run typecheck` (which uses tsconfig.test.json) but never emitted:
-  // `dist/` is the deployed artifact and must not carry the suite or its fake transporter.
-  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/test"]
+  // Tests and dev tooling are typechecked by `npm run typecheck` (which uses tsconfig.test.json)
+  // but never emitted: `dist/` is the deployed artifact and must not carry the suite, its fake
+  // transporter, or the local gallery generator.
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/test", "src/tools"]
 }

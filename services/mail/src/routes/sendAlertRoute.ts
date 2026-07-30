@@ -1,7 +1,8 @@
 // src/routes/sendAlertRoute.ts
 import { Hono } from "hono";
-import { alertTemplate } from "../core/emailTemplates";
+import { alertTemplate, alertText } from "../core/emailTemplates";
 import { EMAIL_REGEX, URL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendAlertBody } from "../models/SendAlertBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -34,22 +35,15 @@ sendAlertRouter.post("/", async (c) => {
   }
 
   const name = body.appName ?? "Tapiz Sentinel";
+  const { locale, t } = localeAndMessages(body.locale);
+  const params = { appName: name, trigger, projectName, issueTitle, issueUrl, timesSeen, locale };
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `[${name}] ${trigger} · ${projectName}`,
-    html: alertTemplate({ appName: name, trigger, projectName, issueTitle, issueUrl, timesSeen }),
-    text: [
-      `${name} — ${trigger}`,
-      "",
-      `Projekat: ${projectName}`,
-      `${issueTitle}`,
-      timesSeen ? `Viđeno ${timesSeen}×` : "",
-      "",
-      `Otvori: ${issueUrl}`,
-    ]
-      .filter(Boolean)
-      .join("\n"),
+    subject: t.alert.subject(name, trigger, projectName),
+    html: alertTemplate(params),
+    text: alertText(params),
     successMessage: "Alert email sent successfully",
     logLabel: "Alert email sent",
   });

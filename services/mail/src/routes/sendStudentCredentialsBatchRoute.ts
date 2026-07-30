@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { studentCredentialsTemplate, studentCredentialsText } from "../core/emailTemplates";
 import { EMAIL_REGEX, URL_REGEX } from "../core/constants";
+import { messagesFor, resolveEmailLocale } from "../core/i18n";
 import { getSmtpFrom, getTransporter } from "../core/mailer";
 import type { SendStudentCredentialsBatchBody } from "../models/SendStudentCredentialsBatchBody";
 import { parseJsonBody } from "../utils/requestBody";
@@ -21,6 +22,8 @@ sendStudentCredentialsBatchRouter.post("/", async (c) => {
   const parsed = await parseJsonBody<SendStudentCredentialsBatchBody>(c);
   if (!parsed.ok) return parsed.response;
   const { recipients, loginUrl, facultyName, appName, logoUrl } = parsed.body;
+  // Batch-level default; each student may override it with their own language below.
+  const batchLocale = resolveEmailLocale(parsed.body.locale);
 
   if (!Array.isArray(recipients) || recipients.length === 0) {
     return c.json(
@@ -95,13 +98,18 @@ sendStudentCredentialsBatchRouter.post("/", async (c) => {
       // Presence of one of the two was enforced above, so this is always a string here.
       setPasswordLink: (recipient.setPasswordLink ?? recipient.temporaryPassword) as string,
     };
+    // Resolved per student: one roster import covers a whole cohort, which routinely mixes
+    // languages. Falls back to the batch locale, then to `sr`.
+    const locale = resolveEmailLocale(recipient.locale ?? batchLocale);
+    const t = messagesFor(locale);
+
     try {
       await transporter.sendMail({
         from,
         to: recipient.to,
-        subject: `${name} · Postavite lozinku za svoj nalog`,
-        html: studentCredentialsTemplate(credentials, loginUrl, facultyName, name, logoUrl),
-        text: studentCredentialsText(credentials, loginUrl, facultyName, name),
+        subject: t.studentCredentials.subject(name),
+        html: studentCredentialsTemplate(credentials, loginUrl, facultyName, name, logoUrl, locale),
+        text: studentCredentialsText(credentials, loginUrl, facultyName, name, locale),
       } as SMTPTransport.Options);
       sent++;
     } catch (err) {

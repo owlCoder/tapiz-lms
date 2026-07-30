@@ -1,6 +1,7 @@
 import { Hono } from "hono";
-import { sessionSummaryTemplate } from "../core/emailTemplates";
+import { sessionSummaryTemplate, sessionSummaryText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendSessionSummaryBody } from "../models/SendSessionSummaryBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -23,19 +24,14 @@ sendSessionSummaryRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Izveštaj termina ${sessionNumber}: ${subjectName}`,
-    html: sessionSummaryTemplate(subjectName, sessionNumber, sessionType, presentCount, absentCount, totalEnrolled, name),
-    text: [
-      `Izveštaj termina ${sessionNumber} — ${subjectName} (${sessionType})`,
-      "",
-      `Prisutnih:  ${presentCount}`,
-      `Odsutnih:   ${absentCount}`,
-      `Upisanih:   ${totalEnrolled}`,
-      `Stopa prisustva: ${totalEnrolled > 0 ? Math.round((presentCount / totalEnrolled) * 100) : 0}%`,
-    ].join("\n"),
+    subject: t.sessionSummary.subject(name, sessionNumber, subjectName),
+    html: sessionSummaryTemplate(subjectName, sessionNumber, sessionType, presentCount, absentCount, totalEnrolled, name, locale),
+    text: sessionSummaryText(subjectName, sessionNumber, sessionType, presentCount, absentCount, totalEnrolled, locale),
     successMessage: "Session summary sent successfully",
     logLabel: "Session summary sent",
   });

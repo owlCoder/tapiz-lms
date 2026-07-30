@@ -2,6 +2,7 @@
 import { Hono } from "hono";
 import { invoiceReminderTemplate, invoiceReminderText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import type { SendInvoiceReminderBody } from "../models/SendInvoiceReminderBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -37,12 +38,14 @@ sendInvoiceReminderRouter.post("/", async (c) => {
     stage: Math.max(1, Math.trunc(stage ?? 1)),
   };
 
+  const { locale, t } = localeAndMessages(parsed.body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Neplaćena faktura ${number}`,
-    html: invoiceReminderTemplate(data, name),
-    text: invoiceReminderText(data, name),
+    subject: t.invoiceReminder.subject(name, number),
+    html: invoiceReminderTemplate(data, name, locale),
+    text: invoiceReminderText(data, name, locale),
     successMessage: "Invoice reminder sent successfully",
     logLabel: `Invoice reminder (stage ${data.stage}) sent`,
   });

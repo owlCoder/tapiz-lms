@@ -1,12 +1,15 @@
 import { LIGHT } from "../colors";
-
-function fmtMinor(minorValue: number, currency: string): string {
-  const negative = minorValue < 0;
-  const abs = Math.abs(minorValue);
-  const major = Math.floor(abs / 100);
-  const frac = abs % 100;
-  return `${negative ? "-" : ""}${major.toLocaleString("de-DE")},${String(frac).padStart(2, "0")} ${currency}`;
-}
+import {
+  emailContentClose,
+  emailContentOpen,
+  emailDocumentClose,
+  emailDocumentOpen,
+  emailFooter,
+  emailGreeting,
+  emailHeader,
+  emailInstruction,
+} from "../emailLayout";
+import { formatLongDate, formatMinorAmount, messagesFor, type EmailLocale } from "../i18n";
 
 export function invoiceTemplate(
   options: {
@@ -17,42 +20,78 @@ export function invoiceTemplate(
     dueDate?: string | null;
     isCreditNote?: boolean;
     appName?: string;
+    locale?: EmailLocale;
   },
 ): string {
-  const { number, buyerName, totalMinor, currency, dueDate, isCreditNote, appName = "Tapiz Labs" } = options;
-  const docLabel = isCreditNote ? "Knjižno odobrenje" : "Faktura";
-  const total = fmtMinor(totalMinor, currency);
+  const {
+    number,
+    buyerName,
+    totalMinor,
+    currency,
+    dueDate,
+    isCreditNote,
+    appName = "Tapiz Labs",
+    locale = "sr",
+  } = options;
+  const t = messagesFor(locale);
+  const docLabel = isCreditNote ? t.invoice.docLabelCreditNote : t.invoice.docLabelInvoice;
+  const total = formatMinorAmount(totalMinor, currency, locale);
+  // Was previously printed as sent by the caller; now formatted so a French recipient does not get a
+  // Serbian-shaped date next to French copy.
+  const dueDateLabel = dueDate ? formatLongDate(dueDate, locale) ?? dueDate : null;
 
-  return /* html */ `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${docLabel} ${number} · ${appName}</title>
-</head>
-<body style="margin:0;padding:0;background:${LIGHT.bgPage};font-family:'Inter',Arial,Helvetica,sans-serif;color:${LIGHT.textPrimary};">
-  <div style="max-width:560px;margin:0 auto;padding:32px 24px;">
-    <div style="background:${LIGHT.bgSurface};border:1px solid ${LIGHT.border};border-radius:16px;padding:28px 24px;">
-      <h1 style="font-size:20px;margin:0 0 8px;font-weight:700;letter-spacing:-0.03em;">${docLabel} ${number}</h1>
-      <p style="font-size:14px;line-height:1.6;color:${LIGHT.textSecondary};margin:0 0 16px;">
-        Poštovani,<br/>
-        u prilogu Vam dostavljamo dokument <strong>${docLabel.toLowerCase()} ${number}</strong>
-        za <strong>${buyerName}</strong>.
-      </p>
-      <table style="width:100%;border-collapse:collapse;margin:16px 0;background:${LIGHT.bgSurfaceMuted};border-radius:12px;">
+  return (
+    emailDocumentOpen(t.invoice.documentTitle(docLabel, number, appName)) +
+    emailHeader(
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${docLabel}`,
+      t.invoice.badge(number),
+    ) +
+    emailContentOpen() +
+    emailGreeting(t.common.greetingFormal) +
+    emailInstruction(t.invoice.instruction(docLabel, number, buyerName)) +
+    /* html */ `
+      <table role="presentation" style="width:100%;border-collapse:separate;border-spacing:0;margin:20px 0 24px;background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:12px;">
         <tr>
-          <td style="padding:12px 14px;font-size:14px;color:${LIGHT.textMuted};">${isCreditNote ? "Iznos odobrenja" : "Za uplatu"}</td>
-          <td style="padding:12px 14px;font-size:16px;font-weight:700;text-align:right;color:${LIGHT.primary};">${total}</td>
+          <td style="padding:16px 18px;font-size:13px;color:${LIGHT.textMuted};">${isCreditNote ? t.invoice.amountCredited : t.invoice.amountDue}</td>
+          <td style="padding:16px 18px;font-size:20px;font-weight:700;text-align:right;color:${LIGHT.primary};">${total}</td>
         </tr>
-        ${dueDate ? `<tr><td style="padding:0 14px 12px;font-size:14px;color:${LIGHT.textMuted};">Rok plaćanja</td><td style="padding:0 14px 12px;font-size:14px;text-align:right;color:${LIGHT.textSecondary};">${dueDate}</td></tr>` : ""}
+        ${dueDateLabel ? `<tr><td style="padding:13px 18px;border-top:1px solid ${LIGHT.border};font-size:13px;color:${LIGHT.textMuted};">${t.invoice.dueDateLabel}</td><td style="padding:13px 18px;border-top:1px solid ${LIGHT.border};font-size:13px;font-weight:600;text-align:right;color:${LIGHT.textSecondary};">${dueDateLabel}</td></tr>` : ""}
       </table>
       <p style="font-size:13px;line-height:1.6;color:${LIGHT.textMuted};margin:16px 0 0;">
-        Dokument u PDF prilogu je zvanični računovodstveni dokument.
-        Ako niste očekivali ovu poruku, možete je bezbedno zanemariti.
+        ${t.invoice.officialNote}
       </p>
-    </div>
-    <p style="font-size:12px;color:${LIGHT.textDisabled};margin:20px 0 0;text-align:center;">${appName}</p>
-  </div>
-</body>
-</html>`;
+    ` +
+    emailContentClose() +
+    emailFooter(appName, t.footer) +
+    emailDocumentClose()
+  );
+}
+
+export function invoiceText(options: {
+  number: string;
+  totalMinor: number;
+  currency: string;
+  dueDate?: string | null;
+  isCreditNote?: boolean;
+  locale?: EmailLocale;
+}): string {
+  const { number, totalMinor, currency, dueDate, isCreditNote, locale = "sr" } = options;
+  const t = messagesFor(locale);
+  const docLabel = isCreditNote ? t.invoice.docLabelCreditNote : t.invoice.docLabelInvoice;
+  const dueDateLabel = dueDate ? formatLongDate(dueDate, locale) ?? dueDate : null;
+
+  return [
+    t.common.greetingFormal,
+    "",
+    t.invoice.textAttached(docLabel, number),
+    t.invoice.textAmount(
+      isCreditNote ? t.invoice.amountCredited : t.invoice.amountDue,
+      formatMinorAmount(totalMinor, currency, locale),
+    ),
+    dueDateLabel ? t.invoice.textDueDate(dueDateLabel) : "",
+    "",
+    t.invoice.textOfficialNote,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }

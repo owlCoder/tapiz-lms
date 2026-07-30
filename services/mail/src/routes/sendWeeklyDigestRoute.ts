@@ -1,6 +1,7 @@
 import { Hono } from "hono";
-import { weeklyDigestTemplate } from "../core/emailTemplates";
+import { weeklyDigestTemplate, weeklyDigestText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendWeeklyDigestBody } from "../models/SendWeeklyDigestBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -23,16 +24,14 @@ sendWeeklyDigestRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Nedeljni izveštaj prisustva`,
-    html: weeklyDigestTemplate(subjects, name),
-    text: [
-      "Nedeljni izveštaj prisustva",
-      "",
-      ...subjects.map((s) => `${s.subjectName}: ${s.avgAttendancePct}% (${s.totalSessions} termin(a), ${s.studentsAtRiskCount} pod rizikom)`),
-    ].join("\n"),
+    subject: t.weeklyDigest.subject(name),
+    html: weeklyDigestTemplate(subjects, name, locale),
+    text: weeklyDigestText(subjects, locale),
     successMessage: "Weekly digest sent successfully",
     logLabel: "Weekly digest sent",
   });

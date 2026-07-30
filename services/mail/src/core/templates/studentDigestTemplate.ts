@@ -8,6 +8,7 @@ import {
   emailGreeting,
   emailHeader,
 } from "../emailLayout";
+import { formatDayMonthTime, messagesFor, type EmailLocale, type EmailMessages } from "../i18n";
 import type {
   DigestCadence,
   StudentDigestDeadlineRow,
@@ -23,21 +24,22 @@ import type {
  * upcoming deadlines first, then scores published since the last one.
  */
 
-const COPY: Record<DigestCadence, { badge: string; heading: string }> = {
-  daily: { badge: "Današnji pregled", heading: "Dnevni pregled" },
-  weekly: { badge: "Pregled nedelje", heading: "Nedeljni pregled" },
-};
-
-function formatDeadline(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  // Fixed sr-Latn formatting: the recipient's locale is not known here, and a digest is read at a
-  // glance, so a stable dd.mm. HH:MM beats a locale guess.
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}. u ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+/**
+ * Deadline stamp, e.g. `31.12. u 23:59`.
+ *
+ * Previously hand-built from UTC parts with a hardcoded Serbian `u`, which printed the wrong hour
+ * for every recipient (the app shows Belgrade time) and the wrong word for four of the five locales.
+ * Both now come from the shared formatter.
+ */
+function formatDeadline(iso: string, locale: EmailLocale, t: EmailMessages): string {
+  return formatDayMonthTime(iso, locale, t.common.at) ?? "";
 }
 
-function deadlineSection(deadlines: StudentDigestDeadlineRow[]): string {
+function deadlineSection(
+  deadlines: StudentDigestDeadlineRow[],
+  locale: EmailLocale,
+  t: EmailMessages,
+): string {
   if (deadlines.length === 0) return "";
   const row = (d: StudentDigestDeadlineRow) => /* html */ `
     <tr>
@@ -46,19 +48,19 @@ function deadlineSection(deadlines: StudentDigestDeadlineRow[]): string {
         <div style="font-size:11px;color:${LIGHT.textMuted};margin-top:2px;">${d.subjectName}</div>
       </td>
       <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};text-align:right;white-space:nowrap;">
-        <span style="font-size:12px;font-weight:600;color:${LIGHT.warning};">${formatDeadline(d.closesAt)}</span>
+        <span style="font-size:12px;font-weight:600;color:${LIGHT.warning};">${formatDeadline(d.closesAt, locale, t)}</span>
       </td>
     </tr>`;
   return /* html */ `
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:${LIGHT.textMuted};margin:4px 0 8px;">
-      Rokovi koji se bliže
+      ${t.studentDigest.deadlinesHeading}
     </div>
     <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
       ${deadlines.map(row).join("")}
     </table>`;
 }
 
-function gradeSection(grades: StudentDigestGradeRow[]): string {
+function gradeSection(grades: StudentDigestGradeRow[], t: EmailMessages): string {
   if (grades.length === 0) return "";
   const row = (g: StudentDigestGradeRow) => /* html */ `
     <tr>
@@ -72,19 +74,18 @@ function gradeSection(grades: StudentDigestGradeRow[]): string {
     </tr>`;
   return /* html */ `
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:${LIGHT.textMuted};margin:4px 0 8px;">
-      Novi rezultati
+      ${t.studentDigest.gradesHeading}
     </div>
     <table style="width:100%;border-collapse:collapse;">
       ${grades.map(row).join("")}
     </table>`;
 }
 
-function digestPreferencesNote(preferencesUrl?: string | null): string {
+function digestPreferencesNote(preferencesUrl: string | null | undefined, note: string): string {
   if (!preferencesUrl) return "";
   return /* html */ `
     <div style="margin-top:24px;padding-top:16px;border-top:1px solid ${LIGHT.border};font-size:11px;color:${LIGHT.textMuted};">
-      Ritam ovih poruka možete promeniti ili ih isključiti u
-      <a href="${preferencesUrl}" style="color:${LIGHT.primary};">podešavanjima naloga</a>.
+      ${note}
     </div>`;
 }
 
@@ -95,23 +96,25 @@ export function studentDigestTemplate(
   grades: StudentDigestGradeRow[],
   appName = "Tapiz",
   preferencesUrl?: string | null,
+  locale: EmailLocale = "sr",
 ): string {
-  const copy = COPY[cadence];
+  const t = messagesFor(locale);
+  const copy = t.studentDigest[cadence];
   return (
     emailDocumentOpen(`${copy.heading} · ${appName}`) +
     emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · ${copy.heading}`, copy.badge) +
     emailContentOpen() +
-    emailGreeting(`Zdravo ${firstName},`) +
+    emailGreeting(t.common.greetingCasual(firstName)) +
     /* html */ `
       <div style="font-size:13px;color:${LIGHT.textMuted};margin-bottom:20px;">
-        Kratak pregled Vaših obaveza i rezultata.
+        ${t.studentDigest.intro}
       </div>
-      ${deadlineSection(deadlines)}
-      ${gradeSection(grades)}
-      ${digestPreferencesNote(preferencesUrl)}
+      ${deadlineSection(deadlines, locale, t)}
+      ${gradeSection(grades, t)}
+      ${digestPreferencesNote(preferencesUrl, t.studentDigest.preferencesNote(preferencesUrl ?? "", `color:${LIGHT.primary};`))}
     ` +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
@@ -121,15 +124,26 @@ export function studentDigestText(
   firstName: string,
   deadlines: StudentDigestDeadlineRow[],
   grades: StudentDigestGradeRow[],
+  locale: EmailLocale = "sr",
 ): string {
-  const lines: string[] = [COPY[cadence].heading, "", `Zdravo ${firstName},`, ""];
+  const t = messagesFor(locale);
+  const lines: string[] = [
+    t.studentDigest[cadence].heading,
+    "",
+    t.common.greetingCasual(firstName),
+    "",
+  ];
   if (deadlines.length > 0) {
-    lines.push("Rokovi koji se bliže:");
-    lines.push(...deadlines.map((d) => `- ${d.title} (${d.subjectName}) — ${formatDeadline(d.closesAt)}`));
+    lines.push(`${t.studentDigest.deadlinesHeading}:`);
+    lines.push(
+      ...deadlines.map(
+        (d) => `- ${d.title} (${d.subjectName}) — ${formatDeadline(d.closesAt, locale, t)}`,
+      ),
+    );
     lines.push("");
   }
   if (grades.length > 0) {
-    lines.push("Novi rezultati:");
+    lines.push(`${t.studentDigest.gradesHeading}:`);
     lines.push(
       ...grades.map(
         (g) => `- ${g.columnName} (${g.subjectName}): ${g.points}${g.maxPoints !== null ? `/${g.maxPoints}` : ""}`,

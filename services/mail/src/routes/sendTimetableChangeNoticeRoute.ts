@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { timetableChangeNoticeTemplate, timetableChangeNoticeText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendTimetableChangeNoticeBody, TimetableChangeNoticeKind } from "../models/SendTimetableChangeNoticeBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -8,11 +9,6 @@ import { sendMailResponse } from "../utils/sendMailResponse";
 function isKind(value: unknown): value is TimetableChangeNoticeKind {
   return value === "approved" || value === "rejected";
 }
-
-const SUBJECT_BY_KIND: Record<TimetableChangeNoticeKind, string> = {
-  approved: "Zahtev za izmenu rasporeda je odobren",
-  rejected: "Zahtev za izmenu rasporeda je odbijen",
-};
 
 export const sendTimetableChangeNoticeRouter = new Hono();
 
@@ -39,12 +35,14 @@ sendTimetableChangeNoticeRouter.post("/", async (c) => {
   }
 
   const name = body.appName ?? "Tapiz Labs";
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — ${SUBJECT_BY_KIND[kind]}`,
-    html: timetableChangeNoticeTemplate(kind, subjectName, changeType, body.decisionNote, name),
-    text: timetableChangeNoticeText(kind, subjectName, changeType, body.decisionNote),
+    subject: t.timetableChange.subject(name, t.timetableChange[kind].subject),
+    html: timetableChangeNoticeTemplate(kind, subjectName, changeType, body.decisionNote, name, locale),
+    text: timetableChangeNoticeText(kind, subjectName, changeType, body.decisionNote, locale),
     successMessage: "Timetable change notice sent successfully",
     logLabel: "Timetable change notice email sent",
   });

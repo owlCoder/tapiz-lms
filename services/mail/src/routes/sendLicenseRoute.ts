@@ -1,26 +1,14 @@
 import { Hono } from "hono";
-import { licenseKeyTemplate } from "../core/emailTemplates";
+import { licenseKeyTemplate, licenseKeyText, licensePlanLabel } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendLicenseBody } from "../models/SendLicenseBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
 
 const LICENSE_KEY_REGEX = /^TPZ-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
-const PLAN_LABELS: Record<SendLicenseBody["plan"], string> = {
-  starter: "Starter",
-  pro: "Pro",
-  institution: "Institution",
-};
-
 function isPlan(value: unknown): value is SendLicenseBody["plan"] {
   return value === "starter" || value === "pro" || value === "institution";
-}
-
-function formatDate(value?: string | null): string {
-  if (!value) return "bez definisanog isteka";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "bez definisanog isteka";
-  return new Intl.DateTimeFormat("sr-RS", { dateStyle: "long" }).format(date);
 }
 
 export const sendLicenseRouter = new Hono();
@@ -59,26 +47,14 @@ sendLicenseRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
-  const planLabel = PLAN_LABELS[plan];
-  const expiresLabel = formatDate(expiresAt);
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Licencni ključ za ${planLabel} plan`,
-    html: licenseKeyTemplate(key, plan, expiresAt ?? null, isTrial ?? false, name),
-    text: [
-      "Poštovani korisniče,",
-      "",
-      `U nastavku se nalazi Vaš licencni ključ za ${name}.`,
-      `Plan: ${planLabel}`,
-      `Istek: ${expiresLabel}`,
-      isTrial ? "Tip: probna licenca" : "Tip: licenca",
-      "",
-      key,
-      "",
-      "Prijavite se u aplikaciju i unesite ključ na stranici Licenca.",
-      "Ako niste očekivali ovu poruku, možete je bezbedno zanemariti.",
-    ].join("\n"),
+    subject: t.license.subject(name, licensePlanLabel(plan)),
+    html: licenseKeyTemplate(key, plan, expiresAt ?? null, isTrial ?? false, name, locale),
+    text: licenseKeyText(key, plan, expiresAt ?? null, isTrial ?? false, name, locale),
     successMessage: "License key sent successfully",
     logLabel: "License email sent",
   });

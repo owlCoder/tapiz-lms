@@ -1,3 +1,5 @@
+import type { EmailLocale } from "../core/emailLayout";
+
 /**
  * Batched digest sends (#71).
  *
@@ -22,6 +24,13 @@ export interface StaffDigestSubjectRow {
 export interface StaffDigestRecipient {
   to: string;
   subjects: StaffDigestSubjectRow[];
+  /**
+   * This recipient's language. Overrides the batch-level `locale`.
+   *
+   * Per recipient because one cron run fans out to a whole faculty, and language is a property of
+   * the person, not of the run — a single batch routinely mixes them.
+   */
+  locale?: EmailLocale;
 }
 
 export interface SendStaffDigestBatchBody {
@@ -30,6 +39,11 @@ export interface SendStaffDigestBatchBody {
   appName?: string;
   /** Absolute URL to the settings screen where the cadence can be changed or switched off. */
   preferencesUrl?: string | null;
+  /**
+   * Default language for recipients that do not carry their own `locale`. Optional and additive:
+   * omitting it renders in `sr`, so callers that predate this field keep working unchanged.
+   */
+  locale?: EmailLocale;
 }
 
 // ── Student digest ──────────────────────────────────────────────────────────
@@ -55,6 +69,13 @@ export interface StudentDigestRecipient {
   firstName: string;
   deadlines: StudentDigestDeadlineRow[];
   grades: StudentDigestGradeRow[];
+  /**
+   * This recipient's language. Overrides the batch-level `locale`.
+   *
+   * Per recipient because one cron run fans out to a whole faculty, and language is a property of
+   * the person, not of the run — a single batch routinely mixes them.
+   */
+  locale?: EmailLocale;
 }
 
 export interface SendStudentDigestBatchBody {
@@ -62,4 +83,9 @@ export interface SendStudentDigestBatchBody {
   recipients: StudentDigestRecipient[];
   appName?: string;
   preferencesUrl?: string | null;
+  /**
+   * Default language for recipients that do not carry their own `locale`. Optional and additive:
+   * omitting it renders in `sr`, so callers that predate this field keep working unchanged.
+   */
+  locale?: EmailLocale;
 }

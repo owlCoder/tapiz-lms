@@ -12,26 +12,59 @@ import {
   emailLinkFallback,
   emailWarning,
 } from "../emailLayout";
+import { messagesFor, type EmailLocale } from "../i18n";
 
-export function passwordResetTemplate(link: string, appName = "Tapiz", logoUrl?: string | null): string {
+/** Minutes a reset link stays valid. Mirrors the TTL the LMS applies when issuing it. */
+const LINK_TTL_MINUTES = 30;
+
+export function passwordResetTemplate(
+  link: string,
+  appName = "Tapiz",
+  logoUrl?: string | null,
+  locale: EmailLocale = "sr",
+): string {
+  const t = messagesFor(locale);
+
   return (
-    emailDocumentOpen(`Resetovanje lozinke · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Resetovanje lozinke`, "Zahtev za promenu lozinke", undefined, undefined, undefined, logoUrl) +
+    emailDocumentOpen(t.passwordReset.documentTitle(appName)) +
+    emailHeader(
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.passwordReset.headerTitle}`,
+      t.passwordReset.badge,
+      undefined,
+      undefined,
+      undefined,
+      logoUrl,
+    ) +
     emailContentOpen() +
-    emailGreeting("Poštovani korisniče,") +
-    emailInstruction("Primili smo zahtev za resetovanje lozinke na Vašem nalogu. Kliknite na dugme ispod da biste kreirali novu lozinku.") +
-    emailButton(link, "Resetovanje lozinke") +
+    emailGreeting(t.common.greetingUser) +
+    emailInstruction(t.passwordReset.instruction) +
+    emailButton(link, t.passwordReset.button) +
     /* html */ `
-      <div style="text-align:center;margin-bottom:20px;">
+      <div style="text-align:left;margin-bottom:20px;">
         <div style="display:inline-block;background:${LIGHT.primarySoft};border:1px solid ${LIGHT.primarySoftBorder};border-radius:999px;padding:7px 16px;font-size:12px;color:${LIGHT.textSecondary};">
-          Link ističe za <strong style="color:${LIGHT.warning};">30 minuta</strong>
+          ${t.passwordReset.expiryNote(LINK_TTL_MINUTES, `color:${LIGHT.warning};`)}
         </div>
       </div>
     ` +
-    emailLinkFallback(link) +
-    emailWarning("Ukoliko niste zatražili resetovanje lozinke, možete bezbedno zanemariti ovu poruku. Vaša lozinka neće biti promenjena.") +
+    emailLinkFallback(link, t.common.linkFallback) +
+    emailWarning(t.passwordReset.warning) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
+}
+
+export function passwordResetText(link: string, appName = "Tapiz", locale: EmailLocale = "sr"): string {
+  const t = messagesFor(locale);
+  return [
+    t.common.greetingUser,
+    "",
+    t.passwordReset.textLead(appName),
+    t.passwordReset.textInstruction,
+    "",
+    link,
+    "",
+    t.passwordReset.textIgnore,
+    t.passwordReset.textExpiry(LINK_TTL_MINUTES),
+  ].join("\n");
 }

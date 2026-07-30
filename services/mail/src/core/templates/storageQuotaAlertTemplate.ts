@@ -10,36 +10,55 @@ import {
   emailInstruction,
   emailWarning,
 } from "../emailLayout";
+import { messagesFor, type EmailLocale } from "../i18n";
 
 export function storageQuotaAlertTemplate(
   scopeLabel: string,
   usedPct: number,
   state: "warning" | "exceeded",
   appName = "Tapiz",
+  locale: EmailLocale = "sr",
 ): string {
-  const badge = state === "exceeded" ? "Kvota skladišta prekoračena" : "Kvota skladišta se približava limitu";
-  const accent = state === "exceeded" ? LIGHT.danger : LIGHT.warning;
-  const accentSoft = state === "exceeded" ? LIGHT.dangerSoft : LIGHT.warningSoft;
+  const t = messagesFor(locale);
+  const exceeded = state === "exceeded";
+  const badge = exceeded ? t.storageQuota.badgeExceeded : t.storageQuota.badgeWarning;
+  const accent = exceeded ? LIGHT.danger : LIGHT.warning;
+  const accentSoft = exceeded ? LIGHT.dangerSoft : LIGHT.warningSoft;
   const pct = Math.round(usedPct);
 
   return (
     emailDocumentOpen(`${badge} · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Skladište`, badge, accent, accentSoft, accent) +
-    emailContentOpen() +
-    emailGreeting("Poštovani korisniče,") +
-    emailInstruction(
-      state === "exceeded"
-        ? `Iskorišćenost skladišta za <strong>${scopeLabel}</strong> je dostigla <strong style="color:${accent};">${pct}%</strong> dozvoljene kvote.`
-        : `Iskorišćenost skladišta za <strong>${scopeLabel}</strong> je dostigla <strong style="color:${accent};">${pct}%</strong> dozvoljene kvote.`,
+    emailHeader(
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.storageQuota.headerTitle}`,
+      badge,
+      accent,
+      accentSoft,
       accent,
     ) +
-    emailWarning(
-      state === "exceeded"
-        ? "Novi upload fajlova može biti odbijen dok se ne oslobodi prostor ili poveća kvota. Kontaktirajte administratora sistema."
-        : "Razmotrite brisanje nepotrebnih fajlova ili kontaktirajte administratora sistema radi povećanja kvote.",
-    ) +
+    emailContentOpen() +
+    emailGreeting(t.common.greetingUser) +
+    // The sentence is the same for both states — only the accent colour and the warning below differ.
+    emailInstruction(t.storageQuota.instruction(scopeLabel, pct, `color:${accent};`), accent) +
+    emailWarning(exceeded ? t.storageQuota.warningExceeded : t.storageQuota.warningApproaching) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
+}
+
+export function storageQuotaAlertText(
+  scopeLabel: string,
+  usedPct: number,
+  state: "warning" | "exceeded",
+  locale: EmailLocale = "sr",
+): string {
+  const t = messagesFor(locale);
+  return [
+    t.common.greetingUser,
+    "",
+    t.storageQuota.textInstruction(scopeLabel, Math.round(usedPct)),
+    state === "exceeded"
+      ? t.storageQuota.textWarningExceeded
+      : t.storageQuota.textWarningApproaching,
+  ].join("\n");
 }

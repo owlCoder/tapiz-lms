@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { resourceBookingNoticeTemplate, resourceBookingNoticeText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendResourceBookingNoticeBody, ResourceBookingNoticeKind } from "../models/SendResourceBookingNoticeBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -8,12 +9,6 @@ import { sendMailResponse } from "../utils/sendMailResponse";
 function isKind(value: unknown): value is ResourceBookingNoticeKind {
   return value === "rejected" || value === "cancelled" || value === "approved";
 }
-
-const SUBJECT_BY_KIND: Record<ResourceBookingNoticeKind, string> = {
-  rejected: "Zahtev za rezervaciju je odbijen",
-  cancelled: "Rezervacija resursa je otkazana",
-  approved: "Zahtev za rezervaciju je odobren",
-};
 
 export const sendResourceBookingNoticeRouter = new Hono();
 
@@ -40,12 +35,14 @@ sendResourceBookingNoticeRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — ${SUBJECT_BY_KIND[kind]}`,
-    html: resourceBookingNoticeTemplate(kind, resourceName, startTime, endTime, name),
-    text: resourceBookingNoticeText(kind, resourceName, startTime, endTime),
+    subject: t.resourceBooking.subject(name, t.resourceBooking[kind].subject),
+    html: resourceBookingNoticeTemplate(kind, resourceName, startTime, endTime, name, locale),
+    text: resourceBookingNoticeText(kind, resourceName, startTime, endTime, locale),
     successMessage: "Resource booking notice sent successfully",
     logLabel: "Resource booking notice email sent",
   });

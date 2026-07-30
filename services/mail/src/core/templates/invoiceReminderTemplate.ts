@@ -10,6 +10,14 @@ import {
   emailInstruction,
   emailWarning,
 } from "../emailLayout";
+import {
+  formatLongDate,
+  formatMinorAmount,
+  messagesFor,
+  pluralize,
+  type EmailLocale,
+  type EmailMessages,
+} from "../i18n";
 
 export interface InvoiceReminderData {
   number: string;
@@ -23,53 +31,43 @@ export interface InvoiceReminderData {
   stage: number;
 }
 
-function formatAmount(totalMinor: number, currency: string): string {
-  const major = totalMinor / 100;
-  return `${new Intl.NumberFormat("sr-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(major)} ${currency}`;
-}
-
-function formatDate(value?: string | null): string {
-  if (!value) return "-";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("sr-RS", { dateStyle: "long" }).format(date);
-}
-
 /**
  * Tone by stage. The first notice assumes the invoice was simply missed; only the last one
  * mentions consequences, because leading with a threat over a week-old invoice reads badly and
  * most late payments are oversights.
  */
-function stageCopy(stage: number, daysOverdue: number): { badge: string; lead: string; warning: string } {
-  if (stage <= 1) {
-    return {
-      badge: "Podsetnik za plaćanje",
-      lead: `Podsećamo Vas da faktura još uvek nije evidentirana kao plaćena. Rok plaćanja je istekao pre ${daysOverdue} ${daysOverdue === 1 ? "dan" : "dana"}.`,
-      warning: "Ukoliko ste uplatu već izvršili, zanemarite ovu poruku — evidentiranje može potrajati koji dan.",
-    };
-  }
-  if (stage === 2) {
-    return {
-      badge: "Druga opomena",
-      lead: `Faktura je i dalje neplaćena, ${daysOverdue} ${daysOverdue === 1 ? "dan" : "dana"} nakon isteka roka plaćanja.`,
-      warning: "Molimo Vas da izvršite uplatu ili nas obavestite ukoliko postoji problem sa fakturom.",
-    };
-  }
-  return {
-    badge: "Poslednja opomena",
-    lead: `Ovo je poslednja opomena za neplaćenu fakturu, ${daysOverdue} ${daysOverdue === 1 ? "dan" : "dana"} nakon isteka roka plaćanja.`,
-    warning: "Ukoliko uplata ne bude evidentirana, pristup uslugama vezanim za ovu fakturu može biti obustavljen. Kontaktirajte nas ako želite da dogovorimo dinamiku plaćanja.",
-  };
+function stageCopy(
+  stage: number,
+  daysOverdue: number,
+  t: EmailMessages,
+  locale: EmailLocale,
+): { badge: string; lead: string; warning: string } {
+  // `Intl.PluralRules`, not `=== 1`: Serbian needs `1 dan` / `2 dana` / `21 dan`.
+  const daysPhrase = pluralize(daysOverdue, t.common.days, locale);
+  const copy =
+    stage <= 1 ? t.invoiceReminder.stage1 : stage === 2 ? t.invoiceReminder.stage2 : t.invoiceReminder.stage3;
+  return { badge: copy.badge, lead: copy.lead(daysPhrase), warning: copy.warning };
 }
 
-export function invoiceReminderTemplate(data: InvoiceReminderData, appName = "Tapiz"): string {
-  const copy = stageCopy(data.stage, data.daysOverdue);
-  const greeting = data.buyerName ? `Poštovani, ${data.buyerName},` : "Poštovani,";
+function dueDateLabel(value: string | null | undefined, t: EmailMessages, locale: EmailLocale): string {
+  if (!value) return t.invoiceReminder.noDate;
+  return formatLongDate(value, locale) ?? t.invoiceReminder.noDate;
+}
+
+export function invoiceReminderTemplate(
+  data: InvoiceReminderData,
+  appName = "Tapiz",
+  locale: EmailLocale = "sr",
+): string {
+  const t = messagesFor(locale);
+  const copy = stageCopy(data.stage, data.daysOverdue, t, locale);
+  // `buyerName` is a company or person name — placed, never translated.
+  const greeting = data.buyerName ? t.common.greetingNamed(data.buyerName) : t.common.greetingFormal;
 
   return (
-    emailDocumentOpen(`Neplaćena faktura ${data.number} · ${appName}`) +
+    emailDocumentOpen(t.invoiceReminder.documentTitle(data.number, appName)) +
     emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · Faktura`,
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.invoiceReminder.headerTitle}`,
       copy.badge,
       LIGHT.warning,
       LIGHT.warningSoft,
@@ -80,31 +78,36 @@ export function invoiceReminderTemplate(data: InvoiceReminderData, appName = "Ta
     emailInstruction(copy.lead, LIGHT.warning) +
     /* html */ `
       <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:12px;padding:18px 20px;margin:20px 0 24px;">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">Faktura</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">${t.invoiceReminder.invoiceLabel}</div>
         <div style="font-size:15px;color:${LIGHT.textPrimary};margin-bottom:14px;">${data.number}</div>
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">Iznos</div>
-        <div style="font-size:22px;font-weight:700;color:${LIGHT.primary};margin-bottom:14px;">${formatAmount(data.totalMinor, data.currency)}</div>
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">Rok plaćanja</div>
-        <div style="font-size:15px;color:${LIGHT.textPrimary};">${formatDate(data.dueDate)}</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">${t.invoiceReminder.amountLabel}</div>
+        <div style="font-size:22px;font-weight:700;color:${LIGHT.primary};margin-bottom:14px;">${formatMinorAmount(data.totalMinor, data.currency, locale)}</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">${t.invoiceReminder.dueDateLabel}</div>
+        <div style="font-size:15px;color:${LIGHT.textPrimary};">${dueDateLabel(data.dueDate, t, locale)}</div>
       </div>
     ` +
     emailWarning(copy.warning) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
 
-export function invoiceReminderText(data: InvoiceReminderData, appName = "Tapiz"): string {
-  const copy = stageCopy(data.stage, data.daysOverdue);
+export function invoiceReminderText(
+  data: InvoiceReminderData,
+  appName = "Tapiz",
+  locale: EmailLocale = "sr",
+): string {
+  const t = messagesFor(locale);
+  const copy = stageCopy(data.stage, data.daysOverdue, t, locale);
   return [
-    data.buyerName ? `Poštovani, ${data.buyerName},` : "Poštovani,",
+    data.buyerName ? t.common.greetingNamed(data.buyerName) : t.common.greetingFormal,
     "",
     copy.lead,
     "",
-    `Faktura: ${data.number}`,
-    `Iznos: ${formatAmount(data.totalMinor, data.currency)}`,
-    `Rok plaćanja: ${formatDate(data.dueDate)}`,
+    t.invoiceReminder.textInvoice(data.number),
+    t.invoiceReminder.textAmount(formatMinorAmount(data.totalMinor, data.currency, locale)),
+    t.invoiceReminder.textDueDate(dueDateLabel(data.dueDate, t, locale)),
     "",
     copy.warning,
     "",

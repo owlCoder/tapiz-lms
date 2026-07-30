@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { newSignInTemplate, newSignInText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendNewSignInBody } from "../models/SendNewSignInBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -27,13 +28,14 @@ sendNewSignInRouter.post("/", async (c) => {
 
   const name = appName ?? "Tapiz Labs";
   const details = { roleLabel, signedInAt, device, location, method };
+  const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Nova prijava na Vaš nalog`,
-    html: newSignInTemplate(details, name),
-    text: newSignInText(details),
+    subject: t.newSignIn.subject(name),
+    html: newSignInTemplate(details, name, locale),
+    text: newSignInText(details, locale),
     successMessage: "New sign-in notice sent successfully",
     logLabel: "New sign-in notice email sent",
   });

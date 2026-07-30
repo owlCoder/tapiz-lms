@@ -1,26 +1,17 @@
 import { Hono } from "hono";
-import { licenseExpiryReminderTemplate } from "../core/emailTemplates";
+import {
+  licenseExpiryReminderTemplate,
+  licenseExpiryReminderText,
+} from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendLicenseExpiryReminderBody } from "../models/SendLicenseExpiryReminderBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
 
 const LICENSE_KEY_REGEX = /^TPZ-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
-const PLAN_LABELS: Record<SendLicenseExpiryReminderBody["plan"], string> = {
-  starter: "Starter",
-  pro: "Pro",
-  institution: "Institution",
-};
-
 function isPlan(value: unknown): value is SendLicenseExpiryReminderBody["plan"] {
   return value === "starter" || value === "pro" || value === "institution";
-}
-
-function formatDate(value?: string | null): string {
-  if (!value) return "bez definisanog isteka";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "bez definisanog isteka";
-  return new Intl.DateTimeFormat("sr-RS", { dateStyle: "long" }).format(date);
 }
 
 export const sendLicenseExpiryReminderRouter = new Hono();
@@ -59,25 +50,14 @@ sendLicenseExpiryReminderRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
-  const planLabel = PLAN_LABELS[plan];
-  const expiresLabel = formatDate(expiresAt);
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — Vaša licenca uskoro ističe`,
-    html: licenseExpiryReminderTemplate(key, plan, expiresAt ?? null, daysUntilExpiry, name),
-    text: [
-      "Poštovani korisniče,",
-      "",
-      `Vaša licenca za ${name} ističe za ${daysUntilExpiry} ${daysUntilExpiry === 1 ? "dan" : "dana"}.`,
-      `Plan: ${planLabel}`,
-      `Istek: ${expiresLabel}`,
-      "",
-      key,
-      "",
-      "Kontaktirajte administratora institucije na vreme kako biste izbegli prekid pristupa.",
-      "Ako niste očekivali ovu poruku, možete je bezbedno zanemariti.",
-    ].join("\n"),
+    subject: t.licenseExpiry.subject(name),
+    html: licenseExpiryReminderTemplate(key, plan, expiresAt ?? null, daysUntilExpiry, name, locale),
+    text: licenseExpiryReminderText(key, plan, expiresAt ?? null, daysUntilExpiry, name, locale),
     successMessage: "License expiry reminder sent successfully",
     logLabel: "License expiry reminder email sent",
   });

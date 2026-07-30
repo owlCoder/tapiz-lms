@@ -10,8 +10,16 @@ import {
   emailInstruction,
   emailWarning,
 } from "../emailLayout";
+import { formatDateTime, messagesFor, type EmailLocale } from "../i18n";
 
 export interface NewSignInDetails {
+  /**
+   * Display name of the role that signed in.
+   *
+   * Localized by the CALLER (the LMS knows the role and the recipient's language), so it is placed
+   * verbatim like any other user data. Passing an English label with `locale: "fr"` produces a
+   * French mail with an English role — that is the caller's contract to keep, not this template's.
+   */
   roleLabel: string;
   signedInAt: string;
   device?: string | null;
@@ -19,25 +27,15 @@ export interface NewSignInDetails {
   method?: string | null;
 }
 
-const UNKNOWN = "Nije poznato";
-
-function formatWhen(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return UNKNOWN;
-  return date.toLocaleString("sr-Latn-RS", {
-    dateStyle: "long",
-    timeStyle: "short",
-    timeZone: "Europe/Belgrade",
-  });
-}
-
-function detailRows(details: NewSignInDetails): string {
+function detailRows(details: NewSignInDetails, locale: EmailLocale): string {
+  const t = messagesFor(locale);
+  const unknown = t.common.unknown;
   const rows: Array<[string, string]> = [
-    ["Vreme", formatWhen(details.signedInAt)],
-    ["Uloga", details.roleLabel],
-    ["Uređaj", details.device || UNKNOWN],
-    ["Lokacija", details.location || UNKNOWN],
-    ["Način prijave", details.method || UNKNOWN],
+    [t.newSignIn.rowTime, formatDateTime(details.signedInAt, locale) ?? unknown],
+    [t.newSignIn.rowRole, details.roleLabel],
+    [t.newSignIn.rowDevice, details.device || unknown],
+    [t.newSignIn.rowLocation, details.location || unknown],
+    [t.newSignIn.rowMethod, details.method || unknown],
   ];
 
   return /* html */ `
@@ -61,45 +59,50 @@ function detailRows(details: NewSignInDetails): string {
  * phone or a browser reinstall, and an alarming subject line for a routine event trains people to
  * ignore the one that matters.
  */
-export function newSignInTemplate(details: NewSignInDetails, appName = "Tapiz"): string {
+export function newSignInTemplate(
+  details: NewSignInDetails,
+  appName = "Tapiz",
+  locale: EmailLocale = "sr",
+): string {
+  const t = messagesFor(locale);
+
   return (
-    emailDocumentOpen(`Nova prijava na nalog · ${appName}`) +
+    emailDocumentOpen(t.newSignIn.documentTitle(appName)) +
     emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · Bezbednost naloga`,
-      "Nova prijava na nalog",
+      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.newSignIn.headerTitle}`,
+      t.newSignIn.badge,
       LIGHT.primary,
       LIGHT.primarySoft,
       LIGHT.primarySoftBorder,
     ) +
     emailContentOpen() +
-    emailGreeting("Poštovani,") +
-    emailInstruction(
-      "Zabeležili smo prijavu na Vaš nalog sa uređaja koji ranije nismo videli. Ako ste to bili Vi, ovu poruku možete slobodno zanemariti.",
-    ) +
-    detailRows(details) +
-    emailWarning(
-      "Ako se ne prepoznajete u ovoj prijavi, odmah promenite lozinku i uključite dvofaktorsku potvrdu u podešavanjima naloga.",
-    ) +
+    emailGreeting(t.common.greetingFormal) +
+    emailInstruction(t.newSignIn.instruction) +
+    detailRows(details, locale) +
+    emailWarning(t.newSignIn.warning) +
     emailContentClose() +
-    emailFooter(appName) +
+    emailFooter(appName, t.footer) +
     emailDocumentClose()
   );
 }
 
-export function newSignInText(details: NewSignInDetails): string {
+export function newSignInText(details: NewSignInDetails, locale: EmailLocale = "sr"): string {
+  const t = messagesFor(locale);
+  const unknown = t.common.unknown;
+  const sep = t.common.labelSeparator;
   return [
-    "Poštovani,",
+    t.common.greetingFormal,
     "",
-    "Zabeležili smo prijavu na Vaš nalog sa uređaja koji ranije nismo videli.",
-    "Ako ste to bili Vi, ovu poruku možete slobodno zanemariti.",
+    t.newSignIn.instruction,
     "",
-    `Vreme: ${formatWhen(details.signedInAt)}`,
-    `Uloga: ${details.roleLabel}`,
-    `Uređaj: ${details.device || UNKNOWN}`,
-    `Lokacija: ${details.location || UNKNOWN}`,
-    `Način prijave: ${details.method || UNKNOWN}`,
+    // Plaintext: the HTML table renders label and value in separate cells, so only this rendering
+    // needs the locale's label separator.
+    `${t.newSignIn.rowTime}${sep}${formatDateTime(details.signedInAt, locale) ?? unknown}`,
+    `${t.newSignIn.rowRole}${sep}${details.roleLabel}`,
+    `${t.newSignIn.rowDevice}${sep}${details.device || unknown}`,
+    `${t.newSignIn.rowLocation}${sep}${details.location || unknown}`,
+    `${t.newSignIn.rowMethod}${sep}${details.method || unknown}`,
     "",
-    "Ako se ne prepoznajete u ovoj prijavi, odmah promenite lozinku i uključite",
-    "dvofaktorsku potvrdu u podešavanjima naloga.",
+    t.newSignIn.warning,
   ].join("\n");
 }

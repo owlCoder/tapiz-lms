@@ -1,6 +1,8 @@
 import { Hono } from "hono";
-import { invoiceTemplate } from "../core/templates/invoiceEmailTemplate";
+import { invoiceTemplate, invoiceText } from "../core/templates/invoiceEmailTemplate";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
+import type { EmailLocale } from "../core/emailLayout";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
 
@@ -14,11 +16,11 @@ interface SendInvoiceBody {
   isCreditNote?: boolean;
   pdfBase64: string;
   appName?: string;
-}
-
-function fmtMinor(minorValue: number, currency: string): string {
-  const abs = Math.abs(minorValue);
-  return `${Math.floor(abs / 100).toLocaleString("de-DE")},${String(abs % 100).padStart(2, "0")} ${currency}`;
+  /**
+   * Recipient's language. Optional and additive: omitting it renders the mail in `sr`, so callers
+   * that predate this field keep working unchanged. An unrecognised value falls back the same way.
+   */
+  locale?: EmailLocale;
 }
 
 export const sendInvoiceRouter = new Hono();
@@ -38,27 +40,30 @@ sendInvoiceRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
-  const docLabel = isCreditNote ? "Knjižno odobrenje" : "Faktura";
+  const { locale, t } = localeAndMessages(body.locale);
+  const docLabel = isCreditNote ? t.invoice.docLabelCreditNote : t.invoice.docLabelInvoice;
   const pdfBuffer = Buffer.from(pdfBase64, "base64");
 
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — ${docLabel} ${number}`,
-    html: invoiceTemplate({ number, buyerName: buyerName ?? to, totalMinor, currency, dueDate, isCreditNote, appName: name }),
-    text: [
-      "Poštovani,",
-      "",
-      `U prilogu se nalazi ${docLabel.toLowerCase()} ${number}.`,
-      `${isCreditNote ? "Iznos odobrenja" : "Za uplatu"}: ${fmtMinor(totalMinor, currency)}`,
-      dueDate ? `Rok plaćanja: ${dueDate}` : "",
-      "",
-      "Dokument u PDF prilogu je zvanični računovodstveni dokument.",
-    ].filter(Boolean).join("\n"),
+    subject: t.invoice.subject(name, docLabel, number),
+    html: invoiceTemplate({
+      number,
+      buyerName: buyerName ?? to,
+      totalMinor,
+      currency,
+      dueDate,
+      isCreditNote,
+      appName: name,
+      locale,
+    }),
+    text: invoiceText({ number, totalMinor, currency, dueDate, isCreditNote, locale }),
     successMessage: "Invoice sent successfully",
     logLabel: "Invoice email sent",
     attachments: [{
-      filename: `${isCreditNote ? "knjizno-odobrenje" : "faktura"}-${number}.pdf`,
+      // Filename follows the locale too, so a French customer does not file a `faktura-*.pdf`.
+      filename: `${isCreditNote ? t.invoice.fileNameCreditNote : t.invoice.fileNameInvoice}-${number}.pdf`,
       content: pdfBuffer,
       contentType: "application/pdf",
     }],

@@ -1,6 +1,7 @@
 import { Hono } from "hono";
-import { storageQuotaAlertTemplate } from "../core/emailTemplates";
+import { storageQuotaAlertTemplate, storageQuotaAlertText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { SendStorageQuotaAlertBody } from "../models/SendStorageQuotaAlertBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -34,22 +35,16 @@ sendStorageQuotaAlertRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
-  const pct = Math.round(usedPct);
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
     subject: state === "exceeded"
-      ? `${name} — Kvota skladišta je prekoračena`
-      : `${name} — Kvota skladišta se približava limitu`,
-    html: storageQuotaAlertTemplate(scopeLabel, usedPct, state, name),
-    text: [
-      "Poštovani korisniče,",
-      "",
-      `Iskorišćenost skladišta za ${scopeLabel} je dostigla ${pct}% dozvoljene kvote.`,
-      state === "exceeded"
-        ? "Novi upload fajlova može biti odbijen dok se ne oslobodi prostor ili poveća kvota."
-        : "Razmotrite brisanje nepotrebnih fajlova ili kontaktirajte administratora sistema radi povećanja kvote.",
-    ].join("\n"),
+      ? t.storageQuota.subjectExceeded(name)
+      : t.storageQuota.subjectWarning(name),
+    html: storageQuotaAlertTemplate(scopeLabel, usedPct, state, name, locale),
+    text: storageQuotaAlertText(scopeLabel, usedPct, state, locale),
     successMessage: "Storage quota alert sent successfully",
     logLabel: "Storage quota alert email sent",
   });

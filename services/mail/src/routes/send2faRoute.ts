@@ -1,6 +1,7 @@
 import { Hono } from "hono";
-import { twoFactorTemplate } from "../core/emailTemplates";
+import { twoFactorTemplate, twoFactorText } from "../core/emailTemplates";
 import { EMAIL_REGEX, CODE_REGEX } from "../core/constants";
+import { localeAndMessages } from "../core/i18n";
 import { Send2faBody } from "../models/Send2faBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
@@ -30,17 +31,16 @@ send2faRouter.post("/", async (c) => {
   }
 
   const name = appName ?? "Tapiz Labs";
+  // Unvalidated input: an unknown or missing value resolves to `sr`, never a 400 — a mistyped
+  // locale must not cost someone their sign-in code.
+  const { locale, t } = localeAndMessages(body.locale);
+
   return sendMailResponse(c, {
     appName: name,
     to,
-    subject: `${name} — 2FA kod: ${code}`,
-    html: twoFactorTemplate(code, name),
-    text: [
-      `Vaš 2FA kod za ${name} je: ${code}`,
-      "",
-      "Ovaj kod važi narednih 15 minuta.",
-      "Ako niste pokušali da se prijavite, ignorišite ovaj email.",
-    ].join("\n"),
+    subject: t.twoFactor.subject(name, code),
+    html: twoFactorTemplate(code, name, locale),
+    text: twoFactorText(code, name, locale),
     successMessage: "2FA code sent successfully",
     logLabel: "Sent",
   });

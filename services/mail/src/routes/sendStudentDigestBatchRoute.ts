@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { studentDigestTemplate, studentDigestText } from "../core/emailTemplates";
 import { EMAIL_REGEX } from "../core/constants";
+import { messagesFor, resolveEmailLocale } from "../core/i18n";
 import { getSmtpFrom, getTransporter } from "../core/mailer";
 import type { DigestCadence, SendStudentDigestBatchBody } from "../models/SendDigestBatchBody";
 import { parseJsonBody } from "../utils/requestBody";
@@ -15,15 +16,12 @@ const MAX_RECIPIENTS = 100;
 
 const CADENCES: readonly DigestCadence[] = ["daily", "weekly"];
 
-const SUBJECT_LINE: Record<DigestCadence, string> = {
-  daily: "Vaše obaveze danas",
-  weekly: "Vaša nedelja na fakultetu",
-};
-
 sendStudentDigestBatchRouter.post("/", async (c) => {
   const parsed = await parseJsonBody<SendStudentDigestBatchBody>(c);
   if (!parsed.ok) return parsed.response;
   const { cadence, recipients, appName, preferencesUrl } = parsed.body;
+  // Batch-level default; each recipient may override it with their own language below.
+  const batchLocale = resolveEmailLocale(parsed.body.locale);
 
   if (!CADENCES.includes(cadence)) {
     return c.json({ error: "Invalid cadence", details: "cadence must be 'daily' or 'weekly'" }, 400);
@@ -71,11 +69,17 @@ sendStudentDigestBatchRouter.post("/", async (c) => {
     // Paced so a digest run does not arrive as one burst; no-op before the first send.
     await throttle();
 
+    // Resolved per recipient: a cohort routinely mixes languages. Falls back to the batch locale,
+    // then to `sr`.
+    const locale = resolveEmailLocale(recipient.locale ?? batchLocale);
+    const t = messagesFor(locale);
+
     try {
       await transporter.sendMail({
         from,
         to: recipient.to,
-        subject: `${name} — ${SUBJECT_LINE[cadence]}`,
+        subject:
+          cadence === "daily" ? t.studentDigest.subjectDaily(name) : t.studentDigest.subjectWeekly(name),
         html: studentDigestTemplate(
           cadence,
           recipient.firstName,
@@ -83,8 +87,15 @@ sendStudentDigestBatchRouter.post("/", async (c) => {
           recipient.grades,
           name,
           preferencesUrl,
+          locale,
         ),
-        text: studentDigestText(cadence, recipient.firstName, recipient.deadlines, recipient.grades),
+        text: studentDigestText(
+          cadence,
+          recipient.firstName,
+          recipient.deadlines,
+          recipient.grades,
+          locale,
+        ),
       } as SMTPTransport.Options);
       sent++;
     } catch (err) {
