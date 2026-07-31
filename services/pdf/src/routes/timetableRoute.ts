@@ -23,8 +23,10 @@ timetableRouter.post("/", async (c: Context) => {
   const body = parsed.data;
   const pdf  = generateTimetablePdf(body);
 
-  const slug     = asciiFilename(body.studyProgramLabel).toLowerCase().replace(/\s+/g, "_");
-  const filename = `raspored_${slug}_s${body.semester}_${body.academicYear.replace("/", "-")}.pdf`;
+  const slug      = asciiFilename(body.studyProgramLabel).toLowerCase().replace(/\s+/g, "_");
+  const semesters = body.sections?.map((s) => s.semester) ?? (body.semester != null ? [body.semester] : []);
+  const semPart   = semesters.length > 0 ? `_s${semesters.join("-")}` : "";
+  const filename  = `raspored_${slug}${semPart}_${body.academicYear.replace("/", "-")}.pdf`;
 
   return new Response(pdf as unknown as BodyInit, {
     headers: {
