@@ -7,6 +7,7 @@ import { PublicFormQuestionField } from "../public-form/PublicFormQuestionField"
 import { ReadOnlyAnswerField } from "../responses/detail-modal/ReadOnlyAnswerField";
 import { evaluateCondition } from "../public-form/utils";
 import type { PublicFormAnswers, PublicFormErrors } from "../public-form/types";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface StudentFormFillProps {
   formId: number;
@@ -44,7 +45,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
     return (
       <div>
         {back}
-        <div className="h-40 animate-pulse rounded-2xl border border-border bg-ink-200" />
+        <PageLoadingState />
       </div>
     );
   }

@@ -1,18 +1,10 @@
-import { Skeleton } from "./Skeleton";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "./PageLoadingState";
 
 export function SkeletonRows() {
-  return (
-    <div className="space-y-2 py-2">
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="flex items-center justify-between py-2">
-          <div className="flex items-center gap-2 flex-1">
-            <Skeleton className="h-5 w-10 rounded-full shrink-0" />
-            <Skeleton className="h-3 w-12 shrink-0" />
-            <Skeleton className="h-4 w-32" />
-          </div>
-          <Skeleton className="h-7 w-14 rounded-lg shrink-0" />
-        </div>
-      ))}
-    </div>
-  );
+  return <PageLoadingState size="compact" />;
 }

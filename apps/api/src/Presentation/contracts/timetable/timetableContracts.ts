@@ -140,6 +140,22 @@ export const getVersionPdfContract = defineContract({
   }, [401, 403, 404, 500]),
 });
 
+/** Streams the version's weekly per-room occupancy report as a PDF. */
+export const getRoomOccupancyPdfContract = defineContract({
+  operationId: "timetableGetRoomOccupancyPdf",
+  tags: ["timetable"],
+  method: "get",
+  path: "/versions/:versionId/room-occupancy/pdf",
+  security: viewSecurity,
+  requiredFeatures: [],
+  // Binary download, typescript-only for the same reason as getVersionPdfContract.
+  clientTargets: ["typescript"],
+  request: { params: versionIdParamSchema },
+  responses: withErrors({
+    200: { binary: true, contentType: "application/pdf" },
+  }, [401, 403, 404, 500]),
+});
+
 // ── Entries (faculty manager CRUD within a version) ─────────────────────────
 
 export const listEntriesContract = defineContract({
@@ -509,6 +525,7 @@ export const timetableContractManifest = defineContractRouter({
     deleteVersionContract,
     getVersionHistoryContract,
     getVersionPdfContract,
+    getRoomOccupancyPdfContract,
     listEntriesContract,
     createEntryContract,
     updateEntryContract,

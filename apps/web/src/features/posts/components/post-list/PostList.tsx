@@ -19,7 +19,7 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
   const manager = usePostListManager({ subjectId });
 
   if (manager.hasInitialLoading) {
-    return <SkeletonPostList count={3} />;
+    return <SkeletonPostList />;
   }
 
   return (

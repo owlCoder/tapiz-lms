@@ -14,7 +14,6 @@ import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput, Field, adminInputClass as iS } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
 import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager";
-import { FMAssistantSkeletonRows } from "../../features/facultyManager";
 import { FMAssistantSubjectsModal } from "../../features/facultyManager";
 import {
   EMPTY_FM_ASSISTANT_CREATE,
@@ -23,6 +22,7 @@ import {
   type FMChairOption,
   type FMDeptOption,
 } from "../../features/facultyManager";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 type PanelMode = { type: "create" } | { type: "edit"; item: FMAssistantRow } | null;
 
@@ -143,7 +143,7 @@ export default function FMAssistantsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("fm.assistants.section")} />
+          <SectionHeader title={t("fm.assistants.section")} />
           <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -154,8 +154,10 @@ export default function FMAssistantsPage() {
                 </tr>
               </thead>
               <tbody>
-                {isLoading ? <FMAssistantSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={4}><TableEmptyState icon={<Users size={28} className="text-txt-3" />} message={t("assistants.empty")} /></td></tr>
+                {isLoading ? (
+                  <tr><td colSpan={4}><PageLoadingState size="compact" /></td></tr>
+                ) : filtered.length === 0 ? (
+                  <tr><td colSpan={4}><TableEmptyState message={t("assistants.empty")} description={t("assistants.emptyDesc")} /></td></tr>
                 ) : filtered.map((a) => (
                   <FMAssistantTableRow
                     key={a.id} a={a}

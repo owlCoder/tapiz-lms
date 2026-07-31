@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { Team } from "@tapizlabs/sdk/teams";
-import { Button, ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -82,9 +83,7 @@ export function AssistantTeamsPanel({ subjectId, createOpen, onCreateOpenChange 
       </Surface>
 
       {isLoading && (
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-32 w-full" />)}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && teams.length === 0 && (

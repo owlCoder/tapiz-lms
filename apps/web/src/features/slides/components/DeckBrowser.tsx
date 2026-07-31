@@ -6,6 +6,7 @@ import type { FinderEntry, FinderLevel, FinderLocation } from "../../../shared/c
 import { timeAgo } from "../../../utils/date";
 import type { DeckFolderNodeDto, DeckNodeDto, DeckPermission } from "../models";
 import type { DeckSection, useDecksWorkspaceManager } from "../hooks/useDecksWorkspaceManager";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   sections: DeckSection[];
@@ -212,13 +213,12 @@ export function DeckBrowser({
       hideRootTitle
       fileIcon="presentation"
       emptyState={
-        <div className="mx-1 mt-5 rounded-2xl border border-dashed border-border/70 bg-ink-100/75 px-4 py-6 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">
-            <Icon.Presentation size={19} />
-          </span>
-          <strong className="mt-3 block text-sm font-semibold text-txt-1">{t("list.emptyTitle")}</strong>
-          <span className="mt-1 block text-xs leading-5 text-txt-4">{t("list.emptyDescription")}</span>
-        </div>
+        <TableEmptyState
+          size="compact"
+          className="mx-1 mt-5"
+          message={t("list.emptyTitle")}
+          description={t("list.emptyDescription")}
+        />
       }
       labels={{
         subjectsTitle: t("finder.subjectsTitle"),

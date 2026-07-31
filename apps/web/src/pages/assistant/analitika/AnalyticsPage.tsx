@@ -13,7 +13,7 @@ import { BarChart, Download, Eye, Table, Printer, Trophy, Compare, Grid } from "
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
-import { SkeletonTable } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../i18n/useNamespace";
 import {
   segmentedTabButtonClass,
@@ -42,8 +42,8 @@ export default function AnalyticsPage() {
 
   const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
-  const { data: weeklyTrend } = useAttendanceWeeklyTrend(activeTab === "trend" ? subjectId : null);
-  const { data: heatmap } = useAttendanceHeatmap(activeTab === "heatmap" ? subjectId : null);
+  const { data: weeklyTrend, isLoading: loadingTrend } = useAttendanceWeeklyTrend(activeTab === "trend" ? subjectId : null);
+  const { data: heatmap, isLoading: loadingHeatmap } = useAttendanceHeatmap(activeTab === "heatmap" ? subjectId : null);
   const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
 
@@ -238,7 +238,9 @@ export default function AnalyticsPage() {
                   )}
                 </div>
                 <div className="h-80">
-                  {weeklyTrend && <WeeklyTrendChart trend={weeklyTrend} />}
+                  {loadingTrend
+                    ? <PageLoadingState />
+                    : weeklyTrend && <WeeklyTrendChart trend={weeklyTrend} />}
                 </div>
               </div>
             )}
@@ -281,7 +283,9 @@ export default function AnalyticsPage() {
                 {/* Retention is real and visible: raw per-session rows only exist for the current
                     + previous academic year, so this grid can never be an all-time view. */}
                 <p className="text-xs text-txt-4 mb-4">{t("charts.heatmap.retentionNotice")}</p>
-                {heatmap && <AttendanceHeatmapChart heatmap={heatmap} />}
+                {loadingHeatmap
+                  ? <PageLoadingState />
+                  : heatmap && <AttendanceHeatmapChart heatmap={heatmap} />}
               </div>
             )}
           </>
@@ -295,7 +299,6 @@ export default function AnalyticsPage() {
           />
         )}
 
-        {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
       </div>
       </PlanGate>
   );

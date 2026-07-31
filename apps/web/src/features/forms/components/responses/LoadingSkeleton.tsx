@@ -1,24 +1,10 @@
-// Skeleton layout for the form responses panel while data loads.
-import { Skeleton } from "@tapizlabs/ui";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function ResponsesLoadingSkeleton() {
-  return (
-    <div className="space-y-3">
-      {[0, 1, 2].map(i => (
-        <div key={i} className="card space-y-3">
-          <div className="flex items-center justify-between">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-3 w-24" />
-          </div>
-          {[0, 1, 2].map(j => (
-            <div key={j} className="space-y-1.5">
-              <Skeleton className="h-3 w-40" />
-              <Skeleton className="h-8 w-full rounded-lg" />
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+  return <PageLoadingState />;
 }
-

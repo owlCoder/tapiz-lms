@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Button, Layers, Plus, Skeleton } from "@tapizlabs/ui";
+import { Button, Layers, Plus } from "@tapizlabs/ui";
 import { SubjectPicker } from "../../../shared/components/shared/SubjectPicker";
 import {
   FlashcardSetCard,
@@ -74,11 +75,7 @@ export default function FlashcardsPage() {
       />
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-40 rounded-2xl" />
-          ))}
-        </div>
+        <PageLoadingState />
       ) : sets.length === 0 ? (
         <FlashcardSetEmptyState onCreate={() => setShowForm(true)} />
       ) : (

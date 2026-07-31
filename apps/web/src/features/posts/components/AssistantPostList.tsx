@@ -40,7 +40,7 @@ export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }:
         )}
       </DeferredPanel>
 
-      {manager.listPending && <SkeletonPostList count={PAGE_SIZE} />}
+      {manager.listPending && <SkeletonPostList />}
       {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState isAssistant />}
 
       {manager.posts.length > 0 && (

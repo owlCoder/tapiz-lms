@@ -7,6 +7,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useFormShares, useShareForm, useUnshareForm } from "../hooks/useFormQueries";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import type { FormSharePermission } from "../models/Form";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   open: boolean;
@@ -118,10 +119,7 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
             <div className="flex flex-col gap-2.5 rounded-2xl border border-border/55 bg-ink-100/45 p-4">
               <span className="font-display text-sm font-bold text-txt-1">{t("share.sharedWith")}</span>
               {shares.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-border/70 bg-ink-200/40 px-4 py-7 text-center">
-                  <span className="mx-auto mb-2 grid size-9 place-items-center rounded-xl bg-ink-300/65 text-txt-4"><Icon.Users size={16} /></span>
-                  <p className="text-xs text-txt-4">{t("share.empty")}</p>
-                </div>
+                <TableEmptyState size="compact" message={t("share.empty")} />
               ) : (
                 shares.map((s) => (
                   <div

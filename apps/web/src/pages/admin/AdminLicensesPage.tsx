@@ -1,3 +1,4 @@
+import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,7 @@ import { useLicenses, type IssueLicensePayload } from "../../features/license";
 import type { PlanType } from "../../features/plan";
 import { LicenseIcon } from "../../features/license/components/LicenseIcon";
 import { AdminLicenseStatusBadge } from "./AdminLicenseStatusBadge";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 function formatDate(value?: string | null) {
   if (!value) return "-";
@@ -75,7 +77,7 @@ export default function AdminLicensesPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("licenses.listSection")} />
+          <SectionHeader title={t("licenses.listSection")} />
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput
               value={search}
@@ -99,7 +101,7 @@ export default function AdminLicensesPage() {
               ].map((h) => <th key={h} className="px-3 py-2 text-2xs font-semibold text-txt-4">{h}</th>)}</tr>
             </thead>
             <tbody>
-              {licenses.isLoading ? <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr> : rows.map((l) => (
+              {licenses.isLoading ? <tr><td colSpan={7}><PageLoadingState size="compact" /></td></tr> : rows.map((l) => (
                 <tr key={l.id} className="border-b border-border last:border-b-0">
                   <td className="px-3 py-3 text-xs text-txt-1">{l.key}</td>
                   <td className="font-semibold px-3 py-3 text-xs text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
@@ -173,7 +175,9 @@ export default function AdminLicensesPage() {
                   </td>
                 </tr>
               ))}
-              {!licenses.isLoading && rows.length === 0 && <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{t("licenses.empty")}</td></tr>}
+              {!licenses.isLoading && rows.length === 0 && <tr><td colSpan={7} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("licenses.empty")} />
+                  </td></tr>}
             </tbody>
           </table>
           </div>

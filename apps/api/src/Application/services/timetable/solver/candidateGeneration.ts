@@ -1,23 +1,14 @@
 import type { RoomDto, RoomType } from "../../../../Domain/dto/resourceBooking/ResourceBookingDto";
 import type { RoomAvailabilityDto, TeacherAvailabilityDto, TimetableSessionType } from "../../../../Domain/dto/timetable/TimetableDto";
+import { COMPATIBLE_ROOM_TYPES, schoolHoursToMinutes } from "./schedulingRules";
 import type { AssignmentCandidate, SolverActivity, SolverSlot, TimetableObjectiveWeights } from "./TimetableOptimizer";
 
-/** Room types considered compatible with each `sessionType` (mirrors the pre-MILP greedy generator's table). */
-const COMPATIBLE_ROOM_TYPES: Record<string, RoomType[]> = {
-  lecture: ["lecture_hall", "classroom"],
-  exercise_computer: ["lab"],
-  exercise_auditory: ["classroom", "lecture_hall"],
-  other: ["classroom", "lecture_hall", "lab", "office", "defense_hall"],
-};
+export { schoolHoursToMinutes };
 
 function roomTypeMatches(sessionType: TimetableSessionType, roomType: RoomType): boolean {
   return (COMPATIBLE_ROOM_TYPES[sessionType] ?? []).includes(roomType);
 }
 
-/** One school hour ("čas") is 45 minutes. */
-const SCHOOL_HOUR_MINUTES = 45;
-/** Break inserted between consecutive school hours of the same block — Pravilnik Član 4, tačka 4. */
-const BREAK_MINUTES = 15;
 /** Last minute of the teaching day — the official schedules never run past 22:00. */
 const DAY_END_MINUTES = 22 * 60;
 
@@ -39,17 +30,6 @@ const CANONICAL_START_TIMES = [
   "12:15", "13:15", "14:15", "15:15",
   "16:15", "17:15", "18:15", "19:15",
 ];
-
-/**
- * Real duration of a block of `schoolHours` consecutive school hours: hours x 45min, with a
- * 15-minute break between each pair (Član 4.4). This reproduces the durations actually seen in
- * FTN's published schedules — 1h=45min (07:00-07:45), 2h=105min (13:15-15:00), 3h=165min
- * (08:15-11:00), 4h=225min (15:15-19:00) — rather than a flat 90-minute block for everything.
- */
-export function schoolHoursToMinutes(schoolHours: number): number {
-  const hours = Math.max(1, Math.floor(schoolHours));
-  return hours * SCHOOL_HOUR_MINUTES + (hours - 1) * BREAK_MINUTES;
-}
 
 function timeToMinutes(time: string): number {
   const [h, m] = time.split(":").map(Number);
@@ -180,29 +160,44 @@ export function generateCandidates(input: CandidateGenerationInput): CandidateGe
       (slot) => timeToMinutes(slot.endTime) - timeToMinutes(slot.startTime) === requiredDuration,
     );
 
+    // Availability and preferences belong to whoever is actually in the room; a merged session's
+    // formally-named extras must not narrow (or widen) its usable slots.
+    const teachingIds = activity.teachingInstructorIds ?? activity.instructorIds;
+
     let placedAny = false;
     for (const slot of durationMatchedSlots) {
-      const teacherBlocked = activity.instructorIds.some((id) => {
+      const teacherBlocked = teachingIds.some((id) => {
         const windows = teacherWindowsByAssistant.get(id) ?? [];
         return slotBlockedByAvailability(slot, windows.filter((w) => w.kind === "unavailable"));
       });
       if (teacherBlocked) continue;
 
-      const teacherPrefersAvoid = activity.instructorIds.some((id) => {
+      const teacherPrefersAvoid = teachingIds.some((id) => {
         const windows = teacherWindowsByAssistant.get(id) ?? [];
         return slotBlockedByAvailability(slot, windows.filter((w) => w.kind === "avoid"));
       });
-      const teacherPrefers = activity.instructorIds.some((id) => {
+      const teacherPrefers = teachingIds.some((id) => {
         const windows = teacherWindowsByAssistant.get(id) ?? [];
         return slotBlockedByAvailability(slot, windows.filter((w) => w.kind === "preferred"));
       });
+      /**
+       * Whether any instructor on this activity actually declared a `preferred` window. Without
+       * this check, `if (!teacherPrefers) penalty += ...` charged a flat penalty to EVERY slot of
+       * every teacher who set no preferences at all — the common case. That is a constant added to
+       * all of an activity's candidates, so it never changes which slot wins, but it does inflate
+       * the objective and, worse, it made "no preferences stated" indistinguishable from "every
+       * slot is disliked" when compared against other soft costs.
+       */
+      const teacherHasPreferences = teachingIds.some((id) =>
+        (teacherWindowsByAssistant.get(id) ?? []).some((w) => w.kind === "preferred"));
 
       for (const room of candidateRooms) {
         const roomWindows = roomWindowsByRoom.get(room.id) ?? [];
         if (slotBlockedByAvailability(slot, roomWindows)) continue;
 
         let penalty = 0;
-        if (!teacherPrefers) penalty += input.weights.nonPreferredSlot;
+        // Only charged when a preference exists to miss.
+        if (teacherHasPreferences && !teacherPrefers) penalty += input.weights.nonPreferredSlot;
         if (teacherPrefersAvoid) penalty += input.weights.nonPreferredSlot;
         if (slot.dayOfWeek === 6) penalty += input.weights.saturday;
         const [hour] = slot.startTime.split(":").map(Number);

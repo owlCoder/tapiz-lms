@@ -22,7 +22,7 @@ import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
-import { SkeletonTable, Skeleton } from "@tapizlabs/ui";
+import { SkeletonTable } from "@tapizlabs/ui";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SESSIONS_PER_PAGE = 10;
@@ -141,7 +141,7 @@ export default function SessionsPage() {
           title={t("sessions.page.title")}
           subtitle={subtitle}
           aside={subjectsLoading
-            ? <Skeleton className="h-14 w-full" />
+            ? null
             : subjects.length > 0
               ? <AssistantSubjectPicker subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} className="w-full" />
               : null}

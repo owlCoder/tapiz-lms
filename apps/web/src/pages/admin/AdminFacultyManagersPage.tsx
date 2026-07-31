@@ -21,6 +21,7 @@ import {
   useFacultiesByUniversity,
 } from "../../features/admin";
 import { AdminFacultyManagersDialogs, useFacultyManagersView } from "./admin-faculty-managers-page";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 type PanelMode = { type: "create" } | { type: "edit"; m: FacultyManager } | null;
 
@@ -144,7 +145,7 @@ export default function AdminFacultyManagersPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("facultyManagers.section")} />
+          <SectionHeader title={t("facultyManagers.section")} />
           <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -156,7 +157,9 @@ export default function AdminFacultyManagersPage() {
               </thead>
               <tbody>
                 {isLoading ? <ManagerSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">{t("facultyManagers.empty")}</td></tr>
+                  <tr><td colSpan={5} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("facultyManagers.empty")} />
+                  </td></tr>
                 ) : filtered.map((m) => (
                   <ManagerTableRow
                     key={m.id} m={m}

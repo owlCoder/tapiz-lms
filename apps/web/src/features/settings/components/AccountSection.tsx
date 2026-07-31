@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { jwtDecode } from "jwt-decode";
 import {
   Ban,
@@ -11,7 +12,6 @@ import {
   Faculty,
   Mail,
   RefreshCw,
-  Skeleton,
   StatusBadge,
   University,
   WarningTriangle,
@@ -81,12 +81,7 @@ export function AccountSection() {
   const retry = isSuperAdmin ? retryAdminProfile : isFacultyManager ? retryFmProfile : retryProfile;
 
   if (isLoading) {
-    return (
-      <div className="space-y-7" aria-busy="true">
-        <Skeleton className="h-40 w-full rounded-2xl" />
-        <Skeleton className="h-32 w-full rounded-2xl" />
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (isError) {

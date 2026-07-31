@@ -109,12 +109,12 @@ export default function AssistantDashboard() {
           <StatusBar />
           <div className="flex flex-col gap-8">
             <section>
-              <SectionHeader num="00" title={t("assistant.sections.licenseStatus")} />
+              <SectionHeader title={t("assistant.sections.licenseStatus")} />
               <PlanStatusCard />
             </section>
             {(user?.departmentId || user?.chairId) && (
               <section>
-                <SectionHeader num="01" title={t("assistant.sections.institutionContext")} />
+                <SectionHeader title={t("assistant.sections.institutionContext")} />
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="relative isolate flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                     {/* Mini decorative corner doodle - Android dashboard-card parity. */}
@@ -131,7 +131,7 @@ export default function AssistantDashboard() {
               </section>
             )}
             <section>
-              <SectionHeader num="02" title={t("assistant.sections.shortcuts")} />
+              <SectionHeader title={t("assistant.sections.shortcuts")} />
               <QuickActionsSection
                 quickLinks={quickLinks}
                 notificationsLabel={t("assistant.shortcuts.notifications")}
@@ -140,7 +140,7 @@ export default function AssistantDashboard() {
               />
             </section>
             <section>
-              <SectionHeader num="03" title={t("assistant.sections.kpi")} />
+              <SectionHeader title={t("assistant.sections.kpi")} />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <DashboardKpiCard
                   label={t("assistant.kpi.registeredStudents")}
@@ -175,7 +175,7 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="04" title={t("assistant.sections.attendanceSubjects")} />
+              <SectionHeader title={t("assistant.sections.attendanceSubjects")} />
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <AttendanceChart reports={weeklyReports} />
                 <SubjectOverviewCard
@@ -195,7 +195,7 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="05" title={t("assistant.sections.monthly")} />
+              <SectionHeader title={t("assistant.sections.monthly")} />
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <SubjectOverviewCard
                   title={t("assistant.charts.monthlyHeadline")}
@@ -216,11 +216,11 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="06" title={t("activity.title")} />
+              <SectionHeader title={t("activity.title")} />
               <ActivityTimelinePanel />
             </section>
             <section>
-              <SectionHeader num="07" title={t("assistant.sections.about")} />
+              <SectionHeader title={t("assistant.sections.about")} />
               <AppInfoCard />
             </section>
           </div>

@@ -1,6 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Button, Plus, SegmentedTabs, Skeleton, Surface, Table } from "@tapizlabs/ui";
+import { Button, Plus, SegmentedTabs, Surface, Table } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface SheetListProps {
   sheets: SheetSummary[];
@@ -14,8 +15,8 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onNewSheet, lo
   const { t } = useNamespace('scoresheet');
   if (loading) {
     return (
-      <Surface padding="sm" className="flex items-center gap-2">
-        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-9 w-28" />)}
+      <Surface padding="sm">
+        <PageLoadingState size="compact" />
       </Surface>
     );
   }

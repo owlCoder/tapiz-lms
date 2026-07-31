@@ -26,6 +26,7 @@ package rs.tapizlms.sdk.generated.models
 import rs.tapizlms.sdk.generated.models.TimetableGenerateVersion200ResponseOneOf
 import rs.tapizlms.sdk.generated.models.TimetableGenerateVersion200ResponseOneOf1
 import rs.tapizlms.sdk.generated.models.TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner
+import rs.tapizlms.sdk.generated.models.TimetableGenerateVersion200ResponseOneOfUnscheduledInner
 import rs.tapizlms.sdk.generated.models.TimetableListVersions200ResponseInner
 
 import kotlinx.serialization.Serializable
@@ -38,6 +39,7 @@ import kotlinx.serialization.Contextual
  * @param status 
  * @param version 
  * @param unappliedLockCount 
+ * @param unscheduled 
  * @param diagnostics 
  */
 @Serializable
@@ -52,6 +54,9 @@ data class TimetableGenerateVersion200Response (
 
     @SerialName(value = "unappliedLockCount")
     val unappliedLockCount: kotlin.Int,
+
+    @SerialName(value = "unscheduled")
+    val unscheduled: kotlin.collections.List<TimetableGenerateVersion200ResponseOneOfUnscheduledInner>,
 
     @SerialName(value = "diagnostics")
     val diagnostics: kotlin.collections.List<TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner>

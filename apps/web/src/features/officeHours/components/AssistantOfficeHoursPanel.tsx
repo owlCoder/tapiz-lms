@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useAssistantSlots, useDeleteSlot } from "../hooks/useOfficeHours";
 import type { SlotDto } from "@tapizlabs/sdk/office-hours";
@@ -6,7 +7,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";
 import { EditSlotForm } from "./EditSlotForm";
-import { ConfirmDialog, EmptyState, SegmentedTabs, Skeleton, Surface } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, SegmentedTabs, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 type Tab = "upcoming" | "past";
@@ -88,21 +89,7 @@ export function AssistantOfficeHoursPanel({ createOpen, onCreateOpenChange }: As
       </Surface>
 
       {isLoading && (
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Surface key={i} padding="md" className="space-y-3">
-              <div className="flex items-start gap-3">
-                <Skeleton className="h-9 w-9 shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <Skeleton className="h-4 w-48" />
-                  <Skeleton className="h-3 w-32" />
-                </div>
-                <Skeleton className="h-6 w-16 shrink-0" />
-              </div>
-              <Skeleton className="h-1.5 w-full" />
-            </Surface>
-          ))}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && slots.length === 0 && !showForm && !editSlot && (

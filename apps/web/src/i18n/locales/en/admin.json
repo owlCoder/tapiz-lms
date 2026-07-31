@@ -121,7 +121,8 @@
     },
     "toasts": {
       "toggleError": "Failed to update assistant status"
-    }
+    },
+    "emptyDesc": "Add an assistant to help run subjects and grading."
   },
   "faculties": {
     "title": "Faculties",
@@ -216,7 +217,8 @@
       "activateDesc": "Student will be able to sign in again.",
       "deactivateLabel": "Deactivate",
       "activateLabel": "Activate"
-    }
+    },
+    "emptyDesc": "Import your student list or wait for accounts to be approved."
   },
   "facultyManagers": {
     "title": "Faculty responsible persons",
@@ -382,7 +384,8 @@
     "studentCountCaveat": "Active student counts are an approximation based on subject enrollment, not a direct department roster.",
     "errors": {
       "generic": "Failed to load department usage."
-    }
+    },
+    "emptyDesc": "Departments appear here once quotas are assigned."
   },
   "licenses": {
     "title": "Licenses",
@@ -517,7 +520,8 @@
         "deleteLabel": "Delete",
         "deleting": "Deleting...",
         "deleteSuccess": "Student account deleted",
-        "deleteError": "Error deleting account"
+        "deleteError": "Error deleting account",
+        "emptyDesc": "New sign-ups awaiting approval will appear here."
       },
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
@@ -719,7 +723,9 @@
         "activateDesc": "The program will be available for registration again."
       },
       "searchPlaceholder": "Search study programs",
-      "noMatches": "No study programs match that search."
+      "noMatches": "No study programs match that search.",
+      "emptyDesc": "Create a study program to organize subjects and students.",
+      "noMatchesDesc": "Try a different name or clear the search."
     },
     "kpiDashboard": {
       "loading": "Loading analytics...",

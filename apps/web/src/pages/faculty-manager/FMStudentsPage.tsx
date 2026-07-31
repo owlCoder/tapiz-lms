@@ -12,12 +12,12 @@ import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
 import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager";
-import { FMStudentSkeletonRows } from "../../features/facultyManager";
 import { FMPendingStudentTableRow } from "../../features/facultyManager";
 import { StudentImportDialog } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
 import { useApiError } from "../../shared/hooks/useApiError";
 import { SegmentedTabs } from "../../shared/components/ui/segmentedTabs";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 type Tab = "active" | "pending";
 
@@ -132,7 +132,7 @@ export default function FMStudentsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("students.section")} />
+          <SectionHeader title={t("students.section")} />
           <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -155,13 +155,17 @@ export default function FMStudentsPage() {
               </thead>
               <tbody>
                 {isLoading ? (
-                  <FMStudentSkeletonRows />
+                  <tr>
+                    <td colSpan={5}>
+                      <PageLoadingState size="compact" />
+                    </td>
+                  </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
                     <td colSpan={5}>
                       <TableEmptyState
-                        icon={<UserCheck size={28} className="text-txt-3" />}
                         message={tab === "pending" ? t("fm.students.pending.empty") : t("students.empty")}
+                        description={tab === "pending" ? t("fm.students.pending.emptyDesc") : t("students.emptyDesc")}
                       />
                     </td>
                   </tr>

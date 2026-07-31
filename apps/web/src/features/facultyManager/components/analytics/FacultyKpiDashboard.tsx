@@ -3,13 +3,14 @@ import { useTranslation } from "react-i18next";
 import { Users, UserCheck, Book, WarningTriangle, Surface } from "@tapizlabs/ui";
 import { TileDoodle } from "../../../dashboard";
 import { useFacultyKpi } from "../../hooks/useFacultyAnalytics";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function FacultyKpiDashboard() {
   const { t } = useTranslation("admin");
   const { data, isLoading } = useFacultyKpi();
 
   if (isLoading) {
-    return <div className="text-sm text-txt-3">{t("fm.kpiDashboard.loading")}</div>;
+    return <PageLoadingState />;
   }
   if (!data) return null;
 

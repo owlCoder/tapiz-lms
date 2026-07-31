@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { ExamTerm } from "@tapizlabs/sdk/exams";
-import { ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useDeleteExamTerm, useExamTerms } from "../hooks/useExams";
@@ -57,11 +58,7 @@ export function AssistantExamsPanel({ subjectId, subjectName, createOpen, onCrea
       />
 
       {isLoading && (
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <Skeleton key={i} className="h-28 w-full" />
-          ))}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && terms.length === 0 && (

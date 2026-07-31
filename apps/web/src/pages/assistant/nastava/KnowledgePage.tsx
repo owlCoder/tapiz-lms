@@ -91,7 +91,7 @@ export default function KnowledgePage() {
                     <ExamDrawView subjectId={resolvedId} />
                   ) : (
                     <>
-                      <SectionHeader num="01" title={TABS[activeTabIndex]?.label ?? ""} />
+                      <SectionHeader title={TABS[activeTabIndex]?.label ?? ""} />
                       {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
                       {activeTab === "flashcards" && <PublishedFlashcardSetList subjectId={resolvedId} />}
                       {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Checkbox, Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { Checkbox } from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../hooks/useSubjectQueries";
 
 interface TemplateAssistantChecklistProps {
@@ -17,13 +18,7 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
   const assistants = rawAssistants.filter((a) => !a.isOwner);
 
   if (isLoading) {
-    return (
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="h-8 w-full" />
-        <Skeleton className="h-8 w-full" />
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (assistants.length === 0) return null;

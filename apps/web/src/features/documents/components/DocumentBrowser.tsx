@@ -8,6 +8,7 @@ import type { DocumentNodeDto } from "../models/DocumentDto";
 import type { FolderNodeDto } from "../models/DocumentFolderDto";
 import type { DocumentTreeBucket } from "../models/DocumentTreeDto";
 import type { useDocumentsWorkspaceManager } from "./useDocumentsWorkspaceManager";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Section {
   subject: { id: number; name: string; academicYear?: string };
@@ -220,13 +221,12 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       isLoading={isLoading}
       hideRootTitle
       emptyState={
-        <div className="mx-1 mt-5 rounded-2xl border border-dashed border-border/70 bg-ink-100/75 px-4 py-6 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">
-            <Icon.FileText size={19} />
-          </span>
-          <strong className="mt-3 block text-sm font-semibold text-txt-1">{t("workspace.emptyTitle")}</strong>
-          <span className="mt-1 block text-xs leading-5 text-txt-4">{t("tree.empty")}</span>
-        </div>
+        <TableEmptyState
+          size="compact"
+          className="mx-1 mt-5"
+          message={t("workspace.emptyTitle")}
+          description={t("tree.empty")}
+        />
       }
       labels={{
         subjectsTitle: t("finder.subjectsTitle"),

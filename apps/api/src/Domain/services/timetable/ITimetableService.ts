@@ -46,6 +46,18 @@ export interface GenerateRequirement {
   expectedStudents?: number;
   /** Structured student group this requirement's occurrences belong to, if the FM has set one up (drives hierarchy-aware MILP conflict constraints). */
   studentGroupId?: number;
+  /**
+   * Additional groups seated in the SAME session as `studentGroupId` — several small groups sharing
+   * one room for auditorne vežbe (FTN prints these as "7,8,9"). All of them are blocked for the
+   * slot, and all appear in the printed group label.
+   */
+  coSeatedGroupIds?: number[];
+  /**
+   * Subset of `instructorIds` physically present. A merged session formally records one instructor
+   * per merged group (required for ministry reporting) while a single person runs the room, so the
+   * rest must stay schedulable elsewhere. Omitted means everyone listed is teaching.
+   */
+  teachingInstructorIds?: number[];
 }
 
 /**
@@ -58,7 +70,24 @@ export interface GenerateWorkloadInput {
   subjectId: number;
   studentCount: number;
   instructorIds: number[];
+  /** The cohort that attends lectures together ("SVI") — typically a year/semester parent group. */
   studentGroupId?: number;
+  /**
+   * Child groups the cohort splits into for exercises. Each exercise occurrence is bound to one of
+   * these, so a student's week is "all lectures + their own exercises". Omit to bind exercises to
+   * `studentGroupId` as well (which charges every parallel group to the same cohort).
+   */
+  exerciseGroupIds?: number[];
+  /**
+   * Per-session-type group size for this program, clamped to the Pravilnik ceiling. PR/PSI runs
+   * ~16-18 per exercise group; other programs run ~10. Omit to use the legal maximum.
+   */
+  groupSizes?: Partial<Record<TimetableSessionType, number>>;
+  /**
+   * Child groups seated together in one auditorne session ("3,4" or "7,8,9" in the published
+   * schedules). Omit to derive it from group size against the 32-student cap.
+   */
+  auditoryGroupsPerSession?: number;
 }
 
 export interface GenerateVersionInput {
@@ -93,6 +122,18 @@ export type GenerateVersionResult =
        * FM had set, so the UI must say so rather than report a clean success.
        */
       unappliedLockCount: number;
+      /**
+       * Sessions the solver could not fit and deliberately left out. The draft is still created and
+       * every placed entry satisfies all hard constraints — this is a *partial* schedule, and a
+       * non-empty list means the FM must resolve the shortfall (add rooms, relax the fond, allow
+       * Saturday) rather than assume the draft is complete.
+       */
+      unscheduled: {
+        occurrenceKey: string;
+        subjectId: number;
+        sessionType: TimetableSessionType;
+        groupLabel: string;
+      }[];
     }
   | { status: "infeasible"; diagnostics: { code: string; message: string; entityIds: string[]; suggestions: string[] }[] };
 
@@ -135,8 +176,45 @@ export interface CreateRoomAvailabilityInput {
   endTime: string;
 }
 
+/**
+ * Sentinel `groupLabel` meaning "the whole cohort attends" — the PDF service renders it in the
+ * requested locale (FTN's own schedules print "СВИ"). Kept as a marker rather than a translated
+ * word so the API stays language-neutral; must match the PDF service's `ALL_GROUPS_MARKER`.
+ */
+export const ALL_GROUPS_MARKER = "*";
+
+/** One session as it appears in a room's weekly occupancy listing. */
+export interface RoomOccupancySession {
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  groupLabel: string;
+  sessionType: TimetableSessionType;
+  subjectName: string;
+  /** School hours this block occupies, recovered from its wall-clock length. */
+  schoolHours: number;
+}
+
+/** A room and everything booked into it for the week, including rooms with nothing scheduled. */
+export interface RoomOccupancyRoom {
+  roomId: number;
+  name: string;
+  roomType: string;
+  capacity: number | null;
+  sessions: RoomOccupancySession[];
+}
+
+export interface RoomOccupancyReport {
+  version: TimetableVersionDto;
+  studyProgramLabel: string;
+  /** School hours a room can host per week — the utilization denominator. */
+  weeklyCapacityHours: number;
+  rooms: RoomOccupancyRoom[];
+}
+
 export interface TimetablePdfRow {
   dayOfWeek: number;
+  /** Bare group number(s) as printed ("3" / "3,4"), or `ALL_GROUPS_MARKER` for a whole-cohort session. */
   groupLabel: string;
   startTime: string;
   endTime: string;
@@ -195,6 +273,12 @@ export interface ITimetableService {
   // ── PDF export ───────────────────────────────────────────────────────────
   /** Resolves version entries into printable rows (room/subject/instructor names joined in). */
   buildPdfRows(facultyId: number, versionId: number): Promise<Result<{ version: TimetableVersionDto; studyProgramLabel: string; rows: TimetablePdfRow[] }>>;
+  /**
+   * Weekly per-room occupancy for one version: every active room in the faculty with the sessions
+   * booked into it, so an FM can see which rooms are saturated and which have slots left. Rooms
+   * with nothing scheduled are included (that absence is the useful signal).
+   */
+  buildRoomOccupancy(facultyId: number, versionId: number): Promise<Result<RoomOccupancyReport>>;
 
   // ── Student groups ────────────────────────────────────────────────────────
   listStudentGroups(facultyId: number): Promise<Result<StudentGroupDto[]>>;

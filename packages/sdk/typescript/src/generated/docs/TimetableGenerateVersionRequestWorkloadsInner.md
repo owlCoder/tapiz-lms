@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **studentCount** | **number** |  | [default to undefined]
 **instructorIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **studentGroupId** | **number** |  | [optional] [default to undefined]
+**exerciseGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**groupSizes** | [**TimetableGenerateVersionRequestWorkloadsInnerGroupSizes**](TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md) |  | [optional] [default to undefined]
+**auditoryGroupsPerSession** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +23,9 @@ const instance: TimetableGenerateVersionRequestWorkloadsInner = {
     studentCount,
     instructorIds,
     studentGroupId,
+    exerciseGroupIds,
+    groupSizes,
+    auditoryGroupsPerSession,
 };
 ```
 

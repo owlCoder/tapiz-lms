@@ -168,7 +168,8 @@
       "title": "Une erreur est survenue.",
       "description": "La page n'a pas pu s'afficher correctement. L'actualisation restaure généralement la session.",
       "refresh": "Actualiser la page"
-    }
+    },
+    "preparingData": "Préparation des données..."
   },
   "language": {
     "label": "Langue",

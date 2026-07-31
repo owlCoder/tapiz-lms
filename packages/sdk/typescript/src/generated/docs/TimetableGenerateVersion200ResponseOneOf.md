@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **status** | **string** |  | [default to undefined]
 **version** | [**TimetableListVersions200ResponseInner**](TimetableListVersions200ResponseInner.md) |  | [default to undefined]
 **unappliedLockCount** | **number** |  | [default to undefined]
+**unscheduled** | [**Array&lt;TimetableGenerateVersion200ResponseOneOfUnscheduledInner&gt;**](TimetableGenerateVersion200ResponseOneOfUnscheduledInner.md) |  | [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: TimetableGenerateVersion200ResponseOneOf = {
     status,
     version,
     unappliedLockCount,
+    unscheduled,
 };
 ```
 

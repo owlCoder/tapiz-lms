@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useDeleteSyllabusWeek, useSyllabusWeeks } from "../hooks/useSyllabus";
@@ -62,9 +63,7 @@ export function AssistantSyllabusPanel({ subjectId, createOpen, onCreateOpenChan
       />
 
       {isLoading && (
-        <div className="space-y-2">
-          {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && weeks.length === 0 && (

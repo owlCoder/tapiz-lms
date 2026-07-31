@@ -1,3 +1,4 @@
+import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -92,7 +93,7 @@ export default function AdminApiKeysPage() {
         />
 
         <section>
-          <SectionHeader num="00" title={t("apiKeys.usageSection")} />
+          <SectionHeader title={t("apiKeys.usageSection")} />
           <div className="mt-4 rounded-lg border border-border bg-ink-200 p-4 space-y-3">
             <p className="text-xs text-txt-3">{t("apiKeys.usage.intro")}</p>
             <div className="space-y-2">
@@ -122,7 +123,7 @@ Authorization: Bearer &lt;api_key&gt;
         </section>
 
         <section>
-          <SectionHeader num="02" title={t("apiKeys.listSection")} />
+          <SectionHeader title={t("apiKeys.listSection")} />
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput
               value={search}
@@ -147,7 +148,7 @@ Authorization: Bearer &lt;api_key&gt;
               </thead>
               <tbody>
                 {apiKeys.isLoading ? (
-                  <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr>
+                  <tr><td colSpan={7}><PageLoadingState size="compact" /></td></tr>
                 ) : rows.map((k) => (
                   <tr key={k.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-3 text-xs text-txt-1">{k.name}</td>

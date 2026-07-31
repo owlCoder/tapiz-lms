@@ -1,16 +1,9 @@
-import { useTranslation } from "react-i18next";
-import { Spinner } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function AttemptLoadingState() {
-  const { t } = useTranslation("knowledge");
-
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-ink-100">
-      <div className="space-y-3 text-center">
-        <Spinner />
-        <p className="text-sm text-txt-3">{t("attempt.loading")}</p>
-      </div>
+      <PageLoadingState />
     </div>
   );
 }
-

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { TimetableEntryWithNamesDto } from "@tapizlabs/sdk/timetable";
-import { Button, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
+import { Button, EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
@@ -15,11 +16,7 @@ export function WeeklyTimetableGrid({ entries, isLoading, onRequestChange }: Wee
   const { t } = useTranslation("timetable");
 
   if (isLoading) {
-    return (
-      <div className="space-y-2">
-        {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16" />)}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (entries.length === 0) {

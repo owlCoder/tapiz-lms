@@ -27,8 +27,13 @@ import type {
   ITimetableService,
   SubmitChangeRequestInput,
   TimetablePdfRow,
+  RoomOccupancyReport,
+  RoomOccupancyRoom,
+  RoomOccupancySession,
   UpdateStudentGroupInput,
 } from "../../../Domain/services/timetable/ITimetableService";
+import { pdfGroupLabel } from "./pdfGroupLabel";
+import { MAX_DAILY_SCHOOL_HOURS_PER_GROUP, minutesToSchoolHours } from "./solver/schedulingRules";
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { TIMETABLE_SOLVER_TIME_LIMIT_MS } from "../../../shared/config";
@@ -38,6 +43,7 @@ import type { TimetableOptimizer, SolverActivity } from "./solver/TimetableOptim
 import { DEFAULT_OBJECTIVE_WEIGHTS } from "./solver/TimetableOptimizer";
 import { buildCandidateSlots, generateCandidates } from "./solver/candidateGeneration";
 import { runStaticDiagnostics, buildFallbackDiagnostic } from "./solver/diagnostics";
+import { runCapacityDiagnostics } from "./solver/capacityDiagnostics";
 import { validateSolverResult } from "./solver/validateResult";
 import { expandWorkloadToRequirements } from "./solver/workloadExpansion";
 import { applyLockedPlacements } from "./solver/lockedPlacements";
@@ -47,6 +53,24 @@ import { applyLockedPlacements } from "./solver/lockedPlacements";
  * the most common block in FTN's published schedules (2x45min + one 15min break = 105 minutes).
  */
 const DEFAULT_SESSION_SCHOOL_HOURS = 2;
+
+/** Wall-clock length of a persisted entry, in minutes. Times are stored as HH:MM[:SS]. */
+function timeRangeMinutes(startTime: string, endTime: string): number {
+  const toMinutes = (t: string): number => {
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + m;
+  };
+  return Math.max(0, toMinutes(endTime) - toMinutes(startTime));
+}
+
+/**
+ * Teaching days the schedule actually uses, floored at the standard 5. Used as the utilization
+ * denominator, so a Saturday timetable isn't measured against a Monday-Friday week.
+ */
+function teachingDaysOf(entries: { dayOfWeek: number }[]): number {
+  const lastDay = entries.reduce((max, e) => Math.max(max, e.dayOfWeek), 0);
+  return Math.max(5, Math.min(7, lastDay));
+}
 
 export class TimetableService implements ITimetableService {
   constructor(
@@ -127,6 +151,9 @@ export class TimetableService implements ITimetableService {
         studentCount: workload.studentCount,
         instructorIds: workload.instructorIds,
         studentGroupId: workload.studentGroupId,
+        exerciseGroupIds: workload.exerciseGroupIds,
+        groupSizes: workload.groupSizes,
+        auditoryGroupsPerSession: workload.auditoryGroupsPerSession,
       }));
     }
 
@@ -146,7 +173,9 @@ export class TimetableService implements ITimetableService {
     if (!roomAvailabilityResult.ok) return roomAvailabilityResult;
 
     // Group-hierarchy sets, resolved once per referenced studentGroupId (ancestors+descendants).
-    const groupIds = [...new Set(expandedRequirements.map((r) => r.studentGroupId).filter((id): id is number => id != null))];
+    const groupIds = [...new Set(expandedRequirements
+      .flatMap((r) => [r.studentGroupId, ...(r.coSeatedGroupIds ?? [])])
+      .filter((id): id is number => id != null))];
     const groupHierarchy = new Map<number, number[]>();
     const groupAncestors = new Map<number, number[]>();
     const relationsResult = await this.repo.findGroupRelationsMany(groupIds, facultyId);
@@ -156,6 +185,16 @@ export class TimetableService implements ITimetableService {
         groupAncestors.set(groupId, relations.ancestorIds);
       }
     }
+
+    // Names for merged auditorne sessions, so an entry's own `groupLabel` reads "Grupa 7, Grupa 8"
+    // instead of raw ids. Best-effort: a failed lookup falls back to the id, which still identifies
+    // the group unambiguously and never blocks generation.
+    const generationGroupsResult = await this.repo.findStudentGroupsByFaculty(facultyId);
+    const generationGroupNameById = new Map(
+      (generationGroupsResult.ok ? generationGroupsResult.value : []).map((g) => [g.id, g.name]),
+    );
+    const groupNamesFor = (ids: number[]): string =>
+      ids.map((id) => generationGroupNameById.get(id) ?? String(id)).join(", ");
 
     // Build one SolverActivity per (requirement, group index).
     //
@@ -167,20 +206,31 @@ export class TimetableService implements ITimetableService {
     const activities: SolverActivity[] = [];
     for (const [requirementIndex, requirement] of expandedRequirements.entries()) {
       for (let g = 0; g < requirement.groupCount; g++) {
-        const instructorId = requirement.instructorIds.length > 0
-          ? requirement.instructorIds[g % requirement.instructorIds.length]
-          : undefined;
+        // A requirement that already names its staff (an expanded workload, which may list several
+        // instructors on a merged session for the record) is taken as-is. Only a manually declared
+        // multi-group requirement still spreads its eligible instructors round-robin.
+        const named = requirement.teachingInstructorIds != null
+          ? requirement.instructorIds
+          : requirement.instructorIds.length > 0
+            ? [requirement.instructorIds[g % requirement.instructorIds.length]]
+            : [];
         activities.push({
           occurrenceId: `${requirementIndex}-${requirement.subjectId}-${requirement.sessionType}-${g}`,
           subjectId: requirement.subjectId,
           sessionType: requirement.sessionType,
           schoolHours: requirement.schoolHours ?? DEFAULT_SESSION_SCHOOL_HOURS,
-          groupLabel: requirement.groupCount > 1 ? String(g + 1) : "",
-          instructorIds: instructorId != null ? [instructorId] : [],
+          // A merged auditorne session lists every group in the room ("7,8,9"), matching the
+          // official schedules; `groupNamesFor` turns the ids into their real names for the PDF.
+          groupLabel: requirement.coSeatedGroupIds != null
+            ? groupNamesFor(requirement.coSeatedGroupIds)
+            : requirement.groupCount > 1 ? String(g + 1) : "",
+          instructorIds: named,
+          teachingInstructorIds: requirement.teachingInstructorIds,
           requiredCapacity: requirement.expectedStudents,
           studentGroupId: requirement.studentGroupId,
           groupHierarchyIds: requirement.studentGroupId != null ? groupHierarchy.get(requirement.studentGroupId) : undefined,
           ancestorGroupIds: requirement.studentGroupId != null ? groupAncestors.get(requirement.studentGroupId) : undefined,
+          coSeatedGroupIds: requirement.coSeatedGroupIds,
         });
       }
     }
@@ -236,7 +286,15 @@ export class TimetableService implements ITimetableService {
       weights: DEFAULT_OBJECTIVE_WEIGHTS,
     });
 
-    const staticDiagnostics = runStaticDiagnostics(solverActivities, unplaceable);
+    // Counting checks first: they name the exact resource that is short (a group over its weekly
+    // hour ceiling, a missing room type) instead of leaving the FM with a bare "no solution".
+    // Cheap enough to always run — no solving involved.
+    const capacityDiagnostics = runCapacityDiagnostics({
+      activities: solverActivities,
+      rooms: activeRooms,
+      teachingDays: (data.includeSaturday ?? false) ? 6 : 5,
+    });
+    const staticDiagnostics = [...capacityDiagnostics, ...runStaticDiagnostics(solverActivities, unplaceable)];
     if (staticDiagnostics.length > 0) {
       return Ok({ status: "infeasible", diagnostics: staticDiagnostics });
     }
@@ -255,7 +313,7 @@ export class TimetableService implements ITimetableService {
       return Ok({ status: "infeasible", diagnostics: solverResult.diagnostics });
     }
 
-    const validationFailures = validateSolverResult(solverActivities, candidates, solverResult.assignments, groupHierarchy, slots);
+    const validationFailures = validateSolverResult(solverActivities, candidates, solverResult.assignments, groupHierarchy, slots, solverResult.unscheduled);
     if (validationFailures.length > 0) {
       this.logger.error("Timetable solver result failed independent validation — discarding", { validationFailures });
       return Ok({
@@ -320,7 +378,30 @@ export class TimetableService implements ITimetableService {
 
     const finalVersion = await this.repo.findVersionById(version.id);
     if (!finalVersion.ok) return finalVersion;
-    return Ok({ status: "generated", version: finalVersion.value, unappliedLockCount: unappliedLocks.length });
+
+    // A partial schedule is still a usable draft, but the FM must be told exactly which sessions
+    // were left out (and which subject each belongs to) rather than discovering the gaps by eye.
+    const activityByOccurrenceId = new Map(solverActivities.map((a) => [a.occurrenceId, a]));
+    const unscheduled = solverResult.unscheduled.flatMap((occurrenceId) => {
+      const activity = activityByOccurrenceId.get(occurrenceId);
+      if (!activity) return [];
+      return [{
+        occurrenceKey: occurrenceId,
+        subjectId: activity.subjectId,
+        sessionType: activity.sessionType,
+        groupLabel: activity.groupLabel,
+      }];
+    });
+    if (unscheduled.length > 0) {
+      this.logger.warn("Timetable generated with unscheduled sessions", { versionId: version.id, unscheduledCount: unscheduled.length });
+    }
+
+    return Ok({
+      status: "generated",
+      version: finalVersion.value,
+      unappliedLockCount: unappliedLocks.length,
+      unscheduled,
+    });
   }
 
   async publishVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>> {
@@ -656,12 +737,27 @@ export class TimetableService implements ITimetableService {
       ? studyProgramResult.value.name
       : `#${versionResult.value.studyProgramId}`;
 
+    // Structured group names, so the PDF's "Grupa" column carries the group an entry is actually
+    // held for. Generated entries set `studentGroupId` but leave the free-text `groupLabel` holding
+    // only an index ("1"), and hand-created ones may have neither — both previously printed as "—".
+    const groupsResult = await this.repo.findStudentGroupsByFaculty(facultyId);
+    const groupNameById = new Map((groupsResult.ok ? groupsResult.value : []).map((g) => [g.id, g.name]));
+
+    const groupLabelFor = (entry: TimetableEntryDto): string => pdfGroupLabel({
+      sessionType: entry.sessionType,
+      groupLabel: entry.groupLabel,
+      structuredGroupName: entry.studentGroupId != null ? groupNameById.get(entry.studentGroupId) : undefined,
+    });
+
+    // Postgres `time` comes back as HH:MM:SS; schedules are read in HH:MM.
+    const toHHMM = (time: string): string => time.slice(0, 5);
+
     const enriched = await this.resolveEntryNames(facultyId, entriesResult.value);
     const rows: TimetablePdfRow[] = enriched.map((entry) => ({
       dayOfWeek: entry.dayOfWeek,
-      groupLabel: entry.groupLabel,
-      startTime: entry.startTime,
-      endTime: entry.endTime,
+      groupLabel: groupLabelFor(entry),
+      startTime: toHHMM(entry.startTime),
+      endTime: toHHMM(entry.endTime),
       roomName: entry.roomName ?? "",
       sessionType: entry.sessionType,
       subjectName: entry.subjectName,
@@ -669,6 +765,72 @@ export class TimetableService implements ITimetableService {
     }));
 
     return { ok: true, value: { version: versionResult.value, studyProgramLabel, rows } };
+  }
+
+  async buildRoomOccupancy(facultyId: number, versionId: number): Promise<Result<RoomOccupancyReport>> {
+    const versionResult = await this.assertVersionInFaculty(versionId, facultyId);
+    if (!versionResult.ok) return versionResult;
+
+    const entriesResult = await this.repo.findEntriesByVersion(versionId);
+    if (!entriesResult.ok) return entriesResult;
+
+    const [studyProgramResult, roomsResult, groupsResult] = await Promise.all([
+      this.studyProgramRepo.findById(versionResult.value.studyProgramId),
+      this.roomRepo.findRoomsByFaculty(facultyId),
+      this.repo.findStudentGroupsByFaculty(facultyId),
+    ]);
+    const studyProgramLabel = studyProgramResult.ok && studyProgramResult.value
+      ? studyProgramResult.value.name
+      : `#${versionResult.value.studyProgramId}`;
+    const groupNameById = new Map((groupsResult.ok ? groupsResult.value : []).map((g) => [g.id, g.name]));
+
+    const enriched = await this.resolveEntryNames(facultyId, entriesResult.value);
+    const sessionsByRoom = new Map<number, RoomOccupancySession[]>();
+    for (const entry of enriched) {
+      if (entry.roomId == null) continue;
+      const list = sessionsByRoom.get(entry.roomId) ?? [];
+      list.push({
+        dayOfWeek: entry.dayOfWeek,
+        startTime: entry.startTime.slice(0, 5),
+        endTime: entry.endTime.slice(0, 5),
+        groupLabel: pdfGroupLabel({
+          sessionType: entry.sessionType,
+          groupLabel: entry.groupLabel,
+          structuredGroupName: entry.studentGroupId != null ? groupNameById.get(entry.studentGroupId) : undefined,
+        }),
+        sessionType: entry.sessionType,
+        subjectName: entry.subjectName,
+        // Entries persist wall-clock times, not the fond they came from, so the block's school-hour
+        // count is recovered from its length — the same inverse the solver uses.
+        schoolHours: minutesToSchoolHours(timeRangeMinutes(entry.startTime, entry.endTime)),
+      });
+      sessionsByRoom.set(entry.roomId, list);
+    }
+
+    // Every active room, not just the booked ones: an empty room is precisely what an FM looking
+    // for free capacity needs to see.
+    const rooms: RoomOccupancyRoom[] = (roomsResult.ok ? roomsResult.value : [])
+      .filter((room) => room.isActive)
+      .map((room) => ({
+        roomId: room.id,
+        name: room.name,
+        roomType: room.roomType,
+        capacity: room.capacity,
+        sessions: sessionsByRoom.get(room.id) ?? [],
+      }));
+
+    return {
+      ok: true,
+      value: {
+        version: versionResult.value,
+        studyProgramLabel,
+        // A version doesn't record whether it was generated with Saturday enabled, so the teaching
+        // week is read back from the entries: a schedule that actually uses Saturday is measured
+        // against a 6-day week, not a 5-day one that it would appear to over-fill.
+        weeklyCapacityHours: MAX_DAILY_SCHOOL_HOURS_PER_GROUP * teachingDaysOf(enriched),
+        rooms,
+      },
+    };
   }
 
   // ── Student groups ────────────────────────────────────────────────────────

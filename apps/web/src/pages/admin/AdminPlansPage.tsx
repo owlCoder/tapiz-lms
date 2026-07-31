@@ -1,13 +1,14 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge, Button, SidePanel, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { usePlanAdmin } from "../../features/plan/hooks/usePlanAdmin";
 import { FALLBACK_PLAN_CATALOG } from "../../features/plan/models/planConfig";
 import type { PlanDefinitionDto, UpdatePlanDefinitionPayload } from "@tapizlabs/sdk/contracts";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 const ALL_FEATURES = FALLBACK_PLAN_CATALOG.features;
 
@@ -27,31 +28,10 @@ function formatStorageBytes(bytes: number | null, unlimitedLabel: string): strin
   return `${Math.round(bytes / BYTES_PER_MB)} MB`;
 }
 
-const FEATURE_WIDTHS = ["w-12", "w-18", "w-14", "w-16", "w-12"] as const;
-
 function PlanTableSkeleton() {
   return (
     <div className="rounded-lg mt-4 border border-border bg-ink-200">
-      <div className="bg-ink-300 border-b border-border px-3 py-2 flex gap-6">
-        <Skeleton className="h-3 w-20" />
-        <Skeleton className="h-3 w-24" />
-        <Skeleton className="h-3 w-40" />
-        <Skeleton className="h-3 w-20" />
-        <Skeleton className="h-3 w-16" />
-      </div>
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="border-b border-border last:border-b-0 px-3 py-4 flex items-center gap-6">
-          <Skeleton className="h-4 w-20 shrink-0" />
-          <Skeleton className="h-4 w-16 shrink-0" />
-          <div className="flex flex-wrap gap-1 flex-1">
-            {FEATURE_WIDTHS.map((w, j) => (
-              <Skeleton key={j} className={`h-5 ${w}`} />
-            ))}
-          </div>
-          <Skeleton className="h-4 w-20 shrink-0" />
-          <Skeleton className="h-7 w-16 shrink-0 rounded" />
-        </div>
-      ))}
+      <PageLoadingState />
     </div>
   );
 }
@@ -110,7 +90,7 @@ export default function AdminPlansPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("plans.title")} />
+          <SectionHeader title={t("plans.title")} />
 
           {plans.isLoading ? (
             <PlanTableSkeleton />
@@ -162,7 +142,9 @@ export default function AdminPlansPage() {
                     </tr>
                   ))}
                   {(plans.data ?? []).length === 0 && (
-                    <tr><td colSpan={6} className="px-3 py-8 text-center text-xs text-txt-4">{t("plans.empty")}</td></tr>
+                    <tr><td colSpan={6} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("plans.empty")} />
+                  </td></tr>
                   )}
                 </tbody>
               </table>

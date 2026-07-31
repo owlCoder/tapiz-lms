@@ -236,9 +236,11 @@ docs/TimetableGenerateVersion200Response.md
 docs/TimetableGenerateVersion200ResponseOneOf.md
 docs/TimetableGenerateVersion200ResponseOneOf1.md
 docs/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner.md
+docs/TimetableGenerateVersion200ResponseOneOfUnscheduledInner.md
 docs/TimetableGenerateVersionRequest.md
 docs/TimetableGenerateVersionRequestRequirementsInner.md
 docs/TimetableGenerateVersionRequestWorkloadsInner.md
+docs/TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md
 docs/TimetableGetVersionHistory200ResponseInner.md
 docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md
 docs/TimetableListRoomAvailability200ResponseInner.md
@@ -514,9 +516,11 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200Resp
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOf.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOf1.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOfUnscheduledInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestRequirementsInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestWorkloadsInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGetVersionHistory200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TimetableListRoomAvailability200ResponseInner.kt
@@ -767,9 +771,11 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableCreateTeacherAvailabil
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOf1Test.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOfTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseOneOfUnscheduledInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersion200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestRequirementsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestWorkloadsInnerGroupSizesTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGenerateVersionRequestWorkloadsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TimetableGetVersionHistory200ResponseInnerTest.kt

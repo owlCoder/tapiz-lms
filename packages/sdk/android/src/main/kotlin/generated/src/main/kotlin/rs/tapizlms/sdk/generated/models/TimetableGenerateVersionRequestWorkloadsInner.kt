@@ -23,6 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.TimetableGenerateVersionRequestWorkloadsInnerGroupSizes
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -35,6 +36,9 @@ import kotlinx.serialization.Contextual
  * @param studentCount 
  * @param instructorIds 
  * @param studentGroupId 
+ * @param exerciseGroupIds 
+ * @param groupSizes 
+ * @param auditoryGroupsPerSession 
  */
 @Serializable
 
@@ -50,7 +54,16 @@ data class TimetableGenerateVersionRequestWorkloadsInner (
     val instructorIds: kotlin.collections.List<kotlin.Int> = arrayListOf(),
 
     @SerialName(value = "studentGroupId")
-    val studentGroupId: kotlin.Int? = null
+    val studentGroupId: kotlin.Int? = null,
+
+    @SerialName(value = "exerciseGroupIds")
+    val exerciseGroupIds: kotlin.collections.List<kotlin.Int>? = null,
+
+    @SerialName(value = "groupSizes")
+    val groupSizes: TimetableGenerateVersionRequestWorkloadsInnerGroupSizes? = null,
+
+    @SerialName(value = "auditoryGroupsPerSession")
+    val auditoryGroupsPerSession: kotlin.Int? = null
 
 ) {
 

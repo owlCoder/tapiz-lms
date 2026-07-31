@@ -17,15 +17,23 @@ export function validateSolverResult(
   assignments: SolverAssignment[],
   groupHierarchy: Map<number, number[]>,
   slots: SolverSlot[] = [],
+  /**
+   * Occurrences the solver deliberately left unscheduled (its slack variables). These are an
+   * expected outcome of a partial solve, not a solver bug, so they must not be reported as
+   * MISSING_ASSIGNMENT — the caller surfaces them to the FM as a shortfall list instead. Anything
+   * missing that is NOT in here is still a genuine validation failure.
+   */
+  unscheduled: string[] = [],
 ): ValidationFailure[] {
   const failures: ValidationFailure[] = [];
   const candidateById = new Map(candidates.map((c) => [c.id, c]));
   const activityByOccurrence = new Map(activities.map((a) => [a.occurrenceId, a]));
+  const intentionallyUnscheduled = new Set(unscheduled);
 
-  // Every activity assigned exactly once.
+  // Every activity assigned exactly once, unless it was deliberately left out.
   const assignedOccurrences = new Set(assignments.map((a) => a.occurrenceId));
   for (const activity of activities) {
-    if (!assignedOccurrences.has(activity.occurrenceId)) {
+    if (!assignedOccurrences.has(activity.occurrenceId) && !intentionallyUnscheduled.has(activity.occurrenceId)) {
       failures.push({ code: "MISSING_ASSIGNMENT", message: `Aktivnost ${activity.occurrenceId} nije raspoređena.` });
     }
   }
@@ -88,8 +96,12 @@ export function validateSolverResult(
       const activityB = activityByOccurrence.get(b.occurrenceId);
       if (!activityA || !activityB) continue;
 
-      for (const instructorId of activityA.instructorIds) {
-        if (activityB.instructorIds.includes(instructorId)) {
+      // Only instructors physically present can clash — a merged session's formally-named extras
+      // are recorded for reporting, not occupied (see SolverActivity.teachingInstructorIds).
+      const teachingA = activityA.teachingInstructorIds ?? activityA.instructorIds;
+      const teachingB = activityB.teachingInstructorIds ?? activityB.instructorIds;
+      for (const instructorId of teachingA) {
+        if (teachingB.includes(instructorId)) {
           failures.push({ code: "INSTRUCTOR_CONFLICT", message: `Nastavnik ${instructorId} dvostruko zauzet (${describe(a)} i ${describe(b)}).` });
         }
       }
@@ -97,13 +109,22 @@ export function validateSolverResult(
       // Two groups clash only when one contains the other (ancestor/descendant) — i.e. some student
       // sits in both sessions. Sibling groups appear in each other's `groupHierarchy` entries only
       // through a shared ancestor; they meet in parallel and must NOT be reported as a conflict.
+      // Co-seated peers are compared too: a session held for "7,8,9" must clash with anything
+      // scheduled for group 8, even though 8 is not activityA's own `studentGroupId`.
       if (activityA.studentGroupId != null && activityB.studentGroupId != null) {
-        const groupA = activityA.studentGroupId;
-        const groupB = activityB.studentGroupId;
-        const relatedToA = groupHierarchy.get(groupA) ?? [groupA];
-        const relatedToB = groupHierarchy.get(groupB) ?? [groupB];
-        if (groupA === groupB || relatedToA.includes(groupB) || relatedToB.includes(groupA)) {
-          failures.push({ code: "GROUP_CONFLICT", message: `Grupa ${groupA} i grupa ${groupB} se preklapaju (${describe(a)} i ${describe(b)}).` });
+        const seatedA = [activityA.studentGroupId, ...(activityA.coSeatedGroupIds ?? [])];
+        const seatedB = [activityB.studentGroupId, ...(activityB.coSeatedGroupIds ?? [])];
+        const clash = seatedA.flatMap((groupA) => {
+          const relatedToA = groupHierarchy.get(groupA) ?? [groupA];
+          return seatedB
+            .filter((groupB) => {
+              const relatedToB = groupHierarchy.get(groupB) ?? [groupB];
+              return groupA === groupB || relatedToA.includes(groupB) || relatedToB.includes(groupA);
+            })
+            .map((groupB) => [groupA, groupB] as const);
+        })[0];
+        if (clash) {
+          failures.push({ code: "GROUP_CONFLICT", message: `Grupa ${clash[0]} i grupa ${clash[1]} se preklapaju (${describe(a)} i ${describe(b)}).` });
         }
       }
     }

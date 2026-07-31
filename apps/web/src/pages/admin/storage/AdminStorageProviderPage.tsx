@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { DataTable, Progress, Button, Server, Edit, Skeleton, type Column } from "@tapizlabs/ui";
+import { DataTable, Progress, Button, Server, Edit, type Column } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import { useStorageProviderUsage, StorageProviderLimitPanel, formatBytes } from "../../../features/storage-admin";
 import type { StorageProviderScopeBreakdownEntry } from "../../../features/storage-admin";
@@ -49,16 +50,10 @@ export default function AdminStorageProviderPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("provider.overviewSection")} />
+          <SectionHeader title={t("provider.overviewSection")} />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
             {usage.isLoading ? (
-              [0, 1, 2].map((i) => (
-                <div key={i} className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
-                  <Skeleton className="h-3 w-24" />
-                  <Skeleton className="h-2 w-full" />
-                  <Skeleton className="h-3 w-32" />
-                </div>
-              ))
+              <PageLoadingState className="sm:col-span-3" />
             ) : (
               <>
                 <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
@@ -92,7 +87,7 @@ export default function AdminStorageProviderPage() {
         </section>
 
         <section>
-          <SectionHeader num="02" title={t("provider.breakdownSection")} />
+          <SectionHeader title={t("provider.breakdownSection")} />
           <div className="mt-4">
             <DataTable
               data={data?.breakdown ?? []}

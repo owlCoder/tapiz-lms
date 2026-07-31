@@ -4,7 +4,9 @@
     "subtitle": "Gérer l'emploi du temps hebdomadaire par filière",
     "info": "Créez une version de l'emploi du temps, modifiez les créneaux et publiez-la aux enseignants.",
     "tabEntries": "Créneaux",
-    "selectVersionFirst": "Sélectionnez une version de l'emploi du temps ci-dessus pour voir ou modifier ses créneaux."
+    "selectVersionFirst": "Sélectionnez une version de l'emploi du temps ci-dessus pour voir ou modifier ses créneaux.",
+    "viewGrid": "Vue hebdomadaire",
+    "viewTable": "Liste"
   },
   "form": {
     "cancel": "Annuler",
@@ -67,6 +69,7 @@
     "empty": "Aucune version d'emploi du temps. Générez une première proposition et ajustez-la si besoin.",
     "semesterYear": "Semestre {{semester}} · {{year}}",
     "exportPdf": "Exporter en PDF",
+    "exportRoomOccupancy": "Occupation des salles",
     "exportError": "Erreur lors de l'export du PDF",
     "publish": "Publier",
     "publishTitle": "Publier la version de l'emploi du temps",
@@ -113,7 +116,21 @@
     "basedOnUnnamed": "Version {{id}}",
     "basedOnHint": "Les créneaux épinglés de la version choisie restent en place. Tout le reste est replanifié.",
     "successWithDroppedLocks_one": "Emploi du temps généré, mais 1 créneau épinglé n'a pas pu être conservé et a pu être déplacé",
-    "successWithDroppedLocks_other": "Emploi du temps généré, mais {{count}} créneaux épinglés n'ont pas pu être conservés et ont pu être déplacés"
+    "successWithDroppedLocks_other": "Emploi du temps généré, mais {{count}} créneaux épinglés n'ont pas pu être conservés et ont pu être déplacés",
+    "partialTitle": "Emploi du temps généré, mais incomplet",
+    "partialSubtitle_one": "1 séance n'a pas pu être placée. Le brouillon a été enregistré sans elle.",
+    "partialSubtitle_other": "{{count}} séances n'ont pas pu être placées. Le brouillon a été enregistré sans elles.",
+    "partialHintRooms": "Ajoutez des salles du type requis ou activez celles qui existent",
+    "partialHintSaturday": "Autorisez le samedi comme jour de cours",
+    "partialHintLoad": "Réduisez le volume horaire hebdomadaire ou le nombre de groupes",
+    "partialContinue": "Ouvrir quand même l'emploi du temps",
+    "groupLabel": "Groupe {{label}}",
+    "unknownSubject": "Matière inconnue",
+    "cohortLabel": "Promotion",
+    "cohortNone": "Ne pas affecter de groupes",
+    "cohortHint": "Les cours magistraux sont pour toute la promotion, les TD sont répartis par groupe.",
+    "cohortHintSplit_one": "Cours pour toute la promotion, TD répartis sur 1 groupe.",
+    "cohortHintSplit_other": "Cours pour toute la promotion, TD répartis sur {{count}} groupes."
   },
   "entryForm": {
     "createTitle": "Nouveau créneau",
@@ -207,5 +224,14 @@
     "addWindow": "Ajouter une période",
     "empty": "Aucune période définie. Ajoutez une période où un enseignant ou une salle est indisponible.",
     "saveError": "Erreur lors de l'enregistrement de la période de disponibilité"
+  },
+  "conflicts": {
+    "title_one": "1 conflit dans cet emploi du temps",
+    "title_other": "{{count}} conflits dans cet emploi du temps",
+    "room": "La salle {{name}} est réservée deux fois au même moment",
+    "instructor": "{{name}} est programmé à deux endroits en même temps",
+    "group": "Le groupe {{id}} a deux séances au même moment",
+    "hint": "Corrigez ces points avant de publier l'emploi du temps.",
+    "badge": "Conflit"
   }
 }

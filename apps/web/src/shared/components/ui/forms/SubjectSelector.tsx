@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects";
 import { usePlan } from "../../../../features/plan";
 import { Subject } from "../../../../shared/models/Subject";
-import { Skeleton } from "../skeleton/Skeleton";
 import { SubjectPicker } from "../../shared/SubjectPicker";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
@@ -34,7 +34,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     }
   }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (isLoading) return <Skeleton className={`h-9 w-48 max-w-full ${className}`} />;
+  if (isLoading) return <PageLoadingState size="compact" className={className} />;
 
   if (subjects.length === 0) {
     return (

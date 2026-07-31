@@ -100,6 +100,14 @@ export const generateVersionResultSchema = z.discriminatedUnion("status", [
     version: timetableVersionSchema,
     // Locks carried from `basedOnVersionId` that could not be re-imposed; > 0 means the FM lost pins.
     unappliedLockCount: z.number().int(),
+    // Sessions that did not fit. Non-empty means the draft is PARTIAL — every placed entry is valid,
+    // but these were left out, so the UI must not present the result as a complete schedule.
+    unscheduled: z.array(z.object({
+      occurrenceKey: z.string(),
+      subjectId: z.number().int(),
+      sessionType: z.enum(["lecture", "exercise_computer", "exercise_auditory", "other"]),
+      groupLabel: z.string(),
+    })),
   }),
   z.object({ status: z.literal("infeasible"), diagnostics: z.array(solverDiagnosticSchema) }),
 ]);

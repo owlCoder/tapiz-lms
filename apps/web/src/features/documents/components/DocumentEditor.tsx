@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ConfirmDialog, Download, Info, Pdf, RefreshCw, Save, Skeleton, SidePanel } from "@tapizlabs/ui";
+import { ChevronLeft, ConfirmDialog, Download, Info, Pdf, RefreshCw, Save, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
@@ -422,27 +423,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-ink-300/65">
-        {/* toolbar strip */}
-        <div className="flex items-center gap-2.5 border-b border-border/45 px-4 py-3">
-          <Skeleton className="h-5 w-5 rounded-md" />
-          <Skeleton className="h-3 w-40" />
-          <Skeleton className="ml-auto h-6 w-24 rounded-md" />
-        </div>
-        {/* document page */}
-        <div className="flex flex-1 justify-center overflow-hidden bg-ink-400/25 p-6">
-          <div className="w-full max-w-190 rounded-xl border border-border/50 bg-ink-200 p-10 shadow-lg">
-            <Skeleton className="mb-6 h-6 w-2/3" />
-            <Skeleton className="mb-3 h-3 w-full" />
-            <Skeleton className="mb-3 h-3 w-11/12" />
-            <Skeleton className="mb-3 h-3 w-full" />
-            <Skeleton className="mb-6 h-3 w-4/5" />
-            <Skeleton className="mb-3 h-3 w-full" />
-            <Skeleton className="mb-3 h-3 w-10/12" />
-            <Skeleton className="mb-3 h-3 w-full" />
-            <Skeleton className="h-3 w-1/2" />
-          </div>
-        </div>
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden bg-ink-300/65">
+        <PageLoadingState />
       </div>
     );
   }

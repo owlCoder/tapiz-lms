@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { quizService } from "@tapizlabs/sdk/knowledge";
-import { Skeleton } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
 import { MathText } from "../../shared/MathText";
 
@@ -38,11 +38,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
       </div>
 
       {isLoading && (
-        <div className="animate-pulse space-y-2 p-4">
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-10 w-full" />
-          ))}
-        </div>
+        <PageLoadingState />
       )}
 
       {data && (!data.answers || data.answers.length === 0) && (

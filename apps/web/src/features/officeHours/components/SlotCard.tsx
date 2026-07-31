@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { SlotDto } from "@tapizlabs/sdk/office-hours";
 import { useSlotBookings } from "../hooks/useOfficeHours";
-import { ActionMenu, Button, SidePanel, Skeleton } from "@tapizlabs/ui";
+import { ActionMenu, Button, SidePanel } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
 import * as Icon from "@tapizlabs/ui";
@@ -189,14 +190,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
         >
           <div className="space-y-3">
             {loadingBookings ? (
-              <div className="space-y-2">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5 space-y-2">
-                    <Skeleton className="h-4 w-32" />
-                    <Skeleton className="h-3 w-48" />
-                  </div>
-                ))}
-              </div>
+              <PageLoadingState />
             ) : confirmedBookings.length === 0 ? (
               <p className="text-sm text-txt-4">{t("officeHours.noAttendees")}</p>
             ) : (

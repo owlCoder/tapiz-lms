@@ -3,6 +3,7 @@ import type { DragEvent, ReactNode } from "react";
 import { FinderBreadcrumb } from "./FinderBreadcrumb";
 import { FinderEntryRow } from "./FinderEntryRow";
 import type { FinderEntry, FinderLevel, FinderLocation } from "./finderTypes";
+import { PageLoadingState } from "../ui/skeleton/PageLoadingState";
 
 interface Props {
   /** Roots of the browser: one per subject. Selecting one descends into it. */
@@ -209,14 +210,7 @@ export function FinderBrowser({
         onDrop={location ? handleDropOn(location.folderId) : undefined}
       >
         {isLoading && entries.length === 0 ? (
-          <div className="flex flex-col gap-1.5 px-2 py-2">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className="flex items-center gap-2 py-1.5">
-                <span className="h-4 w-4 animate-pulse rounded bg-ink-100" />
-                <span className={`h-3 animate-pulse rounded bg-ink-100 ${index % 2 ? "w-3/5" : "w-4/5"}`} />
-              </div>
-            ))}
-          </div>
+          <PageLoadingState size="compact" />
         ) : entries.length === 0 ? (
           /*
            * One empty presentation at every level. An empty folder used to collapse to a bare line

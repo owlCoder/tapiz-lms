@@ -1,8 +1,9 @@
 import { useMemo } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useSubjectSlots, useMyBookings, useBookSlot, useCancelBooking } from "../hooks/useOfficeHours";
 import { SlotCard } from "./SlotCard";
-import { EmptyState, Skeleton } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface StudentOfficeHoursPanelProps {
@@ -20,9 +21,7 @@ export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelPr
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-        {[0, 1, 2, 3].map((index) => <Skeleton key={index} className="h-32 w-full rounded-2xl" />)}
-      </div>
+      <PageLoadingState />
     );
   }
 

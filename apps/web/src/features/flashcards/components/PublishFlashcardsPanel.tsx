@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { bankService } from "@tapizlabs/sdk/knowledge";
@@ -12,13 +13,13 @@ import {
   Input,
   Layers,
   Pagination,
-  Skeleton,
   SidePanel,
   X,
 } from "@tapizlabs/ui";
 import { MAX_PUBLISHED_FLASHCARD_QUESTIONS } from "@tapizlabs/sdk/flashcards";
 import { usePublishFromBank } from "../hooks/usePublishedFlashcards";
 import { useApiError } from "../../../shared/hooks/useApiError";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface PublishFlashcardsPanelProps {
   isOpen: boolean;
@@ -154,15 +155,9 @@ export function PublishFlashcardsPanel({
         )}
 
         {isLoading ? (
-          <div className="space-y-2">
-            {[0, 1, 2].map((index) => (
-              <Skeleton key={index} className="h-16 rounded-xl" />
-            ))}
-          </div>
+          <PageLoadingState />
         ) : questions.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border-hi py-10 text-center">
-            <p className="text-sm text-txt-3">{t("publish.noQuestions")}</p>
-          </div>
+          <TableEmptyState size="compact" message={t("publish.noQuestions")} />
         ) : (
           <>
             <div className="space-y-2">

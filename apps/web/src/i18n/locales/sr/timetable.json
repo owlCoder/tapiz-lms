@@ -4,7 +4,9 @@
     "subtitle": "Upravljanje sedmičnim rasporedom časova po studijskim programima",
     "info": "Kreirajte verziju rasporeda, uredite termine i objavite je asistentima.",
     "tabEntries": "Termini",
-    "selectVersionFirst": "Izaberite verziju rasporeda iznad da biste videli ili izmenili termine."
+    "selectVersionFirst": "Izaberite verziju rasporeda iznad da biste videli ili izmenili termine.",
+    "viewGrid": "Nedeljni prikaz",
+    "viewTable": "Lista"
   },
   "form": {
     "cancel": "Otkaži",
@@ -67,6 +69,7 @@
     "empty": "Još nema nijedne verzije rasporeda. Generišite prvi predlog i doradite ga po potrebi.",
     "semesterYear": "Semestar {{semester}} · {{year}}",
     "exportPdf": "Izvezi PDF",
+    "exportRoomOccupancy": "Zauzeće učionica",
     "exportError": "Greška pri izvozu PDF-a",
     "publish": "Objavi",
     "publishTitle": "Objavi verziju rasporeda",
@@ -114,7 +117,23 @@
     "basedOnHint": "Zakačeni termini izabrane verzije ostaju na svom mestu. Sve ostalo se raspoređuje ponovo.",
     "successWithDroppedLocks_one": "Raspored je generisan, ali 1 zakačen termin nije mogao da se zadrži i možda je pomeren",
     "successWithDroppedLocks_few": "Raspored je generisan, ali {{count}} zakačena termina nisu mogla da se zadrže i možda su pomerena",
-    "successWithDroppedLocks_other": "Raspored je generisan, ali {{count}} zakačenih termina nije moglo da se zadrži i možda su pomereni"
+    "successWithDroppedLocks_other": "Raspored je generisan, ali {{count}} zakačenih termina nije moglo da se zadrži i možda su pomereni",
+    "partialTitle": "Raspored je napravljen, ali nije potpun",
+    "partialSubtitle_one": "1 termin nije mogao da se rasporedi. Nacrt je sačuvan bez njega.",
+    "partialSubtitle_few": "{{count}} termina nije moglo da se rasporedi. Nacrt je sačuvan bez njih.",
+    "partialSubtitle_other": "{{count}} termina nije moglo da se rasporedi. Nacrt je sačuvan bez njih.",
+    "partialHintRooms": "Dodajte prostorije odgovarajućeg tipa ili aktivirajte postojeće",
+    "partialHintSaturday": "Dozvolite subotu kao nastavni dan",
+    "partialHintLoad": "Smanjite fond časova ili broj grupa",
+    "partialContinue": "Ipak otvori raspored",
+    "groupLabel": "Grupa {{label}}",
+    "unknownSubject": "Nepoznat predmet",
+    "cohortLabel": "Grupa studenata",
+    "cohortNone": "Bez dodele grupa",
+    "cohortHint": "Predavanja se drže za celu godinu, a vežbe se dele po grupama.",
+    "cohortHintSplit_one": "Predavanja za celu godinu, vežbe podeljene na 1 grupu.",
+    "cohortHintSplit_few": "Predavanja za celu godinu, vežbe podeljene na {{count}} grupe.",
+    "cohortHintSplit_other": "Predavanja za celu godinu, vežbe podeljene na {{count}} grupa."
   },
   "entryForm": {
     "createTitle": "Novi termin",
@@ -208,5 +227,15 @@
     "addWindow": "Dodaj period",
     "empty": "Nema podešenih perioda. Dodajte period kada nastavnik ili prostorija nije dostupna.",
     "saveError": "Greška pri čuvanju perioda dostupnosti"
+  },
+  "conflicts": {
+    "title_one": "1 konflikt u ovom rasporedu",
+    "title_few": "{{count}} konflikta u ovom rasporedu",
+    "title_other": "{{count}} konflikata u ovom rasporedu",
+    "room": "Sala {{name}} je dvostruko zauzeta u isto vreme",
+    "instructor": "{{name}} je zakazan na dva mesta u isto vreme",
+    "group": "Grupa {{id}} ima dva termina u isto vreme",
+    "hint": "Ispravite ovo pre objavljivanja rasporeda.",
+    "badge": "Konflikt"
   }
 }

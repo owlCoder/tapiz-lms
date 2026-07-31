@@ -18,7 +18,6 @@ import {
   QrCode,
   RefreshCw,
   Select,
-  Skeleton,
   Surface,
   Users,
 } from "@tapizlabs/ui";
@@ -28,6 +27,7 @@ import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 import { useMySubjects } from "../../../features/subjects";
 import { useApiError } from "../../../shared/hooks/useApiError";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 const QR_SETUP_STEP_ICONS = [BookOpen, Hash, QrCode] as const;
 const QR_EMPTY_STEP_ICONS = [RefreshCw, Users, CheckCircle] as const;
@@ -111,20 +111,7 @@ export default function QRPage() {
 
         {loadingSubjects ? (
           <Surface radius="xl" padding="none" className="overflow-hidden">
-            <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
-              <div className="space-y-6 p-6 lg:p-7">
-                <div className="flex items-center gap-3">
-                  <Skeleton className="size-12 rounded-2xl" />
-                  <div className="space-y-2"><Skeleton className="h-4 w-36" /><Skeleton className="h-3 w-56" /></div>
-                </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {[0, 1, 2, 3].map((index) => <Skeleton key={index} className="h-10 w-full rounded-xl" />)}
-                </div>
-              </div>
-              <div className="space-y-3 border-t border-border/55 bg-ink-200/55 p-5 lg:border-l lg:border-t-0">
-                {[0, 1, 2].map((index) => <Skeleton key={index} className="h-14 w-full rounded-xl" />)}
-              </div>
-            </div>
+            <PageLoadingState />
           </Surface>
         ) : subjects.length === 0 ? (
           <EmptyState size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
@@ -222,17 +209,7 @@ export default function QRPage() {
         )}
 
         {effectiveSubjectId && loadingActive && (
-          <div className="space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
-            <Skeleton className="h-3 w-36" />
-            <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
-              {[0, 1].map(i => (
-                <Surface key={i} radius="xl" padding="lg" className="flex flex-col items-center gap-4">
-                  <Skeleton className="h-48 w-48 rounded-xl" />
-                  <Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-24" />
-                </Surface>
-              ))}
-            </div>
-          </div>
+          <PageLoadingState />
         )}
 
         {!loadingActive && sortedActiveQRs.length > 0 && (

@@ -46,7 +46,7 @@ export default function AdminBillingPage() {
 
         {/* Lista */}
         <section>
-          <SectionHeader num="01" title={t("billing.listSection")} />
+          <SectionHeader title={t("billing.listSection")} />
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput value={search} onChange={setSearch} placeholder={t("billing.searchPlaceholder")} width={380} />
           </div>

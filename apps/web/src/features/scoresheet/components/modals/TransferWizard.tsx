@@ -7,10 +7,10 @@ import { subjectService } from "../../../../features/subjects";
 import { mapWithConcurrency } from "../../../../utils/concurrency";
 import { ArrowRight, Check, Repeat, Select, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Badge } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface SheetOption {
   sheet: SheetSummary;
@@ -320,7 +320,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           <div>
             <label className="block text-xs font-medium text-txt-2 mb-1.5">{t("transfer.sourceLabel")}</label>
             {loadingAll ? (
-              <Skeleton className="h-9 w-full rounded-lg" />
+              <PageLoadingState size="compact" />
             ) : (
               <Select
                 className="input-field"
@@ -337,17 +337,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             )}
           </div>
 
-          {loadingSrc && (
-            <div className="space-y-2 py-2">
-              {[0, 1, 2].map(i => (
-                <div key={i} className="flex items-center gap-3">
-                  <Skeleton className="h-8 flex-1 rounded-lg" />
-                  <Skeleton className="h-4 w-6" />
-                  <Skeleton className="h-8 flex-1 rounded-lg" />
-                </div>
-              ))}
-            </div>
-          )}
+          {loadingSrc && <PageLoadingState size="compact" />}
 
           {sourceSheet && !loadingSrc && (
             <div>

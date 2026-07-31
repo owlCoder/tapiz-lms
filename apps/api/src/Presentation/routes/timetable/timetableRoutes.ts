@@ -22,6 +22,7 @@ import {
   generateVersionContract,
   getVersionHistoryContract,
   getVersionPdfContract,
+  getRoomOccupancyPdfContract,
   listEntriesContract,
   listPendingChangeRequestsContract,
   listRoomAvailabilityContract,
@@ -102,6 +103,27 @@ export function createTimetableRouter(service: ITimetableService, pdfClient: Tim
         c.header("Content-Disposition", `attachment; filename="raspored-${params.versionId}.pdf"`);
         c.header("Cache-Control", "private, no-store");
         return respond(c, getVersionPdfContract, 200, pdfBytes as unknown as BodyInit);
+      } catch {
+        return sendError(c, structuredError(MessageCode.TIMETABLE_PDF_RENDER_FAILED), 500);
+      }
+    },
+
+    timetableGetRoomOccupancyPdf: async (c, { params }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const reportResult = await service.buildRoomOccupancy(user.facultyId, params.versionId);
+      if (!reportResult.ok) return sendError(c, reportResult.error, reportResult.statusCode);
+
+      try {
+        const pdfBytes = await pdfClient.renderRoomOccupancy(reportResult.value.rooms, {
+          studyProgramLabel: reportResult.value.studyProgramLabel,
+          semester: reportResult.value.version.semester,
+          academicYear: reportResult.value.version.academicYear,
+          weeklyCapacityHours: reportResult.value.weeklyCapacityHours,
+        });
+        c.header("Content-Disposition", `attachment; filename="zauzece-ucionica-${params.versionId}.pdf"`);
+        c.header("Cache-Control", "private, no-store");
+        return respond(c, getRoomOccupancyPdfContract, 200, pdfBytes as unknown as BodyInit);
       } catch {
         return sendError(c, structuredError(MessageCode.TIMETABLE_PDF_RENDER_FAILED), 500);
       }

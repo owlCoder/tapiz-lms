@@ -1,5 +1,5 @@
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button, InfoBanner, Select } from "@tapizlabs/ui";
@@ -14,7 +14,8 @@ import { adminInputClass as iS, Field } from "../../../features/admin";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
 
 export default function MyTimetablePage() {
-  const { t } = useTranslation("timetable");
+  // Lazy-loaded namespace: a bare `useTranslation` renders raw keys ("myTimetable.title").
+  const { t } = useNamespace("timetable");
   const { user } = useAuth();
   const { showToast } = useToast();
   const facultyId = user?.facultyId ?? 0;

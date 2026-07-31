@@ -27,7 +27,7 @@ export function ExamDrawView({ subjectId }: ExamDrawViewProps) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <SectionHeader num="01" title={t("examDraw.sections.basicDraw")} />
+        <SectionHeader title={t("examDraw.sections.basicDraw")} />
         <ExamDrawControls
           t={t}
           banks={manager.banks}
@@ -44,7 +44,7 @@ export function ExamDrawView({ subjectId }: ExamDrawViewProps) {
       </div>
 
       <div>
-        <SectionHeader num="02" title={t("examDraw.sections.byTags")} />
+        <SectionHeader title={t("examDraw.sections.byTags")} />
         <TagDistributionPanel
           t={t}
           bankTags={manager.bankTags}
@@ -60,7 +60,7 @@ export function ExamDrawView({ subjectId }: ExamDrawViewProps) {
 
       {manager.drawn && (
         <div>
-          <SectionHeader num="03" title={t("examDraw.sections.drawn")} />
+          <SectionHeader title={t("examDraw.sections.drawn")} />
           <DrawnQuestionsList t={t} drawn={manager.drawn} />
         </div>
       )}

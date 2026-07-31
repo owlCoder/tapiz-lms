@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { BookOpen, Button, Eye, Layers, RotateCcw, Skeleton, WarningTriangle, X } from "@tapizlabs/ui";
+import { BookOpen, Button, Eye, Layers, RotateCcw, WarningTriangle, X } from "@tapizlabs/ui";
 import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";
 import { usePublicFlashcardSet } from "../../features/flashcards/hooks/useFlashcards";
 import { useStudySession } from "../../features/flashcards/hooks/useStudySession";
 import { FlashcardFlipCard } from "../../features/flashcards/components/FlashcardFlipCard";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 const PUBLIC_STEP_ICONS = [Eye, RotateCcw, BookOpen] as const;
 
@@ -20,9 +21,7 @@ export default function PublicFlashcardSetPage() {
   return (
     <PublicPageShell>
       <main className="mx-auto max-w-4xl px-6 py-10">
-        {isLoading && (
-          <Skeleton className="h-96 rounded-2xl" />
-        )}
+        {isLoading && <PageLoadingState />}
 
         {isError && (
           <ThemedSplitEmptyState

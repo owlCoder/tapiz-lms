@@ -9,6 +9,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { AssistantTableRow, type AssistantRow } from "../../features/admin";
 import { AssistantSkeletonRows } from "../../features/admin";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 interface PageResult { data: AssistantRow[]; total: number; page: number; totalPages: number; }
 
@@ -81,7 +82,7 @@ export default function AdminAssistantsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("assistants.section")} />
+          <SectionHeader title={t("assistants.section")} />
           <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -93,7 +94,9 @@ export default function AdminAssistantsPage() {
               </thead>
               <tbody>
                 {isLoading ? <AssistantSkeletonRows /> : assistants.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">{t("assistants.empty")}</td></tr>
+                  <tr><td colSpan={5} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("assistants.empty")} />
+                  </td></tr>
                 ) : assistants.map((a) => (
                   <AssistantTableRow
                     key={a.id} a={a}

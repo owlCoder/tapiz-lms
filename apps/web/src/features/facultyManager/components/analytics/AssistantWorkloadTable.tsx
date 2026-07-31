@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Surface } from "@tapizlabs/ui";
 import { useAssistantWorkload } from "../../hooks/useFacultyAnalytics";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 /**
  * How far from the median a row must sit before it is called out. 0.5 means "at least 50% above or
@@ -35,7 +36,7 @@ export function AssistantWorkloadTable() {
   }, [data]);
 
   if (isLoading) {
-    return <div className="text-sm text-txt-3">{t("fm.kpiDashboard.loading")}</div>;
+    return <PageLoadingState />;
   }
   if (data.length === 0) return null;
 

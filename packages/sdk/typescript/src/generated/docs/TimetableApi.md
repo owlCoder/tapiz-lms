@@ -16,6 +16,7 @@ All URIs are relative to */api*
 |[**timetableDeleteTeacherAvailability**](#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} | |
 |[**timetableDeleteVersion**](#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | |
 |[**timetableGenerateVersion**](#timetablegenerateversion) | **POST** /timetable/versions/generate | |
+|[**timetableGetRoomOccupancyPdf**](#timetablegetroomoccupancypdf) | **GET** /timetable/versions/{versionId}/room-occupancy/pdf | |
 |[**timetableGetVersionHistory**](#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | |
 |[**timetableGetVersionPdf**](#timetablegetversionpdf) | **GET** /timetable/versions/{versionId}/pdf | |
 |[**timetableListEntries**](#timetablelistentries) | **GET** /timetable/versions/{versionId}/entries | |
@@ -718,6 +719,60 @@ const { status, data } = await apiInstance.timetableGenerateVersion(
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableGetRoomOccupancyPdf**
+> File timetableGetRoomOccupancyPdf()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let versionId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableGetRoomOccupancyPdf(
+    versionId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **versionId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/pdf, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

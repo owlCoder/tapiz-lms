@@ -3,6 +3,8 @@ import { Button, Check, Clock, Edit, Eye, FileText } from "@tapizlabs/ui";
 import type { StudentFormSummary } from "@tapizlabs/sdk/contracts";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { formatPublicFormDateTime } from "../public-form/utils";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 const PAGE_SIZE = 6;
 
@@ -33,22 +35,13 @@ export function StudentFormsList({
 
   if (isLoading) {
     return (
-      <div className="space-y-3">
-        {[0, 1, 2].map((index) => (
-          <div key={index} className="h-24 animate-pulse rounded-2xl border border-border/60 bg-ink-200 shadow-sm" />
-        ))}
-      </div>
+      <PageLoadingState />
     );
   }
 
   if (forms.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border/70 bg-ink-100/50 px-6 py-12 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-300/8 text-primary-300">
-          <FileText size={20} />
-        </span>
-        <p className="text-sm text-txt-3">{emptyLabel}</p>
-      </div>
+      <TableEmptyState message={emptyLabel} />
     );
   }
 

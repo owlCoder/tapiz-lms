@@ -1,21 +1,15 @@
-import { Skeleton } from "../Skeleton";
-import type { VersionListSkeletonProps } from "./types";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../PageLoadingState";
 
-export function SkeletonVersionList({ rows = 3 }: VersionListSkeletonProps) {
-  return (
-    <div className="space-y-2">
-      {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="flex items-center justify-between px-4 py-3 rounded-xl bg-ink-100">
-          <div className="space-y-1.5">
-            <Skeleton className="h-3.5 w-40" />
-            <Skeleton className="h-3 w-24" />
-          </div>
-          <div className="flex gap-2">
-            <Skeleton className="h-7 w-14 rounded-lg" />
-            <Skeleton className="h-7 w-14 rounded-lg" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+/**
+ * `count`/`rows` are still accepted and ignored: the loading state no longer
+ * mirrors content shape, so there is nothing for them to size. Keeping them in
+ * the signature avoids touching every call site for a value that does nothing.
+ */
+export function SkeletonVersionList() {
+  return <PageLoadingState />;
 }

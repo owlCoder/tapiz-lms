@@ -93,8 +93,24 @@ export type GenerateVersionResult =
        * missing slots the faculty manager had pinned, so a plain success message would be wrong.
        */
       unappliedLockCount: number;
+      /**
+       * Sessions the solver could not fit and deliberately left out. The draft still exists and
+       * every placed entry satisfies all hard constraints, but a non-empty list means the schedule
+       * is PARTIAL — the UI must surface the shortfall rather than report a clean success.
+       */
+      unscheduled: UnscheduledSession[];
     }
   | { status: "infeasible"; diagnostics: SolverDiagnostic[] };
+
+/** One session that did not fit into the generated schedule. */
+export interface UnscheduledSession {
+  /** Solver occurrence key — matches `timetableEntries.occurrenceKey` for placed sessions. */
+  occurrenceKey: string;
+  subjectId: number;
+  sessionType: TimetableSessionType;
+  /** Group index for split exercise groups; empty for whole-year (SVI) sessions. */
+  groupLabel: string;
+}
 
 export interface TimetableChangeRequestDto {
   id: number;
@@ -145,7 +161,14 @@ export interface GenerateWorkloadInput {
   subjectId: number;
   studentCount: number;
   instructorIds?: number[];
+  /** The cohort that attends lectures together ("SVI") — typically a year/semester parent group. */
   studentGroupId?: number;
+  /**
+   * Child groups the cohort splits into for exercises. Each exercise cohort is bound to one of
+   * these, so a student's week counts their own exercises rather than every parallel group's. Omit
+   * to bind exercises to `studentGroupId` too.
+   */
+  exerciseGroupIds?: number[];
 }
 
 export interface GenerateVersionInput {
@@ -268,6 +291,14 @@ export const timetableService = {
     const response = await apiClient.get(`/timetable/versions/${versionId}/pdf`, { responseType: "blob" });
     const blob = response.data as Blob;
     await downloads.downloadBlob(blob, `raspored-${label ?? versionId}.pdf`);
+  },
+
+  /** Downloads the version's weekly per-room occupancy report as a PDF. */
+  async downloadRoomOccupancyPdf(versionId: number, label?: string): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.get(`/timetable/versions/${versionId}/room-occupancy/pdf`, { responseType: "blob" });
+    const blob = response.data as Blob;
+    await downloads.downloadBlob(blob, `zauzece-ucionica-${label ?? versionId}.pdf`);
   },
 
   // ── Entries (faculty manager CRUD within a version) ─────────────────────

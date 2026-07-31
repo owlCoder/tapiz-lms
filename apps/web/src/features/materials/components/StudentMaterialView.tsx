@@ -10,7 +10,7 @@ import { DownloadArchiveButton } from "./DownloadArchiveButton";
 export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
   const manager = useStudentMaterialViewManager({ subjectId });
 
-  if (manager.isInitialLoading) return <SkeletonMaterialList count={4} />;
+  if (manager.isInitialLoading) return <SkeletonMaterialList />;
   if (manager.isEmpty) return <StudentMaterialsEmptyState />;
 
   return (

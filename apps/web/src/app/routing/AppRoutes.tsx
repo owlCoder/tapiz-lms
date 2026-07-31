@@ -4,7 +4,6 @@ import { HomeRedirect } from "./HomeRedirect";
 import { ProtectedPageRoute } from "./ProtectedPageRoute";
 import { ProtectedLayoutRoute } from "./ProtectedLayoutRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
-import { MyTimetableUnavailablePage, TimetableUnavailablePage } from "./DisabledFeatureRoute";
 import {
   AbsencesReportPage,
   AdminAssistantsPage,
@@ -36,10 +35,12 @@ import {
   FMDashboardPage,
   FMStudentsPage,
   FMStudyProgramsPage,
+  FMTimetablePage,
   ForbiddenPage,
   ServerErrorPage,
   ForgotPasswordPage,
   FormsPage,
+  MyTimetablePage,
   GradesPage,
   TranscriptPage,
   FlashcardsPage,
@@ -189,7 +190,7 @@ export function AppRoutes() {
         <Route path="slides" element={<SlidesPage />} />
         <Route path="office-hours" element={<OfficeHoursPage />} />
         <Route path="resource-booking" element={<ResourceBookingPage />} />
-        <Route path="my-timetable" element={<MyTimetableUnavailablePage />} />
+        <Route path="my-timetable" element={<MyTimetablePage />} />
         <Route path="exams" element={<ExamsPage />} />
         <Route path="teams" element={<TeamsPage />} />
         <Route path="syllabus" element={<SyllabusPage />} />
@@ -231,7 +232,7 @@ export function AppRoutes() {
         <Route path="study-programs" element={<FMStudyProgramsPage />} />
         <Route path="resources" element={<FMResourcesPage />} />
         <Route path="resource-booking" element={<ResourceBookingPage />} />
-        <Route path="timetable" element={<TimetableUnavailablePage />} />
+        <Route path="timetable" element={<FMTimetablePage />} />
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />
         <Route path="api-keys" element={<AdminApiKeysPage />} />

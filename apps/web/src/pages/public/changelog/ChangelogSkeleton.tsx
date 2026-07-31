@@ -1,9 +1,10 @@
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+
 export function ChangelogSkeleton() {
-  return (
-    <div className="lp-changelog-skeleton">
-      {[1, 2, 3].map((item) => (
-        <div key={item} className="lp-changelog-skeleton-card" />
-      ))}
-    </div>
-  );
+  return <PageLoadingState />;
 }

@@ -8,12 +8,13 @@ import {
   Laptop,
   Plus,
   RefreshCw,
-  Skeleton,
   Smartphone,
   Trash,
   WarningTriangle,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 import { usePasskeys } from "../hooks/usePasskeys";
 import { PasskeySetupWizard } from "./PasskeySetupWizard";
 
@@ -111,18 +112,10 @@ export function PasskeysSection() {
         </div>
       ) : null}
 
-      {!loadError && loading ? (
-        <div className="space-y-2" aria-busy="true">
-          <Skeleton className="h-16 w-full rounded-xl" />
-          <Skeleton className="h-16 w-full rounded-xl" />
-        </div>
-      ) : null}
+      {!loadError && loading ? <PageLoadingState size="compact" /> : null}
 
       {!loadError && !loading && passkeys.length === 0 ? (
-        <div className="flex min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-border-hi bg-ink-000/35 px-6 py-8 text-center">
-          <Key size={22} className="mb-3 text-primary-300" />
-          <p className="max-w-md text-sm leading-relaxed text-txt-2">{t("passkeys.descEmpty")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("passkeys.descEmpty")} />
       ) : null}
 
       {!loadError && passkeys.length > 0 ? (

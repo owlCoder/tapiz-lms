@@ -121,7 +121,8 @@
     },
     "toasts": {
       "toggleError": "Échec de la mise à jour du statut de l'assistant"
-    }
+    },
+    "emptyDesc": "Ajoutez un assistant pour gérer les matières et les notes."
   },
   "faculties": {
     "title": "Facultés",
@@ -216,7 +217,8 @@
       "activateDesc": "L'étudiant pourra se connecter à nouveau.",
       "deactivateLabel": "Désactiver",
       "activateLabel": "Activer"
-    }
+    },
+    "emptyDesc": "Importez votre liste d'étudiants ou attendez l'approbation des comptes."
   },
   "facultyManagers": {
     "title": "Responsables de faculté",
@@ -382,7 +384,8 @@
     "studentCountCaveat": "Le nombre d'étudiants actifs est une approximation basée sur les inscriptions aux matières, pas une liste directe des étudiants du département.",
     "errors": {
       "generic": "Échec du chargement de l'utilisation des départements."
-    }
+    },
+    "emptyDesc": "Les départements apparaissent ici une fois les quotas attribués."
   },
   "licenses": {
     "title": "Licences",
@@ -517,7 +520,8 @@
         "deleteLabel": "Supprimer",
         "deleting": "Suppression...",
         "deleteSuccess": "Compte étudiant supprimé",
-        "deleteError": "Erreur lors de la suppression du compte"
+        "deleteError": "Erreur lors de la suppression du compte",
+        "emptyDesc": "Les nouvelles inscriptions en attente d'approbation apparaîtront ici."
       },
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
@@ -719,7 +723,9 @@
         "activateDesc": "La filière sera à nouveau disponible lors de l'inscription."
       },
       "searchPlaceholder": "Rechercher une filière",
-      "noMatches": "Aucune filière ne correspond à cette recherche."
+      "noMatches": "Aucune filière ne correspond à cette recherche.",
+      "emptyDesc": "Créez un programme d'études pour organiser matières et étudiants.",
+      "noMatchesDesc": "Essayez un autre nom ou effacez la recherche."
     },
     "kpiDashboard": {
       "absencesSuffix": "absences",

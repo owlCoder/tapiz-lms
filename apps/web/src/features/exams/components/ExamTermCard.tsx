@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { ExamTerm } from "@tapizlabs/sdk/exams";
 import { examExcelService } from "@tapizlabs/sdk/exams";
-import { ActionMenu, Button, Checkbox, EmptyState, SidePanel, Skeleton } from "@tapizlabs/ui";
+import { ActionMenu, Button, Checkbox, EmptyState, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
@@ -189,14 +190,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
       >
         <div className="space-y-3">
           {isLoading ? (
-            <div className="space-y-2">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5 space-y-2">
-                  <Skeleton className="h-4 w-32" />
-                  <Skeleton className="h-3 w-48" />
-                </div>
-              ))}
-            </div>
+            <PageLoadingState />
           ) : registrations.length === 0 ? (
             <EmptyState icon={<Icon.Users size={22} />} message={t("exams.card.noRegistrations")} />
           ) : (

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { ResourceDto, RoomDto } from "@tapizlabs/sdk/resource-booking";
-import { Skeleton, Surface } from "@tapizlabs/ui";
+import { Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 /** Either a room or a standalone equipment resource — the two are now distinct bookable concepts. */
@@ -49,13 +50,7 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
   const { t } = useTranslation("resourceBooking");
 
   if (isLoading) {
-    return (
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-16" />
-        ))}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (rooms.length === 0 && resources.length === 0) {

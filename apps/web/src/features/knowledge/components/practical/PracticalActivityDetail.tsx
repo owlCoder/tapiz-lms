@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -11,9 +12,9 @@ import { SidePanel } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { FileDropzone } from "@tapizlabs/ui";
 import { PostEditor } from "../../../posts/components/PostEditor";
-import { Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { PracticalActivityDetailSkeleton, SubmissionRow, formatBytes, formatDate, isJsonContent } from "./practical-activity-detail";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface PracticalActivityDetailProps {
   activityId: number;
@@ -135,9 +136,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         </div>
 
         {activity.attachments.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
-            {t("practical.noAttachments")}
-          </p>
+          <TableEmptyState size="compact" message={t("practical.noAttachments")} />
         ) : (
           <div className="space-y-1">
             {activity.attachments.map((attachment) => (
@@ -206,26 +205,9 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         closeLabel={t("practical.cancel")}
       >
         {subsLoading ? (
-          <div className="space-y-2 animate-pulse">
-            {[0, 1, 2].map((index) => (
-              <div
-                key={index}
-                className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1.5">
-                    <Skeleton className="h-4 w-36" />
-                    <Skeleton className="h-3 w-20" />
-                  </div>
-                  <Skeleton className="h-6 w-14" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <PageLoadingState />
         ) : submissions.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border-hi py-4 text-center text-xs text-txt-4">
-            {t("practical.noSubmissions")}
-          </p>
+          <TableEmptyState size="compact" message={t("practical.noSubmissions")} />
         ) : (
           <div className="space-y-2">
             <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />

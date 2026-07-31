@@ -19,6 +19,7 @@ import {
   segmentedTabButtonClass,
   segmentedTabContainerClass,
 } from "../../../../shared/components/ui/segmentedTabStyles";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface TypeTabsProps {
   available: SessionType[];
@@ -180,9 +181,8 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
 
   if (statsLoading || matrixLoading) {
     return (
-      <div className="rounded-lg border border-border bg-ink-200 p-4 animate-pulse">
-        <div className="h-4 bg-ink-400 rounded w-1/3 mb-2" />
-        <div className="h-3 bg-ink-400 rounded w-1/2" />
+      <div className="rounded-lg border border-border bg-ink-200">
+        <PageLoadingState size="compact" />
       </div>
     );
   }

@@ -4,13 +4,14 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
-import { ArrowRight, Book, Grid, Skeleton, Surface, UserCheck, Users } from "@tapizlabs/ui";
+import { ArrowRight, Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard, TileDoodle } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function FMDashboardPage() {
   const { t } = useTranslation("dashboard");
@@ -71,30 +72,16 @@ export default function FMDashboardPage() {
 
           {/* 00 · Plan status */}
           <section>
-            <SectionHeader num="00" title={t("fm.sections.licenseStatus")} />
+            <SectionHeader title={t("fm.sections.licenseStatus")} />
             <PlanStatusCard />
           </section>
 
           {/* KPI section */}
           <section>
-            <SectionHeader num="01" title={t("fm.sections.facultyOverview")} />
+            <SectionHeader title={t("fm.sections.facultyOverview")} />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {isLoading ? (
-                <>
-                  {[
-                    { label: t("fm.kpi.assistants"), icon: <Users size={14} /> },
-                    { label: t("fm.kpi.students"),   icon: <UserCheck size={14} /> },
-                    { label: t("fm.kpi.departments"), icon: <Grid size={14} /> },
-                  ].map(({ label, icon }) => (
-                    <Surface key={label} radius="xl" className="flex flex-col gap-1.5 border-border/60 shadow-sm">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-primary-300">{icon}</span>
-                        <div className="text-xs font-semibold text-txt-3">{label}</div>
-                      </div>
-                      <Skeleton className="h-8 w-16 mt-1" />
-                    </Surface>
-                  ))}
-                </>
+                <PageLoadingState className="sm:col-span-3" />
               ) : (
                 <>
                   <FMDashboardKpiCard label={t("fm.kpi.assistants")} value={String(assistants.length)} sub={t("fm.kpi.teachingStaff")} icon={<Users size={14} />} />
@@ -107,7 +94,7 @@ export default function FMDashboardPage() {
 
           {/* Module quick nav */}
           <section>
-            <SectionHeader num="02" title={t("fm.sections.modules")} />
+            <SectionHeader title={t("fm.sections.modules")} />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
@@ -134,37 +121,37 @@ export default function FMDashboardPage() {
 
           {/* 03 · Institution health score */}
           <section>
-            <SectionHeader num="03" title={t("fm.sections.healthScore")} />
+            <SectionHeader title={t("fm.sections.healthScore")} />
             <FacultyHealthScoreCard />
           </section>
 
           {/* 04 · Analytics KPI */}
           <section>
-            <SectionHeader num="04" title={t("fm.sections.subjectAnalytics")} />
+            <SectionHeader title={t("fm.sections.subjectAnalytics")} />
             <FacultyKpiDashboard />
           </section>
 
           {/* 05 · Assistant workload */}
           <section>
-            <SectionHeader num="05" title={t("fm.sections.assistantWorkload")} />
+            <SectionHeader title={t("fm.sections.assistantWorkload")} />
             <AssistantWorkloadTable />
           </section>
 
           {/* 06 · Department comparison */}
           <section>
-            <SectionHeader num="06" title={t("fm.sections.departmentComparison")} />
+            <SectionHeader title={t("fm.sections.departmentComparison")} />
             <DepartmentComparisonTable />
           </section>
 
           {/* 07 · Activity timeline */}
           <section>
-            <SectionHeader num="07" title={t("activity.title")} />
+            <SectionHeader title={t("activity.title")} />
             <ActivityTimelinePanel mode="faculty" />
           </section>
 
           {/* 08 · O aplikaciji */}
           <section>
-            <SectionHeader num="08" title={t("fm.sections.about")} />
+            <SectionHeader title={t("fm.sections.about")} />
             <AppInfoCard />
           </section>
 

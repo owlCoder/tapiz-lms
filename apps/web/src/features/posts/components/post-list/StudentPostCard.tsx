@@ -39,7 +39,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
     }
   };
 
-  if (isLoading) return <SkeletonPostList count={1} />;
+  if (isLoading) return <SkeletonPostList />;
   if (!post) return null;
 
   const parsedContent = parsePostContent(post.content);

@@ -15,7 +15,6 @@ import {
   QrCode,
   Scan,
   Select,
-  Skeleton,
   Surface,
   UserCheck,
   X,
@@ -23,6 +22,7 @@ import {
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 // Ignore repeat reads of the same QR payload for this long (student still holding the phone up).
 const REPEAT_SCAN_COOLDOWN_MS = 4000;
@@ -166,45 +166,41 @@ export default function ScanStudentsPage() {
           <div className="relative grid grid-cols-1 items-end gap-4 md:grid-cols-3">
             <label className="space-y-1.5">
               <span className="text-xs font-semibold text-txt-2">{t("qr.page.subjectLabel")}</span>
-              {loadingSubjects ? (
-                <Skeleton className="h-10 w-full rounded-xl" />
-              ) : (
-                <Select
-                  className="w-full"
-                  value={effectiveSubjectId ?? ""}
-                  onChange={(event) => handleSubjectChange(event.target.value ? Number(event.target.value) : null)}
-                >
-                  <option value="" disabled>
-                    {t("qr.page.subjectLabel")}
+              {/* A field waits by staying a disabled field: swapping in the page
+                  loader here would collapse the form's layout mid-load. */}
+              <Select
+                className="w-full"
+                disabled={loadingSubjects}
+                value={effectiveSubjectId ?? ""}
+                onChange={(event) => handleSubjectChange(event.target.value ? Number(event.target.value) : null)}
+              >
+                <option value="" disabled>
+                  {t("qr.page.subjectLabel")}
+                </option>
+                {subjects.map((subject) => (
+                  <option key={subject.id} value={subject.id}>
+                    {subject.name} {subject.academicYear}
                   </option>
-                  {subjects.map((subject) => (
-                    <option key={subject.id} value={subject.id}>
-                      {subject.name} {subject.academicYear}
-                    </option>
-                  ))}
-                </Select>
-              )}
+                ))}
+              </Select>
             </label>
             <label className="space-y-1.5">
               <span className="text-xs font-semibold text-txt-2">{t("scanStudents.page.sessionLabel")}</span>
-              {loadingSessions ? (
-                <Skeleton className="h-10 w-full rounded-xl" />
-              ) : (
-                <Select
-                  className="w-full"
-                  value={effectiveSessionId ?? ""}
-                  onChange={(event) => handleSessionChange(event.target.value ? Number(event.target.value) : null)}
-                >
-                  <option value="" disabled>
-                    {t("scanStudents.page.sessionLabel")}
+              <Select
+                className="w-full"
+                disabled={loadingSessions}
+                value={effectiveSessionId ?? ""}
+                onChange={(event) => handleSessionChange(event.target.value ? Number(event.target.value) : null)}
+              >
+                <option value="" disabled>
+                  {t("scanStudents.page.sessionLabel")}
+                </option>
+                {sortedSessions.map((session) => (
+                  <option key={session.id} value={session.id}>
+                    {session.sessionType} #{session.sessionNumber}
                   </option>
-                  {sortedSessions.map((session) => (
-                    <option key={session.id} value={session.id}>
-                      {session.sessionType} #{session.sessionNumber}
-                    </option>
-                  ))}
-                </Select>
-              )}
+                ))}
+              </Select>
             </label>
             <div>
               {!scanning ? (
@@ -233,8 +229,8 @@ export default function ScanStudentsPage() {
 
         <Surface radius="xl" padding="none" className="relative isolate overflow-hidden">
           <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 -rotate-12 text-primary-300 opacity-[0.04]" />
-          <div className="relative grid min-h-[32rem] grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
-            <div className="relative min-h-[28rem] overflow-hidden bg-ink-100/55 lg:min-h-[32rem]">
+          <div className="relative grid min-h-128 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
+            <div className="relative min-h-112 overflow-hidden bg-ink-100/55 lg:min-h-128">
               <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" playsInline muted />
               <canvas ref={canvasRef} className="hidden" />
 
@@ -288,10 +284,7 @@ export default function ScanStudentsPage() {
 
               <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
                 {feed.length === 0 ? (
-                  <div className="flex h-full min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-border/65 bg-ink-100/25 px-5 text-center">
-                    <QrCode size={20} className="text-primary-300" />
-                    <p className="mt-2 text-sm text-txt-3">{t("scanStudents.page.feedEmpty")}</p>
-                  </div>
+                  <TableEmptyState size="compact" message={t("scanStudents.page.feedEmpty")} />
                 ) : (
                   <ul className="space-y-2">
                     {feed.map((entry) => (

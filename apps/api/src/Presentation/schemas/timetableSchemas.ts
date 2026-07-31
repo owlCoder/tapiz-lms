@@ -32,6 +32,18 @@ export const generateVersionBodySchema = z.object({
     studentCount: z.number().int().min(1).max(2000),
     instructorIds: z.array(z.number().int().positive()).max(20).optional().default([]),
     studentGroupId: z.number().int().positive().optional(),
+    // Child groups the cohort splits into for exercises — one occurrence per group, so a student's
+    // week counts their own exercises rather than every parallel group's.
+    exerciseGroupIds: z.array(z.number().int().positive()).max(50).optional(),
+    // Program-specific exercise group size, clamped server-side to the Pravilnik ceiling
+    // (32 auditorne / 16 računarske) — a program may run smaller groups, never larger.
+    groupSizes: z.object({
+      exercise_auditory: z.number().int().min(1).max(32).optional(),
+      exercise_computer: z.number().int().min(1).max(16).optional(),
+    }).optional(),
+    // Groups seated together for auditorne vežbe ("3,4" / "7,8,9"). Bounded by the same 32-student
+    // cap the seat arithmetic uses — 32 one-student groups is the degenerate maximum.
+    auditoryGroupsPerSession: z.number().int().min(1).max(32).optional(),
   })).max(100).optional().default([]),
   solverTimeLimitMs: z.number().int().min(500).max(60000).optional(),
   includeSaturday: z.boolean().optional().default(false),
@@ -66,10 +78,18 @@ export const generateVersionBodySchema = z.object({
   // 1 lecture + ceil(n/32) + ceil(n/16) (see workloadExpansion.ts's MAX_GROUP_SIZE — keep in sync).
   // Charging every workload the studentCount=2000 worst case (125) instead rejected any request
   // with 3+ workloads, including a 3-subject/30-student semester that really expands to ~12 groups.
-  const worstCaseGroupsFor = (studentCount: number): number =>
-    1 + Math.ceil(studentCount / 32) + Math.ceil(studentCount / 16);
+  // An explicit `exerciseGroupIds` overrides the headcount-derived split (a program may declare 9
+  // groups where the 32/16 caps imply 5), so it — not `studentCount` — bounds the group count when
+  // present. `groupSizes` can only shrink groups, i.e. raise the count, so it is folded in too.
+  const worstCaseGroupsFor = (w: { studentCount: number; exerciseGroupIds?: number[]; groupSizes?: { exercise_auditory?: number; exercise_computer?: number } }): number => {
+    const declared = w.exerciseGroupIds?.length ?? 0;
+    if (declared > 0) return 1 + 2 * declared;
+    const auditorySize = Math.min(w.groupSizes?.exercise_auditory ?? 32, 32);
+    const computerSize = Math.min(w.groupSizes?.exercise_computer ?? 16, 16);
+    return 1 + Math.ceil(w.studentCount / auditorySize) + Math.ceil(w.studentCount / computerSize);
+  };
   const totalGroups = d.requirements.reduce((sum, r) => sum + r.groupCount, 0)
-    + d.workloads.reduce((sum, w) => sum + worstCaseGroupsFor(w.studentCount), 0);
+    + d.workloads.reduce((sum, w) => sum + worstCaseGroupsFor(w), 0);
   if (totalGroups > 300) {
     ctx.addIssue({ code: "custom", message: "Previše grupa za jedno generisanje (maksimum 300 ukupno)", path: ["requirements"] });
   }

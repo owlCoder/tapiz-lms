@@ -4,6 +4,7 @@ import { InfoBanner } from "@tapizlabs/ui";
 import { CheckSquare } from "@tapizlabs/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function TodosPage() {
   const { t } = useTranslation("misc");
@@ -63,14 +64,7 @@ export default function TodosPage() {
         <TodoAddForm onCreate={handleCreate} />
 
         {isLoading ? (
-          <div className="flex flex-col gap-2">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-lg h-14 animate-pulse border border-border bg-ink-200"
-              />
-            ))}
-          </div>
+          <PageLoadingState />
         ) : (
           <TodoList
             todos={todos}

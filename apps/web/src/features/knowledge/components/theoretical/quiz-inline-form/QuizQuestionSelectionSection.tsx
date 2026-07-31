@@ -4,6 +4,7 @@ import { Input, SegmentedTabs, Select, Surface, Switch } from "@tapizlabs/ui";
 import { Check, ClipboardCheck, Layers, RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface QuizQuestionSelectionSectionProps {
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -74,9 +75,7 @@ export function QuizQuestionSelectionSection({
           <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.drawModeBankHint")}</label>
 
           {banks.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
-              {t("quiz.noBanks")}
-            </p>
+            <TableEmptyState size="compact" message={t("quiz.noBanks")} />
           ) : (
             // A dropdown, not SegmentedTabs: the number of banks is data, not a fixed set of modes.
             // Segments lay out side by side and wrap once they run out of room, so a subject with
@@ -220,16 +219,11 @@ function QuizFixedPoolPicker({
       )}
 
       {banks.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
-          {t("quiz.noBanks")}
-        </p>
+        <TableEmptyState size="compact" message={t("quiz.noBanks")} />
       )}
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
-        <div className="rounded-xl border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
-          <p className="text-xs font-semibold text-txt-3">{t("quiz.bankQuestions")}</p>
-          <p className="mt-2 text-sm text-txt-4">{t("banks.noQuestionsEmpty")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("quiz.bankQuestions")} description={t("banks.noQuestionsEmpty")} />
       )}
 
       {allQuestionsInBank.length > 0 && (

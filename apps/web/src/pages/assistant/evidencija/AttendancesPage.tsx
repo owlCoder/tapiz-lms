@@ -16,7 +16,7 @@ import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { usePlan } from "../../../features/plan";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { EmptyState, Skeleton } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { ActionMenu } from "@tapizlabs/ui";
 import { usePdfExport } from "../../../features/analytics";
@@ -226,7 +226,7 @@ export default function AttendancesPage() {
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
           aside={subjectsLoading
-            ? <Skeleton className="h-14 w-full" />
+            ? null
             : subjects.length > 0
               ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
               : null}

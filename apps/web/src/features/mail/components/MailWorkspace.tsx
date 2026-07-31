@@ -17,6 +17,7 @@ import { MessageDetail } from "./MessageDetail";
 import { quotePlainText, stripHtml } from "../utils/quoteText";
 import { AddAccountForm } from "./AddAccountForm";
 import { ComposeModal, type ComposeState } from "./ComposeModal";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 const PAGE_SIZE = 10;
 // Mailbox messages are served from the mailbox service's DB cache (see useMailMessages),
@@ -232,7 +233,7 @@ export function MailWorkspace() {
                 isBulkDeleting={isBulkDeleting}
               />
           ) : (
-            <p className="rounded-xl border border-dashed border-border/70 p-5 text-center text-sm text-txt-3">{t("folders.selectPrompt")}</p>
+            <TableEmptyState size="compact" message={t("folders.selectPrompt")} />
           )}
         </section>
 

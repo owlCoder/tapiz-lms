@@ -33,7 +33,7 @@ export default function AdminStorageFileTypesPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("fileTypes.listSection")} />
+          <SectionHeader title={t("fileTypes.listSection")} />
           <div className="mt-4">
             <StorageFileTypesTable
               policies={policies.data ?? []}

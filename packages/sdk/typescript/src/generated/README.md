@@ -591,6 +591,7 @@ Class | Method | HTTP request | Description
 *TimetableApi* | [**timetableDeleteTeacherAvailability**](docs/TimetableApi.md#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} | 
 *TimetableApi* | [**timetableDeleteVersion**](docs/TimetableApi.md#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | 
 *TimetableApi* | [**timetableGenerateVersion**](docs/TimetableApi.md#timetablegenerateversion) | **POST** /timetable/versions/generate | 
+*TimetableApi* | [**timetableGetRoomOccupancyPdf**](docs/TimetableApi.md#timetablegetroomoccupancypdf) | **GET** /timetable/versions/{versionId}/room-occupancy/pdf | 
 *TimetableApi* | [**timetableGetVersionHistory**](docs/TimetableApi.md#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | 
 *TimetableApi* | [**timetableGetVersionPdf**](docs/TimetableApi.md#timetablegetversionpdf) | **GET** /timetable/versions/{versionId}/pdf | 
 *TimetableApi* | [**timetableListEntries**](docs/TimetableApi.md#timetablelistentries) | **GET** /timetable/versions/{versionId}/entries | 
@@ -1146,9 +1147,11 @@ Class | Method | HTTP request | Description
  - [TimetableGenerateVersion200ResponseOneOf](docs/TimetableGenerateVersion200ResponseOneOf.md)
  - [TimetableGenerateVersion200ResponseOneOf1](docs/TimetableGenerateVersion200ResponseOneOf1.md)
  - [TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner](docs/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner.md)
+ - [TimetableGenerateVersion200ResponseOneOfUnscheduledInner](docs/TimetableGenerateVersion200ResponseOneOfUnscheduledInner.md)
  - [TimetableGenerateVersionRequest](docs/TimetableGenerateVersionRequest.md)
  - [TimetableGenerateVersionRequestRequirementsInner](docs/TimetableGenerateVersionRequestRequirementsInner.md)
  - [TimetableGenerateVersionRequestWorkloadsInner](docs/TimetableGenerateVersionRequestWorkloadsInner.md)
+ - [TimetableGenerateVersionRequestWorkloadsInnerGroupSizes](docs/TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md)
  - [TimetableGetVersionHistory200ResponseInner](docs/TimetableGetVersionHistory200ResponseInner.md)
  - [TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner](docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md)
  - [TimetableListRoomAvailability200ResponseInner](docs/TimetableListRoomAvailability200ResponseInner.md)

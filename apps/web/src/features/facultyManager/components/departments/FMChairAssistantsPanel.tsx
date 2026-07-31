@@ -3,6 +3,7 @@ import { UserMinus, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { adminInputClass as inputClassName } from "../../../admin";
 import { UserInitialsAvatar } from "../../../../shared/components/layout/avatar/UserInitialsAvatar";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 import type { FMAssistantRow } from "./types";
 
 interface FMChairAssistantsPanelProps {
@@ -125,7 +126,7 @@ export function FMChairAssistantsPanel({
         </div>
 
         {chairAssistants.length === 0 ? (
-          <p className="py-4 text-center text-sm text-txt-4">{emptyLabel}</p>
+          <TableEmptyState size="compact" message={emptyLabel} />
         ) : (
           <div className="space-y-1">
             {chairAssistants.map((assistant) => (

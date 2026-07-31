@@ -1,11 +1,11 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import {
   SubjectDetailPanel,
@@ -21,14 +21,7 @@ function SubjectsPageLoading() {
   return (
     <>
       <SkeletonPageHeader />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-        <div className="space-y-3 sm:space-y-4">
-          {[0, 1, 2].map((index) => <SkeletonSubjectCard key={index} />)}
-        </div>
-        <div className="card">
-          <div className="flex h-full items-center justify-center py-12" />
-        </div>
-      </div>
+      <PageLoadingState />
     </>
   );
 }

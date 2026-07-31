@@ -1,9 +1,8 @@
 import { User, CheckCircle } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { Skeleton } from "@tapizlabs/ui";
 import type { Student } from "../../../../shared/models/Student";
 import { UserInitialsAvatar } from "../../../../shared/components/layout/avatar/UserInitialsAvatar";
-import { SkeletonTable } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export interface StudentPickerProps {
@@ -33,12 +32,7 @@ export function StudentPicker({
   return (
     <div className="space-y-3">
       {loading ? (
-        <>
-          <Skeleton className="h-3 w-32" />
-          <div className="rounded-md border border-border overflow-hidden divide-y divide-border">
-            <SkeletonTable rows={5} cols={3} />
-          </div>
-        </>
+        <PageLoadingState />
       ) : (
         <>
           <div className="kicker text-txt-4">

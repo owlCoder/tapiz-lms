@@ -1,3 +1,4 @@
+import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
@@ -31,7 +32,7 @@ export default function QrConfirmPage() {
       <div className="w-full max-w-sm bg-ink-100 rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
         {status === "confirming" && (
           <>
-            <div className="w-12 h-12 rounded-full border-4 border-primary-300/25 border-t-primary-300 animate-spin" />
+            <PageLoadingState size="compact" />
             <p className="text-txt-2 font-medium">{t("login.qr.confirming")}</p>
           </>
         )}

@@ -8,7 +8,7 @@ import { SessionCalendar, ExportCalendarButton } from "../../../features/calenda
 import type { MinimalSession } from "../../../features/calendar";
 import { useMyAttendance } from "../../../features/attendance";
 import type { MyAttendance } from "../../../shared/models/Attendance";
-import { Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function StudentCalendarPage() {
   const { t } = useTranslation("calendar");
@@ -56,21 +56,8 @@ export default function StudentCalendarPage() {
         ) : null}
 
         {subjectId && isLoading ? (
-          <div className="grid min-h-110 overflow-hidden rounded-2xl border border-border/60 bg-ink-200 lg:grid-cols-[minmax(420px,0.95fr)_minmax(0,1.05fr)]">
-            <div className="border-b border-border/50 p-5 lg:border-b-0 lg:border-r">
-              <div className="mb-5 flex items-center justify-between">
-                <Skeleton className="h-6 w-32" />
-                <Skeleton className="h-9 w-20 rounded-xl" />
-              </div>
-              <div className="grid grid-cols-7 gap-2">
-                {Array.from({ length: 35 }, (_, index) => (
-                  <Skeleton key={index} className="aspect-square rounded-xl" />
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center justify-center p-6">
-              <Skeleton className="h-44 w-full max-w-sm rounded-2xl" />
-            </div>
+          <div className="grid min-h-110 overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
+            <PageLoadingState />
           </div>
         ) : null}
 

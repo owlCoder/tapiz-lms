@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
-import { ActionMenu, Badge, SkeletonCard } from "@tapizlabs/ui";
+import { ActionMenu, Badge } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import {
   COMPACT_CARD_CLASSNAME,
@@ -41,12 +42,9 @@ export function ResourcesTable({ resources, isLoading, onEdit, onDelete }: Resou
       />
 
       {isLoading ? (
-        <div className={COMPACT_CARD_GRID_CLASSNAME}>
-          {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="h-20 rounded-xl" />)}
-        </div>
+        <PageLoadingState />
       ) : filtered.length === 0 ? (
         <TableEmptyState
-          icon={<Icon.Monitor size={28} className="text-txt-3" />}
           message={query.trim() ? t("table.noMatches") : t("table.empty")}
         />
       ) : (

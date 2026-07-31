@@ -4,7 +4,9 @@
     "subtitle": "Heti órarend kezelése szakonként",
     "info": "Hozzon létre egy órarend verziót, szerkessze az órákat, majd tegye közzé az oktatóknak.",
     "tabEntries": "Órák",
-    "selectVersionFirst": "Válasszon ki egy órarend verziót fent az órák megtekintéséhez vagy szerkesztéséhez."
+    "selectVersionFirst": "Válasszon ki egy órarend verziót fent az órák megtekintéséhez vagy szerkesztéséhez.",
+    "viewGrid": "Heti nézet",
+    "viewTable": "Lista"
   },
   "form": {
     "cancel": "Mégse",
@@ -67,6 +69,7 @@
     "empty": "Még nincs órarend-verzió. Generáljon egy első javaslatot, és finomítsa igény szerint.",
     "semesterYear": "{{semester}}. félév · {{year}}",
     "exportPdf": "PDF exportálása",
+    "exportRoomOccupancy": "Termek kihasználtsága",
     "exportError": "Hiba a PDF exportálásakor",
     "publish": "Közzététel",
     "publishTitle": "Órarend verzió közzététele",
@@ -113,7 +116,21 @@
     "basedOnUnnamed": "{{id}}. verzió",
     "basedOnHint": "A kiválasztott verzió rögzített időpontjai a helyükön maradnak. Minden mást újra beosztunk.",
     "successWithDroppedLocks_one": "Az órarend elkészült, de 1 rögzített időpontot nem sikerült megtartani, és elmozdulhatott",
-    "successWithDroppedLocks_other": "Az órarend elkészült, de {{count}} rögzített időpontot nem sikerült megtartani, és elmozdulhattak"
+    "successWithDroppedLocks_other": "Az órarend elkészült, de {{count}} rögzített időpontot nem sikerült megtartani, és elmozdulhattak",
+    "partialTitle": "Az órarend elkészült, de hiányos",
+    "partialSubtitle_one": "1 órát nem sikerült elhelyezni. A piszkozat enélkül lett mentve.",
+    "partialSubtitle_other": "{{count}} órát nem sikerült elhelyezni. A piszkozat ezek nélkül lett mentve.",
+    "partialHintRooms": "Vegyen fel megfelelő típusú termeket, vagy aktiválja a meglévőket",
+    "partialHintSaturday": "Engedélyezze a szombatot tanítási napként",
+    "partialHintLoad": "Csökkentse a heti óraszámot vagy a csoportok számát",
+    "partialContinue": "Órarend megnyitása így is",
+    "groupLabel": "{{label}}. csoport",
+    "unknownSubject": "Ismeretlen tantárgy",
+    "cohortLabel": "Évfolyam",
+    "cohortNone": "Ne rendeljen hozzá csoportokat",
+    "cohortHint": "Az előadások az egész évfolyamnak szólnak, a gyakorlatok csoportokra oszlanak.",
+    "cohortHintSplit_one": "Előadás az egész évfolyamnak, gyakorlat 1 csoportra osztva.",
+    "cohortHintSplit_other": "Előadás az egész évfolyamnak, gyakorlat {{count}} csoportra osztva."
   },
   "entryForm": {
     "createTitle": "Új óra",
@@ -207,5 +224,14 @@
     "addWindow": "Időszak hozzáadása",
     "empty": "Nincs beállított időszak. Adjon hozzá időszakot, amikor egy oktató vagy helyiség nem elérhető.",
     "saveError": "Hiba az elérhetőségi időszak mentésekor"
+  },
+  "conflicts": {
+    "title_one": "1 ütközés ebben az órarendben",
+    "title_other": "{{count}} ütközés ebben az órarendben",
+    "room": "A(z) {{name}} terem kétszer van lefoglalva ugyanarra az időpontra",
+    "instructor": "{{name}} két helyen szerepel ugyanabban az időpontban",
+    "group": "A(z) {{id}}. csoportnak két órája van ugyanakkor",
+    "hint": "Javítsa ezeket az órarend közzététele előtt.",
+    "badge": "Ütközés"
   }
 }

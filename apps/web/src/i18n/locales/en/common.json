@@ -168,7 +168,8 @@
       "title": "Something went wrong.",
       "description": "The page could not render correctly. Refreshing usually restores the current session.",
       "refresh": "Refresh page"
-    }
+    },
+    "preparingData": "Preparing data..."
   },
   "language": {
     "label": "Language",

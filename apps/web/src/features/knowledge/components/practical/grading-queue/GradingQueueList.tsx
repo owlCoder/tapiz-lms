@@ -1,7 +1,8 @@
 import { useMemo } from "react";
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
+import { EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { UngradedSubmissionDto } from "../../../models";
 import { GradingQueueRow } from "./GradingQueueRow";
@@ -32,27 +33,7 @@ export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-        {[0, 1, 2, 3].map((index) => (
-          <Surface key={index} padding="md" className="min-h-44 space-y-4">
-            <div className="flex items-start gap-3">
-              <Skeleton className="size-11 shrink-0 rounded-xl" />
-              <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-44" />
-                <Skeleton className="h-3 w-32" />
-              </div>
-              <Skeleton className="h-6 w-16 rounded-lg" />
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <Skeleton className="h-10 w-full rounded-xl" />
-              <Skeleton className="h-10 w-full rounded-xl" />
-            </div>
-            <div className="flex justify-end">
-              <Skeleton className="h-8 w-24 rounded-lg" />
-            </div>
-          </Surface>
-        ))}
-      </div>
+      <PageLoadingState />
     );
   }
 

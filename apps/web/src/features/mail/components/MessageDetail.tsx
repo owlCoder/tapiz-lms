@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
 import { mailboxService } from "@tapizlabs/sdk/mailbox";
@@ -105,11 +106,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
 
       <div className="min-h-64 rounded-2xl border border-border/50 bg-ink-200/70 p-4 shadow-sm sm:p-5">
         {isLoading ? (
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
+          <PageLoadingState />
         ) : body?.html ? (
           <div
             className="mail-body-preview max-w-none text-sm text-txt-2"

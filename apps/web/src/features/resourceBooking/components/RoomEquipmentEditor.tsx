@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { RoomDto } from "@tapizlabs/sdk/resource-booking";
 import { useAddRoomEquipment, useRemoveRoomEquipment, useRoomEquipment } from "../hooks/useResourceBooking";
-import { Button, EmptyState, SidePanel, Skeleton } from "@tapizlabs/ui";
+import { Button, EmptyState, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 import { DeleteResourceDialog } from "./DeleteResourceDialog";
@@ -67,9 +68,7 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
         </Button>
 
         {isLoading && (
-          <div className="space-y-2">
-            {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-12" />)}
-          </div>
+          <PageLoadingState />
         )}
 
         {!isLoading && items.length === 0 && (

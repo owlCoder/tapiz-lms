@@ -13,11 +13,17 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { TimetableGenerateVersionRequestWorkloadsInnerGroupSizes } from './timetable-generate-version-request-workloads-inner-group-sizes';
 
 export interface TimetableGenerateVersionRequestWorkloadsInner {
     'subjectId': number;
     'studentCount': number;
     'instructorIds': Array<number>;
     'studentGroupId'?: number;
+    'exerciseGroupIds'?: Array<number>;
+    'groupSizes'?: TimetableGenerateVersionRequestWorkloadsInnerGroupSizes;
+    'auditoryGroupsPerSession'?: number;
 }
 

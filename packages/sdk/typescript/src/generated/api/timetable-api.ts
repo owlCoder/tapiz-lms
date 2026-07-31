@@ -569,6 +569,43 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        timetableGetRoomOccupancyPdf: async (versionId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'versionId' is not null or undefined
+            assertParamExists('timetableGetRoomOccupancyPdf', 'versionId', versionId)
+            const localVarPath = `/timetable/versions/{versionId}/room-occupancy/pdf`
+                .replace('{versionId}', encodeURIComponent(String(versionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/pdf,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} versionId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         timetableGetVersionHistory: async (versionId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'versionId' is not null or undefined
             assertParamExists('timetableGetVersionHistory', 'versionId', versionId)
@@ -1417,6 +1454,18 @@ export const TimetableApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async timetableGetRoomOccupancyPdf(versionId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableGetRoomOccupancyPdf(versionId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableGetRoomOccupancyPdf']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} versionId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async timetableGetVersionHistory(versionId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableGetVersionHistory200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableGetVersionHistory(versionId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -1760,6 +1809,15 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        timetableGetRoomOccupancyPdf(versionId: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.timetableGetRoomOccupancyPdf(versionId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} versionId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         timetableGetVersionHistory(versionId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableGetVersionHistory200ResponseInner>> {
             return localVarFp.timetableGetVersionHistory(versionId, options).then((request) => request(axios, basePath));
         },
@@ -2028,6 +2086,14 @@ export interface TimetableApiInterface {
      * @throws {RequiredError}
      */
     timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGenerateVersion200Response>;
+
+    /**
+     * 
+     * @param {number} versionId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableGetRoomOccupancyPdf(versionId: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -2307,6 +2373,16 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
      */
     public timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableGenerateVersion(timetableGenerateVersionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} versionId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableGetRoomOccupancyPdf(versionId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableGetRoomOccupancyPdf(versionId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

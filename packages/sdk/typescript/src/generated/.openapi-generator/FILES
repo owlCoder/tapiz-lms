@@ -619,9 +619,11 @@ docs/TimetableGenerateVersion200Response.md
 docs/TimetableGenerateVersion200ResponseOneOf.md
 docs/TimetableGenerateVersion200ResponseOneOf1.md
 docs/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner.md
+docs/TimetableGenerateVersion200ResponseOneOfUnscheduledInner.md
 docs/TimetableGenerateVersionRequest.md
 docs/TimetableGenerateVersionRequestRequirementsInner.md
 docs/TimetableGenerateVersionRequestWorkloadsInner.md
+docs/TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md
 docs/TimetableGetVersionHistory200ResponseInner.md
 docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md
 docs/TimetableListRoomAvailability200ResponseInner.md
@@ -1171,8 +1173,10 @@ model/timetable-create-room-availability-request.ts
 model/timetable-create-student-group-request.ts
 model/timetable-create-teacher-availability-request.ts
 model/timetable-generate-version-request-requirements-inner.ts
+model/timetable-generate-version-request-workloads-inner-group-sizes.ts
 model/timetable-generate-version-request-workloads-inner.ts
 model/timetable-generate-version-request.ts
+model/timetable-generate-version200-response-one-of-unscheduled-inner.ts
 model/timetable-generate-version200-response-one-of.ts
 model/timetable-generate-version200-response-one-of1-diagnostics-inner.ts
 model/timetable-generate-version200-response-one-of1.ts

@@ -38,7 +38,7 @@ export default function AdminStorageStatisticsPage() {
       />
 
       <section>
-        <SectionHeader num="01" title={t("statistics.overviewSection")} />
+        <SectionHeader title={t("statistics.overviewSection")} />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {isLoading ? (
             [0, 1, 2, 3].map((i) => <SkeletonKpiCard key={i} delay={i * 60} />)
@@ -88,7 +88,7 @@ export default function AdminStorageStatisticsPage() {
       </section>
 
       <section>
-        <SectionHeader num="02" title={t("statistics.topScopesSection")} />
+        <SectionHeader title={t("statistics.topScopesSection")} />
         <div className="mt-4">
           <DataTable
             data={data?.topScopes ?? []}
@@ -101,7 +101,7 @@ export default function AdminStorageStatisticsPage() {
       </section>
 
       <section>
-        <SectionHeader num="03" title={t("statistics.trendSection")} />
+        <SectionHeader title={t("statistics.trendSection")} />
         <div className="mt-4">
           <DataTable
             data={data?.trend ?? []}

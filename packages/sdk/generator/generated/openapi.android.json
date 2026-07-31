@@ -53609,6 +53609,37 @@
                           "minimum": 0,
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
+                        },
+                        "exerciseGroupIds": {
+                          "maxItems": 50,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "groupSizes": {
+                          "type": "object",
+                          "properties": {
+                            "exercise_auditory": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 32
+                            },
+                            "exercise_computer": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 16
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "auditoryGroupsPerSession": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
                         }
                       },
                       "required": [
@@ -53739,12 +53770,48 @@
                           "type": "integer",
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
+                        },
+                        "unscheduled": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "occurrenceKey": {
+                                "type": "string"
+                              },
+                              "subjectId": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "sessionType": {
+                                "type": "string",
+                                "enum": [
+                                  "lecture",
+                                  "exercise_computer",
+                                  "exercise_auditory",
+                                  "other"
+                                ]
+                              },
+                              "groupLabel": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "occurrenceKey",
+                              "subjectId",
+                              "sessionType",
+                              "groupLabel"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
                         "status",
                         "version",
-                        "unappliedLockCount"
+                        "unappliedLockCount",
+                        "unscheduled"
                       ],
                       "additionalProperties": false
                     },

@@ -1,16 +1,16 @@
-import { ActionMenu, Edit, Trash, HardDrive, Gear, Book, Grid, SkeletonCard } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Trash, HardDrive, Gear, Book, Grid } from "@tapizlabs/ui";
 import {
   COMPACT_CARD_CLASSNAME,
   COMPACT_CARD_EDGE_GLYPH_CLASSNAME,
 } from "../../../../shared/components/ui/listRowStyles";
 import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 import type { FMDepartment } from "./types";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface FMDepartmentsTableProps {
   departments: FMDepartment[];
   selectedDepartmentId: number | null;
   isLoading: boolean;
-  loadingLabel: string;
   emptyLabel: string;
   nameColumnLabel: string;
   shortNameColumnLabel: string;
@@ -48,15 +48,11 @@ export function FMDepartmentsTable({
   onSubjectsDepartment,
 }: FMDepartmentsTableProps) {
   if (isLoading) {
-    return (
-      <div className="space-y-3">
-        {[0, 1, 2].map((i) => <SkeletonCard key={i} className="h-14 rounded-xl" />)}
-      </div>
-    );
+    return <PageLoadingState size="compact" />;
   }
 
   if (departments.length === 0) {
-    return <TableEmptyState icon={<Grid size={28} className="text-txt-3" />} message={emptyLabel} />;
+    return <TableEmptyState size="compact" message={emptyLabel} />;
   }
 
   return (

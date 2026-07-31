@@ -121,7 +121,8 @@
     },
     "toasts": {
       "toggleError": "Greška pri promeni statusa asistenta"
-    }
+    },
+    "emptyDesc": "Dodajte asistenta koji će voditi predmete i ocenjivanje."
   },
   "faculties": {
     "title": "Fakulteti",
@@ -216,7 +217,8 @@
       "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
       "deactivateLabel": "Deaktiviraj",
       "activateLabel": "Aktiviraj"
-    }
+    },
+    "emptyDesc": "Uvezite spisak studenata ili sačekajte odobrenje naloga."
   },
   "facultyManagers": {
     "title": "Menadžeri fakulteta",
@@ -382,7 +384,8 @@
     "studentCountCaveat": "Broj aktivnih studenata je aproksimacija na osnovu upisa na predmete, ne direktan spisak studenata departmana.",
     "errors": {
       "generic": "Učitavanje potrošnje departmana nije uspelo."
-    }
+    },
+    "emptyDesc": "Katedre se pojavljuju ovde kada im se dodele kvote."
   },
   "licenses": {
     "title": "Licence",
@@ -517,7 +520,8 @@
         "deleteLabel": "Obriši",
         "deleting": "Brisanje...",
         "deleteSuccess": "Nalog studenta je obrisan",
-        "deleteError": "Greška pri brisanju naloga"
+        "deleteError": "Greška pri brisanju naloga",
+        "emptyDesc": "Nove prijave koje čekaju odobrenje pojaviće se ovde."
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -719,7 +723,9 @@
         "activateDesc": "Smer će ponovo biti dostupan pri registraciji."
       },
       "searchPlaceholder": "Pretražite smerove",
-      "noMatches": "Nema smerova koji odgovaraju pretrazi."
+      "noMatches": "Nema smerova koji odgovaraju pretrazi.",
+      "emptyDesc": "Kreirajte studijski program da organizujete predmete i studente.",
+      "noMatchesDesc": "Probajte drugi naziv ili obrišite pretragu."
     },
     "kpiDashboard": {
       "loading": "Učitavanje analitike...",

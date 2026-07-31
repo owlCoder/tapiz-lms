@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, Skeleton } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMyTeam } from "../hooks/useTeams";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface MyTeamPanelProps {
   subjectId: number;
@@ -13,7 +14,7 @@ export function MyTeamPanel({ subjectId }: MyTeamPanelProps) {
   const { data: team, isLoading } = useMyTeam(subjectId);
 
   if (isLoading) {
-    return <Skeleton className="h-48 w-full rounded-2xl" />;
+    return <PageLoadingState />;
   }
 
   if (!team) {

@@ -4,11 +4,12 @@ import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { BarChart, CheckSquare, Plus, Trash } from "@tapizlabs/ui";
+import { BarChart, Plus, Trash } from "@tapizlabs/ui";
 import { QuizResults } from "./QuizResults";
 import { SkeletonQuizList } from "./SkeletonQuizList";
 import { QuizInlineForm } from "./QuizInlineForm";
 import { QuizListItem, useQuizListManager } from "./quiz-list";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   subjectId: number;
@@ -71,10 +72,7 @@ export function QuizList({ subjectId }: Props) {
       )}
 
       {manager.quizzes.length === 0 && !manager.formMode ? (
-        <div className="py-10 text-center rounded-lg border border-dashed border-border-hi">
-          <CheckSquare size={24} className="mx-auto mb-2 text-txt-4" />
-          <p className="text-sm text-txt-3">{t("quiz.emptyAssistant")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("quiz.emptyAssistant")} />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

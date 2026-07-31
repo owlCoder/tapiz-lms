@@ -6,6 +6,7 @@ import { InfoBanner } from "../../features/admin";
 import { SectionHeader, TileDoodle } from "../../features/dashboard";
 import { useBillingCostSummary, formatMinor } from "../../features/billing";
 import { formatBytes } from "../../features/storage-admin";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 function usageTone(usedPct: number): "accent" | "warning" | "danger" {
   if (usedPct >= 100) return "danger";
@@ -69,9 +70,9 @@ export default function FMCostDashboardPage() {
       />
 
       <section>
-        <SectionHeader num="01" title={t("fm.costDashboard.overviewTitle")} />
+        <SectionHeader title={t("fm.costDashboard.overviewTitle")} />
 
-        {isLoading && <div className="mt-4 text-sm text-txt-3">{t("fm.costDashboard.loading")}</div>}
+        {isLoading && <PageLoadingState />}
         {isError && <p className="mt-4 text-sm text-signal-400">{t("fm.costDashboard.errors.generic")}</p>}
 
         {data && (

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Layers, Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import {
@@ -54,22 +55,15 @@ export function PublishedFlashcardSetList({ subjectId }: PublishedFlashcardSetLi
   };
 
   if (isLoading) {
-    return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-44 rounded-2xl" />
-        ))}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (sets.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border-hi py-12 text-center">
-        <Layers aria-hidden="true" className="mx-auto mb-3 h-8 w-8 text-primary-300 opacity-40" />
-        <p className="text-sm font-medium text-txt-2">{t("published.emptyTitle")}</p>
-        <p className="mx-auto mt-1 max-w-md text-sm text-txt-4">{t("published.emptyDescription")}</p>
-      </div>
+      <TableEmptyState
+        message={t("published.emptyTitle")}
+        description={t("published.emptyDescription")}
+      />
     );
   }
 

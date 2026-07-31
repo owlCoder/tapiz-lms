@@ -15,12 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { TimetableGenerateVersion200ResponseOneOfUnscheduledInner } from './timetable-generate-version200-response-one-of-unscheduled-inner';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { TimetableListVersions200ResponseInner } from './timetable-list-versions200-response-inner';
 
 export interface TimetableGenerateVersion200ResponseOneOf {
     'status': TimetableGenerateVersion200ResponseOneOfStatusEnum;
     'version': TimetableListVersions200ResponseInner;
     'unappliedLockCount': number;
+    'unscheduled': Array<TimetableGenerateVersion200ResponseOneOfUnscheduledInner>;
 }
 
 export const TimetableGenerateVersion200ResponseOneOfStatusEnum = {

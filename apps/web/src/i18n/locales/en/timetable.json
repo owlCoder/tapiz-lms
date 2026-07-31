@@ -4,7 +4,9 @@
     "subtitle": "Manage the weekly class schedule per study program",
     "info": "Create a schedule version, edit entries, and publish it to assistants.",
     "tabEntries": "Entries",
-    "selectVersionFirst": "Select a schedule version above to view or edit its entries."
+    "selectVersionFirst": "Select a schedule version above to view or edit its entries.",
+    "viewGrid": "Week view",
+    "viewTable": "List"
   },
   "form": {
     "cancel": "Cancel",
@@ -67,6 +69,7 @@
     "empty": "No timetable versions yet. Generate a first proposal and refine it as needed.",
     "semesterYear": "Semester {{semester}} · {{year}}",
     "exportPdf": "Export PDF",
+    "exportRoomOccupancy": "Room occupancy",
     "exportError": "Error exporting PDF",
     "publish": "Publish",
     "publishTitle": "Publish timetable version",
@@ -113,7 +116,21 @@
     "basedOnUnnamed": "Version {{id}}",
     "basedOnHint": "Pinned slots in the selected version stay where they are. Everything else is scheduled again.",
     "successWithDroppedLocks_one": "Schedule generated, but 1 pinned slot could not be kept and may have moved",
-    "successWithDroppedLocks_other": "Schedule generated, but {{count}} pinned slots could not be kept and may have moved"
+    "successWithDroppedLocks_other": "Schedule generated, but {{count}} pinned slots could not be kept and may have moved",
+    "partialTitle": "Schedule generated, but incomplete",
+    "partialSubtitle_one": "1 session could not be placed. The draft was saved without it.",
+    "partialSubtitle_other": "{{count}} sessions could not be placed. The draft was saved without them.",
+    "partialHintRooms": "Add rooms of the required type, or make existing ones active",
+    "partialHintSaturday": "Allow Saturday as a teaching day",
+    "partialHintLoad": "Reduce the weekly teaching load or the number of groups",
+    "partialContinue": "Open the schedule anyway",
+    "groupLabel": "Group {{label}}",
+    "unknownSubject": "Unknown subject",
+    "cohortLabel": "Student cohort",
+    "cohortNone": "Do not assign groups",
+    "cohortHint": "Lectures are held for the whole cohort; exercises split across its groups.",
+    "cohortHintSplit_one": "Lectures for the whole cohort, exercises split across 1 group.",
+    "cohortHintSplit_other": "Lectures for the whole cohort, exercises split across {{count}} groups."
   },
   "entryForm": {
     "createTitle": "New entry",
@@ -207,5 +224,14 @@
     "addWindow": "Add window",
     "empty": "No periods set. Add a period when a teacher or room is unavailable.",
     "saveError": "Error saving availability window"
+  },
+  "conflicts": {
+    "title_one": "1 conflict in this schedule",
+    "title_other": "{{count}} conflicts in this schedule",
+    "room": "Room {{name}} is booked twice at the same time",
+    "instructor": "{{name}} is scheduled in two places at once",
+    "group": "Group {{id}} has two sessions at the same time",
+    "hint": "Fix these before publishing the schedule.",
+    "badge": "Conflict"
   }
 }

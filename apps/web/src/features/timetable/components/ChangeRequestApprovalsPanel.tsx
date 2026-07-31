@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { TimetableChangeRequestDto } from "@tapizlabs/sdk/timetable";
 import { useApproveChangeRequest, usePendingChangeRequests, useRejectChangeRequest } from "../hooks/useTimetable";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Button, ConfirmDialog, EmptyState, Skeleton, StatusBadge, Surface } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, StatusBadge, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 export function ChangeRequestApprovalsPanel() {
@@ -49,9 +50,7 @@ export function ChangeRequestApprovalsPanel() {
       </Surface>
 
       {isLoading && (
-        <div className="space-y-2">
-          {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16" />)}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && pending.length === 0 && (

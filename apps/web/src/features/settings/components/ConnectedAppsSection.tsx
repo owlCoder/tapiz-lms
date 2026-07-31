@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button, Calendar, Clock, ConfirmDialog, Link2, RefreshCw, Skeleton, WarningTriangle, X } from "@tapizlabs/ui";
+import { Button, Calendar, Clock, ConfirmDialog, Link2, RefreshCw, WarningTriangle, X } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDate } from "../../../utils/date";
@@ -62,11 +64,7 @@ export function ConnectedAppsSection() {
   return (
     <div className="space-y-4">
       <section aria-label={t("connectedApps.title")}>
-        {isLoading && (
-          <div className="space-y-2">
-            {[0, 1].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
-          </div>
-        )}
+        {isLoading && <PageLoadingState size="compact" />}
 
         {!isLoading && isError && (
           <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
@@ -79,10 +77,7 @@ export function ConnectedAppsSection() {
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
-          <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-dashed border-border-hi bg-ink-000/35 px-6 py-8 text-center">
-            <span className="mb-3 grid size-10 place-items-center text-primary-300"><Link2 size={19} /></span>
-            <p className="max-w-sm text-xs-plus leading-relaxed text-txt-3">{t("connectedApps.empty")}</p>
-          </div>
+          <TableEmptyState size="compact" message={t("connectedApps.empty")} />
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) > 0 && (

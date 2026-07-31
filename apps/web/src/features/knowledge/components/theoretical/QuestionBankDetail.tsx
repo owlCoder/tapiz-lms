@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
@@ -13,6 +13,7 @@ import {
   useQuestionBankDetailManager,
   type QuestionWithTags,
 } from "./question-bank-detail";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   isOpen: boolean;
@@ -29,30 +30,7 @@ const FORM_CLOSE_DELAY_MS = 180;
 
 function QuestionListSkeleton() {
   return (
-    <div className="animate-pulse space-y-2">
-      {[0, 1, 2].map((index) => (
-        <div key={index} className="rounded-lg space-y-2 border border-border-hi bg-ink-300 px-4 py-3">
-          <div className="flex justify-between gap-3">
-            <div className="flex-1 space-y-2">
-              <Skeleton className="h-3 w-32" />
-              <Skeleton className="h-4 w-full" />
-            </div>
-            <div className="flex shrink-0 gap-1.5">
-              <Skeleton className="h-6 w-6" />
-              <Skeleton className="h-6 w-6" />
-            </div>
-          </div>
-          <div className="space-y-1 pl-2">
-            {[0, 1, 2].map((optionIndex) => (
-              <div key={optionIndex} className="flex items-center gap-2">
-                <Skeleton className="h-3 w-3 rounded-full" />
-                <Skeleton className="h-3 w-36" />
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+    <PageLoadingState />
   );
 }
 
@@ -141,10 +119,7 @@ export function QuestionBankDetail({
       footer={footer}
     >
       {manager.isLoading || !manager.bank ? (
-        <div className="space-y-4">
-          <Skeleton className="h-8 w-full" />
-          <QuestionListSkeleton />
-        </div>
+        <PageLoadingState />
       ) : (
         <div className="space-y-4">
           {showQuestionList && (
@@ -196,11 +171,9 @@ export function QuestionBankDetail({
           {showQuestionList && manager.isQuestionsLoading ? (
             <QuestionListSkeleton />
           ) : showQuestionList && manager.totalQuestions === 0 ? (
-            <div className="rounded-lg border border-dashed border-border-hi py-10 text-center">
-              <p className="text-sm text-txt-3">
-                {manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
-              </p>
-            </div>
+            <TableEmptyState
+              message={manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
+            />
           ) : showQuestionList ? (
             <>
               <div className="space-y-3">

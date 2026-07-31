@@ -1,9 +1,9 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { quizService } from "@tapizlabs/sdk/knowledge";
-import { Skeleton } from "@tapizlabs/ui";
 import { ChevronRight, Trophy } from "@tapizlabs/ui";
 import { AttemptAnswersPanel } from "./AttemptAnswersPanel";
 import { formatQuizDate, formatScorePercent } from "./utils";
@@ -22,12 +22,7 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
   });
 
   if (isLoading) {
-    return (
-      <div className="animate-pulse space-y-1 px-4 py-3">
-        <Skeleton className="h-3 w-48" />
-        <Skeleton className="h-3 w-32" />
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (attempts.length === 0) {

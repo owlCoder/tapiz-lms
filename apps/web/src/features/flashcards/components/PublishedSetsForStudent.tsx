@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Button, Layers, Skeleton, University } from "@tapizlabs/ui";
+import { ArrowRight, Button, Layers } from "@tapizlabs/ui";
 import { usePublishedSetsForSubject, useStudentPublishedFlashcards } from "../hooks/usePublishedFlashcards";
 import { FlashcardStudyMode } from "./FlashcardStudyMode";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface PublishedSetsForStudentProps {
   /**
@@ -36,21 +38,11 @@ export function PublishedSetsForStudent({ subjectId }: PublishedSetsForStudentPr
       </div>
 
       {subjectId === null ? (
-        <div className="rounded-2xl border border-dashed border-border-hi py-12 text-center">
-          <University aria-hidden="true" className="mx-auto mb-3 h-8 w-8 text-primary-300 opacity-40" />
-          <p className="text-sm text-txt-3">{t("fromTeachers.pickSubject")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("fromTeachers.pickSubject")} />
       ) : isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <Skeleton key={index} className="h-36 rounded-2xl" />
-          ))}
-        </div>
+        <PageLoadingState />
       ) : sets.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border-hi py-12 text-center">
-          <Layers aria-hidden="true" className="mx-auto mb-3 h-8 w-8 text-primary-300 opacity-40" />
-          <p className="text-sm text-txt-3">{t("fromTeachers.empty")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("fromTeachers.empty")} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sets.map((set) => (

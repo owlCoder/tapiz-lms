@@ -1,4 +1,5 @@
 import { HiGHS, Model, sum, type Var } from "@bubblyworld/highs-ts";
+import { MAX_DAILY_SCHOOL_HOURS_PER_GROUP, minutesToSchoolHours } from "./schedulingRules";
 import type {
   SolverAssignment,
   SolverOptions,
@@ -8,13 +9,16 @@ import type {
   TimetableProblem,
 } from "./TimetableOptimizer";
 
-/** Max teaching hours per day for a single student group — Pravilnik Član 4, tačka 3. */
-const MAX_DAILY_HOURS_PER_GROUP = 8;
-
-function slotDurationHours(slot: SolverSlot): number {
+/**
+ * A slot's length in SCHOOL hours (časovi), which is the unit the Pravilnik's daily cap is written
+ * in. Previously this returned clock hours, so a 2-školska-časa block (105 min) was charged 1.75
+ * against a cap of 8 — under-counting every block and letting the model admit days the Pravilnik
+ * does not (e.g. 4 x 3-hour blocks = 12 časova, charged as 11 clock hours).
+ */
+function slotSchoolHours(slot: SolverSlot): number {
   const [startH, startM] = slot.startTime.split(":").map(Number);
   const [endH, endM] = slot.endTime.split(":").map(Number);
-  return (endH * 60 + endM - (startH * 60 + startM)) / 60;
+  return minutesToSchoolHours(endH * 60 + endM - (startH * 60 + startM));
 }
 
 function toMinutes(time: string): number {
@@ -72,10 +76,31 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
       varByCandidateId.set(candidate.id, model.boolVar(candidate.id));
     }
 
+    /**
+     * Each occurrence is placed exactly once — OR explicitly left unscheduled via a slack variable.
+     *
+     * Without the slack, one impossible occurrence makes the entire model infeasible and the FM
+     * gets an empty screen: HiGHS cannot report "everything except these three fit". With it, the
+     * model is always feasible, and `unscheduledPenalty` (far above any soft-constraint weight, so
+     * dropping a class is never traded for comfort) drives the solver to leave out as few as
+     * possible. This mirrors how UniTime/FET present feasible-but-incomplete solutions instead of
+     * all-or-nothing ones.
+     *
+     * A locked occurrence gets no slack: the FM pinned it deliberately, so silently dropping it
+     * would discard an explicit instruction rather than report a conflict.
+     */
     const byOccurrence = groupBy(problem.candidates, (c) => c.occurrenceId);
-    for (const [, candidates] of byOccurrence) {
+    const lockedOccurrences = new Set(problem.activities.filter((a) => a.locked).map((a) => a.occurrenceId));
+    const unscheduledVarByOccurrence = new Map<string, Var>();
+    for (const [occurrenceId, candidates] of byOccurrence) {
       const vars = candidates.map((c) => varByCandidateId.get(c.id)!);
-      model.addConstraint(sum(...vars).eq(1));
+      if (lockedOccurrences.has(occurrenceId)) {
+        model.addConstraint(sum(...vars).eq(1));
+        continue;
+      }
+      const unscheduled = model.boolVar(`unscheduled::${occurrenceId}`);
+      unscheduledVarByOccurrence.set(occurrenceId, unscheduled);
+      model.addConstraint(sum(...vars, unscheduled).eq(1));
     }
 
     // Exclusivity is posted per *overlap clique* rather than per slotId, because candidate slots
@@ -84,7 +109,11 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
     // and 12:15-14:00 — different ids, same actual time.
     const cliques = buildOverlapCliques(problem.slots);
     const candidatesBySlot = groupBy(problem.candidates, (c) => c.slotId);
-    const instructorsByOccurrence = new Map(problem.activities.map((a) => [a.occurrenceId, a.instructorIds]));
+    // Only the instructors actually in the room constrain the timetable. A merged session's
+    // formally-named extras stay free for sessions they really teach.
+    const instructorsByOccurrence = new Map(
+      problem.activities.map((a) => [a.occurrenceId, a.teachingInstructorIds ?? a.instructorIds]),
+    );
     /**
      * The set of groups an activity physically occupies: its own group plus every DESCENDANT
      * (a lecture for "SVI" seats every sub-group), and never its ancestors. Two activities then
@@ -98,7 +127,9 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
         const hierarchy = a.groupHierarchyIds ?? [a.studentGroupId];
         const ancestors = new Set(a.ancestorGroupIds ?? [a.studentGroupId]);
         const selfAndDescendants = hierarchy.filter((id) => id === a.studentGroupId || !ancestors.has(id));
-        return [a.occurrenceId, selfAndDescendants.length > 0 ? selfAndDescendants : [a.studentGroupId]];
+        const seated = selfAndDescendants.length > 0 ? selfAndDescendants : [a.studentGroupId];
+        // Co-seated peers share the room, so they are occupied by this placement too.
+        return [a.occurrenceId, [...new Set([...seated, ...(a.coSeatedGroupIds ?? [])])]];
       }),
     );
 
@@ -174,7 +205,7 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
       for (const groupId of expandedGroupKeys.get(candidate.occurrenceId) ?? []) {
         const key = `d${slot.dayOfWeek}::g${groupId}`;
         const list = byDayGroup.get(key) ?? [];
-        list.push({ candidateVar: varByCandidateId.get(candidate.id)!, hours: slotDurationHours(slot) });
+        list.push({ candidateVar: varByCandidateId.get(candidate.id)!, hours: slotSchoolHours(slot) });
         byDayGroup.set(key, list);
       }
     }
@@ -182,15 +213,69 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
     for (const [, entries] of byDayGroup) {
       // Only constrains groups that could ever exceed the cap on this day — skip trivially-safe sets.
       const maxPossibleHours = entries.reduce((total, e) => total + e.hours, 0);
-      if (maxPossibleHours <= MAX_DAILY_HOURS_PER_GROUP) continue;
+      if (maxPossibleHours <= MAX_DAILY_SCHOOL_HOURS_PER_GROUP) continue;
       const weighted = entries.map((e) => e.candidateVar.times(e.hours));
-      model.addConstraint(sum(...weighted).leq(MAX_DAILY_HOURS_PER_GROUP));
+      model.addConstraint(sum(...weighted).leq(MAX_DAILY_SCHOOL_HOURS_PER_GROUP));
       dailyHoursConstraintCount++;
     }
 
-    const objectiveTerms = problem.candidates
-      .filter((c) => c.penalty !== 0)
-      .map((c) => varByCandidateId.get(c.id)!.times(c.penalty));
+    /**
+     * Compactness: bias each group's sessions toward the middle of the teaching day.
+     *
+     * Without any compactness term the objective only scored individual placements, so the solver
+     * was indifferent between 08:15-13:00 and 07:00 + a five-hour hole + 19:15. Measured on an
+     * 8-subject/3-group semester, a group averaged 13-17 hours of dead gaps per week against 28
+     * hours of teaching, with 12-hour days.
+     *
+     * This is deliberately a per-candidate *cost*, not an exact gap model. The textbook formulation
+     * (continuous per-(group, day) window variables bounded by big-M indicator constraints, then
+     * minimizing `end - start`) was implemented and measured first: it does compress the week
+     * (13.8h -> 11.3h of gaps, 5 teaching days -> 4), but the big-M constraints wreck the LP
+     * relaxation and HiGHS needed ~2 MINUTES to get there, against ~1s before. At the 20s budget it
+     * returned 1 of 32 sessions placed — far worse than no compactness at all. Serverless has no
+     * room for that, and an exact gap objective is what pushes systems like UniTime toward
+     * local search rather than MILP.
+     *
+     * A distance-from-midday penalty is separable (one constant per existing variable, zero new
+     * variables or constraints), so it costs nothing in solve time while still removing the
+     * pathological 07:00 + 19:15 pairings: both extremes are expensive, so a group's sessions
+     * cluster naturally.
+     */
+    const dayMinutes = (time: string): number => {
+      const [h, m] = time.split(":").map(Number);
+      return h * 60 + m;
+    };
+    /** Centre of the teaching day; placements are charged by their distance from it, in hours. */
+    const MIDDAY_MINUTES = 13 * 60;
+    const compactnessCostByCandidateId = new Map<string, number>();
+    if (problem.weights.compactness > 0) {
+      for (const candidate of problem.candidates) {
+        const slot = slotById.get(candidate.slotId);
+        if (!slot) continue;
+        const centre = (dayMinutes(slot.startTime) + dayMinutes(slot.endTime)) / 2;
+        const hoursFromMidday = Math.abs(centre - MIDDAY_MINUTES) / 60;
+        compactnessCostByCandidateId.set(candidate.id, hoursFromMidday * problem.weights.compactness);
+      }
+    }
+
+    /**
+     * Leaving a class out must dominate every comfort penalty combined, or the solver would happily
+     * drop a session to avoid a Saturday. Weighted above the worst case a single placement can
+     * accumulate, so a scheduled-but-ugly slot always beats an unscheduled one.
+     */
+    const candidateCost = (candidateId: string, penalty: number): number =>
+      penalty + (compactnessCostByCandidateId.get(candidateId) ?? 0);
+    // Charged above the worst total a single placement can reach, compactness included, so no
+    // combination of comfort costs ever makes dropping a session look cheaper than placing it.
+    const worstCandidateCost = Math.max(0, ...problem.candidates.map((c) => candidateCost(c.id, c.penalty)));
+    const unscheduledPenalty = 1000 * (1 + worstCandidateCost);
+    const objectiveTerms = [
+      ...problem.candidates
+        .map((c) => ({ id: c.id, cost: candidateCost(c.id, c.penalty) }))
+        .filter((c) => c.cost !== 0)
+        .map((c) => varByCandidateId.get(c.id)!.times(c.cost)),
+      ...[...unscheduledVarByOccurrence.values()].map((v) => v.times(unscheduledPenalty)),
+    ];
     if (objectiveTerms.length > 0) {
       model.minimize(sum(...objectiveTerms));
     } else if (problem.candidates.length > 0) {
@@ -251,8 +336,13 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
         }
       }
 
+      // Read the slack variables rather than diffing against `activities`: an occurrence with no
+      // candidates at all never entered the model, and is reported separately as unplaceable.
+      const assignedOccurrences = new Set(assignments.map((a) => a.occurrenceId));
+      const unscheduled = [...unscheduledVarByOccurrence.keys()].filter((id) => !assignedOccurrences.has(id));
+
       const status = result.status === "timelimit" || result.status === "iterationlimit" ? "timelimit" : "optimal";
-      return { status, assignments, metrics };
+      return { status, assignments, unscheduled, metrics };
     } catch (err) {
       metrics.solvingDurationMs = Date.now() - t0;
       return {

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useSyllabusWeeks } from "../hooks/useSyllabus";
 import { SyllabusWeekList } from "./SyllabusWeekList";
@@ -13,11 +14,7 @@ export function StudentSyllabusPanel({ subjectId }: StudentSyllabusPanelProps) {
   const { data: weeks = [], isLoading } = useSyllabusWeeks(subjectId);
 
   if (isLoading) {
-    return (
-      <div className="space-y-2">
-        {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 w-full rounded-2xl" />)}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (weeks.length === 0) {

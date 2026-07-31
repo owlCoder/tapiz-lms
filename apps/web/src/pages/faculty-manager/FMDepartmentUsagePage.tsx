@@ -9,7 +9,7 @@ import type { DepartmentUsageRowDto } from "../../features/admin";
 import { formatBytes } from "../../features/storage-admin";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import { useBillingUsageForecast } from "../../features/billing";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 /**
  * Storage-growth forecast for the manager's own faculty (proposal #132).
@@ -37,21 +37,6 @@ function StorageForecastBanner({ facultyId }: { facultyId: number }) {
       variant={days <= 30 ? "warn" : "info"}
       text={t("billingUsage.forecast.eta", { count: days })}
     />
-  );
-}
-
-function DepartmentUsageSkeletonRows() {
-  return (
-    <>
-      {[0, 1, 2].map((i) => (
-        <tr key={i} className="border-b border-border/60 last:border-b-0">
-          <td className="px-4 py-3"><Skeleton className="h-4 w-32" /></td>
-          <td className="px-4 py-3"><Skeleton className="h-4 w-10" /></td>
-          <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-          <td className="px-4 py-3"><Skeleton className="h-4 w-14" /></td>
-        </tr>
-      ))}
-    </>
   );
 }
 
@@ -113,7 +98,7 @@ export default function FMDepartmentUsagePage() {
       {facultyId != null && <StorageForecastBanner facultyId={facultyId} />}
 
       <section>
-        <SectionHeader num="01" title={t("departmentUsage.title")} />
+        <SectionHeader title={t("departmentUsage.title")} />
 
         <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
           <div className="overflow-x-auto">
@@ -131,9 +116,13 @@ export default function FMDepartmentUsagePage() {
                 </tr>
               </thead>
               <tbody>
-                {usage.isLoading && <DepartmentUsageSkeletonRows />}
+                {usage.isLoading && (
+                  <tr><td colSpan={4}><PageLoadingState size="compact" /></td></tr>
+                )}
                 {usage.isError && (
-                  <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-signal-400">{t("departmentUsage.errors.generic")}</td></tr>
+                  <tr><td colSpan={4} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("departmentUsage.errors.generic")} />
+                  </td></tr>
                 )}
                 {!usage.isLoading && !usage.isError && rows.map((row) => (
                   <DepartmentRow
@@ -144,7 +133,7 @@ export default function FMDepartmentUsagePage() {
                   />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
-                  <tr><td colSpan={4}><TableEmptyState icon={<Grid size={28} className="text-txt-3" />} message={t("departmentUsage.empty")} /></td></tr>
+                  <tr><td colSpan={4}><TableEmptyState message={t("departmentUsage.empty")} description={t("departmentUsage.emptyDesc")} /></td></tr>
                 )}
               </tbody>
             </table>

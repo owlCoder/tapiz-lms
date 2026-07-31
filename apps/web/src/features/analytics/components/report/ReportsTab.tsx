@@ -2,13 +2,13 @@
 import { useState, useCallback, useMemo } from "react";
 import { Button } from "@tapizlabs/ui";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { reportService } from "@tapizlabs/sdk/reports";
 import { startSpan } from "@tapizlabs/telemetry";
 import { CalendarWeek, CalendarMonth, Repeat, FileText, FormError, InfoBanner, EmptyState } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { useWeeklyReport, useMonthlyReport } from "../../hooks/useReportQueries";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import {
   segmentedTabButtonClass,
   segmentedTabContainerClass,
@@ -20,45 +20,82 @@ type Period = "weekly" | "monthly";
 export function ReportsTab() {
   const { t } = useNamespace('analytics');
   const [period, setPeriod] = useState<Period>("weekly");
-  const [reports, setReports] = useState<SubjectReport[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [error, setError] = useState(false);
-  const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
+  /*
+   * Reports are generated on demand rather than on mount, so this gates the
+   * queries. Once true it stays true: switching period then reads that period's
+   * cache instead of re-running the request, and leaving the tab and coming back
+   * keeps showing the result rather than dropping to the prompt again.
+   */
+  const [requested, setRequested] = useState(false);
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
+  /*
+   * Divergence from the default expansion, not the open set itself: `collapsed`
+   * are subjects the user closed, `opened` are ones they opened by hand. Storing
+   * the delta means a refetch that changes which subjects are at risk still gets
+   * sensible defaults, without discarding what the user has toggled.
+   */
+  const [collapsedIds, setCollapsedIds] = useState<Set<number>>(new Set());
+  const [openedIds, setOpenedIds] = useState<Set<number>>(new Set());
 
-  const load = useCallback(async (p: Period) => {
-    setLoading(true);
-    setLoaded(false);
-    setError(false);
-    setReports([]);
-    setExpandedIds(new Set());
+  const weekly = useWeeklyReport(requested && period === "weekly");
+  const monthly = useMonthlyReport(requested && period === "monthly");
+  const active = period === "weekly" ? weekly : monthly;
+
+  const reports = useMemo<SubjectReport[]>(() => active.data?.reports ?? [], [active.data]);
+  /*
+   * Only a wait with nothing to show takes over the tab. A refetch over existing
+   * data keeps the report on screen and puts the spinner in the refresh button,
+   * so pressing it does not blank out the numbers being compared.
+   */
+  const loading = active.isPending && active.isFetching;
+  const refreshing = active.isFetching;
+  const error = active.isError;
+  const loaded = requested && active.isSuccess;
+
+  /*
+   * Subjects with at-risk students open by default, falling back to the first
+   * subject, then adjusted by whatever the user has toggled since.
+   */
+  const expandedIds = useMemo(() => {
+    const riskIds = new Set(reports.filter((r) => r.studentsAtRisk.length > 0).map((r) => r.subjectId));
+    const base = riskIds.size > 0 ? riskIds : new Set(reports.slice(0, 1).map((r) => r.subjectId));
+    return new Set(
+      reports
+        .map((r) => r.subjectId)
+        .filter((id) => (openedIds.has(id) || base.has(id)) && !collapsedIds.has(id)),
+    );
+  }, [reports, collapsedIds, openedIds]);
+
+  const load = useCallback(() => {
     setSessionTypeFilter(null);
-    try {
-      const res = await startSpan(`analytics-report:${p}`, () =>
-        p === "weekly" ? reportService.getWeekly() : reportService.getMonthly()
-      );
-      setReports(res.data.reports);
-      const riskIds = new Set(res.data.reports.filter((r) => r.studentsAtRisk.length > 0).map((r) => r.subjectId));
-      setExpandedIds(riskIds.size > 0 ? riskIds : new Set(res.data.reports.slice(0, 1).map((r) => r.subjectId)));
-    } catch {
-      setReports([]);
-      setError(true);
-    } finally {
-      setLoading(false);
-      setLoaded(true);
+    setCollapsedIds(new Set());
+    setOpenedIds(new Set());
+    if (!requested) {
+      setRequested(true);
+      return;
     }
-  }, []);
+    // Already generated once: the button is an explicit "give me fresh numbers".
+    void startSpan(`analytics-report:${period}`, () => active.refetch());
+  }, [requested, period, active]);
 
   const handlePeriodChange = (p: Period) => {
     setPeriod(p);
-    load(p);
+    setSessionTypeFilter(null);
+    setCollapsedIds(new Set());
+    setOpenedIds(new Set());
   };
 
   const toggleExpand = (id: number) => {
-    setExpandedIds((prev) => {
+    const isOpen = expandedIds.has(id);
+    setCollapsedIds((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
+      if (isOpen) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+    setOpenedIds((prev) => {
+      const next = new Set(prev);
+      if (isOpen) next.delete(id);
       else next.add(id);
       return next;
     });
@@ -94,7 +131,7 @@ export function ReportsTab() {
         title={t("reports.hint")}
         description={t("reports.hintSub")}
         action={(
-          <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
+          <Button variant="primary" onClick={load} icon={<Repeat size={14} />}>
             {t("reports.generate")}
           </Button>
         )}
@@ -104,22 +141,7 @@ export function ReportsTab() {
 
   if (loading) {
     return (
-      <div className="space-y-4 animate-fade-in-up">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="card space-y-3">
-            <Skeleton className="h-5 w-48" />
-            <Skeleton className="h-3 w-72" />
-            <div className="grid grid-cols-3 gap-3 pt-1">
-              {[0, 1, 2].map((j) => (
-                <div key={j} className="space-y-2">
-                  <Skeleton className="h-3 w-20" />
-                  <Skeleton className="h-6 w-12" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <PageLoadingState />
     );
   }
 
@@ -140,8 +162,8 @@ export function ReportsTab() {
             </button>
           ))}
         </div>
-        <Button variant="primary" onClick={() => load(period)} loading={loading} icon={<Repeat size={14} />}>
-          {loading ? t("reports.loading") : t("reports.refresh")}
+        <Button variant="primary" onClick={load} loading={refreshing} icon={<Repeat size={14} />}>
+          {refreshing ? t("reports.loading") : t("reports.refresh")}
         </Button>
       </div>
 
@@ -196,9 +218,12 @@ export function ReportsTab() {
               </span>
             )}
             <button
-              onClick={() =>
-                setExpandedIds(expandedIds.size === filteredReports.length ? new Set() : new Set(filteredReports.map((r) => r.subjectId)))
-              }
+              onClick={() => {
+                const allOpen = expandedIds.size === filteredReports.length;
+                const ids = filteredReports.map((r) => r.subjectId);
+                setCollapsedIds(allOpen ? new Set(ids) : new Set());
+                setOpenedIds(allOpen ? new Set() : new Set(ids));
+              }}
               className="text-xs text-primary-300 hover:text-primary-400 font-medium transition-colors ml-auto"
             >
               {expandedIds.size === filteredReports.length ? t("reports.collapseAll") : t("reports.expandAll")}

@@ -24,6 +24,9 @@ import type { TimetableGenerateVersion200ResponseOneOf1 } from './timetable-gene
 import type { TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner } from './timetable-generate-version200-response-one-of1-diagnostics-inner';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { TimetableGenerateVersion200ResponseOneOfUnscheduledInner } from './timetable-generate-version200-response-one-of-unscheduled-inner';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { TimetableListVersions200ResponseInner } from './timetable-list-versions200-response-inner';
 
 /**

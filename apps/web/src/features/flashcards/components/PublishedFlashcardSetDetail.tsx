@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Layers, SidePanel, Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { Layers, SidePanel } from "@tapizlabs/ui";
 import type { PublishedFlashcardSet } from "@tapizlabs/sdk/flashcards";
 import { usePublishedFlashcards } from "../hooks/usePublishedFlashcards";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface PublishedFlashcardSetDetailProps {
   set: PublishedFlashcardSet;
@@ -28,15 +30,9 @@ export function PublishedFlashcardSetDetail({ set, onClose }: PublishedFlashcard
       closeLabel={t("detail.close")}
     >
       {isLoading ? (
-        <div className="space-y-2">
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-20 rounded-xl" />
-          ))}
-        </div>
+        <PageLoadingState />
       ) : cards.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border-hi py-10 text-center">
-          <p className="text-sm text-txt-3">{t("published.noCards")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("published.noCards")} />
       ) : (
         <ol className="space-y-2">
           {cards.map((card, index) => (

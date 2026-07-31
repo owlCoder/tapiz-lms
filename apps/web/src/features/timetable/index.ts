@@ -6,6 +6,10 @@ export { ChangeRequestApprovalsPanel } from "./components/ChangeRequestApprovals
 export { DeleteTimetableVersionDialog } from "./components/DeleteTimetableVersionDialog";
 export { DeleteTimetableEntryDialog } from "./components/DeleteTimetableEntryDialog";
 export { WeeklyTimetableGrid } from "./components/WeeklyTimetableGrid";
+export { TimetableWeekGrid } from "./components/TimetableWeekGrid";
+export { TimetableConflictsBanner } from "./components/TimetableConflictsBanner";
+export { findTimetableConflicts, conflictedEntryIds } from "./timetableConflicts";
+export type { TimetableConflict, TimetableConflictKind } from "./timetableConflicts";
 export { ChangeRequestForm } from "./components/ChangeRequestForm";
 export { StudentGroupsPanel } from "./components/StudentGroupsPanel";
 export { AvailabilityPanel } from "./components/AvailabilityPanel";

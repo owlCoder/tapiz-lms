@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../hooks/useSubjectQueries";
 import { Button } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { UserMinus, Users, X } from "@tapizlabs/ui";
 
 interface AssistantPanelProps {
@@ -117,23 +117,7 @@ export function AssistantPanel({
       </div>
 
       {isLoading ? (
-        <div className="space-y-2">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className="flex items-center justify-between rounded-xl border border-border bg-ink-200 px-3 py-2"
-            >
-              <div className="flex items-center gap-3">
-                <Skeleton className="w-8 h-8 rounded-lg shrink-0" />
-                <div className="space-y-1.5">
-                  <Skeleton className="h-3.5 w-36" />
-                  <Skeleton className="h-3 w-24" />
-                </div>
-              </div>
-              <Skeleton className="h-7 w-16 rounded-lg" />
-            </div>
-          ))}
-        </div>
+        <PageLoadingState />
       ) : (
         <div className="space-y-2">
           {assistants.map((a) => (

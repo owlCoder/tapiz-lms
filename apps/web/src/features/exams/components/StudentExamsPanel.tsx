@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
 import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -91,11 +92,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   };
 
   if (isLoading) {
-    return (
-      <div className="space-y-3">
-        {Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (terms.length === 0) {

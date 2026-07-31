@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Check, X } from "@tapizlabs/ui";
 import { MathText } from "../../shared/MathText";
 import type { AttemptResultDto } from "../../../models/Quiz";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface AttemptAnswersPanelProps {
   attempt: AttemptResultDto;
@@ -12,9 +13,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
 
   if (!attempt.answers || attempt.answers.length === 0) {
     return (
-      <div className="border-t border-border-hi bg-ink-400 px-4 py-3 text-center text-xs text-txt-4">
-        {t("quiz.noAnswers")}
-      </div>
+      <TableEmptyState size="compact" message={t("quiz.noAnswers")} />
     );
   }
 

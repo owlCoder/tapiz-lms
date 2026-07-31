@@ -10,7 +10,8 @@ import { PlanGate } from "../../plan";
 import { SettingsCard } from "./shared/SettingsCard";
 import { SettingsPageSection } from "./shared/SettingsPageSection";
 import { SInput } from "./shared/SInput";
-import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Skeleton, Switch, WarningTriangle, X } from "@tapizlabs/ui";
+import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Switch, WarningTriangle, X } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../shared/hooks/useToast";
 
 const STORAGE_SETTINGS_QUERY_KEY = ["storageSettings", "current"];
@@ -60,8 +61,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
   if (isLoading) {
     return (
       <StorageShell embedded={embedded}>
-        <Skeleton className="mb-3 h-5 w-24" />
-        <Skeleton className="h-19 w-full rounded-2xl" />
+        <PageLoadingState size="compact" />
       </StorageShell>
     );
   }
@@ -87,7 +87,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
     <StorageShell embedded={embedded}>
       {!embedded ? <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">{t("storage.title")}</h3> : null}
       <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
-        <div className="flex min-h-[5.25rem] items-center gap-3.5 px-4 py-4">
+        <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300"><Gear size={18} /></span>
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold text-txt-1">{t("storage.byosLabel")}</div>
@@ -120,7 +120,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
           </div>
 
           <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-100/55">
-            <div className="flex min-h-[5.25rem] items-center gap-3.5 px-4 py-4">
+            <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300"><Gear size={18} /></span>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-txt-1">{t("storage.migrateExisting")}</div>

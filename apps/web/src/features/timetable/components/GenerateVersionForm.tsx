@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import type { SolverDiagnostic, TimetableSessionType } from "@tapizlabs/sdk/timetable";
+import type { SolverDiagnostic, TimetableSessionType, UnscheduledSession } from "@tapizlabs/sdk/timetable";
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject, type StudyProgram } from "../../facultyManager";
-import { useGenerateTimetableVersion, useTimetableVersions } from "../hooks/useTimetable";
+import { useGenerateTimetableVersion, useStudentGroups, useTimetableVersions } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { Button, FormError, InfoBanner, Select, SidePanel, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -31,14 +31,39 @@ const MAX_GROUP_SIZE: Partial<Record<TimetableSessionType, number>> = {
   exercise_computer: 16,
 };
 
-/** Client-side preview mirroring `expandWorkloadToRequirements` — never trusted for the actual write, just instant feedback while the FM types. */
-function previewWorkloadGroups(weeklyHours: Record<string, number>, studentCount: number): { sessionType: TimetableSessionType; groupCount: number }[] {
+/**
+ * Client-side preview mirroring `expandWorkloadToRequirements` — never trusted for the actual
+ * write, just instant feedback while the FM types.
+ *
+ * `declaredGroups` is the cohort's own child-group count when one is selected: it overrides the
+ * headcount split server-side, so the preview has to honour it too or it would promise a different
+ * number of sessions than generation produces. Auditorne vežbe then merge as many whole groups as
+ * fit under the 32-student cap, the way the official schedules pair them ("3,4").
+ */
+function previewWorkloadGroups(
+  weeklyHours: Record<string, number>,
+  studentCount: number,
+  declaredGroups = 0,
+): { sessionType: TimetableSessionType; groupCount: number }[] {
   const rows: { sessionType: TimetableSessionType; groupCount: number }[] = [];
   for (const [sessionType, hours] of Object.entries(weeklyHours)) {
     if (!hours || hours <= 0) continue;
     const maxGroupSize = MAX_GROUP_SIZE[sessionType as TimetableSessionType];
-    const groupCount = maxGroupSize != null && studentCount > 0 ? Math.max(1, Math.ceil(studentCount / maxGroupSize)) : 1;
-    rows.push({ sessionType: sessionType as TimetableSessionType, groupCount });
+    if (maxGroupSize == null) {
+      rows.push({ sessionType: sessionType as TimetableSessionType, groupCount: 1 });
+      continue;
+    }
+    const splitCount = declaredGroups > 0
+      ? declaredGroups
+      : studentCount > 0 ? Math.max(1, Math.ceil(studentCount / maxGroupSize)) : 1;
+    const perGroup = splitCount > 0 ? Math.ceil(studentCount / splitCount) : 0;
+    const perSession = sessionType === "exercise_auditory" && perGroup > 0
+      ? Math.max(1, Math.floor(maxGroupSize / perGroup))
+      : 1;
+    rows.push({
+      sessionType: sessionType as TimetableSessionType,
+      groupCount: Math.ceil(splitCount / perSession),
+    });
   }
   return rows;
 }
@@ -47,6 +72,16 @@ interface GenerateVersionFormProps {
   isOpen: boolean;
   /** `unappliedLockCount` > 0 means pins from the base version could not be kept. */
   onDone: (ok: boolean, unappliedLockCount?: number) => void;
+}
+
+/**
+ * Sessions the solver could not fit. Shown as a blocking review step rather than a toast: the draft
+ * exists but is incomplete, and the FM has to decide what to cut or where to add capacity — a
+ * message that disappears after a few seconds would let an incomplete schedule reach students.
+ */
+interface UnscheduledReport {
+  sessions: UnscheduledSession[];
+  unappliedLockCount: number;
 }
 
 export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps) {
@@ -67,6 +102,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   const [showManual, setShowManual] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<SolverDiagnostic[] | null>(null);
+  const [unscheduledReport, setUnscheduledReport] = useState<UnscheduledReport | null>(null);
   // Which existing version's pinned slots to keep. "" = generate from scratch.
   const [basedOnVersionId, setBasedOnVersionId] = useState("");
 
@@ -103,6 +139,48 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   }, [studyProgramId, programSubjects, programSubjectsLoaded]);
 
   const { mutate: generate, isPending } = useGenerateTimetableVersion();
+
+  /**
+   * The cohort every subject is scheduled for. Lectures are held for this whole group ("SVI"),
+   * while exercises split across its child groups — sending both is what keeps a student's weekly
+   * load "all lectures + my own exercises" instead of charging one cohort with every parallel
+   * group's hours (which reads as a 77h week against a 40h ceiling and is rejected outright).
+   */
+  const { data: studentGroups = [] } = useStudentGroups();
+  const [cohortGroupId, setCohortGroupId] = useState("");
+  const parentGroups = studentGroups.filter((g) => g.parentGroupId == null && g.studyProgramId === Number(studyProgramId));
+  const exerciseChildGroups = studentGroups
+    .filter((g) => cohortGroupId !== "" && g.parentGroupId === Number(cohortGroupId));
+  const exerciseGroupIds = exerciseChildGroups.map((g) => g.id);
+  /**
+   * Group size taken from the cohort's own child groups rather than assumed. Programs differ (PR
+   * runs ~16 per group, others ~10), and that number decides both how many exercise groups there
+   * are and how many of them share a room for auditorne vežbe.
+   */
+  const declaredGroupSize = exerciseChildGroups
+    .map((g) => g.studentCount ?? 0)
+    .filter((n) => n > 0)
+    .sort((a, b) => b - a)[0] ?? 0;
+  /**
+   * The cohort's real headcount, preferred over the placeholder default: it decides the group split
+   * and the room capacity each session is matched against, so a guessed number produces a schedule
+   * built for the wrong number of students.
+   */
+  const cohortStudentCount = parentGroups.find((g) => String(g.id) === cohortGroupId)?.studentCount
+    ?? (declaredGroupSize > 0 ? declaredGroupSize * exerciseChildGroups.length : 0);
+  // Changing the program can invalidate the chosen cohort; resolve it here rather than writing
+  // state during render.
+  const effectiveCohortGroupId = parentGroups.some((g) => String(g.id) === cohortGroupId) ? cohortGroupId : "";
+
+  // Picking a cohort replaces the placeholder headcount on every row with that cohort's real one.
+  // Only fires on an actual cohort change, so an FM who then edits a row keeps their own number.
+  const appliedCohortCount = useRef<string | null>(null);
+  useEffect(() => {
+    if (effectiveCohortGroupId === "" || cohortStudentCount <= 0) return;
+    if (appliedCohortCount.current === effectiveCohortGroupId) return;
+    appliedCohortCount.current = effectiveCohortGroupId;
+    setWorkloads((prev) => prev.map((w) => ({ ...w, studentCount: cohortStudentCount })));
+  }, [effectiveCohortGroupId, cohortStudentCount]);
 
   // Only versions for the same program/semester/year can donate locks — the backend rejects any
   // other base, so offering one here would just produce an error the FM can't act on.
@@ -148,6 +226,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   const handleSubmit = () => {
     setError(null);
     setDiagnostics(null);
+    setUnscheduledReport(null);
     if (!studyProgramId) { setError(t("generate.studyProgramRequired")); return; }
     if (!academicYear.trim()) { setError(t("generate.academicYearRequired")); return; }
     if (requirements.length === 0 && workloads.length === 0) { setError(t("generate.requirementsRequired")); return; }
@@ -159,18 +238,38 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         academicYear: academicYear.trim(),
         label: label.trim(),
         requirements,
-        workloads,
+        // Every workload targets the selected cohort: its parent group for lectures, its children
+        // for exercises. Left off entirely when no cohort is chosen, which keeps the previous
+        // (group-less) behavior rather than sending a half-specified hierarchy.
+        workloads: effectiveCohortGroupId === ""
+          ? workloads
+          : workloads.map((w) => ({
+              ...w,
+              studentGroupId: Number(effectiveCohortGroupId),
+              ...(exerciseGroupIds.length > 0 ? { exerciseGroupIds } : {}),
+              // The cohort's real group size, so računarske vežbe get one group per lab and
+              // auditorne merge only as far as the 32-student cap allows.
+              ...(declaredGroupSize > 0
+                ? { groupSizes: { exercise_computer: Math.min(declaredGroupSize, 16) } }
+                : {}),
+            })),
         ...(effectiveBasedOnVersionId !== "" ? { basedOnVersionId: Number(effectiveBasedOnVersionId) } : {}),
       },
       {
         onSuccess: (result) => {
           if (result.status === "infeasible") {
             setDiagnostics(result.diagnostics);
-          } else {
-            // Report dropped pins instead of a clean success: the new schedule is missing slots
-            // the FM had fixed, and they'd otherwise only find out by re-checking each one.
-            onDone(true, result.unappliedLockCount);
+            return;
           }
+          // A partial schedule stays on screen for review: the draft was created, but these
+          // sessions have no slot, and a toast would let that slip past unnoticed.
+          if (result.unscheduled.length > 0) {
+            setUnscheduledReport({ sessions: result.unscheduled, unappliedLockCount: result.unappliedLockCount });
+            return;
+          }
+          // Report dropped pins instead of a clean success: the new schedule is missing slots
+          // the FM had fixed, and they'd otherwise only find out by re-checking each one.
+          onDone(true, result.unappliedLockCount);
         },
         onError: (err) => setError(resolveApiError(err, t("generate.error"))),
       },
@@ -186,7 +285,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
       icon={<Icon.Zap size={18} className="text-primary-300" />}
       closeLabel={t("form.cancel")}
       footer={
-        diagnostics ? null : (
+        diagnostics || unscheduledReport ? null : (
           <div className="flex gap-2">
             <Button type="button" fullWidth icon={<Icon.Check size={14} />} loading={isPending} onClick={handleSubmit}>
               {isPending ? t("generate.generating") : t("generate.generate")}
@@ -198,7 +297,43 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         )
       }
     >
-      {diagnostics ? (
+      {unscheduledReport ? (
+        <div className="space-y-4">
+          <InfoBanner
+            title={t("generate.partialTitle")}
+            description={t("generate.partialSubtitle", { count: unscheduledReport.sessions.length })}
+          />
+          <div className="space-y-2">
+            {unscheduledReport.sessions.map((s) => (
+              <Surface key={s.occurrenceKey} radius="lg" padding="sm" className="border-warn/40 bg-warn/5">
+                <p className="text-sm font-medium text-txt-1">
+                  {subjectsById.get(s.subjectId)?.name ?? t("generate.unknownSubject")}
+                </p>
+                <p className="mt-0.5 text-xs text-txt-3">
+                  {t(`sessionType.${s.sessionType}`)}
+                  {s.groupLabel !== "" && ` · ${t("generate.groupLabel", { label: s.groupLabel })}`}
+                </p>
+              </Surface>
+            ))}
+          </div>
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-txt-3">{t("generate.suggestionsLabel")}</p>
+            <ul className="list-inside list-disc space-y-0.5 text-xs text-txt-2">
+              <li>{t("generate.partialHintRooms")}</li>
+              <li>{t("generate.partialHintSaturday")}</li>
+              <li>{t("generate.partialHintLoad")}</li>
+            </ul>
+          </div>
+          <Button
+            type="button"
+            fullWidth
+            icon={<Icon.Check size={14} />}
+            onClick={() => onDone(true, unscheduledReport.unappliedLockCount)}
+          >
+            {t("generate.partialContinue")}
+          </Button>
+        </div>
+      ) : diagnostics ? (
         <div className="space-y-4">
           <InfoBanner title={t("generate.infeasibleTitle")} description={t("generate.infeasibleSubtitle")} />
           <div className="space-y-3">
@@ -249,6 +384,22 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
           <input type="text" value={label} onChange={(e) => setLabel(e.target.value)} className={iS} maxLength={200} placeholder={t("generate.labelPlaceholder")} />
         </Field>
 
+        {parentGroups.length > 0 && (
+          <Field label={t("generate.cohortLabel")}>
+            <Select value={effectiveCohortGroupId} onChange={(e) => setCohortGroupId(e.target.value)} className={iS}>
+              <option value="">{t("generate.cohortNone")}</option>
+              {parentGroups.map((g) => (
+                <option key={g.id} value={g.id}>{g.name}</option>
+              ))}
+            </Select>
+            <p className="mt-1 text-xs text-txt-4">
+              {effectiveCohortGroupId !== "" && exerciseGroupIds.length > 0
+                ? t("generate.cohortHintSplit", { count: exerciseGroupIds.length })
+                : t("generate.cohortHint")}
+            </p>
+          </Field>
+        )}
+
         {lockSourceVersions.length > 0 && (
           <Field label={t("generate.basedOnLabel")}>
             <Select value={effectiveBasedOnVersionId} onChange={(e) => setBasedOnVersionId(e.target.value)} className={iS}>
@@ -274,7 +425,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
 
           {workloads.map((w, i) => {
             const subject = subjectsById.get(w.subjectId);
-            const preview = subject ? previewWorkloadGroups(subject.weeklyHours ?? {}, w.studentCount) : [];
+            const preview = subject ? previewWorkloadGroups(subject.weeklyHours ?? {}, w.studentCount, exerciseGroupIds.length) : [];
             return (
               <div key={i} className="space-y-2 rounded-xl border border-border/50 bg-ink-300/25 p-3">
                 <div className="flex items-center justify-between gap-2">

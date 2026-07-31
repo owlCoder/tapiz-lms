@@ -12,6 +12,7 @@ import type {
   StudentProgressPoint,
   StudentProgressSummary,
 } from "../../utils/studentProgressSeries";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export interface StudentProgressDashboardProps {
   series: StudentProgressPoint[];
@@ -54,17 +55,7 @@ export function StudentProgressDashboard({
 
   if (loading) {
     return (
-      <div className="space-y-5">
-        <div className="grid grid-cols-3 gap-3">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="card py-5 animate-pulse">
-              <div className="h-8 bg-ink-400 rounded w-1/2 mx-auto" />
-              <div className="h-3 bg-ink-400 rounded w-2/3 mx-auto mt-3" />
-            </div>
-          ))}
-        </div>
-        <div className="card h-72 animate-pulse" />
-      </div>
+      <PageLoadingState />
     );
   }
 

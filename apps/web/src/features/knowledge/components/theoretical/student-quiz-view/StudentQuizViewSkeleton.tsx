@@ -1,19 +1,10 @@
-import { Skeleton } from "@tapizlabs/ui";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function StudentQuizViewSkeleton() {
-  return (
-    <div className="animate-pulse space-y-3">
-      {[0, 1].map((index) => (
-        <div key={index} className="rounded-xl border border-border/70 bg-ink-300/35 px-4 py-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex-1 space-y-1.5">
-              <Skeleton className="h-4 w-40" />
-              <Skeleton className="h-3 w-56" />
-            </div>
-            <Skeleton className="h-6 w-16 shrink-0" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  return <PageLoadingState />;
 }

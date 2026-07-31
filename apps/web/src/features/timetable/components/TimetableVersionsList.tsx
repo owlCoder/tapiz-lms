@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { TimetableVersionDto } from "@tapizlabs/sdk/timetable";
-import { Badge, Button, Skeleton, StatusBadge, Surface } from "@tapizlabs/ui";
+import { Badge, Button, StatusBadge, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface TimetableVersionsListProps {
@@ -11,6 +12,7 @@ interface TimetableVersionsListProps {
   onPublish: (version: TimetableVersionDto) => void;
   onDelete: (version: TimetableVersionDto) => void;
   onExportPdf: (version: TimetableVersionDto) => void;
+  onExportRoomOccupancy: (version: TimetableVersionDto) => void;
 }
 
 const STATUS_VARIANT: Record<TimetableVersionDto["status"], "success" | "pending" | "default"> = {
@@ -19,15 +21,11 @@ const STATUS_VARIANT: Record<TimetableVersionDto["status"], "success" | "pending
   archived: "default",
 };
 
-export function TimetableVersionsList({ versions, isLoading, selectedVersionId, onSelect, onPublish, onDelete, onExportPdf }: TimetableVersionsListProps) {
+export function TimetableVersionsList({ versions, isLoading, selectedVersionId, onSelect, onPublish, onDelete, onExportPdf, onExportRoomOccupancy }: TimetableVersionsListProps) {
   const { t } = useTranslation("timetable");
 
   if (isLoading) {
-    return (
-      <div className="space-y-2">
-        {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16" />)}
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (versions.length === 0) {
@@ -56,6 +54,15 @@ export function TimetableVersionsList({ versions, isLoading, selectedVersionId, 
             <div className="flex shrink-0 items-center gap-2" onClick={(e) => e.stopPropagation()}>
               <Button type="button" variant="secondary" size="xs" icon={<Icon.Download size={13} />} onClick={() => onExportPdf(version)}>
                 {t("versions.exportPdf")}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="xs"
+                icon={<Icon.Presentation size={13} />}
+                onClick={() => onExportRoomOccupancy(version)}
+              >
+                {t("versions.exportRoomOccupancy")}
               </Button>
               {version.status === "draft" && (
                 <Button type="button" variant="primary" size="xs" icon={<Icon.Check size={13} />} onClick={() => onPublish(version)}>

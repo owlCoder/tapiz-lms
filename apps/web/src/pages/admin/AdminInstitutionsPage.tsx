@@ -1,7 +1,8 @@
+import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Accordion, Ban, Button, Check, ConfirmDialog, Edit, FormError, Gear, Image, Layers, Plus, RefreshCw, Select, SidePanel, Skeleton, Trash, type AccordionItem, X } from "@tapizlabs/ui";
+import { Accordion, Ban, Button, Check, ConfirmDialog, Edit, FormError, Gear, Image, Layers, Plus, RefreshCw, Select, SidePanel, Trash, type AccordionItem, X } from "@tapizlabs/ui";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -11,6 +12,7 @@ import {
   type Department, type Chair, type Faculty, type University, useUniversities, useFacultiesByUniversity,
 } from "../../features/admin";
 import { PLAN_TYPES } from "../../features/plan/planConfig";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 type ArchiveTarget = { kind: "dept"; item: Department } | { kind: "chair"; item: Chair } | null;
 type PanelMode =
@@ -79,14 +81,14 @@ function FacultyDepartmentsPanel({ facultyId, actions }: { facultyId: number; ac
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <SectionHeader num="01" title={t("departments.sectionDepts")} />
+          <SectionHeader title={t("departments.sectionDepts")} />
           <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => actions.openNewDept(facultyId)}>{t("departments.newDept")}</Button>
         </div>
 
         {loadingDept ? (
-          <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
+          <PageLoadingState />
         ) : departments.length === 0 ? (
-          <div className="rounded-lg border border-border px-4 py-8 text-center text-txt-4 text-sm bg-ink-200">{t("departments.emptyDepts")}</div>
+          <TableEmptyState size="compact" message={t("departments.emptyDepts")} />
         ) : (
           <div className="space-y-2">
             {departments.map((d) => (
@@ -104,18 +106,18 @@ function FacultyDepartmentsPanel({ facultyId, actions }: { facultyId: number; ac
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <SectionHeader num="02" title={selectedDeptId ? t("departments.sectionChairs") : t("departments.sectionSelectDept")} />
+          <SectionHeader title={selectedDeptId ? t("departments.sectionChairs") : t("departments.sectionSelectDept")} />
           {selectedDeptId && (
             <Button variant="primary" size="xs" icon={<Plus size={12} />} onClick={() => actions.openNewChair(selectedDeptId)}>{t("departments.newChair")}</Button>
           )}
         </div>
 
         {!selectedDeptId ? (
-          <div className="rounded-lg border border-border bg-ink-200 px-4 py-10 text-center text-txt-4 text-sm">{t("departments.emptyChairs")}</div>
+          <TableEmptyState size="compact" message={t("departments.emptyChairs")} />
         ) : loadingChairs ? (
-          <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
+          <PageLoadingState />
         ) : chairs.length === 0 ? (
-          <div className="rounded-lg border border-border bg-ink-200 px-4 py-8 text-center text-txt-4 text-sm">{t("departments.emptyChairsNone")}</div>
+          <TableEmptyState size="compact" message={t("departments.emptyChairsNone")} />
         ) : (
           <div className="space-y-2">
             {chairs.map((ch) => (
@@ -146,9 +148,9 @@ function UniversityFacultiesAccordion({ university, facultyActions, departmentAc
       </div>
 
       {isLoading ? (
-        <Skeleton className="h-16 w-full" />
+        <PageLoadingState size="compact" />
       ) : faculties.length === 0 ? (
-        <p className="rounded-lg border border-border bg-ink-200 px-4 py-10 text-center text-sm text-txt-4">{t("faculties.empty")}</p>
+        <TableEmptyState size="compact" message={t("faculties.empty")} />
       ) : (
         <Accordion
           items={faculties.map((f: Faculty) => ({
@@ -355,11 +357,11 @@ export default function AdminInstitutionsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("institutions.section")} />
+          <SectionHeader title={t("institutions.section")} />
           <div className="mt-4">
-            {loadingUniversities && <p className="text-xs text-txt-4">{tc("common.loading")}</p>}
+            {loadingUniversities && <PageLoadingState size="compact" />}
             {!loadingUniversities && universities.length === 0 && (
-              <p className="rounded-lg border border-border bg-ink-200 px-4 py-10 text-center text-sm text-txt-4">{t("universities.empty")}</p>
+              <TableEmptyState size="compact" message={t("universities.empty")} />
             )}
             {!loadingUniversities && universities.length > 0 && (
               <Accordion

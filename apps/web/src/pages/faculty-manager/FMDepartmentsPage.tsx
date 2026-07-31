@@ -100,7 +100,7 @@ export default function FMDepartmentsPage() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section>
-            <SectionHeader num="01" title={t("departments.sectionDepts")} />
+            <SectionHeader title={t("departments.sectionDepts")} />
             <ListSearchInput
               value={deptQuery}
               onChange={setDeptQuery}
@@ -111,7 +111,6 @@ export default function FMDepartmentsPage() {
               departments={filteredDepartments}
               selectedDepartmentId={actions.selectedDept}
               isLoading={loadingDepartments}
-              loadingLabel={tc("common.loading")}
               emptyLabel={deptQuery.trim() ? t("fm.departments.noMatches") : t("departments.emptyDepts")}
               nameColumnLabel={t("fm.departments.columns.name")}
               shortNameColumnLabel={t("fm.departments.columns.short")}
@@ -131,7 +130,6 @@ export default function FMDepartmentsPage() {
           <section>
             <div className="mb-2 flex items-center justify-between">
               <SectionHeader
-                num="02"
                 title={
                   selectedDeptObj
                     ? `${t("departments.sectionChairs")} · ${selectedDeptObj.shortName ?? selectedDeptObj.name}`

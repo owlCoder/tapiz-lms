@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { Surface } from "@tapizlabs/ui";
 import { useDepartmentComparison } from "../../hooks/useFacultyAnalytics";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function DepartmentComparisonTable() {
   const { t } = useTranslation("admin");
   const { data = [], isLoading } = useDepartmentComparison();
 
   if (isLoading) {
-    return <div className="text-sm text-txt-3">{t("fm.kpiDashboard.loading")}</div>;
+    return <PageLoadingState />;
   }
   if (data.length === 0) return null;
 

@@ -3,6 +3,7 @@ import { SheetFull } from "../../../shared/models/SheetFull";
 import { useScoreDistribution } from "../hooks";
 import { GradeHistogramChart } from "../../analytics";
 import { SkeletonCard } from "@tapizlabs/ui";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   const { t } = useTranslation("scoresheet");
@@ -11,9 +12,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
 
   if (numCols.length === 0)
     return (
-      <div className="rounded-2xl border border-dashed border-border/70 bg-ink-100/42 px-6 py-12 text-center text-sm text-txt-3">
-        {t("stats.noNumericCols")}
-      </div>
+      <TableEmptyState message={t("stats.noNumericCols")} />
     );
 
   if (isLoading || !distribution)

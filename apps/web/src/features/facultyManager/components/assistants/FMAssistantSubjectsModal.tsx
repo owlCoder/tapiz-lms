@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useQuery } from "@tanstack/react-query";
 import { SidePanel } from "@tapizlabs/ui";
 import { BookOpen } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { facultyManagerService } from "@tapizlabs/sdk/faculty-manager";
 import type { FMAssistantRow } from "./FMAssistantTableRow";
 
@@ -38,9 +38,7 @@ export function FMAssistantSubjectsModal({ assistant, onClose }: Props) {
       closeLabel={t("fm.assistantForm.cancel")}
     >
       {isLoading ? (
-        <div className="space-y-2">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-12 w-full rounded-lg" />)}
-        </div>
+        <PageLoadingState />
       ) : subjects.length === 0 ? (
         <EmptyState message={t("fm.assistants.noSubjects")} />
       ) : (

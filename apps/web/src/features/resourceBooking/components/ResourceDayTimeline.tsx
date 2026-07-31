@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { ResourceBookingDto } from "@tapizlabs/sdk/resource-booking";
-import { Button, EmptyState, Skeleton, StatusBadge, Surface } from "@tapizlabs/ui";
+import { Button, EmptyState, StatusBadge, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { dateLocale } from "../../../utils/date";
 
@@ -106,11 +107,7 @@ export function ResourceDayTimeline({
       </div>
 
       {isLoading && (
-        <div className="space-y-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-14" />
-          ))}
-        </div>
+        <PageLoadingState />
       )}
 
       {!isLoading && segments.length === 0 && (

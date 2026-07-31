@@ -39,7 +39,7 @@ export function AssistantMaterialList({ subjectId, createOpen, onCreateOpenChang
         )}
       </DeferredPanel>
 
-      {manager.listPending && <SkeletonMaterialList count={4} />}
+      {manager.listPending && <SkeletonMaterialList />}
       {!manager.isLoading && manager.allMaterials.length === 0 && <MaterialsEmptyState />}
 
       {manager.allMaterials.length > 0 && (

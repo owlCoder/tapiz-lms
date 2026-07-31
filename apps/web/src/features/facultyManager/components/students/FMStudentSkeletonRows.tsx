@@ -1,18 +1,16 @@
-import { Skeleton } from "@tapizlabs/ui";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
-const COLUMN_WIDTH_CLASSES = ["w-40", "w-44", "w-28", "w-16", "w-20"];
-
-export function FMStudentSkeletonRows() {
+export function FMStudentSkeletonRows({ cols = 5 }: { cols?: number } = {}) {
   return (
-    <>
-      {Array.from({ length: 6 }).map((_, i) => (
-        <tr key={i} className="border-t border-border/60">
-          {COLUMN_WIDTH_CLASSES.map((w, j) => (
-            <td key={j} className="px-4 py-3"><Skeleton className={`h-4 ${w}`} /></td>
-          ))}
-        </tr>
-      ))}
-    </>
+    <tr>
+      <td colSpan={cols}>
+        <PageLoadingState size="compact" />
+      </td>
+    </tr>
   );
 }
-

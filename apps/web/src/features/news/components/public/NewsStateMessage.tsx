@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface NewsStateMessageProps {
   message: string;
@@ -8,16 +9,13 @@ interface NewsStateMessageProps {
 
 export function NewsStateMessage({ message, actionHref, actionLabel }: NewsStateMessageProps) {
   return (
-    <div className="rounded-lg border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
-      {message}
-      {actionHref && actionLabel && (
-        <>
-          {" "}
-          <Link className="text-primary-300 underline" to={actionHref}>
-            {actionLabel}
-          </Link>
-        </>
-      )}
-    </div>
+    <TableEmptyState
+      message={message}
+      action={actionHref && actionLabel ? (
+        <Link className="text-primary-300 underline" to={actionHref}>
+          {actionLabel}
+        </Link>
+      ) : undefined}
+    />
   );
 }

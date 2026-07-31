@@ -1,8 +1,10 @@
+import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import { ActionMenu, Ban, CheckCircle, Download, Edit, Gear } from "@tapizlabs/ui";
 import { formatMinor, type useInvoices } from "../../../features/billing";
 import { AdminBillingStatusBadge } from "../AdminBillingStatusBadge";
 import { formatDate } from "./types";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 type InvoiceRow = ReturnType<typeof useInvoices>["data"] extends (infer T)[] | undefined ? T : never;
 
@@ -18,7 +20,6 @@ interface Props {
 
 export function AdminBillingInvoiceTable({ rows, isLoading, onEdit, onIssue, onMarkPaid, onDownload, onVoid }: Props) {
   const { t } = useTranslation("admin");
-  const { t: tc } = useTranslation("common");
 
   return (
     <div className="rounded-lg max-w-full overflow-hidden border border-border bg-ink-200">
@@ -37,7 +38,7 @@ export function AdminBillingInvoiceTable({ rows, isLoading, onEdit, onIssue, onM
           </thead>
           <tbody>
             {isLoading ? (
-              <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr>
+              <tr><td colSpan={7}><PageLoadingState size="compact" /></td></tr>
             ) : rows.map((inv) => (
               <tr key={inv.id} className="border-b border-border last:border-b-0">
                 <td className="px-3 py-3 text-xs text-txt-1">{inv.number ?? `#${inv.id}`}</td>
@@ -80,7 +81,9 @@ export function AdminBillingInvoiceTable({ rows, isLoading, onEdit, onIssue, onM
               </tr>
             ))}
             {!isLoading && rows.length === 0 && (
-              <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{t("billing.empty")}</td></tr>
+              <tr><td colSpan={7} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("billing.empty")} />
+                  </td></tr>
             )}
           </tbody>
         </table>

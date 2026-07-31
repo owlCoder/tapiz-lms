@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useNamespace } from "../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button, ConfirmDialog, InfoBanner, Plus, SegmentedTabs } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -11,25 +12,37 @@ import {
   DeleteTimetableVersionDialog,
   GenerateVersionForm,
   StudentGroupsPanel,
+  TimetableConflictsBanner,
   TimetableEntriesTable,
   TimetableEntryForm,
   TimetableVersionsList,
+  TimetableWeekGrid,
+  conflictedEntryIds,
+  findTimetableConflicts,
   useDeleteTimetableEntry,
   useDeleteTimetableVersion,
   usePublishTimetableVersion,
   useTimetableEntries,
   useTimetableVersions,
 } from "../../features/timetable";
+import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } from "../../features/facultyManager";
 import { timetableService } from "@tapizlabs/sdk/timetable";
+import { resourceBookingService } from "@tapizlabs/sdk/resource-booking";
 import type { TimetableEntryDto, TimetableVersionDto } from "@tapizlabs/sdk/timetable";
 
 type Tab = "entries" | "approvals" | "groups" | "availability";
+/** How the selected version's entries are rendered: spatial week view, or the editable row list. */
+type EntriesView = "grid" | "table";
 
 export default function FMTimetablePage() {
-  const { t } = useTranslation("timetable");
+  // `useNamespace`, not a bare `useTranslation`: namespaces are lazy-loaded, and without this the
+  // whole page rendered raw keys ("page.title", "generate.title") even though every locale had the
+  // translations. The child components translate against the same namespace this loads.
+  const { t } = useNamespace("timetable");
   const { showToast } = useToast();
 
   const [tab, setTab] = useState<Tab>("entries");
+  const [entriesView, setEntriesView] = useState<EntriesView>("grid");
   const [selectedVersionId, setSelectedVersionId] = useState<number | null>(null);
 
   const [showGenerate, setShowGenerate] = useState(false);
@@ -41,6 +54,34 @@ export default function FMTimetablePage() {
 
   const { data: versions = [], isLoading: loadingVersions } = useTimetableVersions();
   const { data: entries = [], isLoading: loadingEntries } = useTimetableEntries(selectedVersionId ?? 0);
+
+  // Lookup lists for turning ids into names. Shared by the week grid and the conflicts banner; the
+  // entries table runs the same queries, and React Query dedupes them by key.
+  const { data: subjects = [] } = useQuery<FMDepartmentSubject[]>({
+    queryKey: ["facultyManager", "departmentSubjects"],
+    queryFn: () => facultyManagerService.getDepartmentSubjects().then((r) => r.data),
+  });
+  const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
+    queryKey: ["facultyManager", "assistants"],
+    queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+  });
+  const { data: rooms = [] } = useQuery({
+    queryKey: ["resource-booking", "rooms"],
+    queryFn: () => resourceBookingService.listRooms().then((r) => r.data),
+  });
+
+  const subjectName = (id: number) => subjects.find((s) => s.id === id)?.name ?? `#${id}`;
+  const roomName = (id: number | null) =>
+    id != null ? (rooms.find((r) => r.id === id)?.name ?? `#${id}`) : t("table.noRoom");
+  const instructorName = (id: number) => {
+    const assistant = assistants.find((a) => a.id === id);
+    return assistant ? `${assistant.firstName} ${assistant.lastName}` : `#${id}`;
+  };
+
+  // Recomputed on every entry edit — hand edits after generation can reintroduce clashes the solver
+  // had ruled out, and nothing on the server re-checks a whole version.
+  const conflicts = useMemo(() => findTimetableConflicts(entries), [entries]);
+  const conflictedIds = useMemo(() => conflictedEntryIds(conflicts), [conflicts]);
 
   const { mutate: deleteEntry, isPending: deletingEntry } = useDeleteTimetableEntry();
   const { mutate: deleteVersion, isPending: deletingVersion } = useDeleteTimetableVersion();
@@ -82,6 +123,14 @@ export default function FMTimetablePage() {
     }
   };
 
+  const handleExportRoomOccupancy = async (version: TimetableVersionDto) => {
+    try {
+      await timetableService.downloadRoomOccupancyPdf(version.id, version.label);
+    } catch {
+      showToast(t("versions.exportError"), false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -104,8 +153,13 @@ export default function FMTimetablePage() {
         onPublish={setPublishTarget}
         onDelete={setDeleteVersionTarget}
         onExportPdf={handleExportPdf}
+        onExportRoomOccupancy={handleExportRoomOccupancy}
       />
 
+      {/* Held back until the versions land: the tabs below all operate on a
+          selected version, so showing them beside the loader offers controls
+          that cannot do anything yet. */}
+      {!loadingVersions && (
       <div className="space-y-5">
         <SegmentedTabs
           items={[
@@ -123,17 +177,45 @@ export default function FMTimetablePage() {
             <InfoBanner text={t("page.selectVersionFirst")} />
           ) : (
             <div className="space-y-5">
-              <div className="flex justify-end">
+              <TimetableConflictsBanner
+                conflicts={conflicts}
+                roomName={roomName}
+                instructorName={instructorName}
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <SegmentedTabs
+                  items={[
+                    { id: "grid", label: t("page.viewGrid"), icon: <Icon.CalendarMonth size={14} /> },
+                    { id: "table", label: t("page.viewTable"), icon: <Icon.Table size={14} /> },
+                  ]}
+                  activeId={entriesView}
+                  onChange={(id) => setEntriesView(id as EntriesView)}
+                />
                 <Button variant="secondary" size="sm" icon={<Plus size={13} />} onClick={() => setShowCreateEntry(true)}>
                   {t("entryForm.createTitle")}
                 </Button>
               </div>
-              <TimetableEntriesTable
-                entries={entries}
-                isLoading={loadingEntries}
-                onEdit={setEditEntryTarget}
-                onDelete={setDeleteEntryTarget}
-              />
+
+              {entriesView === "grid" ? (
+                <TimetableWeekGrid
+                  entries={entries}
+                  isLoading={loadingEntries}
+                  subjectName={subjectName}
+                  roomName={roomName}
+                  conflictedIds={conflictedIds}
+                  // Clicking a block opens the same editor the table's row action uses, so the grid
+                  // is a working surface rather than a read-only picture.
+                  onSelectEntry={(entry) => { if (!entry.isLocked) setEditEntryTarget(entry); }}
+                />
+              ) : (
+                <TimetableEntriesTable
+                  entries={entries}
+                  isLoading={loadingEntries}
+                  onEdit={setEditEntryTarget}
+                  onDelete={setDeleteEntryTarget}
+                />
+              )}
             </div>
           )
         )}
@@ -159,6 +241,7 @@ export default function FMTimetablePage() {
           </>
         )}
       </div>
+      )}
 
       <GenerateVersionForm
         isOpen={showGenerate}

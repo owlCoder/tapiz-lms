@@ -8,6 +8,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { StudentTableRow, type StudentRow } from "../../features/admin";
 import { StudentSkeletonRows } from "../../features/admin";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 
 interface PageResult { data: StudentRow[]; total: number; page: number; totalPages: number; }
 
@@ -80,7 +81,7 @@ export default function AdminStudentsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("students.section")} />
+          <SectionHeader title={t("students.section")} />
           <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -92,7 +93,9 @@ export default function AdminStudentsPage() {
               </thead>
               <tbody>
                 {isLoading ? <StudentSkeletonRows /> : students.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm">{t("students.empty")}</td></tr>
+                  <tr><td colSpan={6} className="px-3 py-6">
+                    <TableEmptyState size="compact" message={t("students.empty")} />
+                  </td></tr>
                 ) : students.map((s) => (
                   <StudentTableRow
                     key={s.id} s={s}

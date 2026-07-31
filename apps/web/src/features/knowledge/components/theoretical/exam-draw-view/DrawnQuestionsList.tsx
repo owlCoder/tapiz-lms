@@ -1,5 +1,6 @@
 import { MathText } from "../../shared/MathText";
 import type { QuestionDrawDto } from "../../../models/QuestionBank";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface DrawnQuestionsListProps {
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -10,9 +11,7 @@ export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm">
       {drawn.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border-hi py-8 text-center">
-          <p className="text-sm text-txt-3">{t("examDraw.notEnough")}</p>
-        </div>
+        <TableEmptyState size="compact" message={t("examDraw.notEnough")} />
       ) : (
         drawn.map((question, index) => (
           <div key={question.id} className="flex items-start gap-3 rounded-xl border border-border/50 bg-ink-300/35 p-4">

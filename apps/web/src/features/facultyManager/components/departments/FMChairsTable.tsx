@@ -43,7 +43,7 @@ export function FMChairsTable({
   if (data.length === 0) {
     return (
       <TableEmptyState
-        icon={<Layers size={28} className="text-txt-3" />}
+        size="compact"
         message={!selectedDepartmentId ? noDepartmentSelectedLabel : emptyLabel}
       />
     );

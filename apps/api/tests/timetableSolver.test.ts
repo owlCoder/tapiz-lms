@@ -246,14 +246,16 @@ test("expandWorkloadToRequirements: 2+2+0 fond with 70 students yields 1 lecture
     instructorIds: [1, 2],
   });
 
-  const lecture = requirements.find((r) => r.sessionType === "lecture");
-  assert.ok(lecture);
-  assert.equal(lecture!.groupCount, 1, "lectures always collapse to a single SVI group");
+  const lectures = requirements.filter((r) => r.sessionType === "lecture");
+  assert.equal(lectures.length, 1, "lectures always collapse to a single SVI group");
+  assert.equal(lectures[0].groupCount, 1);
 
-  const exercise = requirements.find((r) => r.sessionType === "exercise_auditory");
-  assert.ok(exercise);
-  // 70 students / 32 max per auditory group (Član 4.11) => ceil(70/32) = 3 groups
-  assert.equal(exercise!.groupCount, 3);
+  // 70 students / 32 max per auditory group (Član 4.11) => ceil(70/32) = 3 groups. Emitted as three
+  // separate requirements (one per parallel cohort) rather than one requirement of groupCount 3, so
+  // each can be bound to its own student group.
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_auditory");
+  assert.equal(exercises.length, 3);
+  assert.ok(exercises.every((r) => r.groupCount === 1));
 });
 
 test("expandWorkloadToRequirements: computer/lab exercises use the stricter 16-student cap", () => {
@@ -263,10 +265,137 @@ test("expandWorkloadToRequirements: computer/lab exercises use the stricter 16-s
     studentCount: 33,
     instructorIds: [],
   });
-  const exercise = requirements.find((r) => r.sessionType === "exercise_computer");
-  assert.ok(exercise);
-  // 33 / 16 (Član 4.12) => ceil = 3
-  assert.equal(exercise!.groupCount, 3);
+  // 33 / 16 (Član 4.12) => ceil = 3, one requirement per parallel cohort.
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_computer");
+  assert.equal(exercises.length, 3);
+  assert.ok(exercises.every((r) => r.groupCount === 1));
+});
+
+test("expandWorkloadToRequirements: each exercise cohort binds to its own student group", () => {
+  // Lectures stay on the parent cohort ("SVI"); exercises take a child group each. Binding every
+  // exercise group to the parent instead charged one cohort with all parallel groups' hours, which
+  // made a plain 5-subject semester read as 77 school hours/week against a 40-hour ceiling.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 5,
+    weeklyHours: { lecture: 2, exercise_computer: 2 },
+    studentCount: 90,
+    instructorIds: [1],
+    studentGroupId: 100,
+    exerciseGroupIds: [101, 102, 103, 104, 105, 106],
+  });
+
+  const lecture = requirements.find((r) => r.sessionType === "lecture");
+  assert.equal(lecture!.studentGroupId, 100, "a lecture is held for the whole cohort");
+
+  // 90 / 16 => 6 computer groups, each on a distinct child group.
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_computer");
+  assert.equal(exercises.length, 6);
+  assert.deepEqual(exercises.map((r) => r.studentGroupId), [101, 102, 103, 104, 105, 106]);
+});
+
+test("expandWorkloadToRequirements: without child groups, exercises fall back to the parent", () => {
+  // Keeps the previous behavior for callers that never modelled a group hierarchy.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 6,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 40,
+    instructorIds: [1],
+    studentGroupId: 200,
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_auditory");
+  assert.equal(exercises.length, 2);
+  assert.ok(exercises.every((r) => r.studentGroupId === 200));
+});
+
+test("expandWorkloadToRequirements: a declared group list wins over the headcount split", () => {
+  // FTN's PR year runs 9 exercise groups over ~150 students (~17 each). Deriving the count purely
+  // from the 32/16 caps would give 5 auditorne groups and silently reschedule the whole year.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 11,
+    weeklyHours: { exercise_computer: 2 },
+    studentCount: 150,
+    instructorIds: [1],
+    studentGroupId: 300,
+    exerciseGroupIds: [301, 302, 303, 304, 305, 306, 307, 308, 309],
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_computer");
+  assert.equal(exercises.length, 9, "one računarske session per declared group, not ceil(150/16)=10");
+  assert.deepEqual(exercises.map((r) => r.studentGroupId), [301, 302, 303, 304, 305, 306, 307, 308, 309]);
+});
+
+test("expandWorkloadToRequirements: auditorne vežbe merge several groups into one room", () => {
+  // The "3,4 → НТП-316" pattern from the official schedules: 8 groups of 16 pair up under the
+  // 32-student auditorne cap, giving 4 shared sessions of 32 rather than 8 parallel ones.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 12,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 128,
+    instructorIds: [1],
+    studentGroupId: 400,
+    exerciseGroupIds: [401, 402, 403, 404, 405, 406, 407, 408],
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_auditory");
+  assert.equal(exercises.length, 4, "8 groups of 16 pair up into 4 sessions of 32");
+  assert.deepEqual(exercises[0].coSeatedGroupIds, [401, 402]);
+  assert.equal(exercises[0].studentGroupId, 401, "the first group carries the session");
+  assert.equal(exercises[0].expectedStudents, 32, "seat demand is the sum of both groups");
+});
+
+test("expandWorkloadToRequirements: three small groups share one room, as in \"7,8,9 → 108\"", () => {
+  // A program with ~10-student groups fits 3 under the 32-student cap — the exact shape printed in
+  // the semester-1 schedule ("7,8,9  12:30-14:00  108  ауд.вежбе").
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 16,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 90,
+    instructorIds: [1],
+    studentGroupId: 600,
+    exerciseGroupIds: [601, 602, 603, 604, 605, 606, 607, 608, 609],
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_auditory");
+  assert.equal(exercises.length, 3, "9 groups of 10 batch 3-at-a-time");
+  assert.deepEqual(exercises[0].coSeatedGroupIds, [601, 602, 603]);
+  assert.deepEqual(exercises[2].coSeatedGroupIds, [607, 608, 609]);
+});
+
+test("expandWorkloadToRequirements: računarske vežbe never merge, one group per lab", () => {
+  // A lab seat is a workstation, so two groups cannot share the slot no matter how small they are.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 13,
+    weeklyHours: { exercise_computer: 2 },
+    studentCount: 40,
+    instructorIds: [1],
+    studentGroupId: 500,
+    exerciseGroupIds: [501, 502, 503, 504],
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_computer");
+  assert.equal(exercises.length, 4);
+  assert.ok(exercises.every((r) => r.coSeatedGroupIds == null), "no lab session is shared");
+});
+
+test("expandWorkloadToRequirements: a program's own group size overrides the Pravilnik default", () => {
+  // A program running groups of 10 splits a 60-student year into 6, not the 2 that the 32-student
+  // legal ceiling would imply.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 14,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 60,
+    instructorIds: [1],
+    groupSizes: { exercise_auditory: 10 },
+  });
+  assert.equal(requirements.filter((r) => r.sessionType === "exercise_auditory").length, 6);
+});
+
+test("expandWorkloadToRequirements: a group size above the Pravilnik cap is clamped, not honored", () => {
+  // The cap is a legal ceiling — a program may schedule smaller groups, never larger.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 15,
+    weeklyHours: { exercise_computer: 2 },
+    studentCount: 64,
+    instructorIds: [1],
+    groupSizes: { exercise_computer: 40 },
+  });
+  assert.equal(requirements.filter((r) => r.sessionType === "exercise_computer").length, 4, "clamped to 16 => 64/16");
 });
 
 test("expandWorkloadToRequirements: zero-hour session types in weeklyHours are skipped", () => {
@@ -509,4 +638,360 @@ test("generateVersion request guard: a realistic multi-subject fond semester is 
     workloads: Array.from({ length: 20 }, (_, i) => ({ subjectId: i + 1, studentCount: 2000, instructorIds: [100] })),
   });
   assert.equal(huge.success, false, "20 x 2000-student subjects must still be rejected");
+});
+
+// ── Partial schedules & capacity diagnostics ────────────────────────────────
+
+test("partial solve: an over-subscribed semester yields a schedule plus a shortfall list, not infeasible", async () => {
+  // 12 subjects x (2h lecture for everyone + 2h exercise for group 2) = 48 school hours/week for
+  // group 2, against a 40-hour ceiling. Before slack variables this returned bare `infeasible` and
+  // the FM saw an empty screen with no way to tell which sessions to cut.
+  const activities: SolverActivity[] = [];
+  for (let s = 1; s <= 12; s++) {
+    activities.push(makeActivity({
+      occurrenceId: `L${s}`, subjectId: s, sessionType: "lecture", groupLabel: "", instructorIds: [100 + s],
+      studentGroupId: 1, groupHierarchyIds: [1, 2], ancestorGroupIds: [1],
+    }));
+    activities.push(makeActivity({
+      occurrenceId: `E${s}`, subjectId: s, sessionType: "exercise_auditory", groupLabel: "1", instructorIds: [200 + s],
+      studentGroupId: 2, groupHierarchyIds: [1, 2], ancestorGroupIds: [1, 2],
+    }));
+  }
+  const rooms = [makeRoom(1, "lecture_hall", 200), makeRoom(2, "lecture_hall", 200), makeRoom(3, "classroom", 40), makeRoom(4, "classroom", 40)];
+  const slots = defaultSlots();
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 20000 },
+  );
+
+  assert.ok(result.status === "optimal" || result.status === "timelimit", `expected a partial solution, got ${result.status}`);
+  if (result.status !== "optimal" && result.status !== "timelimit") return;
+  assert.ok(result.assignments.length > 0, "a partial schedule must still place most sessions");
+  assert.ok(result.unscheduled.length > 0, "the sessions that did not fit must be reported");
+  assert.equal(
+    result.assignments.length + result.unscheduled.length, activities.length,
+    "every activity is either placed or explicitly reported as unscheduled",
+  );
+
+  // The placed subset must still satisfy every hard constraint.
+  const failures = validateSolverResult(activities, candidates, result.assignments, new Map(), slots, result.unscheduled);
+  assert.deepEqual(failures, [], "a partial schedule must never contain a real conflict");
+});
+
+test("partial solve: dropping a session is never traded for a nicer slot", async () => {
+  // Two activities that both fit comfortably — the unscheduled penalty must dominate the Saturday
+  // and late-slot weights, so neither is dropped to avoid an unattractive placement.
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "lecture_hall")];
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "A", subjectId: 1, sessionType: "lecture", groupLabel: "", instructorIds: [1] }),
+    makeActivity({ occurrenceId: "B", subjectId: 2, sessionType: "lecture", groupLabel: "", instructorIds: [1] }),
+  ];
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 5000 },
+  );
+  assert.equal(result.status, "optimal");
+  if (result.status !== "optimal") return;
+  assert.deepEqual(result.unscheduled, [], "nothing may be dropped when everything fits");
+  assert.equal(result.assignments.length, 2);
+});
+
+test("partial solve: a locked entry is never silently dropped", async () => {
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "classroom")];
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "pinned", subjectId: 1, sessionType: "exercise_auditory", groupLabel: "", instructorIds: [1], locked: { roomId: 1, slotId: slots[0].id } }),
+  ];
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 5000 },
+  );
+  assert.equal(result.status, "optimal");
+  if (result.status !== "optimal") return;
+  assert.deepEqual(result.unscheduled, [], "a pinned entry must have no slack variable at all");
+  assert.equal(result.assignments.length, 1);
+});
+
+test("capacity diagnostics: a group over its weekly hour ceiling is named with the exact excess", async () => {
+  const { runCapacityDiagnostics } = await import("../src/Application/services/timetable/solver/capacityDiagnostics");
+  // 21 x 2 = 42 school hours for group 1, against 8 x 5 = 40.
+  const activities: SolverActivity[] = Array.from({ length: 21 }, (_, i) => makeActivity({
+    occurrenceId: `A${i}`, subjectId: i + 1, sessionType: "lecture", groupLabel: "", instructorIds: [i + 1],
+    studentGroupId: 1, groupHierarchyIds: [1], ancestorGroupIds: [1],
+  }));
+  const diagnostics = runCapacityDiagnostics({
+    activities, rooms: [makeRoom(1, "lecture_hall", 200)], teachingDays: 5,
+  });
+  const overload = diagnostics.find((d) => d.code === "GROUP_WEEKLY_OVERLOAD");
+  assert.ok(overload, "an over-loaded group must be reported before solving");
+  assert.match(overload!.message, /42/, "the message must state the actual weekly load");
+  assert.match(overload!.message, /40/, "the message must state the ceiling");
+});
+
+test("capacity diagnostics: a session type with no compatible room is reported", async () => {
+  const { runCapacityDiagnostics } = await import("../src/Application/services/timetable/solver/capacityDiagnostics");
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "lab", subjectId: 1, sessionType: "exercise_computer", groupLabel: "", instructorIds: [1] }),
+  ];
+  // Only a lecture hall exists — computer exercises require a lab.
+  const diagnostics = runCapacityDiagnostics({ activities, rooms: [makeRoom(1, "lecture_hall", 200)], teachingDays: 5 });
+  assert.ok(diagnostics.some((d) => d.code === "NO_COMPATIBLE_ROOM"), "a missing room type must be named");
+});
+
+test("capacity diagnostics: a feasible semester produces no false alarms", async () => {
+  const { runCapacityDiagnostics } = await import("../src/Application/services/timetable/solver/capacityDiagnostics");
+  const activities: SolverActivity[] = [];
+  for (let s = 1; s <= 5; s++) {
+    activities.push(makeActivity({
+      occurrenceId: `L${s}`, subjectId: s, sessionType: "lecture", groupLabel: "", instructorIds: [100 + s],
+      requiredCapacity: 90, studentGroupId: 1, groupHierarchyIds: [1, 2], ancestorGroupIds: [1],
+    }));
+    activities.push(makeActivity({
+      occurrenceId: `E${s}`, subjectId: s, sessionType: "exercise_auditory", groupLabel: "1", instructorIds: [200 + s],
+      requiredCapacity: 32, studentGroupId: 2, groupHierarchyIds: [1, 2], ancestorGroupIds: [1, 2],
+    }));
+  }
+  const rooms = [makeRoom(1, "lecture_hall", 200), makeRoom(2, "lecture_hall", 200), makeRoom(3, "classroom", 40), makeRoom(4, "classroom", 40)];
+  assert.deepEqual(runCapacityDiagnostics({ activities, rooms, teachingDays: 5 }), []);
+});
+
+test("daily cap is charged in school hours, not clock hours", async () => {
+  // 5 two-hour activities for one group = 10 časova; at most 8 may land on any single day. The old
+  // clock-hour reading charged each block 1.75h instead of 2 časa, so it admitted days the
+  // Pravilnik does not.
+  const slots = defaultSlots();
+  const rooms = Array.from({ length: 5 }, (_, i) => makeRoom(i + 1, "lecture_hall"));
+  const activities: SolverActivity[] = Array.from({ length: 5 }, (_, i) => makeActivity({
+    occurrenceId: `A${i}`, subjectId: i + 1, sessionType: "lecture", groupLabel: "", instructorIds: [i + 1],
+    studentGroupId: 1, groupHierarchyIds: [1], ancestorGroupIds: [1],
+  }));
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 10000 },
+  );
+  assert.ok(result.status === "optimal" || result.status === "timelimit");
+  if (result.status !== "optimal" && result.status !== "timelimit") return;
+
+  const slotById = new Map(slots.map((s) => [s.id, s]));
+  const hoursPerDay = new Map<number, number>();
+  for (const a of result.assignments) {
+    const day = slotById.get(a.slotId)!.dayOfWeek;
+    hoursPerDay.set(day, (hoursPerDay.get(day) ?? 0) + 2);
+  }
+  for (const [day, hours] of hoursPerDay) {
+    assert.ok(hours <= 8, `day ${day} carries ${hours} časova, over the 8-čas cap`);
+  }
+});
+
+// ── Compactness & preferences ──────────────────────────────────────────────
+
+test("compactness: a group's day is packed together instead of split across the extremes", async () => {
+  // Four sessions for one group. Without a compactness term the solver was indifferent between
+  // 08:15-13:00 and 07:00 + a long hole + 19:15, and real semesters came out with 13-17h of weekly
+  // gaps. The midday bias must keep the occupied window tight.
+  const slots = defaultSlots();
+  const rooms = Array.from({ length: 4 }, (_, i) => makeRoom(i + 1, "lecture_hall", 200));
+  const activities: SolverActivity[] = Array.from({ length: 4 }, (_, i) => makeActivity({
+    occurrenceId: `A${i}`, subjectId: i + 1, sessionType: "lecture", groupLabel: "", instructorIds: [i + 1],
+    studentGroupId: 1, groupHierarchyIds: [1], ancestorGroupIds: [1],
+  }));
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 15000 },
+  );
+  assert.ok(result.status === "optimal" || result.status === "timelimit");
+  if (result.status !== "optimal" && result.status !== "timelimit") return;
+
+  const slotById = new Map(slots.map((s) => [s.id, s]));
+  const toMin = (time: string) => { const [h, m] = time.split(":").map(Number); return h * 60 + m; };
+  const perDay = new Map<number, { start: number; end: number }[]>();
+  for (const a of result.assignments) {
+    const slot = slotById.get(a.slotId)!;
+    const list = perDay.get(slot.dayOfWeek) ?? [];
+    list.push({ start: toMin(slot.startTime), end: toMin(slot.endTime) });
+    perDay.set(slot.dayOfWeek, list);
+  }
+  for (const [day, blocks] of perDay) {
+    blocks.sort((a, b) => a.start - b.start);
+    const span = blocks[blocks.length - 1].end - blocks[0].start;
+    const busy = blocks.reduce((total, b) => total + (b.end - b.start), 0);
+    const gapHours = (span - busy) / 60;
+    // Two 105-minute blocks on the canonical hourly spine leave at most a token gap when adjacent.
+    assert.ok(gapHours <= 2, `day ${day} has ${gapHours.toFixed(1)}h of gaps, expected a compact day`);
+  }
+});
+
+test("compactness adds no new variables, so solve time is unchanged", async () => {
+  // The exact big-M span formulation was measured at ~123s on this shape (vs ~1s), which is why the
+  // separable midday cost is used instead. Guard the property that makes it cheap: the model has
+  // exactly one variable per candidate plus the unscheduled slacks, and nothing more.
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "lecture_hall", 200), makeRoom(2, "classroom", 40)];
+  const activities: SolverActivity[] = Array.from({ length: 6 }, (_, i) => makeActivity({
+    occurrenceId: `A${i}`, subjectId: i + 1, sessionType: "lecture", groupLabel: "", instructorIds: [i + 1],
+    studentGroupId: 1, groupHierarchyIds: [1], ancestorGroupIds: [1],
+  }));
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 15000 },
+  );
+  assert.equal(result.metrics.variableCount, candidates.length, "compactness must not introduce model variables");
+});
+
+test("compactness can be switched off via its weight", async () => {
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "lecture_hall", 200)];
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "A", subjectId: 1, sessionType: "lecture", groupLabel: "", instructorIds: [1] }),
+  ];
+  const weights = { ...DEFAULT_OBJECTIVE_WEIGHTS, compactness: 0 };
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights,
+  });
+  const result = await new HighsTimetableOptimizer().solve({ slots, activities, candidates, weights }, { timeLimitMs: 5000 });
+  assert.equal(result.status, "optimal");
+  if (result.status !== "optimal") return;
+  assert.equal(result.assignments.length, 1);
+});
+
+test("a teacher who stated no preferences pays no non-preferred penalty", async () => {
+  // `if (!teacherPrefers) penalty += nonPreferredSlot` charged every slot of every teacher who had
+  // set no `preferred` window at all — the common case — making "no preference stated" look like
+  // "dislikes everything".
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "lecture_hall", 200)];
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "A", subjectId: 1, sessionType: "lecture", groupLabel: "", instructorIds: [7] }),
+  ];
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  // A midday slot with no stated preference, no Saturday and no late start must cost nothing.
+  const middaySlot = slots.find((s) => s.dayOfWeek === 1 && s.startTime === "12:15");
+  assert.ok(middaySlot, "fixture expects a 12:15 slot on the canonical spine");
+  const middayCandidate = candidates.find((c) => c.slotId === middaySlot!.id);
+  assert.ok(middayCandidate);
+  assert.equal(middayCandidate!.penalty, 0, "no stated preference must not be charged as a miss");
+});
+
+test("a teacher's stated preference still steers placement", async () => {
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "lecture_hall", 200)];
+  const activities: SolverActivity[] = [
+    makeActivity({ occurrenceId: "A", subjectId: 1, sessionType: "lecture", groupLabel: "", instructorIds: [7] }),
+  ];
+  const { candidates } = generateCandidates({
+    slots,
+    activities,
+    rooms,
+    teacherAvailability: [
+      { id: 1, assistantId: 7, dayOfWeek: 2, startTime: "09:00", endTime: "13:00", kind: "preferred", createdAt: new Date() },
+    ] as never,
+    roomAvailability: [],
+    weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const slotById = new Map(slots.map((s) => [s.id, s]));
+  const inWindow = candidates.filter((c) => {
+    const slot = slotById.get(c.slotId)!;
+    return slot.dayOfWeek === 2 && slot.startTime >= "09:00" && slot.startTime < "13:00";
+  });
+  const outsideWindow = candidates.filter((c) => slotById.get(c.slotId)!.dayOfWeek === 3);
+  assert.ok(inWindow.length > 0 && outsideWindow.length > 0);
+  // Once a preference exists, missing it must cost more than hitting it.
+  assert.ok(
+    Math.min(...inWindow.map((c) => c.penalty)) < Math.min(...outsideWindow.map((c) => c.penalty)),
+    "a preferred window must be cheaper than a slot outside it",
+  );
+});
+
+test("expandWorkloadToRequirements: a merged session names one instructor per group but only one teaches", () => {
+  // The official schedules print two names on a merged session ("2,3 → НТП-222", Небојша Гордић +
+  // Мр Саша Тошић) even though one person runs the room — the second is recorded for ministry
+  // reporting. Both must be persisted; only the first may occupy the slot.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 21,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 128,
+    instructorIds: [11, 12, 13],
+    studentGroupId: 700,
+    exerciseGroupIds: [701, 702, 703, 704, 705, 706, 707, 708],
+  });
+  const exercises = requirements.filter((r) => r.sessionType === "exercise_auditory");
+  assert.equal(exercises.length, 4, "8 groups of 16 pair up into 4 sessions");
+  for (const session of exercises) {
+    assert.equal(session.instructorIds.length, 2, "one name is recorded per merged group");
+    assert.deepEqual(session.teachingInstructorIds, [session.instructorIds[0]], "only the first teaches");
+    assert.equal(new Set(session.instructorIds).size, 2, "the same person is never counted twice");
+  }
+});
+
+test("expandWorkloadToRequirements: staffing rotates so one instructor is not named first every time", () => {
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 22,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 128,
+    instructorIds: [31, 32, 33, 34],
+    studentGroupId: 800,
+    exerciseGroupIds: [801, 802, 803, 804, 805, 806, 807, 808],
+  });
+  const teaching = requirements
+    .filter((r) => r.sessionType === "exercise_auditory")
+    .map((r) => r.teachingInstructorIds?.[0]);
+  assert.equal(new Set(teaching).size > 1, true, "the teaching load is spread across the roster");
+});
+
+test("expandWorkloadToRequirements: fewer instructors than merged groups never repeats a name", () => {
+  // A subject staffed by one person still merges groups; it just cannot name two people.
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 23,
+    weeklyHours: { exercise_auditory: 2 },
+    studentCount: 128,
+    instructorIds: [41],
+    studentGroupId: 900,
+    exerciseGroupIds: [901, 902, 903, 904, 905, 906, 907, 908],
+  });
+  for (const session of requirements.filter((r) => r.sessionType === "exercise_auditory")) {
+    assert.deepEqual(session.instructorIds, [41], "the sole instructor is listed once, not twice");
+    assert.deepEqual(session.teachingInstructorIds, [41]);
+  }
+});
+
+test("a formally-named instructor stays free to teach elsewhere at the same time", async () => {
+  // The whole point of the distinction: instructor 52 is named on the merged session for the
+  // record, so scheduling their own lecture in that slot must remain legal.
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "classroom"), makeRoom(2, "lecture_hall")];
+  const activities: SolverActivity[] = [
+    makeActivity({
+      occurrenceId: "MERGED", subjectId: 1, sessionType: "exercise_auditory", groupLabel: "1,2",
+      instructorIds: [51, 52], teachingInstructorIds: [51], studentGroupId: 10, coSeatedGroupIds: [10, 11],
+    }),
+    makeActivity({ occurrenceId: "OWN", subjectId: 2, sessionType: "lecture", groupLabel: "", instructorIds: [52], studentGroupId: 20 }),
+  ];
+
+  const { candidates } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS }, { timeLimitMs: 5000 });
+
+  assert.equal(result.status, "optimal");
+  if (result.status !== "optimal") return;
+  assert.equal(result.assignments.length, 2, "both sessions are placed");
+  const failures = validateSolverResult(activities, candidates, result.assignments, new Map());
+  assert.deepEqual(failures, [], "sharing a slot with a formally-named instructor is not a conflict");
 });

@@ -1,54 +1,19 @@
-import { Skeleton, Surface } from "@tapizlabs/ui";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "./PageLoadingState";
 
+/**
+ * Renders nothing: on first load the sheet content below is waiting too, and its
+ * loader speaks for the whole section. Drawing one here as well would put two on
+ * screen for a single wait.
+ */
 export function SkeletonSheetTabs() {
-  return (
-    <Surface padding="sm" className="flex items-center gap-2 animate-pulse">
-      {[1, 2, 3].map((i) => (
-        <Skeleton key={i} className="h-9 w-28" />
-      ))}
-    </Surface>
-  );
+  return null;
 }
 
 export function SkeletonSheetContent() {
-  return (
-    <div className="rounded-xl bg-ink-100 shadow-sm overflow-hidden animate-pulse">
-      {/* Column headers */}
-      <div className="flex border-b border-border bg-ink-100">
-        <div className="w-12 h-10 border-r border-border bg-ink-100" /> {/* Row index column */}
-        {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="flex-1 h-10 border-r border-border flex items-center px-3">
-            <div className="h-3 bg-ink-200 rounded w-20" />
-          </div>
-        ))}
-        <div className="w-16 h-10 flex items-center justify-center">
-          <div className="w-5 h-5 bg-ink-200 rounded" />
-        </div>
-      </div>
-      {/* Table rows */}
-      <div className="divide-y divide-border">
-        {[1, 2, 3, 4, 5, 6, 7].map((rowIdx) => (
-          <div key={rowIdx} className="flex border-b border-border">
-            <div className="w-12 py-2 px-2 border-r border-border bg-ink-100">
-              <div className="h-3 bg-ink-200 rounded w-6 mx-auto" />
-            </div>
-            {[1, 2, 3, 4, 5].map((colIdx) => (
-              <div key={colIdx} className="flex-1 py-2 px-3 border-r border-border">
-                <div className="h-4 bg-ink-200 rounded w-12" />
-              </div>
-            ))}
-            <div className="w-16 py-2 px-2 flex justify-center">
-              <div className="w-6 h-6 bg-ink-200 rounded" />
-            </div>
-          </div>
-        ))}
-      </div>
-      {/* Footer / pagination skeleton if any */}
-      <div className="p-3 border-t border-border flex justify-between">
-        <div className="h-7 bg-ink-200 rounded w-24" />
-        <div className="h-3 bg-ink-200 rounded w-32" />
-        <div className="h-7 bg-ink-200 rounded w-24" />
-      </div>
-    </div>
-  );
+  return <PageLoadingState />;
 }

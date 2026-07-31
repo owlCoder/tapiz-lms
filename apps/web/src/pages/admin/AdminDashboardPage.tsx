@@ -4,13 +4,13 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
-import { Skeleton } from "@tapizlabs/ui";
 import { adminService, useUniversities } from "../../features/admin";
 import { MaintenanceCard } from "../../features/dashboard";
 import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare, ArrowRight } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 interface PageResult { total: number; }
 
@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
 
           {/* 00 · Status sistema */}
           <section>
-            <SectionHeader num="00" title={t("admin.sections.system")} />
+            <SectionHeader title={t("admin.sections.system")} />
             <div className="flex flex-col gap-3">
               <StatusBar />
               <MaintenanceCard userId={user?.sub ?? 0} />
@@ -82,25 +82,10 @@ export default function AdminDashboardPage() {
 
           {/* 01 · KPI section */}
           <section>
-            <SectionHeader num="01" title={t("admin.sections.stats")} />
+            <SectionHeader title={t("admin.sections.stats")} />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {isLoading ? (
-                <>
-                  {[
-                    { label: t("admin.kpi.universities"), icon: <Layers size={14} /> },
-                    { label: t("admin.kpi.assistants"), icon: <Users size={14} /> },
-                    { label: t("admin.kpi.students"), icon: <UserCheck size={14} /> },
-                    { label: t("admin.kpi.managers"), icon: <CheckSquare size={14} /> },
-                  ].map(({ label, icon }) => (
-                    <div key={label} className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-primary-300">{icon}</span>
-                        <div className=" text-2xs font-semibold text-txt-3">{label}</div>
-                      </div>
-                      <Skeleton className="h-8 w-16 mt-1" />
-                    </div>
-                  ))}
-                </>
+                <PageLoadingState className="col-span-2 lg:col-span-4" />
               ) : (
                 <>
                   <AdminKpiCard label={t("admin.kpi.universities")} value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} ${t("admin.kpi.active")}` : undefined} icon={<Layers size={14} />} />
@@ -114,7 +99,7 @@ export default function AdminDashboardPage() {
 
           {/* Module quick nav */}
           <section>
-            <SectionHeader num="02" title={t("admin.sections.modules")} />
+            <SectionHeader title={t("admin.sections.modules")} />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
@@ -141,7 +126,7 @@ export default function AdminDashboardPage() {
 
           {/* 03 · O aplikaciji */}
           <section>
-            <SectionHeader num="03" title={t("admin.sections.about")} />
+            <SectionHeader title={t("admin.sections.about")} />
             <AppInfoCard />
           </section>
 

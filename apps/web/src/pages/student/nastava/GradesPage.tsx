@@ -2,11 +2,11 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Skeleton } from "@tapizlabs/ui";
 import { Table } from "@tapizlabs/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
 import { SubjectSection } from "../../../features/grades";
 import { InfoBanner } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function GradesPage() {
   const { t } = useTranslation("subjects");
@@ -34,27 +34,7 @@ export default function GradesPage() {
         <InfoBanner text={t("grades.page.info")} />
 
         {isLoading ? (
-          <div className="space-y-5">
-            {[0, 1].map((i) => (
-              <div key={i} className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
-                <div className="flex items-center gap-3 border-b border-border/45 p-4 sm:p-5">
-                  <Skeleton className="h-11 w-11 rounded-xl" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-3 w-16" />
-                    <Skeleton className="h-4 w-52" />
-                  </div>
-                </div>
-                <div className="p-4 sm:p-5">
-                  <Skeleton className="mb-4 h-4 w-40" />
-                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                    {[0, 1, 2, 3, 4, 5].map((j) => (
-                      <Skeleton key={j} className="h-24 rounded-2xl" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PageLoadingState />
         ) : subjectGroups.length === 0 ? (
           <section className="relative isolate flex min-h-80 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-ink-200 px-6 py-12 text-center shadow-sm">
             <Table aria-hidden="true" className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 text-primary-300 opacity-[0.06]" />

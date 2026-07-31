@@ -30,7 +30,7 @@ export default function AdminNewsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("news.sectionKicker")} />
+          <SectionHeader title={t("news.sectionKicker")} />
 
           <AdminNewsPostsSection
             t={t}

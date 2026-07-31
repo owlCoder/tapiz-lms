@@ -4,6 +4,7 @@ import { Button } from "@tapizlabs/ui";
 import { CheckSquare, ChevronDown, ChevronRight } from "@tapizlabs/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 import { QuizAttemptHistory } from "./QuizAttemptHistory";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface QuizCardProps {
   quiz: QuizSummaryDto;
@@ -81,9 +82,6 @@ export function StudentQuizViewEmpty() {
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="rounded-xl border border-dashed border-border/70 bg-ink-200/50 py-10 text-center">
-      <CheckSquare size={24} className="mx-auto mb-2 text-txt-4" />
-      <p className="text-sm text-txt-3">{t("quiz.empty")}</p>
-    </div>
+    <TableEmptyState size="compact" message={t("quiz.empty")} />
   );
 }

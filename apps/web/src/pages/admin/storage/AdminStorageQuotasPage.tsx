@@ -38,7 +38,7 @@ export default function AdminStorageQuotasPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("quotas.listSection")} />
+          <SectionHeader title={t("quotas.listSection")} />
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput
               value={scopePrefix}

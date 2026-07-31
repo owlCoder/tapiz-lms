@@ -11,11 +11,11 @@ import { TableEmptyState } from "../../shared/components/shared/TableEmptyState"
 import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
 import { COMPACT_CARD_GRID_CLASSNAME } from "../../shared/components/ui/listRowStyles";
 import { StudyProgramCard } from "../../features/facultyManager/components/StudyProgramCard";
-import { SkeletonCard } from "@tapizlabs/ui";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
 import { adminInputClass as iS } from "../../features/admin";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 const EMPTY_FORM = { name: "", shortName: "", fullName: "", englishName: "" };
 
@@ -109,7 +109,7 @@ export default function FMStudyProgramsPage() {
         />
 
         <section>
-          <SectionHeader num="01" title={t("fm.studyPrograms.section")} />
+          <SectionHeader title={t("fm.studyPrograms.section")} />
           <div className="mt-4 space-y-4">
             <ListSearchInput
               value={query}
@@ -119,13 +119,11 @@ export default function FMStudyProgramsPage() {
             />
 
             {isLoading ? (
-              <div className={COMPACT_CARD_GRID_CLASSNAME}>
-                {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="h-20 rounded-xl" />)}
-              </div>
+              <PageLoadingState size="compact" />
             ) : filtered.length === 0 ? (
               <TableEmptyState
-                icon={<Book size={28} className="text-txt-3" />}
                 message={query.trim() ? t("fm.studyPrograms.noMatches") : t("fm.studyPrograms.empty")}
+                description={query.trim() ? t("fm.studyPrograms.noMatchesDesc") : t("fm.studyPrograms.emptyDesc")}
               />
             ) : (
               <div className={COMPACT_CARD_GRID_CLASSNAME}>

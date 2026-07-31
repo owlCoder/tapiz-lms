@@ -1,9 +1,10 @@
-import styles from "./FormResponseStatsView.module.css";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 
 export function FormResponseStatsSkeleton() {
-  return (
-    <div className={styles.skeletonGrid}>
-      {[1, 2, 3].map((item) => <div key={item} className={styles.skeleton} />)}
-    </div>
-  );
+  return <PageLoadingState />;
 }

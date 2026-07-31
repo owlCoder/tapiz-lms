@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Button, EmptyState, Layers, Plus, Skeleton, X } from "@tapizlabs/ui";
+import { BookOpen, Button, EmptyState, Layers, Plus, X } from "@tapizlabs/ui";
 import type { FlashcardSet } from "@tapizlabs/sdk/flashcards";
 import { SidePanel } from "@tapizlabs/ui";
 import {
@@ -89,11 +90,7 @@ export function FlashcardSetDetail({ set, onClose }: FlashcardSetDetailProps) {
           </div>
 
           {isLoading ? (
-            <div className="space-y-2">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="h-16 rounded-xl" />
-              ))}
-            </div>
+            <PageLoadingState />
           ) : cards.length === 0 ? (
             <EmptyState icon={<Layers size={22} />} message={t("detail.empty")} />
           ) : (

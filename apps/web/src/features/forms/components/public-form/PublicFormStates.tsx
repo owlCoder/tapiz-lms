@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { Check, Clock, Link2, Send, WarningTriangle } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { PublicPageShell } from "../../../../shared/components/ui/PublicPageShell";
 import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
 import { formatPublicFormDateTime } from "./utils";
@@ -8,34 +8,10 @@ import type { PublicFormStatus } from "./types";
 
 const FORM_STEP_ICONS = [Link2, Check, Send] as const;
 
-type PublicFormLoadingProps = {
-  skeletonRows?: number;
-};
-
-export function PublicFormLoading({ skeletonRows = 3 }: PublicFormLoadingProps) {
+export function PublicFormLoading() {
   return (
     <PublicPageShell>
-      <div className="mx-auto max-w-xl space-y-4 px-4 py-10">
-        <div className="overflow-hidden rounded-2xl border border-border bg-ink-200/80 shadow-sm">
-          <div className="h-2 rounded-none skeleton" />
-          <div className="space-y-3 px-6 py-5">
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-9 w-9 shrink-0 rounded-xl" />
-              <Skeleton className="h-3 w-24" />
-            </div>
-            <Skeleton className="h-6 w-3/4" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
-        </div>
-        {Array.from({ length: skeletonRows }).map((_, index) => (
-          <div key={index} className="space-y-3 rounded-2xl border border-border bg-ink-200/80 px-6 py-5 shadow-sm">
-            <Skeleton className="h-4 w-1/2" />
-            <Skeleton className="h-10 w-full rounded-lg" />
-          </div>
-        ))}
-        <Skeleton className="h-11 w-full rounded-xl" />
-      </div>
+      <PageLoadingState />
     </PublicPageShell>
   );
 }

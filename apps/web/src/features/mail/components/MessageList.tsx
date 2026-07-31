@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button, Checkbox, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { Button, Checkbox, EmptyState } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
 import { Pagination } from "../../../shared/components/shared/Pagination";
@@ -92,9 +93,7 @@ export function MessageList({
       )}
 
       {isLoading || (isSyncing && messages.length === 0) ? (
-        <div className="flex flex-col gap-2">
-          {[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-18 w-full rounded-xl" />)}
-        </div>
+        <PageLoadingState />
       ) : messages.length === 0 ? (
         <EmptyState title={t("messages.emptyTitle")} description={t("messages.emptyDescription")} icon={<Icon.Mail size={24} />} />
       ) : (

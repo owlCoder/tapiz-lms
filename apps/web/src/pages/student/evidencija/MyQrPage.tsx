@@ -6,9 +6,10 @@ import { useQuery } from "@tanstack/react-query";
 import { attendanceService } from "../../../features/attendance";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { InfoBanner, FormError, Skeleton, QrCode, User, RefreshCw, Check } from "@tapizlabs/ui";
+import { InfoBanner, FormError, QrCode, User, RefreshCw, Check } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../utils/qrDataUrl";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 // RefreshCw this long before the token expires so the shown QR is never stale.
 const REFRESH_MARGIN_S = 30;
@@ -60,7 +61,7 @@ export default function MyQrPage() {
 
           <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
             <div className="flex items-center justify-center px-6 py-12 sm:px-10">
-              {isLoading ? <Skeleton className="h-68 w-68 rounded-2xl" /> : null}
+              {isLoading ? <PageLoadingState /> : null}
               {isError ? <FormError message={t("myQr.page.loadError")} /> : null}
               {qrDataUrl && !isError ? (
                 <div className="rounded-3xl border border-border/60 bg-white p-3.5 shadow-xl shadow-black/15">

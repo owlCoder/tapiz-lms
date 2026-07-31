@@ -1,10 +1,12 @@
 import { useNamespace } from "../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useState } from "react";
-import { Button, FormIcon, Pagination, Plus, SkeletonCard } from "@tapizlabs/ui";
+import { Button, Pagination, Plus } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
 import { FormShareDialog } from "./FormShareDialog";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface FormListProps {
   forms: Form[];
@@ -46,11 +48,7 @@ export function FormList({
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {[0, 1, 2, 3].map((i) => (
-            <SkeletonCard key={i} className="min-h-72 rounded-2xl" />
-          ))}
-      </div>
+      <PageLoadingState />
     );
   }
 
@@ -61,22 +59,15 @@ export function FormList({
   return (
     <div className="space-y-5">
       {forms.length === 0 ? (
-        <div className="relative isolate min-h-90 overflow-hidden rounded-2xl border border-dashed border-border/70 bg-ink-200 shadow-sm">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <FormIcon className="absolute -bottom-14 -left-10 h-44 w-44 -rotate-12 opacity-[0.06]" />
-            <FormIcon className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.075]" />
-          </div>
-          <div className="relative z-10 flex min-h-90 flex-col items-center justify-center px-6 py-12 text-center">
-            <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
-              <FormIcon size={27} />
-            </span>
-            <p className="text-lg font-semibold text-txt-1">{t("empty")}</p>
-            <p className="mb-6 mt-2 max-w-md text-sm leading-relaxed text-txt-3">{t("emptyHint")}</p>
+        <TableEmptyState
+          message={t("empty")}
+          description={t("emptyHint")}
+          action={(
             <Button variant="primary" icon={<Plus size={14} />} onClick={onNewForm}>
               {t("createForm")}
             </Button>
-          </div>
-        </div>
+          )}
+        />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

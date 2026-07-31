@@ -153,7 +153,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           {/* Version list */}
           <div className="max-h-[55vh] overflow-y-auto -mx-1 px-1">
             {loading ? (
-              <SkeletonVersionList rows={3} />
+              <SkeletonVersionList />
             ) : versions.length === 0 ? (
               <div className="text-center py-8 text-txt-3">
                 <History size={28} className="mx-auto mb-2 opacity-30" />

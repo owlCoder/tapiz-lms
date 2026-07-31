@@ -7,6 +7,7 @@ import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { Button, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   subjectId: number;
@@ -107,9 +108,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
               {loadingBanks ? (
                 <p className="px-1 py-4 text-sm text-txt-4">{t("banks.link.loadingBanks")}</p>
               ) : sourceBanks.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-border-hi px-4 py-8 text-center text-sm text-txt-4">
-                  {t("banks.link.noBanks")}
-                </div>
+                <TableEmptyState size="compact" message={t("banks.link.noBanks")} />
               ) : (
                 sourceBanks.map((bank) => (
                   <div

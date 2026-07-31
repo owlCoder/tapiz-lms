@@ -1,15 +1,15 @@
-import { Skeleton } from "../Skeleton";
-import type { ChartSkeletonProps } from "./types";
+/*
+ * Kept as a named module so existing call sites do not change, but the
+ * content shape is gone: every in-flight region now renders the one shared
+ * loading state instead of a bespoke grey mirror of the layout.
+ */
+import { PageLoadingState } from "../PageLoadingState";
 
-const BAR_HEIGHTS = [60, 80, 45, 90, 70, 55, 85, 40, 75, 65];
-
-export function SkeletonChart({ height = "h-48" }: ChartSkeletonProps) {
-  return (
-    <div className={`card ${height} flex items-end gap-2 px-6 pb-6 pt-4 relative animate-pulse`}>
-      <Skeleton className="h-3 w-20 absolute top-4 left-5" />
-      {BAR_HEIGHTS.map((barHeight, index) => (
-        <div key={`${barHeight}-${index}`} className="skeleton flex-1 rounded-t" style={{ height: `${barHeight}%` }} />
-      ))}
-    </div>
-  );
+/**
+ * `count`/`rows` are still accepted and ignored: the loading state no longer
+ * mirrors content shape, so there is nothing for them to size. Keeping them in
+ * the signature avoids touching every call site for a value that does nothing.
+ */
+export function SkeletonChart() {
+  return <PageLoadingState size="compact" />;
 }

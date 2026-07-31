@@ -10,6 +10,7 @@ import { FileText, Search as SearchIcon } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { matchesQuery } from "../../utils/search";
+import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function NewsPage() {
   const { t, i18n } = useNamespace("misc");
@@ -137,15 +138,8 @@ export default function NewsPage() {
           )}
 
           {isDetail && loading && (
-            <article className="rounded-lg w-full animate-pulse border border-border-hi bg-ink-200 p-[1.1rem]">
-              <div className="h-4 w-44 bg-ink-300" />
-              <div className="mt-3 h-8 w-[65%] bg-ink-300" />
-              <div className="mt-3 h-5 w-[40%] bg-ink-300" />
-              <div className="mt-5 space-y-2">
-                <div className="h-4 w-full bg-ink-300" />
-                <div className="h-4 w-[94%] bg-ink-300" />
-                <div className="h-4 w-[88%] bg-ink-300" />
-              </div>
+            <article className="rounded-lg w-full border border-border-hi bg-ink-200">
+              <PageLoadingState />
             </article>
           )}
 

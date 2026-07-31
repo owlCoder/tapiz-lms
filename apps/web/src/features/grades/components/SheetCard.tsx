@@ -2,9 +2,10 @@
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
 import { NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { ScoreBar } from "./ScoreBar";
 import { effectivePassThreshold } from "../../../utils/scoreSheet";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface SheetCardProps {
   sheetId: number;
@@ -16,17 +17,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
   if (isLoading) {
     return (
-      <div className="space-y-3 rounded-2xl border border-border/55 bg-ink-200/75 p-4">
-        <Skeleton className="h-4 w-48" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bg-ink-100 rounded-xl p-3 space-y-2">
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="h-6 w-12" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <PageLoadingState />
     );
   }
 
@@ -58,9 +49,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       </div>
 
       {!row && (
-        <p className="rounded-2xl border border-dashed border-border/65 bg-ink-100/30 py-8 text-center text-sm text-txt-3">
-          {t("grades.card.notEntered")}
-        </p>
+        <TableEmptyState size="compact" message={t("grades.card.notEntered")} />
       )}
 
       {row && columns.length > 0 && (

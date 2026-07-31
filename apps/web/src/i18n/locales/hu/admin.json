@@ -121,7 +121,8 @@
     },
     "toasts": {
       "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
-    }
+    },
+    "emptyDesc": "Adjon hozzá egy asszisztenst a tárgyak és az értékelés kezeléséhez."
   },
   "faculties": {
     "title": "Karok",
@@ -216,7 +217,8 @@
       "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
       "deactivateLabel": "Deaktiválás",
       "activateLabel": "Aktiválás"
-    }
+    },
+    "emptyDesc": "Importálja a hallgatói listát, vagy várjon a fiókok jóváhagyására."
   },
   "facultyManagers": {
     "title": "Kari felelős személyek",
@@ -382,7 +384,8 @@
     "studentCountCaveat": "Az aktív hallgatói létszám tantárgyi beiratkozáson alapuló közelítés, nem a tanszék közvetlen névsora.",
     "errors": {
       "generic": "A tanszéki használati adatok betöltése sikertelen."
-    }
+    },
+    "emptyDesc": "A tanszékek akkor jelennek meg itt, ha kvótát kapnak."
   },
   "licenses": {
     "title": "Licencek",
@@ -517,7 +520,8 @@
         "deleteLabel": "Törlés",
         "deleting": "Törlés...",
         "deleteSuccess": "A hallgató fiókja törölve",
-        "deleteError": "Hiba a fiók törlésekor"
+        "deleteError": "Hiba a fiók törlésekor",
+        "emptyDesc": "A jóváhagyásra váró új regisztrációk itt jelennek meg."
       },
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
@@ -719,7 +723,9 @@
         "activateDesc": "A szakirány ismét elérhető lesz regisztrációkor."
       },
       "searchPlaceholder": "Szakok keresése",
-      "noMatches": "Nincs a keresésnek megfelelő szak."
+      "noMatches": "Nincs a keresésnek megfelelő szak.",
+      "emptyDesc": "Hozzon létre képzési programot a tárgyak és hallgatók rendezéséhez.",
+      "noMatchesDesc": "Próbáljon másik nevet, vagy törölje a keresést."
     },
     "kpiDashboard": {
       "absencesSuffix": "hiányzás",

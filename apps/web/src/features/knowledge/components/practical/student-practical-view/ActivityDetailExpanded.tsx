@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
@@ -9,10 +10,10 @@ import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { FileDropzone } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
 import * as Icon from "@tapizlabs/ui";
 import { formatBytes, isJsonContent } from "./utils";
+import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface ActivityDetailExpandedProps {
   activityId: number;
@@ -63,12 +64,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   });
 
   if (activityLoading || submissionLoading) {
-    return (
-      <div className="space-y-3 rounded-b-2xl border-x border-b border-border/60 bg-ink-200 px-4 py-4 animate-pulse">
-        <Skeleton className="h-3 w-48" />
-        <Skeleton className="h-8 w-full" />
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (!activity) return null;
@@ -138,9 +134,10 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         )}
 
         {!submission || submission.files.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
-            {uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
-          </p>
+          <TableEmptyState
+            size="compact"
+            message={uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
+          />
         ) : (
           <div className="space-y-1">
             {submission.files.map((file) => (

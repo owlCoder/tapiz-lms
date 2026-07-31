@@ -1,7 +1,9 @@
-import { Button, Clock, History, Laptop, RefreshCw, Shield, Skeleton, WarningTriangle } from "@tapizlabs/ui";
+import { Button, Clock, Laptop, RefreshCw, Shield, WarningTriangle } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useSignIns } from "../hooks/useSignIns";
 import { dateLocale } from "../../../utils/date";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 export function SignInHistorySection() {
   const { t } = useNamespace("dashboard");
@@ -28,20 +30,12 @@ export function SignInHistorySection() {
   }
 
   if (loading) {
-    return (
-      <div className="space-y-2" aria-busy="true">
-        <Skeleton className="h-16 w-full rounded-xl" />
-        <Skeleton className="h-16 w-full rounded-xl" />
-      </div>
-    );
+    return <PageLoadingState />;
   }
 
   if (!loading && signIns.length === 0) {
     return (
-      <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-dashed border-border-hi bg-ink-000/35 px-6 text-center">
-        <History size={22} className="mb-3 text-primary-300" />
-        <p className="text-sm text-txt-2">{t("signIns.empty")}</p>
-      </div>
+      <TableEmptyState size="compact" message={t("signIns.empty")} />
     );
   }
 

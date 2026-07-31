@@ -7,7 +7,8 @@
 // them rather than this component rendering an empty panel or provoking a 403.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button, Calendar, Mail, RefreshCw, Select, Skeleton, Switch, WarningTriangle } from "@tapizlabs/ui";
+import { Button, Calendar, Mail, RefreshCw, Select, Switch, WarningTriangle } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 // `DIGEST_CADENCES` comes from the SDK rather than being restated here: it is the same list the
 // API validates against, so a fourth cadence added server-side surfaces in this dropdown by
 // rebuilding the SDK instead of by someone remembering to edit a parallel array.
@@ -68,10 +69,7 @@ export function NotificationsSection() {
     <div>
       <SettingsPageSection title={t("notifications.title")} description={t("notifications.description")}>
         {isLoading ? (
-          <div className="space-y-2" aria-busy="true">
-            <Skeleton className="h-18 w-full rounded-2xl" />
-            {isAssistant ? <Skeleton className="h-18 w-full rounded-2xl" /> : null}
-          </div>
+          <PageLoadingState size="compact" />
         ) : isError ? (
           <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
             <WarningTriangle size={18} className="shrink-0 text-warn" />

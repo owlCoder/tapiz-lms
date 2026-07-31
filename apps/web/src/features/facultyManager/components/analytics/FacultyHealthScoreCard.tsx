@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Skeleton, StatusBadge, Surface, type StatusBadgeVariant } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
+import { StatusBadge, Surface, type StatusBadgeVariant } from "@tapizlabs/ui";
 import { useFacultyHealthScore } from "../../hooks/useFacultyAnalytics";
 import type { FacultyHealthScore, HealthSubScore } from "@tapizlabs/sdk/faculty-manager";
 
@@ -15,12 +16,7 @@ export function FacultyHealthScoreCard() {
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
-        <Skeleton className="h-24 w-full" />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full rounded-xl" />)}
-        </div>
-      </div>
+      <PageLoadingState />
     );
   }
   if (!data) return null;

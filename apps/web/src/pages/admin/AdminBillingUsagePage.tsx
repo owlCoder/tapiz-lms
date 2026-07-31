@@ -125,7 +125,7 @@ export default function AdminBillingUsagePage() {
       />
 
       <section>
-        <SectionHeader num="01" title={t("billingUsage.title")} />
+        <SectionHeader title={t("billingUsage.title")} />
 
         <div className="mt-4">
           {overview.isLoading && <p className="text-xs text-txt-4">{t("billingUsage.empty")}</p>}
