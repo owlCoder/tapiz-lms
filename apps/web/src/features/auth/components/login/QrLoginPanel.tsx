@@ -6,6 +6,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { roleHome } from "../../../../utils/roleHome";
 import { buildQrDataUrl } from "../../../../utils/qrDataUrl";
 import type { UserRole } from "../../../../types/UserRole";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 const POLL_INTERVAL = 2000;
 
@@ -115,7 +116,7 @@ export default function QrLoginPanel() {
 
       <div className="p-3 bg-white rounded-2xl shadow border border-gray-100 relative">
         {status === "loading" && (
-          <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />
+          <div className="w-48"><PageLoadingState size="compact" /></div>
         )}
         {status === "ready" && qrDataUrl && (
           <img src={qrDataUrl} alt="QR" className="w-48 h-48 rounded-lg" />

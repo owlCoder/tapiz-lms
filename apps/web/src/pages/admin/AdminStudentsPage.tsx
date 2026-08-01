@@ -94,7 +94,7 @@ export default function AdminStudentsPage() {
               <tbody>
                 {isLoading ? <StudentSkeletonRows /> : students.length === 0 ? (
                   <tr><td colSpan={6} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("students.empty")} />
+                    <TableEmptyState size="compact" glyph="people" message={t("students.empty")} />
                   </td></tr>
                 ) : students.map((s) => (
                   <StudentTableRow
@@ -164,6 +164,5 @@ export default function AdminStudentsPage() {
     </>
   );
 }
-
 
 

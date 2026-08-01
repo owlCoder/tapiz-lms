@@ -15,6 +15,7 @@ All URIs are relative to */api*
 |[**timetableDeleteStudentGroup**](#timetabledeletestudentgroup) | **DELETE** /timetable/student-groups/{groupId} | |
 |[**timetableDeleteTeacherAvailability**](#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} | |
 |[**timetableDeleteVersion**](#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | |
+|[**timetableGenerateFacultySchedule**](#timetablegeneratefacultyschedule) | **POST** /timetable/faculty-schedules/generate | |
 |[**timetableGenerateVersion**](#timetablegenerateversion) | **POST** /timetable/versions/generate | |
 |[**timetableGetRoomOccupancyPdf**](#timetablegetroomoccupancypdf) | **GET** /timetable/versions/{versionId}/room-occupancy/pdf | |
 |[**timetableGetVersionHistory**](#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | |
@@ -664,6 +665,61 @@ const { status, data } = await apiInstance.timetableDeleteVersion(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableGenerateFacultySchedule**
+> TimetableGenerateFacultySchedule200Response timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest)
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration,
+    TimetableGenerateFacultyScheduleRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest; //
+
+const { status, data } = await apiInstance.timetableGenerateFacultySchedule(
+    timetableGenerateFacultyScheduleRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **timetableGenerateFacultyScheduleRequest** | **TimetableGenerateFacultyScheduleRequest**|  | |
+
+
+### Return type
+
+**TimetableGenerateFacultySchedule200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

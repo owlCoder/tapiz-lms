@@ -52,7 +52,7 @@ export function FMDepartmentsTable({
   }
 
   if (departments.length === 0) {
-    return <TableEmptyState size="compact" message={emptyLabel} />;
+    return <TableEmptyState size="compact" glyph="building" message={emptyLabel} />;
   }
 
   return (

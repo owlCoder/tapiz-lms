@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SessionCalendar } from "../../../features/calendar";
 import { EmptyState } from "@tapizlabs/ui";
-import { Calendar, Info } from "@tapizlabs/ui";
+import { Calendar } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
 import { subjectService } from "../../../features/subjects";
 import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
@@ -45,7 +45,7 @@ export default function CalendarPage() {
         )}
 
         {!isLoading && sessions.length === 0 && (
-          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("page.empty")} />
+          <EmptyState glyph="schedule" icon={<Calendar size={24} />} message={t("page.empty")} />
         )}
 
         {!isLoading && sessions.length > 0 && (

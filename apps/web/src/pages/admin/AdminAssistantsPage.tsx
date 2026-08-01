@@ -95,7 +95,7 @@ export default function AdminAssistantsPage() {
               <tbody>
                 {isLoading ? <AssistantSkeletonRows /> : assistants.length === 0 ? (
                   <tr><td colSpan={5} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("assistants.empty")} />
+                    <TableEmptyState size="compact" glyph="people" message={t("assistants.empty")} />
                   </td></tr>
                 ) : assistants.map((a) => (
                   <AssistantTableRow
@@ -166,6 +166,5 @@ export default function AdminAssistantsPage() {
     </>
   );
 }
-
 
 

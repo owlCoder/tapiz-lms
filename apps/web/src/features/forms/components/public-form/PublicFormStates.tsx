@@ -35,6 +35,7 @@ export function PublicFormUnavailable({ title, message, variant = "error", openA
       <main className="mx-auto max-w-4xl px-6 py-10">
         <ThemedSplitEmptyState
           icon={<Icon size={24} />}
+          glyph="forms"
           title={title}
           description={description}
           aside={(
@@ -57,4 +58,3 @@ export function PublicFormUnavailable({ title, message, variant = "error", openA
     </PublicPageShell>
   );
 }
-

@@ -26,7 +26,7 @@ export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelPr
   }
 
   if (slots.length === 0) {
-    return <EmptyState icon={<Icon.OfficeHours size={22} />} message={t("officeHours.emptyStudent")} />;
+    return <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} message={t("officeHours.emptyStudent")} />;
   }
 
   return (

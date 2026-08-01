@@ -1,0 +1,127 @@
+/* Login-only brand panel: an academic signal field instead of the former marketing hero. */
+.auth-aside.auth-aside-reimagined {
+  --auth-signal: color-mix(in srgb, var(--lp-purple-soft) 88%, #66e4d7);
+  --auth-signal-cool: color-mix(in srgb, var(--lp-purple-soft) 78%, #8bb8ff);
+  --auth-signal-warm: color-mix(in srgb, var(--lp-orange) 70%, #ffd59d);
+  border-right-color: rgba(255,255,255,.075);
+  color: #f8fafc;
+  background-color: #09101f;
+  background-image:
+    radial-gradient(circle at 48% 46%, color-mix(in srgb, var(--auth-signal) 9%, transparent), transparent 28%),
+    radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--auth-signal-cool) 13%, transparent), transparent 35%),
+    radial-gradient(circle at 100% 4%, color-mix(in srgb, var(--auth-signal-warm) 8%, transparent), transparent 30%),
+    linear-gradient(145deg, #0b1324 0%, #080e1b 56%, #0a1422 100%);
+}
+
+html.dark .auth-aside.auth-aside-reimagined {
+  background-color: #070c17;
+  background-image:
+    radial-gradient(circle at 48% 46%, color-mix(in srgb, var(--auth-signal) 10%, transparent), transparent 28%),
+    radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--auth-signal-cool) 11%, transparent), transparent 35%),
+    radial-gradient(circle at 100% 4%, color-mix(in srgb, var(--auth-signal-warm) 7%, transparent), transparent 30%),
+    linear-gradient(145deg, #0b1324 0%, #070c17 56%, #09131f 100%);
+}
+
+.auth-aside-reimagined::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at center, #000, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000, transparent 72%);
+}
+
+.auth-signal-ambient {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: conic-gradient(from 210deg at 50% 50%, transparent 0 34%, color-mix(in srgb, var(--auth-signal) 7%, transparent) 41%, transparent 48% 100%);
+  animation: auth-ambient-spin 28s linear infinite;
+}
+
+.auth-brand-mark {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 30px rgba(0,0,0,.2);
+  backdrop-filter: blur(14px);
+}
+.auth-brand-signature { color: var(--auth-signal-cool); }
+
+.auth-signal-scene {
+  position: relative;
+  width: min(100%, 31rem);
+  aspect-ratio: 1.45;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.auth-signal-crosshair,
+.auth-signal-crosshair::before,
+.auth-signal-crosshair::after { position:absolute;inset:50% auto auto 50%;content:"";pointer-events:none }
+.auth-signal-crosshair { z-index:-1;width:82%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);transform:translate(-50%,-50%) }
+.auth-signal-crosshair::before { width:1px;height:19rem;background:linear-gradient(transparent,rgba(255,255,255,.09),transparent);transform:translate(-50%,-50%) }
+.auth-signal-crosshair::after { width:.4rem;height:.4rem;border-radius:50%;background:var(--auth-signal);box-shadow:0 0 22px var(--auth-signal);transform:translate(-50%,-50%) }
+
+.auth-signal-ring { position:absolute;top:50%;left:50%;border:1px solid rgba(255,255,255,.09);border-radius:50%;transform:translate(-50%,-50%) }
+.auth-signal-ring::before { content:"";position:absolute;inset:-1px;border-radius:inherit;border-top:1px solid color-mix(in srgb,var(--auth-signal) 72%,transparent);border-right:1px solid transparent;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--auth-signal) 32%,transparent)) }
+.auth-signal-ring-a { width:58%;aspect-ratio:1;animation:auth-ring-spin 18s linear infinite }
+.auth-signal-ring-b { width:78%;aspect-ratio:1;animation:auth-ring-spin-reverse 26s linear infinite }
+.auth-signal-ring-c { width:98%;aspect-ratio:1;opacity:.55;animation:auth-ring-spin 38s linear infinite }
+.auth-signal-ring i { position:absolute;width:.38rem;height:.38rem;border:1px solid color-mix(in srgb,var(--auth-signal-cool) 65%,white);border-radius:50%;background:#0a1220;box-shadow:0 0 14px color-mix(in srgb,var(--auth-signal-cool) 38%,transparent) }
+.auth-signal-ring i:nth-child(1){top:12%;left:20%}.auth-signal-ring i:nth-child(2){right:4%;bottom:32%}.auth-signal-ring i:nth-child(3){bottom:3%;left:38%}
+
+.auth-signal-core { position:absolute;top:50%;left:50%;z-index:4;display:grid;width:5.5rem;aspect-ratio:1;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:1.75rem;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.38);transform:translate(-50%,-50%) rotate(45deg);backdrop-filter:blur(18px) }
+.auth-signal-core-glow { position:absolute;inset:12%;border-radius:1.25rem;background:color-mix(in srgb,var(--auth-signal) 14%,transparent);box-shadow:0 0 38px color-mix(in srgb,var(--auth-signal) 23%,transparent) }
+.auth-signal-core-mark { position:relative;color:#fff;transform:rotate(-45deg) }
+
+.auth-signal-card { position:absolute;z-index:3;display:grid;grid-template-columns:1fr auto;gap:.42rem .7rem;width:8.4rem;padding:.8rem .9rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;color:rgba(255,255,255,.9);background:linear-gradient(135deg,rgba(19,30,49,.88),rgba(9,16,29,.64));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 45px rgba(0,0,0,.24);backdrop-filter:blur(16px) }
+.auth-signal-card span { grid-column:1/-1;font-family:var(--font-mono);font-size:.68rem;font-weight:750;letter-spacing:.08em }
+.auth-signal-card i,.auth-signal-card b { display:block;height:.25rem;border-radius:999px;background:rgba(255,255,255,.1) }
+.auth-signal-card i { width:3.3rem }.auth-signal-card b { width:1.2rem;background:color-mix(in srgb,var(--auth-signal) 62%,transparent) }
+.auth-signal-card-a { top:9%;left:5%;transform:rotate(-4deg);animation:auth-card-float-a 6s ease-in-out infinite }
+.auth-signal-card-b { top:15%;right:1%;transform:rotate(3deg);animation:auth-card-float-b 7s ease-in-out infinite }
+.auth-signal-card-c { right:8%;bottom:7%;transform:rotate(-2deg);animation:auth-card-float-a 8s ease-in-out -2s infinite }
+.auth-signal-beacon { position:absolute;z-index:5;width:.52rem;height:.52rem;border-radius:50%;background:var(--auth-signal-warm);box-shadow:0 0 0 6px color-mix(in srgb,var(--auth-signal-warm) 7%,transparent),0 0 24px color-mix(in srgb,var(--auth-signal-warm) 55%,transparent);animation:auth-beacon 2.6s ease-out infinite }
+.auth-signal-beacon-a{left:14%;bottom:20%}.auth-signal-beacon-b{top:31%;right:23%;width:.34rem;height:.34rem;animation-delay:-1.2s}
+
+.auth-reimagined-copy { width:min(100%,31rem);margin:.5rem auto 0;color:rgba(232,239,248,.62) }
+.auth-reimagined-kicker { display:flex;align-items:center;gap:.7rem;color:rgba(232,239,248,.72) }
+.auth-reimagined-kicker span { width:1.8rem;height:1px;background:var(--auth-signal);box-shadow:0 0 8px color-mix(in srgb,var(--auth-signal) 45%,transparent) }
+.auth-reimagined-footer { border-top:1px solid rgba(255,255,255,.07);color:rgba(232,239,248,.35) }
+
+.auth-register-signal-scene { position:relative;width:min(82%,25rem);aspect-ratio:1;margin:0 auto -4.75rem;isolation:isolate }
+.auth-register-signal-scene .auth-signal-ring-a { width:63% }
+.auth-register-signal-scene .auth-signal-ring-b { width:90% }
+.auth-register-core { position:absolute;top:50%;left:50%;z-index:4;display:grid;width:4.5rem;aspect-ratio:1;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 12px rgba(255,255,255,.025),0 0 48px color-mix(in srgb,var(--auth-signal) 22%,transparent);transform:translate(-50%,-50%);backdrop-filter:blur(16px) }
+.auth-register-core span { color:#fff;font-family:var(--font-mono);font-size:.86rem;font-weight:800;letter-spacing:.12em }
+.auth-register-signal-deck { position:relative;width:min(100%,29rem);margin-inline:auto;padding:1.15rem;border:1px solid rgba(255,255,255,.1);border-radius:1.25rem;background:linear-gradient(145deg,rgba(18,30,49,.84),rgba(9,16,29,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.24);backdrop-filter:blur(18px) }
+.auth-register-signal-step { border:1px solid transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease }
+.auth-register-signal-step.is-current { border-color:color-mix(in srgb,var(--auth-signal) 32%,transparent);background:color-mix(in srgb,var(--auth-signal) 12%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--auth-signal) 75%,transparent) }
+.auth-register-signal-step.is-done { background:rgba(255,255,255,.035) }
+
+@media (max-height:760px) and (min-width:64rem) {
+  .auth-register-signal-scene { width:min(65%,19rem);margin-bottom:-3.75rem }
+  .auth-register-signal-deck { padding:.85rem }
+}
+
+@keyframes auth-ambient-spin { to { transform:rotate(360deg) } }
+@keyframes auth-ring-spin { to { transform:translate(-50%,-50%) rotate(360deg) } }
+@keyframes auth-ring-spin-reverse { to { transform:translate(-50%,-50%) rotate(-360deg) } }
+@keyframes auth-card-float-a { 0%,100%{translate:0 0}50%{translate:0 -7px} }
+@keyframes auth-card-float-b { 0%,100%{translate:0 0}50%{translate:5px 6px} }
+@keyframes auth-beacon { 0%{transform:scale(.75);opacity:.45}45%{opacity:1}100%{transform:scale(1.45);opacity:.5} }
+
+@media (max-height:760px) and (min-width:64rem) {
+  .auth-reimagined-brand { padding-top:1.5rem }
+  .auth-signal-scene { width:min(82%,25rem) }
+  .auth-reimagined-copy { margin-top:0 }
+  .auth-reimagined-footer { padding-block:.85rem }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .auth-signal-ambient,.auth-signal-ring-a,.auth-signal-ring-b,.auth-signal-ring-c,.auth-signal-card,.auth-signal-beacon { animation:none }
+}

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { EmptyStateGlyph, type EmptyStateGlyphName } from "@tapizlabs/ui";
 
 interface ThemedSplitEmptyStateProps {
   icon: ReactNode;
+  glyph?: EmptyStateGlyphName;
   title: string;
   description: string;
   action?: ReactNode;
@@ -14,6 +16,7 @@ interface ThemedSplitEmptyStateProps {
  */
 export function ThemedSplitEmptyState({
   icon,
+  glyph = "empty",
   title,
   description,
   action,
@@ -28,8 +31,8 @@ export function ThemedSplitEmptyState({
       </div>
 
       <div className="flex flex-col items-center justify-center px-7 py-14 text-center">
-        <span className="mb-4 grid size-16 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
-          {icon}
+        <span className="mb-4 flex items-center justify-center text-primary-300">
+          <EmptyStateGlyph name={glyph} size={88} />
         </span>
         <h2 className="font-display text-lg font-semibold text-txt-1">{title}</h2>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-txt-3">{description}</p>

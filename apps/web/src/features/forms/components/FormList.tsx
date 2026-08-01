@@ -60,6 +60,7 @@ export function FormList({
     <div className="space-y-5">
       {forms.length === 0 ? (
         <TableEmptyState
+          glyph="forms"
           message={t("empty")}
           description={t("emptyHint")}
           action={(

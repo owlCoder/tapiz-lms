@@ -72,7 +72,7 @@ export function QuizList({ subjectId }: Props) {
       )}
 
       {manager.quizzes.length === 0 && !manager.formMode ? (
-        <TableEmptyState size="compact" message={t("quiz.emptyAssistant")} />
+        <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.emptyAssistant")} />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

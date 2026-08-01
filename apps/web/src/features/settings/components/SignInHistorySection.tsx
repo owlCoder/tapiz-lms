@@ -35,7 +35,7 @@ export function SignInHistorySection() {
 
   if (!loading && signIns.length === 0) {
     return (
-      <TableEmptyState size="compact" message={t("signIns.empty")} />
+      <TableEmptyState size="compact" glyph="people" message={t("signIns.empty")} />
     );
   }
 

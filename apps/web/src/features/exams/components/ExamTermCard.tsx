@@ -192,7 +192,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
           {isLoading ? (
             <PageLoadingState />
           ) : registrations.length === 0 ? (
-            <EmptyState icon={<Icon.Users size={22} />} message={t("exams.card.noRegistrations")} />
+            <EmptyState glyph="people" icon={<Icon.Users size={22} />} message={t("exams.card.noRegistrations")} />
           ) : (
             <>
               {selectedIds.length > 0 && (

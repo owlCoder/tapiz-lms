@@ -122,6 +122,7 @@ export default function FMStudyProgramsPage() {
               <PageLoadingState size="compact" />
             ) : filtered.length === 0 ? (
               <TableEmptyState
+                glyph={query.trim() ? "search" : "knowledge"}
                 message={query.trim() ? t("fm.studyPrograms.noMatches") : t("fm.studyPrograms.empty")}
                 description={query.trim() ? t("fm.studyPrograms.noMatchesDesc") : t("fm.studyPrograms.emptyDesc")}
               />
@@ -200,5 +201,4 @@ export default function FMStudyProgramsPage() {
     </>
   );
 }
-
 

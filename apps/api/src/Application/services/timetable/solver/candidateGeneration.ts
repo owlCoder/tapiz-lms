@@ -144,14 +144,26 @@ export function generateCandidates(input: CandidateGenerationInput): CandidateGe
       continue;
     }
 
-    // Tightest-fitting rooms first, so a 16-student exercise doesn't consume a 200-seat amphitheatre
-    // that a lecture will need; then cap the list (see MAX_ROOMS_PER_ACTIVITY).
-    const candidateRooms = activeRooms
+    // Preferred program/department rooms come first, then the tightest-fitting overflow rooms.
+    // Keep at least one overflow candidate inside the normal room cap: affinity is deliberately a
+    // soft rule, so a busy primary lab must never make an otherwise schedulable class disappear.
+    const preferredRoomIds = new Set(activity.preferredRoomIds ?? []);
+    const compatibleRooms = activeRooms
       .filter((r) =>
         roomTypeMatches(activity.sessionType, r.roomType) &&
         (activity.requiredCapacity == null || r.capacity == null || r.capacity >= activity.requiredCapacity))
-      .sort((a, b) => (a.capacity ?? Number.MAX_SAFE_INTEGER) - (b.capacity ?? Number.MAX_SAFE_INTEGER))
-      .slice(0, input.maxRoomsPerActivity ?? MAX_ROOMS_PER_ACTIVITY);
+      .sort((a, b) => (a.capacity ?? Number.MAX_SAFE_INTEGER) - (b.capacity ?? Number.MAX_SAFE_INTEGER));
+    const roomLimit = input.maxRoomsPerActivity ?? MAX_ROOMS_PER_ACTIVITY;
+    const preferredRooms = compatibleRooms.filter((room) => preferredRoomIds.has(room.id));
+    const overflowRooms = compatibleRooms.filter((room) => !preferredRoomIds.has(room.id));
+    const candidateRooms = preferredRoomIds.size === 0
+      ? compatibleRooms.slice(0, roomLimit)
+      : overflowRooms.length === 0
+        ? preferredRooms.slice(0, roomLimit)
+        : [
+            ...preferredRooms.slice(0, Math.max(1, roomLimit - 1)),
+            ...overflowRooms.slice(0, 1),
+          ];
 
     // Only slots whose length equals this activity's own block length are eligible — a 2-hour
     // lecture must not be placed into a 1- or 3-hour slot.
@@ -202,6 +214,9 @@ export function generateCandidates(input: CandidateGenerationInput): CandidateGe
         if (slot.dayOfWeek === 6) penalty += input.weights.saturday;
         const [hour] = slot.startTime.split(":").map(Number);
         if (hour >= 18) penalty += input.weights.lateSlot;
+        if (preferredRoomIds.size > 0 && !preferredRoomIds.has(room.id)) {
+          penalty += input.weights.roomOverflow;
+        }
 
         candidates.push({
           id: `${activity.occurrenceId}::${slot.id}::${room.id}`,

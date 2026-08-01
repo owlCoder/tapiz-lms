@@ -27,6 +27,7 @@ import { recordSignIn } from "./recordSignIn";
 import { createLoginEventRouter } from "./loginEventRoutes";
 import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
 import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
+import { setTokenResponseNoStore } from "./tokenResponseHeaders";
 
 export function createAuthRouter(
   authService: IAuthService,
@@ -85,6 +86,7 @@ export function createAuthRouter(
       // A 2FA challenge is not a sign-in yet — it carries no token, so `recordSignIn` ignores it
       // and the completed sign-in is recorded by `authVerify2fa` below.
       await recordSignIn(c, loginAnomalyService, result.value, "password");
+      setTokenResponseNoStore(c);
       return respond(c, loginContract, 200, assertLoginResultShape(result.value));
     },
 
@@ -92,6 +94,7 @@ export function createAuthRouter(
       const result = await svc.verify2FA(body.email, body.code);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       await recordSignIn(c, loginAnomalyService, result.value, "two_factor");
+      setTokenResponseNoStore(c);
       return respond(c, verify2faContract, 200, assertLoginResultShape(result.value));
     },
 
@@ -205,6 +208,7 @@ export function createAuthRouter(
       if (body.refreshToken) {
         const result = await svc.refreshSession(body.refreshToken);
         if (!result.ok) return sendError(c, result.error, result.statusCode);
+        setTokenResponseNoStore(c);
         return respond(c, refreshContract, 200, assertLoginResultShape(result.value));
       }
       const user = c.get("user");
@@ -212,6 +216,7 @@ export function createAuthRouter(
       if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
       const result = await svc.refreshToken(user.sub, user.role);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      setTokenResponseNoStore(c);
       return respond(c, refreshContract, 200, assertLoginResultShape(result.value));
     },
 

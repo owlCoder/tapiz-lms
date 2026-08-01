@@ -7,6 +7,7 @@ import type {
   CreateStudentGroupInput,
   CreateTeacherAvailabilityInput,
   GenerateVersionInput,
+  GenerateFacultyScheduleInput,
   SubmitChangeRequestInput,
   UpdateEntryInput,
   UpdateStudentGroupInput,
@@ -40,6 +41,14 @@ export function useGenerateTimetableVersion() {
   return useMutation({
     mutationFn: (data: GenerateVersionInput) => timetableService.generateVersion(data),
     onSuccess:  () => qc.invalidateQueries({ queryKey: ttKeys.versions() }),
+  });
+}
+
+export function useGenerateFacultySchedule() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: GenerateFacultyScheduleInput) => timetableService.generateFacultySchedule(data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ttKeys.versions() }),
   });
 }
 

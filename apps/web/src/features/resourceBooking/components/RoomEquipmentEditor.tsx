@@ -72,7 +72,7 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
         )}
 
         {!isLoading && items.length === 0 && (
-          <EmptyState icon={<Icon.Server size={20} />} message={t("room.equipmentEmpty")} />
+          <EmptyState glyph="materials" icon={<Icon.Server size={20} />} message={t("room.equipmentEmpty")} />
         )}
 
         {!isLoading && items.length > 0 && (

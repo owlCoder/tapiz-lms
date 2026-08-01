@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { DataTable, Progress, Button, Edit, Trash, type Column } from "@tapizlabs/ui";
 import type { StorageQuotaDto } from "../models/storageAdminModels";
 import { formatBytes } from "../models/storageAdminModels";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   quotas: StorageQuotaDto[];
@@ -60,13 +62,14 @@ export function StorageQuotasTable({ quotas, isLoading, onEdit, onRemove }: Prop
     [t],
   );
 
+  if (isLoading) return <PageLoadingState />;
+
   return (
     <DataTable
       data={quotas}
       columns={columns}
       rowKey={(q) => q.scope}
-      isLoading={isLoading}
-      emptyState={t("quotas.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="billing" message={t("quotas.empty")} />}
       rowActions={(q) => (
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="sm" icon={<Edit size={13} />} onClick={() => onEdit(q)}>

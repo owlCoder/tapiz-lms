@@ -2,10 +2,7 @@
 import { useTranslation } from "react-i18next";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { pct } from "../../../../utils/math";
-import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
-import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
-import { SectionTitle } from "@tapizlabs/ui";
-import { Icons } from "@tapizlabs/ui";
+import { BarChart, CheckCircle, EmptyState, Icons, SectionTitle } from "@tapizlabs/ui";
 
 
 interface Props {
@@ -56,17 +53,36 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.barChart} {t("performer.topStudents")}</span></SectionTitle>
         {passing.length > 0
           ? passing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good />)
-          : <NoStudentsState message={t("performer.noStudentsNorm", { threshold: absenceThreshold })} className="py-4" />
+          : (
+            <EmptyState
+              glyph="grades"
+              icon={<BarChart size={24} />}
+              size="compact"
+              surface={false}
+              className="min-h-40"
+              message={t("performer.noStudentsNorm", { threshold: absenceThreshold })}
+              description={t("performer.noStudentsNormDescription")}
+            />
+          )
         }
       </div>
       <div className="card">
         <SectionTitle><span className="flex items-center gap-1.5">{Icons.users} {t("performer.bottomStudents")}</span></SectionTitle>
         {failing.length > 0
           ? failing.map((s, i) => <TableRow key={s.indexNumber + s.enrollmentYear + s.smer} s={s} rank={i + 1} good={false} />)
-          : <AllPresentState message={t("performer.allPresentNorm", { threshold: absenceThreshold })} className="py-4" />
+          : (
+            <EmptyState
+              glyph="attendance"
+              icon={<CheckCircle size={24} />}
+              size="compact"
+              surface={false}
+              className="min-h-40"
+              message={t("performer.allPresentNorm", { threshold: absenceThreshold })}
+              description={t("performer.allPresentNormDescription")}
+            />
+          )
         }
       </div>
     </div>
   );
 }
-

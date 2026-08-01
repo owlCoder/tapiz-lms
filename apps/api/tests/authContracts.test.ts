@@ -37,6 +37,8 @@ test("authLogin: success response satisfies loginResultSchema (token+role presen
   const body = (await res.json()) as { token: string; role: string };
   assert.equal(body.token, "jwt-token");
   assert.equal(body.role, "student");
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(res.headers.get("pragma"), "no-cache");
 });
 
 test("authLogin: a raw Date createdAt (as login strategies return) is serialized before validation, not rejected as a 500 — regression for student login bug", async () => {

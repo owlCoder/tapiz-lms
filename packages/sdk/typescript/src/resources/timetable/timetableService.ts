@@ -151,9 +151,13 @@ export interface GenerateRequirementInput {
   subjectId: number;
   sessionType: TimetableSessionType;
   groupCount: number;
+  schoolHours?: number;
   instructorIds?: number[];
   expectedStudents?: number;
   studentGroupId?: number;
+  coSeatedGroupIds?: number[];
+  teachingInstructorIds?: number[];
+  preferredRoomIds?: number[];
 }
 
 /** Fond-časova-driven subject (e.g. 2+2+0) — expanded server-side using the subject's own weeklyHours. */
@@ -169,6 +173,9 @@ export interface GenerateWorkloadInput {
    * to bind exercises to `studentGroupId` too.
    */
   exerciseGroupIds?: number[];
+  groupSizes?: Partial<Record<TimetableSessionType, number>>;
+  auditoryGroupsPerSession?: number;
+  preferredRoomIds?: number[];
 }
 
 export interface GenerateVersionInput {
@@ -176,6 +183,8 @@ export interface GenerateVersionInput {
   semester: number;
   academicYear: string;
   label?: string;
+  /** Program-level room affinity; other compatible faculty rooms remain available as overflow. */
+  preferredRoomIds?: number[];
   requirements?: GenerateRequirementInput[];
   workloads?: GenerateWorkloadInput[];
   solverTimeLimitMs?: number;
@@ -183,6 +192,30 @@ export interface GenerateVersionInput {
   /** Regenerate keeping the locked entries of this existing version as fixed placements. */
   basedOnVersionId?: number;
 }
+
+export interface FacultySchedulePlanInput {
+  studyProgramId: number;
+  semester: number;
+  label?: string;
+  preferredRoomIds?: number[];
+  requirements?: GenerateRequirementInput[];
+  workloads?: GenerateWorkloadInput[];
+}
+
+export interface GenerateFacultyScheduleInput {
+  academicYear: string;
+  plans: FacultySchedulePlanInput[];
+  solverTimeLimitMs?: number;
+  includeSaturday?: boolean;
+}
+
+export type GenerateFacultyScheduleResult =
+  | {
+      status: "generated";
+      versions: TimetableVersionDto[];
+      unscheduled: (UnscheduledSession & { planIndex: number })[];
+    }
+  | { status: "infeasible"; diagnostics: SolverDiagnostic[] };
 
 export interface CreateEntryInput {
   subjectId: number;
@@ -276,6 +309,25 @@ export const timetableService = {
       requirements: (data.requirements ?? []).map((req) => ({ ...req, instructorIds: req.instructorIds ?? [] })),
       workloads: (data.workloads ?? []).map((w) => ({ ...w, instructorIds: w.instructorIds ?? [] })),
     } as Parameters<typeof timetableApi.timetableGenerateVersion>[0]).then((r) => r.data as unknown as GenerateVersionResult),
+
+  generateFacultySchedule: (data: GenerateFacultyScheduleInput) =>
+    timetableApi.timetableGenerateFacultySchedule({
+      ...data,
+      plans: data.plans.map((plan) => ({
+        ...plan,
+        label: plan.label ?? "",
+        preferredRoomIds: plan.preferredRoomIds ?? [],
+        requirements: (plan.requirements ?? []).map((requirement) => ({
+          ...requirement,
+          instructorIds: requirement.instructorIds ?? [],
+        })),
+        workloads: (plan.workloads ?? []).map((workload) => ({
+          ...workload,
+          instructorIds: workload.instructorIds ?? [],
+        })),
+      })),
+    } as Parameters<typeof timetableApi.timetableGenerateFacultySchedule>[0])
+      .then((response) => response.data as unknown as GenerateFacultyScheduleResult),
 
   publishVersion: (versionId: number) =>
     timetableApi.timetablePublishVersion(versionId).then((r) => r.data as unknown as TimetableVersionDto),

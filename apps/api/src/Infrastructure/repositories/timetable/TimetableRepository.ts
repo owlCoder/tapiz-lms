@@ -27,6 +27,7 @@ import type {
   TimetableEntryInput,
   TimetableEntryUpdate,
   TimetableVersionInput,
+  TimetableVersionBatchInput,
 } from "../../../Domain/repositories/timetable/ITimetableRepository";
 import {
   loadCollidingEntries, loadEntriesByVersion, loadInstructorsForEntries, loadInstructorsForEntry, replaceEntryInstructors, toChangeRequestDto, toEntryDto, toHistoryDto, toRoomAvailabilityDto, toStudentGroupDto, toTeacherAvailabilityDto, toVersionDto
@@ -218,6 +219,55 @@ export class TimetableRepository implements ITimetableRepository {
     } catch (e) {
       getAppLogger().error("[TimetableRepository.createEntriesBulk]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
+    }
+  }
+
+  async createVersionBatch(items: TimetableVersionBatchInput[]): Promise<Result<TimetableVersionDto[]>> {
+    if (items.length === 0) return Ok([]);
+    try {
+      return await this.db.transaction(async (tx): Promise<Result<TimetableVersionDto[]>> => {
+        const versionRows = await tx.insert(timetableVersions).values(items.map(({ version }) => ({
+          facultyId: version.facultyId,
+          studyProgramId: version.studyProgramId,
+          semester: version.semester,
+          academicYear: version.academicYear,
+          label: version.label ?? "",
+          status: version.status ?? "draft",
+          createdByUserId: version.createdByUserId ?? null,
+          generatedAt: version.generatedAt ?? null,
+        }))).returning();
+
+        const entries = items.flatMap((item, itemIndex) => item.entries.map((entry) => ({
+          ...entry,
+          versionId: versionRows[itemIndex].id,
+        })));
+        if (entries.length > 0) {
+          const entryRows = await tx.insert(timetableEntries).values(entries.map((entry) => ({
+            versionId: entry.versionId,
+            subjectId: entry.subjectId,
+            roomId: entry.roomId ?? null,
+            dayOfWeek: entry.dayOfWeek,
+            startTime: entry.startTime,
+            endTime: entry.endTime,
+            sessionType: entry.sessionType,
+            groupLabel: entry.groupLabel ?? "",
+            parityWeek: entry.parityWeek ?? "all",
+            note: entry.note ?? "",
+            studentGroupId: entry.studentGroupId ?? null,
+            isLocked: entry.isLocked ?? false,
+            lockedByUserId: entry.lockedByUserId ?? null,
+            lockedAt: entry.lockedAt ?? null,
+            occurrenceKey: entry.occurrenceKey ?? "",
+          }))).returning({ id: timetableEntries.id });
+          const instructorRows = entries.flatMap((entry, index) =>
+            entry.instructorIds.map((assistantId) => ({ entryId: entryRows[index].id, assistantId })));
+          if (instructorRows.length > 0) await tx.insert(timetableEntryInstructors).values(instructorRows);
+        }
+        return Ok(versionRows.map(toVersionDto));
+      });
+    } catch (error) {
+      getAppLogger().error("[TimetableRepository.createVersionBatch]", error);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
     }
   }
 

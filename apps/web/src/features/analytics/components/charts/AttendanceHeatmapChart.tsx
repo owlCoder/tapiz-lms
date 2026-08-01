@@ -15,7 +15,7 @@
 // close together and colour alone is NOT a sufficient encoding: every cell also carries its
 // percentage as text, a native tooltip with the session count, and there is a legend.
 import { useMemo } from "react";
-import { Info } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AttendanceHeatmap, AttendanceHeatmapCell } from "../../../../shared/models/AttendanceStats";
 
@@ -81,15 +81,16 @@ export function AttendanceHeatmapChart({ heatmap }: Props) {
 
   if (heatmap.cells.length === 0) {
     return (
-      <div className="flex h-full flex-col items-center justify-center text-center">
-        <Info size={28} className="text-txt-2 mb-2" />
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.heatmap.noData")}</p>
-        {heatmap.suppressedCells > 0 && (
-          <p className="text-xs text-txt-4 mt-1">
-            {t("charts.heatmap.allSuppressed", { count: heatmap.suppressedCells, min: heatmap.minSessions })}
-          </p>
-        )}
-      </div>
+      <EmptyState
+        glyph="attendance"
+        size="compact"
+        surface={false}
+        className="h-full min-h-32"
+        message={t("charts.heatmap.noData")}
+        description={heatmap.suppressedCells > 0
+          ? t("charts.heatmap.allSuppressed", { count: heatmap.suppressedCells, min: heatmap.minSessions })
+          : undefined}
+      />
     );
   }
 

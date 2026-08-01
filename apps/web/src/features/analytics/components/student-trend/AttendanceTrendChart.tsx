@@ -1,7 +1,7 @@
 // Bar chart showing attendance grouped into buckets of 4 sessions.
 import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
-import { Info } from "@tapizlabs/ui";
+import { EmptyState, Info } from "@tapizlabs/ui";
 import { getCssVar } from "../../../../utils/theme";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -19,7 +19,17 @@ interface Props {
 
 export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
   const { t } = useNamespace('analytics');
-  if (buckets.length <= 1) return null;
+  if (buckets.length <= 1) {
+    return (
+      <EmptyState
+        glyph="attendance"
+        size="compact"
+        surface={false}
+        className="min-h-28"
+        message={t("subjectAttendance.noData")}
+      />
+    );
+  }
 
   return (
     <div>
@@ -65,4 +75,3 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
     </div>
   );
 }
-

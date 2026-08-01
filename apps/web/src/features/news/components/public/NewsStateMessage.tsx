@@ -10,6 +10,7 @@ interface NewsStateMessageProps {
 export function NewsStateMessage({ message, actionHref, actionLabel }: NewsStateMessageProps) {
   return (
     <TableEmptyState
+      glyph="messages"
       message={message}
       action={actionHref && actionLabel ? (
         <Link className="text-primary-300 underline" to={actionHref}>

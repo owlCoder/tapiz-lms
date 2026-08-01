@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantMaterialList, DownloadArchiveButton } from "../../../features/materials/components";
-import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { Button, EmptyState, Plus, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -27,7 +27,7 @@ export default function MaterialsPage() {
       <PlanGate feature="materials">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
-          <SkeletonPageHeader />
+          <PageLoadingState />
         ) : (
           <PageHeader
             title={t("materialsPage.title")}
@@ -47,11 +47,11 @@ export default function MaterialsPage() {
 
         {!isLoading && subjects.length === 0 ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState icon={<Icon.Layers size={24} />} message={t("materialsPage.noSubjects")} />
+            <EmptyState glyph="materials" icon={<Icon.Layers size={24} />} message={t("materialsPage.noSubjects")} />
           </Surface>
         ) : null}
 
-        {isLoading ? <SkeletonMaterialList /> : selected && (
+        {!isLoading && selected && (
           <AssistantMaterialList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         )}
       </div>

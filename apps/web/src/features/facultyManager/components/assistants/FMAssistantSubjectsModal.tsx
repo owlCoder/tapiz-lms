@@ -40,7 +40,7 @@ export function FMAssistantSubjectsModal({ assistant, onClose }: Props) {
       {isLoading ? (
         <PageLoadingState />
       ) : subjects.length === 0 ? (
-        <EmptyState message={t("fm.assistants.noSubjects")} />
+        <EmptyState glyph="knowledge" icon={<BookOpen size={22} />} message={t("fm.assistants.noSubjects")} />
       ) : (
         <ul className="space-y-2">
           {subjects.map((s) => (

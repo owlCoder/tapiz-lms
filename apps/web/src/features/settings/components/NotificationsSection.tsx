@@ -86,7 +86,7 @@ export function NotificationsSection() {
                 <p className="text-xs-plus leading-relaxed text-txt-2">{t("notifications.updateError")}</p>
               </div>
             ) : null}
-            <div className="divide-y divide-border/70 overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+            <div className="settings-surface divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
               {isAssistant ? (
                 <Row icon={<Mail size={16} />}>
                   <Switch

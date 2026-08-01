@@ -19,6 +19,7 @@ export function FlashcardSetEmptyState({ onCreate }: FlashcardSetEmptyStateProps
   return (
     <ThemedSplitEmptyState
       icon={<Layers size={24} />}
+      glyph="knowledge"
       title={t("list.emptyTitle")}
       description={t("list.emptyDescription")}
       action={(

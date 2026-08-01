@@ -18,11 +18,12 @@ import { SheetFull } from "../../../shared/models/SheetFull";
 import { Button } from "@tapizlabs/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { SidePanel } from "@tapizlabs/ui";
-import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { VersionHistoryContent } from "../../../features/scoresheet";
 import { useQuery } from "@tanstack/react-query";
 import { quizService } from "@tapizlabs/sdk/knowledge";
 import { qk } from "../../../shared/queryKeys";
+import { useMySubjects } from "../../../features/subjects";
 
 const SHEET_LIVE_REFETCH_MS = 120_000;
 
@@ -36,6 +37,8 @@ export default function ScoreSheetsPage() {
   const [showCopyColumns, setShowCopyColumns] = useState(false);
   const [copyingColumns, setCopyingColumns] = useState(false);
   const [deleteEnabled, setDeleteEnabled] = useState(false);
+  const { data: subjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const initialSubjectLoading = subjectsLoading || (subjectId === null && subjects.length > 0);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
 
@@ -70,6 +73,7 @@ export default function ScoreSheetsPage() {
       })),
     };
   }, [rawSheet]);
+  const sheetDataLoading = loadingSheets || loadingSheet || (!sheet && sheets.length > 0);
 
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
@@ -148,38 +152,30 @@ export default function ScoreSheetsPage() {
           icon={<Table size={18} />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
-          aside={<SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full" />}
+          aside={<SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full" showLoadingState={false} />}
         />
 
-        {!subjectId && (
+        {initialSubjectLoading ? (
+          <PageLoadingState />
+        ) : !subjectId ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState icon={<Book size={24} />} message={t("page.info")} />
+            <EmptyState glyph="knowledge" icon={<Book size={24} />} message={t("page.info")} />
           </Surface>
-        )}
-
-        {subjectId && (
+        ) : sheetDataLoading ? (
+          <PageLoadingState />
+        ) : (
           <section className="space-y-3">
-            {/* Sheet list / tabs skeleton */}
-            {loadingSheets ? (
-              <SkeletonSheetTabs />
-            ) : (
-              <SheetList
-                sheets={sheets}
-                activeSheetId={activeSheetId}
-                onSelectSheet={setActiveSheetId}
-                onNewSheet={() => actions.setShowNewSheet(true)}
-                loading={loadingSheets}
-              />
-            )}
-
-            {/* Sheet content skeleton (takes over when loadingSheet or no sheet but sheets exist) */}
-            {(loadingSheet || (!sheet && sheets.length > 0)) ? (
-              <SkeletonSheetContent />
-            ) : null}
+            <SheetList
+              sheets={sheets}
+              activeSheetId={activeSheetId}
+              onSelectSheet={setActiveSheetId}
+              onNewSheet={() => actions.setShowNewSheet(true)}
+              loading={false}
+            />
 
             {/* Empty state when no sheets exist (already handled) */}
             {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
-              <EmptyState
+              <EmptyState glyph="grades"
                 size="large"
                 icon={<Table size={24} />}
                 title={t("page.empty")}

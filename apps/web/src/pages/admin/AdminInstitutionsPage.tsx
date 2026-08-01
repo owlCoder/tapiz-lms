@@ -88,7 +88,7 @@ function FacultyDepartmentsPanel({ facultyId, actions }: { facultyId: number; ac
         {loadingDept ? (
           <PageLoadingState />
         ) : departments.length === 0 ? (
-          <TableEmptyState size="compact" message={t("departments.emptyDepts")} />
+          <TableEmptyState size="compact" glyph="building" message={t("departments.emptyDepts")} />
         ) : (
           <div className="space-y-2">
             {departments.map((d) => (
@@ -113,11 +113,11 @@ function FacultyDepartmentsPanel({ facultyId, actions }: { facultyId: number; ac
         </div>
 
         {!selectedDeptId ? (
-          <TableEmptyState size="compact" message={t("departments.emptyChairs")} />
+          <TableEmptyState size="compact" glyph="building" message={t("departments.emptyChairs")} />
         ) : loadingChairs ? (
           <PageLoadingState />
         ) : chairs.length === 0 ? (
-          <TableEmptyState size="compact" message={t("departments.emptyChairsNone")} />
+          <TableEmptyState size="compact" glyph="building" message={t("departments.emptyChairsNone")} />
         ) : (
           <div className="space-y-2">
             {chairs.map((ch) => (
@@ -150,7 +150,7 @@ function UniversityFacultiesAccordion({ university, facultyActions, departmentAc
       {isLoading ? (
         <PageLoadingState size="compact" />
       ) : faculties.length === 0 ? (
-        <TableEmptyState size="compact" message={t("faculties.empty")} />
+        <TableEmptyState size="compact" glyph="building" message={t("faculties.empty")} />
       ) : (
         <Accordion
           items={faculties.map((f: Faculty) => ({
@@ -361,7 +361,7 @@ export default function AdminInstitutionsPage() {
           <div className="mt-4">
             {loadingUniversities && <PageLoadingState size="compact" />}
             {!loadingUniversities && universities.length === 0 && (
-              <TableEmptyState size="compact" message={t("universities.empty")} />
+              <TableEmptyState size="compact" glyph="building" message={t("universities.empty")} />
             )}
             {!loadingUniversities && universities.length > 0 && (
               <Accordion

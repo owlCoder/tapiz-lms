@@ -4,6 +4,11 @@ import { useTranslation } from "react-i18next";
 import type { TimetableEntryDto, TimetableSessionType } from "@tapizlabs/sdk/timetable";
 import { EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import {
+  calculateTimetableTimeBounds,
+  layoutTimetableDay,
+  timetableTimeToMinutes,
+} from "../timetableWeekLayout";
 
 /**
  * Two-dimensional week view: days as columns, wall-clock time as the vertical axis. A timetable is
@@ -12,15 +17,8 @@ import * as Icon from "@tapizlabs/ui";
  * surface; this is the reading surface.
  */
 
-/** Minute-of-day bounds for the drawn axis, matching the solver's 07:00-22:00 teaching window. */
-const DAY_START_MIN = 7 * 60;
-const DAY_END_MIN = 22 * 60;
-/** Pixels per minute — 0.9 keeps a full 15-hour day (810px) on screen without inner scrolling. */
+/** Pixels per minute; the adaptive bounds keep the useful portion of a week compact. */
 const PX_PER_MIN = 0.9;
-const AXIS_HOURS = Array.from(
-  { length: (DAY_END_MIN - DAY_START_MIN) / 60 + 1 },
-  (_, i) => DAY_START_MIN + i * 60,
-);
 
 /** Per-session-type accent, so the week reads by activity type without a legend lookup. */
 const SESSION_ACCENT: Record<TimetableSessionType, string> = {
@@ -29,11 +27,6 @@ const SESSION_ACCENT: Record<TimetableSessionType, string> = {
   exercise_auditory: "border-l-ok bg-ok/10",
   other: "border-l-txt-4 bg-txt-4/10",
 };
-
-function toMinutes(time: string): number {
-  const [h, m] = time.split(":").map(Number);
-  return h * 60 + m;
-}
 
 function formatHour(minutes: number): string {
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:00`;
@@ -45,42 +38,6 @@ function formatHour(minutes: number): string {
  * Columns are assigned greedily: an entry takes the first column whose last entry has already
  * ended.
  */
-interface PositionedEntry {
-  entry: TimetableEntryDto;
-  column: number;
-  columnCount: number;
-}
-
-function layoutDay(entries: TimetableEntryDto[]): PositionedEntry[] {
-  const sorted = [...entries].sort((a, b) => toMinutes(a.startTime) - toMinutes(b.startTime));
-  const columnEndTimes: number[] = [];
-  const placed: { entry: TimetableEntryDto; column: number }[] = [];
-
-  for (const entry of sorted) {
-    const start = toMinutes(entry.startTime);
-    let column = columnEndTimes.findIndex((end) => end <= start);
-    if (column === -1) {
-      column = columnEndTimes.length;
-      columnEndTimes.push(0);
-    }
-    columnEndTimes[column] = toMinutes(entry.endTime);
-    placed.push({ entry, column });
-  }
-
-  // Entries that share any instant must divide the same width, so the column count is computed per
-  // overlap cluster rather than globally — one overlapping pair at 08:00 must not shrink an
-  // unrelated single entry at 19:00 to half width.
-  return placed.map(({ entry, column }) => {
-    const start = toMinutes(entry.startTime);
-    const end = toMinutes(entry.endTime);
-    const overlapping = placed.filter(
-      (p) => toMinutes(p.entry.startTime) < end && toMinutes(p.entry.endTime) > start,
-    );
-    const columnCount = Math.max(...overlapping.map((p) => p.column + 1));
-    return { entry, column, columnCount };
-  });
-}
-
 export interface TimetableWeekGridProps {
   entries: TimetableEntryDto[];
   isLoading: boolean;
@@ -114,6 +71,15 @@ export function TimetableWeekGrid({
     return { days: visible, byDay: grouped };
   }, [entries]);
 
+  const { start: dayStart, end: dayEnd } = useMemo(
+    () => calculateTimetableTimeBounds(entries),
+    [entries],
+  );
+  const axisHours = useMemo(
+    () => Array.from({ length: (dayEnd - dayStart) / 60 + 1 }, (_, index) => dayStart + index * 60),
+    [dayEnd, dayStart],
+  );
+
   if (isLoading) {
     return <PageLoadingState />;
   }
@@ -121,23 +87,25 @@ export function TimetableWeekGrid({
   if (entries.length === 0) {
     return (
       <Surface padding="none" className="overflow-hidden">
-        <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("table.empty")} />
+        <EmptyState glyph="timetable" icon={<Icon.CalendarMonth size={22} />} message={t("table.empty")} />
       </Surface>
     );
   }
 
-  const gridHeight = (DAY_END_MIN - DAY_START_MIN) * PX_PER_MIN;
+  const gridHeight = (dayEnd - dayStart) * PX_PER_MIN;
+  const jsDay = new Date().getDay();
+  const currentDay = jsDay === 0 ? 7 : jsDay;
 
   return (
     <Surface radius="xl" padding="sm" className="overflow-x-auto">
       <div className="flex min-w-208 gap-2">
         {/* Time axis */}
         <div className="relative w-12 shrink-0" style={{ height: gridHeight }} aria-hidden="true">
-          {AXIS_HOURS.map((minutes) => (
+          {axisHours.map((minutes) => (
             <span
               key={minutes}
               className="absolute -translate-y-1/2 text-2xs tabular-nums text-txt-4"
-              style={{ top: (minutes - DAY_START_MIN) * PX_PER_MIN }}
+              style={{ top: (minutes - dayStart) * PX_PER_MIN }}
             >
               {formatHour(minutes)}
             </span>
@@ -145,29 +113,32 @@ export function TimetableWeekGrid({
         </div>
 
         {days.map((day) => {
-          const positioned = layoutDay(byDay.get(day) ?? []);
+          const positioned = layoutTimetableDay(byDay.get(day) ?? []);
+          const isToday = day === currentDay;
           return (
             <div key={day} className="min-w-0 flex-1">
-              <h3 className="mb-1 text-center text-2xs font-semibold uppercase tracking-wide text-txt-3">
+              <h3
+                className={`mb-1 rounded-md py-0.5 text-center text-2xs font-semibold uppercase tracking-wide ${isToday ? "bg-primary-300/10 text-primary-300" : "text-txt-3"}`}
+              >
                 {t(`day.${day}`)}
               </h3>
               <div
-                className="relative rounded-lg border border-border/50 bg-ink-300/15"
+                className={`relative rounded-lg border bg-ink-300/15 ${isToday ? "border-primary-300/35" : "border-border/50"}`}
                 style={{ height: gridHeight }}
               >
                 {/* Hour rules */}
-                {AXIS_HOURS.slice(1, -1).map((minutes) => (
+                {axisHours.slice(1, -1).map((minutes) => (
                   <div
                     key={minutes}
                     className="pointer-events-none absolute inset-x-0 border-t border-border/30"
-                    style={{ top: (minutes - DAY_START_MIN) * PX_PER_MIN }}
+                    style={{ top: (minutes - dayStart) * PX_PER_MIN }}
                     aria-hidden="true"
                   />
                 ))}
 
                 {positioned.map(({ entry, column, columnCount }) => {
-                  const start = toMinutes(entry.startTime);
-                  const end = toMinutes(entry.endTime);
+                  const start = timetableTimeToMinutes(entry.startTime);
+                  const end = timetableTimeToMinutes(entry.endTime);
                   const widthPct = 100 / columnCount;
                   const isInteractive = onSelectEntry != null;
                   const isConflicted = conflictedIds?.has(entry.id) ?? false;
@@ -176,11 +147,13 @@ export function TimetableWeekGrid({
                     <Tag
                       key={entry.id}
                       type={isInteractive ? "button" : undefined}
+                      role={isInteractive ? undefined : "group"}
                       onClick={isInteractive ? () => onSelectEntry(entry) : undefined}
+                      aria-label={`${subjectName(entry.subjectId)}, ${t(`day.${entry.dayOfWeek}`)}, ${entry.startTime.slice(0, 5)}-${entry.endTime.slice(0, 5)}, ${t(`sessionType.${entry.sessionType}`)}, ${roomName(entry.roomId)}${entry.groupLabel ? `, ${t("table.group")}: ${entry.groupLabel}` : ""}${isConflicted ? `, ${t("conflicts.badge")}` : ""}`}
                       title={`${subjectName(entry.subjectId)} · ${entry.startTime.slice(0, 5)}-${entry.endTime.slice(0, 5)} · ${roomName(entry.roomId)}${isConflicted ? ` · ${t("conflicts.badge")}` : ""}`}
                       className={`absolute overflow-hidden rounded-md border-l-2 px-1.5 py-1 text-left ${SESSION_ACCENT[entry.sessionType]} ${isConflicted ? "ring-1 ring-warn" : ""} ${isInteractive ? "cursor-pointer transition-opacity hover:opacity-80" : ""}`}
                       style={{
-                        top: (start - DAY_START_MIN) * PX_PER_MIN,
+                        top: (start - dayStart) * PX_PER_MIN,
                         height: Math.max((end - start) * PX_PER_MIN, 18),
                         left: `${column * widthPct}%`,
                         width: `calc(${widthPct}% - 2px)`,
@@ -190,12 +163,12 @@ export function TimetableWeekGrid({
                         {isConflicted && <Icon.WarningTriangle size={10} className="shrink-0 text-warn" />}
                         <span className="truncate">{subjectName(entry.subjectId)}</span>
                       </span>
-                      <span className="block truncate text-3xs text-txt-3">
-                        {entry.startTime.slice(0, 5)} · {roomName(entry.roomId)}
+                      <span className="block truncate text-3xs tabular-nums text-txt-3">
+                        {entry.startTime.slice(0, 5)}-{entry.endTime.slice(0, 5)} · {roomName(entry.roomId)}
                       </span>
-                      {entry.groupLabel !== "" && (
-                        <span className="block truncate text-3xs text-txt-4">{entry.groupLabel}</span>
-                      )}
+                      <span className="block truncate text-3xs text-txt-4">
+                        {t(`sessionType.${entry.sessionType}`)}{entry.groupLabel ? ` · ${entry.groupLabel}` : ""}
+                      </span>
                     </Tag>
                   );
                 })}

@@ -44,7 +44,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
   }, [uid]);
 
   if (!message) {
-    return <EmptyState title={t("detail.emptyTitle")} description={t("detail.emptyDescription")} icon={<Icon.Mail size={24} />} />;
+    return <EmptyState glyph="messages" title={t("detail.emptyTitle")} description={t("detail.emptyDescription")} icon={<Icon.Mail size={24} />} />;
   }
 
   const handleDownloadAttachment = async (attachmentIndex: number, filename: string) => {

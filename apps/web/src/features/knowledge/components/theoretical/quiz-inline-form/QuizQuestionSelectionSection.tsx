@@ -75,7 +75,7 @@ export function QuizQuestionSelectionSection({
           <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.drawModeBankHint")}</label>
 
           {banks.length === 0 ? (
-            <TableEmptyState size="compact" message={t("quiz.noBanks")} />
+            <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.noBanks")} />
           ) : (
             // A dropdown, not SegmentedTabs: the number of banks is data, not a fixed set of modes.
             // Segments lay out side by side and wrap once they run out of room, so a subject with
@@ -219,11 +219,11 @@ function QuizFixedPoolPicker({
       )}
 
       {banks.length === 0 && (
-        <TableEmptyState size="compact" message={t("quiz.noBanks")} />
+        <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.noBanks")} />
       )}
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
-        <TableEmptyState size="compact" message={t("quiz.bankQuestions")} description={t("banks.noQuestionsEmpty")} />
+        <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.bankQuestions")} description={t("banks.noQuestionsEmpty")} />
       )}
 
       {allQuestionsInBank.length > 0 && (

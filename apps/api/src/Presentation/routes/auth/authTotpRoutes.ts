@@ -15,6 +15,7 @@ import { randomUUID } from "crypto";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { cacheKey } from "../../../shared/cacheKey";
 import type { AuthPayload } from "../../../Domain/types";
+import { setTokenResponseNoStore } from "./tokenResponseHeaders";
 
 const QR_TTL = 120;
 const qrKey = (token: string) => cacheKey("qr", token);
@@ -88,6 +89,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
     const result = await authService.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { token, role, firstName, lastName, recoveryCodes } = result.value;
+    setTokenResponseNoStore(c);
     return c.json({ token, role, firstName, lastName, recoveryCodes });
   });
 
@@ -131,6 +133,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
     const jwtToken = val.slice("confirmed:".length);
     let payload: AuthPayload;
     try { payload = verifyAuthPayload(jwtToken); } catch { return c.json({ status: "expired" }); }
+    setTokenResponseNoStore(c);
     return c.json({ status: "confirmed", token: jwtToken, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
   });
 

@@ -68,7 +68,7 @@ export function AssistantSyllabusPanel({ subjectId, createOpen, onCreateOpenChan
 
       {!isLoading && weeks.length === 0 && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.Book size={22} />} message={t("syllabus.empty")} />
+          <EmptyState glyph="knowledge" icon={<Icon.Book size={22} />} message={t("syllabus.empty")} />
         </Surface>
       )}
 

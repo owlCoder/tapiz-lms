@@ -143,7 +143,7 @@ export default function AdminPlansPage() {
                   ))}
                   {(plans.data ?? []).length === 0 && (
                     <tr><td colSpan={6} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("plans.empty")} />
+                    <TableEmptyState size="compact" glyph="billing" message={t("plans.empty")} />
                   </td></tr>
                   )}
                 </tbody>

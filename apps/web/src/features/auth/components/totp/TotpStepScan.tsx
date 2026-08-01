@@ -5,6 +5,7 @@ import QRCode from "qrcode-generator";
 import { Check, Copy, Shield, X, ArrowRight } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 interface Props {
   otpauthUrl: string;
@@ -75,7 +76,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         <div className="mx-auto w-full max-w-[17rem] rounded-2xl border border-border/70 bg-white p-4 shadow-sm">
           {qrDataUrl && !qrError
             ? <img src={qrDataUrl} alt={tAuth("login.totpSetup.scanAlt")} className="aspect-square w-full rounded-lg" />
-            : <div className="aspect-square w-full animate-pulse rounded-xl bg-gray-100 motion-reduce:animate-none" />}
+            : <PageLoadingState size="compact" />}
         </div>
       </div>
 

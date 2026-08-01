@@ -41,7 +41,7 @@ export function StudentFormsList({
 
   if (forms.length === 0) {
     return (
-      <TableEmptyState message={emptyLabel} />
+      <TableEmptyState glyph="forms" message={emptyLabel} />
     );
   }
 

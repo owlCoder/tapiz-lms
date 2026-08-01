@@ -11,7 +11,7 @@ export function PostsEmptyState({ isAssistant }: PostsEmptyStateProps) {
 
   return (
     <Surface padding="none" className="overflow-hidden">
-      <EmptyState icon={<FileText size={22} />} message={emptyMessage} />
+      <EmptyState glyph="messages" icon={<FileText size={22} />} message={emptyMessage} />
     </Surface>
   );
 }

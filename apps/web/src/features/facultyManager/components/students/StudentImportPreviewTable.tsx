@@ -4,6 +4,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { StudentImportRowDto } from "@tapizlabs/sdk/admin";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface StudentImportPreviewTableProps {
   rows: StudentImportRowDto[];
@@ -73,7 +74,7 @@ export function StudentImportPreviewTable({ rows }: StudentImportPreviewTablePro
       data={rows}
       columns={columns}
       rowKey={(row) => String(row.rowIndex)}
-      emptyState={t("fm.students.import.table.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="people" message={t("fm.students.import.table.empty")} />}
     />
   );
 }

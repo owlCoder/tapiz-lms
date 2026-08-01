@@ -5,7 +5,6 @@ export function PracticalActivitiesEmptyState() {
   const { t } = useTranslation("knowledge");
 
   return (
-    <TableEmptyState size="compact" message={t("practical.empty")} />
+    <TableEmptyState size="compact" glyph="knowledge" message={t("practical.empty")} />
   );
 }
-

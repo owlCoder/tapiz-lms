@@ -1,4 +1,5 @@
 export { GenerateVersionForm } from "./components/GenerateVersionForm";
+export { GenerateFacultyScheduleForm } from "./components/GenerateFacultyScheduleForm";
 export { TimetableEntryForm } from "./components/TimetableEntryForm";
 export { TimetableEntriesTable } from "./components/TimetableEntriesTable";
 export { TimetableVersionsList } from "./components/TimetableVersionsList";
@@ -16,6 +17,7 @@ export { AvailabilityPanel } from "./components/AvailabilityPanel";
 export {
   useTimetableVersions,
   useGenerateTimetableVersion,
+  useGenerateFacultySchedule,
   usePublishTimetableVersion,
   useDeleteTimetableVersion,
   useTimetableHistory,

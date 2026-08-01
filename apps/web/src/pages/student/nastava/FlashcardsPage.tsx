@@ -25,7 +25,7 @@ export default function FlashcardsPage() {
   const { data: sets = [], isLoading } = useFlashcardSets();
   const { mutate: createSet, isPending: isCreating } = useCreateFlashcardSet();
   const { mutate: deleteSet } = useDeleteFlashcardSet();
-  const { data: subjects = [] } = useEnrolledSubjects();
+  const { data: subjects = [], isLoading: subjectsLoading } = useEnrolledSubjects();
   const [showForm, setShowForm] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [openSetId, setOpenSetId] = useState<number | null>(null);
@@ -74,21 +74,29 @@ export default function FlashcardsPage() {
         }
       />
 
-      {isLoading ? (
+      {isLoading || subjectsLoading ? (
         <PageLoadingState />
-      ) : sets.length === 0 ? (
-        <FlashcardSetEmptyState onCreate={() => setShowForm(true)} />
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sets.map((set) => (
-            <FlashcardSetCard
-              key={set.id}
-              set={set}
-              onOpen={() => setOpenSetId(set.id)}
-              onDelete={() => handleDelete(set.id)}
-            />
-          ))}
-        </div>
+        <>
+          {sets.length === 0 ? (
+            <FlashcardSetEmptyState onCreate={() => setShowForm(true)} />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {sets.map((set) => (
+                <FlashcardSetCard
+                  key={set.id}
+                  set={set}
+                  onOpen={() => setOpenSetId(set.id)}
+                  onDelete={() => handleDelete(set.id)}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Sets curated by teaching staff, kept below the student's own so the primary action
+              on this page stays "create my own set". */}
+          <PublishedSetsForStudent subjectId={resolvedSubjectId} />
+        </>
       )}
 
       <FlashcardSetForm
@@ -98,10 +106,6 @@ export default function FlashcardsPage() {
         isSubmitting={isCreating}
         error={formError}
       />
-
-      {/* Sets curated by teaching staff, kept below the student's own so the primary action
-          on this page stays "create my own set". */}
-      <PublishedSetsForStudent subjectId={resolvedSubjectId} />
 
       <FlashcardSetDetail set={openSet} onClose={() => setOpenSetId(null)} />
     </div>

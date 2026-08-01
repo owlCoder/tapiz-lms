@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **semester** | **number** |  | [default to undefined]
 **academicYear** | **string** |  | [default to undefined]
 **label** | **string** |  | [default to '']
+**preferredRoomIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **requirements** | [**Array&lt;TimetableGenerateVersionRequestRequirementsInner&gt;**](TimetableGenerateVersionRequestRequirementsInner.md) |  | [default to undefined]
 **workloads** | [**Array&lt;TimetableGenerateVersionRequestWorkloadsInner&gt;**](TimetableGenerateVersionRequestWorkloadsInner.md) |  | [default to undefined]
 **solverTimeLimitMs** | **number** |  | [optional] [default to undefined]
@@ -25,6 +26,7 @@ const instance: TimetableGenerateVersionRequest = {
     semester,
     academicYear,
     label,
+    preferredRoomIds,
     requirements,
     workloads,
     solverTimeLimitMs,

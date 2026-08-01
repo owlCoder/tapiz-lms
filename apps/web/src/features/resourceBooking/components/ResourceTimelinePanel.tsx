@@ -108,7 +108,7 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
 
       {!selected && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("timeline.selectResource")} />
+          <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} message={t("timeline.selectResource")} />
         </Surface>
       )}
 

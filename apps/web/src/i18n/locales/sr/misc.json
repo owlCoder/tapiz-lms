@@ -94,9 +94,9 @@
       "kpiOnlyB": "Samo termin B",
       "kpiNeither": "Ni jedan termin",
       "searchPlaceholder": "Pretraži studente...",
-      "emptySearch": "Nema rezultata za unijetu pretragu",
+      "emptySearch": "Nema rezultata za unetu pretragu",
       "emptyGroup": "Nema studenata u ovoj grupi",
-      "selectBoth": "Odaberite predmet i dva termina da biste vidjeli poređenje"
+      "selectBoth": "Odaberite predmet i dva termina da biste videli poređenje"
     }
   },
   "shared": {
@@ -201,8 +201,8 @@
     "emptyDone": "Nema završenih zadataka",
     "pending": "Na čekanju",
     "done": "Završeno",
-    "ariaToggleOn": "Označi kao neriješeno",
-    "ariaToggleOff": "Označi kao riješeno",
+    "ariaToggleOn": "Označi kao nerešeno",
+    "ariaToggleOff": "Označi kao rešeno",
     "ariaEdit": "Izmeni",
     "ariaDelete": "Obriši",
     "successCreate": "Zadatak dodat.",

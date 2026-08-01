@@ -111,7 +111,7 @@ export function ResourceDayTimeline({
       )}
 
       {!isLoading && segments.length === 0 && (
-        <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("timeline.empty")} />
+        <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} message={t("timeline.empty")} />
       )}
 
       {!isLoading && segments.length > 0 && (

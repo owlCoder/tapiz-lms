@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { DataTable, Button, Edit, Trash, type Column } from "@tapizlabs/ui";
 import type { StorageFileTypePolicyDto } from "../models/storageAdminModels";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   policies: StorageFileTypePolicyDto[];
@@ -44,13 +46,14 @@ export function StorageFileTypesTable({ policies, isLoading, onEdit, onRemove }:
     [t],
   );
 
+  if (isLoading) return <PageLoadingState />;
+
   return (
     <DataTable
       data={policies}
       columns={columns}
       rowKey={(p) => p.scopePrefix || "global"}
-      isLoading={isLoading}
-      emptyState={t("fileTypes.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="materials" message={t("fileTypes.empty")} />}
       rowActions={(p) => (
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="sm" icon={<Edit size={13} />} onClick={() => onEdit(p)}>

@@ -319,7 +319,7 @@
     "SLOT_ALREADY_REGISTERED": "Već ste prijavili ovaj termin.",
     "DOCUMENT_BEING_EDITED": "Dokument se trenutno uređuje.",
     "QUESTION_LOCKED": "Pitanje se ne može menjati jer su studenti već započeli kviz.",
-    "QUESTION_BANK_LOCKED": "Banka pitanja je zaključana jer student trenutno rješava kviz.",
+    "QUESTION_BANK_LOCKED": "Banka pitanja je zaključana jer student trenutno rešava kviz.",
     "QUIZ_ALREADY_ACTIVE": "Kviz je već aktivan - osvežite stranicu.",
     "ATTEMPT_ALREADY_SUBMITTED": "Ovaj pokušaj je već predat.",
     "LEASE_EXPIRED": "Pravo uređivanja je isteklo ili preuzeto.",

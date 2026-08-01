@@ -157,7 +157,7 @@ export function PublishFlashcardsPanel({
         {isLoading ? (
           <PageLoadingState />
         ) : questions.length === 0 ? (
-          <TableEmptyState size="compact" message={t("publish.noQuestions")} />
+          <TableEmptyState size="compact" glyph="knowledge" message={t("publish.noQuestions")} />
         ) : (
           <>
             <div className="space-y-2">

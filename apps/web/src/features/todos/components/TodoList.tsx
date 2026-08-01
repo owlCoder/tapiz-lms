@@ -22,7 +22,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
 
   if (todos.length === 0) {
     return (
-      <EmptyState
+      <EmptyState glyph="attendance"
         icon={<CheckSquare size={24} />}
         message={t("todos.empty")}
       />
@@ -53,7 +53,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
       />
 
       {activeList.length === 0 ? (
-        <EmptyState
+        <EmptyState glyph="search"
           size="compact"
           icon={<CheckSquare size={22} />}
           message={tab === "pending" ? t("todos.emptyPending") : t("todos.emptyDone")}

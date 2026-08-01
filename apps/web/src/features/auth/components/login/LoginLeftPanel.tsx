@@ -1,70 +1,59 @@
 import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { LmsAuthBackdrop } from "../LmsAuthBackdrop";
+import "./LoginLeftPanel.css";
 
 export default function LoginLeftPanel() {
-  const { t } = useNamespace('auth');
-
-  const chips = t("login.leftPanel.chips", { returnObjects: true }) as string[];
-  const workflow = t("login.leftPanel.workflow", { returnObjects: true }) as Array<{ title: string; description: string }>;
+  const { t } = useNamespace("auth");
 
   return (
-    <div className="auth-aside hidden lg:flex lg:w-[46%] flex-col justify-between">
-      <LmsAuthBackdrop />
-      {/* Brand */}
-      <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-        <EcosystemLogoMark variant="lms" size={38} tone="mono" className="text-txt-1" />
+    <aside className="auth-aside auth-aside-reimagined hidden lg:flex lg:w-[46%] flex-col">
+      <div className="auth-signal-ambient" aria-hidden="true" />
+
+      <header className="auth-reimagined-brand relative z-10 flex items-center gap-3 px-10 pt-9 animate-fade-in-down">
+        <span className="auth-brand-mark grid size-11 place-items-center rounded-2xl">
+          <EcosystemLogoMark variant="lms" size={29} tone="mono" />
+        </span>
         <div>
-          <div className="font-display text-[1.1875rem] font-bold tracking-tight text-txt-1">
-            Tapiz LMS
-          </div>
-          <div className="mt-0.5 font-mono text-2xs font-semibold uppercase tracking-wider text-primary-300">
+          <div className="font-display text-[1.1875rem] font-bold tracking-tight text-white">Tapiz LMS</div>
+          <div className="auth-brand-signature mt-0.5 font-mono text-2xs font-semibold uppercase tracking-[0.14em]">
             A TAPIZ LABS PRODUCT
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Center pitch */}
-      <div className="auth-login-pitch relative z-10 flex flex-1 flex-col justify-center px-10 pb-8 animate-scale-in animate-delay-100">
-        <div className="auth-kicker mb-4 font-mono text-3xs font-bold uppercase tracking-[0.16em]">
-          {t("login.leftPanel.kicker")}
-        </div>
-        <h1 className="m-0 mb-5 max-w-120 font-display text-[clamp(2.55rem,4vw,3.8rem)] font-bold leading-[0.93] tracking-[-0.055em] text-txt-1">
-          {t("login.leftPanel.line1")}<br />
-          {t("login.leftPanel.line2")}<br />
-          <span className="auth-accent">{t("login.leftPanel.line3")}</span>
-          {t("login.leftPanel.line4") && <><br />{t("login.leftPanel.line4")}</>}
-        </h1>
-        <p className="auth-subtitle mb-7 max-w-110 text-xs-plus leading-[1.65]">
-          {t("login.leftPanel.subtitle")}
-        </p>
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-center px-10 py-6">
+        <div className="auth-signal-scene animate-scale-in animate-delay-100" aria-hidden="true">
+          <div className="auth-signal-crosshair" />
+          <div className="auth-signal-ring auth-signal-ring-a"><i /><i /><i /></div>
+          <div className="auth-signal-ring auth-signal-ring-b"><i /><i /></div>
+          <div className="auth-signal-ring auth-signal-ring-c"><i /></div>
 
-        <div className="auth-lms-workflow grid max-w-120 grid-cols-3">
-          {(Array.isArray(workflow) ? workflow : []).map((item, i) => (
-            <div key={item.title} className="auth-lms-workflow-step">
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <strong>{item.title}</strong>
-                <small>{item.description}</small>
-              </div>
-            </div>
-          ))}
+          <div className="auth-signal-core">
+            <span className="auth-signal-core-glow" />
+            <span className="auth-signal-core-mark">
+              <EcosystemLogoMark variant="lms" size={34} tone="mono" />
+            </span>
+          </div>
+
+          <div className="auth-signal-card auth-signal-card-a"><span>08:15</span><i /><i /><b /></div>
+          <div className="auth-signal-card auth-signal-card-b"><span>04 / 06</span><i /><b /><i /></div>
+          <div className="auth-signal-card auth-signal-card-c"><span>92%</span><b /><i /><i /></div>
+          <div className="auth-signal-beacon auth-signal-beacon-a" />
+          <div className="auth-signal-beacon auth-signal-beacon-b" />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {(Array.isArray(chips) ? chips : []).map((f, i) => (
-            <span key={i} className="auth-chip">{f}</span>
-          ))}
+        <div className="auth-reimagined-copy animate-fade-in-up animate-delay-200">
+          <div className="auth-reimagined-kicker font-mono text-3xs font-bold uppercase tracking-[0.18em]">
+            <span />{t("login.leftPanel.kicker")}
+          </div>
+          <p className="mt-3 max-w-105 text-sm leading-[1.65]">{t("login.leftPanel.subtitle")}</p>
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="auth-aside-footer relative z-10 flex items-center justify-between px-10 py-3 animate-fade-in-up animate-delay-300">
-        <span className="auth-footer-identity">
-          <EcosystemLogoMark variant="lms" size={25} tone="mono" />
-          <span><strong>Tapiz LMS</strong><small>{t("login.leftPanel.copyright")}</small></span>
-        </span>
-      </div>
-    </div>
+      <footer className="auth-reimagined-footer relative z-10 mx-10 flex items-center justify-between py-5 font-mono text-3xs font-semibold uppercase tracking-[0.16em] animate-fade-in-up animate-delay-300">
+        <span>01 — LMS</span>
+        <span>Tapiz / 2026</span>
+      </footer>
+    </aside>
   );
 }

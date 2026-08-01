@@ -45,6 +45,7 @@ export function ResourcesTable({ resources, isLoading, onEdit, onDelete }: Resou
         <PageLoadingState />
       ) : filtered.length === 0 ? (
         <TableEmptyState
+          glyph={query.trim() ? "search" : "materials"}
           message={query.trim() ? t("table.noMatches") : t("table.empty")}
         />
       ) : (

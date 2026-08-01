@@ -40,7 +40,7 @@ export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
   if (sorted.length === 0) {
     return (
       <Surface padding="none" className="overflow-hidden">
-        <EmptyState
+        <EmptyState glyph="grades"
           icon={<Icon.CheckCircle size={24} />}
           title={t("gradingQueue.emptyTitle")}
           description={t("gradingQueue.emptyDescription")}

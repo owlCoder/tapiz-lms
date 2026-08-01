@@ -51,16 +51,16 @@ export function SettingsDisclosure({
   }, [open]);
 
   return (
-    <div className="border-b border-border/70 last:border-b-0">
+    <div className="border-b border-border/50 last:border-b-0">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onToggle}
-        className="group flex min-h-[5.25rem] w-full items-center gap-3.5 rounded-xl px-4 py-4 text-left outline-none transition-colors duration-200 ease-out hover:bg-ink-100/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300 motion-reduce:transition-none"
+        className="group flex min-h-[5.25rem] w-full items-center gap-3.5 rounded-xl px-4 py-4 text-left outline-none transition-[background-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-ink-100/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300 active:scale-[0.995] motion-reduce:transition-none"
       >
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-200 motion-reduce:transition-none ${
-          danger ? "bg-warn/8 text-warn" : "bg-primary-300/9 text-primary-300 group-hover:bg-primary-300/13"
+          danger ? "bg-warn/8 text-warn" : "bg-primary-300/9 text-primary-300 group-hover:-translate-y-px group-hover:bg-primary-300/13"
         }`}>
           {icon}
         </span>
@@ -74,7 +74,7 @@ export function SettingsDisclosure({
         <ChevronDown
           size={16}
           aria-hidden="true"
-          className={`shrink-0 text-txt-3 transition-transform duration-250 ease-out motion-reduce:transition-none ${open ? "rotate-180 text-primary-300" : ""}`}
+          className={`shrink-0 text-txt-3 transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-txt-2 motion-reduce:transition-none ${open ? "rotate-180 text-primary-300" : ""}`}
         />
       </button>
 
@@ -88,7 +88,7 @@ export function SettingsDisclosure({
       >
         <div className="min-h-0 overflow-hidden">
           {present ? (
-            <div className="border-t border-border/60 bg-ink-100/45 px-4 py-5 sm:px-8 sm:py-6 lg:px-14">
+            <div className="border-t border-border/45 bg-ink-100/35 px-4 py-5 sm:px-8 sm:py-6 lg:px-14">
               {children}
             </div>
           ) : null}

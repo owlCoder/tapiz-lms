@@ -92,6 +92,10 @@
     "academicYearRequired": "A tanév megadása kötelező",
     "labelLabel": "Verzió neve",
     "labelPlaceholder": "pl. 2026/27 téli félév - v1",
+    "preferredRoomsLabel": "A szak elsődleges termei",
+    "preferredRoomsHint": "A solver ezeket a termeket részesíti előnyben, de foglaltság esetén más megfelelő kari termet is használhat.",
+    "roomCapacity": "Kapacitás: {{count}}",
+    "roomCapacityUnknown": "Nincs megadva kapacitás",
     "workloadsLabel": "Tantárgyak (heti óraszám)",
     "addWorkload": "Tantárgy hozzáadása",
     "workloadsAutoHint": "Ennek a szaknak a tantárgyai automatikusan hozzáadásra kerültek. Szükség esetén manuálisan távolítson el vagy adjon hozzá tantárgyat.",
@@ -131,6 +135,14 @@
     "cohortHint": "Az előadások az egész évfolyamnak szólnak, a gyakorlatok csoportokra oszlanak.",
     "cohortHintSplit_one": "Előadás az egész évfolyamnak, gyakorlat 1 csoportra osztva.",
     "cohortHintSplit_other": "Előadás az egész évfolyamnak, gyakorlat {{count}} csoportra osztva."
+  },
+  "facultyGenerate": {
+    "action": "Kari órarend", "title": "Kari órarend generálása", "subtitle": "Több szak és félév közös megoldása ütközések nélkül.",
+    "infoTitle": "Egy közös megoldás", "infoDescription": "Minden kártya egy szak és félév. A termek és oktatók kari szinten közösek, az elsődleges termek előnyt élveznek.",
+    "generate": "Minden terv generálása", "minimumPlans": "Adjon hozzá legalább két tervet.", "planRequired": "Minden tervhez szak és legalább egy tantárgy szükséges.", "duplicatePlan": "Egy szak–félév páros csak egyszer szerepelhet.",
+    "saturdayLabel": "Oktatási napok", "saturdayHint": "Szombat engedélyezése", "plansTitle": "Tervek a közös modellben", "plansHint": "Adja hozzá az összehangolandó szakokat és az 1., 3., 5., 7. téli féléveket.",
+    "addPlan": "Terv hozzáadása", "planNumber": "{{count}}. terv", "semesterShort": "F{{count}}", "subjectsLabel": "A terv tantárgyai", "noSubjects": "Ehhez a szakhoz még nincs tantárgy rendelve.",
+    "success": "{{count}} összehangolt órarendvázlat készült.", "successPartial": "Létrehozott vázlatok: {{versionCount}}; be nem osztott alkalmak: {{unscheduledCount}}."
   },
   "entryForm": {
     "createTitle": "Új óra",

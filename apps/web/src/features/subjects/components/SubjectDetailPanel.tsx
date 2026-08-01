@@ -6,7 +6,7 @@ import { EnrollCodeCard } from "./EnrollCodeCard";
 import { AssistantPanel } from "./AssistantPanel";
 import { EmptyState } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { CheckCircle, Info } from "@tapizlabs/ui";
+import { Book, CheckCircle } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 import type { Student } from "../../../shared/models/Student";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
@@ -85,7 +85,7 @@ export function SubjectDetailPanel({
     if (!selectedSubject) {
       return (
         <div className="hidden md:block self-start">
-          <EmptyState icon={<Info size={28} className="text-txt-1" />} message={tr("detailPanel.selectInactive")} />
+          <EmptyState glyph="knowledge" icon={<Book size={24} />} message={tr("detailPanel.selectInactive")} />
         </div>
       );
     }
@@ -107,7 +107,7 @@ export function SubjectDetailPanel({
   if (!selectedSubject) {
     return (
       <div className="hidden md:block self-start">
-        <EmptyState icon={<Info size={28} className="text-txt-1" />} message={tr("detailPanel.selectSubject")} />
+        <EmptyState glyph="knowledge" icon={<Book size={24} />} message={tr("detailPanel.selectSubject")} />
       </div>
     );
   }
@@ -170,5 +170,3 @@ export function SubjectDetailPanel({
     </div>
   );
 }
-
-

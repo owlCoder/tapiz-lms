@@ -37,14 +37,16 @@
       "dataset": "Étudiants présents",
       "movingAvg": "Moyenne mobile",
       "yAxis": "Nombre de présences enregistrées",
-      "noData": "Aucune donnée de présence disponible"
+      "noData": "La tendance de présence n'a pas encore commencé",
+      "noDataDescription": "Le graphique apparaîtra après la première séance enregistrée."
     },
     "distribution": {
       "title": "Répartition des présences étudiantes",
       "subtitle": "Nombre d'étudiants par taux de présence - norme ≤{{threshold}} absences",
       "dataset": "Étudiants",
       "tooltip": "{{count}} étudiants",
-      "noData": "Aucune donnée de répartition disponible"
+      "noData": "Pas encore de répartition des présences",
+      "noDataDescription": "La répartition apparaîtra après l'enregistrement des présences."
     },
     "cumulative": {
       "title": "Progression cumulative des présences",
@@ -53,7 +55,8 @@
       "dataset": "Présence cumulative",
       "tooltip": "Total des présences : {{count}}",
       "yAxis": "Nombre de présences enregistrées",
-      "noData": "Aucune donnée de présence disponible"
+      "noData": "La progression cumulative n'a pas encore commencé",
+      "noDataDescription": "La progression se construit après chaque séance enregistrée."
     },
     "absenceSpikes": {
       "title": "Tendance d'absences inhabituelle",
@@ -63,8 +66,10 @@
       "tooltipNoData": "Aucune donnée",
       "tooltip": "{{pct}}% absent ({{count}} étudiants)",
       "yAxis": "Absences (%)",
-      "noData": "Aucune donnée de présence disponible",
-      "noStudents": "Aucun étudiant inscrit"
+      "noData": "Aucune séance à analyser pour les anomalies",
+      "noDataDescription": "Enregistrez une première séance pour détecter les absences inhabituelles.",
+      "noStudents": "Aucun étudiant inscrit",
+      "noStudentsDescription": "L'analyse sera disponible lorsque des étudiants seront inscrits."
     },
     "trendCompare": {
       "noData": "Aucune donnée de répartition des présences disponible"
@@ -130,9 +135,11 @@
     "percent": "%",
     "status": "Statut",
     "searchPlaceholder": "Rechercher par nom / numéro étudiant...",
-    "noResults": "Aucun résultat pour le filtre saisi.",
+    "noResults": "Aucun résultat pour cette recherche",
+    "noResultsDescription": "Modifiez le terme de recherche ou effacez le filtre pour voir tous les étudiants.",
     "showing": "Affichage de {{shown}} sur {{total}} étudiants",
-    "noStudents": "Aucun étudiant ne correspond aux filtres",
+    "noStudents": "Aucune donnée étudiante pour le moment",
+    "noStudentsDescription": "Les données apparaîtront après l'enregistrement de la première présence.",
     "percentLabel": "Pourcentage"
   },
   "dotGrid": {
@@ -261,8 +268,10 @@
   "performer": {
     "topStudents": "Étudiants les plus présents",
     "bottomStudents": "Étudiants fréquemment absents",
-    "noStudentsNorm": "Aucun étudiant respectant la norme (={{threshold}} abs.)",
-    "allPresentNorm": "Tous les étudiants respectent la norme (={{threshold}} abs.)"
+    "noStudentsNorm": "Aucun étudiant dans la norme pour le moment (≤{{threshold}} abs.)",
+    "noStudentsNormDescription": "Le classement apparaîtra lorsque des étudiants rempliront le critère de présence.",
+    "allPresentNorm": "Tous les étudiants sont dans la norme (≤{{threshold}} abs.)",
+    "allPresentNormDescription": "Aucun étudiant ne présente actuellement un nombre élevé d'absences."
   },
   "studentProgress": {
     "session": "S{{number}}",

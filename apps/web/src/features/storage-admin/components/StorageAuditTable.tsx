@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { StorageAuditLogEntry } from "../models/storageAdminModels";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   entries: StorageAuditLogEntry[];
@@ -29,14 +31,14 @@ export function StorageAuditTable({ entries, isLoading }: Props) {
     [t],
   );
 
+  if (isLoading) return <PageLoadingState />;
+
   return (
     <DataTable
       data={entries}
       columns={columns}
       rowKey={(e) => String(e.id)}
-      isLoading={isLoading}
-      loadingRows={10}
-      emptyState={t("audit.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="documents" message={t("audit.empty")} />}
     />
   );
 }

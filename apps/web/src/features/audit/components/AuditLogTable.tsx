@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { AuditLogEntry } from "../models/auditModels";
 import { AuditActionBadge } from "./AuditActionBadge";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface Props {
   entries: AuditLogEntry[];
@@ -66,15 +68,14 @@ export function AuditLogTable({ entries, isLoading }: Props) {
     [t, tCommon],
   );
 
+  if (isLoading) return <PageLoadingState />;
+
   return (
     <DataTable
       data={entries}
       columns={columns}
       rowKey={(entry) => String(entry.id)}
-      isLoading={isLoading}
-      loadingRows={10}
-      emptyState={t("empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="documents" message={t("empty")} />}
     />
   );
 }
-

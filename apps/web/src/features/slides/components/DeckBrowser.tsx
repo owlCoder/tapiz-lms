@@ -214,6 +214,7 @@ export function DeckBrowser({
       fileIcon="presentation"
       emptyState={
         <TableEmptyState
+          glyph="media"
           size="compact"
           className="mx-1 mt-5"
           message={t("list.emptyTitle")}

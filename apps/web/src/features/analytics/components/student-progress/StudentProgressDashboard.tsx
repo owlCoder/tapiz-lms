@@ -60,7 +60,7 @@ export function StudentProgressDashboard({
   }
 
   if (summary.total === 0 || series.length === 0) {
-    return <EmptyState message={t("studentProgress.empty")} icon={<Activity size={22} />} />;
+    return <EmptyState glyph="grades" message={t("studentProgress.empty")} icon={<Activity size={22} />} />;
   }
 
   const rateColor =
@@ -114,5 +114,4 @@ export function StudentProgressDashboard({
     </div>
   );
 }
-
 

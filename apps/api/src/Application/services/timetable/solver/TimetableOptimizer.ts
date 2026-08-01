@@ -53,6 +53,8 @@ export interface SolverActivity {
    */
   teachingInstructorIds?: number[];
   requiredCapacity?: number;
+  /** Soft room affinity. Empty/omitted means every compatible faculty room is equally preferred. */
+  preferredRoomIds?: number[];
   /** Already-decided placement for a locked entry — when set, this occurrence's candidate is fixed, not solved for. */
   locked?: { roomId: number | null; slotId: string };
 }
@@ -72,6 +74,8 @@ export interface TimetableObjectiveWeights {
   lateSlot: number;
   saturday: number;
   buildingChange: number;
+  /** Cost of using a compatible overflow room outside an activity's preferred room set. */
+  roomOverflow: number;
   /**
    * Cost of one hour of a student group's occupied daily window (first start to last end). Drives
    * the solver to pack a group's day together instead of scattering it across gaps — set to 0 to
@@ -85,6 +89,7 @@ export const DEFAULT_OBJECTIVE_WEIGHTS: TimetableObjectiveWeights = {
   lateSlot: 2,
   saturday: 5,
   buildingChange: 3,
+  roomOverflow: 2,
   // One hour of dead time costs about as much as one non-preferred placement: enough to close gaps
   // the solver was previously indifferent to, without overriding hard teacher preferences.
   compactness: 1,

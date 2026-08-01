@@ -4,7 +4,7 @@ import "../../../../lib/chartSetup";
 import { resolveTotalStudents } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "@tapizlabs/ui";
+import { EmptyState, NavAnalytics } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function TrendChart({ stats }: { stats: AttendanceStats }) {
@@ -51,12 +51,15 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
 
   if (stats.perSession.length === 0)
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-          <Info size={28} className="text-txt-2" />
-        </div>
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.trend.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="attendance"
+        icon={<NavAnalytics size={24} />}
+        size="compact"
+        surface={false}
+        className="h-full min-h-32"
+        message={t("charts.trend.noData")}
+        description={t("charts.trend.noDataDescription")}
+      />
     );
 
   return (
@@ -96,4 +99,3 @@ export function TrendChart({ stats }: { stats: AttendanceStats }) {
     />
   );
 }
-

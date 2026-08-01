@@ -18,7 +18,7 @@ export function FeatureUnavailablePage({ title, icon }: FeatureUnavailablePagePr
 
   return (
     <div className="p-4 sm:p-6">
-      <EmptyState
+      <EmptyState glyph="empty"
         size="large"
         icon={icon ?? <Wrench size={24} />}
         title={title}

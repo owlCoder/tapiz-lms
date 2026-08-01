@@ -43,6 +43,7 @@ export function FMChairsTable({
   if (data.length === 0) {
     return (
       <TableEmptyState
+        glyph="building"
         size="compact"
         message={!selectedDepartmentId ? noDepartmentSelectedLabel : emptyLabel}
       />

@@ -7,6 +7,7 @@ import { Button, Input, FormError } from "@tapizlabs/ui";
 import { ArrowRight, Plus, UserPlus, Check, Key } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
@@ -126,13 +127,12 @@ export function SelfEnrollmentPanel() {
 
         {/* Content */}
           {isLoading ? (
-            <div className="space-y-2">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="skeleton h-14 rounded-xl" style={{ animationDelay: `${i * 60}ms` }} />
-              ))}
-            </div>
+            <PageLoadingState size="compact" />
           ) : activeList.length === 0 ? (
-            <EmptyState message={activeTab === "dostupni" ? t("selfEnrollment.emptyAvailable") : t("selfEnrollment.emptyEnrolled")} />
+            <EmptyState glyph="people"
+              icon={<UserPlus size={22} />}
+              message={activeTab === "dostupni" ? t("selfEnrollment.emptyAvailable") : t("selfEnrollment.emptyEnrolled")}
+            />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
               {activeList.map((subject, i) => (

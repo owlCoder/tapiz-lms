@@ -32,7 +32,7 @@ export function PublishedFlashcardSetDetail({ set, onClose }: PublishedFlashcard
       {isLoading ? (
         <PageLoadingState />
       ) : cards.length === 0 ? (
-        <TableEmptyState size="compact" message={t("published.noCards")} />
+        <TableEmptyState size="compact" glyph="layers" message={t("published.noCards")} />
       ) : (
         <ol className="space-y-2">
           {cards.map((card, index) => (

@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { DataTable, BarChart, Database, HardDrive, Layers, SkeletonKpiCard, type Column } from "@tapizlabs/ui";
+import { DataTable, BarChart, Database, HardDrive, Layers, type Column } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { SectionHeader } from "../../../features/dashboard";
 import { useStorageStatistics, formatBytes, Sparkline } from "../../../features/storage-admin";
 import { AdminKpiCard, InfoBanner } from "../../../features/admin";
 import type { StorageStatisticsTopScope, StorageStatisticsTrendPoint } from "@tapizlabs/sdk/contracts";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 export default function AdminStorageStatisticsPage() {
   const { t } = useTranslation("storageAdmin");
@@ -28,6 +30,8 @@ export default function AdminStorageStatisticsPage() {
     { id: "filesAdded", header: t("statistics.columns.filesAdded"), cell: (p) => <span className="text-txt-3">{p.filesAdded}</span> },
   ];
 
+  if (isLoading) return <PageLoadingState />;
+
   return (
     <div className="min-w-0 space-y-5">
       <PageHeader
@@ -40,10 +44,7 @@ export default function AdminStorageStatisticsPage() {
       <section>
         <SectionHeader title={t("statistics.overviewSection")} />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {isLoading ? (
-            [0, 1, 2, 3].map((i) => <SkeletonKpiCard key={i} delay={i * 60} />)
-          ) : (
-            <>
+          <>
               <div className="bg-ink-200">
                 <AdminKpiCard
                   label={t("statistics.kpi.totalFiles")}
@@ -82,8 +83,7 @@ export default function AdminStorageStatisticsPage() {
                 />
                 <div className="h-6 px-4.5 pb-3 -mt-1" />
               </div>
-            </>
-          )}
+          </>
         </div>
       </section>
 
@@ -94,8 +94,7 @@ export default function AdminStorageStatisticsPage() {
             data={data?.topScopes ?? []}
             columns={topScopeColumns}
             rowKey={(s) => s.scope}
-            isLoading={isLoading}
-            emptyState={t("statistics.empty")}
+            emptyState={<TableEmptyState surface={false} size="compact" glyph="building" message={t("statistics.empty")} />}
           />
         </div>
       </section>
@@ -107,8 +106,7 @@ export default function AdminStorageStatisticsPage() {
             data={data?.trend ?? []}
             columns={trendColumns}
             rowKey={(p) => p.date}
-            isLoading={isLoading}
-            emptyState={t("statistics.empty")}
+            emptyState={<TableEmptyState surface={false} size="compact" glyph="billing" message={t("statistics.empty")} />}
           />
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { EmptyState, BarChart } from "@tapizlabs/ui";
 import { CHART_PALETTE } from "./constants";
 import { BarOption } from "./BarOption";
 import { TextAnswers } from "./TextAnswers";
@@ -18,7 +19,15 @@ export function QuestionStatCard({ stat }: QuestionStatCardProps) {
           {stat.totalResponses} {t("statsView.responses")}
         </span>
       </div>
-      {stat.totalResponses === 0 && <p className={styles.noData}>{t("statsView.noData")}</p>}
+      {stat.totalResponses === 0 ? (
+        <EmptyState
+          size="compact"
+          surface={false}
+          glyph="forms"
+          icon={<BarChart size={20} />}
+          message={t("statsView.noData")}
+        />
+      ) : null}
       {hasOptions && (
         <div className={styles.barList}>
           {stat.options?.map((option, index) => (

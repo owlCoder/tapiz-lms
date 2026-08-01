@@ -1,7 +1,8 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, Surface } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import * as Icon from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantSyllabusPanel } from "../../../features/syllabus";
@@ -22,7 +23,7 @@ export default function SyllabusPage() {
   return (
     <div className="flex w-full flex-col gap-6 px-2 py-6">
       {isLoading ? (
-        <SkeletonPageHeader />
+        <PageLoadingState />
       ) : (
         <PageHeader
           title={t("syllabusPage.title")}
@@ -39,7 +40,7 @@ export default function SyllabusPage() {
 
       {!isLoading && subjects.length === 0 ? (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.Book size={24} />} message={t("syllabusPage.noSubjects")} />
+          <EmptyState glyph="knowledge" icon={<Icon.Book size={24} />} message={t("syllabusPage.noSubjects")} />
         </Surface>
       ) : null}
 

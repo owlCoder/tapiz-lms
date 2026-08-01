@@ -2,7 +2,6 @@
 // Uses server-side pagination when no session-type filter is active;
 // falls back to client-side when a filtered AttendanceStats override is provided.
 import { useCallback, useMemo, useState } from "react";
-import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { useStudentStatsPaged } from "../../../../features/attendance";
 import { useStudentStatsData } from "../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../../shared/models/AttendanceStats";
@@ -11,7 +10,7 @@ import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { DataTable } from "@tapizlabs/ui";
+import { DataTable, EmptyState, Search, Users } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 20;
@@ -171,7 +170,27 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
           data={pagedRows}
           columns={columns}
           rowKey={(row) => `${row.indexNumber}-${row.enrollmentYear}`}
-          emptyState={<NoStudentsState message={t("table.noResults")} className="py-6" />}
+          emptyState={search.trim() ? (
+            <EmptyState
+              glyph="search"
+              icon={<Search size={24} />}
+              size="compact"
+              surface={false}
+              className="min-h-48"
+              message={t("table.noResults")}
+              description={t("table.noResultsDescription")}
+            />
+          ) : (
+            <EmptyState
+              glyph="people"
+              icon={<Users size={24} />}
+              size="compact"
+              surface={false}
+              className="min-h-48"
+              message={t("table.noStudents")}
+              description={t("table.noStudentsDescription")}
+            />
+          )}
           serverSort={serverSort}
           mobileCard={(row) => {
             const idx = pagedRows.indexOf(row);
@@ -214,5 +233,4 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
     </>
   );
 }
-
 

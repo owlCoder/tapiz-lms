@@ -3,8 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
-import { SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { EmptyState, SkeletonPageHeader } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { EmptyState } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
@@ -63,7 +63,7 @@ export default function KnowledgePage() {
       <PlanGate feature="quizzes">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
-          <SkeletonPageHeader />
+          <PageLoadingState />
         ) : (
           <PageHeader
             title={t("page.title")}
@@ -74,14 +74,12 @@ export default function KnowledgePage() {
         )}
 
         {!isLoading && subjects.length === 0 ? (
-          <EmptyState
+          <EmptyState glyph="knowledge"
             icon={<Icon.Book size={24} />}
             message={t("page.noSubjects")}
           />
         ) : !isLoading ? (
           <>
-            {isLoading && <SkeletonKnowledgeList />}
-
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
                 <SegmentedTabs activeId={activeTab} onChange={setActiveTab} items={TABS} />

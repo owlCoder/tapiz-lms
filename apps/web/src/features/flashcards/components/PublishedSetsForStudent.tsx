@@ -38,11 +38,11 @@ export function PublishedSetsForStudent({ subjectId }: PublishedSetsForStudentPr
       </div>
 
       {subjectId === null ? (
-        <TableEmptyState size="compact" message={t("fromTeachers.pickSubject")} />
+        <TableEmptyState size="compact" glyph="knowledge" message={t("fromTeachers.pickSubject")} />
       ) : isLoading ? (
         <PageLoadingState />
       ) : sets.length === 0 ? (
-        <TableEmptyState size="compact" message={t("fromTeachers.empty")} />
+        <TableEmptyState size="compact" glyph="layers" message={t("fromTeachers.empty")} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sets.map((set) => (

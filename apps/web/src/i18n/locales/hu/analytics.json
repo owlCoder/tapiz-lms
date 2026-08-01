@@ -37,14 +37,16 @@
       "dataset": "Jelen lévő hallgatók",
       "movingAvg": "Mozgóátlag",
       "yAxis": "Rögzített jelenlétek száma",
-      "noData": "Nincs elérhető jelenléti adat"
+      "noData": "A jelenléti trend még nem kezdődött el",
+      "noDataDescription": "A grafikon az első rögzített alkalom után jelenik meg."
     },
     "distribution": {
       "title": "Hallgatói jelenlét megoszlása",
       "subtitle": "Hallgatók száma jelenlétarány szerint - norma ≤{{threshold}} hiányzás",
       "dataset": "Hallgatók",
       "tooltip": "{{count}} hallgató",
-      "noData": "Nincs elérhető megoszlási adat"
+      "noData": "Még nincs hallgatói jelenléti eloszlás",
+      "noDataDescription": "Az eloszlás a jelenlétek rögzítése után jelenik meg."
     },
     "cumulative": {
       "title": "Kumulatív jelenléti előrehaladás",
@@ -53,7 +55,8 @@
       "dataset": "Kumulatív jelenlét",
       "tooltip": "Összes jelenlét: {{count}}",
       "yAxis": "Rögzített jelenlétek száma",
-      "noData": "Nincs elérhető jelenléti adat"
+      "noData": "A kumulatív előrehaladás még nem kezdődött el",
+      "noDataDescription": "Az előrehaladás minden rögzített alkalom után épül."
     },
     "absenceSpikes": {
       "title": "Szokatlan hiányzási trend",
@@ -63,8 +66,10 @@
       "tooltipNoData": "Nincs adat",
       "tooltip": "{{pct}}% hiányzó ({{count}} hallgató)",
       "yAxis": "Hiányzások (%)",
-      "noData": "Nincs elérhető jelenléti adat",
-      "noStudents": "Nincs beiratkozott hallgató"
+      "noData": "Nincs elemezhető alkalom az eltérésekhez",
+      "noDataDescription": "Rögzítse az első alkalmat a szokatlan hiányzások felismeréséhez.",
+      "noStudents": "Nincs beiratkozott hallgató",
+      "noStudentsDescription": "A hiányzáselemzés a hallgatók beiratkozása után lesz elérhető."
     },
     "trendCompare": {
       "noData": "Nincs elérhető jelenléti megoszlási adat"
@@ -130,9 +135,11 @@
     "percent": "%",
     "status": "Státusz",
     "searchPlaceholder": "Keresés név / azonosító alapján...",
-    "noResults": "Nincs találat a megadott szűrőre.",
+    "noResults": "Nincs találat erre a keresésre",
+    "noResultsDescription": "Módosítsa a keresést, vagy törölje a szűrőt az összes hallgató megtekintéséhez.",
     "showing": "{{shown}} / {{total}} hallgató megjelenítve",
-    "noStudents": "Nincs a szűrőknek megfelelő hallgató",
+    "noStudents": "Még nincsenek hallgatói adatok",
+    "noStudentsDescription": "Az adatok az első jelenlét rögzítése után jelennek meg.",
     "percentLabel": "Százalék"
   },
   "dotGrid": {
@@ -261,8 +268,10 @@
   "performer": {
     "topStudents": "Legtöbbet jelen lévő hallgatók",
     "bottomStudents": "Gyakran hiányzó hallgatók",
-    "noStudentsNorm": "Nincs a normát teljesítő hallgató (={{threshold}} hiányzás)",
-    "allPresentNorm": "Minden hallgató teljesíti a normát (={{threshold}} hiányzás)"
+    "noStudentsNorm": "Még nincs normán belüli hallgató (≤{{threshold}} hiányzás)",
+    "noStudentsNormDescription": "A rangsor akkor jelenik meg, amikor a hallgatók teljesítik a jelenléti feltételt.",
+    "allPresentNorm": "Minden hallgató a normán belül van (≤{{threshold}} hiányzás)",
+    "allPresentNormDescription": "Jelenleg nincs megnövekedett hiányzással rendelkező hallgató."
   },
   "studentProgress": {
     "session": "{{number}}. ó.",

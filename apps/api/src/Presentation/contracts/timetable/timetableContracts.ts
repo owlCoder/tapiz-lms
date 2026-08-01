@@ -10,6 +10,7 @@ import {
   createTeacherAvailabilityBodySchema,
   decideChangeRequestBodySchema,
   entryIdParamSchema,
+  generateFacultyScheduleBodySchema,
   generateVersionBodySchema,
   groupIdParamSchema,
   myTimetableForYearQuerySchema,
@@ -24,6 +25,7 @@ import {
 } from "../../schemas/timetableSchemas";
 import {
   conflictCheckResultSchema,
+  generateFacultyScheduleResultSchema,
   generateVersionResultSchema,
   messageResultSchema,
   roomAvailabilityListSchema,
@@ -78,6 +80,20 @@ export const generateVersionContract = defineContract({
     // 200 (not 201) even on the "generated" branch — the union covers both outcomes and neither
     // is a sub-resource creation failure; "infeasible" is a normal, successful response shape.
     200: { json: generateVersionResultSchema },
+  }, [400, 401, 403, 500]),
+});
+
+export const generateFacultyScheduleContract = defineContract({
+  operationId: "timetableGenerateFacultySchedule",
+  tags: ["timetable"],
+  method: "post",
+  path: "/faculty-schedules/generate",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: generateFacultyScheduleBodySchema, contentType: "application/json" },
+  responses: withErrors({
+    200: { json: generateFacultyScheduleResultSchema },
   }, [400, 401, 403, 500]),
 });
 
@@ -521,6 +537,7 @@ export const timetableContractManifest = defineContractRouter({
   routes: [
     listVersionsContract,
     generateVersionContract,
+    generateFacultyScheduleContract,
     publishVersionContract,
     deleteVersionContract,
     getVersionHistoryContract,

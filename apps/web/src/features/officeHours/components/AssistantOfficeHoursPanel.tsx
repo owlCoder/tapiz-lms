@@ -94,7 +94,7 @@ export function AssistantOfficeHoursPanel({ createOpen, onCreateOpenChange }: As
 
       {!isLoading && slots.length === 0 && !showForm && !editSlot && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
+          <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
         </Surface>
       )}
 

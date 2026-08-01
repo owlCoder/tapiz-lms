@@ -590,6 +590,7 @@ Class | Method | HTTP request | Description
 *TimetableApi* | [**timetableDeleteStudentGroup**](docs/TimetableApi.md#timetabledeletestudentgroup) | **DELETE** /timetable/student-groups/{groupId} | 
 *TimetableApi* | [**timetableDeleteTeacherAvailability**](docs/TimetableApi.md#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} | 
 *TimetableApi* | [**timetableDeleteVersion**](docs/TimetableApi.md#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | 
+*TimetableApi* | [**timetableGenerateFacultySchedule**](docs/TimetableApi.md#timetablegeneratefacultyschedule) | **POST** /timetable/faculty-schedules/generate | 
 *TimetableApi* | [**timetableGenerateVersion**](docs/TimetableApi.md#timetablegenerateversion) | **POST** /timetable/versions/generate | 
 *TimetableApi* | [**timetableGetRoomOccupancyPdf**](docs/TimetableApi.md#timetablegetroomoccupancypdf) | **GET** /timetable/versions/{versionId}/room-occupancy/pdf | 
 *TimetableApi* | [**timetableGetVersionHistory**](docs/TimetableApi.md#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | 
@@ -1143,6 +1144,11 @@ Class | Method | HTTP request | Description
  - [TimetableCreateRoomAvailabilityRequest](docs/TimetableCreateRoomAvailabilityRequest.md)
  - [TimetableCreateStudentGroupRequest](docs/TimetableCreateStudentGroupRequest.md)
  - [TimetableCreateTeacherAvailabilityRequest](docs/TimetableCreateTeacherAvailabilityRequest.md)
+ - [TimetableGenerateFacultySchedule200Response](docs/TimetableGenerateFacultySchedule200Response.md)
+ - [TimetableGenerateFacultySchedule200ResponseOneOf](docs/TimetableGenerateFacultySchedule200ResponseOneOf.md)
+ - [TimetableGenerateFacultySchedule200ResponseOneOfUnscheduledInner](docs/TimetableGenerateFacultySchedule200ResponseOneOfUnscheduledInner.md)
+ - [TimetableGenerateFacultyScheduleRequest](docs/TimetableGenerateFacultyScheduleRequest.md)
+ - [TimetableGenerateFacultyScheduleRequestPlansInner](docs/TimetableGenerateFacultyScheduleRequestPlansInner.md)
  - [TimetableGenerateVersion200Response](docs/TimetableGenerateVersion200Response.md)
  - [TimetableGenerateVersion200ResponseOneOf](docs/TimetableGenerateVersion200ResponseOneOf.md)
  - [TimetableGenerateVersion200ResponseOneOf1](docs/TimetableGenerateVersion200ResponseOneOf1.md)

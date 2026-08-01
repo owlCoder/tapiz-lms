@@ -37,14 +37,16 @@
       "dataset": "Prisutnih studenata",
       "movingAvg": "Pokretni prosek",
       "yAxis": "Broj evidentiranih prisustava",
-      "noData": "Nema dostupnih podataka za prisustva"
+      "noData": "Trend prisustva još nije formiran",
+      "noDataDescription": "Grafik će se pojaviti nakon prvog evidentiranog termina."
     },
     "distribution": {
       "title": "Distribucija prisustva studenata",
       "subtitle": "Broj studenata po procentu prisustva u normi ≤{{threshold}} izostanaka",
       "dataset": "Studenti",
       "tooltip": "{{count}} studenata",
-      "noData": "Nema dostupnih podataka za raspodelu"
+      "noData": "Nema raspodele prisustva po studentima",
+      "noDataDescription": "Raspodela će se pojaviti kada budu evidentirana prisustva studenata."
     },
     "cumulative": {
       "title": "Kumulativni napredak prisustva",
@@ -53,7 +55,8 @@
       "dataset": "Kumulativno prisustvo",
       "tooltip": "Ukupno prisustava: {{count}}",
       "yAxis": "Broj evidentiranih prisustava",
-      "noData": "Nema dostupnih podataka za prisustva"
+      "noData": "Kumulativni napredak još nije počeo",
+      "noDataDescription": "Napredak se gradi redom, nakon svakog evidentiranog termina."
     },
     "absenceSpikes": {
       "title": "Neuobičajeni trend odsustva",
@@ -63,8 +66,10 @@
       "tooltipNoData": "Nema podataka",
       "tooltip": "{{pct}}% odsutnih ({{count}} studenta)",
       "yAxis": "Odsustva (%)",
-      "noData": "Nema dostupnih podataka za prisustva",
-      "noStudents": "Nema upisanih studenata"
+      "noData": "Nema termina za analizu odstupanja",
+      "noDataDescription": "Evidentirajte prvi termin da bi sistem mogao da prepozna neuobičajena odsustva.",
+      "noStudents": "Nema upisanih studenata",
+      "noStudentsDescription": "Analiza odsustva biće dostupna kada studenti budu upisani na predmet."
     },
     "trendCompare": {
       "noData": "Nema dostupnih podataka za distribuciju prisustva"
@@ -131,9 +136,11 @@
     "percentLabel": "Procenat",
     "status": "Status",
     "searchPlaceholder": "Pretraga po imenu / indeksu...",
-    "noResults": "Nema rezultata za uneti filter.",
+    "noResults": "Nema rezultata za ovu pretragu",
+    "noResultsDescription": "Promenite pojam za pretragu ili obrišite filter da biste videli sve studente.",
     "showing": "Prikazano {{shown}} od {{total}} studenata",
-    "noStudents": "Nema studenata koji zadovoljavaju filtere"
+    "noStudents": "Još nema podataka o studentima",
+    "noStudentsDescription": "Podaci će se prikazati nakon što bude evidentirano prvo prisustvo."
   },
   "dotGrid": {
     "kicker": "Prisustvo po terminima",
@@ -263,8 +270,10 @@
   "performer": {
     "topStudents": "Najprisutniji studenti",
     "bottomStudents": "Često odsutni studenti",
-    "noStudentsNorm": "Nema studenata koji ispunjavaju normu (={{threshold}} izost.)",
-    "allPresentNorm": "Svi studenti ispunjavaju normu (={{threshold}} izost.)"
+    "noStudentsNorm": "Još nema studenata u okviru norme (≤{{threshold}} izost.)",
+    "noStudentsNormDescription": "Rang-lista će se formirati kada studenti ispune zadati kriterijum prisustva.",
+    "allPresentNorm": "Svi studenti su u okviru norme (≤{{threshold}} izost.)",
+    "allPresentNormDescription": "Trenutno nema studenata sa povećanim brojem izostanaka."
   },
   "studentProgress": {
     "session": "T{{number}}",

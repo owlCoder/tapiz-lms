@@ -10,7 +10,7 @@ import {
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
 import { EmptyState } from "@tapizlabs/ui";
-import { Info } from "@tapizlabs/ui";
+import { Book } from "@tapizlabs/ui";
 import { SortableSubjectCard } from "./SortableSubjectCard";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";
 
@@ -62,7 +62,7 @@ export function SubjectListPanel({
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
-              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} icon={<Info size={28} className="text-txt-1" />} />}
+              {orderedSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyActive")} icon={<Book size={24} />} />}
               {orderedSubjects.map((s, idx) => {
                 if (isFreePlan && idx >= FREE_PLAN_SUBJECT_LIMIT) return null;
                 return (
@@ -105,7 +105,7 @@ export function SubjectListPanel({
         </DndContext>
       ) : (
         <div className="space-y-2">
-          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} icon={<Info size={28} className="text-txt-1" />} />}
+          {inactiveSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyInactive")} icon={<Book size={24} />} />}
           {inactiveSubjects.map((s) => (
             <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
               onSelect={() => onSelect(s)}
@@ -118,5 +118,3 @@ export function SubjectListPanel({
     </div>
   );
 }
-
-

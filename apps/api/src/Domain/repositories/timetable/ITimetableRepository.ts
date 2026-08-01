@@ -48,6 +48,11 @@ export interface TimetableEntryInput {
   occurrenceKey?: string;
 }
 
+export interface TimetableVersionBatchInput {
+  version: TimetableVersionInput;
+  entries: Omit<TimetableEntryInput, "versionId">[];
+}
+
 export interface TimetableEntryUpdate {
   subjectId?: number;
   roomId?: number | null;
@@ -135,6 +140,8 @@ export interface ITimetableRepository {
   createEntry(data: TimetableEntryInput): Promise<Result<TimetableEntryDto>>;
   /** Bulk-inserts generated entries in one transaction — see the implementation for why generation cannot use per-entry `createEntry`. Resolves to the number of rows written. */
   createEntriesBulk(entries: TimetableEntryInput[]): Promise<Result<number>>;
+  /** Atomically creates every version and its generated entries for one faculty-wide solve. */
+  createVersionBatch(items: TimetableVersionBatchInput[]): Promise<Result<TimetableVersionDto[]>>;
   findEntryById(id: number): Promise<Result<TimetableEntryDto>>;
   findEntriesByVersion(versionId: number): Promise<Result<TimetableEntryDto[]>>;
   findEntriesForInstructor(assistantId: number, versionId: number): Promise<Result<TimetableEntryDto[]>>;

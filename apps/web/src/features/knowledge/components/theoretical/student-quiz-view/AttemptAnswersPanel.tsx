@@ -13,7 +13,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
 
   if (!attempt.answers || attempt.answers.length === 0) {
     return (
-      <TableEmptyState size="compact" message={t("quiz.noAnswers")} />
+      <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.noAnswers")} />
     );
   }
 
@@ -59,4 +59,3 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
     </div>
   );
 }
-

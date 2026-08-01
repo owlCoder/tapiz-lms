@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **instructorIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **expectedStudents** | **number** |  | [optional] [default to undefined]
 **studentGroupId** | **number** |  | [optional] [default to undefined]
+**coSeatedGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**teachingInstructorIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**preferredRoomIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +29,9 @@ const instance: TimetableGenerateVersionRequestRequirementsInner = {
     instructorIds,
     expectedStudents,
     studentGroupId,
+    coSeatedGroupIds,
+    teachingInstructorIds,
+    preferredRoomIds,
 };
 ```
 

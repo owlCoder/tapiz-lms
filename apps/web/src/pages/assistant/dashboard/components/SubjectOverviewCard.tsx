@@ -1,7 +1,7 @@
 import { EmptyState } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SubjectRow } from "../../../../features/dashboard";
-import { Info, Table } from "@tapizlabs/ui";
+import { Table } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 
 interface SubjectOverviewCardProps {
@@ -48,7 +48,7 @@ export function SubjectOverviewCard({
       </div>
       {totalItems === 0 ? (
         <div className="px-4.5 py-3.5">
-          <EmptyState icon={<Info size={24} />} message={emptyMessage} />
+          <EmptyState glyph="attendance" icon={<Table size={24} />} message={emptyMessage} />
         </div>
       ) : (
         <>
@@ -88,5 +88,3 @@ export function SubjectOverviewCard({
     </div>
   );
 }
-
-

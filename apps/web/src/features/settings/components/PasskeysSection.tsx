@@ -115,7 +115,7 @@ export function PasskeysSection() {
       {!loadError && loading ? <PageLoadingState size="compact" /> : null}
 
       {!loadError && !loading && passkeys.length === 0 ? (
-        <TableEmptyState size="compact" message={t("passkeys.descEmpty")} />
+        <TableEmptyState size="compact" glyph="people" message={t("passkeys.descEmpty")} />
       ) : null}
 
       {!loadError && passkeys.length > 0 ? (

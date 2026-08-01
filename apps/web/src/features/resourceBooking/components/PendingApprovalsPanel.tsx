@@ -75,7 +75,7 @@ export function PendingApprovalsPanel() {
 
       {!isLoading && pending.length === 0 && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.ClipboardCheck size={22} />} message={t("approval.empty")} />
+          <EmptyState glyph="attendance" icon={<Icon.ClipboardCheck size={22} />} message={t("approval.empty")} />
         </Surface>
       )}
 

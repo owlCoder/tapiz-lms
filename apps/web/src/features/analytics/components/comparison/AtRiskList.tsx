@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { CheckCircle, EmptyState } from "@tapizlabs/ui";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -29,7 +29,17 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const textColorClass = colorTheme === "primary" ? "text-primary-300" : "text-signal-400";
 
   if (totalItems === 0) {
-    return <AllPresentState message={t("atRisk.allOk")} sub={t("atRisk.allOkSub")} />;
+    return (
+      <EmptyState
+        glyph="attendance"
+        icon={<CheckCircle size={24} />}
+        size="compact"
+        surface={false}
+        className="min-h-40"
+        message={t("atRisk.allOk")}
+        description={t("atRisk.allOkSub")}
+      />
+    );
   }
 
   return (

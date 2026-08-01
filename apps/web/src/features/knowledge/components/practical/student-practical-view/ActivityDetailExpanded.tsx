@@ -135,6 +135,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
         {!submission || submission.files.length === 0 ? (
           <TableEmptyState
+            glyph="materials"
             size="compact"
             message={uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
           />

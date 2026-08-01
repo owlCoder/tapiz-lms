@@ -5,11 +5,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { InfoBanner, Surface } from "@tapizlabs/ui";
 
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
-import { EmptyState } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
-import { SkeletonTable } from "@tapizlabs/ui";
 import { RefreshCw, Users, UserPlus } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 import { qk } from "../../../shared/queryKeys";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { AddStudentModal, useStudents, usePendingStudents, StudentTable } from "../../../features/students";
@@ -93,10 +92,7 @@ export default function StudentsPage() {
 
       <div className="space-y-5 animate-fade-in-up">
         {isLoading ? (
-          <>
-            <SkeletonPageHeader />
-            <SkeletonTable rows={8} cols={5} />
-          </>
+          <PageLoadingState />
         ) : (
           <>
             <PageHeader
@@ -145,17 +141,17 @@ export default function StudentsPage() {
 
             {tab === "pending" ? (
               loadingPending ? (
-                <SkeletonTable rows={4} cols={5} />
+                <PageLoadingState />
               ) : pendingRows.length === 0 ? (
                 <Surface padding="none" className="overflow-hidden">
-                  <EmptyState icon={<Users size={22} />} message={t("studentsPage.pendingEmpty")} />
+                  <TableEmptyState surface={false} glyph="people" message={t("studentsPage.pendingEmpty")} />
                 </Surface>
               ) : (
                 <PendingStudentsTable students={pendingRows} onApprove={actions.setConfirmApprove} onDelete={actions.setConfirmDelete} />
               )
             ) : students.length === 0 ? (
               <Surface padding="none" className="overflow-hidden">
-                <EmptyState icon={<Users size={22} />} message={t("studentsPage.empty")} />
+                <TableEmptyState surface={false} glyph="people" message={t("studentsPage.empty")} />
               </Surface>
             ) : (
               <div className="animate-fade-in-up">

@@ -20,6 +20,7 @@ import {
   segmentedTabContainerClass,
   segmentedTabIconClass,
 } from "../../../shared/components/ui/segmentedTabStyles";
+import { useMySubjects } from "../../../features/subjects";
 
 export default function AnalyticsPage() {
   const { t } = useNamespace('analytics');
@@ -28,6 +29,8 @@ export default function AnalyticsPage() {
   const [activeTab, setActiveTab] = useState<AnalyticsTab>("overview");
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
   const { exporting, printing, handleExportPdf, handlePrintPdf } = usePdfActions();
+  const { data: subjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const initialSubjectLoading = subjectsLoading || (subjectId === null && subjects.length > 0);
 
   const INNER_TABS = [
     { key: "overview" as AnalyticsTab, label: t("tabs.overview"), icon: Eye },
@@ -145,20 +148,23 @@ export default function AnalyticsPage() {
               onSubjectChange={setSelectedSubject}
               role="assistant"
               className="w-full"
+              showLoadingState={false}
             />
           )}
         />
 
-        {!subjectId && (
-          <EmptyState
+        {initialSubjectLoading ? (
+          <PageLoadingState />
+        ) : !subjectId ? (
+          <EmptyState glyph="attendance"
             icon={<BarChart size={24} />}
             message={t("page.empty")}
           />
-        )}
+        ) : null}
 
-        {subjectId && loading && <SkeletonAnalyticsPage />}
+        {!initialSubjectLoading && subjectId && loading && <SkeletonAnalyticsPage />}
 
-        {subjectId && !loading && stats && (
+        {!initialSubjectLoading && subjectId && !loading && stats && (
           <>
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <TypeFilterBar active={sessionTypeFilter} available={availableSessionTypes} onChange={setSessionTypeFilter} />
@@ -291,8 +297,8 @@ export default function AnalyticsPage() {
           </>
         )}
 
-        {subjectId && !loading && !stats && sessionTypeFilter && (
-          <EmptyState
+        {!initialSubjectLoading && subjectId && !loading && !stats && sessionTypeFilter && (
+          <EmptyState glyph="search"
             size="compact"
             icon={<BarChart size={22} />}
             message={t("page.emptyType")}

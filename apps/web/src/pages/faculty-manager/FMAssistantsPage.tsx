@@ -157,7 +157,7 @@ export default function FMAssistantsPage() {
                 {isLoading ? (
                   <tr><td colSpan={4}><PageLoadingState size="compact" /></td></tr>
                 ) : filtered.length === 0 ? (
-                  <tr><td colSpan={4}><TableEmptyState message={t("assistants.empty")} description={t("assistants.emptyDesc")} /></td></tr>
+                  <tr><td colSpan={4}><TableEmptyState glyph="people" message={t("assistants.empty")} description={t("assistants.emptyDesc")} /></td></tr>
                 ) : filtered.map((a) => (
                   <FMAssistantTableRow
                     key={a.id} a={a}
@@ -289,6 +289,5 @@ export default function FMAssistantsPage() {
     </>
   );
 }
-
 
 

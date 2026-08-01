@@ -6,7 +6,6 @@ import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
 import {
   SubjectDetailPanel,
   SubjectForm,
@@ -18,12 +17,7 @@ import { usePlan, UpgradePlanDialog } from "../../../features/plan";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 function SubjectsPageLoading() {
-  return (
-    <>
-      <SkeletonPageHeader />
-      <PageLoadingState />
-    </>
-  );
+  return <PageLoadingState />;
 }
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;

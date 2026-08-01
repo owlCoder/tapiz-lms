@@ -105,7 +105,7 @@ export function AddTeamMembersPanel({ team, unassigned, isOpen, isPending, onClo
         )}
 
         {filtered.length === 0 ? (
-          <EmptyState icon={<Icon.Users size={22} />} message={t("teams.addMembers.noResults")} />
+          <EmptyState glyph="search" icon={<Icon.Users size={22} />} message={t("teams.addMembers.noResults")} />
         ) : (
           <>
             <div className="space-y-2">

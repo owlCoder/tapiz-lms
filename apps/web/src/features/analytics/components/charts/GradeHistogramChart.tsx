@@ -2,7 +2,7 @@
 import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { Info } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { ScoreColumnDistribution } from "../../../../shared/models/ScoreDistribution";
 
@@ -15,10 +15,7 @@ export function GradeHistogramChart({ column }: Props) {
 
   if (column.gradedCount === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <Info size={28} className="text-txt-2 mb-2" />
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.gradeHistogram.noData")}</p>
-      </div>
+      <EmptyState glyph="grades" size="compact" surface={false} className="h-full min-h-32" message={t("charts.gradeHistogram.noData")} />
     );
   }
 

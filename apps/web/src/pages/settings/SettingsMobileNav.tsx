@@ -64,7 +64,7 @@ export function SettingsMobileNav<T extends string>({
             setOpen(true);
           }
         }}
-        className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-border-hi bg-ink-000/80 px-3.5 text-left text-sm font-semibold text-txt-1 shadow-sm outline-none transition-[border-color,background-color,box-shadow] duration-200 ease-out hover:border-primary-300/35 hover:bg-ink-000 focus-visible:ring-2 focus-visible:ring-primary-300/55 motion-reduce:transition-none"
+        className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-border/55 bg-ink-000/72 px-3.5 text-left text-sm font-semibold text-txt-1 shadow-[0_6px_24px_color-mix(in_srgb,var(--color-ink-000)_18%,transparent)] outline-none transition-[border-color,background-color,box-shadow,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary-300/25 hover:bg-ink-000/90 focus-visible:ring-2 focus-visible:ring-primary-300/55 active:scale-[0.99] motion-reduce:transition-none"
       >
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300">
           {active?.icon}
@@ -81,7 +81,7 @@ export function SettingsMobileNav<T extends string>({
         id="settings-mobile-nav-menu"
         aria-hidden={!open}
         inert={!open}
-        className={`absolute inset-x-0 top-full z-50 mt-2 origin-top overflow-hidden rounded-2xl border border-border-hi bg-ink-000/98 p-1.5 shadow-xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
+        className={`absolute inset-x-0 top-full z-50 mt-2 origin-top overflow-hidden rounded-2xl border border-border/55 bg-ink-000/96 p-1.5 shadow-2xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           open
             ? "visible translate-y-0 scale-100 opacity-100"
             : "invisible pointer-events-none -translate-y-1.5 scale-[0.985] opacity-0"
@@ -114,13 +114,13 @@ export function SettingsMobileNav<T extends string>({
                     moveFocus(index, -1);
                   }
                 }}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-semibold outline-none transition-[background-color,color] duration-150 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300/55 ${
+                className={`group flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-semibold outline-none transition-[background-color,color,transform] duration-200 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300/55 active:scale-[0.99] ${
                   selected
                     ? "bg-primary-300/10 text-primary-300"
                     : "text-txt-2 hover:bg-ink-100 hover:text-txt-1"
                 }`}
               >
-                <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${selected ? "bg-primary-300/12" : "bg-ink-100 text-txt-3"}`}>
+                <span className={`grid size-8 shrink-0 place-items-center rounded-lg transition-transform duration-200 group-hover:-translate-y-px motion-reduce:transition-none ${selected ? "bg-primary-300/12" : "bg-ink-100 text-txt-3"}`}>
                   {item.icon}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>

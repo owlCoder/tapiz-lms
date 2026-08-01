@@ -2,7 +2,7 @@ import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { ScoreColumnDistribution } from "../../../../shared/models/ScoreDistribution";
-import { BarChart as BarChartIcon } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 const AMBER = "var(--color-signal-400)";
@@ -22,12 +22,13 @@ export function GradeCohortCompareChart({ columnA, columnB, nameA, nameB }: Grad
 
   if (!hasData) {
     return (
-      <div className="flex flex-col items-center justify-center text-center py-12">
-        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
-          <BarChartIcon size={20} />
-        </span>
-        <p className="text-xs text-txt-3 mt-0.5">{t("charts.gradeCohortCompare.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="grades"
+        size="compact"
+        surface={false}
+        className="min-h-36"
+        message={t("charts.gradeCohortCompare.noData")}
+      />
     );
   }
 

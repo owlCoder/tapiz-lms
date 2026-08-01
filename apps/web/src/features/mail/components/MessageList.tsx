@@ -95,7 +95,7 @@ export function MessageList({
       {isLoading || (isSyncing && messages.length === 0) ? (
         <PageLoadingState />
       ) : messages.length === 0 ? (
-        <EmptyState title={t("messages.emptyTitle")} description={t("messages.emptyDescription")} icon={<Icon.Mail size={24} />} />
+        <EmptyState glyph="messages" title={t("messages.emptyTitle")} description={t("messages.emptyDescription")} icon={<Icon.Mail size={24} />} />
       ) : (
         <ul className={`flex flex-col gap-2 transition-opacity ${isSyncing ? "opacity-50" : ""}`}>
           {messages.map((message) => {

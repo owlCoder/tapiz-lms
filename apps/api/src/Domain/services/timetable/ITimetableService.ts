@@ -58,6 +58,11 @@ export interface GenerateRequirement {
    * rest must stay schedulable elsewhere. Omitted means everyone listed is teaching.
    */
   teachingInstructorIds?: number[];
+  /**
+   * Rooms this subject/department normally teaches in. This is a soft affinity: compatible
+   * faculty rooms outside the list remain eligible as overflow capacity.
+   */
+  preferredRoomIds?: number[];
 }
 
 /**
@@ -88,6 +93,8 @@ export interface GenerateWorkloadInput {
    * schedules). Omit to derive it from group size against the 32-student cap.
    */
   auditoryGroupsPerSession?: number;
+  /** Optional subject/department room affinity propagated to every expanded occurrence. */
+  preferredRoomIds?: number[];
 }
 
 export interface GenerateVersionInput {
@@ -95,6 +102,8 @@ export interface GenerateVersionInput {
   semester: number;
   academicYear: string;
   label?: string;
+  /** Program-level primary rooms. Per-requirement preferences override this list. */
+  preferredRoomIds?: number[];
   /** Manually-declared requirements (today's path) — merged with any expanded from `workloads` below. */
   requirements: GenerateRequirement[];
   /** Fond-časova-driven subjects — expanded into `requirements` server-side before generation. */
@@ -110,6 +119,39 @@ export interface GenerateVersionInput {
    */
   basedOnVersionId?: number;
 }
+
+/** One independently published program/semester draft participating in a faculty-wide solve. */
+export interface FacultySchedulePlan {
+  studyProgramId: number;
+  semester: number;
+  label?: string;
+  /** Program/department primary rooms; compatible faculty rooms remain available as overflow. */
+  preferredRoomIds?: number[];
+  requirements: GenerateRequirement[];
+  workloads?: GenerateWorkloadInput[];
+}
+
+export interface GenerateFacultyScheduleInput {
+  academicYear: string;
+  plans: FacultySchedulePlan[];
+  solverTimeLimitMs?: number;
+  includeSaturday?: boolean;
+}
+
+/** All plans are solved together and either all resulting draft versions persist, or none do. */
+export type GenerateFacultyScheduleResult =
+  | {
+      status: "generated";
+      versions: TimetableVersionDto[];
+      unscheduled: {
+        planIndex: number;
+        occurrenceKey: string;
+        subjectId: number;
+        sessionType: TimetableSessionType;
+        groupLabel: string;
+      }[];
+    }
+  | { status: "infeasible"; diagnostics: { code: string; message: string; entityIds: string[]; suggestions: string[] }[] };
 
 /** `generateVersion`'s result: either a persisted draft version, or an infeasible report with no version created. */
 export type GenerateVersionResult =
@@ -237,6 +279,8 @@ export interface ITimetableService {
    * transaction. On infeasible, returns diagnostics and creates nothing.
    */
   generateVersion(facultyId: number, userId: number, data: GenerateVersionInput): Promise<Result<GenerateVersionResult>>;
+  /** Solves multiple program/semester plans in one model so shared rooms and staff cannot collide. */
+  generateFacultySchedule(facultyId: number, userId: number, data: GenerateFacultyScheduleInput): Promise<Result<GenerateFacultyScheduleResult>>;
   /** `draft -> published`; auto-archives any other `published` version for the same (studyProgramId, semester, academicYear) tuple. */
   publishVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>>;
   deleteVersion(facultyId: number, versionId: number): Promise<Result<boolean>>;

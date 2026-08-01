@@ -96,7 +96,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   }
 
   if (terms.length === 0) {
-    return <EmptyState icon={<Icon.Calendar size={22} />} message={t("exams.student.empty")} />;
+    return <EmptyState glyph="schedule" icon={<Icon.Calendar size={22} />} message={t("exams.student.empty")} />;
   }
 
   const totalPages = Math.ceil(terms.length / PAGE_SIZE);

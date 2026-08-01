@@ -1,4 +1,4 @@
-import { User, CheckCircle } from "@tapizlabs/ui";
+import { User, CheckCircle, EmptyState } from "@tapizlabs/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import type { Student } from "../../../../shared/models/Student";
@@ -67,10 +67,14 @@ export function StudentPicker({
               </button>
             ))}
             {students.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-8 text-txt-4">
-                <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><User size={18} /></span>
-                <p className="text-xs text-txt-3">{t("trendPage.pickerEmpty")}</p>
-              </div>
+              <EmptyState
+                glyph="people"
+                icon={<User size={22} />}
+                size="compact"
+                surface={false}
+                className="min-h-36"
+                message={t("trendPage.pickerEmpty")}
+              />
             )}
           </div>
           {totalPages > 1 && (

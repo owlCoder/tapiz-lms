@@ -14,9 +14,11 @@ interface SubjectSelectorProps {
   onSubjectChange?: (subject: Subject) => void;
   role: "student" | "assistant";
   className?: string;
+  /** Parent pages that own the single page loader can suppress this compact fallback. */
+  showLoadingState?: boolean;
 }
 
-export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
+export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "", showLoadingState = true }: SubjectSelectorProps) {
   const { t } = useNamespace("subjects");
   const { isStarter } = usePlan();
   const assistantQ = useMySubjects();
@@ -34,7 +36,11 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     }
   }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (isLoading) return <PageLoadingState size="compact" className={className} />;
+  if (isLoading) {
+    return showLoadingState
+      ? <PageLoadingState size="compact" className={className} />
+      : <div aria-hidden="true" className={className} />;
+  }
 
   if (subjects.length === 0) {
     return (

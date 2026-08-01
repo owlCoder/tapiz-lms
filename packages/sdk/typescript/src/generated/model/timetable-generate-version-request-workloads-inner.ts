@@ -25,5 +25,6 @@ export interface TimetableGenerateVersionRequestWorkloadsInner {
     'exerciseGroupIds'?: Array<number>;
     'groupSizes'?: TimetableGenerateVersionRequestWorkloadsInnerGroupSizes;
     'auditoryGroupsPerSession'?: number;
+    'preferredRoomIds'?: Array<number>;
 }
 

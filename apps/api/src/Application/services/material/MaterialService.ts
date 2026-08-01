@@ -66,6 +66,10 @@ export class MaterialService implements IMaterialService {
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const existing = await this.base.getById(id, { id: assistantId, role: "assistant" });
+    // Never touch storage until the ownership-aware read succeeds. `deleteAllForMaterial`
+    // intentionally has no caller parameter, so calling it after a forbidden/not-found result
+    // would let an assistant delete another material's files even though the DB delete returns 403.
+    if (!existing.ok) return existing;
     // Must read + delete storage files BEFORE the DB delete below: the DB
     // cascade (material_attachments.material_id → materials.id) removes the
     // attachment rows the moment the material row is deleted, so there would
@@ -73,8 +77,8 @@ export class MaterialService implements IMaterialService {
     await this.attachment.deleteAllForMaterial(id);
     const result = await this.base.delete(assistantId, id);
     if (result.ok) {
-      const subjectId = existing.ok ? existing.value.subject_id : undefined;
-      const entityTitle = existing.ok ? existing.value.title : undefined;
+      const subjectId = existing.value.subject_id;
+      const entityTitle = existing.value.title;
       const logged = this.activityLog?.log({ assistantId, subjectId, entity: "material", action: "deleted", entityId: id, entityTitle });
       if (logged) runInBackground("material-activity-log-deleted", logged);
     }

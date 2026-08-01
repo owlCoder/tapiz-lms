@@ -6,7 +6,7 @@ export function MaterialsEmptyState() {
 
   return (
     <Surface padding="none" className="overflow-hidden">
-      <EmptyState icon={<Layers size={22} />} message={t("materials.emptyState")} />
+      <EmptyState glyph="materials" icon={<Layers size={22} />} message={t("materials.emptyState")} />
     </Surface>
   );
 }

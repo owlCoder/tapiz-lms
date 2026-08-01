@@ -6,7 +6,7 @@ import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
 import { AbsenceTable } from "./absence-table";
 import { EmptyState } from "@tapizlabs/ui";
-import { SkeletonTable } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
 import type { Subject } from "../../../../shared/models/Subject";
 import { UserMinus } from "@tapizlabs/ui";
@@ -53,11 +53,11 @@ export function AbsencePanel({ subject }: Props) {
   const handleFilterChange = (f: AbsenceFilter) => { setFilter(f); setSearch(""); setPage(1); };
   const handleSearchChange = (s: string)        => { setSearch(s); setPage(1); };
 
-  if (isLoading) return <SkeletonTable rows={6} />;
+  if (isLoading) return <PageLoadingState />;
 
   if (totalSessions === 0) {
     return (
-      <EmptyState
+      <EmptyState glyph="attendance"
         icon={<UserMinus size={28} className="text-txt-3" />}
         message={t("absences.noSessions")}
       />
@@ -92,5 +92,3 @@ export function AbsencePanel({ subject }: Props) {
     </div>
   );
 }
-
-

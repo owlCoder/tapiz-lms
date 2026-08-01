@@ -44,7 +44,7 @@ export function AppearanceSection() {
         title={t("appearance.preferencesTitle")}
         description={t("appearance.subtitle")}
       >
-        <div className="overflow-hidden rounded-xl border border-border-hi bg-ink-000/45">
+        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/42 shadow-sm">
           <ControlRow
             icon={themeIcon}
             title={t("appearance.themeTitle")}

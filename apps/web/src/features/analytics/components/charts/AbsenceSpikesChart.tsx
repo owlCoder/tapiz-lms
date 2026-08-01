@@ -5,8 +5,7 @@ import { getCssVar } from "../../../../utils/theme";
 import { Chart } from "chart.js";
 import "../../../../lib/chartSetup";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "@tapizlabs/ui";
-import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
+import { EmptyState, Search, Users } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
@@ -94,16 +93,18 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const totalStudents = resolveTotalStudents(stats.totalStudents);
   if (stats.perSession.length === 0)
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-          <BarChart size={28} className="text-txt-2" />
-        </div>
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.absenceSpikes.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="search"
+        icon={<Search size={24} />}
+        size="compact"
+        surface={false}
+        className="h-full min-h-32"
+        message={t("charts.absenceSpikes.noData")}
+        description={t("charts.absenceSpikes.noDataDescription")}
+      />
     );
   if (totalStudents === 0)
-    return <NoStudentsState message={t("charts.absenceSpikes.noStudents")} />;
+    return <EmptyState glyph="people" icon={<Users size={24} />} size="compact" surface={false} className="h-full min-h-32" message={t("charts.absenceSpikes.noStudents")} description={t("charts.absenceSpikes.noStudentsDescription")} />;
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }
-

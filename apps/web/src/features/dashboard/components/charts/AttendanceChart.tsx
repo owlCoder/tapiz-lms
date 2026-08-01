@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState, Select } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { Info, BarChart } from "@tapizlabs/ui";
+import { BarChart } from "@tapizlabs/ui";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const { t } = useTranslation("dashboard");
@@ -83,7 +83,14 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       {/* Chart body */}
       <div className="p-4.5 pb-3.5 flex-1 flex flex-col">
         {filtered.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("attendanceChart.noData")} />
+          <EmptyState
+            glyph="attendance"
+            icon={<BarChart size={24} />}
+            size="compact"
+            surface={false}
+            className="min-h-52"
+            message={t("attendanceChart.noData")}
+          />
         ) : (
           <>
             {/* Bars */}
@@ -130,4 +137,3 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
     </div>
   );
 }
-

@@ -4,6 +4,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface BulkGradeImportPreviewTableProps {
   rows: BulkGradeImportPreviewRow[];
@@ -55,8 +56,7 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
       data={rows}
       columns={columns}
       rowKey={(row) => String(row.rowIndex)}
-      emptyState={t("bulkImport.table.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="grades" message={t("bulkImport.table.empty")} />}
     />
   );
 }
-

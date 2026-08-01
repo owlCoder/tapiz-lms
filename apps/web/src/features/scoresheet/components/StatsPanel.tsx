@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { useScoreDistribution } from "../hooks";
 import { GradeHistogramChart } from "../../analytics";
-import { SkeletonCard } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
@@ -12,15 +12,10 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
 
   if (numCols.length === 0)
     return (
-      <TableEmptyState message={t("stats.noNumericCols")} />
+      <TableEmptyState glyph="grades" message={t("stats.noNumericCols")} />
     );
 
-  if (isLoading || !distribution)
-    return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {numCols.map((col) => <SkeletonCard key={col.id} />)}
-      </div>
-    );
+  if (isLoading || !distribution) return <PageLoadingState />;
 
   const formatNumber = (value: number): string => {
     const rounded = Math.round(value * 100) / 100;

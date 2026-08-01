@@ -25,6 +25,7 @@ export interface TimetableGenerateVersionRequest {
     'semester': number;
     'academicYear': string;
     'label': string;
+    'preferredRoomIds': Array<number>;
     'requirements': Array<TimetableGenerateVersionRequestRequirementsInner>;
     'workloads': Array<TimetableGenerateVersionRequestWorkloadsInner>;
     'solverTimeLimitMs'?: number;

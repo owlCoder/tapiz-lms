@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Book, CheckCircle, Info } from "@tapizlabs/ui";
+import { Book, CheckCircle, EmptyState, Info } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../../features/attendance";
 import { useSessions } from "../../../../features/attendance";
 import {
@@ -57,6 +57,23 @@ interface SubjectAttendanceCardProps {
   sessions: Session[];
 }
 
+function SubjectAttendanceEmptyCard({ subject, message }: { subject: Subject; message: string }) {
+  return (
+    <div className="w-full self-start overflow-hidden rounded-lg border border-border bg-ink-200">
+      <div className="flex items-start gap-2.5 border-b border-border px-4 py-3.5">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <Book size={16} />
+        </div>
+        <div>
+          <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
+          <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
+        </div>
+      </div>
+      <EmptyState glyph="attendance" size="compact" surface={false} className="min-h-28" message={message} />
+    </div>
+  );
+}
+
 function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: SubjectAttendanceCardProps) {
   const { t } = useNamespace('analytics');
   const indexNumber = String(student.indexNumber);
@@ -109,18 +126,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   }, [activeType, primaryColor]);
 
   if (!row || !matrixRow) {
-    return (
-      <div className="rounded-lg border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
-          <Book size={16} />
-        </div>
-        <div>
-          <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
-          <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
-          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> {t("subjectAttendance.noData")}</div>
-        </div>
-      </div>
-    );
+    return <SubjectAttendanceEmptyCard subject={subject} message={t("subjectAttendance.noData")} />;
   }
 
   return (
@@ -188,21 +194,9 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
   }
 
   if (statsError || matrixError || !stats || !matrix) {
-    return (
-      <div className="rounded-lg border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
-          <Book size={16} />
-        </div>
-        <div>
-          <div className="font-display text-sm font-semibold text-txt-1">{subject.name}</div>
-          <div className="kicker mt-0.5 text-txt-4">{subject.academicYear}</div>
-          <div className="kicker text-txt-4 flex items-center gap-1 mt-0.5"><Info size={12} /> {t("subjectAttendance.noData")}</div>
-        </div>
-      </div>
-    );
+    return <SubjectAttendanceEmptyCard subject={subject} message={t("subjectAttendance.noData")} />;
   }
 
   return <SubjectAttendanceCard subject={subject} stats={stats} matrix={matrix} student={student} sessions={sessions as Session[]} />;
 }
-
 

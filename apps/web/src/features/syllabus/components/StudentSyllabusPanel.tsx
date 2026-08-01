@@ -18,7 +18,7 @@ export function StudentSyllabusPanel({ subjectId }: StudentSyllabusPanelProps) {
   }
 
   if (weeks.length === 0) {
-    return <EmptyState icon={<Icon.Book size={22} />} message={t("syllabus.student.empty")} />;
+    return <EmptyState glyph="knowledge" icon={<Icon.Book size={22} />} message={t("syllabus.student.empty")} />;
   }
 
   return <SyllabusWeekList subjectId={subjectId} weeks={weeks} />;

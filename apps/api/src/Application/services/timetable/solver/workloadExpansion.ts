@@ -40,6 +40,8 @@ export interface SubjectWorkload {
    * cap.
    */
   auditoryGroupsPerSession?: number;
+  /** Soft room affinity copied to every generated lecture/exercise occurrence. */
+  preferredRoomIds?: number[];
 }
 
 /**
@@ -116,6 +118,7 @@ export function expandWorkloadToRequirements(workload: SubjectWorkload): Generat
       schoolHours: hours,
       instructorIds: workload.instructorIds,
       expectedStudents: workload.studentCount > 0 ? Math.ceil(workload.studentCount / groupCount) : undefined,
+      preferredRoomIds: workload.preferredRoomIds,
     };
 
     // Lectures are held for the whole cohort at once (Član 4.9/4.10, "SVI") — one requirement bound

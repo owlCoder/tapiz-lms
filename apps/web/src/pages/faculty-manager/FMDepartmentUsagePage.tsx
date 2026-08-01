@@ -121,7 +121,7 @@ export default function FMDepartmentUsagePage() {
                 )}
                 {usage.isError && (
                   <tr><td colSpan={4} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("departmentUsage.errors.generic")} />
+                    <TableEmptyState size="compact" glyph="billing" message={t("departmentUsage.errors.generic")} />
                   </td></tr>
                 )}
                 {!usage.isLoading && !usage.isError && rows.map((row) => (
@@ -133,7 +133,7 @@ export default function FMDepartmentUsagePage() {
                   />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
-                  <tr><td colSpan={4}><TableEmptyState message={t("departmentUsage.empty")} description={t("departmentUsage.emptyDesc")} /></td></tr>
+                  <tr><td colSpan={4}><TableEmptyState glyph="billing" message={t("departmentUsage.empty")} description={t("departmentUsage.emptyDesc")} /></td></tr>
                 )}
               </tbody>
             </table>

@@ -22,7 +22,7 @@ export function WeeklyTimetableGrid({ entries, isLoading, onRequestChange }: Wee
   if (entries.length === 0) {
     return (
       <Surface padding="none" className="overflow-hidden">
-        <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("myTimetable.empty")} />
+        <EmptyState glyph="timetable" icon={<Icon.CalendarMonth size={22} />} message={t("myTimetable.empty")} />
       </Surface>
     );
   }

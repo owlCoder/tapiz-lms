@@ -82,7 +82,7 @@ export function AdminBillingInvoiceTable({ rows, isLoading, onEdit, onIssue, onM
             ))}
             {!isLoading && rows.length === 0 && (
               <tr><td colSpan={7} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("billing.empty")} />
+                    <TableEmptyState size="compact" glyph="billing" message={t("billing.empty")} />
                   </td></tr>
             )}
           </tbody>

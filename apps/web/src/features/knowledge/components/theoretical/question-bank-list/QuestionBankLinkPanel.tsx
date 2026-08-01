@@ -108,7 +108,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
               {loadingBanks ? (
                 <p className="px-1 py-4 text-sm text-txt-4">{t("banks.link.loadingBanks")}</p>
               ) : sourceBanks.length === 0 ? (
-                <TableEmptyState size="compact" message={t("banks.link.noBanks")} />
+                <TableEmptyState size="compact" glyph="knowledge" message={t("banks.link.noBanks")} />
               ) : (
                 sourceBanks.map((bank) => (
                   <div

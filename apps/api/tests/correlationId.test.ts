@@ -46,3 +46,15 @@ test("falls back to x-correlation-id header when x-request-id is absent", async 
 
   assert.equal(res.headers.get(CORRELATION_ID_HEADER), "corr-999");
 });
+
+test("replaces unsafe or oversized inbound ids instead of reflecting them into logs and headers", async () => {
+  for (const incoming of ["contains spaces", "x".repeat(129)]) {
+    const res = await buildApp().request("/probe", {
+      headers: { "x-request-id": incoming },
+    });
+    const echoed = res.headers.get(CORRELATION_ID_HEADER);
+    assert.ok(echoed);
+    assert.notEqual(echoed, incoming);
+    assert.match(echoed, /^[0-9a-f-]{36}$/);
+  }
+});

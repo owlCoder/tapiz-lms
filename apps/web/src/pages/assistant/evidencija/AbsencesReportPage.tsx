@@ -7,11 +7,15 @@ import { AbsencePanel } from "../../../features/attendance";
 import { PlanGate } from "../../../features/plan";
 import { UserMinus } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
+import { useMySubjects } from "../../../features/subjects";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function AbsencesReportPage() {
   const { t } = useTranslation("calendar");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [subject, setSubject]     = useState<Subject | null>(null);
+  const { data: subjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const initialSubjectLoading = subjectsLoading || (subject === null && subjects.length > 0);
 
   return (
       <PlanGate feature="absence_reports">
@@ -27,12 +31,15 @@ export default function AbsencesReportPage() {
                 onSubjectChange={setSubject}
                 role="assistant"
                 className="w-full"
+                showLoadingState={false}
               />
             )}
           />
 
-          {!subject ? (
-            <EmptyState
+          {initialSubjectLoading ? (
+            <PageLoadingState />
+          ) : !subject ? (
+            <EmptyState glyph="attendance"
               icon={<UserMinus size={28} />}
               message={t("absences.selectSubject")}
             />
@@ -43,4 +50,3 @@ export default function AbsencesReportPage() {
       </PlanGate>
   );
 }
-

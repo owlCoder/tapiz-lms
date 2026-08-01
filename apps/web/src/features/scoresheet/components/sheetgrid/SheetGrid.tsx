@@ -192,7 +192,7 @@ export function SheetGrid({  sheet,
 
       <Surface radius="xl" padding="none" className="overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isEmpty ? (
-          <EmptyState
+          <EmptyState glyph="grades"
             size="compact"
             icon={<Table size={20} />}
             title={t("grid.emptyTitle")}

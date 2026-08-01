@@ -142,7 +142,7 @@ export function AccountSection() {
         title={t("account.personalData")}
         description={isAssistant ? t("profile.descAssistant") : t("page.descriptions.account")}
       >
-        <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
           <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
             <div className="grid size-14 shrink-0 place-items-center rounded-full border border-primary-300/35 bg-primary-300/10 text-sm font-bold text-primary-300">
               {initials}
@@ -153,7 +153,7 @@ export function AccountSection() {
             </div>
           </div>
 
-          <dl className="divide-y divide-border/70 border-t border-border/70">
+          <dl className="settings-detail-list divide-y divide-border/50 border-t border-border/50">
             <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] gap-2 px-5 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center">
               <dt className="col-span-2 inline-flex items-center gap-2 text-sm font-medium text-txt-2 sm:col-span-1">
                 <Mail size={14} className="text-primary-300" />
@@ -198,7 +198,7 @@ export function AccountSection() {
           </dl>
 
           {canEditProfile ? (
-            <div className="border-t border-border/70">
+            <div className="border-t border-border/50">
               <SettingsDisclosure
                 id="account-profile-edit"
                 icon={<Edit size={17} />}
@@ -227,7 +227,7 @@ export function AccountSection() {
         title={t("account.institutionTitle")}
         description={t("account.institutionDesc")}
       >
-        <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
           <div className="flex items-center gap-4 px-5 py-5">
             <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-border-hi bg-ink-100">
               {user?.facultyLogoUrl ? (
@@ -241,7 +241,7 @@ export function AccountSection() {
               <div className="mt-1 truncate text-sm text-txt-2">{universityName}</div>
             </div>
           </div>
-          <dl className="divide-y divide-border/70 border-t border-border/70">
+          <dl className="settings-detail-list divide-y divide-border/50 border-t border-border/50">
             <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
               <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
                 <University size={14} className="text-primary-300" />

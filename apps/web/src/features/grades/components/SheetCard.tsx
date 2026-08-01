@@ -49,7 +49,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       </div>
 
       {!row && (
-        <TableEmptyState size="compact" message={t("grades.card.notEntered")} />
+        <TableEmptyState size="compact" glyph="grades" message={t("grades.card.notEntered")} />
       )}
 
       {row && columns.length > 0 && (
@@ -134,4 +134,3 @@ export function SheetCard({ sheetId }: SheetCardProps) {
     </article>
   );
 }
-

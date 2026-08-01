@@ -34,7 +34,7 @@ function GuideTimeline({
   action?: { label: string; onClick: () => void };
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border-hi bg-ink-000/45">
+    <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/42 shadow-sm">
       <p className="border-b border-border/70 px-5 py-4 text-sm leading-relaxed text-txt-2">
         {intro}
       </p>

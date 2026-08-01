@@ -112,6 +112,21 @@ export const generateVersionResultSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("infeasible"), diagnostics: z.array(solverDiagnosticSchema) }),
 ]);
 
+export const generateFacultyScheduleResultSchema = z.discriminatedUnion("status", [
+  z.object({
+    status: z.literal("generated"),
+    versions: timetableVersionListSchema,
+    unscheduled: z.array(z.object({
+      planIndex: z.number().int(),
+      occurrenceKey: z.string(),
+      subjectId: z.number().int(),
+      sessionType: z.enum(["lecture", "exercise_computer", "exercise_auditory", "other"]),
+      groupLabel: z.string(),
+    })),
+  }),
+  z.object({ status: z.literal("infeasible"), diagnostics: z.array(solverDiagnosticSchema) }),
+]);
+
 export const conflictCheckResultSchema = z.array(timetableEntrySchema);
 
 export const studentGroupSchema = z.object({

@@ -9,11 +9,14 @@ import type { MinimalSession } from "../../../features/calendar";
 import { useMyAttendance } from "../../../features/attendance";
 import type { MyAttendance } from "../../../shared/models/Attendance";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { useEnrolledSubjects } from "../../../features/subjects";
 
 export default function StudentCalendarPage() {
   const { t } = useTranslation("calendar");
   const [subjectId, setSubjectId] = useState<number | null>(null);
+  const { data: subjects = [], isLoading: subjectsLoading } = useEnrolledSubjects();
   const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
+  const initialSubjectLoading = subjectsLoading || (subjectId === null && subjects.length > 0);
 
   const attendances: MyAttendance[] = attendanceData?.attendances ?? [];
 
@@ -37,12 +40,15 @@ export default function StudentCalendarPage() {
               onChange={setSubjectId}
               role="student"
               className="w-full"
+              showLoadingState={false}
             />
           }
           action={sessions.length > 0 ? <ExportCalendarButton sessions={sessions} /> : undefined}
         />
 
-        {!subjectId ? (
+        {initialSubjectLoading ? (
+          <PageLoadingState />
+        ) : !subjectId ? (
           <section className="relative isolate flex min-h-80 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-ink-200 px-6 py-12 text-center shadow-sm">
             <Calendar aria-hidden="true" className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 text-primary-300 opacity-[0.06]" />
             <Calendar aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rotate-12 text-primary-300 opacity-[0.07]" />
@@ -55,13 +61,13 @@ export default function StudentCalendarPage() {
           </section>
         ) : null}
 
-        {subjectId && isLoading ? (
+        {!initialSubjectLoading && subjectId && isLoading ? (
           <div className="grid min-h-110 overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
             <PageLoadingState />
           </div>
         ) : null}
 
-        {subjectId && !isLoading && attendances.length === 0 && (
+        {!initialSubjectLoading && subjectId && !isLoading && attendances.length === 0 && (
           <section className="relative isolate flex min-h-80 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-ink-200 px-6 py-12 text-center shadow-sm">
             <Calendar aria-hidden="true" className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 text-primary-300 opacity-[0.06]" />
             <Calendar aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rotate-12 text-primary-300 opacity-[0.07]" />
@@ -75,7 +81,7 @@ export default function StudentCalendarPage() {
           </section>
         )}
 
-        {subjectId && !isLoading && attendances.length > 0 && (
+        {!initialSubjectLoading && subjectId && !isLoading && attendances.length > 0 && (
           <SessionCalendar
             sessions={sessions}
             myAttendances={attendances}
@@ -85,4 +91,3 @@ export default function StudentCalendarPage() {
       </div>
   );
 }
-

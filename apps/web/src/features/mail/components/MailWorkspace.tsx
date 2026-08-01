@@ -233,7 +233,7 @@ export function MailWorkspace() {
                 isBulkDeleting={isBulkDeleting}
               />
           ) : (
-            <TableEmptyState size="compact" message={t("folders.selectPrompt")} />
+            <TableEmptyState size="compact" glyph="messages" message={t("folders.selectPrompt")} />
           )}
         </section>
 

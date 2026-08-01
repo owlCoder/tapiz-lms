@@ -77,7 +77,7 @@ export function ConnectedAppsSection() {
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
-          <TableEmptyState size="compact" message={t("connectedApps.empty")} />
+          <TableEmptyState size="compact" glyph="notifications" message={t("connectedApps.empty")} />
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) > 0 && (

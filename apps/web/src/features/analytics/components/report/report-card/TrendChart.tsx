@@ -2,15 +2,25 @@ import { Bar } from "react-chartjs-2";
 import "../../../../../lib/chartSetup";
 import { getPrimaryColor } from "../../../../../utils/attendance";
 import type { SubjectReport } from "../../../../../shared/models/SubjectReport";
+import { EmptyState } from "@tapizlabs/ui";
 
 interface TrendChartProps {
   report: SubjectReport;
   trendDatasetLabel: string;
+  emptyLabel: string;
 }
 
-export function TrendChart({ report, trendDatasetLabel }: TrendChartProps) {
+export function TrendChart({ report, trendDatasetLabel, emptyLabel }: TrendChartProps) {
   if (report.sessionAttendance.length === 0) {
-    return <p className="py-4 text-center text-xs text-txt-3" />;
+    return (
+      <EmptyState
+        glyph="attendance"
+        size="compact"
+        surface={false}
+        className="min-h-32 md:min-h-96"
+        message={emptyLabel}
+      />
+    );
   }
 
   const data = {

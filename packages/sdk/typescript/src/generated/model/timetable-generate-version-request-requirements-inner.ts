@@ -22,6 +22,9 @@ export interface TimetableGenerateVersionRequestRequirementsInner {
     'instructorIds': Array<number>;
     'expectedStudents'?: number;
     'studentGroupId'?: number;
+    'coSeatedGroupIds'?: Array<number>;
+    'teachingInstructorIds'?: Array<number>;
+    'preferredRoomIds'?: Array<number>;
 }
 
 export const TimetableGenerateVersionRequestRequirementsInnerSessionTypeEnum = {

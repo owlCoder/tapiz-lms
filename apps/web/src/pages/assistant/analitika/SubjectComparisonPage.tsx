@@ -10,10 +10,11 @@ import type { Subject } from "../../../shared/models/Subject";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function SubjectComparisonPage() {
   const { t } = useNamespace('analytics');
-  const { data: subjects = [] } = useMySubjects();
+  const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
 
   const [subjectA, setSubjectA] = useState<Subject | null>(null);
   const [subjectB, setSubjectB] = useState<Subject | null>(null);
@@ -201,13 +202,15 @@ export default function SubjectComparisonPage() {
           </div>
         )}
 
-        {(!subjectA || !subjectB) && (
+        {loadingSubjects ? (
+          <PageLoadingState />
+        ) : (!subjectA || !subjectB) ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState icon={<Compare size={24} />} message={t("comparePage.subtitle")} />
+            <EmptyState glyph="attendance" icon={<Compare size={24} />} message={t("comparePage.subtitle")} />
           </Surface>
-        )}
+        ) : null}
 
-        {renderComparison()}
+        {!loadingSubjects ? renderComparison() : null}
       </div>
       </PlanGate>
   );

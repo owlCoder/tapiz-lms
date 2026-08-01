@@ -176,7 +176,7 @@ export default function AdminLicensesPage() {
                 </tr>
               ))}
               {!licenses.isLoading && rows.length === 0 && <tr><td colSpan={7} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("licenses.empty")} />
+                    <TableEmptyState size="compact" glyph="billing" message={t("licenses.empty")} />
                   </td></tr>}
             </tbody>
           </table>

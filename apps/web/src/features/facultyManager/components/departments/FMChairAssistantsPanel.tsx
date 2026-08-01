@@ -126,7 +126,7 @@ export function FMChairAssistantsPanel({
         </div>
 
         {chairAssistants.length === 0 ? (
-          <TableEmptyState size="compact" message={emptyLabel} />
+          <TableEmptyState size="compact" glyph="people" message={emptyLabel} />
         ) : (
           <div className="space-y-1">
             {chairAssistants.map((assistant) => (
@@ -157,4 +157,3 @@ export function FMChairAssistantsPanel({
     </section>
   );
 }
-

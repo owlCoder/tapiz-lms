@@ -1,5 +1,5 @@
 import type { SessionType } from "../../../../../constants/SessionTypes";
-import { Info } from "@tapizlabs/ui";
+import { BarChart } from "@tapizlabs/ui";
 import { SectionTitle } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../../shared/models/SubjectReport";
@@ -66,10 +66,14 @@ export function OverviewTab({
         <div>
           <SectionTitle>{t("reportCard.trendTitle")}</SectionTitle>
           <p className="mb-4 text-xs text-txt-4">{t("reportCard.trendDesc")}</p>
-          <TrendChart report={report} trendDatasetLabel={t("reportCard.trendDataset")} />
+          <TrendChart
+            report={report}
+            trendDatasetLabel={t("reportCard.trendDataset")}
+            emptyLabel={t("reportCard.noData")}
+          />
         </div>
       ) : (
-        <EmptyState icon={<Info size={28} className="text-txt-2" />} message={t("reportCard.noData")} />
+        <EmptyState glyph="attendance" icon={<BarChart size={22} />} message={t("reportCard.noData")} />
       )}
 
       {lowestFiltered.length > 0 && (
@@ -104,5 +108,3 @@ export function OverviewTab({
     </div>
   );
 }
-
-

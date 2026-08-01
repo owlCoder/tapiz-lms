@@ -14,7 +14,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button, FormIcon, Plus } from "@tapizlabs/ui";
 import { FormList } from "../../../features/forms";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { InfoBanner } from "@tapizlabs/ui";
 
 export default function FormsPage() {
@@ -48,7 +48,7 @@ export default function FormsPage() {
       <PlanGate feature="forms">
         <div className="space-y-4">
           {loading ? (
-            <SkeletonPageHeader />
+            <PageLoadingState />
           ) : (
             <PageHeader
               icon={<FormIcon size={19} />}

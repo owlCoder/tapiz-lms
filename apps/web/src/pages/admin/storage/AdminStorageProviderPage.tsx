@@ -7,6 +7,7 @@ import { SectionHeader } from "../../../features/dashboard";
 import { useStorageProviderUsage, StorageProviderLimitPanel, formatBytes } from "../../../features/storage-admin";
 import type { StorageProviderScopeBreakdownEntry } from "../../../features/storage-admin";
 import { env } from "../../../lib/env";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 function meterTone(usedPct: number | null, softThresholdPct: number): "accent" | "warning" | "danger" {
   if (usedPct == null) return "accent";
@@ -94,7 +95,7 @@ export default function AdminStorageProviderPage() {
               columns={breakdownColumns}
               rowKey={(s) => s.scope}
               isLoading={usage.isLoading}
-              emptyState={t("provider.breakdownEmpty")}
+              emptyState={<TableEmptyState surface={false} size="compact" glyph="building" message={t("provider.breakdownEmpty")} />}
             />
           </div>
         </section>

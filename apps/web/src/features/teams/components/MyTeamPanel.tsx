@@ -18,7 +18,7 @@ export function MyTeamPanel({ subjectId }: MyTeamPanelProps) {
   }
 
   if (!team) {
-    return <EmptyState icon={<Icon.Users size={22} />} message={t("teams.student.noTeam")} />;
+    return <EmptyState glyph="people" icon={<Icon.Users size={22} />} message={t("teams.student.noTeam")} />;
   }
 
   return (

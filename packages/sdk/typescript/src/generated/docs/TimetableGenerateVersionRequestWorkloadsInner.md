@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **exerciseGroupIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **groupSizes** | [**TimetableGenerateVersionRequestWorkloadsInnerGroupSizes**](TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md) |  | [optional] [default to undefined]
 **auditoryGroupsPerSession** | **number** |  | [optional] [default to undefined]
+**preferredRoomIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: TimetableGenerateVersionRequestWorkloadsInner = {
     exerciseGroupIds,
     groupSizes,
     auditoryGroupsPerSession,
+    preferredRoomIds,
 };
 ```
 

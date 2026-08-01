@@ -5,7 +5,6 @@ export function QuestionBankEmptyState() {
   const { t } = useTranslation("knowledge");
 
   return (
-    <TableEmptyState size="compact" message={t("banks.empty")} />
+    <TableEmptyState size="compact" glyph="knowledge" message={t("banks.empty")} />
   );
 }
-

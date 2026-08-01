@@ -222,6 +222,7 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       hideRootTitle
       emptyState={
         <TableEmptyState
+          glyph="documents"
           size="compact"
           className="mx-1 mt-5"
           message={t("workspace.emptyTitle")}

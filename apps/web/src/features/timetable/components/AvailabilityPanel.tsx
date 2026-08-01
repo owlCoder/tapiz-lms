@@ -17,6 +17,8 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { Button, DataTable, FormError, Plus, Select, ToggleGroup, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 const TEACHER_KINDS: TeacherAvailabilityKind[] = ["unavailable", "preferred", "avoid"];
@@ -107,29 +109,31 @@ function TeacherAvailabilitySection() {
           </Button>
           <FormError message={error} />
 
-          <DataTable<TeacherAvailabilityDto>
-            data={windows}
-            columns={columns}
-            rowKey={(w) => String(w.id)}
-            isLoading={isLoading}
-            loadingRows={2}
-            emptyState={t("availability.empty")}
-            rowActions={(w) => (
-              <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
-                <Button
-                  type="button"
-                  variant="outline-danger"
-                  size="xs"
-                  iconOnly
-                  title={t("table.delete")}
-                  icon={<Icon.Trash size={13} />}
-                  onClick={() => deleteWindow({ assistantId: Number(assistantId), availabilityId: w.id }, {
-                    onSuccess: () => showToast(t("delete.confirm"), true),
-                  })}
-                />
-              </div>
-            )}
-          />
+          {isLoading ? (
+            <PageLoadingState />
+          ) : (
+            <DataTable<TeacherAvailabilityDto>
+              data={windows}
+              columns={columns}
+              rowKey={(w) => String(w.id)}
+              emptyState={<TableEmptyState surface={false} size="compact" glyph="schedule" message={t("availability.empty")} />}
+              rowActions={(w) => (
+                <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+                  <Button
+                    type="button"
+                    variant="outline-danger"
+                    size="xs"
+                    iconOnly
+                    title={t("table.delete")}
+                    icon={<Icon.Trash size={13} />}
+                    onClick={() => deleteWindow({ assistantId: Number(assistantId), availabilityId: w.id }, {
+                      onSuccess: () => showToast(t("delete.confirm"), true),
+                    })}
+                  />
+                </div>
+              )}
+            />
+          )}
         </>
       )}
     </div>
@@ -196,29 +200,31 @@ function RoomAvailabilitySection() {
           </Button>
           <FormError message={error} />
 
-          <DataTable<RoomAvailabilityDto>
-            data={windows}
-            columns={columns}
-            rowKey={(w) => String(w.id)}
-            isLoading={isLoading}
-            loadingRows={2}
-            emptyState={t("availability.empty")}
-            rowActions={(w) => (
-              <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
-                <Button
-                  type="button"
-                  variant="outline-danger"
-                  size="xs"
-                  iconOnly
-                  title={t("table.delete")}
-                  icon={<Icon.Trash size={13} />}
-                  onClick={() => deleteWindow({ roomId: Number(roomId), availabilityId: w.id }, {
-                    onSuccess: () => showToast(t("delete.confirm"), true),
-                  })}
-                />
-              </div>
-            )}
-          />
+          {isLoading ? (
+            <PageLoadingState />
+          ) : (
+            <DataTable<RoomAvailabilityDto>
+              data={windows}
+              columns={columns}
+              rowKey={(w) => String(w.id)}
+              emptyState={<TableEmptyState surface={false} size="compact" glyph="building" message={t("availability.empty")} />}
+              rowActions={(w) => (
+                <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+                  <Button
+                    type="button"
+                    variant="outline-danger"
+                    size="xs"
+                    iconOnly
+                    title={t("table.delete")}
+                    icon={<Icon.Trash size={13} />}
+                    onClick={() => deleteWindow({ roomId: Number(roomId), availabilityId: w.id }, {
+                      onSuccess: () => showToast(t("delete.confirm"), true),
+                    })}
+                  />
+                </div>
+              )}
+            />
+          )}
         </>
       )}
     </div>

@@ -11,6 +11,7 @@ import type {
 } from "../../../Domain/dto/timetable/TimetableDto";
 import type {
   ITimetableRepository,
+  TimetableEntryInput,
   TimetableEntryUpdate,
 } from "../../../Domain/repositories/timetable/ITimetableRepository";
 import type { IResourceBookingRepository } from "../../../Domain/repositories/resourceBooking/IResourceBookingRepository";
@@ -22,6 +23,8 @@ import type {
   CreateRoomAvailabilityInput,
   CreateStudentGroupInput,
   CreateTeacherAvailabilityInput,
+  GenerateFacultyScheduleInput,
+  GenerateFacultyScheduleResult,
   GenerateVersionInput,
   GenerateVersionResult,
   ITimetableService,
@@ -154,12 +157,21 @@ export class TimetableService implements ITimetableService {
         exerciseGroupIds: workload.exerciseGroupIds,
         groupSizes: workload.groupSizes,
         auditoryGroupsPerSession: workload.auditoryGroupsPerSession,
+        preferredRoomIds: workload.preferredRoomIds ?? data.preferredRoomIds,
       }));
     }
 
     const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
     if (!roomsResult.ok) return roomsResult;
     const activeRooms = roomsResult.value.filter((r) => r.isActive);
+    const facultyRoomIds = new Set(roomsResult.value.map((room) => room.id));
+    const requestedPreferredRoomIds = [
+      ...(data.preferredRoomIds ?? []),
+      ...expandedRequirements.flatMap((requirement) => requirement.preferredRoomIds ?? []),
+    ];
+    if (requestedPreferredRoomIds.some((roomId) => !facultyRoomIds.has(roomId))) {
+      return ErrCode(MessageCode.ROOM_NOT_FOUND);
+    }
 
     const allInstructorIds = [...new Set(expandedRequirements.flatMap((r) => r.instructorIds))];
     // Same guard `updateEntry`/`approveChangeRequest` apply: instructor ids arrive from the request
@@ -227,6 +239,7 @@ export class TimetableService implements ITimetableService {
           instructorIds: named,
           teachingInstructorIds: requirement.teachingInstructorIds,
           requiredCapacity: requirement.expectedStudents,
+          preferredRoomIds: requirement.preferredRoomIds ?? data.preferredRoomIds,
           studentGroupId: requirement.studentGroupId,
           groupHierarchyIds: requirement.studentGroupId != null ? groupHierarchy.get(requirement.studentGroupId) : undefined,
           ancestorGroupIds: requirement.studentGroupId != null ? groupAncestors.get(requirement.studentGroupId) : undefined,
@@ -402,6 +415,213 @@ export class TimetableService implements ITimetableService {
       unappliedLockCount: unappliedLocks.length,
       unscheduled,
     });
+  }
+
+  /**
+   * Faculty-wide generation deliberately has no lock inheritance in v1. Every plan participates in
+   * one solver model, which is the important semantic difference from calling `generateVersion`
+   * repeatedly: room and instructor constraints now span study programs and study years.
+   */
+  async generateFacultySchedule(
+    facultyId: number,
+    userId: number,
+    data: GenerateFacultyScheduleInput,
+  ): Promise<Result<GenerateFacultyScheduleResult>> {
+    const duplicatePlanKeys = new Set<string>();
+    for (const plan of data.plans) {
+      const key = `${plan.studyProgramId}:${plan.semester}`;
+      if (duplicatePlanKeys.has(key)) return ErrCode(MessageCode.INVALID_REQUEST);
+      duplicatePlanKeys.add(key);
+      const programResult = await this.studyProgramRepo.findById(plan.studyProgramId);
+      if (!programResult.ok) return programResult;
+      if (!programResult.value || programResult.value.facultyId !== facultyId) {
+        return ErrCode(MessageCode.PROGRAM_NOT_FOUND_OR_NOT_IN_FACULTY);
+      }
+    }
+
+    const facultySubjectsResult = await this.subjectRepo.findByFaculty(facultyId);
+    if (!facultySubjectsResult.ok) return facultySubjectsResult;
+    const subjectsInFacultyById = new Map(facultySubjectsResult.value.map((subject) => [subject.id, subject]));
+
+    const requirementsByPlan = data.plans.map((plan) => {
+      const requirements = [...plan.requirements];
+      for (const workload of plan.workloads ?? []) {
+        const subject = subjectsInFacultyById.get(workload.subjectId);
+        if (!subject) return null;
+        requirements.push(...expandWorkloadToRequirements({
+          subjectId: workload.subjectId,
+          weeklyHours: subject.weeklyHours,
+          studentCount: workload.studentCount,
+          instructorIds: workload.instructorIds,
+          studentGroupId: workload.studentGroupId,
+          exerciseGroupIds: workload.exerciseGroupIds,
+          groupSizes: workload.groupSizes,
+          auditoryGroupsPerSession: workload.auditoryGroupsPerSession,
+          preferredRoomIds: workload.preferredRoomIds ?? plan.preferredRoomIds,
+        }));
+      }
+      return requirements;
+    });
+    if (requirementsByPlan.some((requirements) => requirements == null)) {
+      return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+    }
+    const allRequirements = requirementsByPlan.flatMap((requirements) => requirements ?? []);
+    if (allRequirements.some((requirement) => !subjectsInFacultyById.has(requirement.subjectId))) {
+      return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+    }
+
+    const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
+    if (!roomsResult.ok) return roomsResult;
+    const activeRooms = roomsResult.value.filter((room) => room.isActive);
+    const facultyRoomIds = new Set(roomsResult.value.map((room) => room.id));
+    const requestedPreferredRoomIds = data.plans.flatMap((plan, planIndex) => [
+      ...(plan.preferredRoomIds ?? []),
+      ...(requirementsByPlan[planIndex] ?? []).flatMap((requirement) => requirement.preferredRoomIds ?? []),
+    ]);
+    if (requestedPreferredRoomIds.some((roomId) => !facultyRoomIds.has(roomId))) {
+      return ErrCode(MessageCode.ROOM_NOT_FOUND);
+    }
+
+    const allInstructorIds = [...new Set(allRequirements.flatMap((requirement) => requirement.instructorIds))];
+    const instructorScopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, null, allInstructorIds);
+    if (!instructorScopeResult.ok) return instructorScopeResult;
+    const teacherAvailabilityResult = await this.repo.findTeacherAvailabilityForAssistants(allInstructorIds);
+    if (!teacherAvailabilityResult.ok) return teacherAvailabilityResult;
+    const roomAvailabilityResult = await this.repo.findRoomAvailabilityForRooms(activeRooms.map((room) => room.id));
+    if (!roomAvailabilityResult.ok) return roomAvailabilityResult;
+
+    const groupIds = [...new Set(allRequirements
+      .flatMap((requirement) => [requirement.studentGroupId, ...(requirement.coSeatedGroupIds ?? [])])
+      .filter((id): id is number => id != null))];
+    const groupHierarchy = new Map<number, number[]>();
+    const groupAncestors = new Map<number, number[]>();
+    const relationsResult = await this.repo.findGroupRelationsMany(groupIds, facultyId);
+    if (!relationsResult.ok) return relationsResult;
+    for (const [groupId, relations] of relationsResult.value) {
+      groupHierarchy.set(groupId, relations.hierarchyIds);
+      groupAncestors.set(groupId, relations.ancestorIds);
+    }
+    const groupsResult = await this.repo.findStudentGroupsByFaculty(facultyId);
+    if (!groupsResult.ok) return groupsResult;
+    const groupNameById = new Map(groupsResult.value.map((group) => [group.id, group.name]));
+    const groupNamesFor = (ids: number[]): string => ids.map((id) => groupNameById.get(id) ?? String(id)).join(", ");
+
+    const planIndexByOccurrence = new Map<string, number>();
+    const activities: SolverActivity[] = [];
+    for (const [planIndex, plan] of data.plans.entries()) {
+      const requirements = requirementsByPlan[planIndex] ?? [];
+      for (const [requirementIndex, requirement] of requirements.entries()) {
+        for (let groupIndex = 0; groupIndex < requirement.groupCount; groupIndex++) {
+          const occurrenceId = `p${planIndex}:${requirementIndex}-${requirement.subjectId}-${requirement.sessionType}-${groupIndex}`;
+          const named = requirement.teachingInstructorIds != null
+            ? requirement.instructorIds
+            : [requirement.instructorIds[groupIndex % requirement.instructorIds.length]];
+          planIndexByOccurrence.set(occurrenceId, planIndex);
+          activities.push({
+            occurrenceId,
+            subjectId: requirement.subjectId,
+            sessionType: requirement.sessionType,
+            schoolHours: requirement.schoolHours ?? DEFAULT_SESSION_SCHOOL_HOURS,
+            groupLabel: requirement.coSeatedGroupIds != null
+              ? groupNamesFor(requirement.coSeatedGroupIds)
+              : requirement.groupCount > 1 ? String(groupIndex + 1) : "",
+            instructorIds: named,
+            teachingInstructorIds: requirement.teachingInstructorIds,
+            requiredCapacity: requirement.expectedStudents,
+            preferredRoomIds: requirement.preferredRoomIds ?? plan.preferredRoomIds,
+            studentGroupId: requirement.studentGroupId,
+            groupHierarchyIds: requirement.studentGroupId != null ? groupHierarchy.get(requirement.studentGroupId) : undefined,
+            ancestorGroupIds: requirement.studentGroupId != null ? groupAncestors.get(requirement.studentGroupId) : undefined,
+            coSeatedGroupIds: requirement.coSeatedGroupIds,
+          });
+        }
+      }
+    }
+
+    const slots = buildCandidateSlots(data.includeSaturday ?? false, activities.map((activity) => activity.schoolHours));
+    const { candidates, unplaceable } = generateCandidates({
+      slots,
+      activities,
+      rooms: activeRooms,
+      teacherAvailability: teacherAvailabilityResult.value,
+      roomAvailability: roomAvailabilityResult.value,
+      weights: DEFAULT_OBJECTIVE_WEIGHTS,
+    });
+    const staticDiagnostics = [
+      ...runCapacityDiagnostics({ activities, rooms: activeRooms, teachingDays: data.includeSaturday ? 6 : 5 }),
+      ...runStaticDiagnostics(activities, unplaceable),
+    ];
+    if (staticDiagnostics.length > 0) return Ok({ status: "infeasible", diagnostics: staticDiagnostics });
+
+    const solverResult = await this.optimizer.solve(
+      { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS },
+      { timeLimitMs: data.solverTimeLimitMs ?? TIMETABLE_SOLVER_TIME_LIMIT_MS },
+    );
+    if (solverResult.status === "infeasible") return Ok({ status: "infeasible", diagnostics: buildFallbackDiagnostic() });
+    if (solverResult.status === "error") {
+      this.logger.error("Faculty timetable solver returned an error", { cause: solverResult.cause, diagnostics: solverResult.diagnostics });
+      return Ok({ status: "infeasible", diagnostics: solverResult.diagnostics });
+    }
+
+    const validationFailures = validateSolverResult(activities, candidates, solverResult.assignments, groupHierarchy, slots, solverResult.unscheduled);
+    if (validationFailures.length > 0) {
+      this.logger.error("Faculty timetable solver result failed independent validation", { validationFailures });
+      return Ok({
+        status: "infeasible",
+        diagnostics: validationFailures.map((failure) => ({ code: failure.code, message: failure.message, entityIds: [], suggestions: [] })),
+      });
+    }
+
+    const activityByOccurrence = new Map(activities.map((activity) => [activity.occurrenceId, activity]));
+    const slotById = new Map(slots.map((slot) => [slot.id, slot]));
+    const entriesByPlan: Omit<TimetableEntryInput, "versionId">[][] = data.plans.map(() => []);
+    for (const assignment of solverResult.assignments) {
+      const activity = activityByOccurrence.get(assignment.occurrenceId);
+      const slot = slotById.get(assignment.slotId);
+      const planIndex = planIndexByOccurrence.get(assignment.occurrenceId);
+      if (!activity || !slot || planIndex == null) continue;
+      entriesByPlan[planIndex].push({
+        subjectId: activity.subjectId,
+        roomId: assignment.roomId,
+        dayOfWeek: slot.dayOfWeek,
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        sessionType: activity.sessionType,
+        groupLabel: activity.groupLabel,
+        parityWeek: "all",
+        instructorIds: activity.instructorIds,
+        studentGroupId: activity.studentGroupId,
+        occurrenceKey: activity.occurrenceId,
+      });
+    }
+
+    const versionsResult = await this.repo.createVersionBatch(data.plans.map((plan, planIndex) => ({
+      version: {
+        facultyId,
+        studyProgramId: plan.studyProgramId,
+        semester: plan.semester,
+        academicYear: data.academicYear,
+        label: plan.label ?? "",
+        status: "draft",
+        createdByUserId: userId,
+        generatedAt: new Date(),
+      },
+      entries: entriesByPlan[planIndex],
+    })));
+    if (!versionsResult.ok) return versionsResult;
+
+    const unscheduled = solverResult.unscheduled.flatMap((occurrenceKey) => {
+      const activity = activityByOccurrence.get(occurrenceKey);
+      const planIndex = planIndexByOccurrence.get(occurrenceKey);
+      return activity && planIndex != null ? [{
+        planIndex,
+        occurrenceKey,
+        subjectId: activity.subjectId,
+        sessionType: activity.sessionType,
+        groupLabel: activity.groupLabel,
+      }] : [];
+    });
+    return Ok({ status: "generated", versions: versionsResult.value, unscheduled });
   }
 
   async publishVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>> {

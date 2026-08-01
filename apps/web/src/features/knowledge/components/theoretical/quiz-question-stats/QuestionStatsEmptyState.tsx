@@ -5,7 +5,6 @@ import { BarChart } from "@tapizlabs/ui";
 export function QuestionStatsEmptyState() {
   const { t } = useTranslation("knowledge");
 
-  return <EmptyState icon={<BarChart size={22} />} message={t("quiz.qstats.empty")} />;
+  return <EmptyState glyph="knowledge" icon={<BarChart size={22} />} message={t("quiz.qstats.empty")} />;
 }
-
 

@@ -136,7 +136,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         </div>
 
         {activity.attachments.length === 0 ? (
-          <TableEmptyState size="compact" message={t("practical.noAttachments")} />
+          <TableEmptyState size="compact" glyph="materials" message={t("practical.noAttachments")} />
         ) : (
           <div className="space-y-1">
             {activity.attachments.map((attachment) => (
@@ -207,7 +207,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         {subsLoading ? (
           <PageLoadingState />
         ) : submissions.length === 0 ? (
-          <TableEmptyState size="compact" message={t("practical.noSubmissions")} />
+          <TableEmptyState size="compact" glyph="people" message={t("practical.noSubmissions")} />
         ) : (
           <div className="space-y-2">
             <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />
@@ -245,4 +245,3 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
     </div>
   );
 }
-

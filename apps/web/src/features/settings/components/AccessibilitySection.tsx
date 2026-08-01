@@ -55,7 +55,7 @@ export function AccessibilitySection() {
         title={t("accessibility.readingTitle")}
         description={t("accessibility.fontDesc")}
       >
-        <div className="overflow-hidden rounded-xl border border-border-hi bg-ink-000/45">
+        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/42 shadow-sm">
           <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
               <Type size={17} />

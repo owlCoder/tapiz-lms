@@ -8,6 +8,7 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
 import { useState, lazy, Suspense } from "react";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 const QrLoginPanel = lazy(() => import("./QrLoginPanel"));
 
@@ -15,14 +16,7 @@ const QrLoginPanel = lazy(() => import("./QrLoginPanel"));
 // slot) so the lazy-load fallback and the panel's own "loading" state look
 // identical - the chunk load and QR generation cause no layout shift.
 function QrPanelPlaceholder() {
-  return (
-    <div className="login-tabpanel flex flex-col items-center gap-4 py-2" aria-hidden>
-      <div className="h-5 w-56 max-w-full rounded bg-ink-100 animate-pulse" />
-      <div className="p-3 bg-white rounded-2xl shadow border border-gray-100">
-        <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />
-      </div>
-    </div>
-  );
+  return <PageLoadingState size="compact" />;
 }
 
 type LoginTab = "password" | "qr";
@@ -207,4 +201,3 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
     </>
   );
 }
-

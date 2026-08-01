@@ -17,6 +17,7 @@ import { SuccessCode, DevHintBySuccessCode } from "../../../shared/successCode";
 import { recordSignIn } from "./recordSignIn";
 import type { UserRole } from "../../../Domain/types";
 import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
+import { setTokenResponseNoStore } from "./tokenResponseHeaders";
 
 export function createWebauthnRouter(
   webauthnService: IWebauthnService,
@@ -72,6 +73,7 @@ export function createWebauthnRouter(
       const result = await webauthnService.finishAuthentication(body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       await recordSignIn(c, loginAnomalyService, result.value, "passkey");
+      setTokenResponseNoStore(c);
       return respond(c, webauthnLoginFinishContract, 200, assertLoginResultShape(result.value));
     },
 

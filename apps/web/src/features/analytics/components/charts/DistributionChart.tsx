@@ -4,7 +4,7 @@ import "../../../../lib/chartSetup";
 import { pct } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "@tapizlabs/ui";
+import { BarChart, EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
@@ -13,12 +13,15 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
 
   if (rows.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-          <BarChart size={28} className="text-txt-2" />
-        </div>
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.distribution.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="people"
+        icon={<BarChart size={24} />}
+        size="compact"
+        surface={false}
+        className="h-full min-h-32"
+        message={t("charts.distribution.noData")}
+        description={t("charts.distribution.noDataDescription")}
+      />
     );
   }
 
@@ -60,4 +63,3 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
     />
   );
 }
-

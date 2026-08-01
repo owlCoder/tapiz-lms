@@ -25,7 +25,7 @@ import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import type { Attendance } from "../../../shared/models/Attendance";
 import { CheckSquare, Pdf, Printer, Trash, Calendar, Table } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
-import { SkeletonTable } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { SegmentedTabs } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 50;
@@ -224,7 +224,7 @@ export default function AttendancesPage() {
         <PageHeader
           icon={<CheckSquare size={18} />}
           title={t("page.title")}
-          subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
+          subtitle={subjectsLoading || isLoading ? "" : t("page.subtitle", { count: totalItems })}
           aside={subjectsLoading
             ? null
             : subjects.length > 0
@@ -233,7 +233,7 @@ export default function AttendancesPage() {
         />
 
         {!subjectsLoading && subjects.length === 0 ? (
-          <EmptyState message={t("page.selectSubject")} />
+          <EmptyState glyph="attendance" icon={<Calendar size={22} />} message={t("page.selectSubject")} />
         ) : null}
 
         {resolvedId && (
@@ -248,7 +248,7 @@ export default function AttendancesPage() {
         )}
 
         {/* Session attendance panel */}
-        {activeTab === "panel" && resolvedId && !isLoading && (
+        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
             attendances={attendances}
@@ -261,10 +261,12 @@ export default function AttendancesPage() {
 
         {/* Table section */}
         {activeTab === "table" && (
-          isLoading ? (
-            <SkeletonTable rows={8} cols={5} />
+          subjectsLoading || isLoading ? (
+            <PageLoadingState />
+          ) : subjects.length === 0 ? (
+            null
           ) : !resolvedId ? (
-            <EmptyState message={t("page.selectSubject")} />
+            <EmptyState glyph="attendance" icon={<Calendar size={22} />} message={t("page.selectSubject")} />
           ) : (
             <>
               {/* Filters + PDF button above table */}
@@ -326,7 +328,7 @@ export default function AttendancesPage() {
               </div>
 
               {filtered.length === 0 ? (
-                <EmptyState message={t("page.empty")} />
+                <EmptyState glyph="attendance" icon={<CheckSquare size={22} />} message={t("page.empty")} />
               ) : (
                 <div key={serverPage} className="animate-fade-in-up">
                   <AttendanceTable

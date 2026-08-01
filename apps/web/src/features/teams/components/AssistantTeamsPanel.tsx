@@ -88,7 +88,7 @@ export function AssistantTeamsPanel({ subjectId, createOpen, onCreateOpenChange 
 
       {!isLoading && teams.length === 0 && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.Users size={22} />} message={t("teams.empty")} />
+          <EmptyState glyph="people" icon={<Icon.Users size={22} />} message={t("teams.empty")} />
         </Surface>
       )}
 

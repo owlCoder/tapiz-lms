@@ -126,7 +126,7 @@ export function ReportsTab() {
 
   if (!loaded && !loading) {
     return (
-      <EmptyState
+      <EmptyState glyph="documents"
         icon={<FileText size={24} />}
         title={t("reports.hint")}
         description={t("reports.hintSub")}
@@ -202,7 +202,7 @@ export function ReportsTab() {
       {error && <FormError message={t("reportsLoadError")} />}
 
       {filteredReports.length === 0 ? (
-        <EmptyState
+        <EmptyState glyph="search"
           size="compact"
           icon={<FileText size={22} />}
           message={sessionTypeFilter
@@ -243,4 +243,3 @@ export function ReportsTab() {
     </div>
   );
 }
-

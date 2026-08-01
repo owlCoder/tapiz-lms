@@ -94,7 +94,7 @@ export default function PublicFormResultsPage() {
                 <ResponsesTable responses={responses} questions={questions} onViewDetails={setDetailIdx} />
                 <ResponsesStats responses={responses} questionsCount={questions.length} />
               </>
-            : <EmptyState icon={<Table size={22} />} message={t("publicResults.noResponses")} />
+            : <EmptyState glyph="forms" icon={<Table size={22} />} message={t("publicResults.noResponses")} />
         )}
 
         {activeTab === "statistika" && (
@@ -114,5 +114,4 @@ export default function PublicFormResultsPage() {
     </PublicPageShell>
   );
 }
-
 

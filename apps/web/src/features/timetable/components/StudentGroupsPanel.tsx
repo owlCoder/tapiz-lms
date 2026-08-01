@@ -14,6 +14,8 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { ActionMenu, Button, ConfirmDialog, DataTable, FormError, Plus, Select, SidePanel, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 export function StudentGroupsPanel() {
   const { t } = useTranslation("timetable");
@@ -51,13 +53,14 @@ export function StudentGroupsPanel() {
           {t("groups.create")}
         </Button>
       </div>
-      <DataTable<StudentGroupDto>
+      {isLoading ? (
+        <PageLoadingState />
+      ) : (
+        <DataTable<StudentGroupDto>
         data={groups}
         columns={columns}
         rowKey={(g) => String(g.id)}
-        isLoading={isLoading}
-        loadingRows={3}
-        emptyState={t("groups.empty")}
+        emptyState={<TableEmptyState surface={false} size="compact" glyph="people" message={t("groups.empty")} />}
         rowActions={(g) => (
           <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
             <ActionMenu
@@ -73,7 +76,8 @@ export function StudentGroupsPanel() {
             />
           </div>
         )}
-      />
+        />
+      )}
 
       <StudentGroupForm
         target={formTarget}

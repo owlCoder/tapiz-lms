@@ -284,7 +284,7 @@ export default function ScanStudentsPage() {
 
               <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
                 {feed.length === 0 ? (
-                  <TableEmptyState size="compact" message={t("scanStudents.page.feedEmpty")} />
+                  <TableEmptyState size="compact" glyph="attendance" message={t("scanStudents.page.feedEmpty")} />
                 ) : (
                   <ul className="space-y-2">
                     {feed.map((entry) => (

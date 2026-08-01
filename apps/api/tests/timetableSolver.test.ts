@@ -9,6 +9,7 @@ import { runStaticDiagnostics } from "../src/Application/services/timetable/solv
 import { validateSolverResult } from "../src/Application/services/timetable/solver/validateResult";
 import { DEFAULT_OBJECTIVE_WEIGHTS, type SolverActivity, type SolverSlot } from "../src/Application/services/timetable/solver/TimetableOptimizer";
 import { expandWorkloadToRequirements } from "../src/Application/services/timetable/solver/workloadExpansion";
+import { generateFacultyScheduleBodySchema } from "../src/Presentation/schemas/timetableSchemas";
 import type { RoomDto } from "../src/Domain/dto/resourceBooking/ResourceBookingDto";
 import { Ok } from "../src/shared/Result";
 
@@ -53,6 +54,237 @@ test("small-feasible: two lecture activities on one shared instructor place into
 
   const failures = validateSolverResult(activities, candidates, result.assignments, new Map());
   assert.deepEqual(failures, []);
+});
+
+test("room affinity: primary rooms are cheaper while compatible overflow remains available", () => {
+  const slots = defaultSlots();
+  const activities: SolverActivity[] = [
+    makeActivity({
+      occurrenceId: "AFFINITY",
+      subjectId: 1,
+      sessionType: "exercise_auditory",
+      groupLabel: "1",
+      instructorIds: [100],
+      preferredRoomIds: [2],
+    }),
+  ];
+  // Room 1 is tighter by capacity and would normally be the first candidate. Affinity must keep
+  // room 2 primary without turning room 1 into a hard exclusion.
+  const rooms = [makeRoom(1, "classroom", 20), makeRoom(2, "classroom", 40)];
+  const { candidates } = generateCandidates({
+    slots,
+    activities,
+    rooms,
+    teacherAvailability: [],
+    roomAvailability: [],
+    weights: DEFAULT_OBJECTIVE_WEIGHTS,
+    maxRoomsPerActivity: 2,
+  });
+
+  const mondayMorning = slots.find((slot) => slot.dayOfWeek === 1 && slot.startTime === "08:15")!;
+  const primary = candidates.find((candidate) => candidate.slotId === mondayMorning.id && candidate.roomId === 2);
+  const overflow = candidates.find((candidate) => candidate.slotId === mondayMorning.id && candidate.roomId === 1);
+  assert.ok(primary, "the preferred room must survive room-candidate pruning");
+  assert.ok(overflow, "a compatible non-primary room must remain as overflow capacity");
+  assert.equal(primary.penalty, 0);
+  assert.equal(overflow.penalty, DEFAULT_OBJECTIVE_WEIGHTS.roomOverflow);
+});
+
+test("room affinity: no declared affinity preserves capacity-first room selection and zero penalty", () => {
+  const slots = defaultSlots();
+  const rooms = [makeRoom(1, "classroom", 20), makeRoom(2, "classroom", 40)];
+  const activities = [makeActivity({
+    occurrenceId: "NEUTRAL", subjectId: 1, sessionType: "exercise_auditory", groupLabel: "1", instructorIds: [100],
+  })];
+  const { candidates } = generateCandidates({
+    slots,
+    activities,
+    rooms,
+    teacherAvailability: [],
+    roomAvailability: [],
+    weights: DEFAULT_OBJECTIVE_WEIGHTS,
+    maxRoomsPerActivity: 1,
+  });
+
+  assert.ok(candidates.length > 0);
+  assert.ok(candidates.every((candidate) => candidate.roomId === 1));
+  const mondayMorning = slots.find((slot) => slot.dayOfWeek === 1 && slot.startTime === "08:15")!;
+  assert.ok(candidates
+    .filter((candidate) => candidate.slotId === mondayMorning.id)
+    .every((candidate) => candidate.penalty === 0));
+});
+
+test("faculty batch shape: PR, RA and SIIT winter years share one conflict-free solve", async () => {
+  // Representative faculty pass: four winter cohorts (semesters 1/3/5/7) for each of three large
+  // computing programs. Occurrence and group ids are globally unique, while instructors and rooms
+  // intentionally cross program boundaries. This is the exact solver shape a future batch API must
+  // submit in one call; solving three independent versions could not enforce these shared-resource
+  // constraints.
+  const programs = [
+    { key: "PR", preferredRoomIds: [1, 4] },
+    { key: "RA", preferredRoomIds: [2, 5] },
+    { key: "SIIT", preferredRoomIds: [3, 6] },
+  ];
+  const winterSemesters = [1, 3, 5, 7];
+  const activities: SolverActivity[] = [];
+  let subjectId = 1;
+  let groupId = 100;
+  for (const [programIndex, program] of programs.entries()) {
+    for (const semester of winterSemesters) {
+      const cohortId = groupId++;
+      // Instructor 900 teaches one lecture on every program, exercising the cross-program hard
+      // conflict. Exercises have program/year staff but compete for the same faculty labs.
+      activities.push(makeActivity({
+        occurrenceId: `${program.key}-S${semester}-L`,
+        subjectId: subjectId++,
+        sessionType: "lecture",
+        groupLabel: "SVI",
+        instructorIds: [900],
+        requiredCapacity: 120,
+        studentGroupId: cohortId,
+        groupHierarchyIds: [cohortId],
+        ancestorGroupIds: [cohortId],
+        preferredRoomIds: program.preferredRoomIds,
+      }));
+      activities.push(makeActivity({
+        occurrenceId: `${program.key}-S${semester}-V`,
+        subjectId: subjectId++,
+        sessionType: "exercise_computer",
+        groupLabel: "1",
+        instructorIds: [1000 + programIndex * 10 + semester],
+        requiredCapacity: 16,
+        studentGroupId: cohortId,
+        groupHierarchyIds: [cohortId],
+        ancestorGroupIds: [cohortId],
+        preferredRoomIds: program.preferredRoomIds,
+      }));
+    }
+  }
+
+  const rooms = [
+    makeRoom(1, "lecture_hall", 200), makeRoom(2, "lecture_hall", 200), makeRoom(3, "lecture_hall", 200),
+    makeRoom(4, "lab", 20), makeRoom(5, "lab", 20), makeRoom(6, "lab", 20),
+  ];
+  const slots = defaultSlots();
+  const { candidates, unplaceable } = generateCandidates({
+    slots, activities, rooms, teacherAvailability: [], roomAvailability: [], weights: DEFAULT_OBJECTIVE_WEIGHTS,
+  });
+  assert.deepEqual(unplaceable, []);
+
+  const result = await new HighsTimetableOptimizer().solve(
+    { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS },
+    { timeLimitMs: 20000 },
+  );
+  assert.ok(result.status === "optimal" || result.status === "timelimit", `unexpected ${result.status}`);
+  if (result.status !== "optimal" && result.status !== "timelimit") return;
+  assert.deepEqual(result.unscheduled, [], "all 24 representative sessions should fit");
+  assert.equal(result.assignments.length, activities.length);
+  assert.deepEqual(
+    validateSolverResult(activities, candidates, result.assignments, new Map(), slots),
+    [],
+    "one faculty solve must have no room, instructor or cohort overlap across programs",
+  );
+});
+
+test("timetableGenerateFacultySchedule: PR, RA and SIIT persist as one atomic, partitioned batch", async () => {
+  const capturedBatches: unknown[][] = [];
+  const repo = {
+    findTeacherAvailabilityForAssistants: async () => Ok([]),
+    findRoomAvailabilityForRooms: async () => Ok([]),
+    findGroupRelationsMany: async () => Ok(new Map()),
+    findStudentGroupsByFaculty: async () => Ok([]),
+    createVersionBatch: async (items: Array<{ version: { studyProgramId: number; semester: number }; entries: Array<{ occurrenceKey?: string }> }>) => {
+      capturedBatches.push(items);
+      return Ok(items.map((item, index) => ({
+        id: index + 1,
+        facultyId: 1,
+        studyProgramId: item.version.studyProgramId,
+        semester: item.version.semester,
+        academicYear: "2026/2027",
+        status: "draft",
+        label: "",
+        generatedAt: new Date(),
+        publishedAt: null,
+        createdByUserId: 77,
+        createdAt: new Date(),
+      })) as never);
+    },
+  };
+  const roomRepo = {
+    findRoomsByFaculty: async () => Ok([
+      makeRoom(1, "lecture_hall", 200),
+      makeRoom(2, "lecture_hall", 200),
+      makeRoom(3, "lecture_hall", 200),
+    ]),
+  };
+  const assistantRepo = {
+    findById: async () => Ok({ id: 900, facultyId: 1 } as never),
+    findByFaculty: async () => Ok([{ id: 900, facultyId: 1 }] as never),
+  };
+  const subjectRepo = {
+    findById: async (id: number) => Ok({ id, weeklyHours: { lecture: 2 } } as never),
+    findByFaculty: async () => Ok([1, 2, 3].map((id) => ({ id, weeklyHours: { lecture: 2 } })) as never),
+  };
+  const studyProgramRepo = {
+    findById: async (id: number) => Ok({ id, facultyId: 1, isActive: true } as never),
+  };
+  const noopLogger = { info() {}, warn() {}, error() {}, debug() {} };
+  const { TimetableService } = await import("../src/Application/services/timetable/TimetableService");
+  const service = new TimetableService(
+    repo as never,
+    roomRepo as never,
+    assistantRepo as never,
+    subjectRepo as never,
+    studyProgramRepo as never,
+    {} as never,
+    new HighsTimetableOptimizer(),
+    noopLogger as never,
+  );
+
+  const result = await service.generateFacultySchedule(1, 77, {
+    academicYear: "2026/2027",
+    plans: ["PR", "RA", "SIIT"].map((label, index) => ({
+      studyProgramId: index + 1,
+      semester: 1,
+      label,
+      preferredRoomIds: [index + 1],
+      requirements: [{
+        subjectId: index + 1,
+        sessionType: "lecture" as const,
+        groupCount: 1,
+        instructorIds: [900],
+        expectedStudents: 100,
+      }],
+    })),
+    solverTimeLimitMs: 10000,
+  });
+
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.value.status, "generated");
+  if (result.value.status !== "generated") return;
+  assert.equal(result.value.versions.length, 3);
+  assert.equal(capturedBatches.length, 1, "all versions must cross the repository transaction boundary together");
+  const batch = capturedBatches[0] as Array<{ entries: Array<{ occurrenceKey: string; dayOfWeek: number; startTime: string }> }>;
+  assert.deepEqual(batch.map((item) => item.entries.length), [1, 1, 1]);
+  assert.deepEqual(batch.map((item) => item.entries[0].occurrenceKey.split(":")[0]), ["p0", "p1", "p2"]);
+  assert.equal(new Set(batch.map((item) => `${item.entries[0].dayOfWeek}:${item.entries[0].startTime}`)).size, 3, "shared instructor must not overlap across plans");
+});
+
+test("generateFacultySchedule schema excludes v1 lock inheritance and duplicate plans", () => {
+  const plan = {
+    studyProgramId: 1,
+    semester: 1,
+    requirements: [{ subjectId: 1, sessionType: "lecture", groupCount: 1, instructorIds: [1] }],
+  };
+  assert.equal(generateFacultyScheduleBodySchema.safeParse({
+    academicYear: "2026/2027",
+    plans: [{ ...plan, basedOnVersionId: 10 }, { ...plan, studyProgramId: 2 }],
+  }).success, false, "batch plans must reject basedOnVersionId until cross-version locks are defined");
+  assert.equal(generateFacultyScheduleBodySchema.safeParse({
+    academicYear: "2026/2027",
+    plans: [plan, plan],
+  }).success, false, "a program/semester tuple must appear only once in a faculty batch");
 });
 
 test("small-feasible: locked entry keeps its fixed slot/room across a solve", async () => {
@@ -937,6 +1169,19 @@ test("expandWorkloadToRequirements: a merged session names one instructor per gr
     assert.deepEqual(session.teachingInstructorIds, [session.instructorIds[0]], "only the first teaches");
     assert.equal(new Set(session.instructorIds).size, 2, "the same person is never counted twice");
   }
+});
+
+test("expandWorkloadToRequirements: room affinity reaches every generated occurrence", () => {
+  const requirements = expandWorkloadToRequirements({
+    subjectId: 24,
+    weeklyHours: { lecture: 2, exercise_computer: 2 },
+    studentCount: 32,
+    instructorIds: [41, 42],
+    preferredRoomIds: [7, 8],
+  });
+
+  assert.ok(requirements.length > 1);
+  assert.ok(requirements.every((requirement) => requirement.preferredRoomIds?.join(",") === "7,8"));
 });
 
 test("expandWorkloadToRequirements: staffing rotates so one instructor is not named first every time", () => {

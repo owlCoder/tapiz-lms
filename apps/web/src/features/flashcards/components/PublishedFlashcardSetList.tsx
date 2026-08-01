@@ -61,6 +61,7 @@ export function PublishedFlashcardSetList({ subjectId }: PublishedFlashcardSetLi
   if (sets.length === 0) {
     return (
       <TableEmptyState
+        glyph="layers"
         message={t("published.emptyTitle")}
         description={t("published.emptyDescription")}
       />

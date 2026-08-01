@@ -3,7 +3,7 @@ import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimaryColor } from "../../../../utils/comparisonHelpers";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart as BarChartIcon } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 const AMBER = "var(--color-signal-400)";
@@ -23,12 +23,13 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
 
   if (!hasData) {
     return (
-      <div className="flex flex-col items-center justify-center text-center py-12">
-        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
-        <BarChartIcon size={20} />
-        </span>
-        <p className="text-xs text-txt-3 mt-0.5">{t("charts.distCompare.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="attendance"
+        size="compact"
+        surface={false}
+        className="min-h-36"
+        message={t("charts.distCompare.noData")}
+      />
     );
   }
 
@@ -79,4 +80,3 @@ export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompare
     />
   );
 }
-

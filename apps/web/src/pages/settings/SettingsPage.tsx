@@ -72,6 +72,7 @@ export default function SettingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabListRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const indicatorFrame = useRef<number | null>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
   const requestedSection = searchParams.get("section");
   const activeId = isSettingsSection(requestedSection) ? requestedSection : "account";
@@ -160,10 +161,15 @@ export default function SettingsPage() {
     if (!list || !tab || activeIndex < 0) return;
 
     const updateIndicator = () => {
-      setIndicator({
-        left: tab.offsetLeft,
-        width: tab.offsetWidth,
-        visible: true,
+      if (indicatorFrame.current !== null) cancelAnimationFrame(indicatorFrame.current);
+      indicatorFrame.current = requestAnimationFrame(() => {
+        const next = { left: tab.offsetLeft, width: tab.offsetWidth, visible: true };
+        setIndicator((current) => (
+          current.left === next.left && current.width === next.width && current.visible
+            ? current
+            : next
+        ));
+        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
       });
     };
 
@@ -171,7 +177,10 @@ export default function SettingsPage() {
     const observer = new ResizeObserver(updateIndicator);
     observer.observe(list);
     observer.observe(tab);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (indicatorFrame.current !== null) cancelAnimationFrame(indicatorFrame.current);
+    };
   }, [activeIndex, sections.length]);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -189,10 +198,10 @@ export default function SettingsPage() {
   if (!active) return null;
 
   return (
-    <div className="pb-16">
-      <header className="flex min-h-20 items-center border-b border-border/70">
+    <div className="settings-page-shell pb-16">
+      <header className="flex min-h-20 items-center border-b border-border/45">
         <div className="flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center text-primary-300">
+          <span className="settings-heading-icon grid size-10 shrink-0 place-items-center rounded-xl border border-primary-300/15 bg-primary-300/7 text-primary-300 shadow-sm">
             <Gear size={19} />
           </span>
           <h1 className="font-display text-xl font-bold tracking-tight text-txt-1 sm:text-2xl">
@@ -201,7 +210,7 @@ export default function SettingsPage() {
         </div>
       </header>
 
-      <div className="py-5 sm:py-7">
+      <div className="py-6 sm:py-8">
         <h2 className="font-display text-lg font-bold text-txt-1 sm:text-xl">
           {active.label}
         </h2>
@@ -210,7 +219,7 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      <div className="sticky top-14 z-20 -mx-4 border-b border-border/70 bg-ink-100/95 px-4 py-3 backdrop-blur-lg sm:top-0 sm:mx-0 sm:border-b-0 sm:bg-ink-100/95 sm:px-0">
+      <div className="sticky top-14 z-20 -mx-4 border-b border-border/45 bg-ink-100/92 px-4 py-3 backdrop-blur-xl sm:top-0 sm:mx-0 sm:border-b-0 sm:bg-ink-100/88 sm:px-0">
         <div className="sm:hidden">
           <SettingsMobileNav
             activeId={active.id}
@@ -224,11 +233,11 @@ export default function SettingsPage() {
           ref={tabListRef}
           role="tablist"
           aria-label={t("sidebar.settings")}
-          className="relative hidden gap-1 overflow-x-auto rounded-2xl border border-border/70 bg-ink-200/45 p-1 sm:flex"
+          className="settings-page-tabs relative hidden gap-1 overflow-x-auto rounded-2xl border border-border/45 bg-ink-200/38 p-1.5 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-txt-1)_2.5%,transparent)] sm:flex"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-1 left-0 rounded-xl border border-border-hi bg-ink-000 shadow-sm transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="settings-tab-indicator pointer-events-none absolute bottom-1.5 left-0 h-0.5 rounded-full bg-primary-300 transition-[transform,width,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{
               width: indicator.width,
               opacity: indicator.visible ? 1 : 0,
@@ -249,13 +258,13 @@ export default function SettingsPage() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => openSection(section.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`group relative z-10 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold outline-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-primary-300/55 ${
+                className={`group relative z-10 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-sm font-semibold outline-none transition-[color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-primary-300/55 active:scale-[0.98] ${
                   selected
                     ? "text-txt-1"
                     : "text-txt-3 hover:text-txt-1"
                 }`}
               >
-                <span className={selected ? "text-primary-300" : "text-txt-4 group-hover:text-txt-2"}>
+                <span className={`grid size-6 place-items-center transition-[color,transform] duration-250 motion-reduce:transition-none ${selected ? "text-primary-300" : "text-txt-4 group-hover:-translate-y-px group-hover:text-txt-2"}`}>
                   {section.icon}
                 </span>
                 {section.label}
@@ -271,9 +280,9 @@ export default function SettingsPage() {
         role="tabpanel"
         aria-labelledby={`settings-tab-${active.id}`}
         tabIndex={-1}
-        className="outline-none animate-fade-in motion-reduce:animate-none"
+        className="settings-panel-enter outline-none motion-reduce:animate-none"
       >
-        <div className="py-7 sm:py-9">{active.content}</div>
+        <div className="py-8 sm:py-10">{active.content}</div>
       </main>
     </div>
   );

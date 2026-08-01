@@ -158,7 +158,7 @@ export default function AdminFacultyManagersPage() {
               <tbody>
                 {isLoading ? <ManagerSkeletonRows /> : filtered.length === 0 ? (
                   <tr><td colSpan={5} className="px-3 py-6">
-                    <TableEmptyState size="compact" message={t("facultyManagers.empty")} />
+                    <TableEmptyState size="compact" glyph="people" message={t("facultyManagers.empty")} />
                   </td></tr>
                 ) : filtered.map((m) => (
                   <ManagerTableRow
@@ -274,4 +274,3 @@ export default function AdminFacultyManagersPage() {
     </>
   );
 }
-

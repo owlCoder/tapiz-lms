@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EmptyStateGlyph } from "@tapizlabs/ui";
+import { EmptyStateGlyph, type EmptyStateGlyphName } from "@tapizlabs/ui";
 
 interface Props {
   /** Primary line. Named `message` for the existing call sites that pass only this. */
@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   /** Optional primary action, e.g. the same button the page header offers. */
   action?: ReactNode;
+  /** Domain glyph for intentional contexts; generic list/table states keep the neutral mark. */
+  glyph?: EmptyStateGlyphName;
   /**
    * `compact` suits a row inside an existing table; `default` gives the glyph
    * room to read as an illustration rather than a small icon.
@@ -39,6 +41,7 @@ export function TableEmptyState({
   message,
   description,
   action,
+  glyph = "empty",
   size = "default",
   surface = true,
   className,
@@ -58,7 +61,7 @@ export function TableEmptyState({
       {/* Bare glyph, no tile: the surface above already bounds this state, and a
           bordered square behind the mark read as a second nested one. */}
       <div className="mb-3 flex items-center justify-center text-primary-300">
-        <EmptyStateGlyph name="empty" size={isCompact ? 60 : 72} />
+        <EmptyStateGlyph name={glyph} size={isCompact ? 60 : 72} />
       </div>
       <p
         className={

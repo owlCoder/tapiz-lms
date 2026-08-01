@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { Session } from "../../../shared/models/Session";
-import { Calendar, Info } from "@tapizlabs/ui";
+import { Calendar } from "@tapizlabs/ui";
 import { AssistantSubjectPicker } from "../../../shared/components/shared/AssistantSubjectPicker";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { usePlan } from "../../../features/plan";
@@ -22,7 +22,7 @@ import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
-import { SkeletonTable } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SESSIONS_PER_PAGE = 10;
@@ -148,11 +148,11 @@ export default function SessionsPage() {
         />
 
         {isLoading ? (
-          <SkeletonTable rows={5} cols={4} />
+          <PageLoadingState />
         ) : !resolvedId ? (
-          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.selectSubject")} />
+          <EmptyState glyph="schedule" icon={<Calendar size={24} />} message={t("sessions.page.selectSubject")} />
         ) : sessions.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.empty")} />
+          <EmptyState glyph="schedule" icon={<Calendar size={24} />} message={t("sessions.page.empty")} />
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -185,7 +185,7 @@ export default function SessionsPage() {
             </div>
 
             {filteredSessions.length === 0 ? (
-              <EmptyState icon={<Info size={24} className="text-primary-300" />}
+              <EmptyState glyph="search" icon={<Calendar size={24} />}
                 message={t("sessions.page.emptyType", { type: effectiveFilter })}
               />
             ) : (

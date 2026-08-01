@@ -1,7 +1,8 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, EmptyState, InfoBanner, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
+import { Button, EmptyState, InfoBanner, Surface } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -33,7 +34,7 @@ export default function SlidesPage() {
     <PlanGate feature="decks">
       <div className="flex h-full min-h-0 w-full flex-col gap-5 px-2 py-6">
         {isLoading ? (
-          <SkeletonPageHeader />
+          <PageLoadingState />
         ) : (
           <PageHeader
             icon={<Icon.Presentation size={19} />}
@@ -54,7 +55,7 @@ export default function SlidesPage() {
 
         {!isLoading && !hasSubjects ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState icon={<Icon.Presentation size={24} />} message={t("page.noSubjects")} />
+            <EmptyState glyph="media" icon={<Icon.Presentation size={24} />} message={t("page.noSubjects")} />
           </Surface>
         ) : null}
 

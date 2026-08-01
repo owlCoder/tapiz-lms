@@ -19,6 +19,7 @@ import {
   deleteStudentGroupContract,
   deleteTeacherAvailabilityContract,
   deleteVersionContract,
+  generateFacultyScheduleContract,
   generateVersionContract,
   getVersionHistoryContract,
   getVersionPdfContract,
@@ -61,6 +62,14 @@ export function createTimetableRouter(service: ITimetableService, pdfClient: Tim
       const result = await service.generateVersion(user.facultyId, user.sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, generateVersionContract, 200, result.value);
+    },
+
+    timetableGenerateFacultySchedule: async (c, { body }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.generateFacultySchedule(user.facultyId, user.sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, generateFacultyScheduleContract, 200, result.value);
     },
 
     timetablePublishVersion: async (c, { params }) => {

@@ -36,6 +36,10 @@ import type { TimetableCreateStudentGroupRequest } from '../model';
 // @ts-ignore
 import type { TimetableCreateTeacherAvailabilityRequest } from '../model';
 // @ts-ignore
+import type { TimetableGenerateFacultySchedule200Response } from '../model';
+// @ts-ignore
+import type { TimetableGenerateFacultyScheduleRequest } from '../model';
+// @ts-ignore
 import type { TimetableGenerateVersion200Response } from '../model';
 // @ts-ignore
 import type { TimetableGenerateVersionRequest } from '../model';
@@ -519,6 +523,44 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {TimetableGenerateFacultyScheduleRequest} timetableGenerateFacultyScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableGenerateFacultySchedule: async (timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'timetableGenerateFacultyScheduleRequest' is not null or undefined
+            assertParamExists('timetableGenerateFacultySchedule', 'timetableGenerateFacultyScheduleRequest', timetableGenerateFacultyScheduleRequest)
+            const localVarPath = `/timetable/faculty-schedules/generate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetableGenerateFacultyScheduleRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1438,6 +1480,18 @@ export const TimetableApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {TimetableGenerateFacultyScheduleRequest} timetableGenerateFacultyScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableGenerateFacultySchedule200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableGenerateFacultySchedule']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {TimetableGenerateVersionRequest} timetableGenerateVersionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1796,6 +1850,15 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {TimetableGenerateFacultyScheduleRequest} timetableGenerateFacultyScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGenerateFacultySchedule200Response> {
+            return localVarFp.timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {TimetableGenerateVersionRequest} timetableGenerateVersionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2081,6 +2144,14 @@ export interface TimetableApiInterface {
 
     /**
      * 
+     * @param {TimetableGenerateFacultyScheduleRequest} timetableGenerateFacultyScheduleRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGenerateFacultySchedule200Response>;
+
+    /**
+     * 
      * @param {TimetableGenerateVersionRequest} timetableGenerateVersionRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2363,6 +2434,16 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
      */
     public timetableDeleteVersion(versionId: number, options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableDeleteVersion(versionId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {TimetableGenerateFacultyScheduleRequest} timetableGenerateFacultyScheduleRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest: TimetableGenerateFacultyScheduleRequest, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableGenerateFacultySchedule(timetableGenerateFacultyScheduleRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

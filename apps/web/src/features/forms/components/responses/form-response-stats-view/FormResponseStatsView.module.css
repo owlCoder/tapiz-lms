@@ -35,11 +35,6 @@
   flex-shrink: 0;
 }
 
-.noData {
-  font-size: 0.75rem;
-  color: var(--color-txt-4);
-}
-
 /* ── Bar chart ─────────────────────────────────────────── */
 .barList {
   display: flex;

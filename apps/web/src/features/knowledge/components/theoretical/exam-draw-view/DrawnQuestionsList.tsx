@@ -11,7 +11,7 @@ export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm">
       {drawn.length === 0 ? (
-        <TableEmptyState size="compact" message={t("examDraw.notEnough")} />
+        <TableEmptyState size="compact" glyph="knowledge" message={t("examDraw.notEnough")} />
       ) : (
         drawn.map((question, index) => (
           <div key={question.id} className="flex items-start gap-3 rounded-xl border border-border/50 bg-ink-300/35 p-4">

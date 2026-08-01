@@ -114,7 +114,7 @@ export default function QRPage() {
             <PageLoadingState />
           </Surface>
         ) : subjects.length === 0 ? (
-          <EmptyState size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
+          <EmptyState glyph="attendance" size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
         ) : (
           <div ref={setupCardRef} className="scroll-mt-24">
             <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
@@ -235,6 +235,7 @@ export default function QRPage() {
         {effectiveSubjectId && !loadingActive && sortedActiveQRs.length === 0 && (
           <ThemedSplitEmptyState
             icon={<QrCode size={24} />}
+            glyph="attendance"
             title={t("qr.page.noActiveQRs")}
             description={t("qr.page.noActiveQRsHint")}
             action={(

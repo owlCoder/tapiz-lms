@@ -5,9 +5,10 @@ import type { SolverDiagnostic, TimetableSessionType, UnscheduledSession } from 
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject, type StudyProgram } from "../../facultyManager";
 import { useGenerateTimetableVersion, useStudentGroups, useTimetableVersions } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { Button, FormError, InfoBanner, Select, SidePanel, Surface } from "@tapizlabs/ui";
+import { Button, Checkbox, FormError, InfoBanner, Select, SidePanel, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
+import { resourceBookingService, type RoomDto } from "@tapizlabs/sdk/resource-booking";
 
 interface RequirementRow {
   subjectId: number;
@@ -97,6 +98,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   const [semester, setSemester] = useState("1");
   const [academicYear, setAcademicYear] = useState("");
   const [label, setLabel] = useState("");
+  const [preferredRoomIds, setPreferredRoomIds] = useState<number[]>([]);
   const [workloads, setWorkloads] = useState<WorkloadRow[]>([]);
   const [requirements, setRequirements] = useState<RequirementRow[]>([]);
   const [showManual, setShowManual] = useState(false);
@@ -123,6 +125,10 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
     queryKey: ["facultyManager", "assistants"],
     queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+  });
+  const { data: rooms = [] } = useQuery<RoomDto[]>({
+    queryKey: ["resource-booking", "rooms"],
+    queryFn: () => resourceBookingService.listRooms().then((response) => response.data),
   });
 
   // Auto-populate workload rows from the selected program's subjects (one row per subject with a
@@ -237,6 +243,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         semester: Number(semester),
         academicYear: academicYear.trim(),
         label: label.trim(),
+        preferredRoomIds,
         requirements,
         // Every workload targets the selected cohort: its parent group for lectures, its children
         // for exercises. Left off entirely when no cohort is chosen, which keeps the previous
@@ -383,6 +390,37 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         <Field label={t("generate.labelLabel")}>
           <input type="text" value={label} onChange={(e) => setLabel(e.target.value)} className={iS} maxLength={200} placeholder={t("generate.labelPlaceholder")} />
         </Field>
+
+        {rooms.length > 0 && (
+          <Field label={t("generate.preferredRoomsLabel")}>
+            <div className="grid max-h-52 grid-cols-1 gap-2 overflow-y-auto rounded-xl border border-border/60 bg-ink-300/20 p-2 sm:grid-cols-2">
+              {rooms.filter((room) => room.isActive).map((room) => {
+                const checked = preferredRoomIds.includes(room.id);
+                return (
+                  <label
+                    key={room.id}
+                    className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors ${checked ? "border-primary-300/60 bg-primary-300/10" : "border-border/40 bg-surface/50 hover:border-border"}`}
+                  >
+                    <Checkbox
+                      checked={checked}
+                      onChange={() => setPreferredRoomIds((current) => checked
+                        ? current.filter((id) => id !== room.id)
+                        : [...current, room.id])}
+                      size="md"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate text-xs font-semibold text-txt-2">{room.name}</span>
+                      <span className="block text-2xs text-txt-4">
+                        {room.capacity != null ? t("generate.roomCapacity", { count: room.capacity }) : t("generate.roomCapacityUnknown")}
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            <p className="mt-1 text-xs text-txt-4">{t("generate.preferredRoomsHint")}</p>
+          </Field>
+        )}
 
         {parentGroups.length > 0 && (
           <Field label={t("generate.cohortLabel")}>

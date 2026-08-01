@@ -27,7 +27,7 @@ export function AttendanceByTypePanel({
   const { t } = useNamespace("dashboard");
 
   if (perTypeDataList.length === 0) {
-    return <EmptyState message={t("student.attendance.noSessions")} />;
+    return <EmptyState glyph="attendance" icon={<Check size={22} />} message={t("student.attendance.noSessions")} />;
   }
 
   return (

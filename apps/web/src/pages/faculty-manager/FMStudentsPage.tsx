@@ -164,6 +164,7 @@ export default function FMStudentsPage() {
                   <tr>
                     <td colSpan={5}>
                       <TableEmptyState
+                        glyph="people"
                         message={tab === "pending" ? t("fm.students.pending.empty") : t("students.empty")}
                         description={tab === "pending" ? t("fm.students.pending.emptyDesc") : t("students.emptyDesc")}
                       />
@@ -262,5 +263,4 @@ export default function FMStudentsPage() {
     </>
   );
 }
-
 

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { TimetableVersionDto } from "@tapizlabs/sdk/timetable";
-import { Badge, Button, StatusBadge, Surface } from "@tapizlabs/ui";
+import { Badge, Button, EmptyState, StatusBadge, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface TimetableVersionsListProps {
@@ -13,6 +13,7 @@ interface TimetableVersionsListProps {
   onDelete: (version: TimetableVersionDto) => void;
   onExportPdf: (version: TimetableVersionDto) => void;
   onExportRoomOccupancy: (version: TimetableVersionDto) => void;
+  studyProgramName?: (studyProgramId: number) => string;
 }
 
 const STATUS_VARIANT: Record<TimetableVersionDto["status"], "success" | "pending" | "default"> = {
@@ -21,7 +22,7 @@ const STATUS_VARIANT: Record<TimetableVersionDto["status"], "success" | "pending
   archived: "default",
 };
 
-export function TimetableVersionsList({ versions, isLoading, selectedVersionId, onSelect, onPublish, onDelete, onExportPdf, onExportRoomOccupancy }: TimetableVersionsListProps) {
+export function TimetableVersionsList({ versions, isLoading, selectedVersionId, onSelect, onPublish, onDelete, onExportPdf, onExportRoomOccupancy, studyProgramName }: TimetableVersionsListProps) {
   const { t } = useTranslation("timetable");
 
   if (isLoading) {
@@ -30,8 +31,8 @@ export function TimetableVersionsList({ versions, isLoading, selectedVersionId, 
 
   if (versions.length === 0) {
     return (
-      <Surface padding="md" className="text-center text-sm text-txt-3">
-        {t("versions.empty")}
+      <Surface padding="none" className="overflow-hidden">
+        <EmptyState glyph="timetable" icon={<Icon.CalendarMonth size={22} />} message={t("versions.empty")} />
       </Surface>
     );
   }
@@ -48,6 +49,9 @@ export function TimetableVersionsList({ versions, isLoading, selectedVersionId, 
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-txt-1">{version.label || `#${version.id}`}</span>
                 <StatusBadge label={t(`status.${version.status}`)} variant={STATUS_VARIANT[version.status]} />
+                <Badge variant="info">
+                  {studyProgramName?.(version.studyProgramId) ?? `#${version.studyProgramId}`}
+                </Badge>
                 <Badge variant="muted">{t("versions.semesterYear", { semester: version.semester, year: version.academicYear })}</Badge>
               </div>
             </div>

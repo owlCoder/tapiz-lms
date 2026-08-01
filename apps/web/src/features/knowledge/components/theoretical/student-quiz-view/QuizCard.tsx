@@ -82,6 +82,6 @@ export function StudentQuizViewEmpty() {
   const { t } = useTranslation("knowledge");
 
   return (
-    <TableEmptyState size="compact" message={t("quiz.empty")} />
+    <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.empty")} />
   );
 }

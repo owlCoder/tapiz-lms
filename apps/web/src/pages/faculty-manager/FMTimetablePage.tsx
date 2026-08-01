@@ -11,6 +11,7 @@ import {
   DeleteTimetableEntryDialog,
   DeleteTimetableVersionDialog,
   GenerateVersionForm,
+  GenerateFacultyScheduleForm,
   StudentGroupsPanel,
   TimetableConflictsBanner,
   TimetableEntriesTable,
@@ -25,7 +26,7 @@ import {
   useTimetableEntries,
   useTimetableVersions,
 } from "../../features/timetable";
-import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } from "../../features/facultyManager";
+import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject, type StudyProgram } from "../../features/facultyManager";
 import { timetableService } from "@tapizlabs/sdk/timetable";
 import { resourceBookingService } from "@tapizlabs/sdk/resource-booking";
 import type { TimetableEntryDto, TimetableVersionDto } from "@tapizlabs/sdk/timetable";
@@ -46,6 +47,7 @@ export default function FMTimetablePage() {
   const [selectedVersionId, setSelectedVersionId] = useState<number | null>(null);
 
   const [showGenerate, setShowGenerate] = useState(false);
+  const [showFacultyGenerate, setShowFacultyGenerate] = useState(false);
   const [showCreateEntry, setShowCreateEntry] = useState(false);
   const [editEntryTarget, setEditEntryTarget] = useState<TimetableEntryDto | null>(null);
   const [deleteEntryTarget, setDeleteEntryTarget] = useState<TimetableEntryDto | null>(null);
@@ -64,6 +66,10 @@ export default function FMTimetablePage() {
   const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
     queryKey: ["facultyManager", "assistants"],
     queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+  });
+  const { data: studyPrograms = [] } = useQuery<StudyProgram[]>({
+    queryKey: ["facultyManager", "studyPrograms"],
+    queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
   });
   const { data: rooms = [] } = useQuery({
     queryKey: ["resource-booking", "rooms"],
@@ -138,9 +144,14 @@ export default function FMTimetablePage() {
         subtitle={t("page.subtitle")}
         icon={<Icon.CalendarMonth size={20} />}
         action={
-          <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowGenerate(true)}>
-            {t("generate.title")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" icon={<Icon.Faculty size={14} />} onClick={() => setShowFacultyGenerate(true)}>
+              {t("facultyGenerate.action")}
+            </Button>
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowGenerate(true)}>
+              {t("generate.title")}
+            </Button>
+          </div>
         }
         aside={<InfoBanner text={t("page.info")} />}
       />
@@ -154,6 +165,7 @@ export default function FMTimetablePage() {
         onDelete={setDeleteVersionTarget}
         onExportPdf={handleExportPdf}
         onExportRoomOccupancy={handleExportRoomOccupancy}
+        studyProgramName={(id) => studyPrograms.find((program) => program.id === id)?.name ?? `#${id}`}
       />
 
       {/* Held back until the versions land: the tabs below all operate on a
@@ -255,6 +267,20 @@ export default function FMTimetablePage() {
           } else {
             showToast(t("generate.success"), true);
           }
+        }}
+      />
+
+      <GenerateFacultyScheduleForm
+        isOpen={showFacultyGenerate}
+        onDone={(ok, versionCount = 0, unscheduledCount = 0) => {
+          setShowFacultyGenerate(false);
+          if (!ok) return;
+          showToast(
+            unscheduledCount > 0
+              ? t("facultyGenerate.successPartial", { versionCount, unscheduledCount })
+              : t("facultyGenerate.success", { count: versionCount }),
+            unscheduledCount === 0,
+          );
         }}
       />
 

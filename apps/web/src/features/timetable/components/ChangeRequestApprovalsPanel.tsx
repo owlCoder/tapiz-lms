@@ -55,7 +55,7 @@ export function ChangeRequestApprovalsPanel() {
 
       {!isLoading && pending.length === 0 && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState icon={<Icon.ClipboardCheck size={22} />} message={t("approval.empty")} />
+          <EmptyState glyph="schedule" icon={<Icon.ClipboardCheck size={22} />} message={t("approval.empty")} />
         </Surface>
       )}
 

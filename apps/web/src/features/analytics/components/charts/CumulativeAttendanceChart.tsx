@@ -4,7 +4,7 @@ import { getPrimary, getCssVar } from "../../../../utils/theme";
 import { Chart } from "chart.js";
 import "../../../../lib/chartSetup";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "@tapizlabs/ui";
+import { EmptyState, History } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
@@ -73,16 +73,18 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
 
   if (stats.perSession.length === 0)
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-          <Info size={28} className="text-txt-2" />
-        </div>
-        <p className="text-sm text-txt-3 mt-0.5">{t("charts.cumulative.noData")}</p>
-      </div>
+      <EmptyState
+        glyph="grades"
+        icon={<History size={24} />}
+        size="compact"
+        surface={false}
+        className="h-full min-h-32"
+        message={t("charts.cumulative.noData")}
+        description={t("charts.cumulative.noDataDescription")}
+      />
     );
 
   return <div className="w-full h-full">
     <canvas ref={canvasRef} className="w-full h-full" />
   </div>;
 }
-

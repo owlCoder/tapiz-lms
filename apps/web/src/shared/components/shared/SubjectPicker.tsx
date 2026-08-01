@@ -101,7 +101,7 @@ export function SubjectPicker({
           />
 
           {filteredSubjects.length === 0 ? (
-            <EmptyState icon={<Grid size={20} />} message={t("selector.noResults")} />
+            <EmptyState glyph="search" icon={<Grid size={20} />} message={t("selector.noResults")} />
           ) : (
             <div className="flex flex-col gap-2">
               {filteredSubjects.map((subject) => {

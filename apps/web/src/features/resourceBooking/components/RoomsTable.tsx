@@ -55,6 +55,7 @@ export function RoomsTable({ rooms, isLoading, onEdit, onManageEquipment, onDele
         <PageLoadingState />
       ) : filtered.length === 0 ? (
         <TableEmptyState
+          glyph={query.trim() ? "search" : "schedule"}
           message={query.trim() ? t("table.noMatches") : t("table.empty")}
         />
       ) : (

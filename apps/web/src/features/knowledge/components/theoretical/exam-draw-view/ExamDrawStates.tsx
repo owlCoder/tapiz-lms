@@ -12,5 +12,5 @@ export function ExamDrawLoadingState() {
 }
 
 export function ExamDrawEmptyState({ message }: EmptyStateProps) {
-  return <TableEmptyState message={message} />;
+  return <TableEmptyState glyph="knowledge" message={message} />;
 }

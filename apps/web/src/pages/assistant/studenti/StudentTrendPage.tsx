@@ -5,10 +5,11 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { useStudentFilterOptions, useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { Book, Button, EmptyState, InfoBanner, PageSpinner, Select, Surface, User, X } from "@tapizlabs/ui";
+import { Book, Button, EmptyState, InfoBanner, Select, Surface, User, X } from "@tapizlabs/ui";
 import { StudentPicker, SubjectDataFetcher, StudentProgressSection } from "../../../features/analytics";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { PlanGate } from "../../../features/plan";
 
@@ -209,7 +210,7 @@ export default function StudentTrendPage() {
               <div className="lg:col-span-2">
                 {!selectedStudent && !loadingStudents && (
                   <Surface padding="none" className="overflow-hidden">
-                    <EmptyState
+                    <EmptyState glyph="people"
                       icon={<User size={22} />}
                       title={t("trendPage.selectStudent")}
                       description={t("trendPage.selectStudentHint")}
@@ -218,15 +219,12 @@ export default function StudentTrendPage() {
                 )}
 
                 {selectedStudent && loadingSubjects && (
-                  <Surface padding="lg" className="flex flex-col items-center gap-3 text-sm text-txt-3">
-                    <PageSpinner />
-                    <span>{t("trendPage.loadingSubjects")}</span>
-                  </Surface>
+                  <PageLoadingState size="compact" />
                 )}
 
                 {selectedStudent && !loadingSubjects && subjects.length === 0 && (
                   <Surface padding="none" className="overflow-hidden">
-                    <EmptyState icon={<Book size={22} />} message={t("trendPage.noSubjects")} />
+                    <EmptyState glyph="knowledge" icon={<Book size={22} />} message={t("trendPage.noSubjects")} />
                   </Surface>
                 )}
 

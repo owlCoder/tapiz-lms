@@ -6,6 +6,8 @@ import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } 
 import { useLockTimetableEntry, useUnlockTimetableEntry } from "../hooks/useTimetable";
 import { ActionMenu, DataTable, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface TimetableEntriesTableProps {
   entries: TimetableEntryDto[];
@@ -19,18 +21,22 @@ export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: 
   const { mutate: lockEntry } = useLockTimetableEntry();
   const { mutate: unlockEntry } = useUnlockTimetableEntry();
 
-  const { data: subjects = [] } = useQuery<FMDepartmentSubject[]>({
+  const { data: subjects = [], isLoading: subjectsLoading } = useQuery<FMDepartmentSubject[]>({
     queryKey: ["facultyManager", "departmentSubjects"],
     queryFn: () => facultyManagerService.getDepartmentSubjects().then((r) => r.data),
   });
-  const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
+  const { data: assistants = [], isLoading: assistantsLoading } = useQuery<FMAssistantRow[]>({
     queryKey: ["facultyManager", "assistants"],
     queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
   });
-  const { data: rooms = [] } = useQuery({
+  const { data: rooms = [], isLoading: roomsLoading } = useQuery({
     queryKey: ["resource-booking", "rooms"],
     queryFn: () => resourceBookingService.listRooms().then((r) => r.data),
   });
+
+  if (isLoading || subjectsLoading || assistantsLoading || roomsLoading) {
+    return <PageLoadingState />;
+  }
 
   const subjectName = (id: number) => subjects.find((s) => s.id === id)?.name ?? `#${id}`;
   const roomName = (id: number | null) => (id != null ? (rooms.find((r) => r.id === id)?.name ?? `#${id}`) : t("table.noRoom"));
@@ -98,9 +104,7 @@ export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: 
       data={entries}
       columns={columns}
       rowKey={(entry) => String(entry.id)}
-      isLoading={isLoading}
-      loadingRows={4}
-      emptyState={t("table.empty")}
+      emptyState={<TableEmptyState surface={false} size="compact" glyph="timetable" message={t("table.empty")} />}
       rowActions={(entry) => (
         <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
           <ActionMenu

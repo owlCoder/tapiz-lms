@@ -92,7 +92,7 @@ export function FlashcardSetDetail({ set, onClose }: FlashcardSetDetailProps) {
           {isLoading ? (
             <PageLoadingState />
           ) : cards.length === 0 ? (
-            <EmptyState icon={<Layers size={22} />} message={t("detail.empty")} />
+            <EmptyState glyph="layers" icon={<Layers size={22} />} message={t("detail.empty")} />
           ) : (
             <div className="space-y-2">
               {cards.map((card, i) => (

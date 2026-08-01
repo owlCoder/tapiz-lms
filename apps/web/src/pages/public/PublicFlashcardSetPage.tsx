@@ -26,6 +26,7 @@ export default function PublicFlashcardSetPage() {
         {isError && (
           <ThemedSplitEmptyState
             icon={<WarningTriangle size={24} />}
+            glyph="knowledge"
             title={t("public.notFoundTitle")}
             description={t("public.notFoundMsg")}
             aside={(
@@ -49,6 +50,7 @@ export default function PublicFlashcardSetPage() {
         {set && !studying && (
           <ThemedSplitEmptyState
             icon={<Layers size={24} />}
+            glyph="knowledge"
             title={set.name}
             description={`${set.subjectName} · ${t("public.cardCount", { count: set.cards.length })}`}
             action={(

@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantPostList } from "../../../features/posts/components";
-import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { Button, EmptyState, Plus, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -27,7 +27,7 @@ export default function PostsPage() {
       <PlanGate feature="posts">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
-          <SkeletonPageHeader />
+          <PageLoadingState />
         ) : (
           <PageHeader
             title={t("postsPage.title")}
@@ -44,11 +44,11 @@ export default function PostsPage() {
 
         {!isLoading && subjects.length === 0 ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState icon={<Icon.Clipboard size={24} />} message={t("postsPage.noSubjects")} />
+            <EmptyState glyph="messages" icon={<Icon.Clipboard size={24} />} message={t("postsPage.noSubjects")} />
           </Surface>
         ) : null}
 
-        {isLoading ? <SkeletonPostList /> : selected && (
+        {!isLoading && selected && (
           <AssistantPostList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         )}
       </div>

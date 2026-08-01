@@ -16,6 +16,8 @@ import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { PlanGate } from "../../../features/plan";
+import { useMySubjects } from "../../../features/subjects";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 const PAGE_SIZE = 12;
@@ -37,8 +39,12 @@ export default function SessionComparisonPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
-  const { data: sessions = [] } = useSessions(subjectId);
+  const { data: subjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const { data: sessions = [], isLoading: loadingSessions } = useSessions(subjectId);
   const { data: matrix, isLoading } = useAttendanceMatrix(subjectId);
+  const initialLoading = subjectsLoading
+    || (subjectId === null && subjects.length > 0)
+    || (subjectId !== null && loadingSessions);
 
   const handleSubjectChange = (id: number | null) => {
     setSubjectId(id);
@@ -116,10 +122,13 @@ export default function SessionComparisonPage() {
               onChange={handleSubjectChange}
               role="assistant"
               className="w-full"
+              showLoadingState={false}
             />
           )}
         />
 
+        {initialLoading ? <PageLoadingState /> : (
+          <>
         <Surface padding="lg" className="relative overflow-hidden">
           <Compare aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 h-40 w-40 rotate-12 text-primary-300 opacity-[0.05]" />
           <div className="relative mb-6 flex items-center gap-4">
@@ -175,7 +184,7 @@ export default function SessionComparisonPage() {
 
         {!bothSelected && (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState
+            <EmptyState glyph="attendance"
               icon={<Compare size={38} className="text-primary-300" />}
               message={t("session.comparisonPage.selectBoth")}
             />
@@ -248,6 +257,8 @@ export default function SessionComparisonPage() {
               )}
             </Surface>
           </div>
+        )}
+          </>
         )}
       </div>
       </PlanGate>

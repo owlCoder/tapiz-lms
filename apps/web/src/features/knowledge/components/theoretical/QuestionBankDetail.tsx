@@ -172,6 +172,7 @@ export function QuestionBankDetail({
             <QuestionListSkeleton />
           ) : showQuestionList && manager.totalQuestions === 0 ? (
             <TableEmptyState
+              glyph={manager.search ? "search" : "knowledge"}
               message={manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
             />
           ) : showQuestionList ? (

@@ -37,14 +37,16 @@
       "dataset": "Students present",
       "movingAvg": "Moving average",
       "yAxis": "Number of recorded attendances",
-      "noData": "No attendance data available"
+      "noData": "The attendance trend has not started yet",
+      "noDataDescription": "The chart will appear after the first recorded session."
     },
     "distribution": {
       "title": "Student attendance distribution",
       "subtitle": "Number of students by attendance rate - norm ≤{{threshold}} absences",
       "dataset": "Students",
       "tooltip": "{{count}} students",
-      "noData": "No distribution data available"
+      "noData": "No student attendance distribution yet",
+      "noDataDescription": "The distribution will appear after student attendance is recorded."
     },
     "cumulative": {
       "title": "Cumulative attendance progress",
@@ -53,7 +55,8 @@
       "dataset": "Cumulative attendance",
       "tooltip": "Total attendances: {{count}}",
       "yAxis": "Number of recorded attendances",
-      "noData": "No attendance data available"
+      "noData": "Cumulative progress has not started yet",
+      "noDataDescription": "Progress builds after each recorded session."
     },
     "absenceSpikes": {
       "title": "Unusual absence trend",
@@ -63,8 +66,10 @@
       "tooltipNoData": "No data",
       "tooltip": "{{pct}}% absent ({{count}} students)",
       "yAxis": "Absences (%)",
-      "noData": "No attendance data available",
-      "noStudents": "No enrolled students"
+      "noData": "No sessions available for anomaly analysis",
+      "noDataDescription": "Record the first session so unusual absences can be detected.",
+      "noStudents": "No enrolled students",
+      "noStudentsDescription": "Absence analysis will be available after students enroll in the subject."
     },
     "trendCompare": {
       "noData": "No attendance distribution data available"
@@ -131,9 +136,11 @@
     "percentLabel": "Percentage",
     "status": "Status",
     "searchPlaceholder": "Search by name / student ID...",
-    "noResults": "No results for the entered filter.",
+    "noResults": "No results for this search",
+    "noResultsDescription": "Change the search term or clear the filter to see all students.",
     "showing": "Showing {{shown}} of {{total}} students",
-    "noStudents": "No students match the filters"
+    "noStudents": "No student data yet",
+    "noStudentsDescription": "Student data will appear after the first attendance is recorded."
   },
   "dotGrid": {
     "kicker": "Attendance by sessions",
@@ -261,8 +268,10 @@
   "performer": {
     "topStudents": "Most present students",
     "bottomStudents": "Frequently absent students",
-    "noStudentsNorm": "No students meeting the norm (={{threshold}} abs.)",
-    "allPresentNorm": "All students meet the norm (={{threshold}} abs.)"
+    "noStudentsNorm": "No students within the norm yet (≤{{threshold}} abs.)",
+    "noStudentsNormDescription": "The ranking will appear when students meet the attendance criterion.",
+    "allPresentNorm": "All students are within the norm (≤{{threshold}} abs.)",
+    "allPresentNormDescription": "There are currently no students with an increased number of absences."
   },
   "studentProgress": {
     "session": "T{{number}}",
