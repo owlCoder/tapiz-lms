@@ -1,6 +1,7 @@
 package rs.tapizlabs.lms.data.model
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 @Serializable
 data class LoginRequest(
@@ -23,6 +24,10 @@ data class LoginResponse(
     val email: String? = null,
     val twoFactorRequired: Boolean = false,
     val twoFactorMethod: String? = null,
+    val requiresTotpSetup: Boolean = false,
+    val tempToken: String? = null,
+    val createdAt: String? = null,
+    val facultyLogoUrl: String? = null,
 ) {
     val displayName: String
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }
@@ -123,4 +128,9 @@ data class TotpConfirmResponse(
 // (AuthDeactivateStudentAccountRequest) — see AuthRepository.
 
 @Serializable
-data class MessageResponse(val message: String? = null)
+data class MessageResponse(
+    val code: String? = null,
+    val params: Map<String, JsonElement> = emptyMap(),
+    val message: String? = null,
+    val ok: Boolean? = null,
+)

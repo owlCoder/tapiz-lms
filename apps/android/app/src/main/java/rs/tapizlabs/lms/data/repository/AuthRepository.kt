@@ -163,7 +163,11 @@ class AuthRepository @Inject constructor(
             ?: return Outcome.Failure(CurrentStrings.value.errorSessionExpired, 401)
         val result = apiCall { api.refresh(RefreshSessionRequest(refreshToken)) }
         if (result is Outcome.Success) {
-            result.data.token?.let { tokenStore.save(it, result.data.refreshToken, result.data.displayName, result.data.role) }
+            result.data.token?.let {
+                // The current contract makes refreshToken optional for a successful
+                // rotation. Preserve the previous token when the server omits it.
+                tokenStore.save(it, result.data.refreshToken ?: refreshToken, result.data.displayName, result.data.role)
+            }
         }
         return result
     }

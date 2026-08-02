@@ -18,6 +18,7 @@ import rs.tapizlabs.lms.data.model.SessionAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentRef
 import rs.tapizlabs.lms.data.model.StudentScanResult
+import rs.tapizlabs.lms.data.model.SessionRef
 import rs.tapizlabs.lms.data.remote.AssistantApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
@@ -90,6 +91,9 @@ class AssistantAttendanceRepository @Inject constructor(
                     qrDataUrl = it.qrDataUrl,
                     expiresAt = it.expiresAt,
                     expiresInSeconds = it.expiresInSeconds,
+                    rotateIntervalSeconds = it.rotateIntervalSeconds,
+                    assistantId = it.assistantId,
+                    assistantName = it.assistantName,
                 )
             }
         }
@@ -110,6 +114,9 @@ class AssistantAttendanceRepository @Inject constructor(
                 qrDataUrl = body.qrDataUrl,
                 expiresAt = body.expiresAt,
                 expiresInSeconds = body.expiresInSeconds,
+                rotateIntervalSeconds = body.rotateIntervalSeconds,
+                assistantId = body.assistantId,
+                assistantName = body.assistantName,
             )
         }
             .also { if (it is Outcome.Success) invalidateSessions(subjectId) }
@@ -153,6 +160,8 @@ class AssistantAttendanceRepository @Inject constructor(
                 firstName = body.student.firstName,
                 lastName = body.student.lastName,
                 sessionNumber = body.sessionNumber,
+                recordedAt = body.recordedAt,
+                message = body.message,
             )
         }
             .also {
@@ -201,6 +210,11 @@ private fun toAssistantAttendanceRecord(row: AttendanceBySession200ResponseInner
     id = row.id,
     recordedAt = row.recordedAt,
     student = toStudentRef(row.student),
+    session = SessionRef(
+        id = row.session.id,
+        sessionNumber = row.session.sessionNumber,
+        sessionType = row.session.sessionType.value,
+    ),
 )
 
 private fun toStudentRef(row: AttendanceBySession200ResponseInnerStudent): StudentRef = StudentRef(

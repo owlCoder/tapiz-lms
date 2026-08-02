@@ -39,13 +39,18 @@ data class AssistantTimetableEntry(
 data class AssistantTimetableChangeRequest(
     val id: Int,
     val entryId: Int,
+    val requestedByUserId: Int? = null,
+    val requestedByRole: String? = null,
     val changeType: String,
+    val proposedInstructorId: Int? = null,
     val proposedRoomId: Int? = null,
     val proposedDayOfWeek: Int? = null,
     val proposedStartTime: String? = null,
     val proposedEndTime: String? = null,
     val reason: String = "",
     val status: String,
+    val decidedByUserId: Int? = null,
+    val decidedAt: String? = null,
     val decisionNote: String = "",
     val createdAt: String = "",
 )

@@ -133,13 +133,18 @@ private fun toAssistantTimetableEntry(
 private fun toChangeRequest(row: TimetableSubmitChangeRequest201Response) = AssistantTimetableChangeRequest(
     id = row.id,
     entryId = row.entryId,
+    requestedByUserId = row.requestedByUserId,
+    requestedByRole = row.requestedByRole,
     changeType = row.changeType.value,
+    proposedInstructorId = row.proposedInstructorId,
     proposedRoomId = row.proposedRoomId,
     proposedDayOfWeek = row.proposedDayOfWeek,
     proposedStartTime = row.proposedStartTime,
     proposedEndTime = row.proposedEndTime,
     reason = row.reason,
     status = row.status.value,
+    decidedByUserId = row.decidedByUserId,
+    decidedAt = row.decidedAt,
     decisionNote = row.decisionNote,
     createdAt = row.createdAt,
 )

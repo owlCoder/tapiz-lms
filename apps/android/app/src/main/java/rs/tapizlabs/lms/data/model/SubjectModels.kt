@@ -17,6 +17,12 @@ data class Subject(
     val smer: String = "",
     val isActive: Boolean = true,
     val allowSelfEnrollment: Boolean = false,
+    val sortOrder: Int = 0,
+    val weeklyHours: Map<String, Int> = emptyMap(),
+    val studyProgramId: Int? = null,
+    val minAttendancePct: Int? = null,
+    val qrRotateIntervalSec: Int? = null,
+    val enrollCode: String? = null,
     // ── Assistant-only management fields (absent on student responses) ──────────
     val absenceThreshold: Int = 0,
     val sessionTypeLimits: Map<String, Int> = emptyMap(),
@@ -47,4 +53,5 @@ data class Session(
     val sessionNumber: Int = 0,
     val sessionType: String? = null,
     val createdAt: String? = null,
+    val isActive: Boolean = false,
 )

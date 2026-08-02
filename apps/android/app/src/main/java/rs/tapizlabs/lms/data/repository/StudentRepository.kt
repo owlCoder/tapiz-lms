@@ -108,7 +108,15 @@ class StudentRepository @Inject constructor(
                     val response = sessionApi.sessionStudent(subjectId)
                     if (!response.isSuccessful) throw HttpException(response)
                     val body = requireNotNull(response.body()) { "sessionStudent: successful response with null body" }
-                    body.map { Session(id = it.id, sessionNumber = it.sessionNumber, sessionType = it.sessionType.value, createdAt = it.createdAt) }
+                    body.map {
+                        Session(
+                            id = it.id,
+                            sessionNumber = it.sessionNumber,
+                            sessionType = it.sessionType.value,
+                            createdAt = it.createdAt,
+                            isActive = it.isActive,
+                        )
+                    }
                 }
             }
         }
@@ -193,6 +201,12 @@ private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
     smer = row.smer,
     isActive = row.isActive,
     allowSelfEnrollment = row.allowSelfEnrollment,
+    sortOrder = row.sortOrder,
+    weeklyHours = row.weeklyHours,
+    studyProgramId = row.studyProgramId,
+    minAttendancePct = row.minAttendancePct,
+    qrRotateIntervalSec = row.qrRotateIntervalSec,
+    enrollCode = row.enrollCode,
     absenceThreshold = row.absenceThreshold,
     sessionTypeLimits = row.sessionTypeLimits,
 )

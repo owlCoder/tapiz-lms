@@ -181,6 +181,12 @@ private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
     smer = row.smer,
     isActive = row.isActive,
     allowSelfEnrollment = row.allowSelfEnrollment,
+    sortOrder = row.sortOrder,
+    weeklyHours = row.weeklyHours,
+    studyProgramId = row.studyProgramId,
+    minAttendancePct = row.minAttendancePct,
+    qrRotateIntervalSec = row.qrRotateIntervalSec,
+    enrollCode = row.enrollCode,
     absenceThreshold = row.absenceThreshold,
     sessionTypeLimits = row.sessionTypeLimits,
 )

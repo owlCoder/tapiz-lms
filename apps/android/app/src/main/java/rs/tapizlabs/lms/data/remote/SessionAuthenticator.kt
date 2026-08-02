@@ -58,11 +58,11 @@ class SessionAuthenticator @Inject constructor(
                 val session = runCatching { json.decodeFromString<LoginResponse>(body) }.getOrNull()
                 val access = session?.token
                 val rotatedRefresh = session?.refreshToken
-                if (access == null || rotatedRefresh == null) {
+                if (access == null) {
                     runBlocking { tokenStore.clear() }
                     return@synchronized null
                 }
-                runBlocking { tokenStore.save(access, rotatedRefresh, session.displayName) }
+                runBlocking { tokenStore.save(access, rotatedRefresh ?: refreshToken, session.displayName, session.role) }
                 response.request.withBearer(access)
             }
         }

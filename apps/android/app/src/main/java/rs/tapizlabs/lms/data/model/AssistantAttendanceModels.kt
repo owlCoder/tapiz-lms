@@ -12,6 +12,7 @@ data class AssistantAttendanceRecord(
     val id: Int,
     val recordedAt: String? = null,
     val student: StudentRef,
+    val session: SessionRef? = null,
 )
 
 @Serializable
@@ -37,6 +38,8 @@ data class StudentScanResult(
     val firstName: String,
     val lastName: String,
     val sessionNumber: Int,
+    val recordedAt: String? = null,
+    val message: String? = null,
 )
 
 // ── Analytics (gated 'analytics') ───────────────────────────────────────────

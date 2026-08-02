@@ -17,6 +17,9 @@ data class QrSession(
     val qrDataUrl: String = "",
     val expiresAt: String? = null,
     val expiresInSeconds: Int = 0,
+    val rotateIntervalSeconds: Int? = null,
+    val assistantId: Int? = null,
+    val assistantName: String? = null,
 )
 
 /**
