@@ -189,6 +189,11 @@
     "selectFilters": "Válasszon szakot, félévet és tanévet az órarend megtekintéséhez.",
     "showFilters": "Órarend megtekintése másik félévre/tanévre",
     "hideFilters": "Szűrők elrejtése",
+    "filterAction": "Másik félév/tanév",
+    "filterTitle": "Másik félév vagy tanév",
+    "filterSubtitle": "Válasszon szakot, félévet és tanévet az órarend megtekintéséhez.",
+    "applyFilters": "Órarend megtekintése",
+    "resetFilters": "Jelenlegi órarend",
     "requestChange": "Kifogás küldése",
     "noEntriesForExport": "Nincs exportálható óra"
   },

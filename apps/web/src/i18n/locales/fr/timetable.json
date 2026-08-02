@@ -189,6 +189,11 @@
     "selectFilters": "Sélectionnez une filière, un semestre et une année académique pour voir l'emploi du temps.",
     "showFilters": "Voir l'emploi du temps d'un autre semestre/année",
     "hideFilters": "Masquer les filtres",
+    "filterAction": "Autre semestre/année",
+    "filterTitle": "Autre semestre ou année",
+    "filterSubtitle": "Sélectionnez une filière, un semestre et une année académique pour afficher l'emploi du temps.",
+    "applyFilters": "Afficher l'emploi du temps",
+    "resetFilters": "Emploi du temps actuel",
     "requestChange": "Envoyer une réclamation",
     "noEntriesForExport": "Aucun créneau à exporter"
   },

@@ -189,6 +189,11 @@
     "selectFilters": "Select a study program, semester and academic year to view the timetable.",
     "showFilters": "View timetable for a different semester/year",
     "hideFilters": "Hide filters",
+    "filterAction": "Other semester/year",
+    "filterTitle": "Different semester or year",
+    "filterSubtitle": "Select a program, semester, and academic year to view its timetable.",
+    "applyFilters": "View timetable",
+    "resetFilters": "Current timetable",
     "requestChange": "Send change request",
     "noEntriesForExport": "No entries to export"
   },

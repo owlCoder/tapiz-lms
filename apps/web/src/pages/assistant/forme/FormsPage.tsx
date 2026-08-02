@@ -14,7 +14,6 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button, FormIcon, Plus } from "@tapizlabs/ui";
 import { FormList } from "../../../features/forms";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { InfoBanner } from "@tapizlabs/ui";
 
 export default function FormsPage() {
@@ -47,21 +46,17 @@ export default function FormsPage() {
   return (
       <PlanGate feature="forms">
         <div className="space-y-4">
-          {loading ? (
-            <PageLoadingState />
-          ) : (
-            <PageHeader
-              icon={<FormIcon size={19} />}
-              title={t("page.title")}
-              subtitle={t("page.subtitle", { count: forms.length })}
-              action={(
-                <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
-                  {t("page.newForm")}
-                </Button>
-              )}
-              aside={<InfoBanner text={t("page.info")} />}
-            />
-          )}
+          <PageHeader
+            icon={<FormIcon size={19} />}
+            title={t("page.title")}
+            subtitle={t("page.subtitle", { count: forms.length })}
+            action={(
+              <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
+                {t("page.newForm")}
+              </Button>
+            )}
+            aside={<InfoBanner text={t("page.info")} />}
+          />
 
           <FormList
             forms={forms}

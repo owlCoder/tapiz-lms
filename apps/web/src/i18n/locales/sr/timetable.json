@@ -206,6 +206,11 @@
     "selectFilters": "Izaberite studijski program, semestar i školsku godinu da vidite raspored.",
     "showFilters": "Prikaži raspored za drugi semestar/godinu",
     "hideFilters": "Sakrij filtere",
+    "filterAction": "Drugi semestar/godina",
+    "filterTitle": "Drugi semestar ili godina",
+    "filterSubtitle": "Izaberite program, semestar i školsku godinu za prikaz rasporeda.",
+    "applyFilters": "Prikaži raspored",
+    "resetFilters": "Trenutni raspored",
     "requestChange": "Pošalji prigovor",
     "noEntriesForExport": "Nema termina za izvoz"
   },
