@@ -12,10 +12,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
+import rs.tapizlabs.lms.core.JwtClaims
+import rs.tapizlabs.lms.data.local.AssistantTimetableSelection
+import rs.tapizlabs.lms.data.local.AssistantTimetableSelectionStore
+import rs.tapizlabs.lms.data.local.TokenStore
 import rs.tapizlabs.lms.data.model.AssistantTimetableChangeInput
 import rs.tapizlabs.lms.data.model.AssistantTimetableChangeRequest
 import rs.tapizlabs.lms.data.model.AssistantTimetableEntry
 import rs.tapizlabs.lms.data.model.AssistantTimetableRules
+import rs.tapizlabs.lms.data.model.StudyProgram
+import rs.tapizlabs.lms.data.repository.InstitutionRepository
 import rs.tapizlabs.lms.data.repository.AssistantTimetableRepository
 import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
@@ -24,6 +30,11 @@ data class AssistantTimetableUiState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val academicYear: String = "",
+    val programs: List<StudyProgram> = emptyList(),
+    val selectedProgramId: Int? = null,
+    val semester: Int = 1,
+    val selectionOpen: Boolean = false,
+    val selectionLoading: Boolean = false,
     val entries: List<AssistantTimetableEntry> = emptyList(),
     val requests: List<AssistantTimetableChangeRequest> = emptyList(),
     val error: String? = null,
@@ -43,18 +54,101 @@ object AssistantTimetableChangeTypes {
 @HiltViewModel
 class AssistantTimetableViewModel @Inject constructor(
     private val repo: AssistantTimetableRepository,
+    private val institutionRepo: InstitutionRepository,
+    private val tokenStore: TokenStore,
+    private val selectionStore: AssistantTimetableSelectionStore,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(
-        AssistantTimetableUiState(academicYear = currentAcademicYear()),
-    )
+    private val _state = MutableStateFlow(AssistantTimetableUiState(academicYear = currentAcademicYear()))
     val state: StateFlow<AssistantTimetableUiState> = _state.asStateFlow()
 
-    init { load(currentAcademicYear()) }
+    init {
+        viewModelScope.launch {
+            val saved = selectionStore.read()
+            val year = saved.academicYear ?: currentAcademicYear()
+            _state.update {
+                it.copy(
+                    academicYear = year,
+                    selectedProgramId = saved.studyProgramId,
+                    semester = saved.semester,
+                )
+            }
+            loadPrograms()
+            fetch(year, force = false)
+        }
+    }
 
     fun selectYear(year: String) {
         if (year == _state.value.academicYear) return
         _state.update { it.copy(academicYear = year, loading = true, error = null) }
-        viewModelScope.launch { fetch(year, force = false) }
+        viewModelScope.launch { selectionStore.save(currentSelection().copy(academicYear = year)); fetch(year, force = false) }
+    }
+
+    fun openSelection() {
+        _state.update { it.copy(selectionOpen = true, error = null) }
+        if (_state.value.programs.isEmpty()) viewModelScope.launch { loadPrograms() }
+    }
+
+    fun closeSelection() = _state.update { it.copy(selectionOpen = false) }
+
+    fun selectProgram(program: StudyProgram) = _state.update { it.copy(selectedProgramId = program.id) }
+
+    fun selectSemester(semester: Int) {
+        if (semester in 1..8) _state.update { it.copy(semester = semester) }
+    }
+
+    fun applySelection() {
+        val current = _state.value
+        val programId = current.selectedProgramId ?: return
+        viewModelScope.launch {
+            selectionStore.save(AssistantTimetableSelection(programId, current.semester, current.academicYear))
+            _state.update { it.copy(selectionOpen = false, loading = true, error = null) }
+            fetch(current.academicYear, force = false)
+        }
+    }
+
+    fun showCurrentSchedule() {
+        val year = _state.value.academicYear
+        viewModelScope.launch {
+            selectionStore.save(AssistantTimetableSelection(academicYear = year, semester = _state.value.semester))
+            _state.update { it.copy(selectedProgramId = null, selectionOpen = false, loading = true, error = null) }
+            fetch(year, force = false)
+        }
+    }
+
+    private suspend fun loadPrograms() {
+        val facultyId = JwtClaims.decode(tokenStore.current()).facultyId
+        if (facultyId == null) {
+            _state.update { it.copy(selectedProgramId = null) }
+            return
+        }
+        _state.update { it.copy(selectionLoading = true) }
+        when (val result = institutionRepo.studyPrograms(facultyId)) {
+            is Outcome.Success -> _state.update { current ->
+                current.copy(
+                    programs = result.data,
+                    selectedProgramId = current.selectedProgramId?.takeIf { id -> result.data.any { it.id == id } },
+                    selectionLoading = false,
+                )
+            }
+            is Outcome.Failure -> _state.update { it.copy(selectedProgramId = null, selectionLoading = false, error = result.message) }
+        }
+    }
+
+    private fun currentSelection() = AssistantTimetableSelection(
+        studyProgramId = _state.value.selectedProgramId,
+        semester = _state.value.semester,
+        academicYear = _state.value.academicYear,
+    )
+
+    private suspend fun fetchSelected(year: String, force: Boolean): Outcome<List<AssistantTimetableEntry>> {
+        val current = _state.value
+        val programId = current.selectedProgramId
+        return if (programId == null) {
+            if (force) repo.refreshCurrent(year) else repo.current(year)
+        } else {
+            if (force) repo.refreshForProgram(programId, current.semester, year)
+            else repo.forProgram(programId, current.semester, year)
+        }
     }
 
     fun refresh() {
@@ -83,14 +177,9 @@ class AssistantTimetableViewModel @Inject constructor(
         }
     }
 
-    private fun load(year: String) {
-        _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch { fetch(year, force = false) }
-    }
-
     private suspend fun fetch(year: String, force: Boolean) {
         val (entryResult, requestResult) = coroutineScope {
-            val entries = async { if (force) repo.refreshCurrent(year) else repo.current(year) }
+            val entries = async { fetchSelected(year, force) }
             val requests = async { if (force) repo.refreshChangeRequests() else repo.myChangeRequests() }
             entries.await() to requests.await()
         }

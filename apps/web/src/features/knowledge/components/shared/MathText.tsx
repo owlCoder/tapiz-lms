@@ -1,4 +1,6 @@
 import { useMemo } from "react";
+import "katex/dist/katex.min.css";
+import "../../../../css/math.css";
 import { hasMath, renderMathText } from "../../utils/renderMathText";
 
 interface MathTextProps {

@@ -18,3 +18,8 @@ build/
 
 .vercel
 .env*
+
+# Playwright artifacts are local/CI output, not source or visual baselines.
+apps/web/playwright-report/
+apps/web/test-results/
+apps/web/e2e/*-snapshots/

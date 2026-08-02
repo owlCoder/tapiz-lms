@@ -72,7 +72,7 @@ export function useDeckElementOperations({
             text,
             marks: [{
               type: "textStyle",
-              attrs: { color: contrastingText(slide), fontSize: "24px", fontFamily },
+                attrs: { color: contrastingText(slide), fontSize: "1.5rem", fontFamily },
             }],
           }] : [],
         }],

@@ -90,14 +90,14 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
               <div className="pt-0.5 shrink-0"><Info size={15} /></div>
               <div>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
-                <p className="text-xs mt-0.5 opacity-80">
+                <p className="text-xs mt-0.5 text-txt-2">
                   {t("login.devEnvDesc", "This is a development version. Data is not real.")}
                 </p>
-                <p className="text-xs mt-2 opacity-80">
-                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href={env.prodUrl ?? "https://tapiz.site"}>Tapiz LMS</a>.
+                <p className="text-xs mt-2 text-txt-2">
+                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="text-primary-700 underline" href={env.prodUrl ?? "https://tapiz.site"}>Tapiz LMS</a>.
                 </p>
                 <br />
-                <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>
+                <h2 className="font-medium">{t("login.testAccounts", "Test accounts")}</h2>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span> · {t("login.devEnv2faContact", "za 2FA kod obratite se administratoru")}</p>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span> · {t("login.devEnv2faContact", "za 2FA kod obratite se administratoru")}</p>
@@ -140,6 +140,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? t("login.hidePassword", "Hide password") : t("login.showPassword", "Show password")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors [&>svg]:size-4"
                   tabIndex={-1}
                 >
@@ -167,7 +168,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             <div className="login-fade-step step-3 mt-4">
               <div className="mb-4 flex items-center gap-3" aria-hidden="true">
                 <span className="h-px flex-1 bg-border/60" />
-                <span className="text-xs text-txt-4">{t("login.or", "or")}</span>
+                <span className="text-xs text-txt-1">{t("login.or", "or")}</span>
                 <span className="h-px flex-1 bg-border/60" />
               </div>
               <Button

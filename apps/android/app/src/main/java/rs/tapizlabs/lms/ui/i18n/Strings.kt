@@ -457,6 +457,12 @@ class Strings internal constructor() {
     lateinit var assistantTimetableTitle: String
     lateinit var assistantTimetableSubtitle: String
     lateinit var assistantTimetableYearLabel: String
+    lateinit var assistantTimetableOtherScheduleAction: String
+    lateinit var assistantTimetableSelectionTitle: String
+    lateinit var assistantTimetableProgramLabel: String
+    lateinit var assistantTimetableSemesterLabel: String
+    lateinit var assistantTimetableApplySelection: String
+    lateinit var assistantTimetableCurrentScheduleAction: String
     lateinit var assistantTimetableEmptyTitle: String
     lateinit var assistantTimetableEmptySubtitle: String
     lateinit var assistantTimetableOtherDay: String

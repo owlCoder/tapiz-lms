@@ -62,6 +62,15 @@ class AssistantTimetableRepository @Inject constructor(
         }
     }
 
+    suspend fun refreshForProgram(
+        studyProgramId: Int,
+        semester: Int,
+        academicYear: String,
+    ): Outcome<List<AssistantTimetableEntry>> {
+        cache.invalidate("program:$studyProgramId:$semester:${academicYear.trim()}")
+        return forProgram(studyProgramId, semester, academicYear)
+    }
+
     suspend fun myChangeRequests(): Outcome<List<AssistantTimetableChangeRequest>> =
         requestCache.getOrLoad("mine") {
             apiCall {

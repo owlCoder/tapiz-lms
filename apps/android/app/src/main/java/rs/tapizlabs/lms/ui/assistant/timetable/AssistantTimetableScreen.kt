@@ -1,6 +1,9 @@
 package rs.tapizlabs.lms.ui.assistant.timetable
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -19,6 +23,7 @@ import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.MeetingRoom
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -38,6 +44,7 @@ import rs.tapizlabs.lms.data.model.AssistantTimetableChangeInput
 import rs.tapizlabs.lms.data.model.AssistantTimetableChangeRequest
 import rs.tapizlabs.lms.data.model.AssistantTimetableEntry
 import rs.tapizlabs.lms.data.model.AssistantTimetableRules
+import rs.tapizlabs.lms.data.model.StudyProgram
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassButton
@@ -48,6 +55,7 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
+import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import java.time.LocalDate
@@ -93,6 +101,13 @@ fun AssistantTimetableScreen(
                     onSelect = vm::selectYear,
                     label = { it },
                     placeholder = strings.assistantTimetableYearLabel,
+                )
+            }
+            item("other-schedule") {
+                GlassButton(
+                    text = strings.assistantTimetableOtherScheduleAction,
+                    onClick = vm::openSelection,
+                    icon = Icons.Outlined.Tune,
                 )
             }
             state.error?.let { item("error") { ErrorBanner(it) } }
@@ -146,6 +161,127 @@ fun AssistantTimetableScreen(
         onDismiss = vm::closeRequest,
         onSubmit = vm::submit,
     )
+    TimetableSelectionSheet(
+        visible = state.selectionOpen,
+        programs = state.programs,
+        selectedProgramId = state.selectedProgramId,
+        semester = state.semester,
+        academicYear = state.academicYear,
+        yearOptions = yearOptions,
+        loading = state.selectionLoading,
+        error = state.error,
+        onDismiss = vm::closeSelection,
+        onProgram = vm::selectProgram,
+        onSemester = vm::selectSemester,
+        onYear = vm::selectYear,
+        onApply = vm::applySelection,
+        onCurrent = vm::showCurrentSchedule,
+    )
+}
+
+@Composable
+private fun TimetableSelectionSheet(
+    visible: Boolean,
+    programs: List<StudyProgram>,
+    selectedProgramId: Int?,
+    semester: Int,
+    academicYear: String,
+    yearOptions: List<String>,
+    loading: Boolean,
+    error: String?,
+    onDismiss: () -> Unit,
+    onProgram: (StudyProgram) -> Unit,
+    onSemester: (Int) -> Unit,
+    onYear: (String) -> Unit,
+    onApply: () -> Unit,
+    onCurrent: () -> Unit,
+) {
+    val strings = LocalStrings.current
+    val selectedProgram = programs.firstOrNull { it.id == selectedProgramId }
+    SheetOverlay(
+        visible = visible,
+        title = strings.assistantTimetableSelectionTitle,
+        onDismiss = onDismiss,
+        heightFraction = 0.86f,
+        icon = Icons.Outlined.Tune,
+    ) {
+        LazyColumn(
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (loading) item("selection-loading") { SkeletonList(count = 2) }
+            if (programs.isNotEmpty()) {
+                item("program") {
+                    GlassDropdown(
+                        options = programs,
+                        selected = selectedProgram,
+                        onSelect = onProgram,
+                        label = { it.fullName?.takeIf(String::isNotBlank) ?: it.name },
+                        placeholder = strings.assistantTimetableProgramLabel,
+                    )
+                }
+                item("semester-label") {
+                    Text(strings.assistantTimetableSemesterLabel, color = AppColors.textMuted, style = MaterialTheme.typography.labelMedium)
+                }
+                item("semester") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(AppColors.card)
+                            .border(1.dp, AppColors.strokeStrong, RoundedCornerShape(12.dp))
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        (1..8).forEach { value ->
+                            val active = value == semester
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (active) AppColors.accentSoft else AppColors.card)
+                                    .border(1.dp, if (active) AppColors.primary.copy(alpha = 0.45f) else AppColors.card, RoundedCornerShape(8.dp))
+                                    .clickableNoRipple { onSemester(value) }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    value.toString(),
+                                    color = if (active) AppColors.primary else AppColors.textSecondary,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                )
+                            }
+                        }
+                    }
+                }
+                item("year") {
+                    GlassDropdown(
+                        options = yearOptions,
+                        selected = academicYear,
+                        onSelect = onYear,
+                        label = { it },
+                        placeholder = strings.assistantTimetableYearLabel,
+                    )
+                }
+                item("apply") {
+                    GlassButton(
+                        text = strings.assistantTimetableApplySelection,
+                        onClick = onApply,
+                        enabled = selectedProgram != null,
+                        icon = Icons.Outlined.CalendarMonth,
+                    )
+                }
+            }
+            if (error != null) item("selection-error") { ErrorBanner(error) }
+            item("current") {
+                GlassButton(
+                    text = strings.assistantTimetableCurrentScheduleAction,
+                    onClick = onCurrent,
+                    icon = Icons.Outlined.CalendarMonth,
+                )
+            }
+        }
+    }
 }
 
 @Composable
