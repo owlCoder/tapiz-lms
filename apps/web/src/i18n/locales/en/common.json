@@ -169,7 +169,7 @@
       "description": "The page could not render correctly. Refreshing usually restores the current session.",
       "refresh": "Refresh page"
     },
-    "preparingData": "Preparing data..."
+    "preparingData": "Preparing data"
   },
   "language": {
     "label": "Language",

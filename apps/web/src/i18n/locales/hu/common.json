@@ -169,7 +169,7 @@
       "description": "Az oldal nem tudott megfelelően betölteni. A frissítés általában helyreállítja a munkamenetet.",
       "refresh": "Oldal frissítése"
     },
-    "preparingData": "Adatok előkészítése..."
+    "preparingData": "Adatok előkészítése"
   },
   "language": {
     "label": "Nyelv",
