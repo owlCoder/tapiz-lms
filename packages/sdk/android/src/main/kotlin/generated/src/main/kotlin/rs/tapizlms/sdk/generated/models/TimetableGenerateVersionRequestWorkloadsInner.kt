@@ -30,15 +30,15 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param subjectId 
- * @param studentCount 
- * @param instructorIds 
- * @param studentGroupId 
- * @param exerciseGroupIds 
- * @param groupSizes 
- * @param auditoryGroupsPerSession 
+ *
+ * @param subjectId
+ * @param studentCount
+ * @param instructorIds
+ * @param studentGroupId
+ * @param exerciseGroupIds
+ * @param groupSizes
+ * @param auditoryGroupsPerSession
  * @param preferredRoomIds
  */
 @Serializable

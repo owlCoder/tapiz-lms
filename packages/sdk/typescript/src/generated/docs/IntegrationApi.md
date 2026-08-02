@@ -57,11 +57,11 @@ const { status, data } = await apiInstance.integrationGrades(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -114,11 +114,11 @@ const { status, data } = await apiInstance.integrationGradesExport(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Binary content |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Binary content |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -168,11 +168,11 @@ const { status, data } = await apiInstance.integrationStudents(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -5,6 +5,7 @@ export interface TapizApiErrorPayload {
   status?: number;
   code?: string;
   details?: unknown;
+  requestId?: string;
   cause?: unknown;
 }
 
@@ -12,6 +13,7 @@ export class TapizApiError extends Error {
   readonly status?: number;
   readonly code?: string;
   readonly details?: unknown;
+  readonly requestId?: string;
 
   constructor(payload: TapizApiErrorPayload) {
     super(payload.message);
@@ -19,6 +21,7 @@ export class TapizApiError extends Error {
     this.status = payload.status;
     this.code = payload.code;
     this.details = payload.details;
+    this.requestId = payload.requestId;
     if (payload.cause !== undefined) {
       this.cause = payload.cause;
     }
@@ -47,12 +50,16 @@ export function toTapizApiError(error: unknown): TapizApiError {
     const code = data && typeof data === "object" && typeof (data as Record<string, unknown>).code === "string"
       ? ((data as Record<string, unknown>).code as string)
       : error.code;
+    const requestId = data && typeof data === "object" && typeof (data as Record<string, unknown>).requestId === "string"
+      ? ((data as Record<string, unknown>).requestId as string)
+      : undefined;
 
     return new TapizApiError({
       message: pickMessage(data, fallback),
       status,
       code,
       details: data,
+      requestId,
       cause: error,
     });
   }

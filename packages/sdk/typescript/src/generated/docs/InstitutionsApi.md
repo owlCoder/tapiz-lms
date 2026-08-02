@@ -73,11 +73,11 @@ const { status, data } = await apiInstance.adminInstitutionCreateChair(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**201** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -128,11 +128,11 @@ const { status, data } = await apiInstance.adminInstitutionCreateDepartment(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**201** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -183,11 +183,11 @@ const { status, data } = await apiInstance.adminInstitutionCreateFaculty(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**201** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -238,11 +238,11 @@ const { status, data } = await apiInstance.adminInstitutionCreateUniversity(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**201** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -292,12 +292,12 @@ const { status, data } = await apiInstance.adminInstitutionDeleteChair(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -347,12 +347,12 @@ const { status, data } = await apiInstance.adminInstitutionDeleteDepartment(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -402,12 +402,12 @@ const { status, data } = await apiInstance.adminInstitutionDeleteFaculty(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -457,12 +457,12 @@ const { status, data } = await apiInstance.adminInstitutionDeleteUniversity(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -512,11 +512,11 @@ const { status, data } = await apiInstance.adminInstitutionListChairsByDepartmen
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -566,11 +566,11 @@ const { status, data } = await apiInstance.adminInstitutionListDepartmentsByFacu
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -620,10 +620,10 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**410** | Error |  -  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**410** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -673,10 +673,10 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**410** | Error |  -  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**410** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -730,12 +730,12 @@ const { status, data } = await apiInstance.adminInstitutionUpdateChair(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -789,12 +789,12 @@ const { status, data } = await apiInstance.adminInstitutionUpdateDepartment(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -848,12 +848,12 @@ const { status, data } = await apiInstance.adminInstitutionUpdateFaculty(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -907,12 +907,12 @@ const { status, data } = await apiInstance.adminInstitutionUpdateUniversity(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -962,9 +962,9 @@ const { status, data } = await apiInstance.institutionListChairsByDepartment(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1014,9 +1014,9 @@ const { status, data } = await apiInstance.institutionListDepartmentsByFaculty(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1066,8 +1066,8 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1117,9 +1117,9 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**500** | Error |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1162,7 +1162,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success |  -  |
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

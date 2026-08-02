@@ -29,15 +29,15 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param subjectId 
- * @param sessionType 
- * @param groupCount 
- * @param instructorIds 
- * @param schoolHours 
- * @param expectedStudents 
- * @param studentGroupId 
+ *
+ * @param subjectId
+ * @param sessionType
+ * @param groupCount
+ * @param instructorIds
+ * @param schoolHours
+ * @param expectedStudents
+ * @param studentGroupId
  * @param coSeatedGroupIds
  * @param teachingInstructorIds
  * @param preferredRoomIds
@@ -79,7 +79,7 @@ data class TimetableGenerateVersionRequestRequirementsInner (
 ) {
 
     /**
-     * 
+     *
      *
      * Values: lecture,exercise_computer,exercise_auditory,other
      */

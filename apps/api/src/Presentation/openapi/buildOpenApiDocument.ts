@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ZodTypeAny } from "zod";
 import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
+import { errorEnvelopeSchema } from "../contracts/envelopes";
 import { authContractManifest } from "../contracts/auth/authContracts";
 import { webauthnContractManifest } from "../contracts/auth/webauthnContracts";
 import { loginEventContractManifest } from "../contracts/auth/loginEventContracts";
@@ -243,6 +244,14 @@ function buildRequestBody(contract: RouteContract): unknown | undefined {
   };
 }
 
+/** Every application response echoes the request correlation id from middleware. */
+const correlationResponseHeaders = {
+  "X-Request-ID": {
+    description: "Correlation id for support and server-log lookup.",
+    schema: { type: "string", minLength: 1, maxLength: 128 },
+  },
+};
+
 function buildResponses(contract: RouteContract): Record<string, unknown> {
   const responses: Record<string, unknown> = {};
 
@@ -250,27 +259,40 @@ function buildResponses(contract: RouteContract): Record<string, unknown> {
     if ("json" in descriptor) {
       responses[status] = {
         description: status.startsWith("2") ? "Success" : "Error",
+        headers: correlationResponseHeaders,
         content: { "application/json": { schema: toJsonSchema(descriptor.json) } },
       };
     } else if ("binary" in descriptor) {
       responses[status] = {
         description: "Binary content",
+        headers: correlationResponseHeaders,
         content: { [descriptor.contentType ?? "application/octet-stream"]: { schema: { type: "string", format: "binary" } } },
       };
     } else if ("stream" in descriptor) {
       responses[status] = {
         description: "Streamed content",
+        headers: correlationResponseHeaders,
         content: { [descriptor.contentType ?? "application/octet-stream"]: { schema: { type: "string", format: "binary" } } },
       };
     } else if ("html" in descriptor) {
-      responses[status] = { description: "HTML content", content: { "text/html": { schema: { type: "string" } } } };
+      responses[status] = { description: "HTML content", headers: correlationResponseHeaders, content: { "text/html": { schema: { type: "string" } } } };
     } else if ("redirect" in descriptor) {
-      responses[status] = { description: "Redirect" };
+      responses[status] = { description: "Redirect", headers: correlationResponseHeaders };
     } else if ("headers" in descriptor) {
-      responses[status] = { description: "Headers-only response", content: { [descriptor.contentType ?? "application/json"]: { schema: toJsonSchema(descriptor.headers) } } };
+      responses[status] = { description: "Headers-only response", headers: correlationResponseHeaders, content: { [descriptor.contentType ?? "application/json"]: { schema: toJsonSchema(descriptor.headers) } } };
     } else if ("empty" in descriptor) {
-      responses[status] = { description: "No content" };
+      responses[status] = { description: "No content", headers: correlationResponseHeaders };
     }
+  }
+
+  // These routers are runtime-gated as a unit while their database migration is unavailable.
+  // Keep the generated contract honest without changing the enabled-route response baseline.
+  if ((contract.tags.includes("timetable") || contract.tags.includes("resourceBooking")) && !responses["503"]) {
+    responses["503"] = {
+      description: "Feature temporarily unavailable",
+      headers: correlationResponseHeaders,
+      content: { "application/json": { schema: toJsonSchema(errorEnvelopeSchema) } },
+    };
   }
 
   return responses;

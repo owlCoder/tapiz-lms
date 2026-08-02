@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..", "..");
@@ -60,6 +60,19 @@ if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
     rmSync(file, { force: true });
     console.log(`Removed stale generated file: ${path.relative(OUT_DIR, file)}`);
   }
+
+  // The Kotlin template emits trailing KDoc spaces and an extra EOF newline for these
+  // newly-expanded nullable request/error models. Normalize only those touched models so
+  // regeneration stays clean without rewriting unchanged generated sources.
+  for (const file of walk(SOURCE_ROOT).filter((candidate) => {
+    const normalizedPath = candidate.replaceAll("\\", "/");
+    return normalizedPath.endsWith("models/AuthRegister400Response.kt") || normalizedPath.includes("models/TimetableGenerateVersionRequest");
+  })) {
+    const source = readFileSync(file, "utf8");
+    const normalized = source.replace(/[ \t]+$/gm, "").replace(/\n+$/u, "\n");
+    if (normalized !== source) writeFileSync(file, normalized, "utf8");
+  }
+
 }
 
 console.log(`Android SDK generated to ${OUT_DIR}`);

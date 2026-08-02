@@ -41,6 +41,7 @@ interface TimetableApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param requestId 
      * @param timetableApproveChangeRequestRequest 
@@ -60,6 +61,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param entryId 
      * @param dayOfWeek 
@@ -84,6 +86,7 @@ interface TimetableApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param versionId 
      * @param timetableCreateEntryRequest 
@@ -102,6 +105,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param timetableCreateRoomAvailabilityRequest 
      * @return [TimetableListRoomAvailability200ResponseInner]
@@ -119,6 +123,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param timetableCreateStudentGroupRequest 
      * @return [TimetableListStudentGroups200ResponseInner]
@@ -136,6 +141,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param timetableCreateTeacherAvailabilityRequest 
      * @return [TimetableListTeacherAvailability200ResponseInner]
@@ -153,6 +159,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param entryId 
      * @return [NotificationMarkAllRead200Response]
@@ -170,6 +177,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param availabilityId 
@@ -188,6 +196,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param groupId 
      * @return [NotificationMarkAllRead200Response]
@@ -205,6 +214,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param assistantId 
      * @param availabilityId 
@@ -224,6 +234,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param versionId 
      * @return [NotificationMarkAllRead200Response]
@@ -241,6 +252,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param timetableGenerateVersionRequest 
      * @return [TimetableGenerateVersion200Response]
@@ -258,6 +270,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param versionId 
      * @return [kotlin.collections.List<TimetableGetVersionHistory200ResponseInner>]
@@ -275,6 +288,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param versionId 
      * @return [kotlin.collections.List<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>]
@@ -291,6 +305,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<TimetableSubmitChangeRequest201Response>]
      */
@@ -306,6 +321,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @return [kotlin.collections.List<TimetableListRoomAvailability200ResponseInner>]
@@ -322,6 +338,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<TimetableListStudentGroups200ResponseInner>]
      */
@@ -337,6 +354,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param assistantId 
      * @return [kotlin.collections.List<TimetableListTeacherAvailability200ResponseInner>]
@@ -353,6 +371,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<TimetableListVersions200ResponseInner>]
      */
@@ -369,6 +388,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param entryId 
      * @return [TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner]
@@ -385,6 +405,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<TimetableSubmitChangeRequest201Response>]
      */
@@ -403,6 +424,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param studyProgramId 
      * @param semester 
@@ -423,6 +445,7 @@ interface TimetableApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param academicYear 
      * @return [kotlin.collections.List<TimetableMyTimetable200ResponseInner>]
@@ -442,6 +465,7 @@ interface TimetableApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param versionId 
      * @return [TimetableListVersions200ResponseInner]
@@ -461,6 +485,7 @@ interface TimetableApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param requestId 
      * @param timetableApproveChangeRequestRequest 
@@ -480,6 +505,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param timetableSubmitChangeRequestRequest 
      * @return [TimetableSubmitChangeRequest201Response]
@@ -497,6 +523,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param entryId 
      * @return [TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner]
@@ -516,6 +543,7 @@ interface TimetableApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param entryId 
      * @param timetableUpdateEntryRequest 
@@ -535,6 +563,7 @@ interface TimetableApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param groupId 
      * @param timetableUpdateStudentGroupRequest 

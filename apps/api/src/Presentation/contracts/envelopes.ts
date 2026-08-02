@@ -27,6 +27,8 @@ export const errorEnvelopeSchema = z.object({
   code: z.string().optional(),
   params: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
   message: z.string(),
+  /** Echoed x-request-id for support correlation; additive for existing clients. */
+  requestId: z.string().min(1).max(128).optional(),
 });
 
 /**

@@ -31,18 +31,18 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param studyProgramId 
- * @param semester 
- * @param academicYear 
- * @param label 
+ *
+ * @param studyProgramId
+ * @param semester
+ * @param academicYear
+ * @param label
  * @param preferredRoomIds
- * @param requirements 
- * @param workloads 
- * @param includeSaturday 
- * @param solverTimeLimitMs 
- * @param basedOnVersionId 
+ * @param requirements
+ * @param workloads
+ * @param includeSaturday
+ * @param solverTimeLimitMs
+ * @param basedOnVersionId
  */
 @Serializable
 

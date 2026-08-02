@@ -37,8 +37,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "timetableListVersions",
   "timetableLockEntry",
   "timetableMyChangeRequests",
-  "timetableMyTimetable",
-  "timetableMyTimetableForYear",
   "timetablePublishVersion",
   "timetableRejectChangeRequest",
   "timetableSubmitChangeRequest",

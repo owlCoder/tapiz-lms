@@ -34,6 +34,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param resourceBookingAddRoomEquipmentRequest 
@@ -54,6 +55,7 @@ interface ResourceBookingApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param bookingId 
      * @param resourceBookingApproveRequest 
@@ -73,6 +75,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param bookingId 
      * @return [NotificationMarkAllRead200Response]
@@ -92,6 +95,7 @@ interface ResourceBookingApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceBookingCreateRequest 
      * @return [ResourceBookingListForRoom200ResponseInner]
@@ -109,6 +113,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceBookingCreateResourceRequest 
      * @return [ResourceBookingListResources200ResponseInner]
@@ -126,6 +131,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceBookingCreateRoomRequest 
      * @return [ResourceBookingListRooms200ResponseInner]
@@ -144,6 +150,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceId 
      * @return [NotificationMarkAllRead200Response]
@@ -162,6 +169,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @return [NotificationMarkAllRead200Response]
@@ -179,6 +187,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @return [kotlin.collections.List<ResourceBookingListRoomEquipment200ResponseInner>]
@@ -195,6 +204,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListResources200ResponseInner>]
      */
@@ -210,6 +220,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListRooms200ResponseInner>]
      */
@@ -227,6 +238,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceId 
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
@@ -245,6 +257,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceId 
      * @param date 
@@ -265,6 +278,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
@@ -283,6 +297,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param date 
@@ -301,6 +316,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
      */
@@ -316,6 +332,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListResources200ResponseInner>]
      */
@@ -332,6 +349,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @return [kotlin.collections.List<ResourceBookingListRoomEquipment200ResponseInner>]
@@ -348,6 +366,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListRooms200ResponseInner>]
      */
@@ -363,6 +382,7 @@ interface ResourceBookingApi {
      *  - 401: Error
      *  - 403: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
      */
@@ -381,6 +401,7 @@ interface ResourceBookingApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param bookingId 
      * @return [ResourceBookingListForRoom200ResponseInner]
@@ -399,6 +420,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param equipmentId 
@@ -419,6 +441,7 @@ interface ResourceBookingApi {
      *  - 404: Error
      *  - 409: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceBookingRequestRequest 
      * @return [ResourceBookingListForRoom200ResponseInner]
@@ -437,6 +460,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param resourceId 
      * @param resourceBookingUpdateResourceRequest 
@@ -456,6 +480,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param resourceBookingUpdateRoomRequest 
@@ -475,6 +500,7 @@ interface ResourceBookingApi {
      *  - 403: Error
      *  - 404: Error
      *  - 500: Error
+     *  - 503: Feature temporarily unavailable
      *
      * @param roomId 
      * @param equipmentId 

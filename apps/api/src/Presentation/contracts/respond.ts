@@ -5,6 +5,8 @@ import type { z } from "zod";
 type HonoBodyData = string | ArrayBuffer | ReadableStream | Uint8Array<ArrayBuffer>;
 import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 import type { ContractResponseDescriptor, RouteContract } from "./defineContract";
+import { MessageCode } from "../../shared/errorCode";
+import { structuredError } from "../../shared/result";
 
 /**
  * Payload shape for `{ binary: true }` / `{ stream: true }` responses whose headers are only
@@ -149,7 +151,7 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
       if (isDevOrTest) {
         throw new Error(`${message}: ${result.error.message}`);
       }
-      return c.json({ message: "Greška na serveru" }, 500);
+      return c.json({ ...structuredError(MessageCode.INTERNAL_ERROR), requestId: c.get("correlationId") }, 500);
     }
     for (const [key, value] of Object.entries((payload ?? {}) as Record<string, string>)) {
       c.header(key, value);
@@ -170,7 +172,7 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
     }
     // Production: never ship a payload that fails its own contract — a shape mismatch here is a
     // server bug, not something the caller should receive as a 200 with broken data.
-    return c.json({ message: "Greška na serveru" }, 500);
+    return c.json({ ...structuredError(MessageCode.INTERNAL_ERROR), requestId: c.get("correlationId") }, 500);
   }
   // Ship the PARSED payload, not the object that was handed in. Zod strips keys the schema does
   // not declare, and that stripped copy is the only version guaranteed to match the contract —

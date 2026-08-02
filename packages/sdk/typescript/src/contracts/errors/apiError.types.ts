@@ -200,4 +200,6 @@ export interface ApiErrorBody {
   params?: Record<string, string | number>;
   /** English developer hint for migrated endpoints, or legacy prose for un-migrated ones. */
   message?: string;
+  /** Correlation id echoed by the API for support and server-log lookup. */
+  requestId?: string;
 }

@@ -21,5 +21,6 @@ export interface AuthRegister400Response {
     'code'?: string;
     'params'?: { [key: string]: AuthRegister201ResponseParamsValue; };
     'message': string;
+    'requestId'?: string;
 }
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **code** | **string** |  | [optional] [default to undefined]
 **params** | [**{ [key: string]: AuthRegister201ResponseParamsValue; }**](AuthRegister201ResponseParamsValue.md) |  | [optional] [default to undefined]
 **message** | **string** |  | [default to undefined]
+**requestId** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: AuthRegister400Response = {
     code,
     params,
     message,
+    requestId,
 };
 ```
 

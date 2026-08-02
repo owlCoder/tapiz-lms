@@ -29,10 +29,10 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param exerciseAuditory 
- * @param exerciseComputer 
+ *
+ * @param exerciseAuditory
+ * @param exerciseComputer
  */
 @Serializable
 
@@ -48,4 +48,3 @@ data class TimetableGenerateVersionRequestWorkloadsInnerGroupSizes (
 
 
 }
-

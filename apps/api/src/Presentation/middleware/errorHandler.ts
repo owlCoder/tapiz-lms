@@ -21,11 +21,11 @@ export async function errorHandler(err: unknown, c: Context): Promise<Response> 
     // legacy `{ message }` shape when no structured cause is present.
     if (isStructuredError(err.cause)) {
       return c.json(
-        { code: err.cause.code, params: err.cause.params, message: err.cause.message },
+        { code: err.cause.code, params: err.cause.params, message: err.cause.message, requestId: c.get("correlationId") },
         err.status,
       );
     }
-    return c.json({ message: err.message }, err.status);
+    return c.json({ message: err.message, requestId: c.get("correlationId") }, err.status);
   }
   getAppLogger().error("[errorHandler] Unhandled error", err);
 
@@ -43,7 +43,7 @@ export async function errorHandler(err: unknown, c: Context): Promise<Response> 
   });
   await flushTelemetry();
 
-  return c.json({ message: "Greška na serveru" }, 500);
+  return c.json({ code: "INTERNAL_ERROR", message: "Greška na serveru", requestId: c.get("correlationId") }, 500);
 }
 
 /**
@@ -63,9 +63,9 @@ export function sendError(c: Context, error: string | StructuredError, statusCod
     if (error.cause !== undefined) {
       reportCause(c, error, status);
     }
-    return c.json({ code: error.code, params: error.params, message: error.message }, status);
+    return c.json({ code: error.code, params: error.params, message: error.message, requestId: c.get("correlationId") }, status);
   }
-  return c.json({ message: error }, status);
+  return c.json({ message: error, requestId: c.get("correlationId") }, status);
 }
 
 /**

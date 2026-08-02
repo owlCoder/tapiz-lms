@@ -13,6 +13,8 @@ import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 import { resolveAllowedOrigins } from "./shared/config";
 import { getReadyValkeyClient } from "./Infrastructure/cache/valkeyClient";
+import { MessageCode } from "./shared/errorCode";
+import { structuredError } from "./shared/result";
 
 const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 
@@ -34,10 +36,8 @@ const TIMETABLE_ENABLED = process.env.TIMETABLE_ENABLED === "true";
 function featureUnavailable(): Hono {
   const r = new Hono();
   r.all("*", (c) => c.json({
-    error: {
-      code: "SERVICE_UNAVAILABLE",
-      message: "Funkcionalnost trenutno nije dostupna.",
-    },
+    ...structuredError(MessageCode.SERVICE_UNAVAILABLE),
+    requestId: c.get("correlationId"),
   }, 503));
   return r;
 }

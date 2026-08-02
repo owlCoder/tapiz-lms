@@ -30,11 +30,12 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param message 
- * @param code 
- * @param params 
+ *
+ * @param message
+ * @param code
+ * @param params
+ * @param requestId
  */
 @Serializable
 
@@ -47,10 +48,12 @@ data class AuthRegister400Response (
     val code: kotlin.String? = null,
 
     @Contextual @SerialName(value = "params")
-    val params: kotlin.collections.Map<kotlin.String, AuthRegister201ResponseParamsValue>? = null
+    val params: kotlin.collections.Map<kotlin.String, AuthRegister201ResponseParamsValue>? = null,
+
+    @SerialName(value = "requestId")
+    val requestId: kotlin.String? = null
 
 ) {
 
 
 }
-
