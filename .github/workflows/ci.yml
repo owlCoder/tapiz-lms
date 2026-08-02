@@ -120,6 +120,39 @@ jobs:
       - name: Build
         run: npm run build --workspace=apps/web
 
+  cross-domain:
+    name: Web/Android contract harness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+      - name: Check shared client contract surfaces
+        run: node scripts/checkClientContracts.mjs
+
+  android:
+    name: Android JVM tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: JVM/MockWebServer tests
+        working-directory: apps/android
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
   # Pre-existing violations, tracked but not gating.
   #
   # audit:font-scale and audit:plan-catalog were fixed on 2026-07-29 and promoted into the
