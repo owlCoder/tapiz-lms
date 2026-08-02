@@ -74,6 +74,23 @@ export default defineConfig(({ mode }) => ({
           if (id.includes("@dnd-kit")) return "vendor-dnd";
           if (id.includes("@tanstack")) return "vendor-tanstack";
 
+          // Keep the shared runtime below the browser's large-chunk warning threshold.
+          // These packages are used across many routes, but splitting them from the
+          // catch-all vendor chunk lets route chunks load without pulling unrelated
+          // editor/utility dependencies into the first authenticated screen.
+          if (id.includes("@tapizlabs/ui")) return "vendor-ui";
+          if (id.includes("/zod/")) return "vendor-zod";
+          if (id.includes("/axios/")) return "vendor-axios";
+          if (id.includes("/jotai/")) return "vendor-jotai";
+          if (id.includes("date-fns")) return "vendor-date";
+          if (id.includes("lucide-react")) return "vendor-icons";
+          if (id.includes("@simplewebauthn")) return "vendor-webauthn";
+          if (id.includes("@hookform") || id.includes("react-hook-form")) return "vendor-forms";
+          if (id.includes("react-helmet")) return "vendor-seo";
+          if (id.includes("@vercel")) return "vendor-vercel";
+          if (id.includes("/ably/")) return "vendor-realtime";
+          if (id.includes("/katex/")) return "vendor-katex";
+
           return "vendor-other";
         },
       },

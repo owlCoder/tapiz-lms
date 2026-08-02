@@ -20,6 +20,15 @@ describe("useApiError", () => {
       .toBe("Predmet ne postoji");
   });
 
+  it("reads the flattened SDK error envelope and interpolates params", () => {
+    const { result } = renderHook(() => useApiError());
+    expect(result.current.resolveApiError({
+      code: "SHEET_LOCKED",
+      message: "fallback server hint",
+      details: { code: "SHEET_LOCKED", message: "Tabela je zaključana", params: { sheetId: 12 } },
+    }, "fallback")).toBe("Tabela je zaključana");
+  });
+
   it("returns the fallback when the body is unusable", () => {
     const { result } = renderHook(() => useApiError());
     expect(result.current.resolveApiError(apiError(undefined), "fallback")).toBe("fallback");

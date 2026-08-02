@@ -155,7 +155,7 @@ export default function MyTimetablePage() {
             </Select>
           </Field>
           <div className="space-y-2">
-            <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-txt-3">
+            <label className="block text-2xs font-bold uppercase tracking-[0.08em] text-txt-3">
               {t("generate.semesterLabel")}
             </label>
             <div className="grid grid-cols-8 overflow-hidden rounded-2xl border border-border-hi bg-ink-400 p-1">

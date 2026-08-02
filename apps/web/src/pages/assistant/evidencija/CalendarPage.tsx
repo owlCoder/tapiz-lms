@@ -32,7 +32,7 @@ export default function CalendarPage() {
   });
 
   return (
-      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="flex w-full flex-col gap-6 px-2 py-6" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} />}
           title={t("page.title")}

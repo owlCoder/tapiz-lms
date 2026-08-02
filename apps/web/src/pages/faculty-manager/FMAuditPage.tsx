@@ -19,7 +19,7 @@ export default function FMAuditPage() {
   });
 
   return (
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<History size={18} />}
           title={t("pageTitle")}
@@ -42,4 +42,3 @@ export default function FMAuditPage() {
       </div>
   );
 }
-

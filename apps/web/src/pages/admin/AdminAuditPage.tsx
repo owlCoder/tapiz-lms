@@ -39,7 +39,7 @@ export default function AdminAuditPage() {
   const selectClass = `${adminInputClass} h-8 py-0 text-xs`;
 
   return (
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<History size={18} />}
           title={t("pageTitle")}
@@ -85,4 +85,3 @@ export default function AdminAuditPage() {
       </div>
   );
 }
-
