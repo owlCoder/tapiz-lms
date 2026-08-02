@@ -26,6 +26,42 @@ deferred timetable tables below.
 | `2026-07-30_sessions_created_at_timestamptz.sql` | applied (already present, verified 2026-07-30) | applied 2026-07-30 (verified) |
 | `2026-07-30_quiz_lockdown_mode.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
 | `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
+| `2026-08-02_timetable_enable_prod.sql` | **PENDING — apply for the timetable release** | already in place (no action; dev has all 13 tables + indexes) |
+
+## Pending: `2026-08-02_timetable_enable_prod.sql`
+
+**This replaces `2026-07-26_timetable_deferred.sql`, which must NOT be used.**
+
+The timetable / rooms / resource-booking feature is no longer disabled: `AppRoutes.tsx`
+now mounts the real `<FMTimetablePage />` / `<MyTimetablePage />` instead of the
+`*Unavailable` placeholders, and `navConfig.ts` no longer carries `disabled: true`.
+So the 13 tables have to exist in prod or those screens fail on first load. The
+"do not apply" decision below is therefore **closed**.
+
+Do not run the old deferred file: it was written 2026-07-26 and has since drifted
+from the Drizzle schema on 7 of its 13 tables — `resource_bookings` (missing the
+thesis-defence/guest fields, `booking_type`, `department_id`, `chair_id`,
+`study_program_id`, `contact_email`, `cancelled_at`), `timetable_versions`
+(`label`/`generated_at`/`created_by_user_id` vs its old `name`/`note`/`created_by`),
+`timetable_entries` (`occurrence_key`), `timetable_change_requests` (`change_type`,
+`proposed_instructor_id`), `timetable_version_history` (`snapshot_json`,
+`change_summary`, `changed_by_user_id`), plus `teacher_availability` /
+`room_availability` column differences. Applying it would create tables the code
+cannot read.
+
+The new file was generated from the **live dev database** on 2026-08-02, after a
+three-way check (Drizzle schema vs dev vs prod) confirmed dev is column-for-column
+identical to the schema, with all 28 indexes present.
+
+**Additive and safe:** 13 `CREATE TABLE IF NOT EXISTS` + 28 `CREATE INDEX IF NOT
+EXISTS`, wrapped in one transaction with a trailing gate that aborts if any table
+is missing. No `DROP`, no `ALTER TABLE`, no `UPDATE`, no `DELETE` — it never
+touches a row or column that exists in prod today, so it cannot lose data. Verified
+2026-08-02 by applying it twice against a scratch schema seeded with only the four
+prerequisites (`faculties`, `study_programs`, `assistants`, `subjects`, all present
+in prod): both runs succeeded, confirming idempotency.
+
+**Dev needs nothing** — it already has all 13 tables, every column and every index.
 
 ## Applied 2026-07-30: `2026-07-30_quiz_lockdown_mode.sql`
 
@@ -142,10 +178,15 @@ Two deliberate choices, both argued in the file's header:
   already study, and would make a bank deletion decide via `ON DELETE` whether
   students keep their material.
 
-## Do not apply: `2026-07-26_timetable_deferred.sql`
+## Superseded 2026-08-02 — do not apply: `2026-07-26_timetable_deferred.sql`
 
-The timetable / rooms / resource-booking feature is disabled in the UI, so its
-13 tables stay out of production until the feature actually ships:
+**Obsolete on both counts.** The feature has since shipped (so the hold below no
+longer applies), and this file's DDL has drifted from the schema on 7 of 13 tables.
+Use `2026-08-02_timetable_enable_prod.sql` instead. Kept only as a historical record.
+
+The original rationale, for context — the timetable / rooms / resource-booking
+feature was disabled in the UI, so its 13 tables stayed out of production until the
+feature actually shipped:
 
 `rooms`, `room_equipment`, `room_availability`, `resources`, `resource_bookings`,
 `resource_booking_equipment`, `student_groups`, `teacher_availability`,

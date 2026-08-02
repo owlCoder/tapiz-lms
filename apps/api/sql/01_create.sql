@@ -109,6 +109,9 @@ CREATE TABLE licenses (
   plan                  VARCHAR(32)   NOT NULL CHECK (plan IN ('starter','pro','institution')),
   status                VARCHAR(24)   NOT NULL DEFAULT 'unused' CHECK (status IN ('unused','active','revoked','expired','deactivated')),
   max_subjects          INTEGER,
+  -- Negotiated per-license storage override; NULL falls back to the plan's
+  -- plan_definitions.max_storage_bytes (see licenseShared.resolveStorageQuotaBytes).
+  max_storage_bytes     BIGINT,
   bound_type            VARCHAR(24)   CHECK (bound_type IN ('faculty','university')),
   bound_id              INTEGER,
   issued_to_email       TEXT,
@@ -183,6 +186,9 @@ CREATE TABLE subjects (
   code                  VARCHAR(20)   NOT NULL,
   academic_year         VARCHAR(9)    NOT NULL DEFAULT '',
   "absenceThreshold"    INTEGER       NOT NULL DEFAULT 5,
+  -- Optional per-subject minimum attendance %; NULL means no minimum enforced.
+  -- Bounds are enforced in Zod/SubjectBaseService, not by a CHECK constraint.
+  "minAttendancePct"    INTEGER,
   "sessionTypeLimits"   JSONB         NOT NULL DEFAULT '{}',
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
   "allowSelfEnrollment" BOOLEAN       NOT NULL DEFAULT FALSE,
@@ -875,6 +881,8 @@ CREATE TABLE plan_definitions (
   label        VARCHAR(64)  NOT NULL,
   features     JSONB        NOT NULL DEFAULT '[]',
   max_subjects INTEGER,
+  -- Default storage quota for the plan; NULL means unlimited.
+  max_storage_bytes BIGINT,
   sort_order   INTEGER      NOT NULL DEFAULT 0,
   created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
