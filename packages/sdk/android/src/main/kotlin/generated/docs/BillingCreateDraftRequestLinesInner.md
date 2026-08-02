@@ -6,7 +6,7 @@
 | ------------ | ------------- | ------------- | ------------- |
 | **description** | **kotlin.String** |  |  |
 | **quantity** | **kotlin.Int** |  |  |
-| **unitPriceMinor** | **kotlin.Int** |  |  |
+| **unitPriceMinor** | **kotlin.Long** |  |  |
 | **vatRateBps** | **kotlin.Int** |  |  [optional] |
 
 

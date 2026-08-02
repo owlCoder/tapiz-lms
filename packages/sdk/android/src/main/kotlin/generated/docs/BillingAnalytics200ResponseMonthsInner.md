@@ -5,9 +5,9 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **month** | **kotlin.String** |  |  |
-| **paidTotalMinor** | **kotlin.Int** |  |  |
+| **paidTotalMinor** | **kotlin.Long** |  |  |
 | **paidCount** | **kotlin.Int** |  |  |
-| **issuedTotalMinor** | **kotlin.Int** |  |  |
+| **issuedTotalMinor** | **kotlin.Long** |  |  |
 | **issuedCount** | **kotlin.Int** |  |  |
 
 

@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **plan** | **kotlin.String** |  |  |
-| **paidTotalMinor** | **kotlin.Int** |  |  |
+| **paidTotalMinor** | **kotlin.Long** |  |  |
 | **paidCount** | **kotlin.Int** |  |  |
 
 

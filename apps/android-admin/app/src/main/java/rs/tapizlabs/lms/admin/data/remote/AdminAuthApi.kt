@@ -13,12 +13,15 @@ import rs.tapizlabs.lms.admin.data.model.AdminTotpSetupResult
 import rs.tapizlabs.lms.admin.data.model.AdminVerify2faRequest
 
 /**
- * Hand-written admin auth contract — STUB/TODO bodies aside, this is the real
- * shape of the endpoints; only the generated `:sdk-android` client is deferred
- * until the backend contracts are migrated for this app. Method bodies below
- * are Retrofit `suspend fun` declarations (no body needed — Retrofit generates
- * the implementation), but network calls are not exercised from the UI yet
- * beyond `login()` in this scaffolding pass.
+ * Hand-written admin auth contract.
+ *
+ * The backend currently issues only an access token for `super_admin` login and
+ * TOTP completion. Its `/auth/refresh` route accepts refresh sessions only for
+ * `assistant` and `student`, and rejects `super_admin`; consequently this API
+ * intentionally has no admin refresh call until that server contract changes.
+ *
+ * Method bodies below are Retrofit `suspend fun` declarations (no body needed —
+ * Retrofit generates the implementation).
  */
 interface AdminAuthApi {
 

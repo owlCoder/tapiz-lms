@@ -35,7 +35,7 @@ import rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response
 import rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner
 import rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInner
 import rs.tapizlms.sdk.generated.models.ScoreSheetSetCellRequest
-import rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200ResponseColumnsInner
+import rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseColumnsInner
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -198,7 +198,7 @@ private fun toAssistantSheetView(row: ScoreSheetGet200Response): AssistantSheetV
     rows = row.rows.map(::toAssistantScoreRow),
 )
 
-private fun toScoreColumn(row: ScoreSheetStudentSheet200ResponseColumnsInner): ScoreColumn = ScoreColumn(
+private fun toScoreColumn(row: ScoreSheetGet200ResponseColumnsInner): ScoreColumn = ScoreColumn(
     id = row.id,
     name = row.name,
     type = row.type.value,

@@ -40,8 +40,6 @@ data class AssistantSubjectDetailUiState(
     // ── Shared documents (read-only tree; gated 'documents') ─────────────────
     val documents: DocumentTree? = null,
     val documentsLocked: Boolean = false, // plan excludes 'documents' (403)
-    /** Count of newly-shared documents not yet seen (badge). */
-    val unseenDocuments: Int = 0,
 )
 
 /**
@@ -93,20 +91,6 @@ class AssistantSubjectDetailViewModel @Inject constructor(
             when (val docs = documentRepo.tree(subjectId)) {
                 is Outcome.Success -> _state.update { it.copy(documents = docs.data, documentsLocked = false) }
                 is Outcome.Failure -> if (docs.isFeatureLocked) _state.update { it.copy(documentsLocked = true) }
-            }
-            // Unseen-shared badge — best-effort; a lock/failure just shows no badge.
-            (documentRepo.unseenCount() as? Outcome.Success)?.let { ok ->
-                _state.update { it.copy(unseenDocuments = ok.data) }
-            }
-        }
-    }
-
-    /** Mark all shared documents seen, clearing the badge (best-effort). */
-    fun markDocumentsSeen() {
-        if (_state.value.unseenDocuments == 0) return
-        viewModelScope.launch {
-            if (documentRepo.markSeen() is Outcome.Success) {
-                _state.update { it.copy(unseenDocuments = 0) }
             }
         }
     }

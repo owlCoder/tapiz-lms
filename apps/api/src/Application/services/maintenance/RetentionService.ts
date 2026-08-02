@@ -11,11 +11,15 @@ import type { IRetentionService, RetentionRunReport } from "../../../Domain/serv
  * - audit_logs: purged after 12 months by default (aligned with the other operational logs).
  * - content_drafts: purged past their own expires_at (7-day TTL set on write).
  * - office_hours_slots: purged 12 months after the slot's start time by default (bookings cascade).
+ * - completed practice quiz attempts: only the latest 10 per (student, quiz) are retained;
+ *   older completed practice rows are purged and attempt_answers cascade with the parent.
+ *   Active/unsubmitted attempts are retained and academic/non-practice attempts are untouched.
  * - quiz_attempts: in-progress JSON (draftAnswers/questionOrder/optionOrders) is cleared
- *   12 months after submission by default — score/maxScore and attempt_answers.selectedOptions
- *   (still shown in results review) are never touched.
- * - Grades/scoresheets, knowledge results (scores + selected answers), forms, documents,
- *   materials: NEVER purged.
+ *   after the per-university cutoff — score/maxScore and attempt_answers.selectedOptions are
+ *   never touched by this stripping step. Academic/non-practice attempts are never deleted.
+ * - Grades/scoresheets and academic knowledge results (scores + selected answers), forms,
+ *   documents, materials: NEVER purged. Practice attempts beyond the cap are the explicit
+ *   exception and are deleted together with their answer rows.
  *
  * The 5 month-counts above are global defaults. A university can override any of them
  * (`universities.notification_retention_months` etc., see institution.schema.ts) — the
@@ -27,6 +31,7 @@ const NOTIFICATION_RETENTION_MONTHS = 12;
 const ACTIVITY_LOG_RETENTION_MONTHS = 12;
 const AUDIT_LOG_RETENTION_MONTHS = 12;
 const OFFICE_HOURS_RETENTION_MONTHS = 12;
+const PRACTICE_QUIZ_ATTEMPTS_KEEP_COUNT = 10;
 const QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS = 12;
 /**
  * Shorter than the 12 months used elsewhere (#159). These rows exist to answer "is this sign-in
@@ -67,6 +72,7 @@ export class RetentionService implements IRetentionService {
       activityLogs: ACTIVITY_LOG_RETENTION_MONTHS,
       auditLogs: AUDIT_LOG_RETENTION_MONTHS,
       officeHours: OFFICE_HOURS_RETENTION_MONTHS,
+      practiceQuizAttemptsKeepCount: PRACTICE_QUIZ_ATTEMPTS_KEEP_COUNT,
       quizAttemptPayloads: QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS,
       loginEvents: LOGIN_EVENT_RETENTION_MONTHS,
     };
@@ -86,6 +92,7 @@ export class RetentionService implements IRetentionService {
       auditLogsDeleted: 0,
       draftsDeleted: 0,
       officeHoursSlotsDeleted: 0,
+      practiceQuizAttemptsDeleted: 0,
       quizAttemptPayloadsStripped: 0,
       loginEventsDeleted: 0,
       refreshTokensDeleted: 0,
@@ -100,6 +107,7 @@ export class RetentionService implements IRetentionService {
       report.auditLogsDeleted = counts.auditLogs;
       report.draftsDeleted = counts.expiredDrafts;
       report.officeHoursSlotsDeleted = counts.expiredOfficeHoursSlots;
+      report.practiceQuizAttemptsDeleted = counts.practiceQuizAttemptsToDelete;
       report.quizAttemptPayloadsStripped = counts.quizAttemptPayloadsToStrip;
       report.loginEventsDeleted = counts.loginEvents;
       report.refreshTokensDeleted = counts.refreshTokens;
@@ -127,6 +135,7 @@ export class RetentionService implements IRetentionService {
       && (await drain(() => this.repo.deleteAuditLogsBatch(defaults.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(defaults.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
+      && (await drain(() => this.repo.deletePracticeQuizAttemptsBatch(defaults.practiceQuizAttemptsKeepCount, BATCH_SIZE), (n) => { report.practiceQuizAttemptsDeleted += n; }))
       && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(defaults.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }))
       && (await drain(() => this.repo.deleteLoginEventsBatch(defaults.loginEvents, BATCH_SIZE), (n) => { report.loginEventsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredRefreshTokensBatch(BATCH_SIZE), (n) => { report.refreshTokensDeleted += n; }));

@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import type {
-  IRetentionRepository, RetentionCandidateCounts, RetentionDefaultMonths,
+  IRetentionRepository, RetentionCandidateCounts, RetentionPolicyDefaults,
 } from "../../../Domain/repositories/maintenance/IRetentionRepository";
 
 const ACADEMIC_YEAR_RE = "^[0-9]{4}/[0-9]{4}$";
@@ -26,8 +26,8 @@ export class RetentionRepository implements IRetentionRepository {
     return result.rows.map((r) => String((r as { academic_year: string }).academic_year));
   }
 
-  async countPurgeCandidates(years: string[], defaults: RetentionDefaultMonths): Promise<RetentionCandidateCounts> {
-    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents, refreshTokens] = await Promise.all([
+  async countPurgeCandidates(years: string[], defaults: RetentionPolicyDefaults): Promise<RetentionCandidateCounts> {
+    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
@@ -62,6 +62,21 @@ export class RetentionRepository implements IRetentionRepository {
         WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaults.officeHours}) || ' months')::interval
       `),
       this.count(sql`
+        SELECT COUNT(*)::int AS n
+        FROM (
+          SELECT qa.id,
+                 ROW_NUMBER() OVER (
+                   PARTITION BY qa.student_id, qa.quiz_id
+                   ORDER BY qa."submittedAt" DESC, qa.id DESC
+                 ) AS attempt_rank
+          FROM quiz_attempts qa
+          JOIN quizzes qz ON qz.id = qa.quiz_id
+          WHERE qz."isPractice" IS TRUE
+            AND qa."submittedAt" IS NOT NULL
+        ) practice_attempts
+        WHERE practice_attempts.attempt_rank > ${defaults.practiceQuizAttemptsKeepCount}
+      `),
+      this.count(sql`
         SELECT COUNT(*)::int AS n FROM quiz_attempts qa
         LEFT JOIN quizzes qz ON qz.id = qa.quiz_id
         LEFT JOIN assistants qas ON qas.id = qz.assistant_id
@@ -78,7 +93,7 @@ export class RetentionRepository implements IRetentionRepository {
         SELECT COUNT(*)::int AS n FROM refresh_tokens WHERE expires_at < NOW()
       `),
     ]);
-    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
+    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
   }
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
@@ -184,6 +199,32 @@ export class RetentionRepository implements IRetentionRepository {
         LEFT JOIN assistants aso ON aso.id = ohs.assistant_id
         LEFT JOIN universities uo ON uo.id = aso."universityId"
         WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaultMonths}) || ' months')::interval
+        LIMIT ${limit}
+      )
+    `);
+    return result.rowCount ?? 0;
+  }
+
+  async deletePracticeQuizAttemptsBatch(keepCount: number, limit: number): Promise<number> {
+    // attempt_answers.attempt_id has an ON DELETE CASCADE FK in the bootstrap/schema, so deleting
+    // the parent atomically removes the per-question answers as well. Rank only completed practice
+    // attempts per student and quiz; active attempts never enter the ranked set.
+    const result = await this.db.execute(sql`
+      DELETE FROM quiz_attempts WHERE id IN (
+        SELECT practice_attempts.id
+        FROM (
+          SELECT qa.id,
+                 ROW_NUMBER() OVER (
+                   PARTITION BY qa.student_id, qa.quiz_id
+                   ORDER BY qa."submittedAt" DESC, qa.id DESC
+                 ) AS attempt_rank
+          FROM quiz_attempts qa
+          JOIN quizzes qz ON qz.id = qa.quiz_id
+          WHERE qz."isPractice" IS TRUE
+            AND qa."submittedAt" IS NOT NULL
+        ) practice_attempts
+        WHERE practice_attempts.attempt_rank > ${keepCount}
+        ORDER BY practice_attempts.id
         LIMIT ${limit}
       )
     `);

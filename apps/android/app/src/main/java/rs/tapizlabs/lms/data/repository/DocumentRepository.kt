@@ -50,21 +50,6 @@ class DocumentRepository @Inject constructor(
             }
         }
 
-    /** Count of documents shared with the assistant they haven't seen yet (badge). */
-    suspend fun unseenCount(): Outcome<Int> =
-        apiCall {
-            val response = documentsApi.documentUnseenCount()
-            if (!response.isSuccessful) throw HttpException(response)
-            requireNotNull(response.body()) { "documentUnseenCount: successful response with null body" }.count
-        }
-
-    /** Marks all shared documents as seen (clears the badge). */
-    suspend fun markSeen(): Outcome<Unit> =
-        apiCall {
-            val response = documentsApi.documentMarkSharesSeen()
-            if (!response.isSuccessful) throw HttpException(response)
-        }
-
     /** Rename a document (only owner/edit permission); invalidates the subject tree. */
     suspend fun renameDocument(subjectId: Int, documentId: Int, title: String): Outcome<Unit> =
         apiCall { api.renameDocument(documentId, RenameDocumentRequest(title)) }.toUnit().alsoInvalidate(subjectId)

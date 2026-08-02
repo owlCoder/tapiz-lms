@@ -1,15 +1,15 @@
-# tapiz-lms / apps/api Rules
+# tapiz-lms / apps/api — Rules
 
 TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**. Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md) for navigation.
 
 ## Structure
 
-- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all 40 domains migrated), middleware, OpenAPI, request schemas.
+- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (40 contract-first domains), middleware, OpenAPI and request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## RouteContract pattern (the only pattern for new routes; all domains are migrated — see `MAP.md` for per-domain quirks and exceptions)
+## RouteContract pattern (the only pattern for new routes)
 
 A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
 
@@ -22,11 +22,11 @@ A domain's routing + OpenAPI doc come from **one** declarative source: a contrac
 
 ## Legacy route pattern (remaining exceptions only)
 
-No legacy route surface remains except `auth`'s `authTotpRoutes.ts` (TOTP/QR sub-router) and a handful of deliberate non-contract registrations documented in `MAP.md`: CRON-secret-authenticated routes (`attendance`/`knowledge` `/flush`), the shadowed `system` `healthFull` route, and multipart upload routes (request-side `formData()` doesn't fit the contract's Zod `body` shape). `respond()`'s binary descriptor now accepts a per-request `{ body, contentType?, contentDisposition?, contentLength?, cacheControl? }` payload (see `respond.ts`'s `BinaryResponsePayload`), so binary/file *downloads* (e.g. material's public attachment download, `billingPdf`) are contract-first like everything else. If you touch one of these:
+The remaining non-contract registrations are deliberate: `authTotpRoutes.ts`, CRON-secret routes, multipart uploads, and the shadowed `system` `healthFull` route. Binary downloads are contract-first when their response headers are static; see `MAP.md` for the exact list. If you touch a legacy route:
 
 - Route validates `params`, `query`, and `body` with Zod, then calls service.
 - Route must not contain business logic, SQL/ORM details, or complex branching.
-- OpenAPI for these routes is hand-maintained / not generated — do not assume `buildOpenApiDocument.ts` covers them.
+- Do not assume `buildOpenApiDocument.ts` covers it; verify the route's current contract/manifest and tests before changing it.
 
 ## Rules (both patterns)
 
@@ -91,7 +91,7 @@ Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touc
 
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 
-Decided 2026-07-16 (analysis in `_local/reference/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future Campus-plan feature. To keep that path cheap:
+Decided 2026-07-16 (analysis in `_local/reference/lms/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future Campus-plan feature. To keep that path cheap:
 
 - `authenticate` puts a `TenantContext` (`universityId`/`facultyId` from JWT claims) on the request: `c.get("tenant")` (`Infrastructure/tenancy/tenantContext.ts`).
 - **New** repositories/services obtain their DB handle via `getDb(tenant)` (`Infrastructure/db/index.ts`) instead of importing `db` directly. It returns the shared `db` today — it is a seam, not a router. Existing repositories are NOT being migrated retroactively; convert opportunistically when touching one.

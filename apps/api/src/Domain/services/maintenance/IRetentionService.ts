@@ -13,6 +13,8 @@ export interface RetentionRunReport {
   refreshTokensDeleted: number;
   draftsDeleted: number;
   officeHoursSlotsDeleted: number;
+  /** Completed practice attempts removed; their attempt_answers cascade with the parent row. */
+  practiceQuizAttemptsDeleted: number;
   quizAttemptPayloadsStripped: number;
   /** False when the time budget ran out before all batches drained — cron simply calls again. */
   done: boolean;

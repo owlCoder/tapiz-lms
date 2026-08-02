@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **boundType** | [**inline**](#BoundType) |  |  |
-| **paidTotalMinor** | **kotlin.Int** |  |  |
+| **paidTotalMinor** | **kotlin.Long** |  |  |
 | **paidCount** | **kotlin.Int** |  |  |
 
 

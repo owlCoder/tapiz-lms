@@ -2,6 +2,12 @@ import { useEffect, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 import i18n, { ensureNamespace, type Namespace } from './config'
 
+const NAMESPACE_SEPARATOR = '\u0000'
+
+function namespacesFromKey(key: string) {
+  return key.split(NAMESPACE_SEPARATOR) as Namespace[]
+}
+
 function isReady(lang: string, namespaces: Namespace[]) {
   return namespaces.every(n => i18n.hasResourceBundle(lang, n))
 }
@@ -12,6 +18,7 @@ function isReady(lang: string, namespaces: Namespace[]) {
  */
 export function useNamespace(ns: Namespace | Namespace[]) {
   const namespaces = Array.isArray(ns) ? ns : [ns]
+  const namespaceKey = namespaces.join(NAMESPACE_SEPARATOR)
   const primaryNs = namespaces[0]
   const lang = i18n.language
 
@@ -19,24 +26,24 @@ export function useNamespace(ns: Namespace | Namespace[]) {
 
   // Initial load on mount (or if ns changes)
   useEffect(() => {
-    if (isReady(lang, namespaces)) return
+    const requestedNamespaces = namespacesFromKey(namespaceKey)
+    if (isReady(i18n.language, requestedNamespaces)) return
     let cancelled = false
-    Promise.all(namespaces.map(n => ensureNamespace(n))).then(() => {
+    Promise.all(requestedNamespaces.map(n => ensureNamespace(n))).then(() => {
       if (!cancelled) forceUpdate()
     })
     return () => { cancelled = true }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [primaryNs])
+  }, [namespaceKey])
 
   // Reload namespace for new language on every language switch
   useEffect(() => {
+    const requestedNamespaces = namespacesFromKey(namespaceKey)
     const handler = () => {
-      Promise.all(namespaces.map(n => ensureNamespace(n))).then(() => forceUpdate())
+      Promise.all(requestedNamespaces.map(n => ensureNamespace(n))).then(() => forceUpdate())
     }
     i18n.on('languageChanged', handler)
     return () => i18n.off('languageChanged', handler)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [primaryNs])
+  }, [namespaceKey])
 
   const result = useTranslation(primaryNs)
   const ready = isReady(lang, namespaces)

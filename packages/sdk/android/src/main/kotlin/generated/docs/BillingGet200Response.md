@@ -23,10 +23,10 @@
 | **buyerEmail** | **kotlin.String** |  |  |
 | **sellerSnapshot** | [**BillingList200ResponseInnerSellerSnapshot**](BillingList200ResponseInnerSellerSnapshot.md) |  |  |
 | **currency** | **kotlin.String** |  |  |
-| **subtotalMinor** | **kotlin.Int** |  |  |
+| **subtotalMinor** | **kotlin.Long** |  |  |
 | **vatRateBps** | **kotlin.Int** |  |  |
-| **vatMinor** | **kotlin.Int** |  |  |
-| **totalMinor** | **kotlin.Int** |  |  |
+| **vatMinor** | **kotlin.Long** |  |  |
+| **totalMinor** | **kotlin.Long** |  |  |
 | **issueDate** | **kotlin.String** |  |  |
 | **supplyDate** | **kotlin.String** |  |  |
 | **dueDate** | **kotlin.String** |  |  |

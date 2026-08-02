@@ -59,7 +59,7 @@ data class PlanAdminList200ResponseInner (
     val maxSubjects: kotlin.Int?,
 
     @SerialName(value = "maxStorageBytes")
-    val maxStorageBytes: kotlin.Int?,
+    val maxStorageBytes: kotlin.Long?,
 
     @SerialName(value = "sortOrder")
     val sortOrder: kotlin.Int

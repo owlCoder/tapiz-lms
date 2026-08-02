@@ -35,7 +35,8 @@ export default function TotpSetupWizard({
 
   // Auto-advance to recovery when codes are provided after verify
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // Intentional prop-to-state synchronization: recovery codes arrive asynchronously after verification.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- advance the wizard when async recovery codes arrive
     if (recoveryCodes?.length && step === "verify") setStep("recovery");
   }, [recoveryCodes, step]);
 

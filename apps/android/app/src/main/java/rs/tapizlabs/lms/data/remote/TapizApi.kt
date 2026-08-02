@@ -139,10 +139,10 @@ interface TapizApi {
     // subjectPosts()/postAttachmentUrl() migrated to the generated PostsApi — see PostRepository.
 
     // ---- Documents (assistant shared docs, read-only on mobile) ----
-    // documentTree()/unseenSharedDocuments()/markSharedDocumentsSeen()/deleteDocument()/
-    // renameDocumentFolder()/deleteDocumentFolder() migrated to the generated DocumentsApi — see
-    // DocumentRepository. renameDocument (rename) stays here: documentUpdate is excluded from
-    // Android codegen (see documentsContracts.ts).
+    // documentTree()/deleteDocument()/renameDocumentFolder()/deleteDocumentFolder() migrated to
+    // the generated DocumentsApi — see DocumentRepository. The old unseen-shared badge endpoints
+    // are no longer part of the current REST contract. renameDocument stays here because
+    // documentUpdate is excluded from Android codegen (see documentsContracts.ts).
     @PATCH("documents/{id}")
     suspend fun renameDocument(@Path("id") id: Int, @Body body: RenameDocumentRequest): MessageResponse
 

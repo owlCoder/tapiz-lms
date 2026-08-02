@@ -36,7 +36,8 @@ data class AdminTotpSetupResult(
 
 @Serializable
 data class AdminTotpConfirmRequest(
-    val code: String,
+    /** Wire name matches `totpConfirmSchema` on POST /auth/admin/totp/confirm. */
+    val totpCode: String,
 )
 
 @Serializable

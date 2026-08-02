@@ -217,15 +217,15 @@ fun AssistantSubjectDetailScreen(
             }
             item {
                 // Read-only browser for the subject's shared documents (gated
-                // 'documents'); the badge counts documents newly shared with me.
+                // 'documents'); the current REST contract no longer exposes a
+                // separate unseen-count/mark-seen document endpoint.
                 ViewRow(
                     Icons.Outlined.Description,
                     strings.assistantDocumentsTitle,
                     strings.assistantViewDocumentsSubtitle,
                     unlocked = !state.documentsLocked,
-                    onClick = { vm.markDocumentsSeen(); documentsOpen = true },
+                    onClick = { documentsOpen = true },
                     onLocked = onDocumentsLocked,
-                    count = state.unseenDocuments.takeIf { it > 0 },
                 )
             }
         }

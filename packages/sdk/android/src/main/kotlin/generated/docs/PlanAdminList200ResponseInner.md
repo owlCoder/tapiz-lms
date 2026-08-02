@@ -9,7 +9,7 @@
 | **label** | **kotlin.String** |  |  |
 | **features** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  |
 | **maxSubjects** | **kotlin.Int** |  |  |
-| **maxStorageBytes** | **kotlin.Int** |  |  |
+| **maxStorageBytes** | **kotlin.Long** |  |  |
 | **sortOrder** | **kotlin.Int** |  |  |
 
 

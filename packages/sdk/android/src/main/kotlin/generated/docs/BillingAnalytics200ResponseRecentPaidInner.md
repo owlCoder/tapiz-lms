@@ -9,7 +9,7 @@
 | **buyerName** | **kotlin.String** |  |  |
 | **plan** | **kotlin.String** |  |  |
 | **boundType** | [**inline**](#BoundType) |  |  |
-| **totalMinor** | **kotlin.Int** |  |  |
+| **totalMinor** | **kotlin.Long** |  |  |
 | **currency** | **kotlin.String** |  |  |
 | **paidAt** | **kotlin.String** |  |  |
 

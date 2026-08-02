@@ -87,8 +87,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stats.perSession, stats.totalStudents, thresholdPercent]);
+  }, [stats.perSession, stats.totalStudents, thresholdPercent, t]);
 
   const totalStudents = resolveTotalStudents(stats.totalStudents);
   if (stats.perSession.length === 0)

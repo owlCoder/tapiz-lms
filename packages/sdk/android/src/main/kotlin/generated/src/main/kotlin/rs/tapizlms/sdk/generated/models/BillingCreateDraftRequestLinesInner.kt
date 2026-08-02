@@ -47,7 +47,7 @@ data class BillingCreateDraftRequestLinesInner (
     val quantity: kotlin.Int,
 
     @SerialName(value = "unitPriceMinor")
-    val unitPriceMinor: kotlin.Int,
+    val unitPriceMinor: kotlin.Long,
 
     @SerialName(value = "vatRateBps")
     val vatRateBps: kotlin.Int? = null

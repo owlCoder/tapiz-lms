@@ -4837,7 +4837,8 @@
                             "nullable": true,
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "features": {
                             "type": "array",
@@ -12408,7 +12409,8 @@
                       "subtotalMinor": {
                         "type": "integer",
                         "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
+                        "maximum": 9007199254740991,
+                        "format": "int64"
                       },
                       "vatRateBps": {
                         "type": "integer",
@@ -12418,12 +12420,14 @@
                       "vatMinor": {
                         "type": "integer",
                         "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
+                        "maximum": 9007199254740991,
+                        "format": "int64"
                       },
                       "totalMinor": {
                         "type": "integer",
                         "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
+                        "maximum": 9007199254740991,
+                        "format": "int64"
                       },
                       "issueDate": {
                         "nullable": true,
@@ -12792,7 +12796,8 @@
                         "unitPriceMinor": {
                           "type": "integer",
                           "minimum": 0,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -12999,7 +13004,8 @@
                         "subtotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -13009,12 +13015,14 @@
                         "vatMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "totalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "issueDate": {
                           "nullable": true,
@@ -13328,7 +13336,8 @@
                           "paidTotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "paidCount": {
                             "type": "integer",
@@ -13338,7 +13347,8 @@
                           "issuedTotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "issuedCount": {
                             "type": "integer",
@@ -13368,7 +13378,8 @@
                           "paidTotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "paidCount": {
                             "type": "integer",
@@ -13400,7 +13411,8 @@
                           "paidTotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "paidCount": {
                             "type": "integer",
@@ -13422,12 +13434,14 @@
                         "currentMonthPaidMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "previousMonthPaidMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "momGrowthBps": {
                           "nullable": true,
@@ -13438,7 +13452,8 @@
                         "ytdPaidTotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "ytdPaidCount": {
                           "type": "integer",
@@ -13448,7 +13463,8 @@
                         "outstandingTotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "outstandingCount": {
                           "type": "integer",
@@ -13458,12 +13474,14 @@
                         "overdueTotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "allTimePaidTotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         }
                       },
                       "required": [
@@ -13512,7 +13530,8 @@
                           "totalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "currency": {
                             "type": "string"
@@ -13763,13 +13782,15 @@
                     "storageBytesUsed": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "storageBytesQuota": {
                       "nullable": true,
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "periodStart": {
                       "type": "string"
@@ -14425,7 +14446,8 @@
                     "subtotalMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "vatRateBps": {
                       "type": "integer",
@@ -14435,12 +14457,14 @@
                     "vatMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "totalMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "issueDate": {
                       "nullable": true,
@@ -14522,12 +14546,14 @@
                           "unitPriceMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "lineSubtotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "vatRateBps": {
                             "type": "integer",
@@ -14537,12 +14563,14 @@
                           "lineVatMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "lineTotalMinor": {
                             "type": "integer",
                             "minimum": -9007199254740991,
-                            "maximum": 9007199254740991
+                            "maximum": 9007199254740991,
+                            "format": "int64"
                           },
                           "sortOrder": {
                             "type": "integer",
@@ -14926,7 +14954,8 @@
                         "unitPriceMinor": {
                           "type": "integer",
                           "minimum": 0,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -15133,7 +15162,8 @@
                         "subtotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -15143,12 +15173,14 @@
                         "vatMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "totalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "issueDate": {
                           "nullable": true,
@@ -15669,7 +15701,8 @@
                         "subtotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -15679,12 +15712,14 @@
                         "vatMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "totalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "issueDate": {
                           "nullable": true,
@@ -16232,7 +16267,8 @@
                         "subtotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -16242,12 +16278,14 @@
                         "vatMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "totalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "issueDate": {
                           "nullable": true,
@@ -16789,7 +16827,8 @@
                         "subtotalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "vatRateBps": {
                           "type": "integer",
@@ -16799,12 +16838,14 @@
                         "vatMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "totalMinor": {
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "issueDate": {
                           "nullable": true,
@@ -17287,7 +17328,8 @@
                     "subtotalMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "vatRateBps": {
                       "type": "integer",
@@ -17297,12 +17339,14 @@
                     "vatMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "totalMinor": {
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "issueDate": {
                       "nullable": true,
@@ -40274,7 +40318,8 @@
                         "nullable": true,
                         "type": "integer",
                         "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
+                        "maximum": 9007199254740991,
+                        "format": "int64"
                       },
                       "boundType": {
                         "nullable": true,
@@ -40583,7 +40628,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "format": "int64"
                   },
                   "issuedToEmail": {
                     "nullable": true,
@@ -40677,7 +40723,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -41040,7 +41087,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -41412,7 +41460,8 @@
                       "nullable": true,
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "boundType": {
                       "nullable": true,
@@ -42042,7 +42091,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -42435,7 +42485,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -42810,7 +42861,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -43185,7 +43237,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -43586,7 +43639,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -43954,7 +44008,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "format": "int64"
                   },
                   "issuedToEmail": {
                     "nullable": true,
@@ -44048,7 +44103,8 @@
                           "nullable": true,
                           "type": "integer",
                           "minimum": -9007199254740991,
-                          "maximum": 9007199254740991
+                          "maximum": 9007199254740991,
+                          "format": "int64"
                         },
                         "boundType": {
                           "nullable": true,
@@ -44400,7 +44456,8 @@
                         "nullable": true,
                         "type": "integer",
                         "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
+                        "maximum": 9007199254740991,
+                        "format": "int64"
                       },
                       "sortOrder": {
                         "type": "integer",
@@ -44583,7 +44640,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "format": "int64"
                   },
                   "sortOrder": {
                     "type": "integer",
@@ -44636,7 +44694,8 @@
                       "nullable": true,
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "sortOrder": {
                       "type": "integer",
@@ -44867,7 +44926,8 @@
                       "nullable": true,
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "sortOrder": {
                       "type": "integer",
@@ -45110,7 +45170,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "format": "int64"
                   },
                   "sortOrder": {
                     "type": "integer",
@@ -45158,7 +45219,8 @@
                       "nullable": true,
                       "type": "integer",
                       "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
+                      "maximum": 9007199254740991,
+                      "format": "int64"
                     },
                     "sortOrder": {
                       "type": "integer",
@@ -53511,6 +53573,17 @@
                     "type": "string",
                     "maxLength": 200
                   },
+                  "preferredRoomIds": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    }
+                  },
                   "requirements": {
                     "default": [],
                     "maxItems": 200,
@@ -53564,6 +53637,36 @@
                           "minimum": 0,
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
+                        },
+                        "coSeatedGroupIds": {
+                          "maxItems": 50,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "teachingInstructorIds": {
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "preferredRoomIds": {
+                          "maxItems": 50,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
                         }
                       },
                       "required": [
@@ -53640,6 +53743,16 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 32
+                        },
+                        "preferredRoomIds": {
+                          "maxItems": 50,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
                         }
                       },
                       "required": [
@@ -53671,6 +53784,7 @@
                   "semester",
                   "academicYear",
                   "label",
+                  "preferredRoomIds",
                   "requirements",
                   "workloads",
                   "includeSaturday"

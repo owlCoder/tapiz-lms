@@ -9,9 +9,9 @@
   - `core/` — `Outcome`, `TtlCache`, `DateFormat`, `AttachmentDownloader`, Hilt DI.
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
   - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
-  - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
-  - `ui/<feature>/` — `auth`, `home`, `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`).
-- `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md`, etc. (no `ROADMAP.md` on disk despite `CLAUDE.md` mentioning it.)
+  - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`; `AssistantTimetableRepository` consumes the assistant/faculty timetable read contract.
+  - `ui/<feature>/` — `auth`, `home`, `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens, including `timetable`), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`).
+- `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md` and historical decision notes.
 - `gradle/` + `gradle/wrapper/` — this app's own Gradle wrapper.
 - `play-store-assets/`
 

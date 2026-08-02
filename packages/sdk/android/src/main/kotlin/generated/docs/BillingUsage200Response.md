@@ -7,8 +7,8 @@
 | **boundType** | [**inline**](#BoundType) |  |  |
 | **boundId** | **kotlin.Int** |  |  |
 | **activeStudentCount** | **kotlin.Int** |  |  |
-| **storageBytesUsed** | **kotlin.Int** |  |  |
-| **storageBytesQuota** | **kotlin.Int** |  |  |
+| **storageBytesUsed** | **kotlin.Long** |  |  |
+| **storageBytesQuota** | **kotlin.Long** |  |  |
 | **periodStart** | **kotlin.String** |  |  |
 | **periodEnd** | **kotlin.String** |  |  |
 

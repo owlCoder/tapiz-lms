@@ -14,7 +14,7 @@ React + TypeScript UI with feature-based architecture.
 
 ## API Calls — SDK First
 
-All API calls go through `@tapizlabs/sdk`. Do not write raw `axios`/`fetch`.
+All API calls go through `@tapizlabs/sdk`. Do not write raw `axios`/`fetch`, except for the narrowly documented unload-keepalive path: a `beforeunload`/`pagehide` `fetch(..., { keepalive: true })` may be used for a final best-effort `PATCH`/`DELETE` when the browser is leaving the page and the normal async SDK request cannot be awaited reliably. Keep those calls isolated, authenticated with `unloadAuthHeaders()`, and never use this exception for normal foreground API traffic.
 
 ```ts
 // Correct: import service from SDK subpath
@@ -25,7 +25,7 @@ import { attendanceService } from "@tapizlabs/sdk/attendance";
 queryFn: () => authService.login(payload).then(r => r.data)
 ```
 
-Available subpaths: `auth`, `attendance`, `admin`, `analytics`, `audit`, `billing`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `license`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `plan`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `students`, `subjects`, `system`, `todos`, `activity-log`, `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see root `CLAUDE.md`. `api-keys` is admin CRUD only (issue/list/revoke machine-to-machine keys) — the actual `/integrations/*` read API those keys unlock is called by external systems directly, never through this SDK.
+Available subpaths include `auth`, `attendance`, `admin`, `analytics`, `audit`, `billing`, `decks`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `license`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `plan`, `posts`, `reports`, `resource-booking`, `score-sheets`, `settings`, `storage`, `storage-settings`, `students`, `subjects`, `system`, `timetable`, `todos`, `activity-log`, and `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see the workspace root `CLAUDE.md`. `api-keys` is admin CRUD only; external systems call the `/integrations/*` API directly.
 
 Contracts/shared types: `import type { ... } from "@tapizlabs/sdk/contracts"`.
 
@@ -50,7 +50,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Until the matching DS release is consumed by the running app, use `shared/components/ui/ThemedSplitEmptyState` as the single compatibility wrapper for broad split empty states. Do not recreate this layout inside pages.
 - PageHeader, EmptyState, and SidePanel graphics must reuse their semantic icon, remain at 4–8% opacity, use token colors, and never capture pointer events.
 - Dialogs must use DS `BaseModal` or `ConfirmDialog`. Do not create page-local backdrops or modal surface geometry. The canonical composition is a centered semantic icon tile, title/subtitle header, scrollable body, restrained thematic edge graphics, and a footer using DS `Button` sizes. Destructive confirmations use `ConfirmDialog danger`; regular confirmations use its primary hierarchy.
-- **Dialog actions go in `BaseModal`'s `footer` prop** (since `@tapizlabs/ui@3.0.36`), never at the end of `children` — content there scrolls away, so in a tall dialog the confirm button is unreachable until the user scrolls to the bottom. A submit button in the footer sits outside the body's `<form>`, so keep a hidden `type="submit"` inside the form if Enter-to-submit matters.
+- **Dialog actions go in `BaseModal`'s `footer` prop** (current app range: `@tapizlabs/ui` 3.0.37), never at the end of `children` — content there scrolls away, so in a tall dialog the confirm button is unreachable until the user scrolls to the bottom. A submit button in the footer sits outside the body's `<form>`, so keep a hidden `type="submit"` inside the form if Enter-to-submit matters.
 - Dialog behavior is also centralized: focus trap, initial/restore focus, Escape handling, backdrop dismissal, body scroll lock, `dialog`/`alertdialog` semantics, and responsive action order must not be reimplemented at call sites.
 - Body/explanatory copy defaults to 14px. Supporting metadata stays at 12–13px and must not carry the main message.
 - Apply the same patterns for student, assistant, faculty manager, and admin roles.

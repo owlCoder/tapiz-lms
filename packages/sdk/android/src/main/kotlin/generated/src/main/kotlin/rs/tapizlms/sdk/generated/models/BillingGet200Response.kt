@@ -133,16 +133,16 @@ data class BillingGet200Response (
     val currency: kotlin.String,
 
     @SerialName(value = "subtotalMinor")
-    val subtotalMinor: kotlin.Int,
+    val subtotalMinor: kotlin.Long,
 
     @SerialName(value = "vatRateBps")
     val vatRateBps: kotlin.Int,
 
     @SerialName(value = "vatMinor")
-    val vatMinor: kotlin.Int,
+    val vatMinor: kotlin.Long,
 
     @SerialName(value = "totalMinor")
-    val totalMinor: kotlin.Int,
+    val totalMinor: kotlin.Long,
 
     @SerialName(value = "issueDate")
     val issueDate: kotlin.String?,

@@ -10,14 +10,13 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Placeholder session authenticator: the admin auth contract (login/verify-2fa/
- * TOTP) issues a single bearer token with no refresh endpoint wired up yet
- * (that lands with the real SDK auth integration). For now this only clears a
- * token that a 401 proves is dead, so the app falls back to the login screen
- * instead of retrying forever. No network retry is attempted here.
+ * Fail-closed session authenticator for the current admin auth contract.
  *
- * TODO: wire an actual `/auth/refresh` call once the backend contract for the
- * admin app is migrated.
+ * Admin login/2FA issues an access token only. `/auth/refresh` is currently
+ * limited by the backend to `assistant`/`student`, so attempting it here would
+ * be an incompatible client contract. A 401 therefore clears the session and
+ * lets the app return to login. The response-count guard also prevents retry
+ * loops if another authenticator or interceptor is introduced later.
  */
 @Singleton
 class SessionAuthenticator @Inject constructor(

@@ -1,133 +1,77 @@
 # Tapiz LMS
 
-Learning management system for the Tapiz ecosystem — teaching/learning core (subjects, materials, grades, attendance, scoresheet, knowledge/quizzes, office hours, todos, forms) plus ecosystem-wide identity (SSO/OAuth) and licensing.
+Tapiz LMS is the teaching and learning hub for the Tapiz ecosystem: subjects,
+materials, grades, attendance, scoresheets, quizzes, documents, decks, forms,
+timetables, resource booking, office hours, notifications, SSO/OAuth and
+licensing.
 
-npm-workspaces monorepo:
+The repository is an npm-workspaces monorepo:
 
 | Workspace | Role |
 |---|---|
-| `apps/api` | Hono REST API, Clean Architecture, deployed as Vercel Serverless functions |
-| `apps/web` | React/Vite SPA, feature-based structure |
-| `apps/android` | Kotlin/Compose native client (student + assistant roles) |
-| `apps/android-admin` | Kotlin/Compose native client (admin role), separate Gradle root |
-| `packages/sdk/typescript` | `@tapizlabs/sdk` — hand-written facade + generated client, consumed by `apps/web` |
-| `packages/sdk/android` | Generated Kotlin SDK (`:sdk-android`), consumed by `apps/android` / `apps/android-admin` |
-| `packages/sdk/generator` | openapi-generator-cli scripts driving both SDKs from `apps/api`'s OpenAPI doc |
+| `apps/api` | Hono REST API, Clean Architecture, Vercel-compatible server |
+| `apps/web` | React/Vite SPA; all API access goes through `@tapizlabs/sdk` |
+| `apps/android` | Role-aware Kotlin/Compose client for students and assistants |
+| `apps/android-admin` | Separate Kotlin/Compose admin client |
+| `packages/sdk/typescript` | Hand-written TypeScript facade plus generated client |
+| `packages/sdk/android` | Generated Kotlin SDK as the `:sdk-android` library module |
+| `packages/sdk/generator` | OpenAPI → TypeScript/Kotlin SDK generation |
 
-## Getting started
+## Local development
+
+From this directory:
 
 ```bash
 npm install
-npm run --workspace=apps/api dev
-npm run --workspace=apps/web dev
+npm run --workspace=apps/api dev   # http://localhost:3001
+npm run --workspace=apps/web dev   # http://localhost:5173
 ```
 
-## SDK / contract generation
+The API needs the variables in `apps/api/.env`; the web app uses
+`apps/web/.env` and points to the local API by default. The API health check is
+`http://localhost:3001/api/health`.
+
+## Contracts and SDKs
+
+The API has 40 contract-first domains. A contract manifest drives Hono routing,
+OpenAPI and SDK generation. Use the root scripts after changing a contract:
 
 ```bash
-npm run generate:openapi          # apps/api contracts -> apps/api/openapi/openapi.json
-npm run generate:sdk:ts           # openapi.json -> packages/sdk/typescript/src/generated
-npm run generate:sdk:android      # openapi.json -> packages/sdk/android (filtered)
-npm run generate:sdk              # both SDKs
-npm run generate:contracts        # openapi + both SDKs
-npm run generate:contracts:check  # regenerate then fail on drift (CI gate)
+npm run generate:openapi
+npm run generate:sdk:ts
+npm run generate:sdk:android
+npm run generate:contracts       # all three steps
+npm run generate:contracts:check # CI drift check
 ```
 
-## Ecosystem architecture
+Generated SDK output is never hand-edited. See [`MAP.md`](MAP.md) for the
+navigation index and [`apps/api/CLAUDE.md`](apps/api/CLAUDE.md) for contract
+exceptions and backend invariants.
 
-LMS is the hub of the Tapiz ecosystem: single source of truth for identity (OAuth/SSO) and entitlements. Other products are spokes — standalone repos/DBs that depend on LMS only at login (SSO token), never at runtime per-request.
+## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Clients
-        WEB["apps/web (React SPA)"]
-        AND["apps/android (Kotlin/Compose)"]
-        ANDA["android-admin (separate repo)"]
-        M2M["External systems (Integrations API, API-key auth)"]
-    end
-
-    subgraph SDKLayer["packages/sdk"]
-        TSSDK["@tapizlabs/sdk (TypeScript, hand-written facade + generated client)"]
-        KSDK[":sdk-android (Kotlin, generated from OpenAPI)"]
-    end
-
-    subgraph API["apps/api — Hono REST API (Vercel Serverless)"]
-        CONTRACTS["Presentation/contracts (36 domains, RouteContract pattern)"]
-        ROUTES["Presentation/routes (thin, mountContractRouter passthrough)"]
-        SERVICES["Application/services (business rules)"]
-        REPOS["Infrastructure/repositories (Drizzle ORM)"]
-        TENANCY["Infrastructure/tenancy (TenantContext, getDb(tenant))"]
-        OAUTHSVC["OAuthService (LMS = Identity Provider / OAuth2 + PKCE)"]
-    end
-
-    subgraph DB["Postgres (Aiven, shared DB)"]
-        PUBLIC["public schema (all tenant + core tables)"]
-        BILLINGSCHEMA["billing schema (invoices, isolated)"]
-    end
-
-    subgraph Cache
-        VALKEY["Valkey/Redis (attendance scan cache, rate limits)"]
-    end
-
-    subgraph ExternalServices["tapiz-services (utility microservices, x-api-secret auth, own Vercel Root Dirs)"]
-        MAIL["mail service (transactional email)"]
-        STORAGE["storage service (files, quotas, BYOS)"]
-        MAILBOX["mailbox service (IMAP/SMTP relay)"]
-        PDF["pdf service (invoice/report PDFs)"]
-        EXCEL["excel service (spreadsheet export)"]
-    end
-
-    subgraph Spokes["Other ecosystem products (spokes — standalone repos/DBs, LMS-SSO login only)"]
-        BOARDS["Tapiz Boards (+ Android)"]
-        WHITEBOARD["Tapiz Whiteboard"]
-        PLAYGROUND["Tapiz Playground"]
-        CLOUDSTATUS["Tapiz Cloud-status (+ Android)"]
-        SPECSGEN["Tapiz Specs (deprecated)"]
-        PULSE["Tapiz Pulse (Android-only)"]
-        SENTINEL["Tapiz Sentinel"]
-        VAULT["Tapiz Vault (+ Android)"]
-    end
-
-    subgraph Infra["Shared infra / tooling (not standalone products)"]
-        DESIGNSYS["tapiz-design-system (@tapizlabs/ui)"]
-        IDENTITY["tapiz-identity (@tapizlabs/identity)"]
-        APPKIT["tapiz-app-kit (@tapizlabs/app-kit)"]
-        TELEMETRY["tapiz-telemetry (@tapizlabs/telemetry)"]
-    end
-
-    WEB -->|"HTTPS"| TSSDK
-    AND -->|"HTTPS"| KSDK
-    ANDA -.->|"same API, different repo"| TSSDK
-    M2M -->|"API key"| CONTRACTS
-
-    TSSDK --> API
-    KSDK --> API
-
-    CONTRACTS --> ROUTES --> SERVICES --> REPOS
-    SERVICES --> TENANCY
-    TENANCY --> DB
-    REPOS --> PUBLIC
-    REPOS --> BILLINGSCHEMA
-
-    SERVICES --> VALKEY
-    SERVICES -->|"HTTP + shared secret"| MAIL
-    SERVICES -->|"HTTP + shared secret"| STORAGE
-    SERVICES -->|"HTTP + shared secret"| MAILBOX
-    SERVICES -->|"HTTP + shared secret"| PDF
-    SERVICES -->|"HTTP + shared secret"| EXCEL
-
-    OAUTHSVC -.->|"SSO token (plan + entitlements), login-time only"| BOARDS
-    OAUTHSVC -.->|"SSO token"| WHITEBOARD
-    OAUTHSVC -.->|"SSO token"| PLAYGROUND
-    OAUTHSVC -.->|"SSO token"| CLOUDSTATUS
-    OAUTHSVC -.->|"SSO token"| SPECSGEN
-    OAUTHSVC -.->|"SSO token"| PULSE
-    OAUTHSVC -.->|"SSO token"| SENTINEL
-    OAUTHSVC -.->|"SSO token"| VAULT
-
-    Spokes -.->|"own DB, own deploy — never a runtime dependency on API"| Infra
+```text
+apps/web / apps/android / external clients
+                    │
+          @tapizlabs SDK + OpenAPI
+                    │
+       apps/api: routes → services → repositories
+                    │
+             PostgreSQL + Valkey
+                    │
+     tapiz-services: mail / storage / PDF / Excel
 ```
 
-## Docs
+LMS owns identity, entitlements and tenant/institution rules. Other Tapiz
+products are spokes: they use LMS for login and entitlement claims, not for
+per-request runtime dependencies.
 
-Start with [`MAP.md`](MAP.md) for repo navigation, then the per-workspace `MAP.md`/`CLAUDE.md` it links to.
+## Documentation
+
+- [`MAP.md`](MAP.md) — repository and workspace navigation.
+- [`apps/api/MAP.md`](apps/api/MAP.md) — API structure and domain entry points.
+- [`apps/web/MAP.md`](apps/web/MAP.md) — frontend features and routes.
+- [`apps/android/MAP.md`](apps/android/MAP.md) — Android structure and SDK use.
+- [`apps/api/README.md`](apps/api/README.md) — API setup and environment.
+- [`apps/api/sql/migrations/README.md`](apps/api/sql/migrations/README.md) — schema state.
+- [`CHANGELOG.md`](CHANGELOG.md) — user-facing release history.

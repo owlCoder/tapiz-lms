@@ -59,19 +59,19 @@ data class BillingGet200ResponseLinesInner (
     val quantity: kotlin.Int,
 
     @SerialName(value = "unitPriceMinor")
-    val unitPriceMinor: kotlin.Int,
+    val unitPriceMinor: kotlin.Long,
 
     @SerialName(value = "lineSubtotalMinor")
-    val lineSubtotalMinor: kotlin.Int,
+    val lineSubtotalMinor: kotlin.Long,
 
     @SerialName(value = "vatRateBps")
     val vatRateBps: kotlin.Int,
 
     @SerialName(value = "lineVatMinor")
-    val lineVatMinor: kotlin.Int,
+    val lineVatMinor: kotlin.Long,
 
     @SerialName(value = "lineTotalMinor")
-    val lineTotalMinor: kotlin.Int,
+    val lineTotalMinor: kotlin.Long,
 
     @SerialName(value = "sortOrder")
     val sortOrder: kotlin.Int

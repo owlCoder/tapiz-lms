@@ -39,6 +39,7 @@ import kotlinx.serialization.Contextual
  * @param exerciseGroupIds 
  * @param groupSizes 
  * @param auditoryGroupsPerSession 
+ * @param preferredRoomIds
  */
 @Serializable
 
@@ -63,10 +64,12 @@ data class TimetableGenerateVersionRequestWorkloadsInner (
     val groupSizes: TimetableGenerateVersionRequestWorkloadsInnerGroupSizes? = null,
 
     @SerialName(value = "auditoryGroupsPerSession")
-    val auditoryGroupsPerSession: kotlin.Int? = null
+    val auditoryGroupsPerSession: kotlin.Int? = null,
+
+    @SerialName(value = "preferredRoomIds")
+    val preferredRoomIds: kotlin.collections.List<kotlin.Int>? = null
 
 ) {
 
 
 }
-

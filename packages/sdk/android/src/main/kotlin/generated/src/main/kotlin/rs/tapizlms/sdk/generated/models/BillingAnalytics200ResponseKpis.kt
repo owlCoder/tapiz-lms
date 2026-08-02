@@ -46,31 +46,31 @@ import kotlinx.serialization.Contextual
 data class BillingAnalytics200ResponseKpis (
 
     @SerialName(value = "currentMonthPaidMinor")
-    val currentMonthPaidMinor: kotlin.Int,
+    val currentMonthPaidMinor: kotlin.Long,
 
     @SerialName(value = "previousMonthPaidMinor")
-    val previousMonthPaidMinor: kotlin.Int,
+    val previousMonthPaidMinor: kotlin.Long,
 
     @SerialName(value = "momGrowthBps")
     val momGrowthBps: kotlin.Int?,
 
     @SerialName(value = "ytdPaidTotalMinor")
-    val ytdPaidTotalMinor: kotlin.Int,
+    val ytdPaidTotalMinor: kotlin.Long,
 
     @SerialName(value = "ytdPaidCount")
     val ytdPaidCount: kotlin.Int,
 
     @SerialName(value = "outstandingTotalMinor")
-    val outstandingTotalMinor: kotlin.Int,
+    val outstandingTotalMinor: kotlin.Long,
 
     @SerialName(value = "outstandingCount")
     val outstandingCount: kotlin.Int,
 
     @SerialName(value = "overdueTotalMinor")
-    val overdueTotalMinor: kotlin.Int,
+    val overdueTotalMinor: kotlin.Long,
 
     @SerialName(value = "allTimePaidTotalMinor")
-    val allTimePaidTotalMinor: kotlin.Int
+    val allTimePaidTotalMinor: kotlin.Long
 
 ) {
 

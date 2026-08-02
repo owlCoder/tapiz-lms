@@ -33,8 +33,7 @@ export default function StudentTrendPage() {
     selectedYear ? Number(selectedYear) : undefined,
   );
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const students = pageResult?.data ?? [];
+  const students = useMemo(() => pageResult?.data ?? [], [pageResult?.data]);
   const totalItems = pageResult?.total ?? 0;
   const totalPages = pageResult?.totalPages ?? 1;
 

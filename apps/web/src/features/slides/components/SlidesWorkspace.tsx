@@ -21,6 +21,7 @@ import type { DeckMatch } from "./deckFind";
 import { PresentationMode } from "./PresentationMode";
 import { SlideCanvas } from "./canvas/SlideCanvas";
 import { useDeckEditorManager } from "./useDeckEditorManager";
+import { useSlidesWorkspaceShortcuts } from "./useSlidesWorkspaceShortcuts";
 import { TemplateGallery } from "./TemplateGallery";
 import { DECK_TEMPLATES, getTemplateSlideCount } from "../templates/deckTemplates";
 import { DecksHelpPanel } from "./DecksHelpPanel";
@@ -316,147 +317,36 @@ export function SlidesWorkspace({
     }
   }, []);
 
-  useEffect(() => {
-    if (
-      !deck
-      || !canEdit
-      || presenting
-      || createOpen
-      || galleryMode !== null
-    ) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const isTextEditing = target?.isContentEditable
-        || target?.tagName === "INPUT"
-        || target?.tagName === "TEXTAREA"
-        || target?.tagName === "SELECT";
-      const modifier = event.ctrlKey || event.metaKey;
-      const key = event.key.toLowerCase();
-
-      if (modifier && key === "z") {
-        event.preventDefault();
-        if (!isTextEditing) {
-          if (event.shiftKey) redo();
-          else undo();
-        }
-        return;
-      }
-
-      if (modifier && key === "y") {
-        event.preventDefault();
-        if (!isTextEditing) redo();
-        return;
-      }
-
-      // Ctrl+F opens deck-wide find, replacing the browser's own find — which would only search
-      // the DOM of the slide currently on screen, not the rest of the deck.
-      if (modifier && key === "f") {
-        event.preventDefault();
-        setFindOpen(true);
-        return;
-      }
-
-      if (modifier && key === "d") {
-        event.preventDefault();
-        if (!isTextEditing) duplicateSlide(activeIndex);
-        return;
-      }
-
-      /*
-       * Ctrl/Cmd+S flushes the autosave instead of opening the browser's "save page" dialog. It
-       * stays active while editing text, so the shortcut works mid-typing as users expect.
-       *
-       * The default is suppressed even when the deck is read-only: returning early let the browser
-       * offer to download the page as HTML, which is never the intent behind Ctrl+S in an editor.
-       */
-      if (modifier && key === "s") {
-        event.preventDefault();
-        if (canEdit) void flush();
-        return;
-      }
-
-      /*
-       * Ctrl+A never falls through to the browser's "select all text" here.
-       * While editing text it stays native (select all text in that box);
-       * otherwise it selects the slide's elements when the canvas is the
-       * active region, and every slide when it is not.
-       */
-      const inCanvas = target?.closest("[data-slide-canvas-region]") !== null
-        || lastPointerRegionRef.current === "canvas";
-
-      if (modifier && key === "a") {
-        if (isTextEditing) return;
-        event.preventDefault();
-        if (inCanvas) selectAllElements();
-        else selectAllSlides();
-        return;
-      }
-
-      if (isTextEditing) return;
-
-      // With elements selected, clipboard keys act on the elements; otherwise
-      // they act on the slide. Element copy/paste spans decks.
-      const elementsSelected = selectedIds.length > 0;
-
-      if (modifier && key === "c") {
-        event.preventDefault();
-        if (elementsSelected) copySelectedElements();
-        else copySlide(activeIndex);
-      } else if (modifier && key === "x") {
-        event.preventDefault();
-        if (elementsSelected) cutSelectedElements();
-        else cutSlide(activeIndex);
-      } else if (modifier && key === "v") {
-        event.preventDefault();
-        // Prefer pasting elements when the canvas has focus, so a copied element
-        // doesn't get shadowed by a slide sitting in the slide clipboard.
-        if (inCanvas || !slideClipboard) pasteElements();
-        else pasteSlide(activeIndex);
-      } else if (
-        (event.key === "Delete" || event.key === "Backspace")
-        && !selectedId
-      ) {
-        event.preventDefault();
-        // A multi-slide selection wins over the "delete the active slide" path;
-        // element deletion is handled inside the editor manager.
-        if (selectedSlideIds.length > 1) deleteSelectedSlides();
-        else if (slides.length > 1) deleteSlideAnimated(activeIndex);
-      } else if (event.key === "Escape") {
-        clearSelection();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    createOpen,
-    activeIndex,
+  useSlidesWorkspaceShortcuts({
+    hasDeck: Boolean(deck),
     canEdit,
-    copySlide,
-    cutSlide,
-    deck,
-    deleteSlideAnimated,
-    duplicateSlide,
-    galleryMode,
-    pasteSlide,
     presenting,
+    createOpen,
+    galleryOpen: galleryMode !== null,
+    activeIndex,
+    selectedElementCount: selectedIds.length,
+    selectedSlideCount: selectedSlideIds.length,
+    hasSelectedElement: Boolean(selectedId),
+    hasSlideClipboard: Boolean(slideClipboard),
+    slidesLength: slides.length,
+    lastPointerRegionRef,
+    undo,
     redo,
-    clearSelection,
-    copySelectedElements,
-    cutSelectedElements,
-    pasteElements,
-    selectedIds,
-    deleteSelectedSlides,
+    setFindOpen,
+    duplicateSlide,
+    flush,
     selectAllElements,
     selectAllSlides,
-    selectedId,
-    selectedSlideIds,
-    slideClipboard,
-    slides.length,
-    undo,
-    flush,
-  ]);
+    copySelectedElements,
+    copySlide,
+    cutSelectedElements,
+    cutSlide,
+    pasteElements,
+    pasteSlide,
+    deleteSelectedSlides,
+    deleteSlideAnimated,
+    clearSelection,
+  });
 
   useEffect(() => {
     if (!pendingTemplate || !deck || deck.id !== pendingTemplate.deckId || !editor.canEdit) return;

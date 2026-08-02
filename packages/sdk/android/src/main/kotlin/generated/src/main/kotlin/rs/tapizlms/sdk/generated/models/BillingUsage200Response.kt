@@ -53,10 +53,10 @@ data class BillingUsage200Response (
     val activeStudentCount: kotlin.Int,
 
     @SerialName(value = "storageBytesUsed")
-    val storageBytesUsed: kotlin.Int,
+    val storageBytesUsed: kotlin.Long,
 
     @SerialName(value = "storageBytesQuota")
-    val storageBytesQuota: kotlin.Int?,
+    val storageBytesQuota: kotlin.Long?,
 
     @SerialName(value = "periodStart")
     val periodStart: kotlin.String,

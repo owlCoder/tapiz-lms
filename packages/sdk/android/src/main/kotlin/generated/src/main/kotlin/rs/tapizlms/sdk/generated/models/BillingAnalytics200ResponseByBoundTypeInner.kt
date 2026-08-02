@@ -43,7 +43,7 @@ data class BillingAnalytics200ResponseByBoundTypeInner (
     val boundType: BillingAnalytics200ResponseByBoundTypeInner.BoundType?,
 
     @SerialName(value = "paidTotalMinor")
-    val paidTotalMinor: kotlin.Int,
+    val paidTotalMinor: kotlin.Long,
 
     @SerialName(value = "paidCount")
     val paidCount: kotlin.Int

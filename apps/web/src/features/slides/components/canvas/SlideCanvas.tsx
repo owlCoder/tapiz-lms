@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
-import type { Slide, SlideElement, TableElement, TextElement } from "../../models";
-import { RESIZE_HANDLES, type ResizeHandle } from "../../models/geometry";
-import { LineHitArea, SlideElementView } from "./SlideElementView";
+import type { Slide, SlideElement } from "../../models";
 import { ElementContextMenu } from "./ElementContextMenu";
+import { SlideElementLayer } from "./SlideElementLayer";
 import { useCanvasInteraction } from "./useCanvasInteraction";
-import { docFromText, tableCellText, textFormattingOf, textOf } from "../textElementFormat";
-import { deckFontStack } from "../../templates/deckFonts";
 
 interface SlideCanvasProps {
   slide: Slide | null;
@@ -41,197 +38,6 @@ interface SlideCanvasProps {
   onReorderElement?: (id: string, direction: "front" | "back") => void;
   /** Presentation mode: no chrome, no interaction, fills its container. */
   presenting?: boolean;
-}
-
-const HANDLE_CURSOR: Record<ResizeHandle, string> = {
-  nw: "nwse-resize", n: "ns-resize", ne: "nesw-resize", e: "ew-resize",
-  se: "nwse-resize", s: "ns-resize", sw: "nesw-resize", w: "ew-resize",
-};
-
-const HANDLE_POS: Record<ResizeHandle, { left: string; top: string }> = {
-  nw: { left: "0%",   top: "0%"   },
-  n:  { left: "50%",  top: "0%"   },
-  ne: { left: "100%", top: "0%"   },
-  e:  { left: "100%", top: "50%"  },
-  se: { left: "100%", top: "100%" },
-  s:  { left: "50%",  top: "100%" },
-  sw: { left: "0%",   top: "100%" },
-  w:  { left: "0%",   top: "50%"  },
-};
-
-function InlineTextEditor({
-  element,
-  onChange,
-  onDone,
-}: {
-  element: TextElement;
-  onChange: (content: TextElement["content"]) => void;
-  onDone: () => void;
-}) {
-  const editorRef = useRef<HTMLDivElement>(null);
-  const initialTextRef = useRef(textOf(element));
-  const formatting = textFormattingOf(element);
-  const verticalAlign = element.vAlign ?? "top";
-  const justifyContent = verticalAlign === "middle"
-    ? "center"
-    : verticalAlign === "bottom" ? "flex-end" : "flex-start";
-
-  useLayoutEffect(() => {
-    const editor = editorRef.current;
-    if (!editor) return;
-    editor.innerText = initialTextRef.current;
-    editor.focus();
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(editor);
-    range.collapse(false);
-    selection?.removeAllRanges();
-    selection?.addRange(range);
-  }, [element.id]);
-
-  return (
-    <div className="flex h-full w-full flex-col overflow-hidden" style={{ justifyContent }}>
-      <div
-        ref={editorRef}
-        contentEditable
-        suppressContentEditableWarning
-        className="slides-inline-text-editor h-full w-full"
-        style={{
-          color: formatting.color,
-          fontFamily: deckFontStack(formatting.fontFamily),
-          fontSize: formatting.fontSize,
-          fontWeight: formatting.bold ? 760 : 400,
-          textAlign: formatting.align,
-          lineHeight: element.lineHeight,
-          letterSpacing: element.letterSpacing === undefined ? undefined : `${element.letterSpacing}px`,
-        }}
-        onPointerDown={(event) => event.stopPropagation()}
-        onDoubleClick={(event) => event.stopPropagation()}
-        onInput={(event) => {
-          const value = event.currentTarget.innerText.replace(/\r/g, "");
-          onChange(docFromText(value, formatting));
-        }}
-        onBlur={onDone}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            event.currentTarget.blur();
-          }
-        }}
-      />
-    </div>
-  );
-}
-
-/**
- * Row-major index of the cell under a pointer event.
- *
- * Works in fractions of the element's own box rather than deck units, so it is independent of the
- * canvas zoom: `getBoundingClientRect()` already reflects the CSS scale, and dividing by it cancels
- * the scale out. Both axes are clamped, so a click on the element's border resolves to the nearest
- * real cell instead of an out-of-range index.
- */
-function cellIndexAt(element: TableElement, event: React.MouseEvent<HTMLDivElement>): number {
-  const rect = event.currentTarget.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return 0;
-
-  const fx = (event.clientX - rect.left) / rect.width;
-  const fy = (event.clientY - rect.top) / rect.height;
-
-  const { rows, columns } = element;
-  const weights = element.columnWidths?.length === columns
-    ? element.columnWidths
-    : Array.from({ length: columns }, () => 1);
-  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
-
-  let column = columns - 1;
-  let cursor = 0;
-  for (let c = 0; c < columns; c++) {
-    cursor += weights[c] / totalWeight;
-    if (fx < cursor) { column = c; break; }
-  }
-
-  const row = Math.min(rows - 1, Math.max(0, Math.floor(fy * rows)));
-  return row * columns + Math.min(columns - 1, Math.max(0, column));
-}
-
-/**
- * Editable overlay for one table cell.
- *
- * Positioned over the cell it edits rather than replacing the whole table, so the surrounding grid
- * stays visible while typing. Geometry is recomputed from the element's column weights, matching
- * `TableContent`'s layout exactly — the two must agree or the caret lands in the wrong box.
- */
-function InlineTableCellEditor({
-  element,
-  cellIndex,
-  onChange,
-  onDone,
-}: {
-  element: TableElement;
-  cellIndex: number;
-  onChange: (text: string) => void;
-  onDone: () => void;
-}) {
-  const editorRef = useRef<HTMLDivElement>(null);
-  const initialTextRef = useRef(tableCellText(element, cellIndex));
-
-  const { rows, columns } = element;
-  const row = Math.floor(cellIndex / columns);
-  const column = cellIndex % columns;
-  const padding = element.cellPadding ?? 12;
-
-  const weights = element.columnWidths?.length === columns
-    ? element.columnWidths
-    : Array.from({ length: columns }, () => 1);
-  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
-
-  const left = weights.slice(0, column).reduce((sum, w) => sum + w, 0) / totalWeight * element.w;
-  const width = (weights[column] / totalWeight) * element.w;
-  const rowHeight = element.h / rows;
-
-  useLayoutEffect(() => {
-    const editor = editorRef.current;
-    if (!editor) return;
-    editor.innerText = initialTextRef.current;
-    editor.focus();
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(editor);
-    range.collapse(false);
-    selection?.removeAllRanges();
-    selection?.addRange(range);
-  }, [element.id, cellIndex]);
-
-  return (
-    <div
-      ref={editorRef}
-      contentEditable
-      suppressContentEditableWarning
-      className="slides-inline-text-editor absolute"
-      style={{
-        left: left + padding,
-        top: row * rowHeight + padding,
-        width: Math.max(1, width - padding * 2),
-        height: Math.max(1, rowHeight - padding * 2),
-        fontWeight: element.headerRow && row === 0 ? 700 : undefined,
-        display: "flex",
-        alignItems: "center",
-        overflow: "hidden",
-      }}
-      onPointerDown={(event) => event.stopPropagation()}
-      onDoubleClick={(event) => event.stopPropagation()}
-      onInput={(event) => onChange(event.currentTarget.innerText.replace(/\r/g, ""))}
-      onBlur={onDone}
-      onKeyDown={(event) => {
-        // Escape and Tab both leave the cell; Tab is how you walk a grid.
-        if (event.key === "Escape" || event.key === "Tab") {
-          event.preventDefault();
-          event.currentTarget.blur();
-        }
-      }}
-    />
-  );
 }
 
 /**
@@ -436,217 +242,31 @@ export function SlideCanvas({
         onPointerUp={editable ? onPointerUp : undefined}
         onPointerCancel={editable ? onPointerUp : undefined}
       >
-        {elements.map((element) => {
-          const isSelected = !presenting && element.id === selectedId;
-          // Outlined as part of a multi-selection, but not the handle owner.
-          const isCoSelected = !presenting
-            && !isSelected
-            && (selectedIds?.includes(element.id) ?? false);
-          const isEditingText = editable
-            && element.type === "text"
-            && element.id === editingTextId;
-          const isEditingCell = editable
-            && element.type === "table"
-            && editingCell?.elementId === element.id;
-          /* A line only accepts pointer events on its stroke (see `LineHitArea`);
-             its empty box must let clicks and marquee drags through to whatever
-             is behind it. Selection chrome re-enables events on itself. */
-          const isLine = element.type === "line";
-          return (
-            <div
-              key={element.id}
-              data-element-box
-              className="absolute"
-              style={{
-                left: element.x,
-                top: element.y,
-                width: element.w,
-                height: element.h,
-                transform: `rotate(${element.rotation}deg)`,
-                opacity: element.opacity ?? 1,
-                filter: element.shadow
-                  ? `drop-shadow(${element.shadow.offsetX}px ${element.shadow.offsetY}px ${element.shadow.blur}px ${element.shadow.color})`
-                  : undefined,
-                pointerEvents: isLine && !presenting ? "none" : undefined,
-                /* A locked element still selects, so it gets the normal arrow —
-                   `not-allowed` claimed the click would do nothing, which was
-                   never true and read as the editor being broken. */
-                cursor: presenting || !editable
-                  ? "default"
-                  : element.locked ? "default"
-                  : isEditingText ? "text" : "move",
-                /* A locked element gets a muted outline rather than the primary
-                   one: it is selected, but it cannot be moved or resized, and a
-                   full-strength ring with no handles looked like a rendering bug. */
-                outline: isSelected
-                  ? element.locked
-                    ? `${1.5 / scale}px dashed var(--color-txt-4)`
-                    : `${1.5 / scale}px solid var(--color-primary-300)`
-                  : isCoSelected
-                    ? `${1.5 / scale}px dashed var(--color-primary-300)`
-                    : undefined,
-                // Scale-corrected so the ring stays hairline-thin at any zoom,
-                // instead of thickening as the canvas scales down.
-                outlineOffset: 3 / scale,
-                borderRadius: isSelected || isCoSelected ? 3 / scale : undefined,
-              }}
-              onPointerDown={(e) => {
-                if (presenting || e.button !== 0) return;
-                if (!editable || isEditingText) return;
-                /*
-                 * Locked elements do NOT claim the press. Templates ship a
-                 * full-bleed locked background card, so swallowing the event
-                 * here meant a drag anywhere over the slide hit that card
-                 * instead of starting a marquee. Letting it bubble lets the
-                 * surface run the rubber band; a click that never becomes a
-                 * drag still selects this element via `onPointerUp` below.
-                 */
-                if (element.locked) return;
-                /* Claim the event before anything else: if it reaches the
-                   surface handler, that treats it as a press on empty canvas
-                   and clears the selection this element just made. */
-                e.stopPropagation();
-                // Shift and Ctrl/Cmd both add/remove one element, the convention
-                // in Canva, Figma and PowerPoint alike.
-                if ((e.shiftKey || e.ctrlKey || e.metaKey) && onToggleSelect) {
-                  onToggleSelect(element.id);
-                  return;
-                }
-                /* Dragging any member of a multi-selection moves the whole group;
-                   clicking an element outside it replaces the selection. Testing
-                   `isCoSelected` here was wrong: it excludes the primary by
-                   definition, so pressing the primary re-selected it alone and
-                   collapsed the group before the drag had a chance to run. */
-                const inSelection = (selectedIds?.length ?? 0) > 1
-                  && (selectedIds?.includes(element.id) ?? false);
-                if (!inSelection) onSelect(element.id);
-                /* `element` and the group are passed explicitly: `onSelect` above
-                   has not re-rendered yet, and `beginMove` may itself be a
-                   callback from an earlier render — see `beginMove`. */
-                const group = inSelection
-                  ? elements.filter((el) => selectedIds?.includes(el.id))
-                  : [element];
-                beginMove(e, element, group);
-              }}
-              onClick={(e) => {
-                /* Locked elements select on a completed click rather than on
-                   press, so press-and-drag stays available for the marquee. A
-                   drag that ends elsewhere never fires click on this element. */
-                if (presenting || !editable || !element.locked || isEditingText) return;
-                // The press that began a real marquee must not also select this.
-                if (marqueeMoved()) return;
-                e.stopPropagation();
-                if ((e.shiftKey || e.ctrlKey || e.metaKey) && onToggleSelect) {
-                  onToggleSelect(element.id);
-                  return;
-                }
-                onSelect(element.id);
-              }}
-              /* Pointer capture from `beginMove` lands on this box, so the drag
-                 must be tracked here; the surface handlers stop receiving events
-                 for the rest of the gesture. */
-              onPointerMove={editable && !presenting ? onPointerMove : undefined}
-              onPointerUp={editable && !presenting ? onPointerUp : undefined}
-              onPointerCancel={editable && !presenting ? onPointerUp : undefined}
-              onDoubleClick={(event) => {
-                if (presenting || !editable || element.locked) return;
-                if (element.type === "text") {
-                  event.stopPropagation();
-                  onSelect(element.id);
-                  setEditingTextId(element.id);
-                  return;
-                }
-                if (element.type === "table") {
-                  event.stopPropagation();
-                  onSelect(element.id);
-                  setEditingCell({ elementId: element.id, index: cellIndexAt(element, event) });
-                }
-              }}
-              /* Locked elements get the menu too — it is the only way to unlock
-                 them, so skipping it here would make the lock permanent. */
-              onContextMenu={(event) => handleElementContextMenu(event, element)}
-            >
-              {isEditingText && element.type === "text" ? (
-                <InlineTextEditor
-                  element={element}
-                  onChange={(content) => onChange(element.id, { content } as Partial<SlideElement>)}
-                  onDone={() => {
-                    setEditingTextId(null);
-                    onCommit();
-                  }}
-                />
-              ) : (
-                <SlideElementView element={element} />
-              )}
-
-              {/* Overlays the rendered grid rather than replacing it, so the rest of the table
-                  stays visible and in place while one cell is being typed into. */}
-              {isEditingCell && element.type === "table" ? (
-                <InlineTableCellEditor
-                  element={element}
-                  cellIndex={editingCell.index}
-                  onChange={(text) => onChangeTableCell?.(element.id, editingCell.index, text)}
-                  onDone={() => {
-                    setEditingCell(null);
-                    onCommit();
-                  }}
-                />
-              ) : null}
-
-              {isLine && !presenting ? <LineHitArea element={element} /> : null}
-
-              {/* Handles are hidden while a marquee is active: the band keeps
-                  re-pointing `selectedId` at whichever element it last touched,
-                  and flashing handles under the cursor read as a bug. */}
-              {isSelected && editable && !element.locked && !isEditingText && !marquee ? (
-                <>
-                  {RESIZE_HANDLES.map((handle) => (
-                    <div
-                      key={handle}
-                      role="presentation"
-                      onPointerDown={beginResize(handle)}
-                      style={{
-                        position: "absolute",
-                        left: HANDLE_POS[handle].left,
-                        top: HANDLE_POS[handle].top,
-                        width: 11 / scale,
-                        height: 11 / scale,
-                        marginLeft: -5.5 / scale,
-                        marginTop: -5.5 / scale,
-                        // Round white handle with a colored ring, matching the
-                        // current UI language (the old flat square was 1.x).
-                        background: "#fff",
-                        border: `${2 / scale}px solid var(--color-primary-300)`,
-                        borderRadius: "50%",
-                        boxShadow: `0 ${1 / scale}px ${3 / scale}px rgba(15, 20, 35, 0.28)`,
-                        cursor: HANDLE_CURSOR[handle],
-                        pointerEvents: "auto",
-                      }}
-                    />
-                  ))}
-                  <div
-                    role="presentation"
-                    onPointerDown={beginRotate}
-                    title="Rotiraj"
-                    style={{
-                      position: "absolute",
-                      left: "50%",
-                      top: -28 / scale,
-                      width: 14 / scale,
-                      height: 14 / scale,
-                      marginLeft: -7 / scale,
-                      background: "#fff",
-                      border: `${2 / scale}px solid var(--color-primary-300)`,
-                      borderRadius: "50%",
-                      cursor: "grab",
-                      pointerEvents: "auto",
-                    }}
-                  />
-                </>
-              ) : null}
-            </div>
-          );
-        })}
+        <SlideElementLayer
+          elements={elements}
+          selectedId={selectedId}
+          selectedIds={selectedIds}
+          editable={editable}
+          presenting={presenting}
+          scale={scale}
+          editingTextId={editingTextId}
+          editingCell={editingCell}
+          marquee={marquee}
+          onSelect={onSelect}
+          onToggleSelect={onToggleSelect}
+          onChange={onChange}
+          onChangeTableCell={onChangeTableCell}
+          onCommit={onCommit}
+          onSetEditingTextId={setEditingTextId}
+          onSetEditingCell={setEditingCell}
+          beginMove={beginMove}
+          beginResize={beginResize}
+          beginRotate={beginRotate}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          marqueeMoved={marqueeMoved}
+          onContextMenu={handleElementContextMenu}
+        />
 
         {/* Rubber-band selection rectangle. Border/radius are scale-corrected so
             it stays a hairline at any zoom, like the selection outlines. */}

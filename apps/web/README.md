@@ -1,7 +1,8 @@
 # tapiz-lms/apps/web
 
-Frontend za **Tapiz LMS** — platformu za praćenje prisustva i akademsko upravljanje na
-univerzitetskim kursevima. React/TypeScript klijent koji konzumira `apps/api` (isti `tapiz-lms` monorepo; ranije zaseban repo [`tapiz-rest-api`](https://github.com/owlCoder/tapiz-rest-api)).
+Frontend za **Tapiz LMS** — React/TypeScript klijent za praćenje nastave,
+prisustva i akademsko upravljanje. Konzumira `apps/api` iz istog monorepo-a
+preko `@tapizlabs/sdk`.
 
 🔗 [tapiz.site](https://tapiz.site)
 
@@ -12,6 +13,16 @@ univerzitetskim kursevima. React/TypeScript klijent koji konzumira `apps/api` (i
 - **`@tapizlabs/sdk`** — svi API pozivi idu kroz SDK (nikad raw `axios`/`fetch`)
 - **`@tapizlabs/ui`** design system za sve UI primitive
 - **Tailwind**, i18n
+
+## Lokalni razvoj
+
+```bash
+npm run dev                 # http://localhost:5173
+npm run --workspace=apps/api dev # API: http://localhost:3001
+```
+
+`apps/web/.env` već pokazuje na lokalni API. Za SDK izmjene vidi
+[`SDK_DEVELOPMENT.md`](SDK_DEVELOPMENT.md).
 
 ## Struktura
 

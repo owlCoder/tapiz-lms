@@ -37,6 +37,7 @@ import kotlinx.serialization.Contextual
  * @param semester 
  * @param academicYear 
  * @param label 
+ * @param preferredRoomIds
  * @param requirements 
  * @param workloads 
  * @param includeSaturday 
@@ -59,6 +60,9 @@ data class TimetableGenerateVersionRequest (
     @SerialName(value = "label")
     val label: kotlin.String = "",
 
+    @SerialName(value = "preferredRoomIds")
+    val preferredRoomIds: kotlin.collections.List<kotlin.Int> = arrayListOf(),
+
     @SerialName(value = "requirements")
     val requirements: kotlin.collections.List<TimetableGenerateVersionRequestRequirementsInner> = arrayListOf(),
 
@@ -78,4 +82,3 @@ data class TimetableGenerateVersionRequest (
 
 
 }
-

@@ -274,7 +274,7 @@ class LoginViewModel @Inject constructor(
         _uiState.update { it.copy(isSettingUp = true, setupError = null) }
         viewModelScope.launch {
             try {
-                val response = authApi.confirmTotpSetup("Bearer $tempToken", AdminTotpConfirmRequest(code = state.setupCode))
+                val response = authApi.confirmTotpSetup("Bearer $tempToken", AdminTotpConfirmRequest(totpCode = state.setupCode))
                 if (!response.isSuccessful) {
                     _uiState.update { it.copy(isSettingUp = false, setupError = friendlyAuthError(response)) }
                     return@launch

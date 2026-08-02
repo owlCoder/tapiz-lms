@@ -23,6 +23,42 @@ function collectRefs(node: unknown, refs: Set<string>): void {
   }
 }
 
+/**
+ * The API emits JSON numbers for PostgreSQL bigint-backed byte and money values.
+ * OpenAPI's inline schemas currently expose those as plain `integer`, which makes
+ * the Kotlin generator choose `Int` and can overflow/throw while decoding a valid
+ * `maxStorageBytes` or invoice `*Minor` value. Mark only the known wide numeric
+ * wire fields as int64; IDs, counts and durations intentionally remain Int.
+ */
+function markWideNumericFields(node: unknown): void {
+  if (Array.isArray(node)) {
+    for (const item of node) markWideNumericFields(item);
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+
+  const obj = node as JsonObject;
+  const properties = obj["properties"];
+  if (properties && typeof properties === "object" && !Array.isArray(properties)) {
+    for (const [name, schema] of Object.entries(properties as JsonObject)) {
+      if (
+        schema &&
+        typeof schema === "object" &&
+        !Array.isArray(schema) &&
+        (schema as JsonObject)["type"] === "integer" &&
+        (name.includes("Bytes") || name.endsWith("Minor"))
+      ) {
+        (schema as JsonObject)["format"] = "int64";
+      }
+      markWideNumericFields(schema);
+    }
+  }
+
+  for (const [key, value] of Object.entries(obj)) {
+    if (key !== "properties") markWideNumericFields(value);
+  }
+}
+
 function main(): void {
   const doc = JSON.parse(readFileSync(SOURCE, "utf8")) as JsonObject;
   const paths = (doc.paths as Record<string, Record<string, JsonObject>>) ?? {};
@@ -39,6 +75,8 @@ function main(): void {
 
     if (Object.keys(filteredOps).length > 0) filteredPaths[pathKey] = filteredOps;
   }
+
+  markWideNumericFields(filteredPaths);
 
   // Transitive $ref graph pruning: only keep schemas reachable from the kept paths.
   const allSchemas = ((doc.components as JsonObject | undefined)?.schemas as Record<string, JsonObject> | undefined) ?? {};

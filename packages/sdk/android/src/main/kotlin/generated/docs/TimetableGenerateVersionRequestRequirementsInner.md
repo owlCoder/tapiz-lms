@@ -11,6 +11,9 @@
 | **schoolHours** | **kotlin.Int** |  |  [optional] |
 | **expectedStudents** | **kotlin.Int** |  |  [optional] |
 | **studentGroupId** | **kotlin.Int** |  |  [optional] |
+| **coSeatedGroupIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
+| **teachingInstructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
+| **preferredRoomIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
 
 
 <a id="SessionType"></a>

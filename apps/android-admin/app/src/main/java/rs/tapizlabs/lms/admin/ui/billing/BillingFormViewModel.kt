@@ -173,7 +173,7 @@ class BillingFormViewModel @Inject constructor(
                 BillingCreateDraftRequestLinesInner(
                     description = line.description,
                     quantity = line.quantity.toIntOrNull() ?: 1,
-                    unitPriceMinor = parseMajorToMinor(line.unitPriceMajor).toInt(),
+                    unitPriceMinor = parseMajorToMinor(line.unitPriceMajor),
                     vatRateBps = vatRateBps,
                 )
             },

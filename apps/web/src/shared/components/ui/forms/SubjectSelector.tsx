@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects";
 import { usePlan } from "../../../../features/plan";
 import { Subject } from "../../../../shared/models/Subject";
@@ -28,13 +28,21 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
   // Sort by sortOrder so dropdown reflects user's preferred order
   const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
   const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+  const firstSubject = subjects[0];
+  const onChangeRef = useRef(onChange);
+  const onSubjectChangeRef = useRef(onSubjectChange);
 
   useEffect(() => {
-    if (subjects.length > 0 && !value) {
-      onChange(subjects[0].id);
-      onSubjectChange?.(subjects[0]);
+    onChangeRef.current = onChange;
+    onSubjectChangeRef.current = onSubjectChange;
+  }, [onChange, onSubjectChange]);
+
+  useEffect(() => {
+    if (firstSubject && !value) {
+      onChangeRef.current(firstSubject.id);
+      onSubjectChangeRef.current?.(firstSubject);
     }
-  }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [firstSubject, value]);
 
   if (isLoading) {
     return showLoadingState

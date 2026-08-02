@@ -2,9 +2,11 @@
 
 Native **role-aware** Android client (student + assistant) for the Tapiz LMS
 ecosystem. Kotlin + Jetpack Compose (Material3), Hilt, Retrofit +
-kotlinx.serialization, DataStore, CameraX + ML Kit. Talks to the public REST API
-at `https://api.tapiz.site/api`. Package `rs.tapizlabs.lms`, minSdk 26 / targetSdk
-35. After login the stored `role` (`student` / `assistant`) picks the navigation
+kotlinx.serialization, DataStore, CameraX + ML Kit. Package `rs.tapizlabs.lms`,
+minSdk 26 / targetSdk 36. Debug builds currently default to the dev API
+(`https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/`);
+production is `https://api.tapiz.site/api/`. After login the stored `role`
+(`student` / `assistant`) picks the navigation
 graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
 (in the same file) and `AssistantScaffold`. Managers/admins use the web console
 and are rejected at login. Heavy edit flows (quiz/forms builder, scoresheet grid,
@@ -32,6 +34,8 @@ package exists for the student side; check `SubjectDetailScreen.kt`/
 - Build with `ANDROID_HOME` unset or it breaks Gradle on Windows:
   `unset ANDROID_HOME && ./gradlew :app:compileDebugKotlin` (or `:app:installDebug`).
 - Quick compile check: `./gradlew :app:compileDebugKotlin --console=plain -q`.
+- Override the API for a local server with
+  `./gradlew :app:installDebug -PapiBaseUrl=http://10.0.2.2:3001/api/`.
 - Emulator screenshot: `adb exec-out screencap -p > shot.png` (downscale with
   Pillow if a tool rejects >2000px). For `adb shell input tap X Y`, screenshots
   are ~320-wide but the device is 1280×2856 → multiply x by ~4, y by ~3.97.
@@ -96,7 +100,7 @@ Rules:
 Repalette to `@tapizlabs/ui` "Ink & Ember" (introduced in `2.0.0`; check root
 `CLAUDE.md`/`npm view @tapizlabs/ui version` for the current published number,
 it drifts) landed 2026-07-10 — see
-`../../../_local/reference/design-guidelines.md` and `tapiz-design-system/src/theme.css` for the
+`../../../_local/reference/standards/design-guidelines.md` and `tapiz-design-system/src/theme.css` for the
 canonical web tokens this maps from. **Not** glassmorphism/liquid-glass (that
 was tried and rejected — translucent surfaces drowned into content). Component
 names keep the `Glass*` prefix for history but are solid. Build every new
@@ -206,5 +210,5 @@ unset ANDROID_HOME && ./gradlew :app:installDebug                          # smo
 
 Keep warnings at zero (prune unused imports). Commit per logical change with
 Conventional Commit messages; verify on the emulator before pushing to `main`.
-Update `README.md` / `docs/PROJECT_MEMORY.md` when scope changes (no `ROADMAP.md`
-currently exists in `docs/`).
+Update `README.md` / `docs/PROJECT_MEMORY.md` when scope changes; there is no
+roadmap file in this app.

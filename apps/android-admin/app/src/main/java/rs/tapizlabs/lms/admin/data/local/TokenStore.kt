@@ -17,9 +17,12 @@ import javax.inject.Singleton
 private val Context.dataStore by preferencesDataStore(name = "tapiz_admin_session")
 
 /**
- * Persists the JWT issued by `POST /auth/login` (after 2FA/TOTP verification).
- * Mirrors the student app's TokenStore but scoped to the admin app's own
- * DataStore file and encryption key.
+ * Persists the access JWT issued by `POST /auth/login` or
+ * `POST /auth/verify-2fa`.
+ *
+ * The current backend does not issue a refresh token for `super_admin`, so
+ * there is deliberately no refresh-token slot here. A rejected/expired access
+ * token is handled by [SessionAuthenticator] with a clean sign-out.
  */
 @Singleton
 class TokenStore @Inject constructor(

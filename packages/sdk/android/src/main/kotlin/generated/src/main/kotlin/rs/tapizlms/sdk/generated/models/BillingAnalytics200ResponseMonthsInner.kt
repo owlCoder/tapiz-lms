@@ -45,13 +45,13 @@ data class BillingAnalytics200ResponseMonthsInner (
     val month: kotlin.String,
 
     @SerialName(value = "paidTotalMinor")
-    val paidTotalMinor: kotlin.Int,
+    val paidTotalMinor: kotlin.Long,
 
     @SerialName(value = "paidCount")
     val paidCount: kotlin.Int,
 
     @SerialName(value = "issuedTotalMinor")
-    val issuedTotalMinor: kotlin.Int,
+    val issuedTotalMinor: kotlin.Long,
 
     @SerialName(value = "issuedCount")
     val issuedCount: kotlin.Int

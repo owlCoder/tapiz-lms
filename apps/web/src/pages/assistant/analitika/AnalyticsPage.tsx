@@ -1,5 +1,5 @@
 // Assistant analytics page - attendance charts and student details table.
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
@@ -40,8 +40,10 @@ export default function AnalyticsPage() {
     { key: "heatmap" as AnalyticsTab, label: t("tabs.heatmap"), icon: Grid },
   ];
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setSessionTypeFilter(null); }, [subjectId]);
+  const handleSubjectChange = (nextSubjectId: number) => {
+    setSubjectId(nextSubjectId);
+    setSessionTypeFilter(null);
+  };
 
   const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
@@ -144,7 +146,7 @@ export default function AnalyticsPage() {
           aside={(
             <SubjectSelector
               value={subjectId}
-              onChange={setSubjectId}
+              onChange={handleSubjectChange}
               onSubjectChange={setSelectedSubject}
               role="assistant"
               className="w-full"

@@ -43,7 +43,8 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
     authService.getUniversities().then((r) => setUniversities(r.data)).catch(() => {});
   }, []);
 
-  /* eslint-disable react-hooks/set-state-in-effect */
+  // Intentional dependent-state reset: changing university invalidates the selected faculty before loading new options.
+  /* eslint-disable react-hooks/set-state-in-effect -- reset dependent faculty state on university change */
   useEffect(() => {
     setFaculties([]);
     setFacId("");
@@ -147,4 +148,3 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
     </SidePanel>
   );
 }
-

@@ -364,7 +364,7 @@ private fun DashboardContent(
 
 /** Featured hero card — this month's inflow with a MoM growth chip. */
 @Composable
-private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, currency: String) {
+private fun HeroBalanceCard(currentMonthPaidMinor: Long, momGrowthBps: Int?, currency: String) {
     val hero = AppColors.hero
     Box(
         modifier = Modifier

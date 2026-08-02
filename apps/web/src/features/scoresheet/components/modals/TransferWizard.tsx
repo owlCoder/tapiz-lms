@@ -5,36 +5,13 @@ import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
 import { mapWithConcurrency } from "../../../../utils/concurrency";
-import { ArrowRight, Check, Repeat, Select, X } from "@tapizlabs/ui";
+import { ArrowRight, Check, Repeat, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
-import { Badge } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
-
-interface SheetOption {
-  sheet: SheetSummary;
-  subjectName: string;
-  subjectCode: string;
-}
-
-interface PreviewCell {
-  columnId: number;
-  name: string;
-  type: "text" | "number" | "formula";
-  value: string;
-  passThreshold: number | null;
-}
-
-interface StudentPickerRow {
-  studentId: number;
-  studentName: string | null;
-  indexNumber: string | null;
-  hasExistingValue: boolean;
-  preview: PreviewCell[];
-}
-
-const MAX_PREVIEW_PILLS = 4;
+import { TransferStudentsStep } from "./TransferStudentsStep";
+import { TransferSourceStep, type SheetOption } from "./TransferSourceStep";
+import type { PreviewCell, StudentPickerRow } from "./TransferStudentsStep";
 
 export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
   isOpen: boolean; sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
@@ -238,130 +215,28 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           </Button>
         </div>
       ) : step === "students" ? (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-txt-2">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
-            <div className="flex gap-2">
-              <button onClick={selectAll}   className="text-xs text-primary-300 hover:underline transition-colors">{t("transfer.selectAll")}</button>
-              <span className="text-txt-3">·</span>
-              <button onClick={deselectAll} className="text-xs text-txt-2 hover:underline transition-colors">{t("transfer.deselectAll")}</button>
-            </div>
-          </div>
-
-          {studentRows.some(r => r.preview.some(p => p.type === "text")) && (
-            <p className="text-2xs text-txt-3">{t("transfer.previewTextHint")}</p>
-          )}
-
-          <div className="space-y-1">
-            {studentRows.length === 0 ? (
-              <p className="text-xs text-txt-3 py-2">{t("transfer.noStudents")}</p>
-            ) : studentRows.map(r => {
-              const shown = r.preview.slice(0, MAX_PREVIEW_PILLS);
-              const extra = r.preview.length - shown.length;
-              return (
-              <label
-                key={r.studentId}
-                className="flex flex-col gap-1 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none transition-colors"
-              >
-                <span className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.has(r.studentId)}
-                    onChange={() => toggleStudent(r.studentId)}
-                    className="accent-primary-300"
-                  />
-                  <span className="flex-1 text-xs text-txt-1 truncate">
-                    {r.studentName ?? `ID ${r.studentId}`}
-                    {r.indexNumber && <span className="ml-1 text-txt-3">({r.indexNumber})</span>}
-                  </span>
-                  {r.hasExistingValue && (
-                    <Badge variant="warning">{t("transfer.alreadyHasPoints")}</Badge>
-                  )}
-                </span>
-                {shown.length > 0 && (
-                  <span className="ml-7 flex flex-wrap items-center gap-1">
-                    {shown.map(p => {
-                      if (p.type === "text") {
-                        return (
-                          <span
-                            key={p.columnId}
-                            className="inline-flex items-center rounded-full border border-dashed border-txt-3 px-2 py-0.5 text-2xs text-txt-3 max-w-40 truncate"
-                          >
-                            {p.name}: {p.value}
-                          </span>
-                        );
-                      }
-                      const num = Number(p.value);
-                      const isNum = !Number.isNaN(num);
-                      const variant: "success" | "danger" | "muted" =
-                        p.passThreshold == null || !isNum
-                          ? "muted"
-                          : num >= p.passThreshold
-                            ? "success"
-                            : "danger";
-                      return (
-                        <Badge key={p.columnId} variant={variant} className="max-w-40 truncate">
-                          {p.name}: {p.value}
-                        </Badge>
-                      );
-                    })}
-                    {extra > 0 && (
-                      <span className="text-2xs text-txt-3">{t("transfer.previewMoreCount", { count: extra })}</span>
-                    )}
-                  </span>
-                )}
-              </label>
-              );
-            })}
-          </div>
-        </div>
+        <TransferStudentsStep
+          studentRows={studentRows}
+          selectedIds={selectedIds}
+          onToggleStudent={toggleStudent}
+          onSelectAll={selectAll}
+          onDeselectAll={deselectAll}
+        />
       ) : (
-        <div className="space-y-5">
-          <div>
-            <label className="block text-xs font-medium text-txt-2 mb-1.5">{t("transfer.sourceLabel")}</label>
-            {loadingAll ? (
-              <PageLoadingState size="compact" />
-            ) : (
-              <Select
-                className="input-field"
-                value={sourceId}
-                onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
-              >
-                <option value="">{t("transfer.selectSource")}</option>
-                {allOptions.map(o => (
-                  <option key={o.sheet.id} value={o.sheet.id}>
-                    [{o.subjectCode}] {o.subjectName} - {o.sheet.name} ({o.sheet.academicYear})
-                  </option>
-                ))}
-              </Select>
-            )}
-          </div>
-
-          {loadingSrc && <PageLoadingState size="compact" />}
-
-          {sourceSheet && !loadingSrc && (
-            <div>
-              <p className="text-xs font-medium text-txt-2 mb-2">{t("transfer.mappingLabel")}</p>
-              {srcCols.length === 0 && <p className="text-xs text-txt-3">{t("transfer.noNumericCols")}</p>}
-              <div className="space-y-2">
-                {srcCols.map(sc => (
-                  <div key={sc.id} className="flex items-center gap-2">
-                    <div className="flex-1 min-w-0 text-xs bg-ink-100 border border-border rounded px-2 py-1.5 truncate">{sc.name}</div>
-                    <ArrowRight size={16} className="text-txt-3 shrink-0" />
-                    <Select
-                      className="flex-1 min-w-0 input-field text-xs py-1.5"
-                      value={mapping[sc.id] ?? ""}
-                      onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
-                    >
-                      <option value="">{t("transfer.skipCol")}</option>
-                      {tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </Select>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <TransferSourceStep
+          sourceId={sourceId}
+          sourceSheet={sourceSheet}
+          allOptions={allOptions}
+          loadingAll={loadingAll}
+          loadingSrc={loadingSrc}
+          sourceColumns={srcCols}
+          targetColumns={tgtCols}
+          mapping={mapping}
+          onSourceChange={id => { setSourceId(id); loadSource(id); }}
+          onMappingChange={(sourceColumnId, targetColumnId) =>
+            setMapping(previous => ({ ...previous, [sourceColumnId]: targetColumnId }))
+          }
+        />
       )}
     </SidePanel>
   );

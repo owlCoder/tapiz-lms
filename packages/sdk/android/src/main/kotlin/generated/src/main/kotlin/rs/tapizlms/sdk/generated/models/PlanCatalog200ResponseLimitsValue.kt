@@ -43,7 +43,7 @@ data class PlanCatalog200ResponseLimitsValue (
     val maxSubjects: kotlin.Int?,
 
     @SerialName(value = "maxStorageBytes")
-    val maxStorageBytes: kotlin.Int?,
+    val maxStorageBytes: kotlin.Long?,
 
     @SerialName(value = "features")
     val features: kotlin.collections.List<kotlin.String>

@@ -75,7 +75,7 @@ data class LicenseAdminList200ResponseInner (
     val maxSubjects: kotlin.Int?,
 
     @SerialName(value = "maxStorageBytes")
-    val maxStorageBytes: kotlin.Int?,
+    val maxStorageBytes: kotlin.Long?,
 
     @SerialName(value = "boundType")
     val boundType: LicenseAdminList200ResponseInner.BoundType?,

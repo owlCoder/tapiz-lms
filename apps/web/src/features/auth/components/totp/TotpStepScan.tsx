@@ -39,7 +39,8 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
       for (let row = 0; row < qr.getModuleCount(); row++)
         for (let col = 0; col < qr.getModuleCount(); col++)
           if (qr.isDark(row, col)) ctx.fillRect(margin + col * cellSize, margin + row * cellSize, cellSize, cellSize);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // QR data is generated imperatively in the effect, so the rendered data URL must be committed after canvas generation.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- publish asynchronously generated QR output
       if (!cancelled) { setQrDataUrl(canvas.toDataURL()); setQrError(false); }
     } catch { if (!cancelled) setQrError(true); }
     return () => { cancelled = true; };

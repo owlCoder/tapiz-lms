@@ -1,13 +1,13 @@
-# Tapiz Student (Android)
+# Tapiz LMS (Android)
 
-Native Android app for **students** in the Tapiz LMS ecosystem. This is the
-student client only — assistants/managers get a separate app later. Built with
-**Kotlin + Jetpack Compose**, in a **Soft / iOS** design language (solid rounded
-cards, hairline borders, a floating pill nav bar, a faint primary edge-glow) that
-is deliberately a different look from the Tapiz web LMS. Design rules live in
-[`CLAUDE.md`](CLAUDE.md) — follow them when adding screens.
+Role-aware native Android client for **students and assistants** in the Tapiz LMS
+ecosystem. Built with **Kotlin + Jetpack Compose**, Hilt, Retrofit and
+kotlinx.serialization. The app uses the Ink & Ember design language; detailed
+implementation rules live in [`CLAUDE.md`](CLAUDE.md).
 
-It talks to the public Tapiz REST API at **`https://api.tapiz.site/api`**.
+Debug builds use the dev API by default; release configuration uses
+**`https://api.tapiz.site/api/`**. Override it with the Gradle property
+`-PapiBaseUrl=...`.
 
 ## Features
 
@@ -24,6 +24,8 @@ It talks to the public Tapiz REST API at **`https://api.tapiz.site/api`**.
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Notifications** — bottom-sheet overlay with unread badge + mark-read.
+- **Assistant timetable** — teaching schedule by academic year, session details,
+  change-request form and request status list.
 - **Profile & settings** — inline profile edit, 2FA/TOTP/deactivate, theme,
   "O aplikaciji" (about + what's new).
 
@@ -36,7 +38,7 @@ It talks to the public Tapiz REST API at **`https://api.tapiz.site/api`**.
 | Networking | Retrofit + OkHttp + kotlinx.serialization |
 | Persistence | DataStore (token + cached display name) |
 | Camera / QR | CameraX + ML Kit Barcode Scanning |
-| Min / Target SDK | 26 / 35 |
+| Min / Target SDK | 26 / 36 |
 
 ## Project layout
 
@@ -77,6 +79,7 @@ All under `https://api.tapiz.site/api`, authenticated with `Authorization: Beare
 | Materials | `GET /materials/subject/{subjectId}/grouped` |
 | Attendance summary | `GET /attendance/my?subjectId=` |
 | QR check-in | `POST /attendance/scan` |
+| Assistant timetable | `GET /timetable/my-timetable/current`, `GET /timetable/my-change-requests`, `POST /timetable/change-requests` |
 
 > The data models are intentionally tolerant (`ignoreUnknownKeys`, optional
 > fields) so additive API changes don't break deserialization. If a response
@@ -98,7 +101,7 @@ If the real assistant app encodes the QR differently, update `ScanViewModel.pars
 ## Build & run
 
 Requires Android Studio (Ladybug or newer) with the Android SDK, or a CLI setup
-with `ANDROID_HOME` pointing at an SDK that has platform 35.
+with `ANDROID_HOME` pointing at an SDK that has platform 36.
 
 ```bash
 # from the project root
@@ -108,10 +111,12 @@ with `ANDROID_HOME` pointing at an SDK that has platform 35.
 
 Open in Android Studio and hit **Run** for the easiest path. The API base URL is
 configured via `buildConfigField` in `app/build.gradle.kts`
-(`API_BASE_URL = "https://api.tapiz.site/api/"`); change it there to point at a
-local/staging API.
+(`API_BASE_URL` in `app/build.gradle.kts`). For the Android emulator, point it at
+the local API with `-PapiBaseUrl=http://10.0.2.2:3001/api/`.
 
-## Not yet built (next iterations)
+## Scope boundary
 
-- A separate **assistant** app (assistant-only features such as to-dos,
-  analytics and score editing intentionally live there, not in this student app).
+The app covers student and assistant workflows. Heavy authoring/reporting flows
+such as quiz/form builders, the full scoresheet editor and PDF reports remain
+web-first by design; the Android client exposes the supported read-only or
+response flows.

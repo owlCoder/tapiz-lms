@@ -8,11 +8,11 @@
 | **invoiceId** | **kotlin.Int** |  |  |
 | **description** | **kotlin.String** |  |  |
 | **quantity** | **kotlin.Int** |  |  |
-| **unitPriceMinor** | **kotlin.Int** |  |  |
-| **lineSubtotalMinor** | **kotlin.Int** |  |  |
+| **unitPriceMinor** | **kotlin.Long** |  |  |
+| **lineSubtotalMinor** | **kotlin.Long** |  |  |
 | **vatRateBps** | **kotlin.Int** |  |  |
-| **lineVatMinor** | **kotlin.Int** |  |  |
-| **lineTotalMinor** | **kotlin.Int** |  |  |
+| **lineVatMinor** | **kotlin.Long** |  |  |
+| **lineTotalMinor** | **kotlin.Long** |  |  |
 | **sortOrder** | **kotlin.Int** |  |  |
 
 

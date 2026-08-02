@@ -38,6 +38,7 @@ object Routes {
     const val A_SUBJECTS = "a/subjects"
     const val A_ATTENDANCE = "a/attendance"
     const val A_SETTINGS = "a/settings"
+    const val A_TIMETABLE = "a/timetable"
 
     // Names are URL-encoded so a subject/form title containing "/" or spaces
     // doesn't create extra path segments and break route matching.

@@ -3,7 +3,7 @@
 > Single source of truth for what gets purged, when, and how. The implementation lives in
 > `Application/services/maintenance/RetentionService.ts` (policy constants at the top) —
 > keep the two in sync. Decided 2026-07-16; analysis in
-> `_local/reference/campus-sharding-analysis.md` (workspace root, gitignored).
+> `_local/reference/lms/campus-sharding-analysis.md` (workspace root, gitignored).
 
 ## Policy at a glance
 
@@ -18,8 +18,9 @@
 | `content_drafts` | Own `expires_at` (7-day TTL on write) | Batched delete — the purge the schema comment always promised |
 | `office_hours_slots` (+ `office_hours_bookings` via cascade) | 12 months after `starts_at` | Batched delete — past slots have no ongoing value once the term has aged out |
 | `quiz_attempts` in-progress JSON (`draftAnswers`, `questionOrder`, `optionOrders`) | Cleared 12 months after `submittedAt` | Batched `UPDATE` to `'{}'`/`'[]'` — **never** touches `score`/`maxScore` |
+| Completed practice `quiz_attempts` (+ `attempt_answers` via cascade) | Keep latest **10 per (student, quiz)**; purge older completed practice attempts | Batched ranked delete — active attempts and academic/non-practice attempts are excluded |
 | Grades / scoresheets (all `score_*`, versions) | **Forever — never purged** (academic record) | — |
-| Knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | — |
+| Academic knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | —; practice attempts beyond the cap are the explicit exception |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
 | Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service with its own lifecycle rules) | — |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
@@ -55,27 +56,30 @@ same 12 months as `activity_logs`/`notifications` — simpler, and 12 months alr
 full academic year plus grace for any dispute. Revisit only if a real compliance need for
 longer audit history surfaces.
 
-Why `quiz_attempts` gets its JSON stripped instead of the whole row deleted: `score`/`maxScore`
-are the academic record (never purged, matches grades policy) and `attempt_answers.selectedOptions`
-is still read by the results-review UI (`QuizAttemptQueryRepository`) for as long as a student
-might revisit their results. Only the *working state* used while the attempt was in progress
-(`draftAnswers`, `questionOrder`, `optionOrders`) has no value after submission and ages out.
+Why `quiz_attempts` gets its JSON stripped instead of the whole row deleted for academic/non-practice
+attempts: `score`/`maxScore` are the academic record (never purged, matches grades policy) and
+`attempt_answers.selectedOptions` is still read by the results-review UI (`QuizAttemptQueryRepository`)
+for as long as a student might revisit their results. Only the *working state* used while the
+attempt was in progress (`draftAnswers`, `questionOrder`, `optionOrders`) has no value after
+submission and ages out. The separate practice cap is the only rule that deletes complete attempt
+rows, and it does so only beyond the latest-ten allowance.
 
-### Open gap: practice-quiz attempts are unbounded (noted 2026-07-27)
+### Practice-quiz attempt cap (decided 2026-08-02)
 
 Practice mode (`quizzes."isPractice"`) deliberately skips the `maxAttempts` check
 (`QuizAttemptStartService`), so one student can generate unlimited `quiz_attempts` +
-`attempt_answers` rows. The policy above keeps `score`/`maxScore` and `selectedOptions` forever
-because they are the academic record — but a practice attempt is **not** an academic record:
-`QuizCrudService` forces `scoreColumnId` to `null`, so it never reaches a grade.
+`attempt_answers` rows. Practice attempts are not academic records: `QuizCrudService` forces
+`scoreColumnId` to `null`, so they never reach a grade.
 
-Result: this is the only table in the schema with no upper bound on row count. Rows are small
-(the JSON payload does age out at 12 months like any other attempt), so it is a slow leak rather
-than an urgent one, but it grows with *students × practice quizzes × retries* and never shrinks.
+The retention job now keeps the latest 10 **completed** attempts for each `(student_id, quiz_id)`
+pair, ordered by `submittedAt DESC, id DESC`, and deletes only ranks greater than 10. This is a
+row-count bound rather than a time window, so a student who completes fewer than 10 attempts keeps
+all of them and a heavily retried quiz converges to 10 after the next run.
 
-Not implemented yet because it needs a product decision on what a student should still be able to
-review. Options, cheapest first: delete practice attempts older than N months; or keep only the
-most recent N attempts per (student, quiz). Either fits the existing batched-delete pattern.
+The delete is batched with a `ROW_NUMBER()` ranking subquery. `attempt_answers.attempt_id` has an
+`ON DELETE CASCADE` foreign key in the Drizzle schema and bootstrap/create SQL, so child answers
+are removed atomically with the parent. Active (`submittedAt IS NULL`) attempts and all
+academic/non-practice attempts are excluded by the ranked source query.
 
 Why `login_events` is 6 months and **not shorter**: these rows are read on the login path to
 decide whether a sign-in is familiar, and that comparison looks back

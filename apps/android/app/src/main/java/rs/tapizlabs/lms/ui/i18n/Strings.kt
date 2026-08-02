@@ -453,6 +453,37 @@ class Strings internal constructor() {
     lateinit var assistantQuickActionCreateQr: String
     lateinit var assistantQuickActionTodos: String
     lateinit var assistantQuickActionOfficeHours: String
+    lateinit var assistantQuickActionTimetable: String
+    lateinit var assistantTimetableTitle: String
+    lateinit var assistantTimetableSubtitle: String
+    lateinit var assistantTimetableYearLabel: String
+    lateinit var assistantTimetableEmptyTitle: String
+    lateinit var assistantTimetableEmptySubtitle: String
+    lateinit var assistantTimetableOtherDay: String
+    lateinit var assistantTimetableRoomLabel: String
+    lateinit var assistantTimetableGroupLabel: String
+    lateinit var assistantTimetableParityLabel: String
+    lateinit var assistantTimetableInstructorsLabel: String
+    lateinit var assistantTimetableDetailsTitle: String
+    lateinit var assistantTimetableRequestAction: String
+    lateinit var assistantTimetableRequestsTitle: String
+    lateinit var assistantTimetableNoRequests: String
+    lateinit var assistantTimetableRequestTypeLabel: String
+    lateinit var assistantTimetableRequestReasonLabel: String
+    lateinit var assistantTimetableRequestReasonPlaceholder: String
+    lateinit var assistantTimetableChangeTime: String
+    lateinit var assistantTimetableChangeRoom: String
+    lateinit var assistantTimetableCancelEntry: String
+    lateinit var assistantTimetableOtherChange: String
+    lateinit var assistantTimetableStartLabel: String
+    lateinit var assistantTimetableEndLabel: String
+    lateinit var assistantTimetableTimeError: String
+    lateinit var assistantTimetableReasonError: String
+    lateinit var assistantTimetableSubmit: String
+    lateinit var assistantTimetableSubmittedToast: String
+    lateinit var assistantTimetablePending: String
+    lateinit var assistantTimetableApproved: String
+    lateinit var assistantTimetableRejected: String
     lateinit var assistantLiveSessionsEmptyTitle: String
     lateinit var assistantLiveSessionsEmptySubtitle: String
     lateinit var assistantSessionNumberFormat: (Int) -> String

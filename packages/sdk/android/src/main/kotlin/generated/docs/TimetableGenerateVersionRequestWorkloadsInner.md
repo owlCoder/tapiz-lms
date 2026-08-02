@@ -11,6 +11,7 @@
 | **exerciseGroupIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
 | **groupSizes** | [**TimetableGenerateVersionRequestWorkloadsInnerGroupSizes**](TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md) |  |  [optional] |
 | **auditoryGroupsPerSession** | **kotlin.Int** |  |  [optional] |
+| **preferredRoomIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
 
 
 

@@ -51,7 +51,7 @@ data class PlanAdminUpdateRequest (
     val maxSubjects: kotlin.Int? = null,
 
     @SerialName(value = "maxStorageBytes")
-    val maxStorageBytes: kotlin.Int? = null,
+    val maxStorageBytes: kotlin.Long? = null,
 
     @SerialName(value = "sortOrder")
     val sortOrder: kotlin.Int? = null

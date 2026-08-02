@@ -68,8 +68,7 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
     });
 
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stats.perSession]);
+  }, [stats.perSession, t]);
 
   if (stats.perSession.length === 0)
     return (

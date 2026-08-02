@@ -48,6 +48,7 @@ import rs.tapizlabs.lms.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlabs.lms.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlabs.lms.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlabs.lms.ui.assistant.todos.AssistantTodosScreen
+import rs.tapizlabs.lms.ui.assistant.timetable.AssistantTimetableScreen
 import rs.tapizlabs.lms.ui.attendance.ScanSheetContent
 import rs.tapizlabs.lms.ui.auth.ChangePasswordOverlay
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
@@ -152,6 +153,7 @@ internal fun AssistantScaffold(
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onOpenTodos = { navController.navigate(Routes.A_TODOS) },
                     onOpenOfficeHours = { navController.navigate(Routes.A_OFFICE_HOURS) },
+                    onOpenTimetable = { navController.navigate(Routes.A_TIMETABLE) },
                     onOpenReports = { navController.navigate(Routes.A_REPORTS) },
                     onReportsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                     onOpenSettings = { selectTab(Routes.A_SETTINGS) },
@@ -263,6 +265,10 @@ internal fun AssistantScaffold(
 
             slideComposable(Routes.A_OFFICE_HOURS) {
                 AssistantOfficeHoursScreen(onBack = { navController.popBackStack() })
+            }
+
+            slideComposable(Routes.A_TIMETABLE) {
+                AssistantTimetableScreen(onBack = { navController.popBackStack() })
             }
 
             slideComposable(Routes.A_REPORTS) {

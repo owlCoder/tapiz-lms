@@ -2,7 +2,7 @@
 
 > **ARHIVIRANO (2026-06-22).** Ovo je originalni plan spajanja student+asistent app-a,
 > sada u potpunosti realizovan u kodu. Čuva se kao istorijski zapis odluka; **nije**
-> aktuelna specifikacija. Za živo stanje vidi `README.md`, `ROADMAP.md`, `docs/PROJECT_MEMORY.md`.
+> aktuelna specifikacija. Za živo stanje vidi `README.md`, `CLAUDE.md`, `MAP.md` i `docs/PROJECT_MEMORY.md`.
 
 > Plan implementacije. Repo: `tapiz-lms-student-android/`. Cilj: jedna **role-aware** native
 > Android app (student + asistent) sa pravim feature gatingom, preimenovana u `rs.tapizlms.app`.

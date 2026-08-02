@@ -9,6 +9,10 @@ npm install
 npm run dev
 ```
 
+The local server listens on `http://localhost:3001` by default (`PORT` in
+`.env`). Health check: `GET /api/health`. The dev process loads
+`apps/api/.env`; it needs a PostgreSQL connection and Valkey/Redis variables.
+
 ## Checks
 
 ```bash

@@ -61,7 +61,7 @@ data class LicenseAdminIssueRequest (
     val maxSubjects: kotlin.Int? = null,
 
     @SerialName(value = "maxStorageBytes")
-    val maxStorageBytes: kotlin.Int? = null,
+    val maxStorageBytes: kotlin.Long? = null,
 
     @SerialName(value = "issuedToEmail")
     val issuedToEmail: kotlin.String? = null,
