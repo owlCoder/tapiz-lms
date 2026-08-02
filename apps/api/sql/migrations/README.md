@@ -26,9 +26,16 @@ deferred timetable tables below.
 | `2026-07-30_sessions_created_at_timestamptz.sql` | applied (already present, verified 2026-07-30) | applied 2026-07-30 (verified) |
 | `2026-07-30_quiz_lockdown_mode.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
 | `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
-| `2026-08-02_timetable_enable_prod.sql` | **PENDING — apply for the timetable release** | already in place (no action; dev has all 13 tables + indexes) |
+| `2026-08-02_timetable_enable_prod.sql` | applied 2026-08-02 (verified) | already in place (no action; dev has all 13 tables + indexes) |
 
-## Pending: `2026-08-02_timetable_enable_prod.sql`
+## Applied 2026-08-02: `2026-08-02_timetable_enable_prod.sql`
+
+**Applied to prod 2026-08-02.** Prod went 85 → 98 tables; all 13 timetable/booking
+tables created with 41 indexes. Row counts on all 85 pre-existing tables were
+captured before and compared after: **identical, no table lost a single row**
+(8406 rows total, unchanged). A follow-up full comparison confirms prod now matches
+the Drizzle schema with **zero missing tables and zero missing columns** — the
+13-table gap that had been open since 2026-07-26 is closed.
 
 **This replaces `2026-07-26_timetable_deferred.sql`, which must NOT be used.**
 
