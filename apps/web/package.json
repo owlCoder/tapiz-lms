@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:analyze": "tsc -b && vite build --mode analyze",
     "lint": "eslint .",
+    "pretypecheck": "npm run build --workspace=@tapizlabs/sdk",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
