@@ -10,10 +10,12 @@ export class EnrollmentChecker implements IEnrollmentChecker {
 
   isStudentEnrolled(studentId: number, subjectId: number): Promise<Result<boolean>> {
     return repoTry("EnrollmentChecker.isStudentEnrolled", MessageCode.INTERNAL_ERROR, async () => {
+      // EXISTS short-circuits as soon as a matching row is found and returns a plain boolean,
+      // which beats counting rows we will only ever compare to zero.
       const result = await this.db.execute(
-        sql`SELECT COUNT(*) FROM student_subjects WHERE student_id = ${studentId} AND subject_id = ${subjectId}`,
+        sql`SELECT EXISTS(SELECT 1 FROM student_subjects WHERE student_id = ${studentId} AND subject_id = ${subjectId})`,
       );
-      return parseInt((result.rows[0] as { count: string }).count) > 0;
+      return (result.rows[0] as { exists: boolean }).exists;
     });
   }
 }

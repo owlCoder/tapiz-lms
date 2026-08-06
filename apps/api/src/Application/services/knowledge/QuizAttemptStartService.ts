@@ -5,7 +5,6 @@ import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowle
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
-import { addEnrolledStudent, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 import { isWithinWindow } from "./QuizAvailabilityService";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
@@ -138,21 +137,16 @@ export class QuizAttemptStartService {
   /**
    * Gates quiz start on enrollment in the quiz's subject.
    *
-   * Quiz start is a hot path, so the authoritative Valkey enrollment set (the per-subject
-   * snapshot the attendance scan flow warms) is consulted first: when the set exists it IS the
-   * answer. On a miss — or when Valkey is down — fall back to the DB, the same two-step the
-   * attendance scan uses, and backfill the set so the next start is a pure cache hit.
+   * The database is the ONLY authority here. The Valkey enrollment set (used by the attendance
+   * scan) is warmed and updated fire-and-forget, with errors swallowed, so it can go stale: a
+   * student removed from a subject can stay in the set for up to the 24h TTL. No cache value may
+   * therefore grant quiz access — every start and resume pays one `SELECT EXISTS`. DB errors fail
+   * closed (the result is returned, so the attempt cannot start).
    */
   private async assertEnrolled(studentId: number, subjectId: number): Promise<Result<void>> {
-    const cached = await isEnrolledCached(studentId, subjectId);
-    if (cached === null) {
-      const enrolled = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
-      if (!enrolled.ok) return enrolled;
-      if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
-      addEnrolledStudent(studentId, subjectId).catch(() => {});
-      return Ok(undefined);
-    }
-    return cached ? Ok(undefined) : ErrCode(MessageCode.NOT_ENROLLED);
+    const enrolled = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
+    if (!enrolled.ok) return enrolled;
+    return enrolled.value ? Ok(undefined) : ErrCode(MessageCode.NOT_ENROLLED);
   }
 
   private static readonly DEFAULT_BANK_DRAW_COUNT = 10;
