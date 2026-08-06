@@ -7,6 +7,7 @@ import type { IScoreRowRepository } from "../../../Domain/repositories/scoreshee
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
+import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { QuizAttemptStartService } from "./QuizAttemptStartService";
@@ -23,10 +24,14 @@ export class QuizAttemptService implements IQuizAttemptService {
     scoreRowRepo: IScoreRowRepository,
     scoreCellRepo: IScoreCellRepository,
     questionRepo: IQuestionRepository,
+    /** Enrollment gate for quiz start — see the start service. */
+    enrollmentChecker: IEnrollmentChecker,
     /** Per-team availability windows (#52). Optional for the same reason as in the start service. */
     windowRepo?: IQuizTeamWindowRepository,
   ) {
-    this.startService = new QuizAttemptStartService(quizReadRepo, quizAttemptRepo, questionRepo, windowRepo);
+    this.startService = new QuizAttemptStartService(
+      quizReadRepo, quizAttemptRepo, questionRepo, enrollmentChecker, windowRepo,
+    );
     this.scoreService = new QuizAttemptScoreService(
       quizReadRepo,
       quizAttemptRepo,

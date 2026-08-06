@@ -88,6 +88,7 @@ async function startWith(quiz: Record<string, unknown>, opts: Parameters<typeof 
   const deps = buildService(quiz, opts);
   const service = new QuizAttemptStartService(
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
+    { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
   const result = await service.startAttempt(QUIZ_ID, STUDENT_ID);
   return { result, calls: deps.calls };

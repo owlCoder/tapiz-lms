@@ -4,6 +4,8 @@ import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
+import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
+import { addEnrolledStudent, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 import { isWithinWindow } from "./QuizAvailabilityService";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
@@ -62,6 +64,12 @@ export class QuizAttemptStartService {
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizAttemptRepo: IQuizAttemptRepository,
     private readonly questionRepo: IQuestionRepository,
+    /**
+     * Enrollment gate: a student may only start a quiz on a subject they are enrolled in.
+     * Unlike `windowRepo` this is a required dependency — it is a security boundary, so no
+     * caller (including unit tests) may construct the service without one.
+     */
+    private readonly enrollmentChecker: IEnrollmentChecker,
     /**
      * Per-team availability windows (proposal #52). Optional so unit tests that only exercise
      * attempt mechanics can construct this service without wiring the whole override stack;
@@ -125,6 +133,26 @@ export class QuizAttemptStartService {
 
     // Rules 2/3: the student is in no team, or their team has no override row.
     return globalOnly();
+  }
+
+  /**
+   * Gates quiz start on enrollment in the quiz's subject.
+   *
+   * Quiz start is a hot path, so the authoritative Valkey enrollment set (the per-subject
+   * snapshot the attendance scan flow warms) is consulted first: when the set exists it IS the
+   * answer. On a miss — or when Valkey is down — fall back to the DB, the same two-step the
+   * attendance scan uses, and backfill the set so the next start is a pure cache hit.
+   */
+  private async assertEnrolled(studentId: number, subjectId: number): Promise<Result<void>> {
+    const cached = await isEnrolledCached(studentId, subjectId);
+    if (cached === null) {
+      const enrolled = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
+      if (!enrolled.ok) return enrolled;
+      if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
+      addEnrolledStudent(studentId, subjectId).catch(() => {});
+      return Ok(undefined);
+    }
+    return cached ? Ok(undefined) : ErrCode(MessageCode.NOT_ENROLLED);
   }
 
   private static readonly DEFAULT_BANK_DRAW_COUNT = 10;
@@ -380,6 +408,12 @@ export class QuizAttemptStartService {
     const quizResult = await this.loadQuiz(quizId);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
+
+    // Enrollment gate: the quiz belongs to a subject, and only enrolled students may start it.
+    // Enforced here — ahead of the availability window — so a non-enrolled student learns
+    // nothing about when it opens. This is the one place the Android app reaches a quiz.
+    const enrollmentCheck = await this.assertEnrolled(studentId, quiz.subject_id);
+    if (!enrollmentCheck.ok) return enrollmentCheck;
 
     // Availability gate (proposal #52). `quiz.status` is derived from the GLOBAL window only, so
     // it can no longer be the gate on its own: a team whose window opens later than the global one

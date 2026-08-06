@@ -121,6 +121,7 @@ test("startAttempt: a graded quiz past maxAttempts is refused", async () => {
   const deps = buildStartService({ ...baseQuiz, isPractice: false }, 1);
   const service = new QuizAttemptStartService(
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
+    { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
 
   const result = await service.startAttempt(QUIZ_ID, 9);
@@ -133,6 +134,7 @@ test("startAttempt: a practice quiz allows retries past maxAttempts", async () =
   const deps = buildStartService({ ...baseQuiz, isPractice: true }, 25);
   const service = new QuizAttemptStartService(
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
+    { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
 
   const result = await service.startAttempt(QUIZ_ID, 9);

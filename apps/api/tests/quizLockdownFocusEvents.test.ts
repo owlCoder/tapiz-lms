@@ -51,6 +51,7 @@ async function buildService(captured: Captured, recordResult: unknown = { ok: tr
       },
     } as never,
     {} as never,
+    {} as never,
   );
 }
 

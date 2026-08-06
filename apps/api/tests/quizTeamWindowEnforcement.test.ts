@@ -84,6 +84,7 @@ async function startAt(
     d.quizReadRepo as never,
     d.quizAttemptRepo as never,
     d.questionRepo as never,
+    { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
     windowRepo(override, opts.failLookup) as never,
   );
 

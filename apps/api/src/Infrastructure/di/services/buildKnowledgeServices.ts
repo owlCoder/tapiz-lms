@@ -28,7 +28,7 @@ export function buildKnowledgeServices(
   // Per-team availability windows (#52): the window repo is passed into the attempt service so
   // quiz start enforces the student's EFFECTIVE window server-side, and reused by the
   // assistant-facing availability service so both read the same resolution rule.
-  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo, r.questionRepo, r.quizTeamWindowRepo);
+  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo, r.questionRepo, r.enrollmentChecker, r.quizTeamWindowRepo);
   const quizAvailabilityService = new QuizAvailabilityService(r.quizReadRepo, r.quizTeamWindowRepo);
   const quizAnalyticsSvc = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
   const quizService = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
