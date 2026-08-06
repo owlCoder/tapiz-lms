@@ -66,16 +66,16 @@ const sampleAttendance = {
 };
 
 /**
- * Mirrors what `manualAdd` actually returns on the wire today: `studentRepo.findByIdFull` does an
- * unrestricted `select().from(students)`, so the in-memory `Student` carries auth secrets that
- * `saveOrSkipDuplicate` passes straight into the `Attendance.student` the legacy handler ships
- * via `c.json(result.value, 201)`. This is a pre-existing leak (not introduced by this migration)
- * — the contract is intentionally `.loose()` so the byte-for-byte behavior is preserved.
+ * Mirrors what `manualAdd` actually returns on the wire before allowlist stripping: `studentRepo.findByIdFull`
+ * does an unrestricted `select().from(students)`, so the in-memory `Student` carries auth secrets that
+ * `saveOrSkipDuplicate` passes straight into the `Attendance.student`. The response schema is an
+ * explicit allowlist, so `respond()` must strip these — the test below asserts they never serialize.
  */
 const sampleStudentWithSecrets = {
   ...sampleStudent,
   passwordHash: "hashed-should-not-be-here-but-is",
   totpSecret: "totp-should-not-be-here-but-is",
+  totpRecoveryCodes: "recovery-should-not-be-here-but-is",
 };
 
 const sampleScanResult = {
@@ -853,7 +853,7 @@ test("attendanceManualAdd: an assistant gets 201 with the Attendance shape as-is
   assert.equal(body.student.firstName, "Ana");
 });
 
-test("attendanceManualAdd: pre-existing leak preserved byte-for-byte — findByIdFull's unrestricted student row (incl. passwordHash/totpSecret) passes through verbatim, same as the legacy c.json(result.value, 201)", async () => {
+test("attendanceManualAdd: the nested student row never serializes authentication secrets", async () => {
   const app = await buildApp({
     manualAdd: async () => ({ ok: true, value: { ...sampleAttendance, student: sampleStudentWithSecrets } }),
   });
@@ -866,8 +866,13 @@ test("attendanceManualAdd: pre-existing leak preserved byte-for-byte — findByI
 
   assert.equal(res.status, 201);
   const body = (await res.json()) as { student: Record<string, unknown> };
-  assert.equal(body.student.passwordHash, "hashed-should-not-be-here-but-is");
-  assert.equal(body.student.totpSecret, "totp-should-not-be-here-but-is");
+  assert.equal("passwordHash" in body.student, false);
+  assert.equal("totpSecret" in body.student, false);
+  assert.equal("totpRecoveryCodes" in body.student, false);
+  const serialized = JSON.stringify(body);
+  assert.equal(serialized.includes("hashed-should-not-be-here-but-is"), false);
+  assert.equal(serialized.includes("totp-should-not-be-here-but-is"), false);
+  assert.equal(serialized.includes("recovery-should-not-be-here-but-is"), false);
 });
 
 test("attendanceManualAdd: a duplicate attendance surfaces 409 ATTENDANCE_ALREADY_RECORDED", async () => {

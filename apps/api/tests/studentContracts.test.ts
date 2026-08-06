@@ -48,8 +48,8 @@ const sampleFullStudent = {
   passwordHash: "hashed",
   twoFactorEnabled: false,
   twoFactorMethod: "email",
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "totp-secret-value",
+  totpRecoveryCodes: "recovery-codes-value",
   allowDuplicateIndex: false,
 };
 
@@ -406,7 +406,7 @@ test("studentUpdate: a non-assistant role is rejected with 403", async () => {
   assert.equal(res.status, 403);
 });
 
-test("studentUpdate: an assistant gets a schema-valid full row as 200 (legacy leak preserved)", async () => {
+test("studentUpdate: an assistant gets a schema-valid 200 with authentication secrets stripped", async () => {
   let receivedId: number | undefined;
   let receivedBody: unknown;
   const app = await buildApp({
@@ -424,9 +424,17 @@ test("studentUpdate: an assistant gets a schema-valid full row as 200 (legacy le
   });
 
   assert.equal(res.status, 200);
-  const body = (await res.json()) as { id: number; passwordHash: string };
+  const body = (await res.json()) as Record<string, unknown>;
   assert.equal(body.id, 1);
-  assert.equal(body.passwordHash, "hashed");
+  // The service hands back the full DB row (incl. passwordHash/totpSecret/totpRecoveryCodes);
+  // the response must never serialize any of them, top-level or nested.
+  const serialized = JSON.stringify(body);
+  assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(serialized.includes("hashed"), false);
+  assert.equal(serialized.includes("totp-secret-value"), false);
+  assert.equal(serialized.includes("recovery-codes-value"), false);
   assert.equal(receivedId, 1);
   assert.deepEqual(receivedBody, { firstName: "Petar" });
 });

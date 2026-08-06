@@ -37,8 +37,8 @@ const sampleManager: FacultyManager = {
   lastName: "Markovic",
   twoFactorEnabled: false,
   twoFactorMethod: null,
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "manager-totp-secret",
+  totpRecoveryCodes: "manager-recovery-codes",
   lastLoginAt: null,
   isActive: true,
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
@@ -54,8 +54,8 @@ const sampleAssistant: Assistant = {
   lastLoginAt: null,
   twoFactorEnabled: false,
   twoFactorMethod: "none",
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "assistant-totp-secret",
+  totpRecoveryCodes: "assistant-recovery-codes",
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   universityId: 1,
   facultyId: 3,
@@ -77,8 +77,8 @@ const sampleStudent: Student = {
   isApproved: true,
   twoFactorEnabled: false,
   twoFactorMethod: "none",
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "student-totp-secret",
+  totpRecoveryCodes: "student-recovery-codes",
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   universityId: 1,
   facultyId: 3,
@@ -146,6 +146,12 @@ test("adminUserListManagers: a super_admin gets a schema-valid manager array as 
   });
 
   assert.equal(res.status, 200);
+  const body = (await res.json()) as Array<Record<string, unknown>>;
+  assert.equal("passwordHash" in body[0]!, false);
+  assert.equal("totpSecret" in body[0]!, false);
+  assert.equal("totpRecoveryCodes" in body[0]!, false);
+  assert.equal(JSON.stringify(body).includes("manager-totp-secret"), false);
+  assert.equal(JSON.stringify(body).includes("manager-recovery-codes"), false);
 });
 
 test("adminUserGetManagersByFaculty: returns managers scoped to a faculty as 200", async () => {
@@ -158,7 +164,7 @@ test("adminUserGetManagersByFaculty: returns managers scoped to a faculty as 200
   assert.equal(res.status, 200);
 });
 
-test("adminUserCreateManager: a super_admin creates a manager, gets 201 with passwordHash stripped", async () => {
+test("adminUserCreateManager: a super_admin creates a manager, gets 201 with authentication secrets stripped", async () => {
   const app = await buildApp({
     createFacultyManager: async () => ({ ok: true, value: sampleManager }),
   });
@@ -172,6 +178,10 @@ test("adminUserCreateManager: a super_admin creates a manager, gets 201 with pas
   assert.equal(res.status, 201);
   const body = (await res.json()) as Record<string, unknown>;
   assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(JSON.stringify(body).includes("manager-totp-secret"), false);
+  assert.equal(JSON.stringify(body).includes("manager-recovery-codes"), false);
 });
 
 test("adminUserUpdateManager: a super_admin updates a manager, gets the legacy Serbian message", async () => {
@@ -248,7 +258,7 @@ test("adminUserListAssistants: a super_admin gets a paged result as 200", async 
   assert.equal(res.status, 200);
 });
 
-test("adminUserGetAssistant: an existing assistant returns 200", async () => {
+test("adminUserGetAssistant: an existing assistant returns 200 with authentication secrets stripped", async () => {
   const app = await buildApp({ getAssistantById: async () => ({ ok: true, value: sampleAssistant }) });
 
   const res = await app.request("/admin/assistants/2", {
@@ -256,6 +266,12 @@ test("adminUserGetAssistant: an existing assistant returns 200", async () => {
   });
 
   assert.equal(res.status, 200);
+  const body = (await res.json()) as Record<string, unknown>;
+  assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(JSON.stringify(body).includes("assistant-totp-secret"), false);
+  assert.equal(JSON.stringify(body).includes("assistant-recovery-codes"), false);
 });
 
 test("adminUserUpdateAssistantInstitution: returns the legacy Serbian message", async () => {
@@ -288,7 +304,7 @@ test("adminUserActivateAssistant: returns the legacy Serbian message", async () 
 
 // ── Students ─────────────────────────────────────────────────────────────
 
-test("adminUserListStudents: a super_admin gets a paged result as 200", async () => {
+test("adminUserListStudents: a super_admin gets a paged result as 200 with authentication secrets stripped", async () => {
   const app = await buildApp({
     getAllStudentsPaged: async () => ({ ok: true, value: { data: [sampleStudent], total: 1, page: 1, limit: 10, totalPages: 1 } }),
   });
@@ -298,6 +314,12 @@ test("adminUserListStudents: a super_admin gets a paged result as 200", async ()
   });
 
   assert.equal(res.status, 200);
+  const body = (await res.json()) as { data: Array<Record<string, unknown>> };
+  assert.equal("passwordHash" in body.data[0]!, false);
+  assert.equal("totpSecret" in body.data[0]!, false);
+  assert.equal("totpRecoveryCodes" in body.data[0]!, false);
+  assert.equal(JSON.stringify(body).includes("student-totp-secret"), false);
+  assert.equal(JSON.stringify(body).includes("student-recovery-codes"), false);
 });
 
 test("adminUserActivateStudent: returns the legacy Serbian message", async () => {

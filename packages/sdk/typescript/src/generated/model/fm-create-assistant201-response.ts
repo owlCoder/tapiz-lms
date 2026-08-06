@@ -17,15 +17,12 @@
 export interface FmCreateAssistant201Response {
     'id': number;
     'email': string;
-    'passwordHash': string;
     'firstName': string;
     'lastName': string;
     'isActive': boolean;
     'lastLoginAt': string | null;
     'twoFactorEnabled': boolean;
     'twoFactorMethod': string;
-    'totpSecret': string | null;
-    'totpRecoveryCodes': string | null;
     'createdAt': string;
     'universityId': number | null;
     'facultyId': number | null;

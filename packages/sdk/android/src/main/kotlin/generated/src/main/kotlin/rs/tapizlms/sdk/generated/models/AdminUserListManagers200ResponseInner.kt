@@ -38,8 +38,6 @@ import kotlinx.serialization.Contextual
  * @param lastName 
  * @param twoFactorEnabled 
  * @param twoFactorMethod 
- * @param totpSecret 
- * @param totpRecoveryCodes 
  * @param lastLoginAt 
  * @param isActive 
  * @param createdAt 
@@ -68,12 +66,6 @@ data class AdminUserListManagers200ResponseInner (
 
     @SerialName(value = "twoFactorMethod")
     val twoFactorMethod: kotlin.String?,
-
-    @SerialName(value = "totpSecret")
-    val totpSecret: kotlin.String?,
-
-    @SerialName(value = "totpRecoveryCodes")
-    val totpRecoveryCodes: kotlin.String?,
 
     @SerialName(value = "lastLoginAt")
     val lastLoginAt: kotlin.String?,

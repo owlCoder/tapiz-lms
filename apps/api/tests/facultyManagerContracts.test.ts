@@ -44,8 +44,8 @@ const sampleFacultyManager = {
   lastName: "Anić",
   twoFactorEnabled: false,
   twoFactorMethod: null,
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "manager-totp-secret",
+  totpRecoveryCodes: "manager-recovery-codes",
   lastLoginAt: null,
   isActive: true,
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
@@ -89,8 +89,8 @@ const sampleAssistant = {
   lastLoginAt: null,
   twoFactorEnabled: false,
   twoFactorMethod: "none",
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "assistant-totp-secret",
+  totpRecoveryCodes: "assistant-recovery-codes",
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   universityId: null,
   facultyId: 3,
@@ -112,8 +112,8 @@ const sampleStudent = {
   isApproved: true,
   twoFactorEnabled: false,
   twoFactorMethod: "none",
-  totpSecret: null,
-  totpRecoveryCodes: null,
+  totpSecret: "student-totp-secret",
+  totpRecoveryCodes: "student-recovery-codes",
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   universityId: null,
   facultyId: 3,
@@ -161,6 +161,9 @@ test("fmGetProfile: a faculty_manager gets the profile with secrets stripped as 
   assert.equal("passwordHash" in body, false);
   assert.equal("totpSecret" in body, false);
   assert.equal("totpRecoveryCodes" in body, false);
+  const serialized = JSON.stringify(body);
+  assert.equal(serialized.includes("manager-totp-secret"), false);
+  assert.equal(serialized.includes("manager-recovery-codes"), false);
 });
 
 test("fmGetProfile: a missing manager record surfaces as 404 USER_NOT_FOUND", async () => {
@@ -336,12 +339,18 @@ test("fmGetAssistants: a faculty_manager gets a schema-valid list-projection 200
   assert.equal("passwordHash" in body[0]!, false);
 });
 
-test("fmGetAssistantById: a faculty_manager gets the full assistant model as 200", async () => {
+test("fmGetAssistantById: a faculty_manager gets the assistant with authentication secrets stripped as 200", async () => {
   const app = await buildApp({ getAssistantById: async () => ({ ok: true, value: sampleAssistant }) });
   const res = await app.request("/faculty-manager/assistants/30", { headers: { authorization: `Bearer ${fmToken()}` } });
   assert.equal(res.status, 200);
-  const body = (await res.json()) as { id: number };
+  const body = (await res.json()) as Record<string, unknown>;
   assert.equal(body.id, 30);
+  const serialized = JSON.stringify(body);
+  assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(serialized.includes("assistant-totp-secret"), false);
+  assert.equal(serialized.includes("assistant-recovery-codes"), false);
 });
 
 test("fmCreateAssistant: a schema-valid body returns 201 and triggers an audit log", async () => {
@@ -357,6 +366,13 @@ test("fmCreateAssistant: a schema-valid body returns 201 and triggers an audit l
     body: JSON.stringify({ firstName: "Marko", lastName: "Markovic", email: "marko@example.com", password: "Sup3rSecret!" }),
   });
   assert.equal(res.status, 201);
+  const body = (await res.json()) as Record<string, unknown>;
+  const serialized = JSON.stringify(body);
+  assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(serialized.includes("assistant-totp-secret"), false);
+  assert.equal(serialized.includes("assistant-recovery-codes"), false);
   assert.equal((auditCalled as { action: string }).action, "assistant_created");
 });
 
@@ -436,6 +452,13 @@ test("fmGetStudentById: a numeric id still resolves to the :id route", async () 
   const res = await app.request("/faculty-manager/students/40", { headers: { authorization: `Bearer ${fmToken()}` } });
   assert.equal(res.status, 200);
   assert.equal(receivedId, 40);
+  const body = (await res.json()) as Record<string, unknown>;
+  const serialized = JSON.stringify(body);
+  assert.equal("passwordHash" in body, false);
+  assert.equal("totpSecret" in body, false);
+  assert.equal("totpRecoveryCodes" in body, false);
+  assert.equal(serialized.includes("student-totp-secret"), false);
+  assert.equal(serialized.includes("student-recovery-codes"), false);
 });
 
 test("fmActivateStudent: activating triggers a 'student_activated' audit action", async () => {

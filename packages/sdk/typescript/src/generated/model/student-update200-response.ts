@@ -22,14 +22,11 @@ export interface StudentUpdate200Response {
     'lastName': string;
     'firstName': string;
     'email': string;
-    'passwordHash': string;
     'grupa': number | null;
     'isActive': boolean;
     'isApproved': boolean;
     'twoFactorEnabled': boolean;
     'twoFactorMethod': string;
-    'totpSecret': string | null;
-    'totpRecoveryCodes': string | null;
     'createdAt': string;
     'universityId': number | null;
     'facultyId': number | null;

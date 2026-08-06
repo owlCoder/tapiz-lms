@@ -7,15 +7,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [default to undefined]
 **email** | **string** |  | [default to undefined]
-**passwordHash** | **string** |  | [default to undefined]
 **firstName** | **string** |  | [default to undefined]
 **lastName** | **string** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **lastLoginAt** | **string** |  | [default to undefined]
 **twoFactorEnabled** | **boolean** |  | [default to undefined]
 **twoFactorMethod** | **string** |  | [default to undefined]
-**totpSecret** | **string** |  | [default to undefined]
-**totpRecoveryCodes** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **universityId** | **number** |  | [default to undefined]
 **facultyId** | **number** |  | [default to undefined]
@@ -30,15 +27,12 @@ import { FmCreateAssistant201Response } from '@tapizlabs/sdk-generated-ts';
 const instance: FmCreateAssistant201Response = {
     id,
     email,
-    passwordHash,
     firstName,
     lastName,
     isActive,
     lastLoginAt,
     twoFactorEnabled,
     twoFactorMethod,
-    totpSecret,
-    totpRecoveryCodes,
     createdAt,
     universityId,
     facultyId,

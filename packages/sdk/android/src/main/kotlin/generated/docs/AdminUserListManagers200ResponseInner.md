@@ -11,8 +11,6 @@
 | **lastName** | **kotlin.String** |  |  |
 | **twoFactorEnabled** | **kotlin.Boolean** |  |  |
 | **twoFactorMethod** | **kotlin.String** |  |  |
-| **totpSecret** | **kotlin.String** |  |  |
-| **totpRecoveryCodes** | **kotlin.String** |  |  |
 | **lastLoginAt** | **kotlin.String** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **createdAt** | **kotlin.String** |  |  |

@@ -43019,14 +43019,6 @@
                         "nullable": true,
                         "type": "string"
                       },
-                      "totpSecret": {
-                        "nullable": true,
-                        "type": "string"
-                      },
-                      "totpRecoveryCodes": {
-                        "nullable": true,
-                        "type": "string"
-                      },
                       "lastLoginAt": {
                         "nullable": true,
                         "type": "string"
@@ -43048,8 +43040,6 @@
                       "lastName",
                       "twoFactorEnabled",
                       "twoFactorMethod",
-                      "totpSecret",
-                      "totpRecoveryCodes",
                       "lastLoginAt",
                       "isActive",
                       "createdAt"
@@ -43320,14 +43310,6 @@
                       "nullable": true,
                       "type": "string"
                     },
-                    "totpSecret": {
-                      "nullable": true,
-                      "type": "string"
-                    },
-                    "totpRecoveryCodes": {
-                      "nullable": true,
-                      "type": "string"
-                    },
                     "lastLoginAt": {
                       "nullable": true,
                       "type": "string"
@@ -43349,8 +43331,6 @@
                     "lastName",
                     "twoFactorEnabled",
                     "twoFactorMethod",
-                    "totpSecret",
-                    "totpRecoveryCodes",
                     "lastLoginAt",
                     "isActive",
                     "createdAt"
@@ -43641,14 +43621,6 @@
                         "nullable": true,
                         "type": "string"
                       },
-                      "totpSecret": {
-                        "nullable": true,
-                        "type": "string"
-                      },
-                      "totpRecoveryCodes": {
-                        "nullable": true,
-                        "type": "string"
-                      },
                       "lastLoginAt": {
                         "nullable": true,
                         "type": "string"
@@ -43670,8 +43642,6 @@
                       "lastName",
                       "twoFactorEnabled",
                       "twoFactorMethod",
-                      "totpSecret",
-                      "totpRecoveryCodes",
                       "lastLoginAt",
                       "isActive",
                       "createdAt"
@@ -45644,14 +45614,6 @@
                     "twoFactorMethod": {
                       "type": "string"
                     },
-                    "totpSecret": {
-                      "nullable": true,
-                      "type": "string"
-                    },
-                    "totpRecoveryCodes": {
-                      "nullable": true,
-                      "type": "string"
-                    },
                     "createdAt": {
                       "type": "string"
                     },
@@ -45689,8 +45651,6 @@
                     "lastLoginAt",
                     "twoFactorEnabled",
                     "twoFactorMethod",
-                    "totpSecret",
-                    "totpRecoveryCodes",
                     "createdAt",
                     "universityId",
                     "facultyId",

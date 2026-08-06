@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Mirrors `Domain/models/FacultyManager.ts`, minus `passwordHash` (stripped by the legacy handler before responding). */
+/** Mirrors `Domain/models/FacultyManager.ts`, minus `passwordHash` and `totpSecret`/`totpRecoveryCodes` (2FA secrets are stripped by `respond()`). */
 export const facultyManagerSchema = z.object({
   id: z.int(),
   facultyId: z.int(),
@@ -9,8 +9,6 @@ export const facultyManagerSchema = z.object({
   lastName: z.string(),
   twoFactorEnabled: z.boolean().nullable(),
   twoFactorMethod: z.string().nullable(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   lastLoginAt: z.string().nullable(),
   isActive: z.boolean().nullable(),
   createdAt: z.string().nullable(),
@@ -24,7 +22,7 @@ export const resetFacultyManagerPasswordResultSchema = z.object({
   temporaryPassword: z.string(),
 });
 
-/** Mirrors `Domain/models/Assistant.ts`. */
+/** Mirrors `Domain/models/Assistant.ts`, minus `totpSecret`/`totpRecoveryCodes` (stripped by `respond()`). */
 export const assistantSchema = z.object({
   id: z.int(),
   email: z.string(),
@@ -34,8 +32,6 @@ export const assistantSchema = z.object({
   lastLoginAt: z.string().nullable(),
   twoFactorEnabled: z.boolean(),
   twoFactorMethod: z.string(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   createdAt: z.string(),
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),
@@ -63,7 +59,7 @@ export const assistantPageResultSchema = z.object({
   totalPages: z.int(),
 });
 
-/** Mirrors `Domain/models/Student.ts` (excludes `attendances`/`studentSubjects` — not populated by `getAllStudentsPaged`). */
+/** Mirrors `Domain/models/Student.ts` (excludes `attendances`/`studentSubjects` — not populated by `getAllStudentsPaged`), minus `passwordHash`/`totpSecret`/`totpRecoveryCodes`. */
 export const studentSchema = z.object({
   id: z.int(),
   smer: z.string(),
@@ -72,14 +68,11 @@ export const studentSchema = z.object({
   lastName: z.string(),
   firstName: z.string(),
   email: z.string(),
-  passwordHash: z.string(),
   grupa: z.int().nullable(),
   isActive: z.boolean(),
   isApproved: z.boolean(),
   twoFactorEnabled: z.boolean(),
   twoFactorMethod: z.string(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   createdAt: z.string(),
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),
@@ -90,8 +83,7 @@ export const studentSchema = z.object({
  * Mirrors the actual paged projection returned by `getAllStudentsPaged`
  * (`StudentBaseRepository.findAllPaged`'s `PUBLIC_COLS`) — a `Pick` of
  * `Student`, not the full model. `studentSchema` above declares fields
- * (`passwordHash`, `twoFactorEnabled`, `twoFactorMethod`, `totpSecret`,
- * `totpRecoveryCodes`, `allowDuplicateIndex`) that this paged query never
+ * (`twoFactorEnabled`, `twoFactorMethod`, `allowDuplicateIndex`) that this paged query never
  * selects; validating the paged response against the full schema made every
  * call to this endpoint fail `respond()`'s `safeParse` gate and 500. Follows
  * the same split `assistantListItemSchema` already uses for assistants.

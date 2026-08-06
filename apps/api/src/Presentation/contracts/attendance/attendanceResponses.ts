@@ -178,19 +178,14 @@ export const attendanceMatrixSchema = z.object({
  * Mirrors `manualAdd`'s return value: a single `Attendance` via `saveOrSkipDuplicate`, which
  * populates `student` from `studentRepo.findByIdFull` (an *unrestricted* `select().from(students)`
  * — includes `passwordHash`/`totpSecret`/`totpRecoveryCodes`) and `session` from the full in-memory
- * `Session` (no nested `subject`). The legacy handler does `c.json(result.value, 201)` verbatim, so
- * **today this leaks student auth secrets on the wire** — a pre-existing bug, not introduced by
- * this migration. NOTE: `respond()` sends the original `serialized` payload (not the Zod-parsed/
- * stripped `result.data`) — `schema.safeParse` here only validates shape and does NOT sanitize the
- * response, so this contract is intentionally widened with `.loose()` to byte-for-byte preserve the
- * existing (leaky) behavior rather than silently changing the wire shape in an unrelated "prep"
- * task. Flagged for the reviewer: the real fix is restricting `manualAdd`'s repository read to
- * safe columns, which is a behavior change out of scope here.
+ * `Session` (no nested `subject`). The allowlisted `attendanceStudentSchema`/`attendanceSessionSchema`
+ * below declare only safe public fields; `respond()` strips everything else, so the student's
+ * authentication secrets never reach the wire even though the service hands the full row in.
  */
 export const manualAttendanceResultSchema = z.object({
   id: z.int(),
-  student: attendanceStudentSchema.loose(),
-  session: attendanceSessionSchema.loose(),
+  student: attendanceStudentSchema,
+  session: attendanceSessionSchema,
   recordedAt: z.string(),
 });
 

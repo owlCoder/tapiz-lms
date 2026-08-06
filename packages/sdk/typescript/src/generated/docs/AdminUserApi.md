@@ -205,7 +205,7 @@ const { status, data } = await apiInstance.adminUserActivateStudent(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserCreateManager**
-> AdminUserListManagers200ResponseInner adminUserCreateManager(adminUserCreateManagerRequest)
+> FmGetProfile200Response adminUserCreateManager(adminUserCreateManagerRequest)
 
 
 ### Example
@@ -236,7 +236,7 @@ const { status, data } = await apiInstance.adminUserCreateManager(
 
 ### Return type
 
-**AdminUserListManagers200ResponseInner**
+**FmGetProfile200Response**
 
 ### Authorization
 
@@ -480,7 +480,7 @@ const { status, data } = await apiInstance.adminUserDeleteUniversity(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserGetAssistant**
-> AdminUserGetAssistant200Response adminUserGetAssistant()
+> FmCreateAssistant201Response adminUserGetAssistant()
 
 
 ### Example
@@ -510,7 +510,7 @@ const { status, data } = await apiInstance.adminUserGetAssistant(
 
 ### Return type
 
-**AdminUserGetAssistant200Response**
+**FmCreateAssistant201Response**
 
 ### Authorization
 
@@ -535,7 +535,7 @@ const { status, data } = await apiInstance.adminUserGetAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserGetManagersByFaculty**
-> Array<AdminUserListManagers200ResponseInner> adminUserGetManagersByFaculty()
+> Array<FmGetProfile200Response> adminUserGetManagersByFaculty()
 
 
 ### Example
@@ -565,7 +565,7 @@ const { status, data } = await apiInstance.adminUserGetManagersByFaculty(
 
 ### Return type
 
-**Array<AdminUserListManagers200ResponseInner>**
+**Array<FmGetProfile200Response>**
 
 ### Authorization
 
@@ -763,7 +763,7 @@ const { status, data } = await apiInstance.adminUserListFaculties(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserListManagers**
-> Array<AdminUserListManagers200ResponseInner> adminUserListManagers()
+> Array<FmGetProfile200Response> adminUserListManagers()
 
 
 ### Example
@@ -786,7 +786,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<AdminUserListManagers200ResponseInner>**
+**Array<FmGetProfile200Response>**
 
 ### Authorization
 

@@ -12,14 +12,11 @@ Name | Type | Description | Notes
 **lastName** | **string** |  | [default to undefined]
 **firstName** | **string** |  | [default to undefined]
 **email** | **string** |  | [default to undefined]
-**passwordHash** | **string** |  | [default to undefined]
 **grupa** | **number** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **isApproved** | **boolean** |  | [default to undefined]
 **twoFactorEnabled** | **boolean** |  | [default to undefined]
 **twoFactorMethod** | **string** |  | [default to undefined]
-**totpSecret** | **string** |  | [default to undefined]
-**totpRecoveryCodes** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **universityId** | **number** |  | [default to undefined]
 **facultyId** | **number** |  | [default to undefined]
@@ -38,14 +35,11 @@ const instance: StudentUpdate200Response = {
     lastName,
     firstName,
     email,
-    passwordHash,
     grupa,
     isActive,
     isApproved,
     twoFactorEnabled,
     twoFactorMethod,
-    totpSecret,
-    totpRecoveryCodes,
     createdAt,
     universityId,
     facultyId,

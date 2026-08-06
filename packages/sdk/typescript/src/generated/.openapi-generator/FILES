@@ -63,11 +63,9 @@ docs/AdminInstitutionUpdateUniversityRequest.md
 docs/AdminUserApi.md
 docs/AdminUserCreateManagerRequest.md
 docs/AdminUserCreateUniversityRequest.md
-docs/AdminUserGetAssistant200Response.md
 docs/AdminUserGetUniversity200Response.md
 docs/AdminUserListAssistants200Response.md
 docs/AdminUserListAssistants200ResponseDataInner.md
-docs/AdminUserListManagers200ResponseInner.md
 docs/AdminUserListStudents200Response.md
 docs/AdminUserResetManagerPassword200Response.md
 docs/AdminUserUpdateManagerRequest.md
@@ -87,9 +85,6 @@ docs/AttendanceBySession200ResponseInner.md
 docs/AttendanceBySession200ResponseInnerStudent.md
 docs/AttendanceHeatmap200Response.md
 docs/AttendanceHeatmap200ResponseCellsInner.md
-docs/AttendanceManualAdd201Response.md
-docs/AttendanceManualAdd201ResponseSession.md
-docs/AttendanceManualAdd201ResponseStudent.md
 docs/AttendanceManualAddRequest.md
 docs/AttendanceManualBulkAdd201Response.md
 docs/AttendanceManualBulkAddRequest.md
@@ -663,11 +658,9 @@ model/admin-institution-update-faculty-request.ts
 model/admin-institution-update-university-request.ts
 model/admin-user-create-manager-request.ts
 model/admin-user-create-university-request.ts
-model/admin-user-get-assistant200-response.ts
 model/admin-user-get-university200-response.ts
 model/admin-user-list-assistants200-response-data-inner.ts
 model/admin-user-list-assistants200-response.ts
-model/admin-user-list-managers200-response-inner.ts
 model/admin-user-list-students200-response.ts
 model/admin-user-reset-manager-password200-response.ts
 model/admin-user-update-manager-request.ts
@@ -685,9 +678,6 @@ model/attendance-by-session200-response-inner.ts
 model/attendance-heatmap200-response-cells-inner.ts
 model/attendance-heatmap200-response.ts
 model/attendance-manual-add-request.ts
-model/attendance-manual-add201-response-session.ts
-model/attendance-manual-add201-response-student.ts
-model/attendance-manual-add201-response.ts
 model/attendance-manual-bulk-add-request.ts
 model/attendance-manual-bulk-add201-response.ts
 model/attendance-matrix200-response-rows-inner.ts

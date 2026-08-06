@@ -250,7 +250,7 @@ const { status, data } = await apiInstance.attendanceHeatmap(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **attendanceManualAdd**
-> AttendanceManualAdd201Response attendanceManualAdd(attendanceManualAddRequest)
+> AttendanceBySession200ResponseInner attendanceManualAdd(attendanceManualAddRequest)
 
 
 ### Example
@@ -281,7 +281,7 @@ const { status, data } = await apiInstance.attendanceManualAdd(
 
 ### Return type
 
-**AttendanceManualAdd201Response**
+**AttendanceBySession200ResponseInner**
 
 ### Authorization
 

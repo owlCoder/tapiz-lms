@@ -69,19 +69,16 @@ export const assistantListItemSchema = z.object({
   chairId: z.int().nullable(),
 });
 
-/** Mirrors `Domain/models/Assistant.ts`'s `Assistant` as returned by `getAssistantById` — full model, including 2FA metadata but not secrets/hash (route never strips `passwordHash`/`totpSecret` here, so this mirrors the service's actual return shape 1:1). */
+/** Mirrors `Domain/models/Assistant.ts`'s `Assistant` as returned by `getAssistantById` — 2FA metadata, but never `passwordHash`/`totpSecret`/`totpRecoveryCodes` (stripped by `respond()`). */
 export const assistantDetailSchema = z.object({
   id: z.int(),
   email: z.string(),
-  passwordHash: z.string(),
   firstName: z.string(),
   lastName: z.string(),
   isActive: z.boolean(),
   lastLoginAt: z.string().nullable(),
   twoFactorEnabled: z.boolean(),
   twoFactorMethod: z.string(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   createdAt: z.string(),
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),
@@ -89,7 +86,7 @@ export const assistantDetailSchema = z.object({
   chairId: z.int().nullable(),
 });
 
-/** Mirrors `Domain/models/Student.ts`'s `Student` as returned by `getStudentById` (`findByIdFull` — full model). */
+/** Mirrors `Domain/models/Student.ts`'s `Student` as returned by `getStudentById` (`findByIdFull` — full model), minus `passwordHash`/`totpSecret`/`totpRecoveryCodes`. */
 export const studentSchema = z.object({
   id: z.int(),
   smer: z.string(),
@@ -98,14 +95,11 @@ export const studentSchema = z.object({
   lastName: z.string(),
   firstName: z.string(),
   email: z.string(),
-  passwordHash: z.string(),
   grupa: z.int().nullable(),
   isActive: z.boolean(),
   isApproved: z.boolean(),
   twoFactorEnabled: z.boolean(),
   twoFactorMethod: z.string(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   createdAt: z.string(),
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),

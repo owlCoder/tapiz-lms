@@ -26,13 +26,9 @@ import type { AdminUserCreateManagerRequest } from '../model';
 // @ts-ignore
 import type { AdminUserCreateUniversityRequest } from '../model';
 // @ts-ignore
-import type { AdminUserGetAssistant200Response } from '../model';
-// @ts-ignore
 import type { AdminUserGetUniversity200Response } from '../model';
 // @ts-ignore
 import type { AdminUserListAssistants200Response } from '../model';
-// @ts-ignore
-import type { AdminUserListManagers200ResponseInner } from '../model';
 // @ts-ignore
 import type { AdminUserListStudents200Response } from '../model';
 // @ts-ignore
@@ -51,6 +47,10 @@ import type { AssistantUpdateMyInstitutionRequest } from '../model';
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
+// @ts-ignore
+import type { FmCreateAssistant201Response } from '../model';
+// @ts-ignore
+import type { FmGetProfile200Response } from '../model';
 // @ts-ignore
 import type { InstitutionListFacultiesByUniversity200ResponseInner } from '../model';
 // @ts-ignore
@@ -1014,7 +1014,7 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminUserListManagers200ResponseInner>> {
+        async adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetProfile200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserCreateManager(adminUserCreateManagerRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserCreateManager']?.[localVarOperationServerIndex]?.url;
@@ -1074,7 +1074,7 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminUserGetAssistant200Response>> {
+        async adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmCreateAssistant201Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserGetAssistant(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserGetAssistant']?.[localVarOperationServerIndex]?.url;
@@ -1086,7 +1086,7 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AdminUserListManagers200ResponseInner>>> {
+        async adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetProfile200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserGetManagersByFaculty(facId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserGetManagersByFaculty']?.[localVarOperationServerIndex]?.url;
@@ -1137,7 +1137,7 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserListManagers(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AdminUserListManagers200ResponseInner>>> {
+        async adminUserListManagers(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetProfile200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserListManagers(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserListManagers']?.[localVarOperationServerIndex]?.url;
@@ -1293,7 +1293,7 @@ export const AdminUserApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminUserListManagers200ResponseInner> {
+        adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetProfile200Response> {
             return localVarFp.adminUserCreateManager(adminUserCreateManagerRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1338,7 +1338,7 @@ export const AdminUserApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AdminUserGetAssistant200Response> {
+        adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<FmCreateAssistant201Response> {
             return localVarFp.adminUserGetAssistant(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1347,7 +1347,7 @@ export const AdminUserApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<AdminUserListManagers200ResponseInner>> {
+        adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetProfile200Response>> {
             return localVarFp.adminUserGetManagersByFaculty(facId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1386,7 +1386,7 @@ export const AdminUserApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserListManagers(options?: RawAxiosRequestConfig): AxiosPromise<Array<AdminUserListManagers200ResponseInner>> {
+        adminUserListManagers(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetProfile200Response>> {
             return localVarFp.adminUserListManagers(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1510,7 +1510,7 @@ export interface AdminUserApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminUserListManagers200ResponseInner>;
+    adminUserCreateManager(adminUserCreateManagerRequest: AdminUserCreateManagerRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetProfile200Response>;
 
     /**
      * 
@@ -1550,7 +1550,7 @@ export interface AdminUserApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AdminUserGetAssistant200Response>;
+    adminUserGetAssistant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<FmCreateAssistant201Response>;
 
     /**
      * 
@@ -1558,7 +1558,7 @@ export interface AdminUserApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<AdminUserListManagers200ResponseInner>>;
+    adminUserGetManagersByFaculty(facId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetProfile200Response>>;
 
     /**
      * 
@@ -1593,7 +1593,7 @@ export interface AdminUserApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserListManagers(options?: RawAxiosRequestConfig): AxiosPromise<Array<AdminUserListManagers200ResponseInner>>;
+    adminUserListManagers(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetProfile200Response>>;
 
     /**
      * 

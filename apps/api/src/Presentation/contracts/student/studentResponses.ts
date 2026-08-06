@@ -43,10 +43,10 @@ export const studentFilterOptionsSchema = z.object({
 
 /**
  * `updateStudent` returns the full DB row (`findByIdFull` merged with the patch, via
- * `StudentBaseRepository.update`'s `returning()`), which legitimately includes
- * `passwordHash`/`totpSecret`/`totpRecoveryCodes` on the wire — a pre-existing behavior, not
- * introduced by this migration. Preserved exactly (not narrowed to the public projection) so the
- * contract matches what the legacy `PUT /students/:id` handler actually sent.
+ * `StudentBaseRepository.update`'s `returning()`), which includes `passwordHash`/`totpSecret`/
+ * `totpRecoveryCodes`. Those are deliberately not declared here: `respond()` ships only the
+ * allowlisted fields, so an assistant updating a student never receives the student's
+ * authentication secrets on the wire.
  */
 export const studentFullSchema = z.object({
   id: z.int(),
@@ -56,14 +56,11 @@ export const studentFullSchema = z.object({
   lastName: z.string(),
   firstName: z.string(),
   email: z.string(),
-  passwordHash: z.string(),
   grupa: z.int().nullable(),
   isActive: z.boolean(),
   isApproved: z.boolean(),
   twoFactorEnabled: z.boolean(),
   twoFactorMethod: z.string(),
-  totpSecret: z.string().nullable(),
-  totpRecoveryCodes: z.string().nullable(),
   createdAt: z.string(),
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),

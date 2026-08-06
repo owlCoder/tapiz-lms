@@ -28,8 +28,6 @@ import type { AttendanceBySession200ResponseInner } from '../model';
 // @ts-ignore
 import type { AttendanceHeatmap200Response } from '../model';
 // @ts-ignore
-import type { AttendanceManualAdd201Response } from '../model';
-// @ts-ignore
 import type { AttendanceManualAddRequest } from '../model';
 // @ts-ignore
 import type { AttendanceManualBulkAdd201Response } from '../model';
@@ -757,7 +755,7 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceManualAdd201Response>> {
+        async attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceBySession200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceManualAdd(attendanceManualAddRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceManualAdd']?.[localVarOperationServerIndex]?.url;
@@ -942,7 +940,7 @@ export const AttendanceApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceManualAdd201Response> {
+        attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceBySession200ResponseInner> {
             return localVarFp.attendanceManualAdd(attendanceManualAddRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1088,7 +1086,7 @@ export interface AttendanceApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceManualAdd201Response>;
+    attendanceManualAdd(attendanceManualAddRequest: AttendanceManualAddRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceBySession200ResponseInner>;
 
     /**
      * 

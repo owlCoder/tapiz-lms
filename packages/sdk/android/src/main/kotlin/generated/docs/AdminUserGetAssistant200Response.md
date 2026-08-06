@@ -12,8 +12,6 @@
 | **lastLoginAt** | **kotlin.String** |  |  |
 | **twoFactorEnabled** | **kotlin.Boolean** |  |  |
 | **twoFactorMethod** | **kotlin.String** |  |  |
-| **totpSecret** | **kotlin.String** |  |  |
-| **totpRecoveryCodes** | **kotlin.String** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **universityId** | **kotlin.Int** |  |  |
 | **facultyId** | **kotlin.Int** |  |  |
