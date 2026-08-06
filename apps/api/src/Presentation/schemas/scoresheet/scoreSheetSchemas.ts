@@ -2,6 +2,10 @@ import { z } from "zod";
 
 const id = z.coerce.number().int().positive();
 
+/** Formula length cap, kept in sync with `MAX_FORMULA_LENGTH` in the web score-sheet evaluator. */
+export const MAX_FORMULA_LENGTH = 1000;
+const formula = z.string().max(MAX_FORMULA_LENGTH);
+
 export const createSheetSchema = z.object({
   subjectId: z.number().int().positive(),
   name: z.string().min(1).max(100),
@@ -17,14 +21,14 @@ export const addColumnSchema = z.object({
   type: z.string().min(1),
   maxPoints: z.number().nullable().optional(),
   passThreshold: z.number().nonnegative().nullable().optional(),
-  formula: z.string().nullable().optional(),
+  formula: formula.nullable().optional(),
 });
 
 export const updateColumnSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   maxPoints: z.number().nullable().optional(),
   passThreshold: z.number().nonnegative().nullable().optional(),
-  formula: z.string().nullable().optional(),
+  formula: formula.nullable().optional(),
   // Assistant-side grid collapse — does NOT affect what students see.
   isHidden: z.boolean().optional(),
   // Student publication gates. `releaseAt` accepts an ISO datetime or null to clear the schedule.
