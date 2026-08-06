@@ -11,7 +11,7 @@ import { DEFAULT_OBJECTIVE_WEIGHTS, type SolverActivity, type SolverSlot } from 
 import { expandWorkloadToRequirements } from "../src/Application/services/timetable/solver/workloadExpansion";
 import { generateFacultyScheduleBodySchema } from "../src/Presentation/schemas/timetableSchemas";
 import type { RoomDto } from "../src/Domain/dto/resourceBooking/ResourceBookingDto";
-import { Ok } from "../src/shared/Result";
+import { Ok } from "../src/shared/result";
 
 function makeRoom(id: number, roomType: RoomDto["roomType"], capacity: number | null = 40): RoomDto {
   return { id, facultyId: 1, name: `Room ${id}`, roomType, capacity, description: "", isActive: true, createdAt: new Date() };
