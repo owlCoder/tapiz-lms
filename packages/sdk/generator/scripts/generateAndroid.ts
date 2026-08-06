@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { canonicalizeFilesManifest } from "./canonicalizeFiles.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..", "..");
 const SPEC = path.join(import.meta.dirname, "..", "generated", "openapi.android.json");
@@ -12,6 +13,8 @@ execFileSync(CLI, ["generate", "-i", SPEC, "-g", "kotlin", "-o", OUT_DIR, "-c", 
   stdio: "inherit",
   shell: process.platform === "win32",
 });
+
+canonicalizeFilesManifest(OUT_DIR);
 
 /**
  * The `kotlin`/jvm-retrofit2 template emits a full standalone Gradle project (its own
