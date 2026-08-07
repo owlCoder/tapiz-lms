@@ -20,6 +20,19 @@ test.describe("public and protected route smoke", () => {
     await page.goto("/login");
     await expect(page.locator("input[type=email]")).toBeVisible();
     await expect(page.locator("input[type=password]")).toBeVisible();
+    const fontState = await page.evaluate(async () => {
+      const faces = await document.fonts.load('16px "Inter Variable"');
+      await document.fonts.ready;
+
+      const authPage = document.querySelector(".auth-page");
+
+      return {
+        loadedFaces: faces.length,
+        computedFamily: authPage ? getComputedStyle(authPage).fontFamily : null,
+      };
+    });
+    expect(fontState.loadedFaces).toBeGreaterThan(0);
+    expect(fontState.computedFamily).toContain("Inter Variable");
     await expectAccessible(page);
     await expect(page).toHaveScreenshot("login-dark.png", { fullPage: true, animations: "disabled" });
   });
