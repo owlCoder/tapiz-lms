@@ -9,9 +9,10 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
-  // Keep one checked-in baseline for the deterministic CI Chromium viewport;
-  // the default platform suffix would create separate Windows/Linux snapshots.
-  snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}{ext}",
+  // Chromium rendering/rasterization is not pixel-identical across OSes, so the
+  // test keeps platform-specific baselines. {platform} is Playwright's
+  // process.platform token (e.g. "win32", "linux"); do not custom-detect it.
+  snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}-{platform}{ext}",
   use: {
     baseURL,
     ...devices["Desktop Chrome"],

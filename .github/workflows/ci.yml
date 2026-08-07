@@ -148,7 +148,7 @@ jobs:
           path: |
             apps/web/test-results/**
             apps/web/playwright-report/**
-            apps/web/e2e/__screenshots__/assistant-smoke.spec.ts/login-dark.png
+            apps/web/e2e/__screenshots__/**
 
   cross-domain:
     name: Web/Android contract harness
