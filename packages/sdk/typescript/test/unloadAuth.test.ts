@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { unloadAuthHeaders, keepTokenFreshForUnload } from "../src/client/tokenRefresh";
+import { unloadAuthHeaders, keepTokenFreshForUnload, tryRefreshToken } from "../src/client/tokenRefresh";
 import { configureTapizSdk, resetTapizSdkConfigForTests } from "../src/config/sdkConfig";
 
 /** Minimal base64url JWT with the given `exp` (seconds). Signature is irrelevant — only decoded. */
@@ -89,5 +89,16 @@ describe("keepTokenFreshForUnload", () => {
 
     // Teardown must clear the interval; a surviving timer would keep firing here.
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe("request token selection", () => {
+  afterEach(() => resetTapizSdkConfigForTests());
+
+  it("still sends a server-valid token when only the device clock considers it expired", async () => {
+    const token = tokenExpiringIn(-60);
+    configureTapizSdk({ baseUrls, storage: memoryStorage({ token }) });
+
+    await expect(tryRefreshToken()).resolves.toBe(token);
   });
 });

@@ -42,26 +42,28 @@ function initAuthState(): AuthUser | null {
     const stored = localStorage.getItem("user");
     if (token && stored) {
       const decoded = jwtDecode<JwtClaims>(token);
-      if (decoded.exp * 1000 > Date.now()) {
-        const parsed = storedAuthUserSchema.parse(JSON.parse(stored)) as AuthUser;
-        return {
-          ...parsed,
-          token,
-          role: decoded.role,
-          sub: decoded.sub,
-          plan: (decoded.plan as AuthUser["plan"]) ?? parsed.plan ?? "pro",
-          planExpiresAt: decoded.planExpiresAt ?? null,
-          universityId: decoded.universityId ?? parsed.universityId ?? null,
-          universityShortName: decoded.universityShortName ?? parsed.universityShortName ?? null,
-          universityName: decoded.universityName ?? parsed.universityName ?? null,
-          facultyId: decoded.facultyId ?? parsed.facultyId ?? null,
-          facultyShortName: decoded.facultyShortName ?? parsed.facultyShortName ?? null,
-          facultyName: decoded.facultyName ?? parsed.facultyName ?? null,
-          departmentId: decoded.departmentId ?? parsed.departmentId ?? null,
-          chairId: decoded.chairId ?? parsed.chairId ?? null,
-          facultyLogoUrl: localStorage.getItem(FACULTY_LOGO_STORAGE_KEY),
-        };
-      }
+      // Do not use the device clock as an authentication authority. A valid JWT can appear
+      // expired on a machine whose time zone/clock is wrong; the API verifies `exp` and the
+      // response interceptor removes rejected credentials. Local decoding is only used to
+      // restore non-sensitive UI context.
+      const parsed = storedAuthUserSchema.parse(JSON.parse(stored)) as AuthUser;
+      return {
+        ...parsed,
+        token,
+        role: decoded.role,
+        sub: decoded.sub,
+        plan: (decoded.plan as AuthUser["plan"]) ?? parsed.plan ?? "pro",
+        planExpiresAt: decoded.planExpiresAt ?? null,
+        universityId: decoded.universityId ?? parsed.universityId ?? null,
+        universityShortName: decoded.universityShortName ?? parsed.universityShortName ?? null,
+        universityName: decoded.universityName ?? parsed.universityName ?? null,
+        facultyId: decoded.facultyId ?? parsed.facultyId ?? null,
+        facultyShortName: decoded.facultyShortName ?? parsed.facultyShortName ?? null,
+        facultyName: decoded.facultyName ?? parsed.facultyName ?? null,
+        departmentId: decoded.departmentId ?? parsed.departmentId ?? null,
+        chairId: decoded.chairId ?? parsed.chairId ?? null,
+        facultyLogoUrl: localStorage.getItem(FACULTY_LOGO_STORAGE_KEY),
+      };
     }
   } catch { void 0; }
   localStorage.removeItem("token");
@@ -127,18 +129,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    function checkExpiry() {
-      const token = localStorage.getItem("token");
-      if (!token) return;
-      try {
-        const { exp } = jwtDecode<{ exp: number }>(token);
-        if (exp * 1000 <= Date.now()) logout();
-      } catch {
-        logout();
-      }
-    }
-
-    const id = setInterval(checkExpiry, 60_000);
     const syncAuth = () => setUser(initAuthState());
     // The SDK ends the session when a refresh is refused; this records *why* so the login page
     // can explain a security sign-out rather than dropping the user at a bare form.
@@ -149,14 +139,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.addEventListener("storage", syncAuth);
     window.addEventListener("auth-updated", syncAuth as EventListener);
     window.addEventListener("session-ended", onSessionEnded as EventListener);
-    const onVisible = () => { if (document.visibilityState === "visible") checkExpiry(); };
-    document.addEventListener("visibilitychange", onVisible);
     return () => {
-      clearInterval(id);
       window.removeEventListener("storage", syncAuth);
       window.removeEventListener("auth-updated", syncAuth as EventListener);
       window.removeEventListener("session-ended", onSessionEnded as EventListener);
-      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
@@ -166,4 +152,3 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     </AuthContext.Provider>
   );
 }
-

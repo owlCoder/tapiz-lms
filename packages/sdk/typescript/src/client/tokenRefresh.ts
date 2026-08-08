@@ -153,7 +153,15 @@ export async function tryRefreshToken(): Promise<string | null> {
     const { exp, role } = jwtDecode<JwtClaims>(token);
     const secondsLeft = exp - Date.now() / 1000;
 
-    if (secondsLeft <= 0) return null;
+    // The API is the authority on access-token expiry. A device clock can be wrong by hours
+    // (for example, a correct wall-clock value configured under the wrong time zone). Returning
+    // null here would then omit Authorization from every request even though the API still
+    // considers the token valid, producing an immediate post-login SESSION_EXPIRED loop.
+    //
+    // Send tokens that only the client clock considers expired and let the API's verified JWT
+    // check decide. A real expiry is still handled by the 401 response interceptor, which clears
+    // this exact stored token.
+    if (secondsLeft <= 0) return token;
     if (role && !auth.refreshableRoles.includes(role)) return token;
     if (secondsLeft > auth.refreshThresholdSeconds) return token;
   } catch {
