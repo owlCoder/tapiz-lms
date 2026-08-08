@@ -8,7 +8,7 @@ interface DesktopSidebarBrandProps {
 export function DesktopSidebarBrand({ collapsed, versionLabel }: DesktopSidebarBrandProps) {
   return (
     <div
-      className={`flex h-17 shrink-0 items-center border-b border-border/50 px-3 ${
+      className={`desktop-sidebar-brand flex h-17 shrink-0 items-center border-b border-border/50 px-3 ${
         collapsed ? "justify-center" : "justify-start"
       }`}
     >

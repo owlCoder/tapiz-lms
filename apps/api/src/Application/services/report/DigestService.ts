@@ -293,12 +293,16 @@ export class DigestService {
      * artefact from the staff one: attendance rates and at-risk rosters are neither actionable for a
      * student nor theirs to see. What a student needs is "what do I owe, and how did I do".
      */
-    const [deadlinesResult, gradesResult] = await Promise.all([
+    const [deadlinesResult, gradesResult, preferencesResult] = await Promise.all([
       this.digestRepo.findUpcomingDeadlines(studentIds, DEADLINE_WINDOW_DAYS[cadence]),
       this.digestRepo.findRecentGrades(studentIds, DIGEST_PERIOD_DAYS[cadence]),
+      this.digestRepo.findEmailPreferences
+        ? this.digestRepo.findEmailPreferences("student", studentIds)
+        : Promise.resolve(Ok([])),
     ]);
     if (!deadlinesResult.ok) return deadlinesResult;
     if (!gradesResult.ok) return gradesResult;
+    if (!preferencesResult.ok) return preferencesResult;
 
     const deadlinesByStudent = new Map<number, StudentDigestRecipient["deadlines"]>();
     for (const row of deadlinesResult.value) {
@@ -319,10 +323,18 @@ export class DigestService {
       gradesByStudent.set(row.studentId, list);
     }
 
+    const preferenceByStudent = new Map<number, Map<string, boolean>>();
+    for (const preference of preferencesResult.value) {
+      const entries = preferenceByStudent.get(preference.recipientId) ?? new Map<string, boolean>();
+      entries.set(preference.category, preference.enabled);
+      preferenceByStudent.set(preference.recipientId, entries);
+    }
+
     const payloads: StudentDigestRecipient[] = [];
     for (const recipient of recipients) {
-      const deadlines = deadlinesByStudent.get(recipient.id) ?? [];
-      const grades = gradesByStudent.get(recipient.id) ?? [];
+      const preferences = preferenceByStudent.get(recipient.id);
+      const deadlines = preferences?.get("ASSIGNMENTS") === false ? [] : deadlinesByStudent.get(recipient.id) ?? [];
+      const grades = preferences?.get("GRADES") === false ? [] : gradesByStudent.get(recipient.id) ?? [];
       // Suppression: nothing due and nothing graded means there is nothing worth an email.
       if (deadlines.length === 0 && grades.length === 0) continue;
       payloads.push({ to: recipient.email, firstName: recipient.firstName, deadlines, grades });

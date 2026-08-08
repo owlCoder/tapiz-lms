@@ -35,6 +35,10 @@
       "types": "./dist/resources/activity-log/index.d.ts",
       "import": "./dist/resources/activity-log/index.js"
     },
+    "./agenda": {
+      "types": "./dist/resources/agenda/index.d.ts",
+      "import": "./dist/resources/agenda/index.js"
+    },
     "./admin": {
       "types": "./dist/resources/admin/index.d.ts",
       "import": "./dist/resources/admin/index.js"

@@ -24,5 +24,10 @@ export interface SubjectCreateFromTemplate201Response {
     'columnCloneIncomplete': boolean;
     'copiedAssistantCount': number;
     'copiedMaterialCount': number;
+    'copiedSyllabusWeekCount': number;
+    'copiedSheetCount': number;
+    'copiedQuizCount': number;
+    'copiedFormCount': number;
+    'copiedPostTemplateCount': number;
 }
 

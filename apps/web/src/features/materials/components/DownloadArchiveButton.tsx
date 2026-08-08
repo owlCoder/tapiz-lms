@@ -39,7 +39,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
   return (
     <Button
       variant="secondary"
-      size="sm"
+      size="md"
       icon={<Icon.Download size={14} />}
       loading={downloading}
       onClick={handleDownload}

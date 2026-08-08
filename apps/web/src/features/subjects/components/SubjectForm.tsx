@@ -10,6 +10,8 @@ import type { Subject } from "../../../shared/models/Subject";
 import type { StudyProgram } from "../../facultyManager";
 import { TemplateSubjectPicker } from "./TemplateSubjectPicker";
 import { TemplateAssistantChecklist } from "./TemplateAssistantChecklist";
+import { TemplateCopyOptions } from "./TemplateCopyOptions";
+import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@tapizlabs/sdk/subjects";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
@@ -52,8 +54,12 @@ interface Props {
   selectedTemplateAssistantIds?: Set<number>;
   onApplyTemplate?: (subject: Subject | null) => void;
   onToggleTemplateAssistant?: (assistantId: number) => void;
-  copyMaterials?: boolean;
-  onCopyMaterialsChange?: (v: boolean) => void;
+  templateCopyOptions?: Required<SubjectTemplateCopyOptions>;
+  templatePreview?: SubjectTemplatePreview | null;
+  templatePreviewLoading?: boolean;
+  templatePreviewError?: boolean;
+  onRetryTemplatePreview?: () => void;
+  onTemplateCopyOptionChange?: (key: keyof SubjectTemplateCopyOptions, value: boolean) => void;
 }
 
 export function SubjectForm({
@@ -62,7 +68,7 @@ export function SubjectForm({
   onSubmit, onCancel,
   templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
   onApplyTemplate, onToggleTemplateAssistant,
-  copyMaterials = false, onCopyMaterialsChange,
+  templateCopyOptions, templatePreview = null, templatePreviewLoading = false, templatePreviewError = false, onRetryTemplatePreview, onTemplateCopyOptionChange,
 }: Props) {
   const { t } = useTranslation("subjects");
   const currentYear = getCurrentAcademicYear();
@@ -100,16 +106,8 @@ export function SubjectForm({
                 onToggle={onToggleTemplateAssistant}
               />
             ) : null}
-            {templateSubjectId !== null && onCopyMaterialsChange ? (
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-txt-2">
-                <input
-                  type="checkbox"
-                  checked={copyMaterials}
-                  onChange={(e) => onCopyMaterialsChange(e.target.checked)}
-                  className="accent-primary-300"
-                />
-                {t("form.copyMaterialsLabel")}
-              </label>
+            {templateSubjectId !== null && templateCopyOptions && onTemplateCopyOptionChange ? (
+              <TemplateCopyOptions options={templateCopyOptions} preview={templatePreview} loading={templatePreviewLoading} failed={templatePreviewError} onRetry={onRetryTemplatePreview ?? (() => undefined)} onChange={onTemplateCopyOptionChange} />
             ) : null}
           </>
         ) : null}

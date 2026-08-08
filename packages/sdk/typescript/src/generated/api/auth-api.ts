@@ -38,6 +38,8 @@ import type { AuthGetStudentEmailPreferences200Response } from '../model';
 // @ts-ignore
 import type { AuthGetStudentProfile200Response } from '../model';
 // @ts-ignore
+import type { AuthListActiveSessions200ResponseInner } from '../model';
+// @ts-ignore
 import type { AuthLogin200Response } from '../model';
 // @ts-ignore
 import type { AuthLoginRequest } from '../model';
@@ -474,6 +476,39 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authListActiveSessions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/auth/sessions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {AuthLoginRequest} authLoginRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -648,6 +683,76 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(authResetStudentPasswordRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authRevokeActiveSession: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('authRevokeActiveSession', 'id', id)
+            const localVarPath = `/auth/sessions/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authRevokeOtherActiveSessions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/auth/sessions/revoke-others`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1296,6 +1401,17 @@ export const AuthApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authListActiveSessions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AuthListActiveSessions200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authListActiveSessions(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authListActiveSessions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AuthLoginRequest} authLoginRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1352,6 +1468,29 @@ export const AuthApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authResetStudentPassword(authResetStudentPasswordRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthApi.authResetStudentPassword']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authRevokeActiveSession(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthRegister201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authRevokeActiveSession(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authRevokeActiveSession']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authRevokeOtherActiveSessions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthRegister201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authRevokeOtherActiveSessions(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authRevokeOtherActiveSessions']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1624,6 +1763,14 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authListActiveSessions(options?: RawAxiosRequestConfig): AxiosPromise<Array<AuthListActiveSessions200ResponseInner>> {
+            return localVarFp.authListActiveSessions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AuthLoginRequest} authLoginRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1666,6 +1813,23 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          */
         authResetStudentPassword(authResetStudentPasswordRequest: AuthResetStudentPasswordRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthResetStudentPassword200Response> {
             return localVarFp.authResetStudentPassword(authResetStudentPasswordRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authRevokeActiveSession(id: string, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response> {
+            return localVarFp.authRevokeActiveSession(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authRevokeOtherActiveSessions(options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response> {
+            return localVarFp.authRevokeOtherActiveSessions(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1882,6 +2046,13 @@ export interface AuthApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authListActiveSessions(options?: RawAxiosRequestConfig): AxiosPromise<Array<AuthListActiveSessions200ResponseInner>>;
+
+    /**
+     * 
      * @param {AuthLoginRequest} authLoginRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1919,6 +2090,21 @@ export interface AuthApiInterface {
      * @throws {RequiredError}
      */
     authResetStudentPassword(authResetStudentPasswordRequest: AuthResetStudentPasswordRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthResetStudentPassword200Response>;
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authRevokeActiveSession(id: string, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authRevokeOtherActiveSessions(options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response>;
 
     /**
      * 
@@ -2142,6 +2328,15 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authListActiveSessions(options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authListActiveSessions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {AuthLoginRequest} authLoginRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2188,6 +2383,25 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      */
     public authResetStudentPassword(authResetStudentPasswordRequest: AuthResetStudentPasswordRequest, options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authResetStudentPassword(authResetStudentPasswordRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authRevokeActiveSession(id: string, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authRevokeActiveSession(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authRevokeOtherActiveSessions(options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authRevokeOtherActiveSessions(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

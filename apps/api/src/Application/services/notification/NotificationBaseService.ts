@@ -9,6 +9,10 @@ import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { MessageCode } from "../../../shared/errorCode";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
+import {
+  notificationCategories, notificationChannels, NotificationCategory, NotificationPreference,
+  NotificationPreferenceRole, NotificationTargetType,
+} from "../../../Domain/models/Notification";
 
 const UNREAD_TTL = 120;
 const unreadKey = (studentId: number) => `notif:unread:${studentId}`;
@@ -108,6 +112,21 @@ export class NotificationBaseService implements INotificationBaseService {
       if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
     }
 
+    const category = dto.category ?? "GENERAL";
+    if (dto.target) {
+      if (!this.targetMatchesCategory(dto.target.type, category)) return ErrCode(MessageCode.INVALID_REQUEST);
+      const target = await this.notificationRepo.targetBelongsToSubject(dto.target.type, dto.target.id, dto.subjectId);
+      if (!target.ok) return target;
+      // Resolving the entity through its subject prevents cross-subject/faculty id probing.
+      if (!target.value) return ErrCode(MessageCode.ACCESS_DENIED);
+    }
+
+    if (dto.targetStudentId) {
+      const canReceive = await this.notificationRepo.canReceiveInApp(dto.targetStudentId, category);
+      if (!canReceive.ok) return canReceive;
+      if (!canReceive.value) return Ok({ sent: 0 });
+    }
+
     // Single broadcast record — no fan-out at write time
     const result = await this.notificationRepo.createBroadcast(
       assistantId,
@@ -115,6 +134,8 @@ export class NotificationBaseService implements INotificationBaseService {
       "INFO",
       dto.message,
       dto.targetStudentId ?? null,
+      category,
+      dto.target,
     );
     if (!result.ok) return result;
 
@@ -124,12 +145,40 @@ export class NotificationBaseService implements INotificationBaseService {
     }
 
     // Invalidate cache for all enrolled students
-    const enrolled = await this.enrollmentQueryRepo.findEnrolledStudents(dto.subjectId);
+    const [enrolled, recipientCount] = await Promise.all([
+      this.enrollmentQueryRepo.findEnrolledStudents(dto.subjectId),
+      this.notificationRepo.countInAppRecipients(dto.subjectId, category),
+    ]);
     if (enrolled.ok) {
       await mapWithConcurrency(enrolled.value, 10, (s) => invalidate(unreadKey(s.id)));
-      return Ok({ sent: enrolled.value.length });
+      return recipientCount.ok ? Ok({ sent: recipientCount.value }) : Ok({ sent: 0 });
     }
 
     return Ok({ sent: 0 });
+  }
+
+  async getPreferences(recipientId: number, role: NotificationPreferenceRole): Promise<Result<NotificationPreference[]>> {
+    const stored = await this.notificationRepo.getPreferences(recipientId, role);
+    if (!stored.ok) return stored;
+    const byKey = new Map(stored.value.map((preference) => [`${preference.category}:${preference.channel}`, preference]));
+    return Ok(notificationCategories.flatMap((category) => notificationChannels.map((channel) =>
+      byKey.get(`${category}:${channel}`) ?? { category, channel, enabled: true },
+    )));
+  }
+
+  async updatePreferences(recipientId: number, role: NotificationPreferenceRole, preferences: NotificationPreference[]): Promise<Result<NotificationPreference[]>> {
+    const updated = await this.notificationRepo.updatePreferences(recipientId, role, preferences);
+    if (!updated.ok) return updated;
+    if (role === "student" && preferences.some((preference) => preference.channel === "IN_APP")) {
+      await invalidate(unreadKey(recipientId));
+    }
+    return this.getPreferences(recipientId, role);
+  }
+
+  private targetMatchesCategory(type: NotificationTargetType, category: NotificationCategory): boolean {
+    return (type === "grade" && category === "GRADES")
+      || (type === "assignment" && category === "ASSIGNMENTS")
+      || (type === "office_hour" && category === "OFFICE_HOURS")
+      || (type === "exam" && category === "EXAMS");
   }
 }

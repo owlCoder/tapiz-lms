@@ -10,6 +10,13 @@ export interface StudentDigestRecipientRow extends DigestRecipientRow {
   firstName: string;
 }
 
+/** Sparse email preferences; absence is enabled to preserve existing delivery behavior. */
+export interface DigestEmailPreferenceRow {
+  recipientId: number;
+  category: "GENERAL" | "GRADES" | "ASSIGNMENTS" | "OFFICE_HOURS" | "EXAMS";
+  enabled: boolean;
+}
+
 /** An open assessment a student has not submitted, closing inside the digest's look-ahead window. */
 export interface StudentDigestDeadlineRow {
   studentId: number;
@@ -57,6 +64,12 @@ export interface IDigestRepository {
     limit: number,
     afterId?: number,
   ): Promise<Result<StudentDigestRecipientRow[]>>;
+
+  /** One page-wide lookup, never a query per recipient. */
+  findEmailPreferences?(
+    recipientRole: "student" | "assistant",
+    recipientIds: number[],
+  ): Promise<Result<DigestEmailPreferenceRow[]>>;
 
   /**
    * Quizzes closing within `windowDays` for these students, excluding ones they have already

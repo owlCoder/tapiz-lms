@@ -76,6 +76,8 @@ export const postAttachments = pgTable("post_attachments", {
 export const postTemplates = pgTable("post_templates", {
   id:           serial("id").primaryKey(),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  // NULL preserves legacy account-global templates. Subject-scoped rows are safe rollover input.
+  subject_id: integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
   name:         varchar("name", { length: 200 }).notNull(),
   title:        varchar("title", { length: 300 }).notNull().default(""),
   content:      text("content").notNull(),
@@ -83,6 +85,7 @@ export const postTemplates = pgTable("post_templates", {
   updatedAt:    timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_post_templates_assistant").on(t.assistant_id, t.name),
+  index("idx_post_templates_subject").on(t.subject_id),
 ]);
 
 export type PostRow           = typeof posts.$inferSelect;

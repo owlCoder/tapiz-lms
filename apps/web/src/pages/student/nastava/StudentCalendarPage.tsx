@@ -14,9 +14,10 @@ import { useEnrolledSubjects } from "../../../features/subjects";
 export default function StudentCalendarPage() {
   const { t } = useTranslation("calendar");
   const [subjectId, setSubjectId] = useState<number | null>(null);
+  const effectiveSubjectId = subjectId;
   const { data: subjects = [], isLoading: subjectsLoading } = useEnrolledSubjects();
-  const { data: attendanceData, isLoading } = useMyAttendance(subjectId);
-  const initialSubjectLoading = subjectsLoading || (subjectId === null && subjects.length > 0);
+  const { data: attendanceData, isLoading } = useMyAttendance(effectiveSubjectId);
+  const initialSubjectLoading = subjectsLoading || (effectiveSubjectId === null && subjects.length > 0);
 
   const attendances: MyAttendance[] = attendanceData?.attendances ?? [];
 
@@ -36,7 +37,7 @@ export default function StudentCalendarPage() {
           subtitle={t("student.subtitle")}
           aside={
             <SubjectSelector
-              value={subjectId}
+              value={effectiveSubjectId}
               onChange={setSubjectId}
               role="student"
               className="w-full"
@@ -48,7 +49,7 @@ export default function StudentCalendarPage() {
 
         {initialSubjectLoading ? (
           <PageLoadingState />
-        ) : !subjectId ? (
+        ) : !effectiveSubjectId ? (
           <EmptyState
             glyph="schedule"
             icon={<Calendar size={24} />}
@@ -57,13 +58,13 @@ export default function StudentCalendarPage() {
           />
         ) : null}
 
-        {!initialSubjectLoading && subjectId && isLoading ? (
+        {!initialSubjectLoading && effectiveSubjectId && isLoading ? (
           <div className="grid min-h-110 overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
             <PageLoadingState />
           </div>
         ) : null}
 
-        {!initialSubjectLoading && subjectId && !isLoading && attendances.length === 0 && (
+        {!initialSubjectLoading && effectiveSubjectId && !isLoading && attendances.length === 0 && (
           <EmptyState
             glyph="schedule"
             icon={<Calendar size={24} />}
@@ -73,7 +74,7 @@ export default function StudentCalendarPage() {
           />
         )}
 
-        {!initialSubjectLoading && subjectId && !isLoading && attendances.length > 0 && (
+        {!initialSubjectLoading && effectiveSubjectId && !isLoading && attendances.length > 0 && (
           <SessionCalendar
             sessions={sessions}
             myAttendances={attendances}

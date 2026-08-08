@@ -9,9 +9,10 @@ import { TableEmptyState } from "../../../shared/components/shared/TableEmptySta
 
 interface SheetCardProps {
   sheetId: number;
+  focused?: boolean;
 }
 
-export function SheetCard({ sheetId }: SheetCardProps) {
+export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
   const { t } = useTranslation("subjects");
   const { data: sheet, isLoading } = useStudentSheetView(sheetId);
 
@@ -26,7 +27,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
   const { row, columns } = sheet;
 
   return (
-    <article className="space-y-4 rounded-2xl border border-border/55 bg-ink-200/75 p-4 shadow-sm animate-fade-in-up sm:p-5">
+    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-2xl border bg-ink-200/75 p-4 shadow-sm outline-none animate-fade-in-up sm:p-5 ${focused ? "border-primary-300 ring-2 ring-primary-300/25" : "border-border/55"}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/9 text-primary-300">

@@ -1,6 +1,8 @@
 {
   "bell": {
     "title": "Értesítések",
+    "unreadCount_one": "{{count}} olvasatlan értesítés",
+    "unreadCount_other": "{{count}} olvasatlan értesítés",
     "new": "új",
     "markAll": "Összes megjelölése",
     "empty": "Nincs új értesítés",

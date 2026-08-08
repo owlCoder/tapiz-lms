@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **string** |  | [default to undefined]
 **title** | **string** |  | [optional] [default to undefined]
 **content** | **string** |  | [default to undefined]
+**subjectId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: PostTemplateCreateRequest = {
     name,
     title,
     content,
+    subjectId,
 };
 ```
 

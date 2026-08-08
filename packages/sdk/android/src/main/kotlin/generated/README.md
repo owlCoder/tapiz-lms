@@ -413,6 +413,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.NotificationList200Response](docs/NotificationList200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerTarget](docs/NotificationList200ResponseDataInnerTarget.md)
  - [rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
  - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)

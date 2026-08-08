@@ -7,6 +7,7 @@ import * as Icon from "@tapizlabs/ui";
 import type { PostTemplateDto } from "../../models/PostTemplateDto";
 
 interface PostTemplateSectionProps {
+  subjectId: number;
   /** Current form values, used when saving the form as a new template. */
   title: string;
   content: string;
@@ -21,7 +22,7 @@ const TEMPLATES_KEY = ["posts", "templates"] as const;
  * in-progress edit of one specific post, a template is a named starting point reused across
  * many posts.
  */
-export function PostTemplateSection({ title, content, onApply }: PostTemplateSectionProps) {
+export function PostTemplateSection({ subjectId, title, content, onApply }: PostTemplateSectionProps) {
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
   const [selectedId, setSelectedId] = useState("");
@@ -37,7 +38,7 @@ export function PostTemplateSection({ title, content, onApply }: PostTemplateSec
   });
 
   const createMutation = useMutation({
-    mutationFn: () => postService.createTemplate({ name: name.trim(), title, content }),
+    mutationFn: () => postService.createTemplate({ name: name.trim(), title, content, subjectId }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: TEMPLATES_KEY });
       setSaving(false);

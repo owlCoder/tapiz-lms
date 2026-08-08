@@ -2,11 +2,18 @@ import jwt from "jsonwebtoken";
 import { randomUUID } from "node:crypto";
 import { JWT_REFRESH_EXPIRY, JWT_REFRESH_SECRET, JWT_SECRET } from "../../../../shared/config";
 import type { IRefreshTokenRepository } from "../../../../Domain/repositories/auth/IRefreshTokenRepository";
+import type { ActiveSessionDto } from "../../../../Domain/dto/auth/ActiveSessionDto";
+import { markSessionFamilyRevoked } from "./sessionFamilyAccess";
 
 export type RefreshIdentity = {
   userId: number;
   role: "assistant" | "student";
 };
+
+export interface RefreshSessionIssue {
+  token: string;
+  familyId: string;
+}
 
 /** Why a refresh attempt failed, so the caller can react to a replay differently from an expiry. */
 export type RefreshFailure = "invalid" | "expired" | "reused";
@@ -22,6 +29,9 @@ export type RefreshVerification =
      * and the chain it exists to record is fiction.
      */
     successorJti?: string;
+    familyId?: string;
+    familyCreatedAt?: Date;
+    clientName?: string | null;
   }
   | { ok: false; reason: RefreshFailure; identity?: RefreshIdentity };
 
@@ -49,11 +59,18 @@ export class RefreshTokenService {
    * as the response is sent, so a token that was handed out but never recorded would be
    * rejected as unknown on its first use.
    */
-  async issue(identity: RefreshIdentity, jtiOverride?: string): Promise<string> {
+  /** Backward-compatible token-only issuance used by older call sites and rotation tests. */
+  async issue(identity: RefreshIdentity, options: string | { jti?: string; familyId?: string; clientName?: string | null; familyCreatedAt?: Date } = {}): Promise<string> {
+    return (await this.issueSession(identity, typeof options === "string" ? { jti: options } : options)).token;
+  }
+
+  /** Session-aware issuance for auth endpoints that need the opaque family id in the access JWT. */
+  async issueSession(identity: RefreshIdentity, options: { jti?: string; familyId?: string; clientName?: string | null; familyCreatedAt?: Date } = {}): Promise<RefreshSessionIssue> {
     // `jtiOverride` carries the successor id that `consume` already wrote into the spent token's
     // `replaced_by`. Minting a fresh id here instead would leave that column pointing at a token
     // that does not exist in the table, so the rotation chain could not be followed at all.
-    const jti = jtiOverride ?? randomUUID();
+    const jti = options.jti ?? randomUUID();
+    const familyId = options.familyId ?? randomUUID();
     const token = jwt.sign(
       { sub: identity.userId, role: identity.role, tokenUse: "refresh" },
       JWT_REFRESH_SECRET,
@@ -72,23 +89,26 @@ export class RefreshTokenService {
         userId: identity.userId,
         role: identity.role,
         expiresAt: expiryOf(token),
+        familyId,
+        clientName: options.clientName ?? null,
+        familyCreatedAt: options.familyCreatedAt,
       });
     }
-    return token;
+    return { token, familyId };
   }
 
   async issueForAccessToken(
     accessToken: string,
     role: RefreshIdentity["role"],
-    jtiOverride?: string,
-  ): Promise<string> {
+    options?: { jti?: string; familyId?: string; clientName?: string | null; familyCreatedAt?: Date },
+  ): Promise<RefreshSessionIssue> {
     const payload = jwt.verify(accessToken, JWT_SECRET, { algorithms: ["HS256"] });
     if (typeof payload === "string") throw new Error("Access token has an invalid payload");
     const userId = Number(payload.sub);
     if (!Number.isInteger(userId) || userId <= 0 || payload.role !== role || payload.tokenUse === "refresh") {
       throw new Error("Access token is missing a valid session identity");
     }
-    return this.issue({ userId, role }, jtiOverride);
+    return this.issueSession({ userId, role }, options);
   }
 
   /**
@@ -138,7 +158,7 @@ export class RefreshTokenService {
       return { ok: false, reason: "reused", identity };
     }
 
-    return { ok: true, identity, jti, successorJti: successor };
+    return { ok: true, identity, jti, successorJti: successor, familyId: stored.familyId, familyCreatedAt: stored.familyCreatedAt, clientName: stored.clientName };
   }
 
   /** Explicit sign-out. Best-effort: an unknown token is already unusable. */
@@ -146,6 +166,27 @@ export class RefreshTokenService {
     if (!this.repo) return;
     const decoded = this.decode(token);
     if (decoded) await this.repo.revoke(decoded.jti, new Date());
+  }
+
+  async listActiveSessions(identity: RefreshIdentity, currentFamilyId?: string): Promise<ActiveSessionDto[]> {
+    if (!this.repo) return [];
+    const families = await this.repo.listActiveFamilies(identity.userId, identity.role, new Date());
+    return families.map((family) => ({ ...family, isCurrent: family.id === currentFamilyId }));
+  }
+
+  async revokeSession(identity: RefreshIdentity, familyId: string): Promise<boolean> {
+    if (!this.repo) return false;
+    const revoked = await this.repo.revokeFamily(identity.userId, identity.role, familyId, new Date());
+    if (revoked) markSessionFamilyRevoked(identity.userId, identity.role, familyId);
+    return revoked;
+  }
+
+  async revokeOtherSessions(identity: RefreshIdentity, currentFamilyId: string): Promise<number> {
+    if (!this.repo) return 0;
+    const sessions = await this.listActiveSessions(identity, currentFamilyId);
+    const revoked = await this.repo.revokeOtherFamilies(identity.userId, identity.role, currentFamilyId, new Date());
+    for (const session of sessions) if (session.id !== currentFamilyId) markSessionFamilyRevoked(identity.userId, identity.role, session.id);
+    return revoked;
   }
 
   private decode(token: string): { identity: RefreshIdentity; jti: string } | null {

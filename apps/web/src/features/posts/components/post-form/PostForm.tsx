@@ -65,6 +65,7 @@ export function PostForm({
         {!manager.isEdit && (
           <div className="border-b border-border pb-4">
             <PostTemplateSection
+              subjectId={subjectId}
               title={manager.title}
               content={manager.content}
               onApply={(template) => {

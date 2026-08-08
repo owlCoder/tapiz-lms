@@ -15,6 +15,7 @@ export const TranscriptPage = lazyWithNs(() => import("../../pages/student/nasta
 export const FlashcardsPage = lazyWithNs(() => import("../../pages/student/nastava/FlashcardsPage"), ["flashcards"]);
 export const PublicFlashcardSetPage = lazyWithNs(() => import("../../pages/public/PublicFlashcardSetPage"), ["flashcards"]);
 export const StudentCalendarPage = lazyWithNs(() => import("../../pages/student/nastava/StudentCalendarPage"), ["calendar"]);
+export const StudentAgendaPage = lazyWithNs(() => import("../../pages/student/nastava/StudentAgendaPage"), ["agenda"]);
 export const QuizAttemptPage = lazyWithNs(() => import("../../pages/student/QuizAttemptPage"), ["knowledge"]);
 export const MailPage = lazyWithNs(() => import("../../pages/student/MailPage"), ["mail"]);
 

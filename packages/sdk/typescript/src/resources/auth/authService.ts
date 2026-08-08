@@ -44,6 +44,16 @@ export interface SignInEventDto {
   createdAt: string;
 }
 
+/** A safe, opaque session-family identifier. Token values, JTIs, and hashes are never exposed. */
+export interface ActiveSessionDto {
+  id: string;
+  clientName: string | null;
+  createdAt: string;
+  lastSeenAt: string;
+  expiresAt: string;
+  isCurrent: boolean;
+}
+
 export interface TotpSetupResult {
   otpauthUrl: string;
   secret: string;
@@ -221,4 +231,15 @@ export const authService = {
 
   listSignIns: () =>
     authApi.authSignInHistory() as unknown as Promise<{ data: SignInEventDto[] }>,
+
+  // Hand-written only until the generated SDK is refreshed from the contract; no generated code
+  // is edited in this feature branch.
+  listActiveSessions: () =>
+    apiClient.get<ActiveSessionDto[]>("/auth/sessions"),
+
+  revokeActiveSession: (id: string) =>
+    apiClient.delete<{ message: string }>(`/auth/sessions/${encodeURIComponent(id)}`),
+
+  revokeOtherActiveSessions: () =>
+    apiClient.post<{ message: string }>("/auth/sessions/revoke-others", {}),
 };

@@ -77,7 +77,24 @@
     "templateHint": "Préremplit les champs ci-dessous et permet de cloner les colonnes du tableau de notes et les co-assistants de la matière choisie.",
     "templateAssistantsLabel": "Co-assistants à ajouter à la nouvelle matière",
     "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle - vérifiez le nouveau tableau.",
-    "copyMaterialsLabel": "Copier aussi les supports (sans les fichiers joints)"
+    "copyMaterialsLabel": "Copier aussi les supports (sans les fichiers joints)",
+    "templateCopyTitle": "Choisissez les éléments à reprendre",
+    "templateCopyHint": "Seule la structure est copiée. Les travaux et réponses des étudiants restent dans la matière précédente.",
+    "templatePreviewLoading": "Chargement de l’aperçu du transfert...",
+    "templatePreviewError": "Impossible de charger l’aperçu du transfert.",
+    "templatePreviewRetry": "Réessayer",
+    "templatePrivateTemplateHint": "Les modèles de publications personnels restent privés pour chaque compte enseignant.",
+    "templateCopyCount": "{{count}} éléments",
+    "templateDeadlineShift": "Les dates planifiées sont décalées de {{count}} jours pour la nouvelle année universitaire.",
+    "templateOptions": {
+      "copySyllabus": "Plan de cours",
+      "copyScoreSheet": "Structure et formules du tableau de notes",
+      "copyQuizzes": "Quiz sans tentatives",
+      "copyForms": "Formulaires sans réponses",
+      "copyMaterials": "Supports sans fichiers joints",
+      "copyPostTemplates": "Modèles de publications",
+      "shiftDeadlines": "Déplacer les dates planifiées vers la nouvelle année universitaire"
+    }
   },
   "students": {
     "page": {

@@ -8,6 +8,7 @@ import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import type { AssistantEmailPreferencesDto, StudentEmailPreferencesDto } from "./account/IAssistantAccountService";
 import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
+import type { ActiveSessionDto } from "../../dto/auth/ActiveSessionDto";
 
 export interface AdminProfileDto {
   id: number;
@@ -43,10 +44,13 @@ export interface IAuthService {
   getStudentEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
   updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 
-  login(email: string, password: string): Promise<Result<LoginResult>>;
-  verify2FA(email: string, code: string): Promise<Result<LoginResult>>;
-  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>>;
-  refreshSession(refreshToken: string): Promise<Result<LoginResult>>;
+  login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  refreshToken(userId: number, role: "assistant" | "student", sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  listActiveSessions(userId: number, role: "assistant" | "student", currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>>;
+  revokeSession(userId: number, role: "assistant" | "student", familyId: string): Promise<Result<void>>;
+  revokeOtherSessions(userId: number, role: "assistant" | "student", currentFamilyId: string): Promise<Result<void>>;
 
   toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>>;
   get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;

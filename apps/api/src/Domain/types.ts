@@ -20,6 +20,8 @@ export interface JwtPayload {
   facultyName?: string | null;
   departmentId: number | null;
   chairId: number | null;
+  /** Opaque refresh-token family id. Present only on student/assistant access tokens. */
+  sessionFamilyId?: string;
   iat?: number;
   exp?: number;
 }

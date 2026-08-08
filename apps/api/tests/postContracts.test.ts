@@ -542,6 +542,8 @@ test("postDeleteAttachment: without a bearer token is rejected with 401", async 
 const sampleTemplate = {
   id: 3,
   assistant_id: 7,
+  // Existing account-global templates predate subject scoping and serialize as null.
+  subjectId: null,
   name: "Weekly lab reminder",
   title: "Lab this week",
   content: "{\"type\":\"doc\"}",

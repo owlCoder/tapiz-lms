@@ -2,6 +2,7 @@
 export { AboutSection } from "./AboutSection";
 export { AccountSection } from "./AccountSection";
 export { SecuritySection } from "./SecuritySection";
+export { ActiveSessionsSection } from "./ActiveSessionsSection";
 export { PasskeysSection } from "./PasskeysSection";
 export { SignInHistorySection } from "./SignInHistorySection";
 export { AppearanceSection } from "./AppearanceSection";

@@ -81,6 +81,24 @@
         "daily": "Rövid reggeli üzenet, csak akkor érkezik, ha valami figyelmet igényel.",
         "weekly": "Az elmúlt hét összegzése, minden hétfő reggel érkezik."
       }
+    },
+    "categories": {
+      "title": "Amit megkap",
+      "description": "Válassza ki a kategóriákat és csatornákat. Az alkalmazáson belüli értesítések a harangnál jelennek meg. Az e-mail akkor használható, ha elérhető.",
+      "loadError": "Az értesítési kategóriákat nem sikerült betölteni.",
+      "updateError": "Az értesítési beállítás nem lett mentve. Az előző érték visszaállt.",
+      "channels": {
+        "IN_APP": { "label": "Az alkalmazásban", "description": "Megjelenítés az értesítési harangnál." },
+        "EMAIL": { "label": "E-mailben", "description": "E-mailes kézbesítés engedélyezése, ha elérhető." }
+      },
+      "items": {
+        "GENERAL": { "label": "Általános hírek", "description": "Tárgyközlemények és hasznos emlékeztetők." },
+        "GRADES": { "label": "Jegyek", "description": "Közzétett jegyek és pontfrissítések." },
+        "ASSIGNMENTS": { "label": "Feladatok", "description": "Gyakorlati munka, beadások és határidők." },
+        "OFFICE_HOURS": { "label": "Fogadóórák", "description": "Foglalások és időpontváltozások." },
+        "EXAMS": { "label": "Vizsgák", "description": "Vizsgajelentkezés, időpontok és eredmények." }
+      },
+      "target": { "label": "Kapcsolódó elem", "placeholder": "Válasszon egy elemet", "focused": "Megjelenítve: {{item}}" }
     }
   },
   "roles": {
@@ -97,6 +115,7 @@
     "connectionsTitle": "Bejelentkezés és kapcsolatok",
     "connectionsDesc": "Jelentkezzen be másik eszközön QR-kóddal, és kezelje a kapcsolt alkalmazásokat."
   },
+  "sessions": { "current": "Ez az eszköz", "unknownClient": "Ismeretlen eszköz", "lastActive": "Utolsó aktivitás: {{date}}", "signOut": "Kijelentkezés", "signOutOthers": "Kijelentkezés minden más munkamenetből", "confirm": "Ezen az eszközön újra be kell jelentkeznie.", "loadError": "Az aktív munkamenetek nem tölthetők be.", "retry": "Próbálja újra", "emptyTitle": "Nincs aktív munkamenet", "emptyDesc": "Nincs kezelhető munkamenet.", "actionError": "A kijelentkezés nem sikerült.", "cancel": "Mégse" },
   "language": {
     "displayTitle": "Felület nyelve",
     "selectLabel": "Kiválasztott nyelv",

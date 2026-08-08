@@ -3,7 +3,7 @@
 Applied by hand against production. There is no migration-state table, so this
 file is the record of what is and is not in prod.
 
-Last verified against `pg-odp-ad-sistem` (prod) on **2026-07-30**, when the whole
+Last verified against `pg-odp-ad-sistem` (prod) on **2026-08-08**, when the whole
 pending batch below was applied in a single transaction (row counts compared
 before and after — no table lost rows; a full JSON backup was taken first). The
 only remaining difference from the Drizzle schema is the 13 deliberately
@@ -27,6 +27,39 @@ deferred timetable tables below.
 | `2026-07-30_quiz_lockdown_mode.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
 | `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
 | `2026-08-02_timetable_enable_prod.sql` | applied 2026-08-02 (verified) | already in place (no action; dev has all 13 tables + indexes) |
+| `2026-08-08_smart_notifications.sql` | applied 2026-08-08 | applied 2026-08-08 |
+| `2026-08-08_post_template_subject_scope.sql` | applied 2026-08-08 | applied 2026-08-08 |
+| `2026-08-08_refresh_token_sessions.sql` | applied 2026-08-08 | applied 2026-08-08 |
+
+## Applied production 2026-08-08: notifications, rollover templates and active sessions
+
+These three files were applied before or together with the corresponding deploy. They are all
+additive/backward-compatible except for the one explicit refresh-token backfill described below;
+none removes a token or a user row.
+
+All three production files run inside one transaction with a bounded lock and statement timeout.
+If a prerequisite, constraint, lock, or backfill check fails, PostgreSQL rolls the whole file
+back and leaves the schema/data unchanged. They contain no `DROP`, `DELETE`, `TRUNCATE`, or
+destructive `ALTER TABLE`; the refresh-token step only fills missing session metadata on legacy
+rows, and the notification step only maps a possible NULL legacy category to `GENERAL`.
+They were applied in this order during the deploy window: notifications, post-template scope, then
+refresh-token sessions. Production verification confirmed the target schema and preserved row counts.
+
+* **`2026-08-08_smart_notifications.sql` — gates smart notification delivery/preferences.**
+  Existing notification rows receive the `GENERAL` default, so their list and bell behaviour stays
+  unchanged. It adds optional structured internal targets plus the sparse `notification_preferences`
+  table, whose missing rows mean enabled. CHECK constraints allow only the defined categories,
+  channels, roles, and target types; targets are still authorized against the subject in the service.
+  Apply it before shipping the new notification row mapper and preference endpoints.
+* **`2026-08-08_post_template_subject_scope.sql` — gates subject-scoped templates used by semester
+  rollover.** Existing `post_templates` keep `subject_id = NULL` and therefore retain legacy
+  account-global semantics. The nullable FK and index are additive; new rollover copies make
+  subject-scoped template rows only after the source subject authorization check succeeds.
+* **`2026-08-08_refresh_token_sessions.sql` — gates active-session management.** It adds opaque
+  rotation-family and safe client metadata columns to `refresh_tokens`, then backfills every legacy
+  row with a random `family_id` and timestamps before making them NOT NULL. It never stores a raw
+  token, JTI, hash, IP address, fingerprint, or location. The backfill writes existing rows, so run
+  it in a normal maintenance window and do not ship the new repository selectors first.
 
 ## Applied 2026-08-02: `2026-08-02_timetable_enable_prod.sql`
 

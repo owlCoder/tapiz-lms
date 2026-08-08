@@ -11,12 +11,27 @@ export interface StoredRefreshToken {
   revokedAt: Date | null;
   expiresAt: Date;
   createdAt: Date;
+  familyId: string;
+  clientName: string | null;
+  lastSeenAt: Date;
+  familyCreatedAt: Date;
 }
 
 export interface NewRefreshToken {
   jti: string;
   userId: number;
   role: UserRole;
+  expiresAt: Date;
+  familyId: string;
+  clientName?: string | null;
+  familyCreatedAt?: Date;
+}
+
+export interface ActiveRefreshTokenFamily {
+  id: string;
+  clientName: string | null;
+  createdAt: Date;
+  lastSeenAt: Date;
   expiresAt: Date;
 }
 
@@ -42,6 +57,12 @@ export interface IRefreshTokenRepository {
 
   /** Explicit sign-out of a single token. */
   revoke(jti: string, revokedAt: Date): Promise<void>;
+
+  listActiveFamilies(userId: number, role: UserRole, now: Date): Promise<ActiveRefreshTokenFamily[]>;
+  revokeFamily(userId: number, role: UserRole, familyId: string, revokedAt: Date): Promise<boolean>;
+  revokeOtherFamilies(userId: number, role: UserRole, currentFamilyId: string, revokedAt: Date): Promise<number>;
+  /** True when this owned opaque family has been explicitly revoked; access middleware uses it for immediate sign-out. */
+  isFamilyRevoked(userId: number, role: UserRole, familyId: string): Promise<boolean>;
 
   /** Retention: drop tokens that expired before the cutoff. Returns rows removed. */
   deleteExpiredBefore(cutoff: Date): Promise<number>;

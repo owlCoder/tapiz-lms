@@ -9,9 +9,11 @@ Name | Type | Description | Notes
 **subject** | [**NotificationList200ResponseDataInnerSubject**](NotificationList200ResponseDataInnerSubject.md) |  | [optional] [default to undefined]
 **assistantId** | **number** |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
+**category** | **string** |  | [default to undefined]
 **message** | **string** |  | [default to undefined]
 **isRead** | **boolean** |  | [default to undefined]
 **targetStudentId** | **number** |  | [optional] [default to undefined]
+**target** | [**NotificationList200ResponseDataInnerTarget**](NotificationList200ResponseDataInnerTarget.md) |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 
 ## Example
@@ -24,9 +26,11 @@ const instance: NotificationList200ResponseDataInner = {
     subject,
     assistantId,
     type,
+    category,
     message,
     isRead,
     targetStudentId,
+    target,
     createdAt,
 };
 ```

@@ -4,6 +4,7 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**notificationGetPreferences**](#notificationgetpreferences) | **GET** /notifications/preferences | |
 |[**notificationGetSnooze**](#notificationgetsnooze) | **GET** /notifications/snooze | |
 |[**notificationList**](#notificationlist) | **GET** /notifications | |
 |[**notificationMarkAllRead**](#notificationmarkallread) | **POST** /notifications/read-all | |
@@ -11,6 +12,53 @@ All URIs are relative to */api*
 |[**notificationSend**](#notificationsend) | **POST** /notifications/send | |
 |[**notificationSetSnooze**](#notificationsetsnooze) | **PUT** /notifications/snooze | |
 |[**notificationUnreadCount**](#notificationunreadcount) | **GET** /notifications/unread-count | |
+|[**notificationUpdatePreferences**](#notificationupdatepreferences) | **PUT** /notifications/preferences | |
+
+# **notificationGetPreferences**
+> NotificationGetPreferences200Response notificationGetPreferences()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+const { status, data } = await apiInstance.notificationGetPreferences();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**NotificationGetPreferences200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **notificationGetSnooze**
 > NotificationGetSnooze200Response notificationGetSnooze()
@@ -365,6 +413,61 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationUpdatePreferences**
+> NotificationGetPreferences200Response notificationUpdatePreferences(notificationUpdatePreferencesRequest)
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration,
+    NotificationUpdatePreferencesRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+let notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest; //
+
+const { status, data } = await apiInstance.notificationUpdatePreferences(
+    notificationUpdatePreferencesRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **notificationUpdatePreferencesRequest** | **NotificationUpdatePreferencesRequest**|  | |
+
+
+### Return type
+
+**NotificationGetPreferences200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |

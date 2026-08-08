@@ -77,7 +77,24 @@
     "templateHint": "Automatski popunjava polja ispod i omogućava kopiranje kolona tabele i koasistenata sa izabranog predmeta.",
     "templateAssistantsLabel": "Koasistenti koji se dodaju na novi predmet",
     "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona - proverite novu tabelu.",
-    "copyMaterialsLabel": "Kopiraj i materijale (bez priloženih fajlova)"
+    "copyMaterialsLabel": "Kopiraj i materijale (bez priloženih fajlova)",
+    "templateCopyTitle": "Izaberite šta prenosite",
+    "templateCopyHint": "Kopira se samo struktura. Radovi i odgovori studenata ostaju na prethodnom predmetu.",
+    "templatePreviewLoading": "Učitava se pregled prenosa...",
+    "templatePreviewError": "Pregled prenosa nije moguće učitati.",
+    "templatePreviewRetry": "Pokušajte ponovo",
+    "templatePrivateTemplateHint": "Lični šabloni objava ostaju privatni na svakom nastavničkom nalogu.",
+    "templateCopyCount": "{{count}} stavki",
+    "templateDeadlineShift": "Zakazani datumi se pomeraju za {{count}} dana u novu akademsku godinu.",
+    "templateOptions": {
+      "copySyllabus": "Plan rada",
+      "copyScoreSheet": "Struktura i formule tabele ocena",
+      "copyQuizzes": "Kvizovi bez pokušaja",
+      "copyForms": "Forme bez odgovora",
+      "copyMaterials": "Materijali bez priloženih fajlova",
+      "copyPostTemplates": "Šabloni objava",
+      "shiftDeadlines": "Pomeri zakazane datume u novu akademsku godinu"
+    }
   },
   "students": {
     "page": {

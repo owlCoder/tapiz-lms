@@ -3,14 +3,17 @@ import type { INotificationBaseService } from "../../../Domain/services/notifica
 import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
+import type { NotificationPreferenceRole } from "../../../Domain/models/Notification";
 import {
   getNotificationSnoozeContract,
+  getNotificationPreferencesContract,
   listNotificationsContract,
   markAllNotificationsReadContract,
   markOneNotificationReadContract,
   notificationContractManifest,
   sendNotificationContract,
   setNotificationSnoozeContract,
+  updateNotificationPreferencesContract,
   unreadCountNotificationsContract,
 } from "../../contracts/notification/notificationContracts";
 
@@ -63,6 +66,20 @@ export function createNotificationRouter(notificationService: INotificationBaseS
       });
     },
 
+    notificationGetPreferences: async (c) => {
+      const role = c.get("user").role as NotificationPreferenceRole;
+      const result = await svc.getPreferences(c.get("user").sub, role);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, getNotificationPreferencesContract, 200, { preferences: result.value });
+    },
+
+    notificationUpdatePreferences: async (c, { body }) => {
+      const role = c.get("user").role as NotificationPreferenceRole;
+      const result = await svc.updatePreferences(c.get("user").sub, role, body.preferences);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, updateNotificationPreferencesContract, 200, { preferences: result.value });
+    },
+
     notificationMarkOneRead: async (c, parsed) => {
       const result = await svc.markOneRead(parsed.params.id, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -74,6 +91,8 @@ export function createNotificationRouter(notificationService: INotificationBaseS
         subjectId: parsed.body.subjectId,
         message: parsed.body.message,
         targetStudentId: parsed.body.targetStudentId,
+        category: parsed.body.category,
+        target: parsed.body.target,
       });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, sendNotificationContract, 200, { sent: result.value.sent });

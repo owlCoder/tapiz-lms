@@ -16,15 +16,20 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { NotificationList200ResponseDataInnerSubject } from './notification-list200-response-data-inner-subject';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { NotificationList200ResponseDataInnerTarget } from './notification-list200-response-data-inner-target';
 
 export interface NotificationList200ResponseDataInner {
     'id': number;
     'subject'?: NotificationList200ResponseDataInnerSubject;
     'assistantId'?: number | null;
     'type': NotificationList200ResponseDataInnerTypeEnum;
+    'category': NotificationList200ResponseDataInnerCategoryEnum;
     'message': string;
     'isRead': boolean;
     'targetStudentId'?: number | null;
+    'target'?: NotificationList200ResponseDataInnerTarget | null;
     'createdAt': string;
 }
 
@@ -35,5 +40,14 @@ export const NotificationList200ResponseDataInnerTypeEnum = {
 } as const;
 
 export type NotificationList200ResponseDataInnerTypeEnum = typeof NotificationList200ResponseDataInnerTypeEnum[keyof typeof NotificationList200ResponseDataInnerTypeEnum];
+export const NotificationList200ResponseDataInnerCategoryEnum = {
+    GENERAL: 'GENERAL',
+    GRADES: 'GRADES',
+    ASSIGNMENTS: 'ASSIGNMENTS',
+    OFFICE_HOURS: 'OFFICE_HOURS',
+    EXAMS: 'EXAMS',
+} as const;
+
+export type NotificationList200ResponseDataInnerCategoryEnum = typeof NotificationList200ResponseDataInnerCategoryEnum[keyof typeof NotificationList200ResponseDataInnerCategoryEnum];
 
 

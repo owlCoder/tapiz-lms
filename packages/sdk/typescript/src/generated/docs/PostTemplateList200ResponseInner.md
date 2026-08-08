@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [default to undefined]
 **assistantId** | **number** |  | [default to undefined]
+**subjectId** | **number** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
 **title** | **string** |  | [default to undefined]
 **content** | **string** |  | [default to undefined]
@@ -21,6 +22,7 @@ import { PostTemplateList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
 const instance: PostTemplateList200ResponseInner = {
     id,
     assistantId,
+    subjectId,
     name,
     title,
     content,

@@ -1,5 +1,6 @@
 import type { Subject } from "../../../shared/models/Subject";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
+import type { NotificationCategory } from "@tapizlabs/sdk/contracts";
 
 export interface SendNotificationModalProps {
   subjectId?: number;
@@ -16,6 +17,8 @@ export interface SendNotificationModalManager {
   subjectId: number | null;
   mode: RecipientMode;
   message: string;
+  category: NotificationCategory;
+  targetId: string;
   search: string;
   selectedStudentId: number | null;
   sent: number | null;
@@ -30,7 +33,8 @@ export interface SendNotificationModalManager {
   setMode: (value: RecipientMode) => void;
   setSearch: (value: string) => void;
   setMessage: (value: string) => void;
+  setCategory: (value: NotificationCategory) => void;
+  setTargetId: (value: string) => void;
   setSelectedStudentId: (value: number) => void;
   send: () => void;
 }
-

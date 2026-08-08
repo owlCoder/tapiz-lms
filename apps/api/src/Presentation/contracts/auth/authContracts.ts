@@ -18,7 +18,9 @@ import {
   verify2faSchema,
 } from "../../schemas/auth/authSchemas";
 import { entityIdParamSchema } from "../../schemas/institutionSchemas";
-import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, activeSessionSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+
+const sessionFamilyParamSchema = z.object({ id: z.string().uuid() });
 
 export const registerContract = defineContract({
   operationId: "authRegister",
@@ -306,6 +308,42 @@ export const refreshContract = defineContract({
   }, [401, 403]),
 });
 
+export const listActiveSessionsContract = defineContract({
+  operationId: "authListActiveSessions",
+  tags: ["auth"],
+  method: "get",
+  path: "/sessions",
+  security: { type: "bearer", roles: ["student", "assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({ 200: { json: z.array(activeSessionSchema) } }, [401, 403]),
+});
+
+export const revokeActiveSessionContract = defineContract({
+  operationId: "authRevokeActiveSession",
+  tags: ["auth"],
+  method: "delete",
+  path: "/sessions/:id",
+  security: { type: "bearer", roles: ["student", "assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: sessionFamilyParamSchema },
+  responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
+});
+
+export const revokeOtherActiveSessionsContract = defineContract({
+  operationId: "authRevokeOtherActiveSessions",
+  tags: ["auth"],
+  method: "post",
+  path: "/sessions/revoke-others",
+  security: { type: "bearer", roles: ["student", "assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
+});
+
 export const getAdminProfileContract = defineContract({
   operationId: "authGetAdminProfile",
   tags: ["auth"],
@@ -373,6 +411,9 @@ export const authContractManifest = defineContractRouter({
     updateStudentProfileContract,
     deactivateStudentAccountContract,
     refreshContract,
+    listActiveSessionsContract,
+    revokeActiveSessionContract,
+    revokeOtherActiveSessionsContract,
     getAdminProfileContract,
     requestPasswordResetContract,
     confirmPasswordResetContract,

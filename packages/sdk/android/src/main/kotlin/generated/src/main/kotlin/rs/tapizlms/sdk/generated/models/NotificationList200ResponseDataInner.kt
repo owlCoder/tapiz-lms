@@ -24,6 +24,7 @@
 package rs.tapizlms.sdk.generated.models
 
 import rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject
+import rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerTarget
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -34,12 +35,14 @@ import kotlinx.serialization.Contextual
  *
  * @param id 
  * @param type 
+ * @param category 
  * @param message 
  * @param isRead 
  * @param createdAt 
  * @param subject 
  * @param assistantId 
  * @param targetStudentId 
+ * @param target 
  */
 @Serializable
 
@@ -50,6 +53,9 @@ data class NotificationList200ResponseDataInner (
 
     @SerialName(value = "type")
     val type: NotificationList200ResponseDataInner.Type,
+
+    @SerialName(value = "category")
+    val category: NotificationList200ResponseDataInner.Category,
 
     @SerialName(value = "message")
     val message: kotlin.String,
@@ -67,7 +73,10 @@ data class NotificationList200ResponseDataInner (
     val assistantId: kotlin.Int? = null,
 
     @SerialName(value = "targetStudentId")
-    val targetStudentId: kotlin.Int? = null
+    val targetStudentId: kotlin.Int? = null,
+
+    @SerialName(value = "target")
+    val target: NotificationList200ResponseDataInnerTarget? = null
 
 ) {
 
@@ -81,6 +90,19 @@ data class NotificationList200ResponseDataInner (
         @SerialName(value = "ABSENCE_WARNING") ABSENCE_WARNING("ABSENCE_WARNING"),
         @SerialName(value = "THRESHOLD_EXCEEDED") THRESHOLD_EXCEEDED("THRESHOLD_EXCEEDED"),
         @SerialName(value = "INFO") INFO("INFO");
+    }
+    /**
+     * 
+     *
+     * Values: GENERAL,GRADES,ASSIGNMENTS,OFFICE_HOURS,EXAMS
+     */
+    @Serializable
+    enum class Category(val value: kotlin.String) {
+        @SerialName(value = "GENERAL") GENERAL("GENERAL"),
+        @SerialName(value = "GRADES") GRADES("GRADES"),
+        @SerialName(value = "ASSIGNMENTS") ASSIGNMENTS("ASSIGNMENTS"),
+        @SerialName(value = "OFFICE_HOURS") OFFICE_HOURS("OFFICE_HOURS"),
+        @SerialName(value = "EXAMS") EXAMS("EXAMS");
     }
 
 }

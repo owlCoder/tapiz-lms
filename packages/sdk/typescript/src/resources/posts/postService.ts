@@ -49,7 +49,7 @@ export const postService = {
   listTemplates: () =>
     apiClient.get<PostTemplateDto[]>("/posts/templates"),
 
-  createTemplate: (data: { name: string; title?: string; content: string }) =>
+  createTemplate: (data: { name: string; title?: string; content: string; subjectId?: number | null }) =>
     apiClient.post<PostTemplateDto>("/posts/templates", data),
 
   updateTemplate: (templateId: number, data: { name?: string; title?: string; content?: string }) =>

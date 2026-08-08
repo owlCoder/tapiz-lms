@@ -6,17 +6,20 @@ import { SheetCard } from "./SheetCard";
 
 interface SubjectSectionProps {
   item: StudentSubjectWithSheets;
+  focusedSheetId?: number | null;
 }
 
-export function SubjectSection({ item }: SubjectSectionProps) {
-  const [open, setOpen] = useState(true);
+export function SubjectSection({ item, focusedSheetId }: SubjectSectionProps) {
+  const [manuallyOpen, setManuallyOpen] = useState(true);
+  const isFocused = focusedSheetId !== null && focusedSheetId !== undefined && item.sheets.some((sheet) => sheet.id === focusedSheetId);
+  const open = manuallyOpen || isFocused;
 
   return (
     <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setManuallyOpen((v) => !v)}
         className="group flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-ink-100/35 sm:p-5"
       >
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
@@ -45,7 +48,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
         <div className="overflow-hidden">
           <div className="space-y-4 border-t border-border/45 bg-ink-100/20 p-4 sm:p-5">
             {item.sheets.map((sheet) => (
-              <SheetCard key={sheet.id} sheetId={sheet.id} />
+              <SheetCard key={sheet.id} sheetId={sheet.id} focused={sheet.id === focusedSheetId} />
             ))}
           </div>
         </div>
@@ -53,4 +56,3 @@ export function SubjectSection({ item }: SubjectSectionProps) {
     </section>
   );
 }
-

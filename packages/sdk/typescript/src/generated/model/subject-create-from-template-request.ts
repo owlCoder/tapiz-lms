@@ -17,7 +17,7 @@
 export interface SubjectCreateFromTemplateRequest {
     'name': string;
     'code': string;
-    'academicYear'?: string;
+    'academicYear': string;
     'absenceThreshold'?: number;
     'sessionTypeLimits'?: { [key: string]: number; };
     'weeklyHours'?: { [key: string]: number; };
@@ -29,5 +29,11 @@ export interface SubjectCreateFromTemplateRequest {
     'templateSubjectId': number;
     'copyAssistantIds': Array<number>;
     'copyMaterials': boolean;
+    'copySyllabus'?: boolean;
+    'copyScoreSheet'?: boolean;
+    'copyQuizzes'?: boolean;
+    'copyForms'?: boolean;
+    'copyPostTemplates'?: boolean;
+    'shiftDeadlines'?: boolean;
 }
 

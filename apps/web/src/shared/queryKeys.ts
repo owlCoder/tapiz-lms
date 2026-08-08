@@ -64,6 +64,7 @@ export const qk = {
   mySubmission:         (activityId: number)  => ["knowledge", "practical", activityId, "my-submission"] as const,
   gradingQueue:         ()                    => ["knowledge", "practical", "grading-queue"] as const,
   notifications:     ()               => ["notifications"]                    as const,
+  agendaMy:          ()               => ["agenda", "my"]                    as const,
   notifUnread:       ()               => ["notifications", "unread"]          as const,
   notifSnooze:       ()               => ["notifications", "snooze"]          as const,
   reportWeekly:      ()               => ["reports", "weekly"]                as const,
@@ -74,6 +75,7 @@ export const qk = {
   studentProfile:    ()               => ["profile", "student"]               as const,
   passkeys:          ()               => ["profile", "passkeys"]              as const,
   signIns:           ()               => ["profile", "sign-ins"]              as const,
+  activeSessions:    ()               => ["profile", "active-sessions"]       as const,
   availableStudents: (subjectId: number, page: number, limit: number, filters: AvailableStudentFilters) => ["available-students", subjectId, page, limit, filters] as const,
 };
 

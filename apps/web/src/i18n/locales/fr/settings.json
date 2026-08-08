@@ -81,6 +81,24 @@
         "daily": "Un bref message matinal, envoyé uniquement lorsque quelque chose requiert votre attention.",
         "weekly": "Un récapitulatif de la semaine écoulée, envoyé chaque lundi matin."
       }
+    },
+    "categories": {
+      "title": "Ce que vous recevez",
+      "description": "Choisissez les catégories et les canaux. Les alertes dans l’application apparaissent dans la cloche. L’e-mail est utilisé lorsqu’il est disponible.",
+      "loadError": "Les catégories de notifications n’ont pas pu être chargées.",
+      "updateError": "Cette préférence de notification n’a pas été enregistrée. La valeur précédente a été rétablie.",
+      "channels": {
+        "IN_APP": { "label": "Dans l’application", "description": "Afficher dans la cloche de notifications." },
+        "EMAIL": { "label": "Par e-mail", "description": "Autoriser l’envoi par e-mail lorsqu’il est disponible." }
+      },
+      "items": {
+        "GENERAL": { "label": "Informations générales", "description": "Annonces de cours et rappels utiles." },
+        "GRADES": { "label": "Notes", "description": "Notes publiées et mises à jour." },
+        "ASSIGNMENTS": { "label": "Travaux", "description": "Travaux pratiques, remises et échéances." },
+        "OFFICE_HOURS": { "label": "Permanences", "description": "Rendez-vous réservés et modifications." },
+        "EXAMS": { "label": "Examens", "description": "Inscriptions, calendrier et résultats." }
+      },
+      "target": { "label": "Élément lié", "placeholder": "Choisissez un élément", "focused": "Affichage : {{item}}" }
     }
   },
   "roles": {
@@ -97,6 +115,7 @@
     "connectionsTitle": "Connexion et applications",
     "connectionsDesc": "Connectez un autre appareil par QR code et contrôlez les applications associées."
   },
+  "sessions": { "current": "Cet appareil", "unknownClient": "Appareil inconnu", "lastActive": "Dernière activité : {{date}}", "signOut": "Se déconnecter", "signOutOthers": "Déconnecter toutes les autres sessions", "confirm": "Vous devrez vous reconnecter sur cet appareil.", "loadError": "Impossible de charger les sessions actives.", "retry": "Réessayer", "emptyTitle": "Aucune session active", "emptyDesc": "Aucune session à gérer.", "actionError": "Impossible de déconnecter la session.", "cancel": "Annuler" },
   "language": {
     "displayTitle": "Langue de l’interface",
     "selectLabel": "Langue sélectionnée",

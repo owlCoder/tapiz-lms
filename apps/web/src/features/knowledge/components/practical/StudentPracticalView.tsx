@@ -16,25 +16,28 @@ import {
 
 interface StudentPracticalViewProps {
   subjectId: number;
+  initialActivityId?: number;
 }
 
 const PAGE_SIZE = 6;
 
-export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
+export function StudentPracticalView({ subjectId, initialActivityId }: StudentPracticalViewProps) {
   const { t } = useTranslation("knowledge");
   const { data: activities = [], isLoading } = useQuery({
     queryKey: qk.practicalActivities(subjectId),
     queryFn: () => practicalService.list(subjectId).then((response) => response.data),
   });
 
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openId, setOpenId] = useState<number | null>(initialActivityId ?? null);
   const [requestedPage, setRequestedPage] = useState(1);
 
   if (isLoading) return <StudentPracticalViewLoading />;
   if (activities.length === 0) return <StudentPracticalViewEmptyState />;
 
   const totalPages = Math.ceil(activities.length / PAGE_SIZE);
-  const page = Math.min(requestedPage, totalPages);
+  const targetIndex = initialActivityId ? activities.findIndex((activity) => activity.id === initialActivityId) : -1;
+  const targetPage = targetIndex >= 0 ? Math.floor(targetIndex / PAGE_SIZE) + 1 : requestedPage;
+  const page = Math.min(targetPage, totalPages);
   const pagedActivities = activities.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
@@ -47,6 +50,7 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
           <div key={activity.id} className="[contain-intrinsic-size:auto_96px] [content-visibility:auto]">
             <button
               type="button"
+              id={activity.id === initialActivityId ? `notification-activity-${activity.id}` : undefined}
               className={`${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME} block w-full text-left ${
                 expanded ? "rounded-b-none border-b-transparent" : ""
               }`}

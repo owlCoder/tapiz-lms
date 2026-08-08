@@ -62,6 +62,8 @@ import { createTeamRouter }            from "../../Presentation/routes/team/team
 import { createSyllabusRouter }        from "../../Presentation/routes/syllabus/syllabusRoutes";
 import { createApiKeyRouter }          from "../../Presentation/routes/apiKey/apiKeyRoutes";
 import { createIntegrationRouter }     from "../../Presentation/routes/integration/integrationRoutes";
+import { createAgendaRouter }          from "../../Presentation/routes/agenda/agendaRoutes";
+import { configureSessionFamilyAccess } from "../../Application/services/auth/token/sessionFamilyAccess";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
@@ -126,6 +128,7 @@ export interface AppRouters {
   syllabus:        Hono;
   apiKeys:         Hono;
   integrations:    Hono;
+  agenda:          Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -135,6 +138,7 @@ export function buildContainer(db: Db): AppContainer {
 
   const repos    = buildRepositories(db, logger);
   const services = buildServices(repos, logger, db);
+  configureSessionFamilyAccess((userId, role, familyId) => repos.refreshTokenRepo.isFamilyRevoked(userId, role, familyId));
   configureAttendanceBuffer({ db, logger: services.logger });
   configureQuizSubmitBuffer({
     db,
@@ -198,6 +202,7 @@ export function buildContainer(db: Db): AppContainer {
     syllabus:        createSyllabusRouter(services.syllabusService),
     apiKeys:         createApiKeyRouter(services.apiKeyService),
     integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService),
+    agenda:          createAgendaRouter(services.agendaService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

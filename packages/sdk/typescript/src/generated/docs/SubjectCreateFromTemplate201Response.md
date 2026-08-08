@@ -11,6 +11,11 @@ Name | Type | Description | Notes
 **columnCloneIncomplete** | **boolean** |  | [default to undefined]
 **copiedAssistantCount** | **number** |  | [default to undefined]
 **copiedMaterialCount** | **number** |  | [default to undefined]
+**copiedSyllabusWeekCount** | **number** |  | [default to undefined]
+**copiedSheetCount** | **number** |  | [default to undefined]
+**copiedQuizCount** | **number** |  | [default to undefined]
+**copiedFormCount** | **number** |  | [default to undefined]
+**copiedPostTemplateCount** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -24,6 +29,11 @@ const instance: SubjectCreateFromTemplate201Response = {
     columnCloneIncomplete,
     copiedAssistantCount,
     copiedMaterialCount,
+    copiedSyllabusWeekCount,
+    copiedSheetCount,
+    copiedQuizCount,
+    copiedFormCount,
+    copiedPostTemplateCount,
 };
 ```
 

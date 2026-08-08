@@ -18,5 +18,6 @@ export interface PostTemplateCreateRequest {
     'name': string;
     'title'?: string;
     'content': string;
+    'subjectId'?: number | null;
 }
 

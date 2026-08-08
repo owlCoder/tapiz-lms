@@ -77,7 +77,24 @@
     "templateHint": "Előre kitölti az alábbi mezőket, és lehetővé teszi az osztályzattáblázat oszlopainak és a társoktatóknak a másolását a kiválasztott tantárgyból.",
     "templateAssistantsLabel": "Az új tantárgyhoz hozzáadandó társoktatók",
     "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba - ellenőrizze az új táblázatot.",
-    "copyMaterialsLabel": "Tananyagok másolása is (csatolt fájlok nélkül)"
+    "copyMaterialsLabel": "Tananyagok másolása is (csatolt fájlok nélkül)",
+    "templateCopyTitle": "Válassza ki az átvitt elemeket",
+    "templateCopyHint": "Csak a szerkezet másolódik. A hallgatói munkák és válaszok az előző tantárgyban maradnak.",
+    "templatePreviewLoading": "Az átvitel előnézete betöltődik...",
+    "templatePreviewError": "Az átvitel előnézete nem tölthető be.",
+    "templatePreviewRetry": "Próbálja újra",
+    "templatePrivateTemplateHint": "A személyes bejegyzéssablonok minden oktatói fiókban privátak maradnak.",
+    "templateCopyCount": "{{count}} elem",
+    "templateDeadlineShift": "Az ütemezett dátumok {{count}} nappal eltolódnak az új tanévhez.",
+    "templateOptions": {
+      "copySyllabus": "Tematika",
+      "copyScoreSheet": "Ponttábla szerkezete és képletei",
+      "copyQuizzes": "Kvízek próbálkozások nélkül",
+      "copyForms": "Űrlapok válaszok nélkül",
+      "copyMaterials": "Tananyagok csatolt fájlok nélkül",
+      "copyPostTemplates": "Bejegyzéssablonok",
+      "shiftDeadlines": "Ütemezett dátumok áthelyezése az új tanévre"
+    }
   },
   "students": {
     "page": {

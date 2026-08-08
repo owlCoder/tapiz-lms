@@ -81,6 +81,24 @@
         "daily": "A short morning note, sent only when something needs your attention.",
         "weekly": "A roundup of the past week, sent every Monday morning."
       }
+    },
+    "categories": {
+      "title": "What reaches you",
+      "description": "Choose categories and delivery channels. In-app notices appear in the bell. Email is used when available.",
+      "loadError": "Notification categories could not be loaded.",
+      "updateError": "That notification preference was not saved. The previous value has been restored.",
+      "channels": {
+        "IN_APP": { "label": "In the app", "description": "Show it in the notification bell." },
+        "EMAIL": { "label": "Email", "description": "Send by email when available." }
+      },
+      "items": {
+        "GENERAL": { "label": "General updates", "description": "Course announcements and useful reminders." },
+        "GRADES": { "label": "Grades", "description": "Published grades and score updates." },
+        "ASSIGNMENTS": { "label": "Assignments", "description": "Practical work, submissions, and deadlines." },
+        "OFFICE_HOURS": { "label": "Office hours", "description": "Booked meetings and appointment changes." },
+        "EXAMS": { "label": "Exams", "description": "Exam registration, schedule, and result updates." }
+      },
+      "target": { "label": "Related item", "placeholder": "Choose an item", "focused": "Showing: {{item}}" }
     }
   },
   "roles": {
@@ -97,6 +115,7 @@
     "connectionsTitle": "Sign-in and connections",
     "connectionsDesc": "Sign in on another device with a QR code and control connected app access."
   },
+  "sessions": { "current": "This device", "unknownClient": "Unknown device", "lastActive": "Last active: {{date}}", "signOut": "Sign out", "signOutOthers": "Sign out all other sessions", "confirm": "You will need to sign in again on this device.", "loadError": "Could not load active sessions.", "retry": "Retry", "emptyTitle": "No active sessions", "emptyDesc": "There are no sessions to manage.", "actionError": "Could not sign out the session.", "cancel": "Cancel" },
   "language": {
     "displayTitle": "Interface language",
     "selectLabel": "Selected language",

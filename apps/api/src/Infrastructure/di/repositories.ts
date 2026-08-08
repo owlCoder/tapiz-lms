@@ -52,6 +52,7 @@ import { ScoreDistributionRepository } from "../repositories/scoresheet/ScoreDis
 import { EnrollmentQueryRepository } from "../repositories/subject/EnrollmentQueryRepository";
 import { SubjectBaseRepository } from "../repositories/subject/SubjectBaseRepository";
 import { SubjectEnrollmentRepository } from "../repositories/subject/SubjectEnrollmentRepository";
+import { SubjectTemplateRepository } from "../repositories/subject/SubjectTemplateRepository";
 import { PostRepository } from "../repositories/post/PostRepository";
 import { PostTemplateRepository } from "../repositories/post/PostTemplateRepository";
 import { PostAttachmentRepository } from "../repositories/post/PostAttachmentRepository";
@@ -88,6 +89,8 @@ import { buildResourceBookingRepositories } from "./repositories/buildResourceBo
 import type { IResourceBookingRepository } from "../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import { buildTimetableRepositories } from "./repositories/buildTimetableRepositories";
 import type { ITimetableRepository } from "../../Domain/repositories/timetable/ITimetableRepository";
+import type { IAgendaRepository } from "../../Domain/repositories/agenda/IAgendaRepository";
+import { AgendaRepository } from "../repositories/agenda/AgendaRepository";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 
@@ -117,6 +120,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   enrollmentQueryRepo:    EnrollmentQueryRepository;
   subjectBaseRepo:        SubjectBaseRepository;
   subjectEnrollmentRepo:  SubjectEnrollmentRepository;
+  subjectTemplateRepo:    SubjectTemplateRepository;
   postRepo:               PostRepository;
   postTemplateRepo:       PostTemplateRepository;
   postAttachmentRepo:     PostAttachmentRepository;
@@ -165,6 +169,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   integrationRepo:        IntegrationRepository;
   resourceBookingRepo:    IResourceBookingRepository;
   timetableRepo:          ITimetableRepository;
+  agendaRepo:             IAgendaRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -186,5 +191,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildApiKeyRepositories(repoDb),
     ...buildResourceBookingRepositories(repoDb),
     ...buildTimetableRepositories(repoDb),
+    agendaRepo: new AgendaRepository(repoDb("AgendaRepository")),
   };
 }

@@ -1,5 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../../features/auth";
 import "../../lib/chartSetup";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
@@ -30,6 +31,8 @@ import { DashboardTabs } from "./dashboard/DashboardTabs";
 import type { DashboardTab } from "./dashboard/DashboardTabs";
 import { AttendanceByTypePanel } from "./dashboard/AttendanceByTypePanel";
 import type { PerTypeData } from "./dashboard/types";
+import { notificationTargetFocus } from "../../models/notifications/notificationTarget";
+import { agendaDashboardFocus } from "../../features/agenda";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -39,6 +42,13 @@ export default function StudentDashboard() {
   const { t } = useNamespace("dashboard");
   const { user } = useAuth();
   const { hasFeature } = usePlan();
+  const [searchParams] = useSearchParams();
+  const notificationFocus = useMemo(() => notificationTargetFocus(searchParams), [searchParams]);
+  const agendaFocus = useMemo(() => agendaDashboardFocus(searchParams), [searchParams]);
+  const agendaEntityId = (key: "activityId" | "formId" | "officeHoursSlotId" | "examId") => {
+    const value = Number(searchParams.get(key));
+    return Number.isSafeInteger(value) && value > 0 ? value : undefined;
+  };
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
@@ -47,10 +57,21 @@ export default function StudentDashboard() {
   const [enrollmentMounted, setEnrollmentMounted] = useState(false);
   const now = useMemo(() => new Date(), []);
 
-  const { data: profile } = useStudentMe();
-  const { data: attendanceData, isLoading: loading } = useMyAttendance(subjectId);
-  const { data: allSessions = [] } = useStudentSessions(subjectId);
   const { data: enrolledSubjects = [] } = useEnrolledSubjects();
+  const requestedSubject = notificationFocus?.subjectId ?? agendaFocus?.subjectId ?? Number(searchParams.get("subjectId"));
+  const focusedSubjectId = Number.isSafeInteger(requestedSubject) && requestedSubject > 0 && enrolledSubjects.some((subject) => subject.id === requestedSubject)
+    ? requestedSubject
+    : null;
+  const requestedContentTab = notificationFocus?.type === "assignment" ? "practical"
+    : notificationFocus?.type === "office_hour" ? "officeHours"
+      : notificationFocus?.type === "exam" ? "exams"
+        : agendaFocus?.tab ?? searchParams.get("tab");
+  const focusedContentTab = ["practical", "forms", "exams", "officeHours"].includes(requestedContentTab ?? "") ? requestedContentTab : null;
+  const effectiveSubjectId = focusedSubjectId ?? subjectId;
+  const effectiveContentTab = focusedContentTab ?? activeContentTab;
+  const { data: profile } = useStudentMe();
+  const { data: attendanceData, isLoading: loading } = useMyAttendance(effectiveSubjectId);
+  const { data: allSessions = [] } = useStudentSessions(effectiveSubjectId);
 
   const allAttendances = useMemo(() => attendanceData?.attendances ?? [], [attendanceData]);
 
@@ -156,47 +177,47 @@ export default function StudentDashboard() {
     {
       id: "announcements", enabled: hasPosts, icon: <Clipboard size={14} />,
       label: t("student.sections.announcements"),
-      render: () => <div className="p-3 sm:p-4.5"><PostList key={subjectId} subjectId={subjectId!} isAssistant={false} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><PostList key={effectiveSubjectId} subjectId={effectiveSubjectId!} isAssistant={false} /></div>,
     },
     {
       id: "materials", enabled: hasMaterials, icon: <Layers size={14} />,
       label: t("student.sections.materials"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentMaterialView key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentMaterialView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
       id: "quizzes", enabled: hasQuizzes, icon: <CheckSquare size={14} />,
       label: t("student.sections.quizzes"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentQuizView key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
       id: "practical", enabled: hasPractical, icon: <FileUpload size={14} />,
       label: t("student.sections.practical"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentPracticalView key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></div>,
     },
     {
       id: "forms", enabled: hasForms, icon: <FileText size={14} />,
       label: t("student.sections.forms"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentFormsView key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentFormsView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialFormId={agendaEntityId("formId")} /></div>,
     },
     {
       id: "officeHours", enabled: true, icon: <Book size={14} />,
       label: t("student.sections.officeHours"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentOfficeHoursPanel key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentOfficeHoursPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialSlotId={notificationFocus?.type === "office_hour" ? notificationFocus.id : agendaEntityId("officeHoursSlotId")} /></div>,
     },
     {
       id: "exams", enabled: true, icon: <GraduationCap size={14} />,
       label: t("student.sections.exams"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentExamsPanel key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentExamsPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialTermId={notificationFocus?.type === "exam" ? notificationFocus.id : agendaEntityId("examId")} /></div>,
     },
     {
       id: "team", enabled: true, icon: <Users size={14} />,
       label: t("student.sections.team"),
-      render: () => <div className="p-3 sm:p-4.5"><MyTeamPanel key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><MyTeamPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
       id: "syllabus", enabled: true, icon: <Book size={14} />,
       label: t("student.sections.syllabus"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentSyllabusPanel key={subjectId} subjectId={subjectId!} /></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentSyllabusPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
       id: "attendance", enabled: true, icon: <Calendar size={14} />,
@@ -214,8 +235,8 @@ export default function StudentDashboard() {
 
   const enabledTabs = tabDescriptors.filter((d) => d.enabled);
   const activeContent =
-    activeContentTab && enabledTabs.some((d) => d.id === activeContentTab)
-      ? activeContentTab
+    effectiveContentTab && enabledTabs.some((d) => d.id === effectiveContentTab)
+      ? effectiveContentTab
       : enabledTabs[0]?.id ?? "";
 
   // Only the active tab's content is rendered, so child queries (posts, materials, …) stay lazy.
@@ -236,7 +257,7 @@ export default function StudentDashboard() {
           firstName={profile?.firstName ?? "studente"}
           enrolledSubjectsCount={enrolledSubjects.length}
           overallAttendancePct={overallAttendancePct}
-          hasSelectedSubject={Boolean(subjectId)}
+          hasSelectedSubject={Boolean(effectiveSubjectId)}
           enrollmentLabel={t("student.blocks.enrollment")}
           attendanceLabel={t("student.blocks.attendance")}
           forSubjectLabel={t("student.blocks.forSubject")}
@@ -253,7 +274,7 @@ export default function StudentDashboard() {
             <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
               <div className="p-3 sm:p-4">
                 <SubjectSelector
-                  value={subjectId}
+                  value={effectiveSubjectId}
                   onChange={handleSubjectChange}
                   onSubjectChange={setSelectedSubject}
                   role="student"
@@ -304,7 +325,7 @@ export default function StudentDashboard() {
 
           {loading && <StudentDashboardLoading />}
 
-          {subjectId && !loading && (
+          {effectiveSubjectId && !loading && (
             <section aria-labelledby="student-overview-heading">
               <SectionHeader id="student-overview-heading" title={t("student.sections.overview")} />
               <div className="flex flex-col gap-4">

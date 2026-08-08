@@ -13,6 +13,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         key: "nastava", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.calendar"),  to: "/dashboard/calendar", icon: Icons.calendarAlt },
+          { label: t("nav.myWeek"), to: "/dashboard/agenda", icon: Icons.calendar },
           { label: t("nav.myPoints"), to: "/dashboard/grades",   icon: Icons.grades },
           { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText },
           { label: t("nav.flashcards"), to: "/dashboard/flashcards", icon: Icons.layers },

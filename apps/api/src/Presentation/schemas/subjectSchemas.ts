@@ -53,9 +53,23 @@ export const createSubjectSchema = z.object({
 });
 
 export const createSubjectFromTemplateSchema = createSubjectSchema.extend({
+  // Rollover dates must point to one real academic year. Normal subject creation retains its
+  // legacy permissive label for backwards compatibility.
+  academicYear: z.string().regex(/^(\d{4})\/(\d{4})$/).refine((value) => Number(value.slice(5)) === Number(value.slice(0, 4)) + 1),
   templateSubjectId: id,
   copyAssistantIds: z.array(id).optional().default([]),
   copyMaterials: z.boolean().optional().default(false),
+  copySyllabus: z.boolean().optional(),
+  copyScoreSheet: z.boolean().optional(),
+  copyQuizzes: z.boolean().optional(),
+  copyForms: z.boolean().optional(),
+  copyPostTemplates: z.boolean().optional(),
+  shiftDeadlines: z.boolean().optional(),
+});
+
+export const subjectTemplatePreviewParamSchema = z.object({ templateSubjectId: id });
+export const subjectTemplatePreviewQuerySchema = z.object({
+  academicYear: z.string().regex(/^(\d{4})\/(\d{4})$/).refine((value) => Number(value.slice(5)) === Number(value.slice(0, 4)) + 1),
 });
 
 export const updateSubjectSchema = z.object({

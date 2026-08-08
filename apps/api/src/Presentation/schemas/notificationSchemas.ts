@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { notificationCategories, notificationChannels, notificationTargetTypes } from "../../Domain/models/Notification";
 
 const id = z.coerce.number().int().positive();
 
@@ -15,6 +16,19 @@ export const sendNotificationBodySchema = z.object({
   subjectId: id,
   message: z.string().trim().min(1),
   targetStudentId: id.optional(),
+  category: z.enum(notificationCategories).optional().default("GENERAL"),
+  target: z.object({ type: z.enum(notificationTargetTypes), id }).nullable().optional(),
+});
+
+const notificationPreferenceSchema = z.object({
+  category: z.enum(notificationCategories),
+  channel: z.enum(notificationChannels),
+  enabled: z.boolean(),
+});
+
+/** Partial updates leave every omitted category/channel unchanged. */
+export const updateNotificationPreferencesBodySchema = z.object({
+  preferences: z.array(notificationPreferenceSchema).min(1).max(notificationCategories.length * notificationChannels.length),
 });
 
 /**

@@ -49,6 +49,23 @@ export const subjectFromTemplateResultSchema = z.object({
   columnCloneIncomplete: z.boolean(),
   copiedAssistantCount: z.int(),
   copiedMaterialCount: z.int(),
+  copiedSyllabusWeekCount: z.int(),
+  copiedSheetCount: z.int(),
+  copiedQuizCount: z.int(),
+  copiedFormCount: z.int(),
+  copiedPostTemplateCount: z.int(),
+});
+
+export const subjectTemplatePreviewSchema = z.object({
+  syllabusWeeks: z.int(),
+  scoreSheets: z.int(),
+  scoreColumns: z.int(),
+  quizzes: z.int(),
+  forms: z.int(),
+  materials: z.int(),
+  postTemplates: z.int(),
+  assistants: z.int(),
+  deadlineShiftDays: z.int(),
 });
 
 /** Mirrors `Student` projection assembled by `SubjectEnrollmentRepository.findSubjectStudents`. */

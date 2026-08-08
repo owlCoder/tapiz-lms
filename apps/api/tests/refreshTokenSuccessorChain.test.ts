@@ -65,6 +65,10 @@ function fakeRepo() {
       const row = rows.get(jti);
       if (row && !row.revokedAt) row.revokedAt = revokedAt;
     },
+    async listActiveFamilies() { return []; },
+    async revokeFamily() { return false; },
+    async revokeOtherFamilies() { return 0; },
+    async isFamilyRevoked() { return false; },
     async deleteExpiredBefore() { return 0; },
     async deleteForUser() { return 0; },
   };

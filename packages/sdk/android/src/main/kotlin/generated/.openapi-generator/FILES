@@ -143,6 +143,7 @@ docs/NewsUpdateRequest.md
 docs/NotificationList200Response.md
 docs/NotificationList200ResponseDataInner.md
 docs/NotificationList200ResponseDataInnerSubject.md
+docs/NotificationList200ResponseDataInnerTarget.md
 docs/NotificationMarkAllRead200Response.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationsApi.md
@@ -436,6 +437,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/NewsUpdateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubject.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerTarget.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequest.kt
@@ -690,6 +692,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsDelete200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsUpdateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubjectTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerTargetTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200ResponseTest.kt

@@ -1,6 +1,9 @@
 {
   "bell": {
     "title": "Обавештења",
+    "unreadCount_one": "{{count}} непрочитано обавештење",
+    "unreadCount_few": "{{count}} непрочитана обавештења",
+    "unreadCount_other": "{{count}} непрочитаних обавештења",
     "new": "ново",
     "markAll": "Означи све",
     "empty": "Нема нових обавештења",

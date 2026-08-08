@@ -60,7 +60,7 @@
     }
   },
   "notifications": {
-    "title": "Email obaveštenja",
+    "title": "Obaveštenja e-poštom",
     "description": "Izaberite koje automatske poruke želite da primate.",
     "loadError": "Podešavanja obaveštenja nije moguće učitati.",
     "retry": "Pokušaj ponovo",
@@ -70,7 +70,7 @@
     },
     "updateError": "Podešavanje nije sačuvano. Prethodna vrednost je vraćena.",
     "digest": {
-      "label": "Sažetak na mejl",
+      "label": "Sažetak e-poštom",
       "option": {
         "off": "Ne šalji",
         "daily": "Svakog dana",
@@ -81,6 +81,24 @@
         "daily": "Kratka jutarnja poruka, stiže samo kada nešto traži vašu pažnju.",
         "weekly": "Pregled protekle nedelje, stiže svakog ponedeljka ujutru."
       }
+    },
+    "categories": {
+      "title": "Šta želite da primate",
+      "description": "Izaberite kategorije i način dostave. Obaveštenja u aplikaciji prikazuju se na zvoncu. E-pošta se koristi kada je dostupna.",
+      "loadError": "Kategorije obaveštenja nisu mogle da se učitaju.",
+      "updateError": "Podešavanje obaveštenja nije sačuvano. Vraćena je prethodna vrednost.",
+      "channels": {
+        "IN_APP": { "label": "U aplikaciji", "description": "Prikaži na zvoncu za obaveštenja." },
+        "EMAIL": { "label": "E-poštom", "description": "Dozvoli slanje e-poštom kada je dostupno." }
+      },
+      "items": {
+        "GENERAL": { "label": "Opšta obaveštenja", "description": "Objave sa predmeta i korisni podsetnici." },
+        "GRADES": { "label": "Ocene", "description": "Objavljene ocene i izmene bodova." },
+        "ASSIGNMENTS": { "label": "Zadaci", "description": "Praktični radovi, predaje i rokovi." },
+        "OFFICE_HOURS": { "label": "Konsultacije", "description": "Zakazani susreti i izmene termina." },
+        "EXAMS": { "label": "Ispiti", "description": "Prijava, raspored i rezultati ispita." }
+      },
+      "target": { "label": "Povezani sadržaj", "placeholder": "Izaberite sadržaj", "focused": "Prikazano: {{item}}" }
     }
   },
   "roles": {
@@ -97,6 +115,7 @@
     "connectionsTitle": "Prijava i povezivanja",
     "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija."
   },
+  "sessions": { "current": "Ovaj uređaj", "unknownClient": "Nepoznat uređaj", "lastActive": "Poslednja aktivnost: {{date}}", "signOut": "Odjavi", "signOutOthers": "Odjavi sve ostale sesije", "confirm": "Na ovom uređaju biće potrebno da se ponovo prijavite.", "loadError": "Aktivne sesije nisu mogle da se učitaju.", "retry": "Pokušajte ponovo", "emptyTitle": "Nema aktivnih sesija", "emptyDesc": "Nema sesija za upravljanje.", "actionError": "Odjavljivanje nije uspelo.", "cancel": "Odustani" },
   "language": {
     "displayTitle": "Jezik interfejsa",
     "selectLabel": "Izabrani jezik",

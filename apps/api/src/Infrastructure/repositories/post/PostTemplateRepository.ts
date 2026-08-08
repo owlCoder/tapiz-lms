@@ -15,6 +15,7 @@ export class PostTemplateRepository implements IPostTemplateRepository {
     return Object.assign(new PostTemplate(), {
       id: row.id,
       assistant_id: row.assistant_id,
+      subjectId: row.subject_id,
       name: row.name,
       title: row.title,
       content: row.content,
@@ -40,6 +41,7 @@ export class PostTemplateRepository implements IPostTemplateRepository {
           name: dto.name,
           title: dto.title ?? "",
           content: dto.content,
+          subject_id: dto.subjectId ?? null,
         })
         .returning();
       return this.map(row);

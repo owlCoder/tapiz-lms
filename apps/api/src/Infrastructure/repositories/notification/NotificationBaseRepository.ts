@@ -1,7 +1,13 @@
 import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { notifications, notificationReads, students, subjects, studentSubjects } from "../../db/schema";
-import { Notification, NotificationType } from "../../../Domain/models/Notification";
+import {
+  notifications, notificationReads, notificationPreferences, students, subjects, studentSubjects,
+  scoreSheets, practicalActivities, officeHoursSlots, examTerms,
+} from "../../db/schema";
+import {
+  Notification, NotificationCategory, NotificationPreference,
+  NotificationPreferenceRole, NotificationTarget, NotificationTargetType, NotificationType,
+} from "../../../Domain/models/Notification";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { MessageCode } from "../../../shared/errorCode";
@@ -10,7 +16,7 @@ import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { repoTry } from "../repoTry";
 
-function rowToNotification(
+export function rowToNotification(
   row: typeof notifications.$inferSelect,
   isRead: boolean,
   subjectRow?: typeof subjects.$inferSelect | null,
@@ -18,10 +24,14 @@ function rowToNotification(
   const n = new Notification();
   n.id = row.id;
   n.type = row.type as NotificationType;
+  n.category = (row.category ?? "GENERAL") as NotificationCategory;
   n.message = row.message;
   n.isRead = isRead;
   n.assistantId = row.assistant_id;
   n.targetStudentId = row.target_student_id;
+  n.target = row.target_type && row.target_id
+    ? { type: row.target_type as NotificationTargetType, id: row.target_id }
+    : null;
   n.createdAt = row.createdAt;
   if (subjectRow) n.subject = Object.assign(new Subject(), subjectRow);
   return n;
@@ -44,6 +54,18 @@ function visibleToStudent(studentId: number) {
   );
 }
 
+/** A disabled preference hides the item at read time, retaining broadcast fan-out as one row. */
+function inAppEnabledForStudent(studentId: number) {
+  return sql`NOT EXISTS (
+    SELECT 1 FROM notification_preferences np
+    WHERE np.recipient_id = ${studentId}
+      AND np.recipient_role = 'student'
+      AND np.channel = 'IN_APP'
+      AND np.enabled = FALSE
+      AND np.category = COALESCE(${notifications.category}, 'GENERAL')
+  )`;
+}
+
 // JOIN condition used alongside visibleToStudent — must be applied as a leftJoin.
 const enrollmentJoin = (studentId: number) =>
   and(
@@ -61,7 +83,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
         .select({ total: sql<number>`count(distinct ${notifications.id})::int` })
         .from(notifications)
         .leftJoin(studentSubjects, enrollmentJoin(studentId))
-        .where(visible);
+        .where(and(visible, inAppEnabledForStudent(studentId)));
 
       const rows = await this.db
         .select({
@@ -79,7 +101,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
             eq(notificationReads.student_id, studentId),
           ),
         )
-        .where(visible)
+        .where(and(visible, inAppEnabledForStudent(studentId)))
         .orderBy(desc(notifications.createdAt))
         .limit(query.limit)
         .offset((query.page - 1) * query.limit);
@@ -108,7 +130,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
             eq(notificationReads.student_id, studentId),
           ),
         )
-        .where(and(visible, isNull(notificationReads.readAt)));
+        .where(and(visible, inAppEnabledForStudent(studentId), isNull(notificationReads.readAt)));
       return count;
     });
   }
@@ -120,7 +142,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       // DISTINCT guards against the broadcast LEFT JOIN producing duplicate notification ids.
       await this.db.execute(sql`
         INSERT INTO notification_reads (notification_id, student_id)
-        SELECT DISTINCT n.id, ${studentId}
+        SELECT DISTINCT n.id, ${studentId}::integer
         FROM notifications n
         LEFT JOIN student_subjects ss
           ON ss.subject_id = n.subject_id AND ss.student_id = ${studentId}
@@ -131,6 +153,14 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
             n.target_student_id = ${studentId}
             OR (n.target_student_id IS NULL AND ss.student_id IS NOT NULL)
           )
+          AND NOT EXISTS (
+            SELECT 1 FROM notification_preferences np
+            WHERE np.recipient_id = ${studentId}
+              AND np.recipient_role = 'student'
+              AND np.channel = 'IN_APP'
+              AND np.enabled = FALSE
+              AND np.category = COALESCE(n.category, 'GENERAL')
+          )
         ON CONFLICT DO NOTHING
       `);
       return;
@@ -139,10 +169,29 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
 
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
     return repoTry("NotificationBaseRepository.markOneRead", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db
-        .insert(notificationReads)
-        .values({ notification_id: notificationId, student_id: studentId })
-        .onConflictDoNothing();
+      // Never create a read receipt for an id the student cannot currently see. Aside from
+      // tightening ownership, this stops a guessed id from pre-marking a future subject broadcast.
+      await this.db.execute(sql`
+        INSERT INTO notification_reads (notification_id, student_id)
+        SELECT DISTINCT n.id, ${studentId}::integer
+        FROM notifications n
+        LEFT JOIN student_subjects ss
+          ON ss.subject_id = n.subject_id AND ss.student_id = ${studentId}
+        WHERE n.id = ${notificationId}
+          AND (
+            n.target_student_id = ${studentId}
+            OR (n.target_student_id IS NULL AND ss.student_id IS NOT NULL)
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM notification_preferences np
+            WHERE np.recipient_id = ${studentId}
+              AND np.recipient_role = 'student'
+              AND np.channel = 'IN_APP'
+              AND np.enabled = FALSE
+              AND np.category = COALESCE(n.category, 'GENERAL')
+          )
+        ON CONFLICT DO NOTHING
+      `);
       return;
     });
   }
@@ -153,17 +202,130 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     type: NotificationType,
     message: string,
     targetStudentId?: number | null,
+    category: NotificationCategory = "GENERAL",
+    target?: NotificationTarget | null,
   ): Promise<Result<{ id: number }>> {
     try {
       const [row] = await this.db
         .insert(notifications)
-        .values({ assistant_id: assistantId, subject_id: subjectId, type, message, target_student_id: targetStudentId ?? null })
+        .values({
+          assistant_id: assistantId,
+          subject_id: subjectId,
+          type,
+          category,
+          message,
+          target_student_id: targetStudentId ?? null,
+          target_type: target?.type ?? null,
+          target_id: target?.id ?? null,
+        })
         .returning({ id: notifications.id });
       return Ok({ id: row.id });
     } catch (e) {
       getAppLogger().error("[NotificationBaseRepository.createBroadcast]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
+  }
+
+  targetBelongsToSubject(targetType: NotificationTargetType, targetId: number, subjectId: number): Promise<Result<boolean>> {
+    return repoTry("NotificationBaseRepository.targetBelongsToSubject", MessageCode.INTERNAL_ERROR, async () => {
+      if (targetType === "grade") {
+        const [row] = await this.db.select({ id: scoreSheets.id }).from(scoreSheets)
+          .where(and(eq(scoreSheets.id, targetId), eq(scoreSheets.subject_id, subjectId))).limit(1);
+        return row != null;
+      }
+      if (targetType === "assignment") {
+        const [row] = await this.db.select({ id: practicalActivities.id }).from(practicalActivities)
+          .where(and(eq(practicalActivities.id, targetId), eq(practicalActivities.subject_id, subjectId))).limit(1);
+        return row != null;
+      }
+      if (targetType === "office_hour") {
+        const [row] = await this.db.select({ id: officeHoursSlots.id }).from(officeHoursSlots)
+          .where(and(eq(officeHoursSlots.id, targetId), eq(officeHoursSlots.subjectId, subjectId))).limit(1);
+        return row != null;
+      }
+      const [row] = await this.db.select({ id: examTerms.id }).from(examTerms)
+        .where(and(eq(examTerms.id, targetId), eq(examTerms.subject_id, subjectId))).limit(1);
+      return row != null;
+    });
+  }
+
+  canReceiveInApp(studentId: number, category: NotificationCategory): Promise<Result<boolean>> {
+    return repoTry("NotificationBaseRepository.canReceiveInApp", MessageCode.INTERNAL_ERROR, async () => {
+      const [preference] = await this.db.select({ enabled: notificationPreferences.enabled })
+        .from(notificationPreferences)
+        .where(and(
+          eq(notificationPreferences.recipient_id, studentId),
+          eq(notificationPreferences.recipient_role, "student"),
+          eq(notificationPreferences.category, category),
+          eq(notificationPreferences.channel, "IN_APP"),
+        )).limit(1);
+      return preference?.enabled ?? true;
+    });
+  }
+
+  canReceiveEmail(recipientId: number, role: NotificationPreferenceRole, category: NotificationCategory): Promise<Result<boolean>> {
+    return repoTry("NotificationBaseRepository.canReceiveEmail", MessageCode.INTERNAL_ERROR, async () => {
+      const [preference] = await this.db.select({ enabled: notificationPreferences.enabled })
+        .from(notificationPreferences)
+        .where(and(
+          eq(notificationPreferences.recipient_id, recipientId),
+          eq(notificationPreferences.recipient_role, role),
+          eq(notificationPreferences.category, category),
+          eq(notificationPreferences.channel, "EMAIL"),
+        )).limit(1);
+      return preference?.enabled ?? true;
+    });
+  }
+
+  countInAppRecipients(subjectId: number, category: NotificationCategory): Promise<Result<number>> {
+    return repoTry("NotificationBaseRepository.countInAppRecipients", MessageCode.INTERNAL_ERROR, async () => {
+      const [{ count }] = await this.db.select({ count: sql<number>`count(*)::int` })
+        .from(studentSubjects)
+        .leftJoin(notificationPreferences, and(
+          eq(notificationPreferences.recipient_id, studentSubjects.student_id),
+          eq(notificationPreferences.recipient_role, "student"),
+          eq(notificationPreferences.category, category),
+          eq(notificationPreferences.channel, "IN_APP"),
+        ))
+        .where(and(eq(studentSubjects.subject_id, subjectId), or(isNull(notificationPreferences.enabled), eq(notificationPreferences.enabled, true))));
+      return count;
+    });
+  }
+
+  getPreferences(recipientId: number, role: NotificationPreferenceRole): Promise<Result<NotificationPreference[]>> {
+    return repoTry("NotificationBaseRepository.getPreferences", MessageCode.INTERNAL_ERROR, async () => {
+      const rows = await this.db.select({
+        category: notificationPreferences.category,
+        channel: notificationPreferences.channel,
+        enabled: notificationPreferences.enabled,
+      }).from(notificationPreferences).where(and(
+        eq(notificationPreferences.recipient_id, recipientId),
+        eq(notificationPreferences.recipient_role, role),
+      ));
+      return rows as NotificationPreference[];
+    });
+  }
+
+  updatePreferences(recipientId: number, role: NotificationPreferenceRole, preferences: NotificationPreference[]): Promise<Result<void>> {
+    return repoTry("NotificationBaseRepository.updatePreferences", MessageCode.INTERNAL_ERROR, async () => {
+      await this.db.insert(notificationPreferences).values(preferences.map((preference) => ({
+          recipient_id: recipientId,
+          recipient_role: role,
+          category: preference.category,
+          channel: preference.channel,
+          enabled: preference.enabled,
+          updatedAt: new Date(),
+        }))).onConflictDoUpdate({
+          target: [
+            notificationPreferences.recipient_id,
+            notificationPreferences.recipient_role,
+            notificationPreferences.category,
+            notificationPreferences.channel,
+          ],
+          set: { enabled: sql`EXCLUDED.enabled`, updatedAt: sql`NOW()` },
+        });
+      return;
+    });
   }
 
   existsUnreadForStudent(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {

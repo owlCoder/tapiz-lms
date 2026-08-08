@@ -20,9 +20,10 @@ interface SlotCardProps {
   onBook?:   () => void;
   onCancel?: () => void;
   onDelete?: () => void;
+  focused?: boolean;
 }
 
-export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel, onDelete }: SlotCardProps) {
+export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel, onDelete, focused = false }: SlotCardProps) {
   const { t } = useTranslation("subjects");
   const [showBookingsModal, setShowBookingsModal] = useState(false);
   const [page, setPage] = useState(1);
@@ -65,7 +66,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   return (
     <>
-      <div className={`${LIST_ROW_CLASSNAME} min-h-48`}>
+      <div id={focused ? `notification-office-hours-${slot.id}` : undefined} className={`${LIST_ROW_CLASSNAME} min-h-48 ${focused ? "ring-2 ring-primary-300/50" : ""}`}>
         <Icon.OfficeHours aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8">

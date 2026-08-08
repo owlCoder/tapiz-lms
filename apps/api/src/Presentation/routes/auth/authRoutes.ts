@@ -16,6 +16,7 @@ import {
   getAssistantProfileContract,
   getStudentProfileContract,
   loginContract,
+  listActiveSessionsContract,
   refreshContract,
   twoFAStatusContract,
   verify2faContract,
@@ -81,7 +82,7 @@ export function createAuthRouter(
     },
 
     authLogin: async (c, { body }) => {
-      const result = await svc.login(body.email, body.password);
+      const result = await svc.login(body.email, body.password, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       // A 2FA challenge is not a sign-in yet — it carries no token, so `recordSignIn` ignores it
       // and the completed sign-in is recorded by `authVerify2fa` below.
@@ -91,7 +92,7 @@ export function createAuthRouter(
     },
 
     authVerify2fa: async (c, { body }) => {
-      const result = await svc.verify2FA(body.email, body.code);
+      const result = await svc.verify2FA(body.email, body.code, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       await recordSignIn(c, loginAnomalyService, result.value, "two_factor");
       setTokenResponseNoStore(c);
@@ -206,7 +207,7 @@ export function createAuthRouter(
 
     authRefresh: async (c, { body }) => {
       if (body.refreshToken) {
-        const result = await svc.refreshSession(body.refreshToken);
+        const result = await svc.refreshSession(body.refreshToken, clientName(c));
         if (!result.ok) return sendError(c, result.error, result.statusCode);
         setTokenResponseNoStore(c);
         return respond(c, refreshContract, 200, assertLoginResultShape(result.value));
@@ -214,10 +215,35 @@ export function createAuthRouter(
       const user = c.get("user");
       if (!user) return sendError(c, structuredError(MessageCode.REFRESH_TOKEN_REQUIRED), 401);
       if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
-      const result = await svc.refreshToken(user.sub, user.role);
+      const result = await svc.refreshToken(user.sub, user.role, user.sessionFamilyId, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       setTokenResponseNoStore(c);
       return respond(c, refreshContract, 200, assertLoginResultShape(result.value));
+    },
+
+    authListActiveSessions: async (c) => {
+      const user = c.get("user");
+      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      const result = await svc.listActiveSessions(user.sub, user.role, user.sessionFamilyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listActiveSessionsContract, 200, result.value);
+    },
+
+    authRevokeActiveSession: async (c, { params }) => {
+      const user = c.get("user");
+      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      const result = await svc.revokeSession(user.sub, user.role, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return sendSuccess(c, SuccessCode.SESSION_REVOKED);
+    },
+
+    authRevokeOtherActiveSessions: async (c) => {
+      const user = c.get("user");
+      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      if (!user.sessionFamilyId) return sendError(c, structuredError(MessageCode.INVALID_REQUEST), 400);
+      const result = await svc.revokeOtherSessions(user.sub, user.role, user.sessionFamilyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return sendSuccess(c, SuccessCode.SESSION_REVOKED);
     },
 
     authGetAdminProfile: async (c) => {
@@ -247,4 +273,12 @@ export function createAuthRouter(
   if (loginAnomalyService) r.route("/", createLoginEventRouter(loginAnomalyService));
 
   return r;
+}
+
+/** Retains only a coarse client category; raw user agents, IPs, and location are never stored. */
+function clientName(c: { req: { header(name: string): string | undefined } }): string {
+  const declared = c.req.header("x-tapiz-client");
+  if (declared === "android") return "Android app";
+  const userAgent = c.req.header("user-agent")?.toLowerCase() ?? "";
+  return /mobile|android|iphone|ipad/.test(userAgent) ? "Mobile browser" : "Web browser";
 }

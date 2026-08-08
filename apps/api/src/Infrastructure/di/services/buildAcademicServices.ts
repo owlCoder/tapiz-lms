@@ -58,6 +58,7 @@ export function buildAcademicServices(
     logger,
     r.assistantRepo,
     emailService,
+    r.notificationRepo,
   );
   const formService = new FormService(
     new FormBaseService(r.formBaseRepo, r.subjectAssistantRepo),

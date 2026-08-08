@@ -9,4 +9,9 @@ export interface SubjectFromTemplateResult {
   copiedAssistantCount: number;
   /** Materials copied from the template (0 when `copyMaterials` was false). File attachments are never copied. */
   copiedMaterialCount: number;
+  copiedSyllabusWeekCount: number;
+  copiedSheetCount: number;
+  copiedQuizCount: number;
+  copiedFormCount: number;
+  copiedPostTemplateCount: number;
 }

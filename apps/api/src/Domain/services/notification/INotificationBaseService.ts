@@ -1,11 +1,13 @@
 import { Result } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
-import { Notification } from "../../models/Notification";
+import { Notification, NotificationCategory, NotificationPreference, NotificationPreferenceRole, NotificationTarget } from "../../models/Notification";
 
 export interface SendNotificationDto {
   subjectId: number;
   message: string;
   targetStudentId?: number;
+  category?: NotificationCategory;
+  target?: NotificationTarget | null;
 }
 
 export interface INotificationBaseService {
@@ -19,4 +21,6 @@ export interface INotificationBaseService {
   getSnooze(studentId: number): Promise<Result<{ snoozedUntil: Date | null }>>;
   /** Sets or (with `null`) clears the snooze. Only the unread badge is muted. */
   setSnooze(studentId: number, until: Date | null): Promise<Result<{ snoozedUntil: Date | null }>>;
+  getPreferences(recipientId: number, role: NotificationPreferenceRole): Promise<Result<NotificationPreference[]>>;
+  updatePreferences(recipientId: number, role: NotificationPreferenceRole, preferences: NotificationPreference[]): Promise<Result<NotificationPreference[]>>;
 }

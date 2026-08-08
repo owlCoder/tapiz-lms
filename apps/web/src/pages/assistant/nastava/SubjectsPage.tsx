@@ -118,8 +118,12 @@ export default function SubjectsPage() {
                   selectedTemplateAssistantIds={form.selectedTemplateAssistantIds}
                   onApplyTemplate={form.applyTemplate}
                   onToggleTemplateAssistant={form.toggleTemplateAssistant}
-                  copyMaterials={form.copyMaterials}
-                  onCopyMaterialsChange={form.setCopyMaterials}
+                  templateCopyOptions={form.templateCopyOptions}
+                  templatePreview={form.templatePreview}
+                  templatePreviewLoading={form.templatePreviewLoading}
+                  templatePreviewError={form.templatePreviewError}
+                  onRetryTemplatePreview={form.retryTemplatePreview}
+                  onTemplateCopyOptionChange={form.setTemplateCopyOption}
                   onSubmit={form.editingSubject
                     ? () => form.handleUpdate(
                       controller.selectedSubject?.id,

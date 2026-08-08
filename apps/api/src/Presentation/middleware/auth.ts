@@ -7,6 +7,7 @@ import { tenantFromJwt, type TenantContext } from "../../Infrastructure/tenancy/
 import { JWT_SECRET } from "../../shared/config";
 import { DevHintByMessageCode, type MessageCode } from "../../shared/errorCode";
 import type { StructuredError } from "../../shared/result";
+import { isSessionFamilyAccessRevoked } from "../../Application/services/auth/token/sessionFamilyAccess";
 
 /**
  * A 401 that carries a stable, locale-agnostic `code` as its `cause` so the
@@ -30,6 +31,7 @@ const jwtPayloadShape = z.object({
   role: z.enum(["student", "assistant", "faculty_manager", "super_admin"]),
   temp: z.literal(true).optional(),
   tokenUse: z.string().optional(),
+  sessionFamilyId: z.string().uuid().optional(),
 }).refine((p) => p.temp !== true && p.tokenUse !== "refresh", { message: "non-access token not allowed" });
 
 // Extend Hono's context variable map so user + tenant are typed throughout the app
@@ -57,6 +59,9 @@ export const authenticate = createMiddleware(async (c, next) => {
     throw unauthorized("SESSION_EXPIRED");
   }
   c.set("user", payload);
+  if ((payload.role === "student" || payload.role === "assistant") && payload.sessionFamilyId && await isSessionFamilyAccessRevoked(payload.sub, payload.role, payload.sessionFamilyId)) {
+    throw unauthorized("SESSION_EXPIRED");
+  }
   c.set("tenant", tenantFromJwt(payload));
   await next();
 });

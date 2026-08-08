@@ -58,6 +58,8 @@ import type { SubjectRegenerateEnrollCode200Response } from '../model';
 // @ts-ignore
 import type { SubjectReorderRequest } from '../model';
 // @ts-ignore
+import type { SubjectTemplatePreview200Response } from '../model';
+// @ts-ignore
 import type { SubjectUpdateRequest } from '../model';
 /**
  * SubjectsApi - axios parameter creator
@@ -970,6 +972,50 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
+         * @param {number} templateSubjectId 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectTemplatePreview: async (templateSubjectId: number, academicYear: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'templateSubjectId' is not null or undefined
+            assertParamExists('subjectTemplatePreview', 'templateSubjectId', templateSubjectId)
+            // verify required parameter 'academicYear' is not null or undefined
+            assertParamExists('subjectTemplatePreview', 'academicYear', academicYear)
+            const localVarPath = `/subjects/from-template/{templateSubjectId}/preview`
+                .replace('{templateSubjectId}', encodeURIComponent(String(templateSubjectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (academicYear !== undefined) {
+                localVarQueryParameter['academicYear'] = academicYear;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {number} studentId 
          * @param {*} [options] Override http request option.
@@ -1347,6 +1393,19 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} templateSubjectId 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subjectTemplatePreview(templateSubjectId: number, academicYear: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SubjectTemplatePreview200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectTemplatePreview(templateSubjectId, academicYear, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectTemplatePreview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {number} studentId 
          * @param {*} [options] Override http request option.
@@ -1598,6 +1657,16 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @param {number} templateSubjectId 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectTemplatePreview(templateSubjectId: number, academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<SubjectTemplatePreview200Response> {
+            return localVarFp.subjectTemplatePreview(templateSubjectId, academicYear, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {number} studentId 
          * @param {*} [options] Override http request option.
@@ -1815,6 +1884,15 @@ export interface SubjectsApiInterface {
      * @throws {RequiredError}
      */
     subjectSelfUnenroll(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} templateSubjectId 
+     * @param {string} academicYear 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectTemplatePreview(templateSubjectId: number, academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<SubjectTemplatePreview200Response>;
 
     /**
      * 
@@ -2077,6 +2155,17 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectSelfUnenroll(id: number, options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectSelfUnenroll(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} templateSubjectId 
+     * @param {string} academicYear 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectTemplatePreview(templateSubjectId: number, academicYear: string, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectTemplatePreview(templateSubjectId, academicYear, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

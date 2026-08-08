@@ -6,6 +6,7 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { Session } from "../../../Domain/models/Session";
 import { db } from "../../../Infrastructure/db/index";
 import { attendances } from "../../../Infrastructure/db/schema";
+import type { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 
 export class SessionSummaryEmailService {
   constructor(
@@ -13,12 +14,20 @@ export class SessionSummaryEmailService {
     private readonly logger: ILogger,
     private readonly assistantRepo?: IAssistantRepository,
     private readonly emailService?: IEmailService,
+    private readonly notificationRepo?: INotificationBaseRepository,
   ) {}
 
   async sendSummaryEmail(assistantId: number, session: Session): Promise<void> {
     if (!this.assistantRepo || !this.emailService) return;
 
     try {
+      // Check the category/channel opt-out before any attendance work. This is both a privacy
+      // boundary and avoids a needless three-query summary for a staff member who muted email.
+      const emailAllowed = this.notificationRepo
+        ? await this.notificationRepo.canReceiveEmail(assistantId, "assistant", "GENERAL")
+        : { ok: true as const, value: true };
+      if (!emailAllowed.ok || !emailAllowed.value) return;
+
       const subjectId = session.subject.id;
       const [assistantResult, enrolledResult, presentCount] = await Promise.all([
         this.assistantRepo.findById(assistantId),

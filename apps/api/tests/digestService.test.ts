@@ -57,6 +57,7 @@ interface Fixture {
   students?: StudentDigestRecipientRow[];
   deadlines?: StudentDigestDeadlineRow[];
   grades?: StudentDigestGradeRow[];
+  emailPreferences?: { recipientId: number; category: "GENERAL" | "GRADES" | "ASSIGNMENTS" | "OFFICE_HOURS" | "EXAMS"; enabled: boolean }[];
   report?: ReportData[];
   /** Throw from the staff mail call, simulating an unreachable mail service. */
   failStaffMail?: boolean;
@@ -97,6 +98,7 @@ async function buildService(fixture: Fixture) {
       rec.gradeQueries.push({ studentIds, windowDays });
       return Ok(fixture.grades ?? []);
     },
+    findEmailPreferences: async () => Ok(fixture.emailPreferences ?? []),
   };
 
   const reportService = {
@@ -248,6 +250,21 @@ test("sendDigests: a student with only a grade (no deadline) still gets their di
   assert.equal(rec.studentCalls.length, 1);
   assert.equal(rec.studentCalls[0].batch[0].grades.length, 1);
   assert.equal(rec.studentCalls[0].batch[0].deadlines.length, 0);
+});
+
+test("sendDigests: category email opt-outs suppress only their matching digest section", async () => {
+  const { service, rec } = await buildService({
+    students: [{ id: 5, email: "s@example.test", firstName: "Ana" }],
+    deadlines: [{ studentId: 5, subjectName: "PR1", title: "Kviz 1", closesAt: new Date("2026-07-30T10:00:00Z") }],
+    grades: [{ studentId: 5, subjectName: "PR1", columnName: "Kolokvijum", points: 18, maxPoints: 20 }],
+    emailPreferences: [{ recipientId: 5, category: "GRADES", enabled: false }],
+  });
+
+  await service.sendDigests("daily");
+
+  assert.equal(rec.studentCalls.length, 1);
+  assert.equal(rec.studentCalls[0].batch[0].grades.length, 0);
+  assert.equal(rec.studentCalls[0].batch[0].deadlines.length, 1);
 });
 
 test("sendDigests: per-student rows are grouped to their own recipient, never mixed", async () => {

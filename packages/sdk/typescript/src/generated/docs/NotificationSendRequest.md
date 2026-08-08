@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **subjectId** | **number** |  | [default to undefined]
 **message** | **string** |  | [default to undefined]
 **targetStudentId** | **number** |  | [optional] [default to undefined]
+**category** | **string** |  | [default to CategoryEnum_GENERAL]
+**target** | [**NotificationSendRequestTarget**](NotificationSendRequestTarget.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +20,8 @@ const instance: NotificationSendRequest = {
     subjectId,
     message,
     targetStudentId,
+    category,
+    target,
 };
 ```
 

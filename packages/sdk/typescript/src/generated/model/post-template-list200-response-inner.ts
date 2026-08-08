@@ -17,6 +17,7 @@
 export interface PostTemplateList200ResponseInner {
     'id': number;
     'assistant_id': number;
+    'subjectId': number | null;
     'name': string;
     'title': string;
     'content': string;

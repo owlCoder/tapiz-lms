@@ -17,6 +17,7 @@ import { SessionAccessService } from "./SessionAccessService";
 import { SessionQrService } from "./SessionQrService";
 import { SessionSummaryEmailService } from "./SessionSummaryEmailService";
 import { toSessionQrPayload } from "./sessionShared";
+import type { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 
 export class SessionBaseService implements ISessionBaseService {
   private readonly accessService: SessionAccessService;
@@ -31,6 +32,7 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly logger: ILogger,
     private readonly assistantRepo?: IAssistantRepository,
     emailService?: IEmailService,
+    notificationRepo?: INotificationBaseRepository,
   ) {
     this.accessService = new SessionAccessService(
       this.sessionRepo,
@@ -44,6 +46,7 @@ export class SessionBaseService implements ISessionBaseService {
       this.logger,
       assistantRepo,
       emailService,
+      notificationRepo,
     );
   }
 

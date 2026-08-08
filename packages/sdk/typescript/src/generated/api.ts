@@ -17,6 +17,7 @@
 export * from './api/activity-log-api';
 export * from './api/admin-api';
 export * from './api/admin-user-api';
+export * from './api/agenda-api';
 export * from './api/api-key-api';
 export * from './api/assistants-api';
 export * from './api/attendance-api';

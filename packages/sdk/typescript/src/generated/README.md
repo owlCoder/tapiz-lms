@@ -96,6 +96,7 @@ Class | Method | HTTP request | Description
 *AdminUserApi* | [**adminUserUpdateStudentFaculty**](docs/AdminUserApi.md#adminuserupdatestudentfaculty) | **PATCH** /admin/students/{id}/faculty | 
 *AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** /admin/universities/{id} | 
 *AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo | 
+*AgendaApi* | [**agendaMy**](docs/AgendaApi.md#agendamy) | **GET** /agenda/my | 
 *ApiKeyApi* | [**apiKeyCreate**](docs/ApiKeyApi.md#apikeycreate) | **POST** /api-keys | 
 *ApiKeyApi* | [**apiKeyList**](docs/ApiKeyApi.md#apikeylist) | **GET** /api-keys | 
 *ApiKeyApi* | [**apiKeyRevoke**](docs/ApiKeyApi.md#apikeyrevoke) | **PATCH** /api-keys/{id}/revoke | 
@@ -129,11 +130,14 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authGetAssistantProfile**](docs/AuthApi.md#authgetassistantprofile) | **GET** /auth/assistant-profile | 
 *AuthApi* | [**authGetStudentEmailPreferences**](docs/AuthApi.md#authgetstudentemailpreferences) | **GET** /auth/student-email-preferences | 
 *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** /auth/student-profile | 
+*AuthApi* | [**authListActiveSessions**](docs/AuthApi.md#authlistactivesessions) | **GET** /auth/sessions | 
 *AuthApi* | [**authLogin**](docs/AuthApi.md#authlogin) | **POST** /auth/login | 
 *AuthApi* | [**authRefresh**](docs/AuthApi.md#authrefresh) | **POST** /auth/refresh | 
 *AuthApi* | [**authRegister**](docs/AuthApi.md#authregister) | **POST** /auth/register | 
 *AuthApi* | [**authRequestPasswordReset**](docs/AuthApi.md#authrequestpasswordreset) | **POST** /auth/request-password-reset | 
 *AuthApi* | [**authResetStudentPassword**](docs/AuthApi.md#authresetstudentpassword) | **POST** /auth/reset-student-password | 
+*AuthApi* | [**authRevokeActiveSession**](docs/AuthApi.md#authrevokeactivesession) | **DELETE** /auth/sessions/{id} | 
+*AuthApi* | [**authRevokeOtherActiveSessions**](docs/AuthApi.md#authrevokeotheractivesessions) | **POST** /auth/sessions/revoke-others | 
 *AuthApi* | [**authSignInHistory**](docs/AuthApi.md#authsigninhistory) | **GET** /auth/sign-ins | 
 *AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** /auth/toggle-2fa | 
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status | 
@@ -422,6 +426,7 @@ Class | Method | HTTP request | Description
 *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** /news | 
 *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** /news/public | 
 *NewsApi* | [**newsUpdate**](docs/NewsApi.md#newsupdate) | **PATCH** /news/{id} | 
+*NotificationsApi* | [**notificationGetPreferences**](docs/NotificationsApi.md#notificationgetpreferences) | **GET** /notifications/preferences | 
 *NotificationsApi* | [**notificationGetSnooze**](docs/NotificationsApi.md#notificationgetsnooze) | **GET** /notifications/snooze | 
 *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** /notifications | 
 *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** /notifications/read-all | 
@@ -429,6 +434,7 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
 *NotificationsApi* | [**notificationSetSnooze**](docs/NotificationsApi.md#notificationsetsnooze) | **PUT** /notifications/snooze | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
+*NotificationsApi* | [**notificationUpdatePreferences**](docs/NotificationsApi.md#notificationupdatepreferences) | **PUT** /notifications/preferences | 
 *OauthApi* | [**oauthAuthorize**](docs/OauthApi.md#oauthauthorize) | **POST** /oauth/authorize | 
 *OauthApi* | [**oauthConnectionList**](docs/OauthApi.md#oauthconnectionlist) | **GET** /oauth/connections | 
 *OauthApi* | [**oauthConnectionRevoke**](docs/OauthApi.md#oauthconnectionrevoke) | **DELETE** /oauth/connections/{id} | 
@@ -557,6 +563,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectReorder**](docs/SubjectsApi.md#subjectreorder) | **PATCH** /subjects/reorder | 
 *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | 
 *SubjectsApi* | [**subjectSelfUnenroll**](docs/SubjectsApi.md#subjectselfunenroll) | **DELETE** /subjects/{id}/self-enroll | 
+*SubjectsApi* | [**subjectTemplatePreview**](docs/SubjectsApi.md#subjecttemplatepreview) | **GET** /subjects/from-template/{templateSubjectId}/preview | 
 *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** /subjects/{id}/enroll/{studentId} | 
 *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** /subjects/{id} | 
 *SyllabusApi* | [**syllabusCreate**](docs/SyllabusApi.md#syllabuscreate) | **POST** /syllabus/subjects/{subjectId} | 
@@ -640,6 +647,9 @@ Class | Method | HTTP request | Description
  - [AdminUserUpdateStudentFacultyRequest](docs/AdminUserUpdateStudentFacultyRequest.md)
  - [AdminUserUpdateUniversityRequest](docs/AdminUserUpdateUniversityRequest.md)
  - [AdminUserUploadFacultyLogoRequest](docs/AdminUserUploadFacultyLogoRequest.md)
+ - [AgendaMy200Response](docs/AgendaMy200Response.md)
+ - [AgendaMy200ResponseItemsInner](docs/AgendaMy200ResponseItemsInner.md)
+ - [AgendaMy200ResponseItemsInnerTarget](docs/AgendaMy200ResponseItemsInnerTarget.md)
  - [ApiKeyCreate201Response](docs/ApiKeyCreate201Response.md)
  - [ApiKeyCreateRequest](docs/ApiKeyCreateRequest.md)
  - [ApiKeyList200ResponseInner](docs/ApiKeyList200ResponseInner.md)
@@ -683,6 +693,7 @@ Class | Method | HTTP request | Description
  - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
  - [AuthGetStudentEmailPreferences200Response](docs/AuthGetStudentEmailPreferences200Response.md)
  - [AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
+ - [AuthListActiveSessions200ResponseInner](docs/AuthListActiveSessions200ResponseInner.md)
  - [AuthLogin200Response](docs/AuthLogin200Response.md)
  - [AuthLogin200ResponseOneOf](docs/AuthLogin200ResponseOneOf.md)
  - [AuthLogin200ResponseOneOf1](docs/AuthLogin200ResponseOneOf1.md)
@@ -980,14 +991,19 @@ Class | Method | HTTP request | Description
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [NewsUpdateRequest](docs/NewsUpdateRequest.md)
+ - [NotificationGetPreferences200Response](docs/NotificationGetPreferences200Response.md)
+ - [NotificationGetPreferences200ResponsePreferencesInner](docs/NotificationGetPreferences200ResponsePreferencesInner.md)
  - [NotificationGetSnooze200Response](docs/NotificationGetSnooze200Response.md)
  - [NotificationList200Response](docs/NotificationList200Response.md)
  - [NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
  - [NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
+ - [NotificationList200ResponseDataInnerTarget](docs/NotificationList200ResponseDataInnerTarget.md)
  - [NotificationSend200Response](docs/NotificationSend200Response.md)
  - [NotificationSendRequest](docs/NotificationSendRequest.md)
+ - [NotificationSendRequestTarget](docs/NotificationSendRequestTarget.md)
  - [NotificationSetSnoozeRequest](docs/NotificationSetSnoozeRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
+ - [NotificationUpdatePreferencesRequest](docs/NotificationUpdatePreferencesRequest.md)
  - [OauthAuthorize200Response](docs/OauthAuthorize200Response.md)
  - [OauthAuthorize400Response](docs/OauthAuthorize400Response.md)
  - [OauthAuthorizeRequest](docs/OauthAuthorizeRequest.md)
@@ -1121,6 +1137,7 @@ Class | Method | HTTP request | Description
  - [SubjectGetStudentsPaged200Response](docs/SubjectGetStudentsPaged200Response.md)
  - [SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [SubjectReorderRequest](docs/SubjectReorderRequest.md)
+ - [SubjectTemplatePreview200Response](docs/SubjectTemplatePreview200Response.md)
  - [SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [SyllabusCreateRequest](docs/SyllabusCreateRequest.md)
  - [SyllabusList200ResponseInner](docs/SyllabusList200ResponseInner.md)

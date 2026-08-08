@@ -15,6 +15,9 @@ import type { IAdminAuthService } from "./AdminAuthService";
 import { RefreshTokenService } from "./token/RefreshTokenService";
 import { ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import type { ActiveSessionDto } from "../../../Domain/dto/auth/ActiveSessionDto";
+import jwt from "jsonwebtoken";
+import { JWT_EXPIRY, JWT_SECRET } from "../../../shared/config";
 
 export class AuthService implements IAuthService {
   constructor(
@@ -27,14 +30,14 @@ export class AuthService implements IAuthService {
   ) {}
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
-  async login(email: string, password: string): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.login(email, password));
+  async login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.login(email, password), { clientName });
   }
-  async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.verify2FA(email, code));
+  async verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.verify2FA(email, code), { clientName });
   }
-  async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.refreshToken(userId, role));
+  async refreshToken(userId: number, role: "assistant" | "student", sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.refreshToken(userId, role), { familyId: sessionFamilyId, clientName });
   }
 
   /**
@@ -45,7 +48,7 @@ export class AuthService implements IAuthService {
    * side effect inside `consume`, which revokes the whole family so the copy the attacker holds
    * stops working too.
    */
-  async refreshSession(refreshToken: string): Promise<Result<LoginResult>> {
+  async refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>> {
     const verified = await this.refreshTokenService.consume(refreshToken);
     if (!verified.ok) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
     // The replacement is issued under the successor id `consume` already reserved, so the spent
@@ -53,30 +56,40 @@ export class AuthService implements IAuthService {
     // followed from any link.
     return this.withRefreshToken(
       await this.loginService.refreshToken(verified.identity.userId, verified.identity.role),
-      verified.successorJti,
+      { jti: verified.successorJti, familyId: verified.familyId, familyCreatedAt: verified.familyCreatedAt, clientName: verified.clientName ?? clientName },
     );
   }
 
   private async withRefreshToken(
     result: Result<LoginResult>,
-    successorJti?: string,
+    issueOptions: { jti?: string; familyId?: string; familyCreatedAt?: Date; clientName?: string | null } = {},
   ): Promise<Result<LoginResult>> {
     if (!result.ok || !result.value.token) return result;
     const role = result.value.role;
     if (role !== "assistant" && role !== "student") return result;
+    const issued = await this.refreshTokenService.issueForAccessToken(result.value.token, role, issueOptions);
     return {
       ok: true,
       value: {
         ...result.value,
-        refreshToken: await this.refreshTokenService.issueForAccessToken(
-          result.value.token,
-          role,
-          // Absent on login and on the access-token path: those start a chain rather than
-          // continuing one, so they mint a fresh id.
-          successorJti,
-        ),
+        token: addSessionFamilyClaim(result.value.token, issued.familyId),
+        refreshToken: issued.token,
       },
     };
+  }
+
+  async listActiveSessions(userId: number, role: "assistant" | "student", currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>> {
+    return { ok: true, value: await this.refreshTokenService.listActiveSessions({ userId, role }, currentFamilyId) };
+  }
+
+  async revokeSession(userId: number, role: "assistant" | "student", familyId: string): Promise<Result<void>> {
+    const revoked = await this.refreshTokenService.revokeSession({ userId, role }, familyId);
+    return revoked ? { ok: true, value: undefined } : ErrCode(MessageCode.INVALID_REQUEST);
+  }
+
+  async revokeOtherSessions(userId: number, role: "assistant" | "student", currentFamilyId: string): Promise<Result<void>> {
+    await this.refreshTokenService.revokeOtherSessions({ userId, role }, currentFamilyId);
+    return { ok: true, value: undefined };
   }
 
   toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>> {
@@ -140,4 +153,15 @@ export class AuthService implements IAuthService {
   confirmAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager", totpCode: string): Promise<Result<AdminTotpConfirmResult>> {
     return this.adminAuthService.confirmAdminTotpSetup(userId, role, totpCode);
   }
+}
+
+function addSessionFamilyClaim(accessToken: string, familyId: string): string {
+  const decoded = jwt.decode(accessToken);
+  if (!decoded || typeof decoded === "string") throw new Error("Unable to create a session-bound access token");
+  const { iat: _iat, exp: _exp, nbf: _nbf, ...payload } = decoded;
+  return jwt.sign(
+    { ...payload, sessionFamilyId: familyId },
+    JWT_SECRET,
+    { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] },
+  );
 }

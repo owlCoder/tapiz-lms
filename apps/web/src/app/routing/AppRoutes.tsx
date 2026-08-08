@@ -84,6 +84,7 @@ import {
   SessionsPage,
   StatusPage,
   StudentCalendarPage,
+  StudentAgendaPage,
   StudentDashboard,
   StudentTrendPage,
   StudentsPage,
@@ -162,6 +163,7 @@ export function AppRoutes() {
         <Route path="transcript" element={<TranscriptPage />} />
         <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="calendar" element={<StudentCalendarPage />} />
+        <Route path="agenda" element={<StudentAgendaPage />} />
         <Route path="mail" element={<MailPage />} />
       </Route>
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />

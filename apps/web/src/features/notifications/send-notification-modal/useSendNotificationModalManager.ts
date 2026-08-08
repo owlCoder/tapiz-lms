@@ -2,12 +2,20 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useMySubjects, useSubjectStudents } from "../../subjects/hooks/useSubjectQueries";
 import { notificationService } from "@tapizlabs/sdk/notifications";
+import type { NotificationCategory, NotificationTargetType } from "@tapizlabs/sdk/contracts";
 import type { RecipientMode, SendNotificationModalManager, SendNotificationModalProps } from "./types";
 
 interface UseSendNotificationModalManagerArgs {
   initialSubjectId?: SendNotificationModalProps["subjectId"];
   initialSubjectName?: SendNotificationModalProps["subjectName"];
 }
+
+const targetTypeForCategory: Partial<Record<NotificationCategory, NotificationTargetType>> = {
+  GRADES: "grade",
+  ASSIGNMENTS: "assignment",
+  OFFICE_HOURS: "office_hour",
+  EXAMS: "exam",
+};
 
 export function useSendNotificationModalManager({
   initialSubjectId,
@@ -18,6 +26,8 @@ export function useSendNotificationModalManager({
 
   const [subjectId, setSubjectId] = useState<number | null>(initialSubjectId ?? null);
   const [message, setMessage] = useState("");
+  const [category, setCategory] = useState<NotificationCategory>("GENERAL");
+  const [targetId, setTargetId] = useState("");
   const [mode, setModeState] = useState<RecipientMode>("all");
   const [selectedStudentId, setSelectedStudentIdState] = useState<number | null>(null);
   const [search, setSearchState] = useState("");
@@ -44,6 +54,12 @@ export function useSendNotificationModalManager({
         subjectId!,
         message,
         mode === "single" && selectedStudentId ? selectedStudentId : undefined,
+        {
+          category,
+          target: targetTypeForCategory[category] && Number(targetId) > 0
+            ? { type: targetTypeForCategory[category], id: Number(targetId) }
+            : null,
+        },
       ),
     onSuccess: (response) => setSent(response.data.sent),
   });
@@ -52,6 +68,7 @@ export function useSendNotificationModalManager({
     subjectId !== null &&
     message.trim().length > 0 &&
     message.length <= 500 &&
+    (category === "GENERAL" || (Number.isInteger(Number(targetId)) && Number(targetId) > 0)) &&
     (mode === "all" || (mode === "single" && selectedStudentId !== null));
 
   return {
@@ -59,6 +76,8 @@ export function useSendNotificationModalManager({
     subjectId,
     mode,
     message,
+    category,
+    targetId,
     search,
     selectedStudentId,
     sent,
@@ -81,8 +100,12 @@ export function useSendNotificationModalManager({
     },
     setSearch: setSearchState,
     setMessage,
+    setCategory: (value) => {
+      setCategory(value);
+      setTargetId("");
+    },
+    setTargetId,
     setSelectedStudentId: setSelectedStudentIdState,
     send: () => sendMutation.mutate(),
   };
 }
-

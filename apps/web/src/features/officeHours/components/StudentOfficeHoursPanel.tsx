@@ -8,9 +8,10 @@ import * as Icon from "@tapizlabs/ui";
 
 interface StudentOfficeHoursPanelProps {
   subjectId: number;
+  initialSlotId?: number;
 }
 
-export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelProps) {
+export function StudentOfficeHoursPanel({ subjectId, initialSlotId }: StudentOfficeHoursPanelProps) {
   const { t } = useTranslation("subjects");
   const { data: slots = [],  isLoading } = useSubjectSlots(subjectId);
   const { data: myBookings = []        } = useMyBookings();
@@ -46,6 +47,7 @@ export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelPr
             index={index + 1}
             role="student"
             isBooked={bookedSlotIds.has(slot.id)}
+            focused={slot.id === initialSlotId}
             onBook={() => book({ slotId: slot.id })}
             onCancel={() => cancel(slot.id)}
           />

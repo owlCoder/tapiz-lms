@@ -1,10 +1,11 @@
 import { and, asc, eq, gt, gte, inArray, isNull, lte, notExists, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  assistants, quizAttempts, quizzes, scoreCells, scoreColumns, scoreRows, scoreSheets, students, studentSubjects, subjects
+  assistants, notificationPreferences, quizAttempts, quizzes, scoreCells, scoreColumns, scoreRows, scoreSheets, students, studentSubjects, subjects
 } from "../../db/schema";
 import type {
   DigestRecipientRow,
+  DigestEmailPreferenceRow,
   IDigestRepository,
   StudentDigestDeadlineRow,
   StudentDigestGradeRow,
@@ -34,6 +35,11 @@ export class DigestRepository implements IDigestRepository {
           and(
             eq(assistants.isActive, true),
             eq(assistants.digestCadence, cadence),
+            sql`NOT EXISTS (
+              SELECT 1 FROM notification_preferences np
+              WHERE np.recipient_id = ${assistants.id} AND np.recipient_role = 'assistant'
+                AND np.category = 'GENERAL' AND np.channel = 'EMAIL' AND np.enabled = FALSE
+            )`,
             // Keyset cursor: page forward through the audience instead of re-serving page one.
             afterId === undefined ? undefined : gt(assistants.id, afterId),
           ),
@@ -64,6 +70,11 @@ export class DigestRepository implements IDigestRepository {
             // Unapproved students have no enrolments worth summarising yet.
             eq(students.isApproved, true),
             eq(students.digestCadence, cadence),
+            sql`NOT EXISTS (
+              SELECT 1 FROM notification_preferences np
+              WHERE np.recipient_id = ${students.id} AND np.recipient_role = 'student'
+                AND np.category = 'GENERAL' AND np.channel = 'EMAIL' AND np.enabled = FALSE
+            )`,
             // Keyset cursor — see findStaffRecipients.
             afterId === undefined ? undefined : gt(students.id, afterId),
           ),
@@ -74,6 +85,31 @@ export class DigestRepository implements IDigestRepository {
     } catch (err) {
       getAppLogger().error("[DigestRepository.findStudentRecipients]", err);
       getAppLogger().error("[DigestRepository.findStudentRecipients]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
+    }
+  }
+
+  async findEmailPreferences(
+    recipientRole: "student" | "assistant",
+    recipientIds: number[],
+  ): Promise<Result<DigestEmailPreferenceRow[]>> {
+    if (recipientIds.length === 0) return Ok([]);
+    try {
+      const rows = await this.db
+        .select({
+          recipientId: notificationPreferences.recipient_id,
+          category: notificationPreferences.category,
+          enabled: notificationPreferences.enabled,
+        })
+        .from(notificationPreferences)
+        .where(and(
+          eq(notificationPreferences.recipient_role, recipientRole),
+          eq(notificationPreferences.channel, "EMAIL"),
+          inArray(notificationPreferences.recipient_id, recipientIds),
+        ));
+      return Ok(rows as DigestEmailPreferenceRow[]);
+    } catch (err) {
+      getAppLogger().error("[DigestRepository.findEmailPreferences]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }

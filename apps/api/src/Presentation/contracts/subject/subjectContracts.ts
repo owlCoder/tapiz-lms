@@ -6,11 +6,12 @@ import {
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema, enrollByCodeSchema,
   subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
   subjectAssistantParamSchema, availableStudentsQuerySchema, enrolledStudentsQuerySchema,
+  subjectTemplatePreviewParamSchema, subjectTemplatePreviewQuerySchema,
 } from "../../schemas/subjectSchemas";
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
   availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
-  subjectStorageUsageSchema, subjectFromTemplateResultSchema, subjectEnrollCodeSchema,
+  subjectStorageUsageSchema, subjectFromTemplateResultSchema, subjectEnrollCodeSchema, subjectTemplatePreviewSchema,
 } from "./subjectResponses";
 
 export const subjectGetAllContract = defineContract({
@@ -180,6 +181,20 @@ export const subjectCreateFromTemplateContract = defineContract({
   responses: withErrors({
     201: { json: subjectFromTemplateResultSchema },
   }, [400, 401, 403, 404, 409, 500]),
+});
+
+export const subjectTemplatePreviewContract = defineContract({
+  operationId: "subjectTemplatePreview",
+  tags: ["subjects"],
+  method: "get",
+  path: "/from-template/:templateSubjectId/preview",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: subjectTemplatePreviewParamSchema, query: subjectTemplatePreviewQuerySchema },
+  responses: withErrors({
+    200: { json: subjectTemplatePreviewSchema },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectReorderContract = defineContract({
@@ -381,6 +396,7 @@ export const subjectContractManifest = defineContractRouter({
     subjectRegenerateEnrollCodeContract,
     subjectCreateContract,
     subjectCreateFromTemplateContract,
+    subjectTemplatePreviewContract,
     subjectReorderContract,
     subjectActivateContract,
     subjectUpdateContract,

@@ -1,5 +1,8 @@
 // API calls for notification listing and unread count.
 import { notificationsApi } from "../../client/generatedApi";
+import type {
+  NotificationPreference, SendNotificationPayload,
+} from "../../contracts";
 
 /**
  * Delegates to the generated `NotificationsApi` client (`client/generatedApi.ts`), wired onto
@@ -13,8 +16,16 @@ export const notificationService = {
   getUnreadCount: () => notificationsApi.notificationUnreadCount(),
   markAllRead: () => notificationsApi.notificationMarkAllRead(),
   markOneRead: (id: number) => notificationsApi.notificationMarkOneRead(id),
-  send: (subjectId: number, message: string, targetStudentId?: number) =>
-    notificationsApi.notificationSend({ subjectId, message, targetStudentId }),
+  send: (subjectId: number, message: string, targetStudentId?: number, options?: Omit<SendNotificationPayload, "subjectId" | "message" | "targetStudentId">) =>
+    notificationsApi.notificationSend({
+      subjectId,
+      message,
+      targetStudentId,
+      // The generated contract requires category. Older callers omit it, so retain the legacy
+      // GENERAL behavior rather than making every pre-existing call-site opt in explicitly.
+      category: options?.category ?? "GENERAL",
+      target: options?.target,
+    }),
 
   /** Current snooze (#86); `snoozedUntil` is null once the deadline has passed. */
   getSnooze: () => notificationsApi.notificationGetSnooze(),
@@ -24,4 +35,8 @@ export const notificationService = {
    */
   setSnooze: (snoozedUntil: string | null) =>
     notificationsApi.notificationSetSnooze({ snoozedUntil }),
+
+  getPreferences: () => notificationsApi.notificationGetPreferences(),
+  updatePreferences: (preferences: NotificationPreference[]) =>
+    notificationsApi.notificationUpdatePreferences({ preferences }),
 };

@@ -1,6 +1,8 @@
 {
   "bell": {
     "title": "Notifications",
+    "unreadCount_one": "{{count}} unread notification",
+    "unreadCount_other": "{{count}} unread notifications",
     "new": "new",
     "markAll": "Mark all",
     "empty": "No new notifications",

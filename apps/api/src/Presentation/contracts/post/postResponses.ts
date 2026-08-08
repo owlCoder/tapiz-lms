@@ -121,6 +121,7 @@ export const postAttachmentDeleteResultSchema = z.object({
 export const postTemplateSchema = z.object({
   id: z.number().int(),
   assistant_id: z.number().int(),
+  subjectId: z.number().int().nullable(),
   name: z.string(),
   title: z.string(),
   content: z.string(),

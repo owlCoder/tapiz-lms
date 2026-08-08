@@ -3,7 +3,7 @@ import { Button, History, Key, Link2, Lock, QrCode, Shield } from "@tapizlabs/ui
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useAuth } from "../../auth";
 import type { FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
+import { ActiveSessionsSection } from "./ActiveSessionsSection";
 import { useAdminProfile, useFacultyManagerProfile } from "../hooks/useProfileQueries";
 import { ConnectedAppsSection } from "./ConnectedAppsSection";
 import { PasskeysSection } from "./PasskeysSection";
@@ -40,13 +40,6 @@ export function SecuritySection() {
     : isFacultyManager
       ? (fmProfileData as FacultyManagerProfile | undefined)
       : undefined;
-  const roleLabel = isSuperAdmin
-    ? t("roles.superAdmin")
-    : isFacultyManager
-      ? t("roles.facultyManager")
-      : isAssistant
-        ? t("roles.assistant")
-        : t("roles.student");
 
   const toggle = (item: Exclude<SecurityItem, null>) =>
     setExpanded((current) => current === item ? null : item);
@@ -113,7 +106,7 @@ export function SecuritySection() {
             open={expanded === "sessions"}
             onToggle={() => toggle("sessions")}
           >
-            <SessionsSubSection roleLabel={roleLabel} />
+            <ActiveSessionsSection />
           </SettingsDisclosure>
           <SettingsDisclosure
             id="security-sign-ins"

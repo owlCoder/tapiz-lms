@@ -1,9 +1,11 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useNavigate } from "react-router-dom";
 import { Bell, CheckCircle, X } from "@tapizlabs/ui";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { dateLocale, timeAgo } from "../../../../utils/date";
+import { notificationTargetPath } from "../../../../models/notifications/notificationTarget";
 
 /** Offered snooze durations, in hours. 8h covers a lecture day, 24h a full exam day. */
 const SNOOZE_PRESET_HOURS = [1, 8, 24];
@@ -13,6 +15,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
   const { notifications, unreadCount, snoozedUntil, setSnooze, markAllRead, markOneRead } = useNotifications();
   const locale = dateLocale();
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [btnRect, setBtnRect] = useState<DOMRect | null>(null);
@@ -29,13 +32,6 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
-
-  const dotColor = (type: string, read: boolean) => {
-    if (read) return "var(--color-border-hi)";
-    if (type === "THRESHOLD_EXCEEDED") return "var(--color-warn)";
-    if (type === "INFO") return "var(--color-primary-300)";
-    return "var(--color-warn)";
-  };
 
   const panelStyle = (() => {
     if (!btnRect) return {};
@@ -56,33 +52,28 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     }
   })();
 
+  const openTarget = (notification: typeof notifications[number]) => {
+    const path = notificationTargetPath(notification);
+    if (!path) return;
+    navigate(path);
+    setOpen(false);
+  };
+
   return (
     <>
       <button
         ref={btnRef}
         onClick={() => setOpen(v => !v)}
         title={t("bell.title")}
+        aria-label={unreadCount > 0 ? t("bell.unreadCount", { count: unreadCount }) : t("bell.title")}
         className={`relative flex items-center justify-center transition-colors ${className}`}
         style={{ color: open ? "var(--color-primary-300)" : "var(--color-txt-3)" }}
       >
         <Bell size={18} />
         {unreadCount > 0 && (
           <span
-            className="absolute font-bold flex items-center justify-center leading-none"
-            style={{
-              top: -5,
-              right: -6,
-              minWidth: 14,
-              height: 14,
-              // rem, not px: a px literal ignores the accessibility font-scale setting, which
-              // works by changing the root font size. The badge box stays fixed because it is
-              // pinned to the bell icon, but the count inside it scales with everything else.
-              fontSize: "0.5625rem",
-              paddingInline: 3,
-              borderRadius: 99,
-              background: "var(--color-warn)",
-              color: "black",
-            }}
+            aria-hidden="true"
+            className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary-300 px-1 text-3xs font-bold leading-none text-white shadow-sm"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
@@ -92,7 +83,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
       {open && btnRect && createPortal(
         <div
           ref={panelRef}
-          className="fixed z-300 flex flex-col overflow-hidden rounded-lg border border-border-hi bg-ink-200 shadow-[0_16px_48px_-8px_rgba(0,0,0,0.45)]"
+          className="fixed z-300 flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-000 shadow-[0_20px_56px_-16px_rgba(0,0,0,0.45)]"
           style={{
             ...panelStyle,
             maxHeight: "min(400px, 60vh)",
@@ -100,31 +91,33 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           }}
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-txt-1">
-                {t("bell.title")}
+          <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-4 py-3.5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300">
+                <Bell size={17} />
               </span>
-              {unreadCount > 0 && (
-                <span className="rounded-full bg-warn/12 border border-warn/30 px-1.5 py-0.5 text-2xs font-bold text-warn">
-                  {unreadCount} {t("bell.new")}
-                </span>
-              )}
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-txt-1">{t("bell.title")}</p>
+                {unreadCount > 0 && <p className="mt-0.5 text-2xs text-txt-4">{unreadCount} {t("bell.new")}</p>}
+              </div>
             </div>
             <div className="flex items-center gap-2">
               {unreadCount > 0 && (
                 <button
+                  type="button"
                   onClick={() => markAllRead()}
-                  className="text-2xs font-medium text-primary-300 transition-colors"
+                  className="rounded-lg px-2.5 py-1.5 text-2xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/8"
                 >
                   {t("bell.markAll")}
                 </button>
               )}
               <button
+                type="button"
                 onClick={() => setOpen(false)}
-                className="flex h-6 w-6 items-center justify-center text-txt-4 transition-colors"
+                aria-label={t("modal.close")}
+                className="grid size-8 place-items-center rounded-lg text-txt-4 transition-colors hover:bg-ink-100 hover:text-txt-1"
               >
-                <X size={13} />
+                <X size={15} />
               </button>
             </div>
           </div>
@@ -132,27 +125,36 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           {/* List */}
           <div className="flex-1 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="flex flex-col items-center gap-2 py-10">
-                <CheckCircle size={28} className="text-txt-4 opacity-40" />
+              <div className="flex flex-col items-center gap-3 px-4 py-12">
+                <span className="grid size-11 place-items-center rounded-2xl bg-good/10 text-good">
+                  <CheckCircle size={24} />
+                </span>
                 <p className="text-xs text-txt-4">
                   {t("bell.empty")}
                 </p>
               </div>
             ) : (
               notifications.map(n => (
-                <div
+                <button
+                  type="button"
                   key={n.id}
-                  onClick={() => !n.isRead && markOneRead(n.id)}
-                  className={`flex cursor-pointer items-start gap-3 border-b border-border px-4 py-3 transition-colors ${
+                  onClick={() => {
+                    if (!n.isRead) void markOneRead(n.id);
+                    openTarget(n);
+                  }}
+                  className={`group flex w-full items-start gap-3 border-b border-border/60 px-4 py-3.5 text-left transition-colors hover:bg-ink-100/65 ${
                     !n.isRead ? "bg-primary-300/3" : ""
                   }`}
                 >
                   <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ background: dotColor(n.type, n.isRead) }}
-                  />
+                    className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${
+                      n.isRead ? "bg-ink-100 text-txt-4" : "bg-primary-300/10 text-primary-300"
+                    }`}
+                  >
+                    <Bell size={15} />
+                  </span>
                   <div className="min-w-0 flex-1">
-                    <p className={`text-xs leading-snug ${n.isRead ? "text-txt-4" : "text-txt-1"}`}>
+                    <p className={`text-xs-plus leading-snug ${n.isRead ? "text-txt-3" : "font-medium text-txt-1"}`}>
                       {n.message}
                     </p>
                     {n.subject && (
@@ -164,21 +166,22 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                       {timeAgo(n.createdAt)}
                     </p>
                   </div>
-                </div>
+                </button>
               ))
             )}
           </div>
 
           {/* Snooze: mutes the badge only — notifications keep arriving and stay in this list. */}
-          <div className="shrink-0 border-t border-border px-4 py-2.5">
+          <div className="shrink-0 border-t border-border/60 bg-ink-100/35 px-4 py-3">
             {snoozedUntil ? (
               <div className="flex items-center justify-between gap-2">
                 <span className="min-w-0 truncate text-2xs text-txt-4">
                   {t("bell.snoozedUntil", { date: new Date(snoozedUntil).toLocaleString(locale) })}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setSnooze(null)}
-                  className="shrink-0 text-2xs font-medium text-primary-300 transition-colors"
+                  className="shrink-0 rounded-lg px-2 py-1 text-2xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/8"
                 >
                   {t("bell.snoozeOff")}
                 </button>
@@ -189,9 +192,10 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 <div className="flex shrink-0 items-center gap-2">
                   {SNOOZE_PRESET_HOURS.map((hours) => (
                     <button
+                      type="button"
                       key={hours}
                       onClick={() => setSnooze(hours)}
-                      className="text-2xs font-medium text-primary-300 transition-colors"
+                      className="rounded-lg border border-border/70 bg-ink-000 px-2 py-1 text-2xs font-semibold text-txt-3 transition-colors hover:border-primary-300/50 hover:text-primary-300"
                     >
                       {t("bell.snoozeHours", { count: hours })}
                     </button>

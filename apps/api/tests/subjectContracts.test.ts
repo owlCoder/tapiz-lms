@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { ISubjectService } from "../src/Domain/services/subject/ISubjectService";
+import type { ISubjectTemplateService } from "../src/Domain/services/subject/ISubjectTemplateService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -10,12 +11,12 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-async function buildApp(subjectService: Partial<ISubjectService>) {
+async function buildApp(subjectService: Partial<ISubjectService>, subjectTemplateService: Partial<ISubjectTemplateService> = {}) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createSubjectRouter } = await import("../src/Presentation/routes/subject/subjectRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.route("/subjects", createSubjectRouter(subjectService as ISubjectService));
+  app.route("/subjects", createSubjectRouter(subjectService as ISubjectService, subjectTemplateService as ISubjectTemplateService));
   return app;
 }
 
@@ -902,10 +903,44 @@ test("subjectRemoveAssistant: a service error (CANNOT_REMOVE_SELF_AS_OWNER) surf
 
 // ── manifest ──────────────────────────────────────────────────────────────────
 
-test("subjectContractManifest: has exactly 25 routes", async () => {
+test("subjectTemplatePreview: an assistant receives a schema-valid, source-authorized preview", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({}, {
+    preview: async (...args) => {
+      received = args;
+      return { ok: true, value: {
+        syllabusWeeks: 12, scoreSheets: 1, scoreColumns: 8, quizzes: 2, forms: 1,
+        materials: 4, postTemplates: 3, assistants: 1, deadlineShiftDays: 365,
+      } };
+    },
+  });
+  const res = await app.request("/subjects/from-template/8/preview?academicYear=2026/2027", {
+    headers: { authorization: `Bearer ${assistantToken(42)}` },
+  });
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, [42, 8, "2026/2027"]);
+  assert.equal((await res.json() as { quizzes: number }).quizzes, 2);
+});
+
+test("subjectTemplatePreview: student and malformed academic year are rejected before the service", async () => {
+  let called = false;
+  const service: Partial<ISubjectTemplateService> = { preview: async () => { called = true; return { ok: true, value: {} as never }; } };
+  const app = await buildApp({}, service);
+  const student = await app.request("/subjects/from-template/8/preview?academicYear=2026/2027", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+  const malformed = await app.request("/subjects/from-template/8/preview?academicYear=2026/2028", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(student.status, 403);
+  assert.equal(malformed.status, 400);
+  assert.equal(called, false);
+});
+
+test("subjectContractManifest: has exactly 26 routes", async () => {
   const { subjectContractManifest } = await import("../src/Presentation/contracts/subject/subjectContracts");
 
-  assert.equal(subjectContractManifest.routes.length, 25);
+  assert.equal(subjectContractManifest.routes.length, 26);
 });
 
 test("subjectContractManifest: Android-consumed routes (verified against apps/android Retrofit interfaces) include the android clientTarget", async () => {
@@ -928,7 +963,7 @@ test("subjectContractManifest: routes with no Android consumer stay typescript-o
 
   const typescriptOnlyIds = [
     "subjectGetAll", "subjectSelfUnenroll", "subjectCreate", "subjectReorder",
-    "subjectGetAssistants", "subjectAddAssistant", "subjectRemoveAssistant",
+    "subjectGetAssistants", "subjectAddAssistant", "subjectRemoveAssistant", "subjectTemplatePreview",
   ];
   for (const id of typescriptOnlyIds) {
     const route = subjectContractManifest.routes.find((r) => r.operationId === id);

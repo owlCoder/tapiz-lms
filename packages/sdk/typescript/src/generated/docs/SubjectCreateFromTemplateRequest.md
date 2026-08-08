@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  | [default to undefined]
 **code** | **string** |  | [default to undefined]
-**academicYear** | **string** |  | [optional] [default to undefined]
+**academicYear** | **string** |  | [default to undefined]
 **absenceThreshold** | **number** |  | [optional] [default to undefined]
 **sessionTypeLimits** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
 **weeklyHours** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
@@ -19,6 +19,12 @@ Name | Type | Description | Notes
 **templateSubjectId** | **number** |  | [default to undefined]
 **copyAssistantIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **copyMaterials** | **boolean** |  | [default to false]
+**copySyllabus** | **boolean** |  | [optional] [default to undefined]
+**copyScoreSheet** | **boolean** |  | [optional] [default to undefined]
+**copyQuizzes** | **boolean** |  | [optional] [default to undefined]
+**copyForms** | **boolean** |  | [optional] [default to undefined]
+**copyPostTemplates** | **boolean** |  | [optional] [default to undefined]
+**shiftDeadlines** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +46,12 @@ const instance: SubjectCreateFromTemplateRequest = {
     templateSubjectId,
     copyAssistantIds,
     copyMaterials,
+    copySyllabus,
+    copyScoreSheet,
+    copyQuizzes,
+    copyForms,
+    copyPostTemplates,
+    shiftDeadlines,
 };
 ```
 

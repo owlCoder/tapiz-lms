@@ -52,9 +52,11 @@ const sampleNotification = {
   },
   assistantId: 7,
   type: "INFO" as const,
+  category: "GENERAL" as const,
   message: "Welcome to the course",
   isRead: false,
   targetStudentId: null,
+  target: null,
   createdAt: "2026-01-01T00:00:00.000Z",
 };
 
@@ -128,6 +130,69 @@ test("notificationList: an invalid response shape (bad `type` enum) is rejected,
   });
 
   assert.equal(res.status, 500);
+});
+
+test("notificationSend: structured targets accept only the allow-listed entity shape", async () => {
+  let received: unknown;
+  const app = await buildApp({ send: async (_assistantId, dto) => {
+    received = dto;
+    return { ok: true, value: { sent: 1 } };
+  } });
+
+  const res = await app.request("/notifications/send", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      subjectId: 5,
+      message: "Your grade is ready",
+      category: "GRADES",
+      target: { type: "grade", id: 9 },
+    }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual((received as { target?: unknown }).target, { type: "grade", id: 9 });
+});
+
+test("notificationSend: arbitrary target URLs are rejected at the contract boundary", async () => {
+  const app = await buildApp({ send: async () => ({ ok: true, value: { sent: 1 } }) });
+
+  const res = await app.request("/notifications/send", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 5, message: "Open this", target: { url: "https://example.test" } }),
+  });
+
+  assert.equal(res.status, 400);
+});
+
+test("notificationGetPreferences: preferences are available only to the current student or assistant", async () => {
+  const preferences = [{ category: "GRADES" as const, channel: "IN_APP" as const, enabled: false }];
+  const app = await buildApp({
+    getPreferences: async () => ({ ok: true, value: preferences }),
+    updatePreferences: async () => ({ ok: true, value: preferences }),
+  });
+
+  const get = await app.request("/notifications/preferences", { headers: { authorization: `Bearer ${studentToken()}` } });
+  assert.equal(get.status, 200);
+  assert.deepEqual((await get.json() as { preferences: unknown[] }).preferences, preferences);
+
+  const put = await app.request("/notifications/preferences", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ preferences }),
+  });
+  assert.equal(put.status, 200);
+});
+
+test("notificationUpdatePreferences: rejects an arbitrary category before reaching the service", async () => {
+  const app = await buildApp({ updatePreferences: async () => ({ ok: true, value: [] }) });
+  const res = await app.request("/notifications/preferences", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ preferences: [{ category: "OTHER", channel: "IN_APP", enabled: false }] }),
+  });
+  assert.equal(res.status, 400);
 });
 
 test("notificationUnreadCount: without a bearer token is rejected with 401", async () => {

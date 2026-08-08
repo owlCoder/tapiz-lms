@@ -50,7 +50,7 @@ export function buildContentServices(
     notificationService,
     activityLogService,
   );
-  const postTemplateService = new PostTemplateService(r.postTemplateRepo);
+  const postTemplateService = new PostTemplateService(r.postTemplateRepo, r.subjectAssistantRepo);
   // Shared so the attachment service applies exactly the same subject-read rule as the listings
   // before it mints a signed download URL.
   const materialBaseService = new MaterialBaseService(

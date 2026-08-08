@@ -77,7 +77,24 @@
     "templateHint": "Prefills the fields below and lets you clone the scoresheet columns and co-assistants from the picked subject.",
     "templateAssistantsLabel": "Co-assistants to add to the new subject",
     "templateCloneIncomplete": "Subject created, but only {{count}} scoresheet column(s) could be copied from the template - check the new scoresheet.",
-    "copyMaterialsLabel": "Copy materials as well (without file attachments)"
+    "copyMaterialsLabel": "Copy materials as well (without file attachments)",
+    "templateCopyTitle": "Choose what to carry forward",
+    "templateCopyHint": "Only structure is copied. Student work and responses stay in the previous subject.",
+    "templatePreviewLoading": "Loading the rollover preview...",
+    "templatePreviewError": "The rollover preview could not be loaded.",
+    "templatePreviewRetry": "Try again",
+    "templatePrivateTemplateHint": "Personal post templates stay private to each teaching account.",
+    "templateCopyCount": "{{count}} items",
+    "templateDeadlineShift": "Scheduled dates move by {{count}} days to match the new academic year.",
+    "templateOptions": {
+      "copySyllabus": "Work plan",
+      "copyScoreSheet": "Scoresheet structure and formulas",
+      "copyQuizzes": "Quizzes without attempts",
+      "copyForms": "Forms without responses",
+      "copyMaterials": "Materials without attached files",
+      "copyPostTemplates": "Post templates",
+      "shiftDeadlines": "Move scheduled dates into the new academic year"
+    }
   },
   "students": {
     "page": {

@@ -30,6 +30,7 @@ import { todoService } from "./todos";
 import { examService } from "./exams";
 import { teamService } from "./teams";
 import { syllabusService } from "./syllabus";
+import { agendaService } from "./agenda";
 
 export * from "./activity-log";
 export * from "./admin";
@@ -62,6 +63,7 @@ export * from "./todos";
 export * from "./exams";
 export * from "./teams";
 export * from "./syllabus";
+export * from "./agenda";
 
 export const resources = {
   activityLog: activityLogService,
@@ -102,4 +104,5 @@ export const resources = {
   exams: examService,
   teams: teamService,
   syllabus: syllabusService,
+  agenda: agendaService,
 } as const;

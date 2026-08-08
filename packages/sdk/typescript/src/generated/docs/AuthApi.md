@@ -15,11 +15,14 @@ All URIs are relative to */api*
 |[**authGetAssistantProfile**](#authgetassistantprofile) | **GET** /auth/assistant-profile | |
 |[**authGetStudentEmailPreferences**](#authgetstudentemailpreferences) | **GET** /auth/student-email-preferences | |
 |[**authGetStudentProfile**](#authgetstudentprofile) | **GET** /auth/student-profile | |
+|[**authListActiveSessions**](#authlistactivesessions) | **GET** /auth/sessions | |
 |[**authLogin**](#authlogin) | **POST** /auth/login | |
 |[**authRefresh**](#authrefresh) | **POST** /auth/refresh | |
 |[**authRegister**](#authregister) | **POST** /auth/register | |
 |[**authRequestPasswordReset**](#authrequestpasswordreset) | **POST** /auth/request-password-reset | |
 |[**authResetStudentPassword**](#authresetstudentpassword) | **POST** /auth/reset-student-password | |
+|[**authRevokeActiveSession**](#authrevokeactivesession) | **DELETE** /auth/sessions/{id} | |
+|[**authRevokeOtherActiveSessions**](#authrevokeotheractivesessions) | **POST** /auth/sessions/revoke-others | |
 |[**authSignInHistory**](#authsigninhistory) | **GET** /auth/sign-ins | |
 |[**authToggle2fa**](#authtoggle2fa) | **POST** /auth/toggle-2fa | |
 |[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
@@ -581,6 +584,51 @@ This endpoint does not have any parameters.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **authListActiveSessions**
+> Array<AuthListActiveSessions200ResponseInner> authListActiveSessions()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authListActiveSessions();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<AuthListActiveSessions200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **authLogin**
 > AuthLogin200Response authLogin(authLoginRequest)
 
@@ -832,6 +880,105 @@ const { status, data } = await apiInstance.authResetStudentPassword(
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authRevokeActiveSession**
+> AuthRegister201Response authRevokeActiveSession()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let id: string; // (default to undefined)
+
+const { status, data } = await apiInstance.authRevokeActiveSession(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authRevokeOtherActiveSessions**
+> AuthRegister201Response authRevokeOtherActiveSessions()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authRevokeOtherActiveSessions();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

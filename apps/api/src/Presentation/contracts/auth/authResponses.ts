@@ -115,3 +115,13 @@ export const twoFAStatusSchema = z.object({
   enabled: z.boolean(),
   method: z.enum(["email", "totp"]),
 });
+
+/** A privacy-safe refresh-token rotation family. No token material is ever serialized. */
+export const activeSessionSchema = z.object({
+  id: z.string().uuid(),
+  clientName: z.string().nullable(),
+  createdAt: dateLike,
+  lastSeenAt: dateLike,
+  expiresAt: dateLike,
+  isCurrent: z.boolean(),
+});

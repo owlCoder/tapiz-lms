@@ -463,9 +463,9 @@ div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidd
   height: 0;
 }
 
-/* Sidebar brand title should stay readable on light theme. */
-html:not(.dark) aside .font-display,
-html:not(.dark) aside [class*="DesktopSidebarBrand"] {
+/* The authenticated sidebar brand should stay readable on light theme.
+   Keep this scoped: auth pages also use a dark <aside> in light mode. */
+html:not(.dark) .desktop-sidebar-brand .font-display {
   color: var(--color-txt-1);
 }
 
@@ -481,8 +481,8 @@ html:not(.dark) aside [class*="DesktopSidebarBrand"] {
   box-shadow: none !important;
 }
 
-html:not(.dark) aside [class*="DesktopSidebarBrand"] .kicker,
-html:not(.dark) aside [class*="DesktopSidebarBrand"] [class*="text-txt-1"] {
+html:not(.dark) .desktop-sidebar-brand .kicker,
+html:not(.dark) .desktop-sidebar-brand [class*="text-txt-1"] {
   color: var(--color-txt-1) !important;
 }
 

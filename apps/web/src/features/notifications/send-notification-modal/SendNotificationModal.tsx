@@ -4,6 +4,7 @@ import { FormError } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { MessageField } from "./MessageField";
+import { NotificationTargetFields } from "./NotificationTargetFields";
 import { RecipientModeSelector } from "./RecipientModeSelector";
 import { SendNotificationSuccess } from "./SendNotificationSuccess";
 import { StudentPicker } from "./StudentPicker";
@@ -80,6 +81,16 @@ export function SendNotificationModal({
                 selectedStudentId={manager.selectedStudentId}
                 studentsLoading={manager.studentsLoading}
                 onSelectStudent={manager.setSelectedStudentId}
+              />
+            )}
+
+            {manager.subjectId && (
+              <NotificationTargetFields
+                subjectId={manager.subjectId}
+                category={manager.category}
+                targetId={manager.targetId}
+                onCategoryChange={manager.setCategory}
+                onTargetIdChange={manager.setTargetId}
               />
             )}
 

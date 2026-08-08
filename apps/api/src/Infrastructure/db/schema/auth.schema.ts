@@ -206,6 +206,11 @@ export const refreshTokens = pgTable("refresh_tokens", {
   jti:        varchar("jti", { length: 64 }).notNull().unique(),
   userId:     integer("user_id").notNull(),
   role:       varchar("role", { length: 20 }).notNull(),
+  /** Stable opaque identifier for a rotating session family. Never derived from a token id. */
+  familyId:   varchar("family_id", { length: 36 }).notNull(),
+  /** Coarse client label only (for example “Web browser”); never a raw UA, IP, or fingerprint. */
+  clientName: varchar("client_name", { length: 120 }),
+  familyCreatedAt: timestamp("family_created_at", { withTimezone: true }).notNull().defaultNow(),
   /**
    * The token issued when this one was rotated away. Populating it is what turns a plain
    * "revoked" flag into a reuse signal: presenting a token that already has a successor means
@@ -222,9 +227,11 @@ export const refreshTokens = pgTable("refresh_tokens", {
   /** Mirrors the JWT `exp`, so retention can prune without decoding tokens. */
   expiresAt:  timestamp("expires_at", { withTimezone: true }).notNull(),
   createdAt:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   // Family-wide revocation after a detected reuse: every live token for this account.
   index("idx_refresh_tokens_user").on(t.userId, t.role),
+  index("idx_refresh_tokens_family").on(t.userId, t.role, t.familyId),
   // Retention prunes by expiry across all accounts.
   index("idx_refresh_tokens_expires").on(t.expiresAt),
 ]);

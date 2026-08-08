@@ -192,3 +192,42 @@ test("authLogin: a structured service error produces an envelope with `code` (do
   assert.equal(body.code, "INVALID_CREDENTIALS");
   assert.equal(typeof body.message, "string");
 });
+
+test("authListActiveSessions: student sees only contract-safe active session families", async () => {
+  const app = await buildApp({
+    listActiveSessions: async (userId, role, currentFamilyId) => {
+      assert.equal(userId, 7); assert.equal(role, "student"); assert.equal(currentFamilyId, "11111111-1111-4111-8111-111111111111");
+      return { ok: true, value: [{ id: currentFamilyId!, clientName: "Web browser", createdAt: new Date("2026-01-01T00:00:00Z"), lastSeenAt: new Date("2026-01-02T00:00:00Z"), expiresAt: new Date("2026-01-08T00:00:00Z"), isCurrent: true }] };
+    },
+  });
+  const token = signToken({ sub: 7, role: "student", sessionFamilyId: "11111111-1111-4111-8111-111111111111" });
+  const res = await app.request("/auth/sessions", { headers: { authorization: `Bearer ${token}` } });
+  assert.equal(res.status, 200);
+  const body = await res.json() as Array<Record<string, unknown>>;
+  assert.equal(body[0]?.id, "11111111-1111-4111-8111-111111111111");
+  assert.equal("jti" in (body[0] ?? {}), false); assert.equal("token" in (body[0] ?? {}), false);
+});
+
+test("authRevokeActiveSession: invokes self-scoped family revocation", async () => {
+  const app = await buildApp({
+    revokeSession: async (userId, role, familyId) => {
+      assert.equal(userId, 7); assert.equal(role, "student"); assert.equal(familyId, "22222222-2222-4222-8222-222222222222");
+      return { ok: true, value: undefined };
+    },
+  });
+  const token = signToken({ sub: 7, role: "student" });
+  const res = await app.request("/auth/sessions/22222222-2222-4222-8222-222222222222", { method: "DELETE", headers: { authorization: `Bearer ${token}` } });
+  assert.equal(res.status, 200);
+});
+
+test("authRevokeOtherActiveSessions: preserves caller family by passing its opaque id", async () => {
+  const app = await buildApp({
+    revokeOtherSessions: async (userId, role, familyId) => {
+      assert.equal(userId, 7); assert.equal(role, "student"); assert.equal(familyId, "33333333-3333-4333-8333-333333333333");
+      return { ok: true, value: undefined };
+    },
+  });
+  const token = signToken({ sub: 7, role: "student", sessionFamilyId: "33333333-3333-4333-8333-333333333333" });
+  const res = await app.request("/auth/sessions/revoke-others", { method: "POST", headers: { authorization: `Bearer ${token}` } });
+  assert.equal(res.status, 200);
+});

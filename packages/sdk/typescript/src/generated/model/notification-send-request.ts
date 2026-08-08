@@ -13,10 +13,26 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { NotificationSendRequestTarget } from './notification-send-request-target';
 
 export interface NotificationSendRequest {
     'subjectId': number;
     'message': string;
     'targetStudentId'?: number;
+    'category': NotificationSendRequestCategoryEnum;
+    'target'?: NotificationSendRequestTarget | null;
 }
+
+export const NotificationSendRequestCategoryEnum = {
+    GENERAL: 'GENERAL',
+    GRADES: 'GRADES',
+    ASSIGNMENTS: 'ASSIGNMENTS',
+    OFFICE_HOURS: 'OFFICE_HOURS',
+    EXAMS: 'EXAMS',
+} as const;
+
+export type NotificationSendRequestCategoryEnum = typeof NotificationSendRequestCategoryEnum[keyof typeof NotificationSendRequestCategoryEnum];
+
 

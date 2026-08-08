@@ -62,6 +62,11 @@ class FakeRefreshTokenRepo implements IRefreshTokenRepository {
     if (row && !row.revokedAt) row.revokedAt = revokedAt;
   }
 
+  async listActiveFamilies() { return []; }
+  async revokeFamily() { return false; }
+  async revokeOtherFamilies() { return 0; }
+  async isFamilyRevoked() { return false; }
+
   async deleteExpiredBefore(cutoff: Date): Promise<number> {
     let n = 0;
     for (const [jti, row] of this.rows) {

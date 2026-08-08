@@ -28,6 +28,33 @@ export interface SubjectFromTemplateResult {
   columnCloneIncomplete: boolean;
   copiedAssistantCount: number;
   copiedMaterialCount: number;
+  copiedSyllabusWeekCount: number;
+  copiedSheetCount: number;
+  copiedQuizCount: number;
+  copiedFormCount: number;
+  copiedPostTemplateCount: number;
+}
+
+export interface SubjectTemplateCopyOptions {
+  copySyllabus?: boolean;
+  copyScoreSheet?: boolean;
+  copyQuizzes?: boolean;
+  copyForms?: boolean;
+  copyMaterials?: boolean;
+  copyPostTemplates?: boolean;
+  shiftDeadlines?: boolean;
+}
+
+export interface SubjectTemplatePreview {
+  syllabusWeeks: number;
+  scoreSheets: number;
+  scoreColumns: number;
+  quizzes: number;
+  forms: number;
+  materials: number;
+  postTemplates: number;
+  assistants: number;
+  deadlineShiftDays: number;
 }
 
 export interface SubjectStorageUsage {
@@ -80,10 +107,15 @@ export const subjectService = {
     sessionTypeLimits?: Record<string, number>,
     copyMaterials?: boolean,
     minAttendancePct?: number | null,
+    copyOptions?: SubjectTemplateCopyOptions,
   ) =>
     apiClient.post<SubjectFromTemplateResult>("/subjects/from-template", {
-      templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds, copyMaterials, minAttendancePct,
+      templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds, copyMaterials, minAttendancePct, ...copyOptions,
     }),
+
+  previewTemplate: (templateSubjectId: number, academicYear: string) =>
+    apiClient.get<SubjectTemplatePreview>(`/subjects/from-template/${templateSubjectId}/preview`, { params: { academicYear } })
+      .then((response) => response.data),
 
   update: (
     id: number,

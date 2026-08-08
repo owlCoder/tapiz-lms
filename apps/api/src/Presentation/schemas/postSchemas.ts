@@ -58,6 +58,7 @@ export const createPostTemplateBodySchema = z.object({
   name: nonEmptyString.max(200),
   title: z.string().trim().max(300).optional(),
   content: nonEmptyString,
+  subjectId: id.nullable().optional(),
 });
 
 export const updatePostTemplateBodySchema = z.object({

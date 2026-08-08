@@ -19,6 +19,7 @@ import {
   subjectRegenerateEnrollCodeContract,
   subjectCreateContract,
   subjectCreateFromTemplateContract,
+  subjectTemplatePreviewContract,
   subjectReorderContract,
   subjectActivateContract,
   subjectUpdateContract,
@@ -146,6 +147,12 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
       const result = await subjectTemplateService.createFromTemplate(user.sub, body, user.plan);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectCreateFromTemplateContract, 201, result.value);
+    },
+
+    subjectTemplatePreview: async (c, { params, query }) => {
+      const result = await subjectTemplateService.preview(c.get("user").sub, params.templateSubjectId, query.academicYear);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectTemplatePreviewContract, 200, result.value);
     },
 
     subjectReorder: async (c, { body }) => {

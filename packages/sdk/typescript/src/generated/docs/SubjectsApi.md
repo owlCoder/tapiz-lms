@@ -27,6 +27,7 @@ All URIs are relative to */api*
 |[**subjectReorder**](#subjectreorder) | **PATCH** /subjects/reorder | |
 |[**subjectSelfEnroll**](#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | |
 |[**subjectSelfUnenroll**](#subjectselfunenroll) | **DELETE** /subjects/{id}/self-enroll | |
+|[**subjectTemplatePreview**](#subjecttemplatepreview) | **GET** /subjects/from-template/{templateSubjectId}/preview | |
 |[**subjectUnenrollStudent**](#subjectunenrollstudent) | **DELETE** /subjects/{id}/enroll/{studentId} | |
 |[**subjectUpdate**](#subjectupdate) | **PATCH** /subjects/{id} | |
 
@@ -1274,6 +1275,64 @@ const { status, data } = await apiInstance.subjectSelfUnenroll(
 ### Return type
 
 **DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectTemplatePreview**
+> SubjectTemplatePreview200Response subjectTemplatePreview()
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let templateSubjectId: number; // (default to undefined)
+let academicYear: string; // (default to undefined)
+
+const { status, data } = await apiInstance.subjectTemplatePreview(
+    templateSubjectId,
+    academicYear
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **templateSubjectId** | [**number**] |  | defaults to undefined|
+| **academicYear** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**SubjectTemplatePreview200Response**
 
 ### Authorization
 

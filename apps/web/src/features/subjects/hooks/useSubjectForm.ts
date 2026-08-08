@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { subjectService } from "@tapizlabs/sdk/subjects";
+import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@tapizlabs/sdk/subjects";
 import { Subject } from "../../../shared/models/Subject";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -23,7 +24,12 @@ interface UseSubjectFormReturn {
   editingSubject: Subject | null;
   templateSubjectId: number | null;
   selectedTemplateAssistantIds: Set<number>;
-  copyMaterials: boolean; setCopyMaterials: (v: boolean) => void;
+  templateCopyOptions: Required<SubjectTemplateCopyOptions>;
+  templatePreview: SubjectTemplatePreview | null;
+  templatePreviewLoading: boolean;
+  templatePreviewError: boolean;
+  retryTemplatePreview: () => void;
+  setTemplateCopyOption: (key: keyof SubjectTemplateCopyOptions, value: boolean) => void;
   applyTemplate: (subject: Subject | null) => void;
   toggleTemplateAssistant: (assistantId: number) => void;
   startCreate: () => void;
@@ -60,12 +66,43 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
   const [templateSubjectId, setTemplateSubjectId] = useState<number | null>(null);
   const [selectedTemplateAssistantIds, setSelectedTemplateAssistantIds] = useState<Set<number>>(new Set());
-  const [copyMaterials, setCopyMaterials] = useState(false);
+  const [templatePreview, setTemplatePreview] = useState<SubjectTemplatePreview | null>(null);
+  const [templatePreviewLoading, setTemplatePreviewLoading] = useState(false);
+  const [templatePreviewError, setTemplatePreviewError] = useState(false);
+  const previewRequestId = useRef(0);
+  const [templateCopyOptions, setTemplateCopyOptions] = useState<Required<SubjectTemplateCopyOptions>>({
+    copySyllabus: false, copyScoreSheet: true, copyQuizzes: false, copyForms: false,
+    copyMaterials: false, copyPostTemplates: false, shiftDeadlines: true,
+  });
+
+  const loadTemplatePreview = useCallback((subjectId: number, academicYear: string) => {
+    const requestId = ++previewRequestId.current;
+    if (!academicYear) return;
+    setTemplatePreviewLoading(true);
+    setTemplatePreviewError(false);
+    void subjectService.previewTemplate(subjectId, academicYear)
+      .then((preview) => {
+        if (previewRequestId.current === requestId) setTemplatePreview(preview);
+      })
+      .catch(() => {
+        if (previewRequestId.current === requestId) {
+          setTemplatePreview(null);
+          setTemplatePreviewError(true);
+        }
+      })
+      .finally(() => {
+        if (previewRequestId.current === requestId) setTemplatePreviewLoading(false);
+      });
+  }, []);
 
   const resetTemplate = () => {
+    ++previewRequestId.current;
     setTemplateSubjectId(null);
     setSelectedTemplateAssistantIds(new Set());
-    setCopyMaterials(false);
+    setTemplatePreview(null);
+    setTemplatePreviewLoading(false);
+    setTemplatePreviewError(false);
+    setTemplateCopyOptions({ copySyllabus: false, copyScoreSheet: true, copyQuizzes: false, copyForms: false, copyMaterials: false, copyPostTemplates: false, shiftDeadlines: true });
   };
 
   const cancelForm = () => {
@@ -114,6 +151,12 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormStudyProgramId(subject.studyProgramId ?? null);
     setFormMinAttendancePct(subject.minAttendancePct ?? null);
     setFormQrRotateIntervalSec(subject.qrRotateIntervalSec ?? null);
+    loadTemplatePreview(subject.id, formAcademicYear);
+  };
+
+  const setAcademicYear = (academicYear: string) => {
+    setFormAcademicYear(academicYear);
+    if (templateSubjectId !== null) loadTemplatePreview(templateSubjectId, academicYear);
   };
 
   const toggleTemplateAssistant = (assistantId: number) => {
@@ -122,6 +165,10 @@ export function useSubjectForm(): UseSubjectFormReturn {
       if (next.has(assistantId)) next.delete(assistantId); else next.add(assistantId);
       return next;
     });
+  };
+
+  const setTemplateCopyOption = (key: keyof SubjectTemplateCopyOptions, value: boolean) => {
+    setTemplateCopyOptions((previous) => ({ ...previous, [key]: value }));
   };
 
   const handleCreate = async (
@@ -135,7 +182,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       if (templateSubjectId !== null) {
         const res = await subjectService.createFromTemplate(
           templateSubjectId, formName, formCode, formAcademicYear, formThreshold,
-          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits, copyMaterials, formMinAttendancePct,
+          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits, templateCopyOptions.copyMaterials, formMinAttendancePct, templateCopyOptions,
         );
         cancelForm(); onDone(res.data.subject);
         if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
@@ -172,7 +219,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
 
   return {
     formName, setFormName, formCode, setFormCode,
-    formAcademicYear, setFormAcademicYear,
+    formAcademicYear, setFormAcademicYear: setAcademicYear,
     formThreshold, setFormThreshold,
     formSmer, setFormSmer,
     formSessionTypeLimits, setFormSessionTypeLimits,
@@ -182,7 +229,10 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formQrRotateIntervalSec, setFormQrRotateIntervalSec,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, templateSubjectId, selectedTemplateAssistantIds,
-    copyMaterials, setCopyMaterials,
+    templateCopyOptions, templatePreview, templatePreviewLoading, templatePreviewError,
+    retryTemplatePreview: () => {
+      if (templateSubjectId !== null) loadTemplatePreview(templateSubjectId, formAcademicYear);
+    }, setTemplateCopyOption,
     applyTemplate, toggleTemplateAssistant,
     startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
   };

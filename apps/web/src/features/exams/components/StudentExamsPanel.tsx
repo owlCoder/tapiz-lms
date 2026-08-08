@@ -27,9 +27,10 @@ function readErrorCode(error: unknown): string | undefined {
 interface StudentExamsPanelProps {
   /** When set, only terms of this subject are shown (dashboard per-subject tab). */
   subjectId?: number;
+  initialTermId?: number;
 }
 
-export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
+export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPanelProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
@@ -100,7 +101,9 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   }
 
   const totalPages = Math.ceil(terms.length / PAGE_SIZE);
-  const page = Math.min(requestedPage, totalPages);
+  const targetIndex = initialTermId ? terms.findIndex((term) => term.id === initialTermId) : -1;
+  const targetPage = targetIndex >= 0 ? Math.floor(targetIndex / PAGE_SIZE) + 1 : requestedPage;
+  const page = Math.min(targetPage, totalPages);
   const pagedTerms = terms.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
@@ -111,7 +114,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
         const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
 
         return (
-          <article key={term.id} className="rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md">
+          <article id={term.id === initialTermId ? `notification-exam-${term.id}` : undefined} key={term.id} className={`rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md ${term.id === initialTermId ? "ring-2 ring-primary-300/50" : ""}`}>
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
                 <Icon.Calendar size={17} />

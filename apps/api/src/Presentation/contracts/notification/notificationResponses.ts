@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { notificationCategories, notificationChannels, notificationTargetTypes } from "../../../Domain/models/Notification";
 
 const notificationTypeSchema = z.enum(["ABSENCE_WARNING", "THRESHOLD_EXCEEDED", "INFO"]);
+const notificationTargetSchema = z.object({ type: z.enum(notificationTargetTypes), id: z.number().int() });
 
 /** Mirrors `Domain/models/Subject.ts`'s DB-column fields as attached by `rowToNotification`. */
 const notificationSubjectSchema = z.object({
@@ -24,9 +26,11 @@ export const notificationSchema = z.object({
   subject: notificationSubjectSchema.optional(),
   assistantId: z.number().int().nullable().optional(),
   type: notificationTypeSchema,
+  category: z.enum(notificationCategories),
   message: z.string(),
   isRead: z.boolean(),
   targetStudentId: z.number().int().nullable().optional(),
+  target: notificationTargetSchema.nullable().optional(),
   createdAt: z.string(),
 });
 
@@ -57,4 +61,12 @@ export const sendNotificationResultSchema = z.object({
 /** Mirrors the snooze GET/PUT body (#86); `null` means not snoozed. */
 export const notificationSnoozeResultSchema = z.object({
   snoozedUntil: z.string().nullable(),
+});
+
+export const notificationPreferencesResultSchema = z.object({
+  preferences: z.array(z.object({
+    category: z.enum(notificationCategories),
+    channel: z.enum(notificationChannels),
+    enabled: z.boolean(),
+  })),
 });

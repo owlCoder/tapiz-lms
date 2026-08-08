@@ -27,6 +27,8 @@ import type { IQuestionTagService }      from "../../Domain/services/knowledge/I
 import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
 import type { IQuizAvailabilityService } from "../../Domain/services/knowledge/IQuizAvailabilityService";
 import type { IQuizService }             from "../../Domain/services/knowledge/IQuizService";
+import type { IAgendaService }           from "../../Domain/services/agenda/IAgendaService";
+import { AgendaService }                 from "../../Application/services/agenda/AgendaService";
 import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import type { IMaintenanceService }      from "../../Domain/services/maintenance/IMaintenanceService";
 import type { IMaterialPublicTokenService } from "../../Domain/services/material/IMaterialPublicTokenService";
@@ -106,6 +108,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   flashcardService:        IFlashcardService;
   publishedFlashcardService: IPublishedFlashcardService;
   quizService:             IQuizService;
+  agendaService:           IAgendaService;
   quizAvailabilityService: IQuizAvailabilityService;
   bankService:             IQuestionBankService;
   questionTagService:      IQuestionTagService;
@@ -161,7 +164,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const subject = buildSubjectServices(r, planDefinitionService, scopeResolver, logger);
   const academic = buildAcademicServices(r, logger, emailService);
   const content = buildContentServices(r, logger, storageService, scopeResolver);
-  const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, academic.scoreSheetService, content.materialService);
+  const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, r.subjectTemplateRepo);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger, emailService);
   const documents = buildDocumentServices(r);
@@ -187,5 +190,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildApiKeyServices(r),
     ...buildResourceBookingServices(r, logger),
     ...buildTimetableServices(r, logger),
+    agendaService: new AgendaService(r.agendaRepo),
   };
 }

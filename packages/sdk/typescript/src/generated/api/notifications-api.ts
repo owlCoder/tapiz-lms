@@ -26,6 +26,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { NotificationGetPreferences200Response } from '../model';
+// @ts-ignore
 import type { NotificationGetSnooze200Response } from '../model';
 // @ts-ignore
 import type { NotificationList200Response } from '../model';
@@ -37,11 +39,46 @@ import type { NotificationSendRequest } from '../model';
 import type { NotificationSetSnoozeRequest } from '../model';
 // @ts-ignore
 import type { NotificationUnreadCount200Response } from '../model';
+// @ts-ignore
+import type { NotificationUpdatePreferencesRequest } from '../model';
 /**
  * NotificationsApi - axios parameter creator
  */
 export const NotificationsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationGetPreferences: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/notifications/preferences`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -297,6 +334,44 @@ export const NotificationsApiAxiosParamCreator = function (configuration?: Confi
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {NotificationUpdatePreferencesRequest} notificationUpdatePreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationUpdatePreferences: async (notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notificationUpdatePreferencesRequest' is not null or undefined
+            assertParamExists('notificationUpdatePreferences', 'notificationUpdatePreferencesRequest', notificationUpdatePreferencesRequest)
+            const localVarPath = `/notifications/preferences`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notificationUpdatePreferencesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -306,6 +381,17 @@ export const NotificationsApiAxiosParamCreator = function (configuration?: Confi
 export const NotificationsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = NotificationsApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async notificationGetPreferences(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationGetPreferences200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.notificationGetPreferences(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationGetPreferences']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -388,6 +474,18 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationUnreadCount']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {NotificationUpdatePreferencesRequest} notificationUpdatePreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async notificationUpdatePreferences(notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationGetPreferences200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.notificationUpdatePreferences(notificationUpdatePreferencesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationUpdatePreferences']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -397,6 +495,14 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
 export const NotificationsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = NotificationsApiFp(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationGetPreferences(options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetPreferences200Response> {
+            return localVarFp.notificationGetPreferences(options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -458,6 +564,15 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
         notificationUnreadCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response> {
             return localVarFp.notificationUnreadCount(options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {NotificationUpdatePreferencesRequest} notificationUpdatePreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationUpdatePreferences(notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetPreferences200Response> {
+            return localVarFp.notificationUpdatePreferences(notificationUpdatePreferencesRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -465,6 +580,13 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
  * NotificationsApi - interface
  */
 export interface NotificationsApiInterface {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    notificationGetPreferences(options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetPreferences200Response>;
+
     /**
      * 
      * @param {*} [options] Override http request option.
@@ -519,12 +641,29 @@ export interface NotificationsApiInterface {
      */
     notificationUnreadCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response>;
 
+    /**
+     * 
+     * @param {NotificationUpdatePreferencesRequest} notificationUpdatePreferencesRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    notificationUpdatePreferences(notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetPreferences200Response>;
+
 }
 
 /**
  * NotificationsApi - object-oriented interface
  */
 export class NotificationsApi extends BaseAPI implements NotificationsApiInterface {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public notificationGetPreferences(options?: RawAxiosRequestConfig) {
+        return NotificationsApiFp(this.configuration).notificationGetPreferences(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {*} [options] Override http request option.
@@ -591,6 +730,16 @@ export class NotificationsApi extends BaseAPI implements NotificationsApiInterfa
      */
     public notificationUnreadCount(options?: RawAxiosRequestConfig) {
         return NotificationsApiFp(this.configuration).notificationUnreadCount(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {NotificationUpdatePreferencesRequest} notificationUpdatePreferencesRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public notificationUpdatePreferences(notificationUpdatePreferencesRequest: NotificationUpdatePreferencesRequest, options?: RawAxiosRequestConfig) {
+        return NotificationsApiFp(this.configuration).notificationUpdatePreferences(notificationUpdatePreferencesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

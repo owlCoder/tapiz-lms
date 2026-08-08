@@ -1,12 +1,16 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema, setNotificationSnoozeBodySchema } from "../../schemas/notificationSchemas";
+import {
+  notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema,
+  setNotificationSnoozeBodySchema, updateNotificationPreferencesBodySchema,
+} from "../../schemas/notificationSchemas";
 import {
   notificationMessageResultSchema,
   notificationPageSchema,
   notificationSnoozeResultSchema,
   sendNotificationResultSchema,
   unreadCountResultSchema,
+  notificationPreferencesResultSchema,
 } from "./notificationResponses";
 
 export const listNotificationsContract = defineContract({
@@ -107,6 +111,30 @@ export const setNotificationSnoozeContract = defineContract({
   }, [400, 401, 403, 500]),
 });
 
+export const getNotificationPreferencesContract = defineContract({
+  operationId: "notificationGetPreferences",
+  tags: ["notifications"],
+  method: "get",
+  path: "/preferences",
+  security: { type: "bearer", roles: ["student", "assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({ 200: { json: notificationPreferencesResultSchema } }, [401, 403, 500]),
+});
+
+export const updateNotificationPreferencesContract = defineContract({
+  operationId: "notificationUpdatePreferences",
+  tags: ["notifications"],
+  method: "put",
+  path: "/preferences",
+  security: { type: "bearer", roles: ["student", "assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: updateNotificationPreferencesBodySchema, contentType: "application/json" },
+  responses: withErrors({ 200: { json: notificationPreferencesResultSchema } }, [400, 401, 403, 500]),
+});
+
 export const notificationContractManifest = defineContractRouter({
   prefix: "/notifications",
   routes: [
@@ -117,6 +145,8 @@ export const notificationContractManifest = defineContractRouter({
     // order, so a later literal path would be shadowed and parse as id="snooze".
     getNotificationSnoozeContract,
     setNotificationSnoozeContract,
+    getNotificationPreferencesContract,
+    updateNotificationPreferencesContract,
     markOneNotificationReadContract,
     sendNotificationContract,
   ],
