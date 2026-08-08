@@ -5,6 +5,13 @@ node_modules/
 Thumbs.db
 local.properties
 
+# npm is the repository package manager; ignore local pnpm artifacts.
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# Local development server logs are not source or CI output.
+.codex-dev-logs/
+
 # Android/Gradle build output (apps/android, packages/sdk/android) — never the generated SDK
 # sources themselves, only compiler/AGP intermediates.
 build/
