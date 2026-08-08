@@ -83,6 +83,10 @@ export function NotificationsSection() {
   const { data: notificationPreferences = [], isLoading: preferencesLoading, isError: preferencesError, refetch: refetchPreferences } = useQuery({
     queryKey: preferenceQueryKey,
     queryFn: () => notificationService.getPreferences().then((response) => response.data.preferences),
+    // The notification inbox, unread badge and category delivery pipeline are student-only API
+    // contracts. Assistants configure the two email flows above; showing an IN_APP matrix to a
+    // role with no bell made those controls misleading and most category rows had no consumer.
+    enabled: !isAssistant,
   });
   const preferenceMutation = useMutation({
     mutationFn: (preferences: NotificationPreference[]) => notificationService.updatePreferences(preferences),
@@ -131,7 +135,7 @@ export function NotificationsSection() {
             </Row>
           </div>
         </SettingsPageSection>
-        <SettingsPageSection title={t("notifications.categories.title")} description={t("notifications.categories.description")}>
+        {!isAssistant ? <SettingsPageSection title={t("notifications.categories.title")} description={t("notifications.categories.description")}>
           {preferencesLoading ? <PageLoadingState size="compact" /> : preferencesError ? <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
             <WarningTriangle size={18} className="shrink-0 text-warn" />
             <p className="min-w-0 flex-1 text-xs-plus text-txt-3">{t("notifications.categories.loadError")}</p>
@@ -146,7 +150,7 @@ export function NotificationsSection() {
             </Row>)}
           </div>}
           <FormError message={preferenceMutation.isError ? t("notifications.categories.updateError") : null} />
-        </SettingsPageSection>
+        </SettingsPageSection> : null}
       </> : null}
     </div>
   );
