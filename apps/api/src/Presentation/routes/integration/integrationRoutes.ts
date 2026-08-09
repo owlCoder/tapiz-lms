@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { IIntegrationService } from "../../../Domain/services/integration/IIntegrationService";
 import type { IApiKeyService } from "../../../Domain/services/apiKey/IApiKeyService";
+import type { IApiContractService } from "../../../Domain/services/apiContract/IApiContractService";
 import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
@@ -10,9 +11,10 @@ import {
   integrationGradesContract,
   integrationGradesExportContract,
   integrationStudentsContract,
+  integrationChangelogContract,
 } from "../../contracts/integration/integrationContracts";
 
-export function createIntegrationRouter(integrationService: IIntegrationService, apiKeyService: IApiKeyService): Hono {
+export function createIntegrationRouter(integrationService: IIntegrationService, apiKeyService: IApiKeyService, apiContractService: IApiContractService): Hono {
   const r = new Hono();
 
   mountContractRouter(r, integrationContractManifest, {
@@ -48,6 +50,19 @@ export function createIntegrationRouter(integrationService: IIntegrationService,
       const result = await integrationService.getStudents(ctx, query.subjectId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, integrationStudentsContract, 200, result.value);
+    },
+
+    integrationChangelog: async (c) => {
+      const result = await apiContractService.changelog();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      const serialized = result.value.map((version) => ({
+        id: version.id, slug: version.slug, version: version.version, status: version.status,
+        releaseAt: version.releaseAt.toISOString(), deprecationAt: version.deprecationAt?.toISOString() ?? null,
+        sunsetAt: version.sunsetAt?.toISOString() ?? null, migrationUrl: version.migrationUrl, notes: version.notes,
+        createdAt: version.createdAt.toISOString(), updatedAt: version.updatedAt.toISOString(),
+        changes: version.changes.map((change) => ({ ...change, createdAt: change.createdAt.toISOString() })),
+      }));
+      return respond(c, integrationChangelogContract, 200, serialized);
     },
   }, { apiKeyService });
 

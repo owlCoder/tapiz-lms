@@ -342,6 +342,12 @@ export const AuditGetAllActionEnum = {
     invoice_issued: 'invoice_issued',
     invoice_paid: 'invoice_paid',
     invoice_voided: 'invoice_voided',
+    api_contract_version_created: 'api_contract_version_created',
+    api_contract_version_updated: 'api_contract_version_updated',
+    api_contract_change_created: 'api_contract_change_created',
+    api_change_subscription_updated: 'api_change_subscription_updated',
+    data_quality_run_started: 'data_quality_run_started',
+    data_quality_exception_updated: 'data_quality_exception_updated',
 } as const;
 export type AuditGetAllActionEnum = typeof AuditGetAllActionEnum[keyof typeof AuditGetAllActionEnum];
 export const AuditGetForFacultyActionEnum = {
@@ -398,5 +404,11 @@ export const AuditGetForFacultyActionEnum = {
     invoice_issued: 'invoice_issued',
     invoice_paid: 'invoice_paid',
     invoice_voided: 'invoice_voided',
+    api_contract_version_created: 'api_contract_version_created',
+    api_contract_version_updated: 'api_contract_version_updated',
+    api_contract_change_created: 'api_contract_change_created',
+    api_change_subscription_updated: 'api_change_subscription_updated',
+    data_quality_run_started: 'data_quality_run_started',
+    data_quality_exception_updated: 'data_quality_exception_updated',
 } as const;
 export type AuditGetForFacultyActionEnum = typeof AuditGetForFacultyActionEnum[keyof typeof AuditGetForFacultyActionEnum];

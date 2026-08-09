@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { IntegrationChangelog200ResponseInner } from '../model';
+// @ts-ignore
 import type { IntegrationGrades200ResponseInner } from '../model';
 // @ts-ignore
 import type { IntegrationStudents200ResponseInner } from '../model';
@@ -32,6 +34,35 @@ import type { IntegrationStudents200ResponseInner } from '../model';
  */
 export const IntegrationApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        integrationChangelog: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/integrations/v1/meta/changelog`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {number} subjectId 
@@ -173,6 +204,17 @@ export const IntegrationApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async integrationChangelog(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<IntegrationChangelog200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.integrationChangelog(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationApi.integrationChangelog']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {number} [studentId] 
          * @param {*} [options] Override http request option.
@@ -220,6 +262,14 @@ export const IntegrationApiFactory = function (configuration?: Configuration, ba
     return {
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        integrationChangelog(options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationChangelog200ResponseInner>> {
+            return localVarFp.integrationChangelog(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {number} [studentId] 
          * @param {*} [options] Override http request option.
@@ -256,6 +306,13 @@ export const IntegrationApiFactory = function (configuration?: Configuration, ba
 export interface IntegrationApiInterface {
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    integrationChangelog(options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationChangelog200ResponseInner>>;
+
+    /**
+     * 
      * @param {number} subjectId 
      * @param {number} [studentId] 
      * @param {*} [options] Override http request option.
@@ -286,6 +343,15 @@ export interface IntegrationApiInterface {
  * IntegrationApi - object-oriented interface
  */
 export class IntegrationApi extends BaseAPI implements IntegrationApiInterface {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public integrationChangelog(options?: RawAxiosRequestConfig) {
+        return IntegrationApiFp(this.configuration).integrationChangelog(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {number} subjectId 

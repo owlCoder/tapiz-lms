@@ -79,9 +79,10 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/admin", routers.studentImport);
   app.route("/faculty-manager", routers.facultyManager);
   app.route("/versions", routers.versionHistory);
-  // Canonical public health alias — GET /api/health returns 200 without auth.
-  // Registered before the health router so it shadows the super_admin-only
-  // root health route; /api/health/live, /api/health/ready stay unchanged.
+  // Canonical public readiness alias — GET /api/health is dependency-aware and returns 503
+  // when the database is unavailable. It remains public for mobile cold-start probes;
+  // /api/health/live is the dependency-free liveness probe and /api/health/ready is the
+  // detailed readiness probe.
   //
   // Also used by mobile clients (see android-admin's LoginViewModel/AdminAuthApi.warmUp)
   // as a pre-login warm-up ping to absorb Vercel cold-start latency before the user
@@ -92,11 +93,18 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   // make a just-typed, still-valid TOTP code get rejected. Touch both here, best-effort
   // and time-boxed, so they're warm by the time the real request lands.
   app.get("/health", async (c) => {
-    await Promise.allSettled([
+    const [valkeyResult, dbResult] = await Promise.allSettled([
       getReadyValkeyClient().then((client) => client.ping()),
       db.execute(sql`SELECT 1`),
     ]);
-    return c.json({ status: "ok", service: "tapiz-rest-api", timestamp: new Date().toISOString() });
+    const databaseReady = dbResult.status === "fulfilled";
+    const cacheReady = valkeyResult.status === "fulfilled";
+    return c.json({
+      status: databaseReady ? (cacheReady ? "ok" : "degraded") : "unhealthy",
+      service: "tapiz-rest-api",
+      timestamp: new Date().toISOString(),
+      dependencies: { database: databaseReady ? "connected" : "error", cache: cacheReady ? "connected" : "error" },
+    }, databaseReady ? 200 : 503);
   });
   app.route("/health", routers.health);
   app.route("/maintenance", routers.maintenance);
@@ -124,6 +132,9 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/teams", routers.teams);
   app.route("/syllabus", routers.syllabus);
   app.route("/api-keys", routers.apiKeys);
+  app.route("/api-contract-versions", routers.apiContracts);
+  app.route("/api-key-subscriptions", routers.apiSubscriptions);
+  app.route("/data-quality", routers.dataQuality);
   app.route("/integrations/v1", routers.integrations);
   app.route("/agenda", routers.agenda);
 

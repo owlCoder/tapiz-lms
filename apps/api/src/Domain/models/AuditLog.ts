@@ -69,6 +69,13 @@ export const auditActions = [
   "invoice_issued",
   "invoice_paid",
   "invoice_voided",
+  // API lifecycle / data quality
+  "api_contract_version_created",
+  "api_contract_version_updated",
+  "api_contract_change_created",
+  "api_change_subscription_updated",
+  "data_quality_run_started",
+  "data_quality_exception_updated",
 ] as const;
 
 export type AuditAction = (typeof auditActions)[number];

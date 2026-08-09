@@ -93,6 +93,8 @@ import type { IAgendaRepository } from "../../Domain/repositories/agenda/IAgenda
 import { AgendaRepository } from "../repositories/agenda/AgendaRepository";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
+import { ApiContractRepository } from "../repositories/apiContract/ApiContractRepository";
+import { DataQualityRepository } from "../repositories/dataQuality/DataQualityRepository";
 
 export interface AppRepositories extends PlanningRepositories, InfraRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -167,6 +169,8 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   deckFolderRepo:         DeckFolderRepository;
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
+  apiContractRepo:        ApiContractRepository;
+  dataQualityRepo:        DataQualityRepository;
   resourceBookingRepo:    IResourceBookingRepository;
   timetableRepo:          ITimetableRepository;
   agendaRepo:             IAgendaRepository;
@@ -189,6 +193,8 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildPlanningRepositories(repoDb),
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
+    apiContractRepo: new ApiContractRepository(repoDb("ApiContractRepository")),
+    dataQualityRepo: new DataQualityRepository(repoDb("DataQualityRepository")),
     ...buildResourceBookingRepositories(repoDb),
     ...buildTimetableRepositories(repoDb),
     agendaRepo: new AgendaRepository(repoDb("AgendaRepository")),

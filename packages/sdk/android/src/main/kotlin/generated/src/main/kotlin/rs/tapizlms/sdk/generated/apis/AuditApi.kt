@@ -69,7 +69,13 @@ interface AuditApi {
         @SerialName(value = "invoice_updated") invoice_updated("invoice_updated"),
         @SerialName(value = "invoice_issued") invoice_issued("invoice_issued"),
         @SerialName(value = "invoice_paid") invoice_paid("invoice_paid"),
-        @SerialName(value = "invoice_voided") invoice_voided("invoice_voided")
+        @SerialName(value = "invoice_voided") invoice_voided("invoice_voided"),
+        @SerialName(value = "api_contract_version_created") api_contract_version_created("api_contract_version_created"),
+        @SerialName(value = "api_contract_version_updated") api_contract_version_updated("api_contract_version_updated"),
+        @SerialName(value = "api_contract_change_created") api_contract_change_created("api_contract_change_created"),
+        @SerialName(value = "api_change_subscription_updated") api_change_subscription_updated("api_change_subscription_updated"),
+        @SerialName(value = "data_quality_run_started") data_quality_run_started("data_quality_run_started"),
+        @SerialName(value = "data_quality_exception_updated") data_quality_exception_updated("data_quality_exception_updated")
     }
 
     /**

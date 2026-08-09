@@ -14,6 +14,8 @@ const ADMIN_ACTIONS: AuditAction[] = [
   "sheet_created", "sheet_deleted", "sheet_locked", "sheet_unlocked",
   "form_created", "form_deleted",
   "quiz_created", "quiz_deleted", "quiz_published",
+  "api_contract_version_created", "api_contract_version_updated", "api_contract_change_created",
+  "api_change_subscription_updated", "data_quality_run_started", "data_quality_exception_updated",
   "login", "logout", "password_reset", "two_factor_enabled", "two_factor_disabled",
 ];
 

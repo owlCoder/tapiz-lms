@@ -9,7 +9,9 @@ import { API_KEY_SCOPES } from "../../../Domain/models/ApiKey";
 import type { ApiKeyContext } from "../../../Domain/dto/apiKey/ApiKeyContext";
 import type { CreateApiKeyDto } from "../../../Domain/dto/apiKey/CreateApiKeyDto";
 
-const KEY_PREFIX_DISPLAY_LEN = 10; // "tp_live_" + 2 hex chars shown to the user
+const KEY_PREFIX_DISPLAY_LEN = 16; // "tp_live_" + 8 hex chars: 64 bits of prefix entropy
+const LEGACY_KEY_PREFIX_DISPLAY_LEN = 10;
+const MAX_CREATE_ATTEMPTS = 3;
 
 function hashKey(plaintext: string): string {
   return createHash("sha256").update(plaintext).digest("hex");
@@ -33,15 +35,16 @@ export class ApiKeyService implements IApiKeyService {
       return ErrCode(MessageCode.API_KEY_SCOPE_INVALID);
     }
 
-    const secret = randomBytes(32).toString("hex");
-    const plaintextKey = `tp_live_${secret}`;
-    const keyPrefix = plaintextKey.slice(0, KEY_PREFIX_DISPLAY_LEN);
-    const keyHash = hashKey(plaintextKey);
-
-    const created = await this.repo.create(createdBy, dto, keyHash, keyPrefix);
-    if (!created.ok) return created;
-
-    return Ok({ apiKey: created.value, plaintextKey });
+    for (let attempt = 0; attempt < MAX_CREATE_ATTEMPTS; attempt += 1) {
+      const secret = randomBytes(32).toString("hex");
+      const plaintextKey = `tp_live_${secret}`;
+      const keyPrefix = plaintextKey.slice(0, KEY_PREFIX_DISPLAY_LEN);
+      const keyHash = hashKey(plaintextKey);
+      const created = await this.repo.create(createdBy, dto, keyHash, keyPrefix);
+      if (created.ok) return Ok({ apiKey: created.value, plaintextKey });
+      if (!isUniqueViolation(created.error.cause)) return created;
+    }
+    return ErrCode(MessageCode.INTERNAL_ERROR);
   }
 
   async revoke(id: number, scope?: { universityId?: number; facultyId?: number }): Promise<Result<ApiKey>> {
@@ -69,8 +72,12 @@ export class ApiKeyService implements IApiKeyService {
   async verify(plaintextKey: string): Promise<Result<ApiKeyContext>> {
     if (!plaintextKey.startsWith("tp_live_")) return ErrCode(MessageCode.API_KEY_INVALID);
     const keyPrefix = plaintextKey.slice(0, KEY_PREFIX_DISPLAY_LEN);
-
-    const found = await this.repo.findByPrefix(keyPrefix);
+    let found = await this.repo.findByPrefix(keyPrefix);
+    if (found.ok && !found.value) {
+      // Existing keys were issued with the old 10-character prefix. They remain valid until
+      // revoked; newly issued keys never use this fallback and are protected by the unique index.
+      found = await this.repo.findByLegacyPrefix(plaintextKey.slice(0, LEGACY_KEY_PREFIX_DISPLAY_LEN));
+    }
     if (!found.ok) return found;
     if (!found.value) return ErrCode(MessageCode.API_KEY_INVALID);
 
@@ -95,4 +102,8 @@ export class ApiKeyService implements IApiKeyService {
   hasScope(context: ApiKeyContext, scope: ApiKeyScope): boolean {
     return context.scopes.includes(scope);
   }
+}
+
+function isUniqueViolation(cause: unknown): boolean {
+  return typeof cause === "object" && cause !== null && (cause as { code?: unknown }).code === "23505";
 }

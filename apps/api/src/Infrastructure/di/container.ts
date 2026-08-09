@@ -63,6 +63,8 @@ import { createSyllabusRouter }        from "../../Presentation/routes/syllabus/
 import { createApiKeyRouter }          from "../../Presentation/routes/apiKey/apiKeyRoutes";
 import { createIntegrationRouter }     from "../../Presentation/routes/integration/integrationRoutes";
 import { createAgendaRouter }          from "../../Presentation/routes/agenda/agendaRoutes";
+import { createApiContractRouter, createApiSubscriptionRouter } from "../../Presentation/routes/apiContract/apiContractRoutes";
+import { createDataQualityRouter } from "../../Presentation/routes/dataQuality/dataQualityRoutes";
 import { configureSessionFamilyAccess } from "../../Application/services/auth/token/sessionFamilyAccess";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
@@ -129,6 +131,9 @@ export interface AppRouters {
   apiKeys:         Hono;
   integrations:    Hono;
   agenda:          Hono;
+  apiContracts:     Hono;
+  apiSubscriptions: Hono;
+  dataQuality:      Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -201,8 +206,11 @@ export function buildContainer(db: Db): AppContainer {
     teams:           createTeamRouter(services.teamService),
     syllabus:        createSyllabusRouter(services.syllabusService),
     apiKeys:         createApiKeyRouter(services.apiKeyService),
-    integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService),
+    integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService, services.apiContractService),
     agenda:          createAgendaRouter(services.agendaService),
+    apiContracts:    createApiContractRouter(services.apiContractService),
+    apiSubscriptions: createApiSubscriptionRouter(services.apiContractService),
+    dataQuality:     createDataQualityRouter(services.dataQualityService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

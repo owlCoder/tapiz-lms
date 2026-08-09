@@ -19,6 +19,8 @@ import {
   AdminNewsPage,
   AdminLicensesPage,
   AdminApiKeysPage,
+  ApiLifecyclePage,
+  DataQualityPage,
   AdminPlansPage,
   AdminBillingPage,
   AdminBillingUsagePage,
@@ -231,6 +233,8 @@ export function AppRoutes() {
         <Route path="audit" element={<AdminAuditPage />} />
         <Route path="licenses" element={<AdminLicensesPage />} />
         <Route path="api-keys" element={<AdminApiKeysPage />} />
+        <Route path="api-lifecycle" element={<ApiLifecyclePage />} />
+        <Route path="data-quality" element={<DataQualityPage />} />
         <Route path="plans" element={<AdminPlansPage />} />
         <Route path="billing" element={<AdminBillingPage />} />
         <Route path="billing/usage" element={<AdminBillingUsagePage />} />
@@ -256,6 +260,8 @@ export function AppRoutes() {
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />
         <Route path="api-keys" element={<AdminApiKeysPage />} />
+        <Route path="api-lifecycle" element={<ApiLifecyclePage />} />
+        <Route path="data-quality" element={<DataQualityPage />} />
       </Route>
 
       <Route path="/403" element={<ForbiddenPage />} />

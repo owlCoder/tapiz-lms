@@ -867,6 +867,8 @@
       "all": "Tout (illimité)"
     }
   },
+  "apiLifecycle": { "title": "Centre du cycle de vie API", "subtitle": "Versions et changements pour /integrations/v1.", "createTitle": "Nouvelle version", "notesPlaceholder": "Notes de migration", "timeline": "Chronologie", "subscriptions": "Notifications par clé API", "inApp": "Notifications dans l’application", "noNotes": "Aucune note.", "breaking": "changement incompatible", "empty": "Aucune version.", "error": "Impossible de charger.", "noScope": "Aucun périmètre.", "unchangedBehavior": "Les endpoints pull existants restent inchangés.", "actions": { "newVersion": "Nouvelle version", "publish": "Publier" } },
+  "dataQuality": { "title": "Centre des exceptions de qualité des données", "subtitle": "Diagnostic avec statut explicite.", "exceptions": "Exceptions", "empty": "Aucune exception.", "resolutionPrompt": "Note de résolution :", "lastRun": "Dernière analyse : {{status}} · {{count}} exceptions", "universityPlaceholder": "ID université", "facultyPlaceholder": "ID faculté", "columns": { "check": "Contrôle", "entity": "Entité", "severity": "Gravité", "status": "Statut", "lastSeen": "Dernière détection", "actions": "Actions" }, "actions": { "run": "Lancer l’analyse", "acknowledge": "Accuser réception", "resolve": "Résoudre", "reopen": "Rouvrir" } },
   "apiKeys": {
     "title": "Clés API",
     "subtitle": "Gérer les clés d'accès machine-à-machine · {{count}} enregistrement(s)",

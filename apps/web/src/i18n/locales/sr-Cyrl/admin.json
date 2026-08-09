@@ -867,6 +867,8 @@
       "all": "Све (неограничено)"
     }
   },
+  "apiLifecycle": { "title": "API lifecycle центар", "subtitle": "Верзије и промене за /integrations/v1.", "createTitle": "Нова верзија", "notesPlaceholder": "Напомене за миграцију", "timeline": "Временска линија", "subscriptions": "Обавештења по API кључу", "inApp": "Обавештења у апликацији", "noNotes": "Без напомена.", "breaking": "прекидајућа промена", "empty": "Нема верзија.", "error": "Грешка при учитавању.", "noScope": "Опсег није доступан.", "unchangedBehavior": "Постојећи pull endpoint-и остају непромењени.", "actions": { "newVersion": "Нова верзија", "publish": "Објави" } },
+  "dataQuality": { "title": "Центар за квалитет података", "subtitle": "Дијагностика са експлицитним статусом изузетака.", "exceptions": "Изузеци", "empty": "Нема изузетака.", "resolutionPrompt": "Напомена о решавању:", "lastRun": "Последње скенирање: {{status}} · {{count}} изузетака", "universityPlaceholder": "ID универзитета", "facultyPlaceholder": "ID факултета", "columns": { "check": "Провера", "entity": "Ентитет", "severity": "Озбиљност", "status": "Статус", "lastSeen": "Последњи пут", "actions": "Акције" }, "actions": { "run": "Покрени скенирање", "acknowledge": "Потврди", "resolve": "Реши", "reopen": "Поново отвори" } },
   "apiKeys": {
     "title": "API кључеви",
     "subtitle": "Управљање приступним кључевима за машина-до-машина интеграције · {{count}} запис(а)",

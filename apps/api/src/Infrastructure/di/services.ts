@@ -76,6 +76,10 @@ import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceCl
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
 import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
+import { ApiContractService } from "../../Application/services/apiContract/ApiContractService";
+import { DataQualityService } from "../../Application/services/dataQuality/DataQualityService";
+import type { IApiContractService } from "../../Domain/services/apiContract/IApiContractService";
+import type { IDataQualityService } from "../../Domain/services/dataQuality/IDataQualityService";
 import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
 import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
 import type { ITimetableService } from "../../Domain/services/timetable/ITimetableService";
@@ -143,6 +147,8 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   resourceBookingService:  IResourceBookingService;
   timetableService:        ITimetableService;
   timetablePdfClient:      TimetablePdfClient;
+  apiContractService:      IApiContractService;
+  dataQualityService:      IDataQualityService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -191,5 +197,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildResourceBookingServices(r, logger),
     ...buildTimetableServices(r, logger),
     agendaService: new AgendaService(r.agendaRepo),
+    apiContractService: new ApiContractService(r.apiContractRepo, content.auditService),
+    dataQualityService: new DataQualityService(r.dataQualityRepo, content.auditService),
   };
 }

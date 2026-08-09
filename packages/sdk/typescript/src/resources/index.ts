@@ -31,6 +31,8 @@ import { examService } from "./exams";
 import { teamService } from "./teams";
 import { syllabusService } from "./syllabus";
 import { agendaService } from "./agenda";
+import { apiLifecycleService } from "./api-lifecycle";
+import { dataQualityService } from "./data-quality";
 
 export * from "./activity-log";
 export * from "./admin";
@@ -64,6 +66,8 @@ export * from "./exams";
 export * from "./teams";
 export * from "./syllabus";
 export * from "./agenda";
+export * from "./api-lifecycle";
+export * from "./data-quality";
 
 export const resources = {
   activityLog: activityLogService,
@@ -105,4 +109,6 @@ export const resources = {
   teams: teamService,
   syllabus: syllabusService,
   agenda: agendaService,
+  apiLifecycle: apiLifecycleService,
+  dataQuality: dataQualityService,
 } as const;

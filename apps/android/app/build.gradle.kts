@@ -20,8 +20,8 @@ val keystoreProps = Properties().also { props ->
  * The app is still in Google's *closed testing* track (not yet approved for public
  * listing), so builds deliberately target the dev API — that is the correct endpoint for
  * the current stage, not an oversight. Once the app is approved and promoted to the
- * public/production track, flip `IS_PUBLIC_RELEASE` to `true`; from then on the build
- * defaults to production and the guard below refuses to produce a signed release against
+ * Debug builds use dev; release builds use production, and the release guard refuses to
+ * produce a signed release against
  * anything else.
  *
  * Override per-invocation when needed:
@@ -30,20 +30,17 @@ val keystoreProps = Properties().also { props ->
 val PROD_API_BASE_URL = "https://api.tapiz.site/api/"
 val DEV_API_BASE_URL = "https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/"
 
-// Flip to `true` when promoting to the public Play track (see CHANGELOG / release checklist).
-val IS_PUBLIC_RELEASE = false
-
-val defaultApiBaseUrl = if (IS_PUBLIC_RELEASE) PROD_API_BASE_URL else DEV_API_BASE_URL
-val apiBaseUrl: String = (findProperty("apiBaseUrl") as String?) ?: defaultApiBaseUrl
+val apiBaseUrlOverride: String? = findProperty("apiBaseUrl") as String?
+val allowNonProductionRelease = (findProperty("allowNonProductionRelease") as String?)?.toBoolean() == true
+val debugApiBaseUrl = apiBaseUrlOverride ?: DEV_API_BASE_URL
+val releaseApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
 
 gradle.taskGraph.whenReady {
-    val isReleaseBuild = allTasks.any { it.name.contains("Release") && it.project.name == project.name }
-    if (isReleaseBuild && IS_PUBLIC_RELEASE && apiBaseUrl != PROD_API_BASE_URL) {
+    val buildsRelease = allTasks.any { it.project == project && it.name.contains("Release") }
+    if (buildsRelease && !allowNonProductionRelease && releaseApiBaseUrl != PROD_API_BASE_URL) {
         throw GradleException(
-            "Public release build is pointed at a non-production API ($apiBaseUrl).\n" +
-                "Release artifacts are signed with the production keystore and are uploadable to Play, " +
-                "so a public release must target $PROD_API_BASE_URL.\n" +
-                "Drop the -PapiBaseUrl override to build a public release.",
+            "Release builds must target $PROD_API_BASE_URL. " +
+                "For a controlled QA build, add -PallowNonProductionRelease=true.",
         )
     }
 }
@@ -56,16 +53,15 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 36
-        versionCode = 37
+        versionCode = 38
         // Versioning scheme: major is always 1, followed by build date DDMMYY,
         // plus a platform suffix — "-a" for Android, "-w" for web — e.g.
         // "1.120726-a" for 2026-07-12. An optional ".N" same-day build counter
         // is added for a same-day re-release, e.g. "1.120726.1-a". versionCode
         // still increments normally (Play Store requires a monotonically
         // increasing integer regardless of versionName format).
-        versionName = "1.200726-a"
+        versionName = "1.090826-a"
 
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     signingConfigs {
@@ -80,9 +76,11 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
         }
         release {
             isMinifyEnabled = true
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(

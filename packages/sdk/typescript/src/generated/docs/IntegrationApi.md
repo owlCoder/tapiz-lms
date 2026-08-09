@@ -4,9 +4,54 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**integrationChangelog**](#integrationchangelog) | **GET** /integrations/v1/meta/changelog | |
 |[**integrationGrades**](#integrationgrades) | **GET** /integrations/v1/grades | |
 |[**integrationGradesExport**](#integrationgradesexport) | **GET** /integrations/v1/grades/export | |
 |[**integrationStudents**](#integrationstudents) | **GET** /integrations/v1/students | |
+
+# **integrationChangelog**
+> Array<IntegrationChangelog200ResponseInner> integrationChangelog()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationApi(configuration);
+
+const { status, data } = await apiInstance.integrationChangelog();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<IntegrationChangelog200ResponseInner>**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationGrades**
 > Array<IntegrationGrades200ResponseInner> integrationGrades()

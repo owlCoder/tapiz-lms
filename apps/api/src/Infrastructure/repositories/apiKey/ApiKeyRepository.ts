@@ -52,7 +52,25 @@ export class ApiKeyRepository implements IApiKeyRepository {
 
   findByPrefix(keyPrefix: string): Promise<Result<ApiKeyLookupRow | null>> {
     return repoTry("ApiKeyRepository.findByPrefix", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.select().from(apiKeys).where(eq(apiKeys.keyPrefix, keyPrefix)).limit(1);
+      const [row] = await this.db.select().from(apiKeys).where(and(eq(apiKeys.keyPrefix, keyPrefix), sql`length(${apiKeys.keyPrefix}) = 16`)).limit(1);
+      if (!row) return null;
+      return {
+        id: row.id,
+        keyHash: row.keyHash,
+        universityId: row.universityId,
+        facultyId: row.facultyId,
+        scopes: row.scopes,
+        revokedAt: row.revokedAt,
+      };
+    });
+  }
+
+  findByLegacyPrefix(keyPrefix: string): Promise<Result<ApiKeyLookupRow | null>> {
+    return repoTry("ApiKeyRepository.findByLegacyPrefix", MessageCode.INTERNAL_ERROR, async () => {
+      const rows = await this.db.select().from(apiKeys).where(and(eq(apiKeys.keyPrefix, keyPrefix), sql`length(${apiKeys.keyPrefix}) = 10`)).limit(2);
+      // A legacy collision cannot be safely disambiguated from the short prefix. Fail closed.
+      if (rows.length !== 1) return null;
+      const row = rows[0];
       if (!row) return null;
       return {
         id: row.id,

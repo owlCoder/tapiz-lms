@@ -97,6 +97,14 @@ Class | Method | HTTP request | Description
 *AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** /admin/universities/{id} | 
 *AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo | 
 *AgendaApi* | [**agendaMy**](docs/AgendaApi.md#agendamy) | **GET** /agenda/my | 
+*ApiContractApi* | [**apiContractChangeCreate**](docs/ApiContractApi.md#apicontractchangecreate) | **POST** /api-contract-versions/{id}/changes | 
+*ApiContractApi* | [**apiContractChangeList**](docs/ApiContractApi.md#apicontractchangelist) | **GET** /api-contract-versions/{id}/changes | 
+*ApiContractApi* | [**apiContractVersionCreate**](docs/ApiContractApi.md#apicontractversioncreate) | **POST** /api-contract-versions | 
+*ApiContractApi* | [**apiContractVersionGet**](docs/ApiContractApi.md#apicontractversionget) | **GET** /api-contract-versions/{id} | 
+*ApiContractApi* | [**apiContractVersionList**](docs/ApiContractApi.md#apicontractversionlist) | **GET** /api-contract-versions | 
+*ApiContractApi* | [**apiContractVersionPatch**](docs/ApiContractApi.md#apicontractversionpatch) | **PATCH** /api-contract-versions/{id} | 
+*ApiContractApi* | [**apiSubscriptionList**](docs/ApiContractApi.md#apisubscriptionlist) | **GET** /api-key-subscriptions | 
+*ApiContractApi* | [**apiSubscriptionUpsert**](docs/ApiContractApi.md#apisubscriptionupsert) | **PUT** /api-key-subscriptions | 
 *ApiKeyApi* | [**apiKeyCreate**](docs/ApiKeyApi.md#apikeycreate) | **POST** /api-keys | 
 *ApiKeyApi* | [**apiKeyList**](docs/ApiKeyApi.md#apikeylist) | **GET** /api-keys | 
 *ApiKeyApi* | [**apiKeyRevoke**](docs/ApiKeyApi.md#apikeyrevoke) | **PATCH** /api-keys/{id}/revoke | 
@@ -166,6 +174,12 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | 
 *BillingApi* | [**billingUsageOverview**](docs/BillingApi.md#billingusageoverview) | **GET** /admin/billing/usage-overview | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
+*DataQualityApi* | [**dataQualityExceptionGet**](docs/DataQualityApi.md#dataqualityexceptionget) | **GET** /data-quality/exceptions/{id} | 
+*DataQualityApi* | [**dataQualityExceptionList**](docs/DataQualityApi.md#dataqualityexceptionlist) | **GET** /data-quality/exceptions | 
+*DataQualityApi* | [**dataQualityExceptionPatch**](docs/DataQualityApi.md#dataqualityexceptionpatch) | **PATCH** /data-quality/exceptions/{id} | 
+*DataQualityApi* | [**dataQualityExceptionReopen**](docs/DataQualityApi.md#dataqualityexceptionreopen) | **POST** /data-quality/exceptions/{id}/reopen | 
+*DataQualityApi* | [**dataQualityRunList**](docs/DataQualityApi.md#dataqualityrunlist) | **GET** /data-quality/runs | 
+*DataQualityApi* | [**dataQualityRunStart**](docs/DataQualityApi.md#dataqualityrunstart) | **POST** /data-quality/runs | 
 *DecksApi* | [**deckAcquireLease**](docs/DecksApi.md#deckacquirelease) | **POST** /decks/{id}/lease | 
 *DecksApi* | [**deckCreate**](docs/DecksApi.md#deckcreate) | **POST** /decks | 
 *DecksApi* | [**deckDelete**](docs/DecksApi.md#deckdelete) | **DELETE** /decks/{id} | 
@@ -328,6 +342,7 @@ Class | Method | HTTP request | Description
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
 *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
+*IntegrationApi* | [**integrationChangelog**](docs/IntegrationApi.md#integrationchangelog) | **GET** /integrations/v1/meta/changelog | 
 *IntegrationApi* | [**integrationGrades**](docs/IntegrationApi.md#integrationgrades) | **GET** /integrations/v1/grades | 
 *IntegrationApi* | [**integrationGradesExport**](docs/IntegrationApi.md#integrationgradesexport) | **GET** /integrations/v1/grades/export | 
 *IntegrationApi* | [**integrationStudents**](docs/IntegrationApi.md#integrationstudents) | **GET** /integrations/v1/students | 
@@ -651,9 +666,15 @@ Class | Method | HTTP request | Description
  - [AgendaMy200Response](docs/AgendaMy200Response.md)
  - [AgendaMy200ResponseItemsInner](docs/AgendaMy200ResponseItemsInner.md)
  - [AgendaMy200ResponseItemsInnerTarget](docs/AgendaMy200ResponseItemsInnerTarget.md)
+ - [ApiContractChangeCreateRequest](docs/ApiContractChangeCreateRequest.md)
+ - [ApiContractVersionCreateRequest](docs/ApiContractVersionCreateRequest.md)
+ - [ApiContractVersionList200ResponseInner](docs/ApiContractVersionList200ResponseInner.md)
+ - [ApiContractVersionPatchRequest](docs/ApiContractVersionPatchRequest.md)
  - [ApiKeyCreate201Response](docs/ApiKeyCreate201Response.md)
  - [ApiKeyCreateRequest](docs/ApiKeyCreateRequest.md)
  - [ApiKeyList200ResponseInner](docs/ApiKeyList200ResponseInner.md)
+ - [ApiSubscriptionList200ResponseInner](docs/ApiSubscriptionList200ResponseInner.md)
+ - [ApiSubscriptionUpsertRequest](docs/ApiSubscriptionUpsertRequest.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
@@ -747,6 +768,13 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
  - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
+ - [DataQualityExceptionList200Response](docs/DataQualityExceptionList200Response.md)
+ - [DataQualityExceptionList200ResponseDataInner](docs/DataQualityExceptionList200ResponseDataInner.md)
+ - [DataQualityExceptionPatchRequest](docs/DataQualityExceptionPatchRequest.md)
+ - [DataQualityRunList200Response](docs/DataQualityRunList200Response.md)
+ - [DataQualityRunList200ResponseDataInner](docs/DataQualityRunList200ResponseDataInner.md)
+ - [DataQualityRunList200ResponseDataInnerSummary](docs/DataQualityRunList200ResponseDataInnerSummary.md)
+ - [DataQualityRunStartRequest](docs/DataQualityRunStartRequest.md)
  - [DeckCreate201Response](docs/DeckCreate201Response.md)
  - [DeckCreate201ResponseDeckConfig](docs/DeckCreate201ResponseDeckConfig.md)
  - [DeckCreate201ResponseSlides](docs/DeckCreate201ResponseSlides.md)
@@ -884,6 +912,8 @@ Class | Method | HTTP request | Description
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [IntegrationChangelog200ResponseInner](docs/IntegrationChangelog200ResponseInner.md)
+ - [IntegrationChangelog200ResponseInnerChangesInner](docs/IntegrationChangelog200ResponseInnerChangesInner.md)
  - [IntegrationGrades200ResponseInner](docs/IntegrationGrades200ResponseInner.md)
  - [IntegrationStudents200ResponseInner](docs/IntegrationStudents200ResponseInner.md)
  - [KnowledgeBankAttemptsExport200ResponseInner](docs/KnowledgeBankAttemptsExport200ResponseInner.md)

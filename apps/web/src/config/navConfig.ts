@@ -76,6 +76,8 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
       },
     },
     { kind: "item", item: { label: t("nav.apiKeys"), to: "/super-admin/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
+    { kind: "item", item: { label: t("nav.apiLifecycle"), to: "/super-admin/api-lifecycle", icon: createElement(Wrench, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.dataQuality"), to: "/super-admin/data-quality", icon: createElement(ClipboardCheck, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.news"),  to: "/super-admin/news",  icon: Icons.fileText } },
     { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
   ];
@@ -127,6 +129,8 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
       },
     },
     { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
+    { kind: "item", item: { label: t("nav.apiLifecycle"), to: "/faculty-manager/api-lifecycle", icon: createElement(Wrench, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.dataQuality"), to: "/faculty-manager/data-quality", icon: createElement(ClipboardCheck, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.audit"),   to: "/faculty-manager/audit",    icon: Icons.history } },
   ];
 }

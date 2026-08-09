@@ -19,6 +19,23 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+val PROD_API_BASE_URL = "https://api.tapiz.site/api/"
+val DEV_API_BASE_URL = "https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/"
+val apiBaseUrlOverride: String? = findProperty("apiBaseUrl") as String?
+val allowNonProductionRelease = (findProperty("allowNonProductionRelease") as String?)?.toBoolean() == true
+val debugApiBaseUrl = apiBaseUrlOverride ?: DEV_API_BASE_URL
+val releaseApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
+
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any { it.project == project && it.name.contains("Release") }
+    if (buildsRelease && !allowNonProductionRelease && releaseApiBaseUrl != PROD_API_BASE_URL) {
+        throw GradleException(
+            "Release builds must target $PROD_API_BASE_URL. " +
+                "For a controlled QA build, add -PallowNonProductionRelease=true.",
+        )
+    }
+}
+
 android {
     namespace = "rs.tapizlabs.lms.admin"
     compileSdk = 36
@@ -27,13 +44,12 @@ android {
         applicationId = "rs.tapizlabs.lms.admin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.120726.1-a"
+        versionCode = 9
+        versionName = "1.090826-a"
 
         // Dev API — the backend contracts this app talks to are still being
         // migrated in parallel. Switch to the production URL only when
         // promoting a build to a real release track.
-        buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
     }
 
     signingConfigs {
@@ -50,13 +66,11 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
         }
         release {
             isMinifyEnabled = true
-            // TEMPORARY: release builds point at the dev API while this build is
-            // under test. Switch back to "https://api.tapiz.site/api/" before
-            // promoting a build to a real release track.
-            buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }

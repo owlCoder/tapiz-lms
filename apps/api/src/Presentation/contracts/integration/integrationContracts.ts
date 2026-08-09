@@ -4,6 +4,7 @@ import {
   integrationGradesExportQuerySchema, integrationGradesQuerySchema, integrationStudentsQuerySchema,
 } from "../../schemas/integration/integrationSchemas";
 import { integrationGradeListSchema, integrationStudentListSchema } from "./integrationResponses";
+import { apiContractChangelogSchema } from "../apiContract/apiContractResponses";
 
 // Public machine-to-machine read API (external systems, e.g. a university's student-records
 // office). API-key-auth, not JWT — never exposed to the SDK/UI (`clientTargets: []`).
@@ -57,7 +58,19 @@ export const integrationStudentsContract = defineContract({
   }, [400, 401, 403, 500]),
 });
 
+export const integrationChangelogContract = defineContract({
+  operationId: "integrationChangelog",
+  tags: ["integration"],
+  method: "get",
+  path: "/meta/changelog",
+  security: { type: "none" },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({ 200: { json: apiContractChangelogSchema } }, [500]),
+});
+
 export const integrationContractManifest = defineContractRouter({
   prefix: "/integrations/v1",
-  routes: [integrationGradesContract, integrationGradesExportContract, integrationStudentsContract],
+  routes: [integrationGradesContract, integrationGradesExportContract, integrationStudentsContract, integrationChangelogContract],
 });

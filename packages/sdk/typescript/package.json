@@ -127,6 +127,14 @@
       "types": "./dist/resources/api-keys/index.d.ts",
       "import": "./dist/resources/api-keys/index.js"
     },
+    "./api-lifecycle": {
+      "types": "./dist/resources/api-lifecycle/index.d.ts",
+      "import": "./dist/resources/api-lifecycle/index.js"
+    },
+    "./data-quality": {
+      "types": "./dist/resources/data-quality/index.d.ts",
+      "import": "./dist/resources/data-quality/index.js"
+    },
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",
       "import": "./dist/resources/notifications/index.js"

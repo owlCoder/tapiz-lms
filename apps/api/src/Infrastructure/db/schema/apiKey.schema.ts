@@ -1,6 +1,7 @@
 import {
-  pgTable, serial, varchar, integer, text, timestamp, index, bigint,
+  pgTable, serial, varchar, integer, text, timestamp, index, uniqueIndex, bigint,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { universities, faculties } from "./institution.schema";
 
 // Machine-to-machine access keys ("Direction B" integrations — an external system pulls
@@ -32,6 +33,9 @@ export const apiKeys = pgTable("api_keys", {
 }, (t) => [
   index("idx_api_keys_university").on(t.universityId),
   index("idx_api_keys_faculty").on(t.facultyId),
+  // Legacy rows have a 10-character prefix and remain verifiable through the fallback path.
+  // New rows use 16 characters and are unique at the database boundary.
+  uniqueIndex("uq_api_keys_key_prefix_v2").on(t.keyPrefix).where(sql`length(${t.keyPrefix}) = 16`),
 ]);
 
 export type ApiKeyRow = typeof apiKeys.$inferSelect;

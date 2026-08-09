@@ -76,6 +76,8 @@ export const AdminNewsPage = lazyWithNs(() => import("../../pages/admin/AdminNew
 export const AdminAuditPage = lazyWithNs(() => import("../../pages/admin/AdminAuditPage"), ["audit", "admin", "common"]);
 export const AdminLicensesPage = lazyWithNs(() => import("../../pages/admin/AdminLicensesPage"), ["admin", "common"]);
 export const AdminApiKeysPage = lazyWithNs(() => import("../../pages/admin/AdminApiKeysPage"), ["admin", "common"]);
+export const ApiLifecyclePage = lazyWithNs(() => import("../../pages/admin/ApiLifecyclePage"), ["admin", "common"]);
+export const DataQualityPage = lazyWithNs(() => import("../../pages/faculty-manager/DataQualityPage"), ["admin", "common"]);
 export const AdminPlansPage = lazyWithNs(() => import("../../pages/admin/AdminPlansPage"), ["admin", "common"]);
 export const AdminBillingPage = lazyWithNs(() => import("../../pages/admin/AdminBillingPage"), ["admin", "common"]);
 export const AdminBillingUsagePage = lazyWithNs(() => import("../../pages/admin/AdminBillingUsagePage"), ["admin", "common", "storageAdmin"]);

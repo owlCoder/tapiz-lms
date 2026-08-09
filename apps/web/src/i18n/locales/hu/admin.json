@@ -867,6 +867,8 @@
       "all": "Összes (korlátlan)"
     }
   },
+  "apiLifecycle": { "title": "API-életciklus központ", "subtitle": "Verziók és változások az /integrations/v1 útvonalhoz.", "createTitle": "Új verzió", "notesPlaceholder": "Migrációs megjegyzések", "timeline": "Verzió idővonala", "subscriptions": "API-kulcs értesítések", "inApp": "Alkalmazáson belüli értesítések", "noNotes": "Nincs megjegyzés.", "breaking": "törő változás", "empty": "Nincs verzió.", "error": "Nem tölthető be.", "noScope": "Nincs hatókör.", "unchangedBehavior": "A meglévő pull végpontok változatlanok.", "actions": { "newVersion": "Új verzió", "publish": "Közzététel" } },
+  "dataQuality": { "title": "Adatminőségi kivételközpont", "subtitle": "Diagnosztika explicit kivételállapottal.", "exceptions": "Kivételek", "empty": "Nincs kivétel.", "resolutionPrompt": "Megoldási megjegyzés:", "lastRun": "Utolsó vizsgálat: {{status}} · {{count}} kivétel", "universityPlaceholder": "Egyetem ID", "facultyPlaceholder": "Kar ID", "columns": { "check": "Ellenőrzés", "entity": "Entitás", "severity": "Súlyosság", "status": "Állapot", "lastSeen": "Utoljára látva", "actions": "Műveletek" }, "actions": { "run": "Vizsgálat", "acknowledge": "Nyugtázás", "resolve": "Megoldás", "reopen": "Újranyitás" } },
   "apiKeys": {
     "title": "API kulcsok",
     "subtitle": "Gép-gép hozzáférési kulcsok kezelése · {{count}} rekord",

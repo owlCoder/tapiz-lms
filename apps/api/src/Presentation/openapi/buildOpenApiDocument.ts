@@ -66,6 +66,8 @@ import { departmentUsageContractManifest } from "../contracts/admin/departmentUs
 import { resourceBookingContractManifest } from "../contracts/resourceBooking/resourceBookingContracts";
 import { timetableContractManifest } from "../contracts/timetable/timetableContracts";
 import { agendaContractManifest } from "../contracts/agenda/agendaContracts";
+import { apiContractVersionContractManifest, apiSubscriptionContractManifest } from "../contracts/apiContract/apiContractContracts";
+import { dataQualityContractManifest } from "../contracts/dataQuality/dataQualityContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -142,6 +144,9 @@ const MANIFESTS: readonly ContractManifest[] = [
   resourceBookingContractManifest,
   timetableContractManifest,
   agendaContractManifest,
+  apiContractVersionContractManifest,
+  apiSubscriptionContractManifest,
+  dataQualityContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

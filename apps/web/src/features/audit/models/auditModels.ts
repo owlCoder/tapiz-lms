@@ -12,7 +12,9 @@ export type AuditAction =
   | "assistant_created" | "department_created" | "department_archived" | "chair_created" | "chair_archived"
   | "faculty_created" | "faculty_deleted" | "university_created" | "university_deleted"
   | "manager_created" | "manager_deleted"
-  | "invoice_created" | "invoice_updated" | "invoice_issued" | "invoice_paid" | "invoice_voided";
+  | "invoice_created" | "invoice_updated" | "invoice_issued" | "invoice_paid" | "invoice_voided"
+  | "api_contract_version_created" | "api_contract_version_updated" | "api_contract_change_created"
+  | "api_change_subscription_updated" | "data_quality_run_started" | "data_quality_exception_updated";
 
 export interface AuditLogEntry {
   id: number;
