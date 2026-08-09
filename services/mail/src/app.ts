@@ -22,8 +22,13 @@ import { sendInvoiceReminderRouter } from "./routes/sendInvoiceReminderRoute";
 import { sendNewSignInRouter } from "./routes/sendNewSignInRoute";
 import { docsHtml } from "./core/docs";
 import { apiKeyAuth } from "./middleware/authMiddleware";
+import { createReadyRouter } from "./routes/readyRoute";
 
 const app = new Hono();
+
+// Public readiness for the LMS status aggregator. It deliberately sits outside
+// the authenticated /api/mail/* send surface and never sends a test message.
+app.route("/api/ready", createReadyRouter());
 
 // ── CORS ──────────────────────────────────────────────────────────
 const allowedOrigins =
