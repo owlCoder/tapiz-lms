@@ -1,6 +1,6 @@
 // Hooks for cell-save queuing and column drag-and-drop in score sheets.
 import { useQueryClient } from "@tanstack/react-query";
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
@@ -11,6 +11,15 @@ import { useAutoVersion } from "./useAutoVersion";
 
 export type CellSaveState = "idle" | "saving" | "error";
 
+interface CellEdit {
+  rowId: number;
+  colId: number;
+  before: string;
+  after: string;
+}
+
+const MAX_CELL_HISTORY = 100;
+
 export function useCellSaveQueue(activeSheetId: number | null) {
   const qc = useQueryClient();
   const { showToast } = useToast();
@@ -20,9 +29,25 @@ export function useCellSaveQueue(activeSheetId: number | null) {
   const pendingCount = useRef(0);
   const latestFailedSave = useRef(0);
   const saveSequence = useRef(0);
+  const undoStack = useRef<CellEdit[]>([]);
+  const redoStack = useRef<CellEdit[]>([]);
+  const [historyState, setHistoryState] = useState({ canUndo: false, canRedo: false });
   const { scheduleVersion } = useAutoVersion(activeSheetId);
 
-  const handleCellSave = useCallback(
+  const syncHistoryState = useCallback(() => {
+    setHistoryState({
+      canUndo: undoStack.current.length > 0,
+      canRedo: redoStack.current.length > 0,
+    });
+  }, []);
+
+  useEffect(() => {
+    undoStack.current = [];
+    redoStack.current = [];
+    setHistoryState({ canUndo: false, canRedo: false }); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [activeSheetId]);
+
+  const queueCellSave = useCallback(
     (rowId: number, colId: number, value: string) => {
       if (!activeSheetId) return;
 
@@ -81,7 +106,52 @@ export function useCellSaveQueue(activeSheetId: number | null) {
     [qc, activeSheetId, scheduleVersion, showToast, t],
   );
 
-  return { savingCell: saveState === "saving", saveState, handleCellSave };
+  const handleCellSave = useCallback((rowId: number, colId: number, value: string) => {
+    if (!activeSheetId) return;
+    const currentSheet = qc.getQueryData<SheetFull>(qk.sheet(activeSheetId));
+    const currentValue = currentSheet?.rows.find((row) => row.id === rowId)?.computedCells[colId];
+    const before = currentValue == null ? "" : String(currentValue);
+    if (before === value) return;
+
+    undoStack.current = [
+      ...undoStack.current,
+      { rowId, colId, before, after: value },
+    ].slice(-MAX_CELL_HISTORY);
+    redoStack.current = [];
+    syncHistoryState();
+    queueCellSave(rowId, colId, value);
+  }, [activeSheetId, qc, queueCellSave, syncHistoryState]);
+
+  const undo = useCallback(() => {
+    const edit = undoStack.current.pop();
+    if (!edit) return;
+    redoStack.current.push(edit);
+    syncHistoryState();
+    queueCellSave(edit.rowId, edit.colId, edit.before);
+  }, [queueCellSave, syncHistoryState]);
+
+  const redo = useCallback(() => {
+    const edit = redoStack.current.pop();
+    if (!edit) return;
+    undoStack.current.push(edit);
+    syncHistoryState();
+    queueCellSave(edit.rowId, edit.colId, edit.after);
+  }, [queueCellSave, syncHistoryState]);
+
+  const flushSaves = useCallback(async () => {
+    await saveQueue.current;
+  }, []);
+
+  return {
+    savingCell: saveState === "saving",
+    saveState,
+    handleCellSave,
+    canUndo: historyState.canUndo,
+    canRedo: historyState.canRedo,
+    undo,
+    redo,
+    flushSaves,
+  };
 }
 
 export function useRowInfoSave(activeSheetId: number | null) {

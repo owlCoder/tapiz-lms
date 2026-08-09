@@ -18,6 +18,9 @@
       "saving": "Enregistrement...",
       "error": "Non enregistré"
     },
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "saveNow": "Enregistrer maintenant",
     "fullscreen": {
       "enter": "Plein écran",
       "exit": "Quitter le plein écran",

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ConfirmDialog, Download, Info, Pdf, RefreshCw, Save, SidePanel } from "@tapizlabs/ui";
+import { ChevronLeft, ConfirmDialog, Download, Info, Maximize, Minimize, Pdf, RefreshCw, Save, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
@@ -33,6 +33,7 @@ import { LayoutRibbon } from "./editor/LayoutRibbon";
 import { ReviewPanel } from "./editor/ReviewPanel";
 import { FindReplacePanel } from "./editor/FindReplacePanel";
 import { ReferencesPanel } from "./editor/ReferencesPanel";
+import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
 
 interface Props {
   documentId: number;
@@ -41,10 +42,11 @@ interface Props {
 }
 
 /** Square icon button of the top bar, matching the Decks toolbar's `ToolButton`. */
-function ToolButton({ onClick, title, disabled, children }: {
+function ToolButton({ onClick, title, disabled, active = false, children }: {
   onClick: () => void;
   title: string;
   disabled?: boolean;
+  active?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -53,8 +55,11 @@ function ToolButton({ onClick, title, disabled, children }: {
       onClick={onClick}
       title={title}
       aria-label={title}
+      aria-pressed={active || undefined}
       disabled={disabled}
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent text-txt-2 transition-colors hover:bg-ink-300 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-35"
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors disabled:pointer-events-none disabled:opacity-35 ${
+        active ? "bg-primary-300/10 text-primary-300" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+      }`}
     >
       {children}
     </button>
@@ -115,13 +120,17 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   const [linkState, setLinkState] = useState<{ open: boolean; href: string; text: string }>({
     open: false, href: "", text: "",
   });
-  const [editorFullscreen, setEditorFullscreen] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingArchive, setExportingArchive] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
+  const {
+    isFullscreen: editorFullscreen,
+    transitionClassName: fullscreenTransitionClass,
+    toggle: toggleEditorFullscreen,
+  } = useTapizFullscreen(shellRef);
 
   const { urlFor, uploadImage, ensureResolved, validate } = useInlineImages({
     upload: (file) => documentService.uploadImage(documentId, file).then((r) => r.data),
@@ -180,28 +189,6 @@ export function DocumentEditor({ documentId, onBack }: Props) {
 
   const onEditorReady = useCallback((editor: Editor | null) => {
     setEditorInstance(editor);
-  }, []);
-
-  const toggleEditorFullscreen = useCallback(() => {
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
-      return;
-    }
-    void shellRef.current?.requestFullscreen().catch(() => {});
-  }, []);
-
-  /*
-   * Track the real fullscreen state rather than assuming the toggle worked: Esc, F11 and the
-   * browser's own chrome can all leave fullscreen without the button being pressed, and
-   * `requestFullscreen` can be rejected outright.
-   */
-  useEffect(() => {
-    const sync = () => {
-      const el = shellRef.current;
-      setEditorFullscreen(Boolean(el && document.fullscreenElement === el));
-    };
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
 
   useEffect(() => {
@@ -437,7 +424,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
       // the editor fills it flush rather than nesting a second rounded surface inside it. In
       // fullscreen the shell IS the viewport, so the fill is made opaque - a translucent surface
       // has no page behind it once the element is promoted to the browser's fullscreen layer.
-      className={`flex min-h-0 flex-1 flex-col overflow-hidden ${
+      className={`${fullscreenTransitionClass} flex min-h-0 flex-1 flex-col overflow-hidden ${
         editorFullscreen ? "h-screen bg-ink-300" : "bg-ink-300/70"
       }`}
     >
@@ -514,9 +501,9 @@ export function DocumentEditor({ documentId, onBack }: Props) {
             <Save size={15} />
           </ToolButton>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             {editorInstance && wordCount > 0 && (
-              <span className="hidden text-xs text-txt-3 sm:inline">
+              <span className="mr-1 hidden rounded-md bg-ink-200/70 px-2 py-1 text-xs text-txt-3 lg:inline-flex">
                 {wordCount} {t("review.words").toLowerCase()}
               </span>
             )}
@@ -540,14 +527,22 @@ export function DocumentEditor({ documentId, onBack }: Props) {
                 ? <RefreshCw size={15} className="animate-spin" />
                 : <Download size={15} />}
             </ToolButton>
+            <span className="mx-1 h-6 w-px bg-border/60" />
+            <ToolButton onClick={() => setIsHelpOpen(true)} title={t("ribbon.help")}>
+              <Info size={15} />
+            </ToolButton>
+            <ToolButton
+              onClick={toggleEditorFullscreen}
+              title={editorFullscreen ? t("ribbon.exitFullscreen") : t("ribbon.fullscreen")}
+              active={editorFullscreen}
+            >
+              {editorFullscreen ? <Minimize size={15} /> : <Maximize size={15} />}
+            </ToolButton>
           </div>
         </div>
         <RibbonTabs
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          onHelpClick={() => setIsHelpOpen(true)}
-          editorFullscreen={editorFullscreen}
-          onToggleEditorFullscreen={toggleEditorFullscreen}
         />
       </div>
 

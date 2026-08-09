@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
@@ -18,9 +18,17 @@ interface SheetLayoutProps {
   hiddenCount: number;
   sheets?: SheetSummary[];
   activeSheetId?: number | null;
+  activeSheetSummary?: SheetSummary;
+  contentLoading?: boolean;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onSave?: () => void;
   saveState?: CellSaveState;
   isFullscreen?: boolean;
   nativeFullscreenSupported?: boolean;
+  fullscreenTransitionClassName?: string;
   onToggleFullscreen?: () => void;
   onSelectSheet?: (id: number) => void;
   onNewSheet?: () => void;
@@ -92,6 +100,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
   );
 
   const noop = () => {};
+  const { canUndo = false, canRedo = false, onUndo, onRedo, onSave } = layout;
   const handleToggleFilter = () => setIsFilterOpen((open) => !open);
   const actionBar = layout.actionBar ?? {
     onExcelExport: noop,
@@ -111,6 +120,28 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
     deleteEnabled,
     onToggleDeleteEnabled: noop,
   };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const target = event.target as HTMLElement | null;
+      const editingText = target?.matches("input, textarea, [contenteditable='true']") ?? false;
+      const key = event.key.toLowerCase();
+
+      if (key === "s") {
+        event.preventDefault();
+        onSave?.();
+      } else if (!editingText && key === "z" && !event.shiftKey && canUndo) {
+        event.preventDefault();
+        onUndo?.();
+      } else if (!editingText && ((key === "y") || (key === "z" && event.shiftKey)) && canRedo) {
+        event.preventDefault();
+        onRedo?.();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [canRedo, canUndo, onRedo, onSave, onUndo]);
 
   return (
     <>
@@ -139,8 +170,8 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
       )}
 
       <ScoreSheetWorkspace
-        sheetName={sheet.name}
-        academicYear={sheet.academicYear}
+        sheetName={layout.activeSheetSummary?.name ?? sheet.name}
+        academicYear={layout.activeSheetSummary?.academicYear ?? sheet.academicYear}
         sheets={layout.sheets ?? [sheet]}
         activeSheetId={layout.activeSheetId ?? sheet.id}
         saveState={layout.saveState ?? (savingCell ? "saving" : "idle")}
@@ -149,9 +180,16 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
         fullscreenAvailable={Boolean(layout.onToggleFullscreen)}
         isFullscreen={layout.isFullscreen ?? false}
         nativeFullscreenSupported={layout.nativeFullscreenSupported ?? false}
+        fullscreenTransitionClassName={layout.fullscreenTransitionClassName ?? ""}
         onToggleFullscreen={layout.onToggleFullscreen ?? noop}
         onSelectSheet={layout.onSelectSheet ?? noop}
         onNewSheet={layout.onNewSheet ?? noop}
+        contentLoading={layout.contentLoading ?? false}
+        canUndo={layout.canUndo ?? false}
+        canRedo={layout.canRedo ?? false}
+        onUndo={layout.onUndo ?? noop}
+        onRedo={layout.onRedo ?? noop}
+        onSave={layout.onSave ?? noop}
         commands={{
           searchQuery,
           onSearchChange: setSearchQuery,

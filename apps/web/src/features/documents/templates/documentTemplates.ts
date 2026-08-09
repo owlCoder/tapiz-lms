@@ -1,4 +1,5 @@
 import type { TiptapDoc } from "../models/DocumentContent";
+import { ADDITIONAL_DOCUMENT_TEMPLATES } from "./additionalDocumentTemplates";
 
 export type DocumentTemplateCategory =
   | "featured"
@@ -17,6 +18,9 @@ export type DocumentTemplateCategory =
  */
 export interface DocumentTemplate {
   id: string;
+  /** Inline copy for catalogues added after the original localized set. */
+  name?: string;
+  description?: string;
   /** i18n key suffix, resolved as `templates.<id>.name` / `.description` in the documents namespace. */
   category: DocumentTemplateCategory;
   /** Glyph name from the curated icon set, chosen per template in the gallery. */
@@ -663,6 +667,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
       paragraph(),
     ]),
   },
+  ...ADDITIONAL_DOCUMENT_TEMPLATES,
 ];
 
 export const getDocumentTemplate = (id: string): DocumentTemplate | undefined =>

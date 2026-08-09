@@ -30,6 +30,7 @@ import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../shared/hooks/useAr
 import { deckService } from "@tapizlabs/sdk/decks";
 import { deckTreeKey } from "../hooks";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
 
 interface SlidesWorkspaceProps {
   /** Every active subject the assistant teaches; each gets its own tree section. */
@@ -55,6 +56,7 @@ export function SlidesWorkspace({
   const [leavingEditor, setLeavingEditor] = useState(false);
   const [presenting, setPresenting] = useState(false);
   const [presentationStartIndex, setPresentationStartIndex] = useState(0);
+  const [presentationPortalTarget, setPresentationPortalTarget] = useState<HTMLElement | null>(null);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [galleryMode, setGalleryMode] = useState<"apply" | null>(null);
   const [creating, setCreating] = useState(false);
@@ -82,9 +84,6 @@ export function SlidesWorkspace({
    */
   const [zoom, setZoom] = useState<number | null>(null);
   const canvasRegionRef = useRef<HTMLDivElement>(null);
-  /* Fullscreen *editing*: the whole workspace (ribbon + filmstrip + canvas)
-     goes fullscreen, unlike presenting, which shows only the slide. */
-  const [editorFullscreen, setEditorFullscreen] = useState(false);
   const [findOpen, setFindOpen] = useState(false);
   /* Speaker-notes pane. Collapsed by default so the canvas keeps its full height for anyone who
      never writes notes; the choice is remembered across decks and sessions. */
@@ -95,6 +94,13 @@ export function SlidesWorkspace({
     localStorage.setItem(NOTES_COLLAPSED_KEY, String(notesCollapsed));
   }, [notesCollapsed]);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  /* Fullscreen editing is distinct from presenting; only the editor workspace
+     enters the browser top layer here. */
+  const {
+    isFullscreen: editorFullscreen,
+    transitionClassName: fullscreenTransitionClass,
+    toggle: toggleEditorFullscreen,
+  } = useTapizFullscreen(workspaceRef);
   /* Mirrors read by the native wheel listener, which is registered once and so
      cannot close over the current render's values. */
   const zoomRef = useRef<number | null>(null);
@@ -287,30 +293,11 @@ export function SlidesWorkspace({
     // re-attached. `presenting` re-binds after the player unmounts it.
   }, [deck, presenting]);
 
-  const toggleEditorFullscreen = useCallback(() => {
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
-      return;
-    }
-    void workspaceRef.current?.requestFullscreen().catch(() => {});
-  }, []);
-
-  /*
-   * Track the real fullscreen state rather than assuming the toggle worked:
-   * Esc and the browser's own UI can exit without going through the button.
-   * `presenting` is excluded because the player owns fullscreen in that mode.
-   */
-  useEffect(() => {
-    const sync = () => {
-      const el = workspaceRef.current;
-      setEditorFullscreen(Boolean(el && document.fullscreenElement === el));
-    };
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
-
   const beginPresentation = useCallback((index: number) => {
     setPresentationStartIndex(index);
+    setPresentationPortalTarget(
+      document.fullscreenElement === workspaceRef.current ? workspaceRef.current : null,
+    );
     setPresenting(true);
     if (!document.fullscreenElement) {
       void document.documentElement.requestFullscreen?.().catch(() => {});
@@ -359,7 +346,7 @@ export function SlidesWorkspace({
     <DeckImageProvider value={resolveDeckImageUrl}>
     <div
       ref={workspaceRef}
-      className={`slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg${
+      className={`${fullscreenTransitionClass} slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg${
         editorFullscreen ? " is-fullscreen" : ""
       }`}
     >
@@ -589,7 +576,11 @@ export function SlidesWorkspace({
           title={deck?.title ?? ""}
           slides={editor.slides}
           startIndex={presentationStartIndex}
-          onExit={() => setPresenting(false)}
+          onExit={() => {
+            setPresenting(false);
+            setPresentationPortalTarget(null);
+          }}
+          portalTarget={presentationPortalTarget}
         />
       ) : null}
 

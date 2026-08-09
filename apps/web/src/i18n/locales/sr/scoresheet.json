@@ -18,6 +18,9 @@
       "saving": "Čuvanje...",
       "error": "Nije sačuvano"
     },
+    "undo": "Opozovi",
+    "redo": "Ponovi",
+    "saveNow": "Sačuvaj sada",
     "fullscreen": {
       "enter": "Ceo ekran",
       "exit": "Izađi iz prikaza preko celog ekrana",

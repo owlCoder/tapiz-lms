@@ -197,15 +197,6 @@
   color: var(--color-primary-300);
 }
 
-.slides-ribbon-tabs > .slides-ribbon-tabs-about {
-  display: flex;
-  min-width: auto;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  border-radius: 9px;
-}
-
 /*
  * Fixed height, not min-height: the ribbon's contents change with the selection
  * (selecting text swaps a one-line hint for two rows of controls), and a
@@ -1066,6 +1057,23 @@ html.dark .slides-player {
   width: 1px;
   height: 24px;
   background: var(--slides-player-border);
+}
+
+.slides-player-progress {
+  position: relative;
+  width: clamp(4.5rem, 10vw, 8rem);
+  height: 0.1875rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--slides-player-border);
+}
+
+.slides-player-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary-300);
+  transition: width 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .slides-player-nav-zone {

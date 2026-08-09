@@ -1,9 +1,15 @@
 ﻿import { type ReactNode, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { HomeRedirect } from "./HomeRedirect";
 import { ProtectedPageRoute } from "./ProtectedPageRoute";
 import { ProtectedLayoutRoute } from "./ProtectedLayoutRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
+import {
+  assistantHomeRoute,
+  assistantRouteSegments,
+  legacyAssistantBaseRoute,
+  legacyAssistantRouteRedirects,
+} from "./routeCatalog";
 import {
   AbsencesReportPage,
   AdminAssistantsPage,
@@ -102,6 +108,11 @@ function protectedElement(requiredRole: "student" | "assistant" | "super_admin" 
   );
 }
 
+function LegacyRouteRedirect({ to }: { to: string }) {
+  const location = useLocation();
+  return <Navigate to={`${to}${location.search}${location.hash}`} replace />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -168,38 +179,45 @@ export function AppRoutes() {
       </Route>
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />
 
-      <Route path="/assistant" element={<ProtectedLayoutRoute requiredRole="assistant" />}>
-        <Route index element={<AssistantDashboard />} />
-        <Route path="settings" element={<SettingsPage />} />
-        <Route path="students" element={<StudentsPage />} />
-        <Route path="subjects" element={<SubjectsPage />} />
-        <Route path="sessions" element={<SessionsPage />} />
-        <Route path="calendar" element={<CalendarPage />} />
-        <Route path="attendances" element={<AttendancesPage />} />
-        <Route path="analytics" element={<AnalyticsPage />} />
-        <Route path="analytics/compare" element={<SubjectComparisonPage />} />
-        <Route path="sessions/compare" element={<SessionComparisonPage />} />
-        <Route path="students/trend" element={<StudentTrendPage />} />
-        <Route path="score-sheets" element={<ScoreSheetsPage />} />
-        <Route path="qr" element={<QRPage />} />
-        <Route path="scan-students" element={<ScanStudentsPage />} />
-        <Route path="forms" element={<FormsPage />} />
-        <Route path="absences" element={<AbsencesReportPage />} />
-        <Route path="reports" element={<ReportsPage />} />
-        <Route path="posts" element={<PostsPage />} />
-        <Route path="materials" element={<MaterialsPage />} />
-        <Route path="documents" element={<DocumentsPage />} />
-        <Route path="slides" element={<SlidesPage />} />
-        <Route path="office-hours" element={<OfficeHoursPage />} />
-        <Route path="resource-booking" element={<ResourceBookingPage />} />
-        <Route path="my-timetable" element={<MyTimetablePage />} />
-        <Route path="exams" element={<ExamsPage />} />
-        <Route path="teams" element={<TeamsPage />} />
-        <Route path="syllabus" element={<SyllabusPage />} />
-        <Route path="knowledge" element={<KnowledgePage />} />
-        <Route path="grading-queue" element={<GradingQueuePage />} />
-        <Route path="todos" element={<TodosPage />} />
-        <Route path="mail" element={<MailPage />} />
+      <Route element={<ProtectedLayoutRoute requiredRole="assistant" />}>
+        <Route path={assistantHomeRoute} element={<AssistantDashboard />} />
+        <Route path={assistantRouteSegments.settings} element={<SettingsPage />} />
+        <Route path={assistantRouteSegments.students} element={<StudentsPage />} />
+        <Route path={assistantRouteSegments.studentActivity} element={<StudentTrendPage />} />
+        <Route path={assistantRouteSegments.courses} element={<SubjectsPage />} />
+        <Route path={assistantRouteSegments.sessions} element={<SessionsPage />} />
+        <Route path={assistantRouteSegments.attendanceCalendar} element={<CalendarPage />} />
+        <Route path={assistantRouteSegments.attendance} element={<AttendancesPage />} />
+        <Route path={assistantRouteSegments.analytics} element={<AnalyticsPage />} />
+        <Route path={assistantRouteSegments.analyticsComparison} element={<SubjectComparisonPage />} />
+        <Route path={assistantRouteSegments.attendanceComparison} element={<SessionComparisonPage />} />
+        <Route path={assistantRouteSegments.scoresheets} element={<ScoreSheetsPage />} />
+        <Route path={assistantRouteSegments.attendanceQrCode} element={<QRPage />} />
+        <Route path={assistantRouteSegments.attendanceScanner} element={<ScanStudentsPage />} />
+        <Route path={assistantRouteSegments.forms} element={<FormsPage />} />
+        <Route path={assistantRouteSegments.absenceReports} element={<AbsencesReportPage />} />
+        <Route path={assistantRouteSegments.analyticsReports} element={<ReportsPage />} />
+        <Route path={assistantRouteSegments.announcements} element={<PostsPage />} />
+        <Route path={assistantRouteSegments.materials} element={<MaterialsPage />} />
+        <Route path={assistantRouteSegments.docs} element={<DocumentsPage />} />
+        <Route path={assistantRouteSegments.decks} element={<SlidesPage />} />
+        <Route path={assistantRouteSegments.officeHours} element={<OfficeHoursPage />} />
+        <Route path={assistantRouteSegments.resourceBookings} element={<ResourceBookingPage />} />
+        <Route path={assistantRouteSegments.timetable} element={<MyTimetablePage />} />
+        <Route path={assistantRouteSegments.exams} element={<ExamsPage />} />
+        <Route path={assistantRouteSegments.teams} element={<TeamsPage />} />
+        <Route path={assistantRouteSegments.syllabus} element={<SyllabusPage />} />
+        <Route path={assistantRouteSegments.assessments} element={<KnowledgePage />} />
+        <Route path={assistantRouteSegments.assessmentGrading} element={<GradingQueuePage />} />
+        <Route path={assistantRouteSegments.tasks} element={<TodosPage />} />
+        <Route path={assistantRouteSegments.mail} element={<MailPage />} />
+      </Route>
+
+      <Route path={legacyAssistantBaseRoute} element={<ProtectedLayoutRoute requiredRole="assistant" />}>
+        <Route index element={<LegacyRouteRedirect to={assistantHomeRoute} />} />
+        {legacyAssistantRouteRedirects.map(([from, to]) => (
+          <Route key={from} path={from} element={<LegacyRouteRedirect to={to} />} />
+        ))}
       </Route>
 
       <Route path="/super-admin" element={<ProtectedLayoutRoute requiredRole="super_admin" />}>

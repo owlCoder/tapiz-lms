@@ -1,5 +1,5 @@
 // React Query hooks for score sheets and student score views.
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import apiClient from "@tapizlabs/sdk/client";
 import { qk, studentScoreQk } from "../../../shared/queryKeys";
@@ -19,6 +19,7 @@ export function useSheet(sheetId: number | null, opts?: { refetchIntervalMs?: nu
     enabled: sheetId !== null,
     staleTime: 30 * 1000,
     refetchInterval: opts?.refetchIntervalMs ?? false,
+    placeholderData: keepPreviousData,
   });
 }
 

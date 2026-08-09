@@ -17,6 +17,7 @@ import { PageSearchBar } from "./PageSearchBar";
 import { MobileSearchButton } from "./MobileSearchButton";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
 import type { NavEntry } from "../../../types/NavItem";
+import { assistantRoutes } from "../../../app/routing/routeCatalog";
 
 const AdminGuide = lazy(() =>
   import("../../../features/onboarding/components/AdminGuide").then((m) => ({ default: m.AdminGuide }))
@@ -74,7 +75,7 @@ export default function Layout({
   const settingsPath =
     user?.role === "super_admin" ? "/super-admin/settings" :
     user?.role === "faculty_manager" ? "/faculty-manager/settings" :
-    user?.role === "assistant" ? "/assistant/settings" :
+    user?.role === "assistant" ? assistantRoutes.settings :
     "/dashboard/settings";
   const isSettingsRoute = location.pathname.endsWith("/settings");
   const needsInstitutionSetup =

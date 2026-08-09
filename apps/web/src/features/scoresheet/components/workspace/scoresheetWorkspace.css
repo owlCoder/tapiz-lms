@@ -41,7 +41,37 @@
 }
 
 .scoresheet-workspace-header {
-  min-height: 4.25rem;
+  height: 3.5rem;
+}
+
+.scoresheet-fullscreen-control,
+.scoresheet-fullscreen-control:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.scoresheet-header-tool {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-txt-2);
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.scoresheet-header-tool:hover:not(:disabled) {
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
+}
+
+.scoresheet-header-tool:disabled {
+  cursor: default;
+  opacity: 0.35;
 }
 
 .scoresheet-workspace-canvas {
@@ -60,6 +90,7 @@
 }
 
 .scoresheet-workspace-tabs {
+  height: 2.75rem;
   scrollbar-width: none;
 }
 
@@ -68,11 +99,11 @@
 }
 
 .scoresheet-workspace-tabs button {
-  border: 0;
-  border-bottom: 2px solid transparent;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
   background: transparent;
   color: var(--color-txt-3);
-  padding: 0.7rem 0.8rem 0.6rem;
+  padding: 0.45rem 0.8rem;
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -81,11 +112,12 @@
 
 .scoresheet-workspace-tabs button:hover {
   color: var(--color-txt-1);
-  background: color-mix(in srgb, var(--color-primary-300) 5%, transparent);
+  background: var(--color-ink-300);
 }
 
 .scoresheet-workspace-tabs button.is-active {
-  border-bottom-color: var(--color-primary-300);
+  border-color: color-mix(in srgb, var(--color-primary-300) 24%, transparent);
+  background: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
   color: var(--color-primary-300);
 }
 
@@ -98,35 +130,108 @@
 }
 
 .scoresheet-command-panel {
+  height: 5.125rem;
   animation: scoresheet-command-panel-in 140ms ease-out both;
   background: color-mix(in srgb, var(--color-ink-200) 25%, transparent);
 }
 
 .scoresheet-command-layout {
   display: flex;
-  min-width: min-content;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
 }
 
 .scoresheet-command-group {
-  display: flex;
-  min-height: 2.25rem;
-  align-items: center;
-  gap: 0.6rem;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(0, 1fr) 0.875rem;
   border-right: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent);
-  padding: 0.1rem 0.75rem 0.1rem 0;
+  padding: 0 0.75rem;
 }
 
+.scoresheet-command-group:first-child { padding-left: 0.25rem; }
 .scoresheet-command-group:last-child { border-right: 0; }
 
-.scoresheet-command-group-label {
-  color: var(--color-txt-3);
-  font-size: 0.675rem;
+.scoresheet-command-group-content {
+  display: flex;
+  min-height: 3.625rem;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scoresheet-command-option {
+  display: flex;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: transparent;
+  padding: 0 0.55rem 0 0.3rem;
+  color: var(--color-txt-2);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
+  white-space: nowrap;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.scoresheet-command-option:hover:not(:disabled) {
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
+}
+
+.scoresheet-command-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.scoresheet-command-option-icon {
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-ink-300) 78%, transparent);
+  color: var(--color-txt-3);
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.scoresheet-command-option.is-active {
+  border-color: color-mix(in srgb, var(--color-primary-300) 20%, transparent);
+  background: color-mix(in srgb, var(--color-primary-300) 8%, transparent);
+  color: var(--color-primary-300);
+}
+
+.scoresheet-command-option.is-active .scoresheet-command-option-icon {
+  background: color-mix(in srgb, var(--color-primary-300) 14%, transparent);
+  color: var(--color-primary-300);
+}
+
+.scoresheet-command-option.is-danger {
+  color: var(--color-warn);
+}
+
+.scoresheet-command-option.is-danger .scoresheet-command-option-icon {
+  background: color-mix(in srgb, var(--color-warn) 10%, transparent);
+  color: var(--color-warn);
+}
+
+.scoresheet-command-group-label {
+  align-self: end;
+  overflow: hidden;
+  color: var(--color-txt-3);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 0.875rem;
+  text-align: center;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -205,24 +310,8 @@ tbody tr:hover .scoresheet-frozen-index {
 }
 
 @media (max-width: 640px) {
-  .scoresheet-workspace-header { min-height: 3.75rem; padding-inline: 0.75rem; }
+  .scoresheet-workspace-header { padding-inline: 0.75rem; }
   .scoresheet-save-state { border-left: 0; padding-left: 0; }
-
-  .scoresheet-command-layout {
-    min-width: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-  }
-
-  .scoresheet-command-group {
-    justify-content: space-between;
-    border-right: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 45%, transparent);
-    padding: 0.45rem 0;
-  }
-
-  .scoresheet-command-group:last-child { border-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,42 @@
+.tapiz-fullscreen-motion {
+  transform-origin: center center;
+  will-change: auto;
+}
+
+.tapiz-fullscreen-motion--enter {
+  animation: tapiz-fullscreen-enter 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  will-change: transform, opacity;
+}
+
+.tapiz-fullscreen-motion--exit {
+  animation: tapiz-fullscreen-exit 110ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+}
+
+.tapiz-fullscreen-motion--restore {
+  animation: tapiz-fullscreen-restore 160ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes tapiz-fullscreen-enter {
+  from { opacity: 0.78; transform: scale(0.985) translateY(0.25rem); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes tapiz-fullscreen-exit {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.74; transform: scale(0.985); }
+}
+
+@keyframes tapiz-fullscreen-restore {
+  from { opacity: 0.72; transform: scale(0.985) translateY(-0.2rem); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapiz-fullscreen-motion--enter,
+  .tapiz-fullscreen-motion--exit,
+  .tapiz-fullscreen-motion--restore {
+    animation: none;
+  }
+}

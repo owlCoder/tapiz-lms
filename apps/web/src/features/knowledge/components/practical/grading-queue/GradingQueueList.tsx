@@ -6,6 +6,7 @@ import { EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { UngradedSubmissionDto } from "../../../models";
 import { GradingQueueRow } from "./GradingQueueRow";
+import { assistantRoutes } from "../../../../../app/routing/routeCatalog";
 
 /** Sorts by urgency: overdue/soonest deadline first, then by submission date (oldest first) when no deadline. */
 function sortByUrgency(items: UngradedSubmissionDto[]): UngradedSubmissionDto[] {
@@ -28,7 +29,7 @@ export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
   const sorted = useMemo(() => sortByUrgency(items), [items]);
 
   const handleOpen = (item: UngradedSubmissionDto) => {
-    navigate(`/assistant/knowledge?subjectId=${item.subjectId}&activityId=${item.activityId}`);
+    navigate(`${assistantRoutes.assessments}?subjectId=${item.subjectId}&activityId=${item.activityId}`);
   };
 
   if (isLoading) {

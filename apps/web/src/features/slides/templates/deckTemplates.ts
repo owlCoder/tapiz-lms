@@ -8,6 +8,7 @@ import type {
 import { newId } from "../models/geometry";
 import type { DeckFontId } from "./deckFonts";
 import { ensureLessonContrast } from "./lessonContrast";
+import { ADDITIONAL_DECK_THEMES } from "./additionalDeckThemes";
 
 export type DeckTemplateCategory =
   | "Istaknuto"
@@ -505,6 +506,7 @@ const UNSORTED_DECK_TEMPLATES: DeckTemplate[] = [
       muted: "#7e7554", accent: "#bf7722", secondary: "#4b8f8c",
     },
   },
+  ...ADDITIONAL_DECK_THEMES,
 ];
 
 const fontMark = (

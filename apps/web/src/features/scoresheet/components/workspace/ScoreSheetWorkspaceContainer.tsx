@@ -47,10 +47,23 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
     [quizPage],
   );
 
-  const { savingCell, saveState, handleCellSave } = useCellSaveQueue(activeSheetId);
+  const {
+    savingCell,
+    saveState,
+    handleCellSave,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
+    flushSaves,
+  } = useCellSaveQueue(activeSheetId);
   const { handleRowInfoSave } = useRowInfoSave(activeSheetId);
   const sheetRefetchInterval = hasOpenQuiz && !savingCell ? SHEET_LIVE_REFETCH_MS : false;
-  const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId, { refetchIntervalMs: sheetRefetchInterval });
+  const {
+    data: rawSheet,
+    isLoading: loadingSheet,
+    isPlaceholderData: sheetTransitioning,
+  } = useSheet(activeSheetId, { refetchIntervalMs: sheetRefetchInterval });
   const sheet = useMemo<SheetFull | null>(() => {
     if (!rawSheet) return null;
     return {
@@ -96,6 +109,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
   }, [activeSheetId, resetFilter, setShowHistory]);
 
   const sheetDataLoading = loadingSheets || loadingSheet || (!sheet && sheets.length > 0);
+  const activeSheetSummary = sheets.find((candidate) => candidate.id === activeSheetId);
 
   return (
     <>
@@ -155,9 +169,17 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
             hiddenCount,
             sheets,
             activeSheetId,
+            activeSheetSummary,
+            contentLoading: sheetTransitioning,
             saveState,
+            canUndo,
+            canRedo,
+            onUndo: undo,
+            onRedo: redo,
+            onSave: () => { void flushSaves(); },
             isFullscreen: fullscreen.isActive,
             nativeFullscreenSupported: fullscreen.isNativeSupported,
+            fullscreenTransitionClassName: fullscreen.transitionClassName,
             onToggleFullscreen: fullscreen.toggle,
             onSelectSheet: setActiveSheetId,
             onNewSheet: () => actions.setShowNewSheet(true),

@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { SheetFull } from "../../../shared/models/SheetFull";
+import { qk } from "../../../shared/queryKeys";
 
 const setCell = vi.fn();
 const showToast = vi.fn();
@@ -31,8 +33,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function wrapper() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+function wrapper(client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   return function Wrapper({ children }: { children: ReactNode }) {
     return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
   };
@@ -80,5 +81,32 @@ describe("useCellSaveQueue", () => {
     await act(async () => { recovered.resolve(); await recovered.promise; });
     expect(result.current.saveState).toBe("idle");
     expect(showToast).toHaveBeenCalledOnce();
+  });
+
+  it("undoes and redoes a saved cell edit through the same write queue", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(qk.sheet(7), {
+      id: 7,
+      columns: [],
+      rows: [{ id: 1, computedCells: { 10: "3" } }],
+    } as unknown as SheetFull);
+    setCell.mockResolvedValue(undefined);
+    const { result } = renderHook(() => useCellSaveQueue(7), { wrapper: wrapper(client) });
+
+    act(() => result.current.handleCellSave(1, 10, "8"));
+    expect(result.current.canUndo).toBe(true);
+    expect(client.getQueryData<SheetFull>(qk.sheet(7))?.rows[0]?.computedCells[10]).toBe("8");
+
+    act(() => result.current.undo());
+    expect(result.current.canRedo).toBe(true);
+    expect(client.getQueryData<SheetFull>(qk.sheet(7))?.rows[0]?.computedCells[10]).toBe("3");
+
+    act(() => result.current.redo());
+    expect(client.getQueryData<SheetFull>(qk.sheet(7))?.rows[0]?.computedCells[10]).toBe("8");
+    await act(async () => { await result.current.flushSaves(); });
+
+    expect(setCell).toHaveBeenNthCalledWith(1, 1, 10, "8");
+    expect(setCell).toHaveBeenNthCalledWith(2, 1, 10, "3");
+    expect(setCell).toHaveBeenNthCalledWith(3, 1, 10, "8");
   });
 });

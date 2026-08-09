@@ -12,6 +12,7 @@ interface PresentationModeProps {
   slides: Slide[];
   startIndex: number;
   onExit: () => void;
+  portalTarget?: HTMLElement | null;
 }
 
 const THUMB_WIDTH = 240;
@@ -60,13 +61,14 @@ export function PresentationMode({
   slides,
   startIndex,
   onExit,
+  portalTarget,
 }: PresentationModeProps) {
   const { t } = useTranslation("slides");
   const [index, setIndex] = useState(startIndex);
   const [showNotes, setShowNotes] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
-  const [topbarVisible, setTopbarVisible] = useState(false);
-  const [controlsVisible, setControlsVisible] = useState(false);
+  const [topbarVisible, setTopbarVisible] = useState(true);
+  const [controlsVisible, setControlsVisible] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
   const [idle, setIdle] = useState(false);
   const idleTimerRef = useRef<number | null>(null);
@@ -113,6 +115,11 @@ export function PresentationMode({
     if (controlsHideTimerRef.current !== null) window.clearTimeout(controlsHideTimerRef.current);
     controlsHideTimerRef.current = window.setTimeout(() => setControlsVisible(false), 5000);
   }, []);
+
+  useEffect(() => {
+    scheduleTopbarHide();
+    scheduleControlsHide();
+  }, [scheduleControlsHide, scheduleTopbarHide]);
 
   const moveCustomCursor = useCallback((
     event: ReactPointerEvent<HTMLButtonElement>,
@@ -208,6 +215,7 @@ export function PresentationMode({
   }, [exitPlayer, go, next, prev, showOverview, slides.length, toggleFullscreen]);
 
   const slide = slides[index] ?? null;
+  const progress = slides.length > 0 ? ((index + 1) / slides.length) * 100 : 0;
 
   return createPortal(
     <div
@@ -266,6 +274,9 @@ export function PresentationMode({
       </div>
 
       <div className="slides-player-viewport">
+        <span className="sr-only" aria-live="polite">
+          {index + 1} / {slides.length}
+        </span>
         <div key={slide?.id ?? index} className="slides-player-stage">
           <SlideCanvas
             slide={slide}
@@ -319,6 +330,9 @@ export function PresentationMode({
         onPointerEnter={showControls}
         onPointerLeave={scheduleControlsHide}
       >
+        <button type="button" onClick={prev} disabled={index === 0} title={t("present.prev")}>
+          <Icon.ChevronLeft size={17} />
+        </button>
         <button
           type="button"
           onClick={() => setShowOverview(true)}
@@ -327,6 +341,9 @@ export function PresentationMode({
         >
           <strong>{String(index + 1).padStart(2, "0")}</strong>
           <span>/ {String(slides.length).padStart(2, "0")}</span>
+        </button>
+        <button type="button" onClick={next} disabled={index === slides.length - 1} title={t("present.next")}>
+          <Icon.ChevronRight size={17} />
         </button>
         <span className="slides-player-controls-separator" />
         <button type="button" onClick={() => setShowOverview(true)} title={t("present.overview")}>
@@ -348,6 +365,9 @@ export function PresentationMode({
         >
           <Icon.Projector size={16} />
         </button>
+        <span className="slides-player-progress" aria-hidden="true">
+          <span style={{ width: `${progress}%` }} />
+        </span>
       </nav>
 
       {showOverview ? (
@@ -390,6 +410,6 @@ export function PresentationMode({
         </div>
       ) : null}
     </div>,
-    document.body,
+    portalTarget ?? document.body,
   );
 }

@@ -1,0 +1,77 @@
+const LEGACY_ASSISTANT_BASE = "/assistant";
+
+export const assistantRouteSegments = {
+  settings: "settings",
+  tasks: "tasks",
+  students: "students",
+  studentActivity: "students/activity",
+  courses: "courses",
+  sessions: "sessions",
+  attendanceCalendar: "attendance/calendar",
+  attendance: "attendance",
+  analytics: "analytics",
+  analyticsComparison: "analytics/comparison",
+  attendanceComparison: "attendance/comparison",
+  scoresheets: "scoresheets",
+  attendanceQrCode: "attendance/qr-code",
+  attendanceScanner: "attendance/scanner",
+  forms: "forms",
+  absenceReports: "attendance/absences",
+  analyticsReports: "analytics/reports",
+  announcements: "announcements",
+  materials: "materials",
+  docs: "docs",
+  decks: "decks",
+  officeHours: "office-hours",
+  resourceBookings: "resource-bookings",
+  timetable: "timetable",
+  exams: "exams",
+  teams: "teams",
+  syllabus: "syllabus",
+  assessments: "assessments",
+  assessmentGrading: "assessments/grading",
+  mail: "mail",
+} as const;
+
+type AssistantRouteKey = keyof typeof assistantRouteSegments;
+
+export const assistantRoutes = Object.fromEntries(
+  Object.entries(assistantRouteSegments).map(([key, segment]) => [
+    key,
+    `/${segment}`,
+  ]),
+) as Record<AssistantRouteKey, string>;
+
+export const assistantHomeRoute = "/overview";
+export const legacyAssistantBaseRoute = LEGACY_ASSISTANT_BASE;
+
+/**
+ * Previous public URLs remain available so saved links and notifications do not break.
+ * All new navigation should use assistantRoutes instead.
+ */
+const previousCanonicalRoutes = Object.entries(assistantRouteSegments).map(
+  ([key, segment]) => [segment, assistantRoutes[key as AssistantRouteKey]] as const,
+);
+
+export const legacyAssistantRouteRedirects = [
+  ...previousCanonicalRoutes,
+  ["todos", assistantRoutes.tasks],
+  ["students/trend", assistantRoutes.studentActivity],
+  ["subjects", assistantRoutes.courses],
+  ["calendar", assistantRoutes.attendanceCalendar],
+  ["attendances", assistantRoutes.attendance],
+  ["analytics/compare", assistantRoutes.analyticsComparison],
+  ["sessions/compare", assistantRoutes.attendanceComparison],
+  ["score-sheets", assistantRoutes.scoresheets],
+  ["qr", assistantRoutes.attendanceQrCode],
+  ["scan-students", assistantRoutes.attendanceScanner],
+  ["absences", assistantRoutes.absenceReports],
+  ["reports", assistantRoutes.analyticsReports],
+  ["posts", assistantRoutes.announcements],
+  ["documents", assistantRoutes.docs],
+  ["slides", assistantRoutes.decks],
+  ["resource-booking", assistantRoutes.resourceBookings],
+  ["my-timetable", assistantRoutes.timetable],
+  ["knowledge", assistantRoutes.assessments],
+  ["grading-queue", assistantRoutes.assessmentGrading],
+] as const;

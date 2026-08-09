@@ -6,7 +6,7 @@ import { ResourceTimelinePanel } from "../../../features/resourceBooking";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 
 /**
- * Shared timeline page for both roles (routed at `/assistant/resource-booking` and
+ * Shared timeline page for both roles (routed at `/resource-bookings` and
  * `/faculty-manager/resource-booking`): assistants get a read-only-until-they-click-a-slot
  * timeline (request only); FM additionally gets direct/guest booking and can cancel from here.
  */

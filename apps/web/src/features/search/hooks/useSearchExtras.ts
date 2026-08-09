@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { qk } from "../../../shared/queryKeys";
 import type { Subject } from "../../../shared/models/Subject";
 import type { SearchResult } from "./useSearch";
+import { assistantRoutes } from "../../../app/routing/routeCatalog";
 
 export function useSearchExtras(query: string): SearchResult[] {
   const qc = useQueryClient();
@@ -20,7 +21,7 @@ export function useSearchExtras(query: string): SearchResult[] {
         if (s.name.toLowerCase().includes(q)) {
           results.push({
             label: s.name,
-            to: `/assistant/subjects`,
+            to: assistantRoutes.courses,
             group: "Predmeti",
           });
         }

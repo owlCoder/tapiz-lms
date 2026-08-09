@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import {
-  ActionMenu, BarChart, Button, Copy, Eye, FileUpload, Funnel, History, Lock, Plus, Repeat,
-  SearchInput, Shield, SlidersHorizontal, Trash, Unlock, UserPlus,
+  BarChart, Copy, Eye, FileUpload, Funnel, History, Lock, Plus, Repeat,
+  SearchInput, Shield, Trash, Unlock, UserPlus,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SheetActionBar, type SheetActionBarProps } from "../sheet/SheetActionBar";
@@ -30,9 +30,38 @@ const WORKSPACE_TABS: WorkspaceTab[] = ["overview", "insert", "view"];
 function CommandGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="scoresheet-command-group" aria-label={label}>
+      <div className="scoresheet-command-group-content">{children}</div>
       <span className="scoresheet-command-group-label">{label}</span>
-      <div className="flex min-w-0 flex-wrap items-center gap-1">{children}</div>
     </section>
+  );
+}
+
+function CommandOption({
+  icon,
+  label,
+  onClick,
+  disabled = false,
+  active = false,
+  danger = false,
+}: {
+  icon: ReactNode;
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  active?: boolean;
+  danger?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={active || undefined}
+      className={`scoresheet-command-option${active ? " is-active" : ""}${danger ? " is-danger" : ""}`}
+    >
+      <span className="scoresheet-command-option-icon">{icon}</span>
+      <span>{label}</span>
+    </button>
   );
 }
 
@@ -60,7 +89,7 @@ export function ScoreSheetCommandBar(props: ScoreSheetCommandBarProps) {
         ))}
       </div>
 
-      <div key={activeTab} id="scoresheet-command-panel" role="tabpanel" className="scoresheet-command-panel overflow-x-auto px-3 py-2">
+      <div key={activeTab} id="scoresheet-command-panel" role="tabpanel" className="scoresheet-command-panel overflow-x-auto px-3 py-1">
         {activeTab === "overview" && (
           <div className="scoresheet-command-layout">
             <CommandGroup label={t("workspace.groups.search")}>
@@ -72,6 +101,16 @@ export function ScoreSheetCommandBar(props: ScoreSheetCommandBarProps) {
                 wrapperClassName="w-56 shrink-0 sm:w-72"
               />
             </CommandGroup>
+            {(props.hasFilter || props.hiddenCount > 0) && (
+              <CommandGroup label={t("workspace.groups.table")}>
+                {props.hasFilter && (
+                  <CommandOption icon={<Funnel size={14} />} label={t("toolbar.filter")} onClick={props.onToggleFilter} active={props.isFilterOpen} />
+                )}
+                {props.hiddenCount > 0 && (
+                  <CommandOption icon={<Eye size={14} />} label={t("toolbar.unhideAll", { count: props.hiddenCount })} onClick={props.onUnhideAll} />
+                )}
+              </CommandGroup>
+            )}
             <CommandGroup label={t("workspace.groups.output")}>
               <SheetActionBar {...actionBar} />
             </CommandGroup>
@@ -81,84 +120,38 @@ export function ScoreSheetCommandBar(props: ScoreSheetCommandBarProps) {
         {activeTab === "insert" && (
           <div className="scoresheet-command-layout">
             <CommandGroup label={t("workspace.groups.structure")}>
-              <Button variant="primary" size="sm" icon={<Plus size={14} />} onClick={props.onAddCol} disabled={props.isReadOnly}>
-                {t("toolbar.addCol")}
-              </Button>
+              <CommandOption icon={<Plus size={14} />} label={t("toolbar.addCol")} onClick={props.onAddCol} disabled={props.isReadOnly} active />
             </CommandGroup>
             <CommandGroup label={t("workspace.groups.students")}>
-              <ActionMenu
-                label={t("workspace.groups.students")}
-                icon={<UserPlus size={14} />}
-                buttonSize="sm"
-                buttonVariant="secondary"
-                items={[
-                  { key: "students", label: t("toolbar.importStudents"), icon: <UserPlus size={14} />, onSelect: actionBar.onImportStudents, disabled: busy || actionBar.importStudentsDisabled },
-                  { key: "bulk", label: t("bulkImport.openButton"), icon: <FileUpload size={14} />, onSelect: actionBar.onBulkImport, disabled: busy || actionBar.bulkImportDisabled },
-                ]}
-              />
+              <CommandOption icon={<UserPlus size={14} />} label={t("toolbar.importStudents")} onClick={actionBar.onImportStudents} disabled={busy || actionBar.importStudentsDisabled} />
+              <CommandOption icon={<FileUpload size={14} />} label={t("bulkImport.openButton")} onClick={actionBar.onBulkImport} disabled={busy || actionBar.bulkImportDisabled} />
             </CommandGroup>
             <CommandGroup label={t("workspace.groups.transfer")}>
-              <ActionMenu
-                label={t("workspace.groups.transfer")}
-                icon={<Repeat size={14} />}
-                buttonSize="sm"
-                buttonVariant="secondary"
-                items={[
-                  { key: "copy", label: t("toolbar.copyColumns"), icon: <Copy size={14} />, onSelect: actionBar.onCopyColumns, disabled: busy || actionBar.copyColumnsDisabled },
-                  { key: "points", label: t("transferPoints"), icon: <Repeat size={14} />, onSelect: actionBar.onTransfer, disabled: busy },
-                ]}
-              />
+              <CommandOption icon={<Copy size={14} />} label={t("toolbar.copyColumns")} onClick={actionBar.onCopyColumns} disabled={busy || actionBar.copyColumnsDisabled} />
+              <CommandOption icon={<Repeat size={14} />} label={t("transferPoints")} onClick={actionBar.onTransfer} disabled={busy} />
             </CommandGroup>
           </div>
         )}
 
         {activeTab === "view" && (
           <div className="scoresheet-command-layout">
-            <CommandGroup label={t("workspace.groups.table")}>
-              {props.hasFilter && (
-                <Button variant={props.isFilterOpen ? "muted-primary" : "secondary"} size="sm" icon={<Funnel size={14} />} onClick={props.onToggleFilter}>
-                  {t("toolbar.filter")}
-                </Button>
-              )}
-              {props.hiddenCount > 0 && (
-                <ActionMenu
-                  label={t("workspace.groups.table")}
-                  icon={<Eye size={14} />}
-                  buttonSize="sm"
-                  buttonVariant="secondary"
-                  items={[{ key: "unhide", label: t("toolbar.unhideAll", { count: props.hiddenCount }), icon: <Eye size={14} />, onSelect: props.onUnhideAll }]}
-                />
-              )}
-            </CommandGroup>
             <CommandGroup label={t("workspace.groups.insights")}>
-              <ActionMenu
-                label={t("workspace.groups.insights")}
-                icon={<BarChart size={14} />}
-                buttonSize="sm"
-                buttonVariant={props.isStatsOpen ? "muted-primary" : "secondary"}
-                items={[
-                  { key: "stats", label: t("statsTab"), icon: <BarChart size={14} />, onSelect: props.onToggleStats },
-                  { key: "history", label: t("changeLog"), icon: <History size={14} />, onSelect: actionBar.onHistory, disabled: busy },
-                ]}
-              />
+              <CommandOption icon={<BarChart size={14} />} label={t("statsTab")} onClick={props.onToggleStats} active={props.isStatsOpen} />
+              <CommandOption icon={<History size={14} />} label={t("changeLog")} onClick={actionBar.onHistory} disabled={busy} />
             </CommandGroup>
             <CommandGroup label={t("workspace.groups.safety")}>
-              <Button variant={props.isLocked ? "outline-danger" : "secondary"} size="sm" icon={props.isLocked ? <Unlock size={14} /> : <Lock size={14} />} onClick={props.onLockToggle}>
-                {props.isLocked ? t("unlock") : t("lock")}
-              </Button>
-              <ActionMenu
-                label={t("workspace.groups.safety")}
-                icon={<SlidersHorizontal size={14} />}
-                buttonSize="sm"
-                buttonVariant="secondary"
-                items={[{
-                  key: "deletion",
-                  label: actionBar.deleteEnabled ? t("advancedMenu.disableDeletion") : t("advancedMenu.enableDeletion"),
-                  icon: actionBar.deleteEnabled ? <Shield size={14} /> : <Trash size={14} />,
-                  onSelect: actionBar.onToggleDeleteEnabled,
-                  disabled: busy,
-                  danger: actionBar.deleteEnabled,
-                }]}
+              <CommandOption
+                icon={props.isLocked ? <Unlock size={14} /> : <Lock size={14} />}
+                label={props.isLocked ? t("unlock") : t("lock")}
+                onClick={props.onLockToggle}
+                active={props.isLocked}
+              />
+              <CommandOption
+                icon={actionBar.deleteEnabled ? <Shield size={14} /> : <Trash size={14} />}
+                label={actionBar.deleteEnabled ? t("advancedMenu.disableDeletion") : t("advancedMenu.enableDeletion")}
+                onClick={actionBar.onToggleDeleteEnabled}
+                disabled={busy}
+                danger={!actionBar.deleteEnabled}
               />
             </CommandGroup>
           </div>

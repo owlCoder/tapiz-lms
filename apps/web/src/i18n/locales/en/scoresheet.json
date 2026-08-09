@@ -18,6 +18,9 @@
       "saving": "Saving...",
       "error": "Not saved"
     },
+    "undo": "Undo",
+    "redo": "Redo",
+    "saveNow": "Save now",
     "fullscreen": {
       "enter": "Full screen",
       "exit": "Exit full screen",

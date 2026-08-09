@@ -1,4 +1,4 @@
-import { Button, Lock, Maximize, Minimize, TableProperties } from "@tapizlabs/ui";
+import { Button, Lock, Maximize, Minimize, Save, TableProperties } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
 
@@ -11,6 +11,19 @@ interface ScoreSheetWorkspaceHeaderProps {
   isFullscreen: boolean;
   nativeFullscreenSupported: boolean;
   onToggleFullscreen: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+  onSave: () => void;
+}
+
+function UndoGlyph() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>;
+}
+
+function RedoGlyph() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>;
 }
 
 export function ScoreSheetWorkspaceHeader({
@@ -22,6 +35,11 @@ export function ScoreSheetWorkspaceHeader({
   isFullscreen,
   nativeFullscreenSupported,
   onToggleFullscreen,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+  onSave,
 }: ScoreSheetWorkspaceHeaderProps) {
   const { t } = useNamespace("scoresheet");
   const fullscreenLabel = nativeFullscreenSupported
@@ -29,17 +47,28 @@ export function ScoreSheetWorkspaceHeader({
     : (isFullscreen ? t("workspace.fullscreen.exitFocus") : t("workspace.fullscreen.enterFocus"));
 
   return (
-    <header className="scoresheet-workspace-header flex shrink-0 items-center gap-3 border-b border-border/55 bg-ink-100 px-4 text-txt-1">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+    <header className="scoresheet-workspace-header flex shrink-0 items-center gap-3 border-b border-border/55 bg-ink-100 px-3 text-txt-1">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
         <TableProperties size={16} />
       </span>
       <div className="min-w-0">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-[0.95rem] font-semibold tracking-[-0.01em] text-txt-1" title={name}>{name}</span>
+          <span className="truncate text-sm font-semibold text-txt-1" title={name}>{name}</span>
           <span className="hidden shrink-0 rounded-md bg-ink-200 px-1.5 py-0.5 text-2xs font-medium text-txt-3 sm:inline-flex">{academicYear}</span>
         </div>
         <p className="mt-0.5 truncate text-2xs text-txt-4 sm:hidden">{academicYear}</p>
       </div>
+
+      <span className="mx-1 h-7 w-px shrink-0 bg-border/60" />
+      <button type="button" className="scoresheet-header-tool" onClick={onUndo} disabled={!canUndo || isLocked} title={`${t("workspace.undo")} (Ctrl+Z)`} aria-label={t("workspace.undo")}>
+        <UndoGlyph />
+      </button>
+      <button type="button" className="scoresheet-header-tool" onClick={onRedo} disabled={!canRedo || isLocked} title={`${t("workspace.redo")} (Ctrl+Y)`} aria-label={t("workspace.redo")}>
+        <RedoGlyph />
+      </button>
+      <button type="button" className="scoresheet-header-tool" onClick={onSave} disabled={isLocked} title={`${t("workspace.saveNow")} (Ctrl+S)`} aria-label={t("workspace.saveNow")}>
+        <Save size={15} />
+      </button>
 
       <div className="ml-auto flex min-w-0 items-center gap-2">
         <div className="hidden items-center gap-2 sm:flex">
@@ -60,15 +89,16 @@ export function ScoreSheetWorkspaceHeader({
         </div>
         {fullscreenAvailable && (
           <Button
-            variant={isFullscreen ? "muted-primary" : "ghost"}
+            className="scoresheet-fullscreen-control"
+            variant="ghost"
             size="sm"
-            iconOnly={!isFullscreen}
+            iconOnly
             icon={isFullscreen ? <Minimize size={15} /> : <Maximize size={15} />}
             title={fullscreenLabel}
+            aria-label={fullscreenLabel}
+            aria-pressed={isFullscreen}
             onClick={() => { void onToggleFullscreen(); }}
-          >
-            {isFullscreen ? fullscreenLabel : null}
-          </Button>
+          />
         )}
       </div>
     </header>

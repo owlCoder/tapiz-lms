@@ -58,10 +58,10 @@ function textBoxRequirement(element: TextElement): number {
 }
 
 describe("deck templates", () => {
-  it("offers 41 uniquely named themes", () => {
-    expect(DECK_TEMPLATES).toHaveLength(41);
-    expect(new Set(DECK_TEMPLATES.map((template) => template.id)).size).toBe(41);
-    expect(new Set(DECK_TEMPLATES.map((template) => template.name)).size).toBe(41);
+  it("offers 71 uniquely named themes", () => {
+    expect(DECK_TEMPLATES).toHaveLength(71);
+    expect(new Set(DECK_TEMPLATES.map((template) => template.id)).size).toBe(71);
+    expect(new Set(DECK_TEMPLATES.map((template) => template.name)).size).toBe(71);
   });
 
 });

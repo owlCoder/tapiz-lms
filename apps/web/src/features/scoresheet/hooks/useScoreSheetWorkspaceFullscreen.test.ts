@@ -102,7 +102,10 @@ describe("useScoreSheetWorkspaceFullscreen", () => {
     expect(result.current.isActive).toBe(true);
     expect(document.documentElement).toHaveClass("scoresheet-workspace-scroll-lock");
 
-    act(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+    await act(async () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      await new Promise((resolve) => window.setTimeout(resolve, 130));
+    });
 
     expect(result.current.isActive).toBe(false);
     expect(document.body.style.overflow).toBe("auto");

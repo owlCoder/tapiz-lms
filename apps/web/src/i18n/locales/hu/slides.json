@@ -276,7 +276,7 @@
     "create": "Prezentáció létrehozása",
     "applyStyle": "Stílus alkalmazása",
     "useStarter": "{{count}} kezdődia használata",
-    "search": "Keresés 30 téma között…",
+    "search": "Témák keresése…",
     "empty": "Nincs a keresésnek megfelelő téma.",
     "categories": {
       "all": "Összes",
@@ -303,9 +303,9 @@
   "workspace": {
     "kicker": "A Tapiz Labs terméke",
     "startTitle": "Készítsen emlékezetes prezentációt",
-    "noDeckSelected": "Válasszon prezentációt, vagy kezdjen a 30 téma egyikével.",
+    "noDeckSelected": "Válasszon prezentációt, vagy kezdjen a több mint 60 téma egyikével.",
     "create": "Új prezentáció",
-    "themesIncluded": "30 megtervezett téma",
+    "themesIncluded": "60+ megtervezett téma",
     "canvasIncluded": "16:9 vászon",
     "exportIncluded": "PDF és hordozható fájl",
     "featuredThemes": "Kiemelt témák",

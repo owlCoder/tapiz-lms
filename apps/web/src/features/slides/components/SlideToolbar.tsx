@@ -305,6 +305,10 @@ export function SlideToolbar({
               ? <Icon.RefreshCw size={15} className="animate-spin" />
               : <Icon.Download size={15} />}
           </ToolButton>
+          <span className="mx-1 h-6 w-px bg-border/60" />
+          <ToolButton onClick={onOpenAbout} title={t("toolbar.about")}>
+            <Icon.Info size={15} />
+          </ToolButton>
           {/* Fullscreen *editing*, distinct from the Play button's slideshow:
               same editor, just given the whole screen for detailed work. */}
           <ToolButton
@@ -329,14 +333,6 @@ export function SlideToolbar({
                 {t(`toolbar.tabs.${tab}`)}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={onOpenAbout}
-              className="slides-ribbon-tabs-about"
-            >
-              <Icon.Info size={14} />
-              {t("toolbar.about")}
-            </button>
           </div>
           {/* Keyed by tab so each switch remounts and replays the entrance animation; the ribbon's
               fixed height keeps the canvas below from moving while it plays. */}

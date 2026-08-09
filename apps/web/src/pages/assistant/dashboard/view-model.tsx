@@ -1,4 +1,5 @@
 import { Calendar, FileText, QrCode } from "@tapizlabs/ui";
+import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import type { QuickLink } from "./types";
 
 interface QuickLinkLabels {
@@ -14,19 +15,19 @@ export function buildQuickLinks(labels: QuickLinkLabels): QuickLink[] {
   return [
     {
       label: labels.qrLabel,
-      to: "/assistant/qr",
+      to: assistantRoutes.attendanceQrCode,
       icon: <QrCode size={18} />,
       meta: labels.qrMeta,
     },
     {
       label: labels.scoresheetsLabel,
-      to: "/assistant/score-sheets",
+      to: assistantRoutes.scoresheets,
       icon: <FileText size={18} />,
       meta: labels.scoresheetsMeta,
     },
     {
       label: labels.calendarLabel,
-      to: "/assistant/calendar",
+      to: assistantRoutes.attendanceCalendar,
       icon: <Calendar size={18} />,
       meta: labels.calendarMeta,
     },
@@ -92,4 +93,3 @@ export function buildHeroPills({
     },
   ];
 }
-

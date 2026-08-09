@@ -280,7 +280,7 @@
     "create": "Kreiraj prezentaciju",
     "applyStyle": "Primeni stil",
     "useStarter": "Koristi {{count}} početnih slajdova",
-    "search": "Pretraži 30 tema…",
+    "search": "Pretraži teme…",
     "empty": "Nema tema koje odgovaraju pretrazi.",
     "categories": {
       "all": "Sve",
@@ -307,9 +307,9 @@
   "workspace": {
     "kicker": "Proizvod Tapiz Labs-a",
     "startTitle": "Napravite prezentaciju koja se pamti",
-    "noDeckSelected": "Izaberite postojeću prezentaciju ili počnite od jedne od 30 pažljivo dizajniranih tema.",
+    "noDeckSelected": "Izaberite postojeću prezentaciju ili počnite od jedne od više od 60 pažljivo dizajniranih tema.",
     "create": "Nova prezentacija",
-    "themesIncluded": "30 dizajniranih tema",
+    "themesIncluded": "60+ dizajniranih tema",
     "canvasIncluded": "16:9 platno",
     "exportIncluded": "PDF i prenosivi fajl",
     "featuredThemes": "Izdvojene teme",

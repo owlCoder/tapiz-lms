@@ -1,5 +1,5 @@
 // Virtualised scrollable grid rendering rows and columns of a score sheet.
-import { useRef, useDeferredValue, useState, useEffect, useCallback, useMemo } from "react";
+import { useRef, useDeferredValue, useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SheetTableHeader } from "./SheetTableHeader";
 import { SheetVirtualRows } from "./SheetVirtualRows";
@@ -64,8 +64,9 @@ export function SheetGrid({  sheet,
   const isFiltering = deferredSearch !== searchQuery;
   const [editCell, setEditCell] = useState<{ rowId: number; colId: number } | null>(null);
   const [selectedCell, setSelectedCell] = useState<{ rowId: number; colId: number } | null>(null);
-  // Row order snapshot taken when an edit session starts, so saving a value doesn't
-  // re-sort the table mid-entry and Enter/Tab keep walking the order the user sees.
+  // Keep a spreadsheet-style sort snapshot after editing starts. Moving a changed
+  // row immediately makes the user lose both the row and keyboard context. The
+  // current sort is applied again only when sorting is explicitly changed.
   const [frozenOrder, setFrozenOrder] = useState<number[] | null>(null);
 
   const displayRows = useMemo(() => {
@@ -94,11 +95,6 @@ export function SheetGrid({  sheet,
     setSelectedCell({ rowId, colId });
     setEditCell({ rowId, colId });
   }, [displayRows]);
-
-  // Edit session over → let the live sort order apply again.
-  useEffect(() => {
-    if (!editCell) setFrozenOrder(null);
-  }, [editCell]);
 
   // Clears edit state only if this cell still owns it (a navigation may have already moved it elsewhere).
   const stopEditCell = useCallback((rowId: number, colId: number) => {
@@ -144,6 +140,7 @@ export function SheetGrid({  sheet,
   }, [displayRows, visibleCols, rowVirtualizer]);
 
   const handleSort = (colId: typeof sortConfig.colId) => {
+    setFrozenOrder(null);
     onSort({
       colId,
       dir: sortConfig.colId === colId && sortConfig.dir === "asc" ? "desc" : "asc",

@@ -120,4 +120,46 @@ describe("SheetGrid", () => {
     expect(scoreCell).toHaveAttribute("data-selected", "true");
     expect(container.querySelectorAll("td[data-selected='true']")).toHaveLength(1);
   });
+
+  it("keeps an edited row in place until sorting is explicitly applied again", () => {
+    const secondRow: SheetFull["rows"][number] = {
+      ...sheet.rows[0],
+      id: 21,
+      studentId: 31,
+      studentName: "Grace Hopper",
+      indexNumber: "2025/2",
+      computedCells: { 10: "3" },
+    };
+    const twoRowSheet = { ...sheet, rows: [sheet.rows[0], secondRow] };
+    const commonProps = {
+      sheet: twoRowSheet,
+      visibleCols: sheet.columns,
+      hiddenCount: 0,
+      dragOverColId: null,
+      onCellSave: vi.fn(),
+      onRenameCol: vi.fn(),
+      onDeleteCol: vi.fn(),
+      onToggleHide: vi.fn(),
+      onEditCol: vi.fn(),
+      onDragStart: vi.fn(),
+      onDragOver: vi.fn(),
+      onDrop: vi.fn(),
+      onDeleteRow: vi.fn(),
+      onRowInfoSave: vi.fn(),
+      deleteEnabled: false,
+      searchQuery: "",
+      sortConfig: { colId: 10, dir: "asc" as const },
+      onSort: vi.fn(),
+    };
+    const { container, getByDisplayValue, getByText, rerender } = render(
+      <SheetGrid {...commonProps} rows={twoRowSheet.rows} />,
+    );
+
+    fireEvent.doubleClick(getByText("9").closest("td")!);
+    fireEvent.change(getByDisplayValue("9"), { target: { value: "1" } });
+    fireEvent.blur(getByDisplayValue("1"));
+    rerender(<SheetGrid {...commonProps} rows={[secondRow, sheet.rows[0]]} />);
+
+    expect(container.querySelector("tbody .scoresheet-frozen-student")).toHaveTextContent("Ada Lovelace");
+  });
 });

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation, Trans } from "react-i18next";
 import { CheckCircle, QrCode, Users, Activity, X } from "@tapizlabs/ui";
+import { assistantRoutes } from "../../../../app/routing/routeCatalog";
 
 export function QrStep({ onFinish }: { onFinish: () => void }) {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
 
       <div className="grid grid-cols-2 gap-2">
         <button
-          onClick={() => { onFinish(); navigate("/assistant/qr"); }}
+          onClick={() => { onFinish(); navigate(assistantRoutes.attendanceQrCode); }}
           className="btn-primary text-sm gap-2"
         >
           <QrCode size={16} />
@@ -49,4 +50,3 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
     </div>
   );
 }
-

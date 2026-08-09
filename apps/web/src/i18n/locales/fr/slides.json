@@ -276,7 +276,7 @@
     "create": "Créer la présentation",
     "applyStyle": "Appliquer le style",
     "useStarter": "Utiliser {{count}} diapositives",
-    "search": "Rechercher parmi 30 thèmes…",
+    "search": "Rechercher des thèmes…",
     "empty": "Aucun thème ne correspond à votre recherche.",
     "categories": {
       "all": "Tous",
@@ -303,9 +303,9 @@
   "workspace": {
     "kicker": "Un produit Tapiz Labs",
     "startTitle": "Créez une présentation mémorable",
-    "noDeckSelected": "Choisissez une présentation ou commencez avec l'un des 30 thèmes.",
+    "noDeckSelected": "Choisissez une présentation ou commencez avec l'un des plus de 60 thèmes.",
     "create": "Nouvelle présentation",
-    "themesIncluded": "30 thèmes conçus",
+    "themesIncluded": "Plus de 60 thèmes conçus",
     "canvasIncluded": "Format 16:9",
     "exportIncluded": "PDF et fichier portable",
     "featuredThemes": "Thèmes à la une",

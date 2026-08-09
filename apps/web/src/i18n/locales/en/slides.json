@@ -276,7 +276,7 @@
     "create": "Create presentation",
     "applyStyle": "Apply style",
     "useStarter": "Use {{count}} starter slides",
-    "search": "Search 30 themes…",
+    "search": "Search themes…",
     "empty": "No themes match your search.",
     "categories": {
       "all": "All",
@@ -303,9 +303,9 @@
   "workspace": {
     "kicker": "A Tapiz Labs Product",
     "startTitle": "Create a presentation people remember",
-    "noDeckSelected": "Select an existing presentation or start with one of 30 carefully designed themes.",
+    "noDeckSelected": "Select an existing presentation or start with one of more than 60 carefully designed themes.",
     "create": "New presentation",
-    "themesIncluded": "30 designed themes",
+    "themesIncluded": "60+ designed themes",
     "canvasIncluded": "16:9 canvas",
     "exportIncluded": "PDF and portable file",
     "featuredThemes": "Featured themes",

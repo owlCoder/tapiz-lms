@@ -26,6 +26,16 @@ export function useDocumentTemplates(enabled = true) {
   });
 }
 
+/** Loads a shared template body only while it is selected for the gallery preview. */
+export function useDocumentTemplatePreview(id: number | null, enabled = true) {
+  return useQuery({
+    queryKey: [...documentTemplatesKey, "preview", id],
+    queryFn: () => fetchDocumentTemplate(id as number),
+    enabled: enabled && id != null,
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 export function useDocumentTemplateMutations() {
   const qc = useQueryClient();
   const invalidate = () => qc.invalidateQueries({ queryKey: documentTemplatesKey });

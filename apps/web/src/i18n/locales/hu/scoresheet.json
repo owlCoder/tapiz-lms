@@ -18,6 +18,9 @@
       "saving": "Mentés...",
       "error": "Nincs mentve"
     },
+    "undo": "Visszavonás",
+    "redo": "Újra",
+    "saveNow": "Mentés most",
     "fullscreen": {
       "enter": "Teljes képernyő",
       "exit": "Kilépés a teljes képernyőből",

@@ -5,6 +5,7 @@ import { ScoreSheetCommandBar, type ScoreSheetCommandBarProps } from "./ScoreShe
 import { ScoreSheetTabs } from "./ScoreSheetTabs";
 import { ScoreSheetStatusBar } from "./ScoreSheetStatusBar";
 import { ScoreSheetWorkspaceHeader } from "./ScoreSheetWorkspaceHeader";
+import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import "./scoresheetWorkspace.css";
 
 interface ScoreSheetWorkspaceProps {
@@ -18,9 +19,16 @@ interface ScoreSheetWorkspaceProps {
   fullscreenAvailable: boolean;
   isFullscreen: boolean;
   nativeFullscreenSupported: boolean;
+  fullscreenTransitionClassName: string;
   onToggleFullscreen: () => void;
   onSelectSheet: (id: number) => void;
   onNewSheet: () => void;
+  contentLoading: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+  onSave: () => void;
   commands: ScoreSheetCommandBarProps;
   children: ReactNode;
 }
@@ -36,16 +44,24 @@ export function ScoreSheetWorkspace({
   fullscreenAvailable,
   isFullscreen,
   nativeFullscreenSupported,
+  fullscreenTransitionClassName,
   onToggleFullscreen,
   onSelectSheet,
   onNewSheet,
+  contentLoading,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+  onSave,
   commands,
   children,
 }: ScoreSheetWorkspaceProps) {
   return (
     <section
       data-scoresheet-workspace="true"
-      className={`scoresheet-workspace relative flex min-h-0 w-full flex-col overflow-hidden border border-border/55 bg-ink-100 shadow-sm ${
+      aria-busy={contentLoading}
+      className={`${fullscreenTransitionClassName} scoresheet-workspace relative flex min-h-0 w-full flex-col overflow-hidden border border-border/55 bg-ink-100 shadow-sm ${
         isFullscreen ? "scoresheet-workspace--viewport" : "rounded-2xl"
       }`}
     >
@@ -58,10 +74,19 @@ export function ScoreSheetWorkspace({
         isFullscreen={isFullscreen}
         nativeFullscreenSupported={nativeFullscreenSupported}
         onToggleFullscreen={onToggleFullscreen}
+        canUndo={canUndo}
+        canRedo={canRedo}
+        onUndo={onUndo}
+        onRedo={onRedo}
+        onSave={onSave}
       />
       <ScoreSheetCommandBar {...commands} />
       <ScoreSheetStatusBar isLocked={isLocked} filterActive={filterActive} />
-      <div className="scoresheet-workspace-canvas flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="scoresheet-workspace-canvas flex min-h-0 flex-1 flex-col">
+        {contentLoading ? (
+          <PageLoadingState size="compact" className="min-h-0 flex-1" />
+        ) : children}
+      </div>
       <ScoreSheetTabs
         sheets={sheets}
         activeSheetId={activeSheetId}
