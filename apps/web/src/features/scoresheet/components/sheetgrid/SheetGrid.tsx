@@ -1,8 +1,6 @@
 // Virtualised scrollable grid rendering rows and columns of a score sheet.
-import type { ReactNode } from "react";
 import { useRef, useDeferredValue, useState, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { SheetToolbar } from "./SheetToolbar";
 import { SheetTableHeader } from "./SheetTableHeader";
 import { SheetVirtualRows } from "./SheetVirtualRows";
 import { CellNavDirection } from "../sheet/SheetCell";
@@ -19,11 +17,7 @@ interface Props {
   sheet: SheetFull;
   visibleCols: Column[];
   hiddenCount: number;
-  savingCell: boolean;
-  isLocked: boolean;
   isReadOnly?: boolean;
-  hasFilter: boolean;
-  isFilterOpen: boolean;
   dragOverColId: number | null;
   onCellSave: (rowId: number, colId: number, v: string) => void;
   onRenameCol: (id: number, name: string) => void;
@@ -35,16 +29,9 @@ interface Props {
   onDrop: (id: number) => void;
   onDeleteRow: (id: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
-  onUnhideAll: () => void;
-  onAddCol: () => void;
-  onLockToggle: () => void;
-  onToggleFilter: () => void;
   deleteEnabled: boolean;
-  statsSlot?: ReactNode;
-  advancedSlot?: ReactNode;
   rows: SheetFull["rows"];
   searchQuery: string;
-  onSearchChange: (v: string) => void;
   sortConfig: { colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" };
   onSort: (cfg: { colId: number | "studentName" | "indexNumber"; dir: "asc" | "desc" }) => void;
 }
@@ -53,13 +40,8 @@ export function SheetGrid({  sheet,
   rows,
   visibleCols,
   hiddenCount,
-  savingCell,
-  isLocked,
   isReadOnly = false,
-  hasFilter,
-  isFilterOpen,
   searchQuery,
-  onSearchChange,
   sortConfig,
   onSort,
   dragOverColId,
@@ -73,13 +55,7 @@ export function SheetGrid({  sheet,
   onDrop,
   onDeleteRow,
   onRowInfoSave,
-  onUnhideAll,
-  onAddCol,
-  onLockToggle,
-  onToggleFilter,
   deleteEnabled,
-  statsSlot,
-  advancedSlot,
 }: Props) {
   "use no memo";
   const { t } = useTranslation("scoresheet");
@@ -87,6 +63,7 @@ export function SheetGrid({  sheet,
   const deferredSearch = useDeferredValue(searchQuery);
   const isFiltering = deferredSearch !== searchQuery;
   const [editCell, setEditCell] = useState<{ rowId: number; colId: number } | null>(null);
+  const [selectedCell, setSelectedCell] = useState<{ rowId: number; colId: number } | null>(null);
   // Row order snapshot taken when an edit session starts, so saving a value doesn't
   // re-sort the table mid-entry and Enter/Tab keep walking the order the user sees.
   const [frozenOrder, setFrozenOrder] = useState<number[] | null>(null);
@@ -114,6 +91,7 @@ export function SheetGrid({  sheet,
 
   const startEditCell = useCallback((rowId: number, colId: number) => {
     setFrozenOrder(prev => prev ?? displayRows.map(r => r.id));
+    setSelectedCell({ rowId, colId });
     setEditCell({ rowId, colId });
   }, [displayRows]);
 
@@ -159,7 +137,9 @@ export function SheetGrid({  sheet,
       setEditCell(null);
       return;
     }
-    setEditCell({ rowId: displayRows[nextRowIdx].id, colId: visibleCols[nextColIdx].id });
+    const nextCell = { rowId: displayRows[nextRowIdx].id, colId: visibleCols[nextColIdx].id };
+    setSelectedCell(nextCell);
+    setEditCell(nextCell);
     rowVirtualizer.scrollToIndex(nextRowIdx);
   }, [displayRows, visibleCols, rowVirtualizer]);
 
@@ -173,39 +153,25 @@ export function SheetGrid({  sheet,
   const isEmpty = sheet.rows.length === 0 && sheet.columns.length === 0;
 
   return (
-    <>
-      <SheetToolbar
-        searchQuery={searchQuery}
-        onSearchChange={onSearchChange}
-        savingCell={savingCell}
-        hiddenCount={hiddenCount}
-        isLocked={isLocked}
-        hasFilter={hasFilter}
-        isFilterOpen={isFilterOpen}
-        onUnhideAll={onUnhideAll}
-        onToggleFilter={onToggleFilter}
-        onAddCol={onAddCol}
-        onLockToggle={onLockToggle}
-        statsSlot={statsSlot}
-        advancedSlot={advancedSlot}
-      />
-
-      <Surface radius="xl" padding="none" className="overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <Surface padding="none" className="scoresheet-grid-surface flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isEmpty ? (
-          <EmptyState glyph="grades"
-            size="compact"
-            icon={<Table size={20} />}
-            title={t("grid.emptyTitle")}
-            description={t("grid.emptyDesc")}
-          />
+          <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto">
+            <EmptyState glyph="grades"
+              size="compact"
+              icon={<Table size={20} />}
+              title={t("grid.emptyTitle")}
+              description={t("grid.emptyDesc")}
+            />
+          </div>
         ) : (
-          <div className="relative">
+          <div className="relative flex min-h-0 flex-1">
             <div
               ref={scrollRef}
-              className="overflow-auto sheet-scroll"
-              style={{ maxHeight: "50vh", opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
+              data-sheet-grid-scroll="true"
+              className="sheet-scroll min-h-0 flex-1 overflow-auto"
+              style={{ opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
             >
-              <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}>
+              <table className="scoresheet-grid w-full border-collapse text-sm" style={{ minWidth: Math.max(640, 304 + visibleCols.length * 140) }}>
                 <SheetTableHeader
                   visibleCols={visibleCols}
                   dragOverColId={dragOverColId}
@@ -226,8 +192,10 @@ export function SheetGrid({  sheet,
                   virtualizer={rowVirtualizer}
                   isReadOnly={isReadOnly}
                   editCell={editCell}
+                  selectedCell={selectedCell}
                   onCellSave={onCellSave}
                   onStartEditCell={startEditCell}
+                  onSelectCell={(rowId, colId) => setSelectedCell({ rowId, colId })}
                   onStopEditCell={stopEditCell}
                   onNavigateCell={navigateCell}
                   onDeleteRow={onDeleteRow}
@@ -245,6 +213,5 @@ export function SheetGrid({  sheet,
           hiddenCount={hiddenCount}
         />
       </Surface>
-    </>
   );
 }

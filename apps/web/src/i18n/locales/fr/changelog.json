@@ -1,4 +1,8 @@
 {
+  "v2_090826_scoresheet_workspace": "Le barème dispose désormais d'un espace plein écran ciblé, avec une navigation et des exports plus rapides",
+  "v2_090826_service_status": "Un nouveau tableau d'état regroupe la disponibilité de l'API et des intégrations",
+  "v2_090826_shared_presentations": "Les présentations enregistrées dans le dossier d'un collègue sont désormais visibles et modifiables par tous les assistants du cours",
+  "v2_090826_landing_polish": "Les pages publiques d'accueil et d'état offrent une navigation plus claire, des mises en page adaptatives et des détails visuels affinés",
   "v2_280726_highlight_color_picker_title": "Une palette qui s’ouvre entièrement",
   "v2_280726_highlight_color_picker_description": "Choisissez un arrière-plan de diapositive, un remplissage de forme ou une couleur de trait dans la palette complète, avec les échantillons et le champ HEX toujours accessibles.",
   "v2_280726_highlight_format_tab_title": "Tous les outils sur un seul écran",

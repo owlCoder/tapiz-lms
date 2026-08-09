@@ -65,8 +65,10 @@ interface SheetVirtualRowsProps {
   virtualizer: Virtualizer<HTMLDivElement, Element>;
   isReadOnly: boolean;
   editCell: { rowId: number; colId: number } | null;
+  selectedCell: { rowId: number; colId: number } | null;
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onStartEditCell: (rowId: number, colId: number) => void;
+  onSelectCell: (rowId: number, colId: number) => void;
   onStopEditCell: (rowId: number, colId: number) => void;
   onNavigateCell: (rowId: number, colId: number, dir: CellNavDirection) => void;
   onDeleteRow: (rowId: number) => void;
@@ -80,8 +82,10 @@ export function SheetVirtualRows({
   virtualizer,
   isReadOnly,
   editCell,
+  selectedCell,
   onCellSave,
   onStartEditCell,
+  onSelectCell,
   onStopEditCell,
   onNavigateCell,
   onDeleteRow,
@@ -118,7 +122,7 @@ export function SheetVirtualRows({
             ref={virtualizer.measureElement}
             className={`group transition-colors hover:bg-primary-300/6 ${isOdd ? "bg-ink-200/25" : ""}`}
           >
-            <td className="border-b border-r border-border/55 px-0 py-0">
+            <td className={`scoresheet-frozen-student border-b border-r border-border/55 px-0 py-0 ${isOdd ? "bg-ink-200" : "bg-ink-100"}`}>
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
@@ -134,7 +138,7 @@ export function SheetVirtualRows({
                 />
               </div>
             </td>
-            <td className="border-b border-r border-border/55 px-0 py-0">
+            <td className={`scoresheet-frozen-index border-b border-r border-border/55 px-0 py-0 ${isOdd ? "bg-ink-200" : "bg-ink-100"}`}>
               <InlineTextCell
                 value={row.indexNumber}
                 isReadOnly={isReadOnly}
@@ -153,8 +157,10 @@ export function SheetVirtualRows({
                 isText={col.type === "text"}
                 isReadOnly={isReadOnly}
                 isEditing={editCell?.rowId === row.id && editCell?.colId === col.id}
+                isSelected={selectedCell?.rowId === row.id && selectedCell?.colId === col.id}
                 onSave={onCellSave}
                 onStartEdit={onStartEditCell}
+                onSelect={onSelectCell}
                 onStopEdit={onStopEditCell}
                 onNavigate={onNavigateCell}
               />

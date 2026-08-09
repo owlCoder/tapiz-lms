@@ -1,4 +1,8 @@
 {
+  "v2_090826_scoresheet_workspace": "A pontozólap mostantól teljes képernyős munkateret, gyorsabb táblázatkezelést és exportálást kínál",
+  "v2_090826_service_status": "Az új szolgáltatásállapot-oldal egy helyen mutatja az API és az integrációk elérhetőségét",
+  "v2_090826_shared_presentations": "A kollégák mappáiban tárolt prezentációkat mostantól a tantárgy minden asszisztense láthatja és szerkesztheti",
+  "v2_090826_landing_polish": "A nyilvános kezdő- és állapotoldalak egyértelműbb navigációt, reszponzív elrendezést és finomított vizuális részleteket kaptak",
   "v2_280726_highlight_color_picker_title": "Teljesen megnyíló színpaletta",
   "v2_280726_highlight_color_picker_description": "Válasszon diahátteret, alakzatkitöltést vagy vonalszínt a teljes palettáról, ahol a színminták és a HEX mező mindig elérhető.",
   "v2_280726_highlight_format_tab_title": "Minden eszköz egy képernyőn",

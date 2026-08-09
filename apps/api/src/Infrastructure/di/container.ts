@@ -164,7 +164,7 @@ export function buildContainer(db: Db): AppContainer {
     student:        createStudentRouter(services.studentService),
     subject:        createSubjectRouter(services.subjectService, services.subjectTemplateService),
     versionHistory: createSheetVersionRouter(services.sheetVersionService),
-    health:         createHealthRouter(services.logger),
+    health:         createHealthRouter(services.logger, services.integrationHealthService),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
     retention:      createRetentionRouter(services.retentionService),
     storageQuotaAlert: createStorageQuotaAlertRouter(services.storageQuotaAlertService),

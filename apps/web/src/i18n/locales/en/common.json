@@ -133,7 +133,6 @@
     "refresh": "Refresh list",
     "exportPdf": "Export to PDF",
     "exportExcel": "Export to Excel",
-    "exportCsv": "Export to CSV",
     "generating": "Generating...",
     "preparing": "Preparing...",
     "print": "Print",

@@ -1,4 +1,8 @@
 {
+  "v2_090826_scoresheet_workspace": "The scoresheet now has a focused full-screen workspace with faster spreadsheet navigation and exports",
+  "v2_090826_service_status": "A new service-status dashboard shows API and integration availability in one place",
+  "v2_090826_shared_presentations": "Presentations stored in a colleague's folder are now visible and editable to every assistant on the subject",
+  "v2_090826_landing_polish": "The public landing and status pages have clearer navigation, responsive layouts and refined visual details",
   "v2_280726_highlight_color_picker_title": "A colour palette that opens in full",
   "v2_280726_highlight_color_picker_description": "Pick a slide background, shape fill or line colour from the complete palette, with swatches and a HEX field always within reach.",
   "v2_280726_highlight_format_tab_title": "Every tool on one screen",

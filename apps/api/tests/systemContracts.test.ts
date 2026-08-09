@@ -62,12 +62,12 @@ afterEach(async () => {
   setValkeyClient(null);
 });
 
-async function buildHealthApp() {
+async function buildHealthApp(healthStatusService?: { getSnapshot: () => Promise<unknown> }) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createHealthRouter } = await import("../src/Presentation/routes/system/healthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.route("/health", createHealthRouter());
+  app.route("/health", createHealthRouter(undefined, healthStatusService as never));
   return app;
 }
 
@@ -155,6 +155,33 @@ test("healthReady: Valkey down -> cache.status 'error' but probe still reports D
   // Readiness is DB-only by design (see healthRoutes.ts) -> status here mirrors DB only, still 503
   // in this test env because DB is also unreachable, but the response shape must stay schema-valid.
   assert.equal(res.status, 503);
+});
+
+test("healthStatus: is public, returns a complete snapshot, and keeps 200 for degraded dependencies", async () => {
+  const app = await buildHealthApp({
+    getSnapshot: async () => ({
+      overall: "degraded",
+      checkedAt: "2026-08-08T10:15:00.000Z",
+      staleAfterSeconds: 180,
+      components: {
+        api: { status: "operational", checkMode: "request", detailCode: "responding" },
+        database: { status: "operational", checkMode: "readiness", detailCode: "connected" },
+        cache: { status: "degraded", checkMode: "readiness", detailCode: "db_fallback" },
+        email: { status: "operational", checkMode: "readiness", detailCode: "smtp_reachable" },
+        storage: { status: "operational", checkMode: "readiness", detailCode: "provider_reachable" },
+        pdf: { status: "operational", checkMode: "liveness", detailCode: "service_responding" },
+        excel: { status: "unavailable", checkMode: "liveness", detailCode: "service_unreachable" },
+        calendar: { status: "operational", checkMode: "built_in", detailCode: "local_ics_export" },
+      },
+    }),
+  });
+
+  const res = await app.request("/health/status");
+  assert.equal(res.status, 200);
+  const body = await res.json() as { overall: string; components: Record<string, { status: string }> };
+  assert.equal(body.overall, "degraded");
+  assert.equal(body.components.excel.status, "unavailable");
+  assert.equal(Object.keys(body.components).length, 8);
 });
 
 // ---- health: / (full) ----
@@ -435,14 +462,15 @@ test("maintenanceStop: super_admin deactivates maintenance and gets the exact le
 
 // ---- manifest sanity ----
 
-test("systemContracts: healthContractManifest only contains the two real, reachable public routes (live/ready) — healthFull is deliberately excluded", async () => {
+test("systemContracts: healthContractManifest contains the three reachable public routes — healthFull is deliberately excluded", async () => {
   const { healthContractManifest } = await import("../src/Presentation/contracts/system/systemContracts");
 
   const byId = Object.fromEntries(healthContractManifest.routes.map((r) => [r.operationId, r]));
-  assert.equal(healthContractManifest.routes.length, 2);
+  assert.equal(healthContractManifest.routes.length, 3);
   assert.equal(byId.healthFull, undefined);
   assert.deepEqual(byId.healthLive?.security, { type: "none" });
   assert.deepEqual(byId.healthReady?.security, { type: "none" });
+  assert.deepEqual(byId.healthStatus?.security, { type: "none" });
 });
 
 test("systemContracts: healthFullContract is exported standalone (for the route file/respond() to use) but is not reachable via healthContractManifest", async () => {

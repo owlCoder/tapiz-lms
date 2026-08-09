@@ -9,17 +9,26 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useAutoVersion } from "./useAutoVersion";
 
+export type CellSaveState = "idle" | "saving" | "error";
+
 export function useCellSaveQueue(activeSheetId: number | null) {
   const qc = useQueryClient();
   const { showToast } = useToast();
   const { t } = useNamespace("scoresheet");
-  const [savingCell, setSavingCell] = useState(false);
+  const [saveState, setSaveState] = useState<CellSaveState>("idle");
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const pendingCount = useRef(0);
+  const latestFailedSave = useRef(0);
+  const saveSequence = useRef(0);
   const { scheduleVersion } = useAutoVersion(activeSheetId);
 
   const handleCellSave = useCallback(
     (rowId: number, colId: number, value: string) => {
       if (!activeSheetId) return;
+
+      const sequence = ++saveSequence.current;
+      pendingCount.current += 1;
+      if (latestFailedSave.current === 0) setSaveState("saving");
 
       // The updater must stay pure — React can call it more than once, which would schedule the
       // auto-version repeatedly. Capture the new snapshot and schedule it after the write instead.
@@ -47,24 +56,32 @@ export function useCellSaveQueue(activeSheetId: number | null) {
       if (updatedSnapshot) scheduleVersion(updatedSnapshot);
 
       saveQueue.current = saveQueue.current.then(async () => {
-        setSavingCell(true);
         try {
           await scoreSheetService.setCell(rowId, colId, value);
+          if (sequence > latestFailedSave.current) {
+            latestFailedSave.current = 0;
+            setSaveState(pendingCount.current > 1 ? "saving" : "idle");
+          }
         } catch (err) {
           // The optimistic edit above is now wrong (save was rejected, e.g. sheet locked).
           // Surface the reason and refetch so the grid reverts to the server's truth.
           const status = (err as { status?: number } | null)?.status;
           showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
           qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+          latestFailedSave.current = sequence;
+          setSaveState("error");
         } finally {
-          setSavingCell(false);
+          pendingCount.current -= 1;
+          if (pendingCount.current === 0 && latestFailedSave.current === 0) {
+            setSaveState("idle");
+          }
         }
       });
     },
     [qc, activeSheetId, scheduleVersion, showToast, t],
   );
 
-  return { savingCell, handleCellSave };
+  return { savingCell: saveState === "saving", saveState, handleCellSave };
 }
 
 export function useRowInfoSave(activeSheetId: number | null) {

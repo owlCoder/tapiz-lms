@@ -1,4 +1,8 @@
 {
+  "v2_090826_scoresheet_workspace": "Bodovna lista sada ima fokusiran prikaz preko celog ekrana, sa bržom navigacijom kroz tabele i izvozom",
+  "v2_090826_service_status": "Novi pregled statusa servisa prikazuje dostupnost API-ja i integracija na jednom mestu",
+  "v2_090826_shared_presentations": "Prezentacije u folderu kolege sada su vidljive i dostupne za izmenu svim asistentima na predmetu",
+  "v2_090826_landing_polish": "Javne početne i statusne stranice imaju jasniju navigaciju, prilagodljiv raspored i doterane vizuelne detalje",
   "v2_280726_highlight_color_picker_title": "Paleta boja koja se otvara u celini",
   "v2_280726_highlight_color_picker_description": "Izaberite pozadinu slajda, ispunu oblika ili boju linije iz kompletne palete, sa uzorcima i HEX poljem koji su uvek nadohvat ruke.",
   "v2_280726_highlight_format_tab_title": "Svi alati na jednom ekranu",

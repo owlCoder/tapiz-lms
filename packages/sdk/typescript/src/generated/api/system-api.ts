@@ -28,6 +28,8 @@ import type { HealthLive200Response } from '../model';
 // @ts-ignore
 import type { HealthReady200Response } from '../model';
 // @ts-ignore
+import type { HealthStatus200Response } from '../model';
+// @ts-ignore
 import type { MaintenanceCancelSchedule200Response } from '../model';
 // @ts-ignore
 import type { MaintenanceSchedule201Response } from '../model';
@@ -80,6 +82,35 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
          */
         healthReady: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/health/ready`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        healthStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/health/status`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -309,6 +340,17 @@ export const SystemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async healthStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HealthStatus200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.healthStatus(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.healthStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async maintenanceCancelSchedule(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MaintenanceCancelSchedule200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.maintenanceCancelSchedule(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -391,6 +433,14 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        healthStatus(options?: RawAxiosRequestConfig): AxiosPromise<HealthStatus200Response> {
+            return localVarFp.healthStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         maintenanceCancelSchedule(options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceCancelSchedule200Response> {
             return localVarFp.maintenanceCancelSchedule(options).then((request) => request(axios, basePath));
         },
@@ -454,6 +504,13 @@ export interface SystemApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
+    healthStatus(options?: RawAxiosRequestConfig): AxiosPromise<HealthStatus200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
     maintenanceCancelSchedule(options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceCancelSchedule200Response>;
 
     /**
@@ -508,6 +565,15 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public healthReady(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).healthReady(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public healthStatus(options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).healthStatus(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

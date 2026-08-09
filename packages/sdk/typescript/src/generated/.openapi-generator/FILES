@@ -316,6 +316,9 @@ docs/FormsApi.md
 docs/HealthLive200Response.md
 docs/HealthReady200Response.md
 docs/HealthReady200ResponseDatabase.md
+docs/HealthStatus200Response.md
+docs/HealthStatus200ResponseComponents.md
+docs/HealthStatus200ResponseComponentsApi.md
 docs/InstitutionListChairsByDepartment200ResponseInner.md
 docs/InstitutionListDepartmentsByFaculty200ResponseInner.md
 docs/InstitutionListFacultiesByUniversity200ResponseInner.md
@@ -907,6 +910,9 @@ model/form-update-request.ts
 model/health-live200-response.ts
 model/health-ready200-response-database.ts
 model/health-ready200-response.ts
+model/health-status200-response-components-api.ts
+model/health-status200-response-components.ts
+model/health-status200-response.ts
 model/index.ts
 model/institution-list-chairs-by-department200-response-inner.ts
 model/institution-list-departments-by-faculty200-response-inner.ts

@@ -42,24 +42,22 @@ export function SheetTableHeader({
       <tr>
         {}
         <th
-          className="border-b border-r border-border/55 bg-ink-100/80 px-3 py-2.5 text-left text-xs font-medium text-txt-2 cursor-pointer select-none backdrop-blur-sm"
-          style={{ minWidth: 160 }}
+          className="scoresheet-frozen-student z-20 cursor-pointer select-none border-b border-r border-border/55 bg-ink-100 px-3 py-2.5 text-left text-xs font-medium text-txt-2"
           onClick={handleStudentSort}
         >
           <div className="flex items-center gap-1">
-            Student
+            {t("workspace.student")}
             <SortIcon colId="studentName" sortConfig={sortConfig} />
           </div>
         </th>
 
         {}
         <th
-          className="border-b border-r border-border/55 bg-ink-100/80 px-3 py-2.5 text-left text-xs font-medium text-txt-2 cursor-pointer select-none whitespace-nowrap backdrop-blur-sm"
-          style={{ minWidth: 120 }}
+          className="scoresheet-frozen-index z-20 cursor-pointer select-none whitespace-nowrap border-b border-r border-border/55 bg-ink-100 px-3 py-2.5 text-left text-xs font-medium text-txt-2"
           onClick={handleIndexSort}
         >
           <div className="flex items-center gap-1">
-            Indeks
+            {t("workspace.index")}
             <SortIcon colId="indexNumber" sortConfig={sortConfig} />
           </div>
         </th>

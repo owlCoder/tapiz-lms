@@ -10,8 +10,16 @@ import { getFlushHeartbeats } from "../../../Infrastructure/cache/flushHeartbeat
 import { cacheKey } from "../../../shared/cacheKey";
 import { authenticate, authorize } from "../../middleware/auth";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
-import { healthContractManifest, healthFullContract, healthLiveContract, healthReadyContract } from "../../contracts/system/systemContracts";
+import {
+  healthContractManifest,
+  healthFullContract,
+  healthLiveContract,
+  healthReadyContract,
+  healthStatusContract,
+} from "../../contracts/system/systemContracts";
 import { respond } from "../../contracts/respond";
+import { createIntegrationHealthService } from "../../../Infrastructure/health/createIntegrationHealthService";
+import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
 
 // Short TTL: a 30-min cache reported "healthy" long after an outage started.
 // The check is one SELECT 1 + one PING — cheap enough to refresh every 2 min.
@@ -44,7 +52,10 @@ async function flushHealth(): Promise<Record<string, { lastRun: string | null; s
   return Object.fromEntries(entries);
 }
 
-export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
+export function createHealthRouter(
+  logger: ILogger = getAppLogger(),
+  integrationHealthService: IntegrationHealthService = createIntegrationHealthService(db),
+): Hono {
   const router = new Hono();
 
   // Full health — detailed system info, restricted to super_admin. Registered directly
@@ -171,6 +182,8 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
         ? respond(c, healthReadyContract, 200, payload)
         : respond(c, healthReadyContract, 503, payload);
     },
+
+    healthStatus: async (c) => respond(c, healthStatusContract, 200, await integrationHealthService.getSnapshot()),
   });
 
   return router;

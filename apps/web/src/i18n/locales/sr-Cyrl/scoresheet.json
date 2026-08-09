@@ -8,6 +8,26 @@
     "createFirst": "Креирајте прву табелу",
     "transferDone": "Пренос завршен"
   },
+  "workspace": {
+    "student": "Студент",
+    "index": "Индекс",
+    "locked": "Закључано",
+    "filtered": "Филтрирани приказ",
+    "save": {
+      "idle": "Сачувано",
+      "saving": "Чување...",
+      "error": "Није сачувано"
+    },
+    "fullscreen": {
+      "enter": "Цео екран",
+      "exit": "Изађи из приказа преко целог екрана",
+      "enterFocus": "Режим фокуса",
+      "exitFocus": "Изађи из режима фокуса"
+    },
+    "unavailableAction": "{{action}} (тренутно није доступно)",
+    "tabs": { "label": "Алати табеле", "overview": "Преглед", "insert": "Уметање", "view": "Приказ" },
+    "groups": { "search": "Претрага", "output": "Извоз", "structure": "Колоне", "students": "Студенти", "transfer": "Пренос", "table": "Табела", "insights": "Увид", "safety": "Заштита" }
+  },
   "history": {
     "title": "Историја измена",
     "subtitle": "Сачуване историје верзија табеле"

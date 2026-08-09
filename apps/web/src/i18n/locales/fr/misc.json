@@ -35,18 +35,48 @@
   },
   "status": {
     "label": "// statut du système",
+    "kicker": "Tapiz LMS · en direct",
+    "navLabel": "Statut",
+    "title": "Un statut clair, sans approximation.",
+    "intro": "Nous vérifions ici les composants essentiels du LMS. En cas d'incident ou de maintenance, nous indiquons les fonctions concernées et la prochaine mise à jour prévue.",
     "loading": "Chargement...",
+    "checking": "Vérification de la connexion aux services essentiels.",
     "unavailable": "Indisponible",
     "someDown": "Un ou plusieurs services indisponibles.",
     "allOk": "Tous les systèmes sont opérationnels.",
+    "checkedAt": "Dernière vérification : {{value}}",
+    "checkedAtUnavailable": "L'heure de la vérification serveur n'est pas disponible.",
+    "apiUnavailableDescription": "L'API de statut LMS n'a pas répondu. Les autres composants sont non vérifiés.",
+    "staleDescription": "Cet instantané est trop ancien. Une nouvelle vérification est en cours.",
+    "overall": { "operational": "Tous les systèmes sont opérationnels.", "operationalDescription": "Le LMS et ses intégrations mesurées répondent normalement.", "degraded": "Certains services sont dégradés.", "degradedDescription": "Le LMS reste disponible, mais un service auxiliaire demande de l'attention.", "outage": "Le LMS est indisponible.", "outageDescription": "Le service LMS principal ne peut pas confirmer sa disponibilité.", "unknown": "Statut en cours de vérification.", "unknownDescription": "Les informations récentes sont insuffisantes pour conclure." },
+    "states": { "operational": "Opérationnel", "degraded": "Dégradé", "unavailable": "Indisponible", "unknown": "Inconnu" },
+    "components": {
+      "api": { "name": "Application", "description": "Application web, connexion et fonctions pédagogiques essentielles.", "impact": "Les requêtes LMS principales répondent." },
+      "database": { "name": "Base de données", "description": "Lecture et stockage des données et réglages LMS.", "impact": "L'accès aux données principales répond." },
+      "cache": { "name": "Cache", "description": "Cache auxiliaire pour accélérer les réponses LMS.", "impact": "Le LMS utilise la base de données de secours si le cache est indisponible." },
+      "email": { "name": "E-mail", "description": "Envoi SMTP des connexions, réinitialisations et notifications.", "impact": "Les données pédagogiques restent disponibles ; certains envois peuvent être retardés." },
+      "storage": { "name": "Stockage", "description": "Envoi, téléchargement et pièces jointes des supports.", "impact": "Les données texte restent disponibles ; les fichiers peuvent être affectés." },
+      "pdf": { "name": "Export PDF", "description": "Génération de documents et rapports PDF.", "impact": "Les éditeurs restent disponibles ; l'export PDF peut être affecté." },
+      "excel": { "name": "Export Excel", "description": "Génération de classeurs Excel depuis les données LMS.", "impact": "Le travail dans les tableaux reste disponible ; l'export peut être affecté." },
+      "calendar": { "name": "Calendrier", "description": "Export iCalendar local intégré pour les événements chargés.", "impact": "Les événements chargés peuvent être exportés localement." }
+    },
     "path": "/status",
     "operational": "Opérationnel",
     "app": "Application",
     "database": "Base de données",
     "fullStatusLink": "Statut de tous les services Tapiz →",
     "sections": {
-      "services": "Services"
-    }
+      "services": "Services",
+      "componentsKicker": "Composants",
+      "components": "Ce que nous vérifions actuellement",
+      "core": "Cœur LMS",
+      "integrations": "Services auxiliaires"
+    },
+    "componentsIntro": "Cette vue présente l'état des composants essentiels actuellement utilisés par Tapiz LMS.",
+    "maintenanceTitle": "Une maintenance sans surprise",
+    "maintenanceDescription": "Nous annonçons les interventions planifiées et les changements importants à l'avance lorsque cela est possible. Les interventions de sécurité urgentes peuvent être plus brèves.",
+    "incidentsTitle": "Incidents et historique",
+    "incidentsDescription": "Consultez la page de statut centrale pour voir les produits Tapiz, les événements passés et les notifications."
   },
   "attendance": {
     "status": {

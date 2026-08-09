@@ -153,20 +153,22 @@ export function buildDeckTree(
       });
       continue;
     }
-    // Inherited, so a subfolder of a shared folder is listed too — otherwise its decks appeared
-    // in `shared.decks` with no folder to sit in.
+    // Subject membership grants edit access to every deck, so its folder path must be visible too.
+    // Otherwise decks inside an unshared colleague-owned folder keep that hidden `folderId` and
+    // disappear from every finder level even though the subject row still counts them. An explicit
+    // folder share continues to win and may deliberately narrow the subtree to view-only.
     const inherited = inheritedFolderShare(folder.id);
-    if (inherited) {
-      tree.shared.folders.push({
-        id: folder.id,
-        name: folder.name,
-        parentId: folder.parent_id,
-        assistantId: folder.assistant_id,
-        sortOrder: folder.sort_order,
-        permission: inherited.permission === "edit" ? "edit" : "view",
-        sharedByAssistantId: sharedByFolder.get(inherited.fromFolderId) ?? null,
-      });
-    }
+    tree.shared.folders.push({
+      id: folder.id,
+      name: folder.name,
+      parentId: folder.parent_id,
+      assistantId: folder.assistant_id,
+      sortOrder: folder.sort_order,
+      permission: inherited?.permission ?? "edit",
+      sharedByAssistantId: inherited
+        ? (sharedByFolder.get(inherited.fromFolderId) ?? null)
+        : null,
+    });
   }
 
   for (const deck of deckRows) {

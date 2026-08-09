@@ -70,6 +70,7 @@ export const qk = {
   reportWeekly:      ()               => ["reports", "weekly"]                as const,
   reportMonthly:     ()               => ["reports", "monthly"]               as const,
   healthReady:       ()               => ["health", "ready"]                  as const,
+  systemStatus:      ()               => ["health", "status"]                 as const,
   allAssistants:     ()               => ["assistants", "all"]                as const,
   assistantProfile:  ()               => ["profile", "assistant"]             as const,
   studentProfile:    ()               => ["profile", "student"]               as const,

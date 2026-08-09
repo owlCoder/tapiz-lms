@@ -46,6 +46,35 @@
     "allOk": "Svi sistemi rade normalno.",
     "overallDescription": "Aplikacija i baza podataka odgovaraju na proveru spremnosti.",
     "checkedAt": "Poslednja provera: {{value}}",
+    "checkedAtUnavailable": "Vreme serverske provere nije dostupno.",
+    "apiUnavailableDescription": "Status API nije odgovorio. Ostale komponente prikazane su kao neproverene.",
+    "staleDescription": "Ovaj uzorak je stariji od dozvoljenog intervala. Proveravamo ponovo.",
+    "overall": {
+      "operational": "Svi sistemi rade normalno.",
+      "operationalDescription": "LMS i proverene integracije odgovaraju normalno.",
+      "degraded": "Pojedini servisi rade otežano.",
+      "degradedDescription": "LMS je dostupan, ali jedan ili više pomoćnih servisa zahtevaju pažnju.",
+      "outage": "LMS nije dostupan.",
+      "outageDescription": "Osnovni LMS servis ne može da potvrdi spremnost.",
+      "unknown": "Status se proverava.",
+      "unknownDescription": "Nema dovoljno svežih podataka za pouzdan zaključak."
+    },
+    "states": {
+      "operational": "Radi normalno",
+      "degraded": "Otežano",
+      "unavailable": "Nedostupno",
+      "unknown": "Nepoznato"
+    },
+    "components": {
+      "api": { "name": "Aplikacija", "description": "Web aplikacija, prijava i osnovni nastavni tokovi.", "impact": "Osnovni LMS zahtevi odgovaraju." },
+      "database": { "name": "Baza podataka", "description": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.", "impact": "Pristup osnovnim podacima odgovara." },
+      "cache": { "name": "Keš", "description": "Pomoćni keš za brže odgovore LMS-a.", "impact": "LMS koristi rezervni pristup bazi kada keš nije dostupan." },
+      "email": { "name": "E-pošta", "description": "SMTP slanje prijava, resetovanja i obaveštenja.", "impact": "Nastavni podaci ostaju dostupni; slanje poruka može kasniti." },
+      "storage": { "name": "Storage", "description": "Otpremanje, preuzimanje i prilozi nastavnih materijala.", "impact": "Tekst i sačuvani LMS podaci ostaju dostupni; rad sa fajlovima može biti pogođen." },
+      "pdf": { "name": "PDF izvoz", "description": "Generisanje PDF dokumenata i izveštaja.", "impact": "Uređivači i tabele ostaju dostupni; PDF generisanje može biti pogođeno." },
+      "excel": { "name": "Excel izvoz", "description": "Generisanje Excel radnih svezaka iz LMS podataka.", "impact": "Rad u tabelama ostaje dostupan; Excel izvoz može biti pogođen." },
+      "calendar": { "name": "Kalendar", "description": "Ugrađeni lokalni iCalendar izvoz učitanih događaja.", "impact": "Učitani događaji mogu se izvesti lokalno, bez spoljne kalendarske veze." }
+    },
     "path": "/status",
     "operational": "Radi normalno",
     "app": "Aplikacija",
@@ -56,7 +85,9 @@
     "sections": {
       "services": "Servisi",
       "componentsKicker": "Komponente",
-      "components": "Šta trenutno proveravamo"
+      "components": "Šta trenutno proveravamo",
+      "core": "Osnovni LMS",
+      "integrations": "Pomoćni servisi"
     },
     "componentsIntro": "Ovaj pregled prikazuje zdravlje ključnih komponenti koje Tapiz LMS koristi u ovom trenutku.",
     "maintenanceTitle": "Održavanje bez iznenađenja",

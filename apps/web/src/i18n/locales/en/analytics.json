@@ -83,11 +83,7 @@
       "subtitle": "Average attendance rate per calendar week (current + previous academic year)",
       "dataset": "Attendance rate",
       "tooltip": "{{pct}}% attendance",
-      "noData": "No weekly trend data available",
-      "csvWeek": "Week",
-      "csvSessions": "Sessions",
-      "csvAttendances": "Attendances",
-      "csvPct": "Attendance %"
+      "noData": "No weekly trend data available"
     },
     "gradeHistogram": {
       "dataset": "Students",
@@ -120,12 +116,7 @@
         "Fri",
         "Sat",
         "Sun"
-      ],
-      "csvDay": "Day of week",
-      "csvHour": "Hour",
-      "csvSessions": "Sessions",
-      "csvAttendances": "Attendances",
-      "csvRate": "Attendance %"
+      ]
     }
   },
   "table": {

@@ -572,6 +572,7 @@ Class | Method | HTTP request | Description
 *SyllabusApi* | [**syllabusUpdate**](docs/SyllabusApi.md#syllabusupdate) | **PATCH** /syllabus/{id} | 
 *SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live | 
 *SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready | 
+*SystemApi* | [**healthStatus**](docs/SystemApi.md#healthstatus) | **GET** /health/status | 
 *SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** /maintenance/schedule/cancel | 
 *SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** /maintenance/schedule | 
 *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start | 
@@ -875,6 +876,9 @@ Class | Method | HTTP request | Description
  - [HealthLive200Response](docs/HealthLive200Response.md)
  - [HealthReady200Response](docs/HealthReady200Response.md)
  - [HealthReady200ResponseDatabase](docs/HealthReady200ResponseDatabase.md)
+ - [HealthStatus200Response](docs/HealthStatus200Response.md)
+ - [HealthStatus200ResponseComponents](docs/HealthStatus200ResponseComponents.md)
+ - [HealthStatus200ResponseComponentsApi](docs/HealthStatus200ResponseComponentsApi.md)
  - [InstitutionListChairsByDepartment200ResponseInner](docs/InstitutionListChairsByDepartment200ResponseInner.md)
  - [InstitutionListDepartmentsByFaculty200ResponseInner](docs/InstitutionListDepartmentsByFaculty200ResponseInner.md)
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)

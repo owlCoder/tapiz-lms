@@ -18,6 +18,9 @@ import { DigestService } from "../../../Application/services/report/DigestServic
 import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
 import { buildBillingServices } from "./buildBillingServices";
 import type { InvoiceDunningService } from "../../../Application/services/billing/InvoiceDunningService";
+import type { Db } from "../../db/index";
+import { createIntegrationHealthService } from "../../health/createIntegrationHealthService";
+import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
 
 export interface InfraServices {
   licenseService: ILicenseService;
@@ -28,6 +31,7 @@ export interface InfraServices {
   retentionService: IRetentionService;
   weeklyDigestService: WeeklyDigestService;
   digestService: DigestService;
+  integrationHealthService: IntegrationHealthService;
 }
 
 /**
@@ -44,6 +48,7 @@ export function buildInfraServices(
   auditService: IAuditService,
   reportService: IReportBaseService,
   emailService: IEmailService,
+  db: Db,
 ): InfraServices {
   const licenseMailClient = new LicenseMailClient({
     baseUrl: process.env.MAIL_SERVICE_URL ?? "",
@@ -99,6 +104,7 @@ export function buildInfraServices(
     logger,
     digestPreferencesUrl,
   );
+  const integrationHealthService = createIntegrationHealthService(db);
 
   return {
     licenseService,
@@ -109,5 +115,6 @@ export function buildInfraServices(
     retentionService,
     weeklyDigestService,
     digestService,
+    integrationHealthService,
   };
 }

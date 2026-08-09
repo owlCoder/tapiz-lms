@@ -5,7 +5,6 @@ import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, AttendanceHeatmapChart, type AnalyticsTab } from "../../../features/analytics";
-import { downloadCsv } from "../../../features/analytics/utils/exportCsv";
 import { Button, EmptyState } from "@tapizlabs/ui";
 import { Subject } from "../../../shared/models/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useAttendanceWeeklyTrend, useAttendanceHeatmap, useSessions, TypeFilterBar } from "../../../features/attendance";
@@ -230,20 +229,6 @@ export default function AnalyticsPage() {
                       <p className="text-xs text-txt-4 mt-0.5">{t("charts.weeklyTrend.subtitle")}</p>
                     </div>
                   </div>
-                  {weeklyTrend && weeklyTrend.weeks.length > 0 && (
-                    <Button
-                      variant="secondary"
-                      onClick={() => downloadCsv(
-                        `nedeljni_trend_${selectedSubject?.code ?? subjectId}.csv`,
-                        [t("charts.weeklyTrend.csvWeek"), t("charts.weeklyTrend.csvSessions"), t("charts.weeklyTrend.csvAttendances"), t("charts.weeklyTrend.csvPct")],
-                        weeklyTrend.weeks.map((w) => [w.weekStart, w.sessionCount, w.attendanceCount, w.avgAttendancePct]),
-                      )}
-                      icon={<Download size={14} />}
-                      className="whitespace-nowrap"
-                    >
-                      {t("common.exportCsv")}
-                    </Button>
-                  )}
                 </div>
                 <div className="h-80">
                   {loadingTrend
@@ -267,26 +252,6 @@ export default function AnalyticsPage() {
                       </p>
                     </div>
                   </div>
-                  {heatmap && heatmap.cells.length > 0 && (
-                    <Button
-                      variant="secondary"
-                      onClick={() => downloadCsv(
-                        `mapa_termina_${selectedSubject?.code ?? subjectId}.csv`,
-                        [
-                          t("charts.heatmap.csvDay"),
-                          t("charts.heatmap.csvHour"),
-                          t("charts.heatmap.csvSessions"),
-                          t("charts.heatmap.csvAttendances"),
-                          t("charts.heatmap.csvRate"),
-                        ],
-                        heatmap.cells.map((cell) => [cell.dayOfWeek, cell.hour, cell.sessionCount, cell.attendanceCount, cell.attendanceRate]),
-                      )}
-                      icon={<Download size={14} />}
-                      className="whitespace-nowrap"
-                    >
-                      {t("common.exportCsv")}
-                    </Button>
-                  )}
                 </div>
                 {/* Retention is real and visible: raw per-session rows only exist for the current
                     + previous academic year, so this grid can never be an all-time view. */}

@@ -2,6 +2,5 @@
 export { SheetGrid } from "./SheetGrid";
 export { SheetGridFooter } from "./SheetGridFooter";
 export { SheetTableHeader } from "./SheetTableHeader";
-export { SheetToolbar } from "./SheetToolbar";
 export { SheetVirtualRows } from "./SheetVirtualRows";
 export { SortIcon } from "./SortIcon";

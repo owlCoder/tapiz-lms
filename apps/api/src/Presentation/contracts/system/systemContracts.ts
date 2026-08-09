@@ -5,6 +5,7 @@ import {
   healthFullResultSchema,
   healthLiveResultSchema,
   healthReadyResultSchema,
+  healthStatusResultSchema,
   maintenanceScheduleCancelledResultSchema,
   maintenanceScheduledResultSchema,
   maintenanceStateResultSchema,
@@ -67,13 +68,27 @@ export const healthReadyContract = defineContract({
   },
 });
 
+export const healthStatusContract = defineContract({
+  operationId: "healthStatus",
+  tags: ["system"],
+  method: "get",
+  path: "/status",
+  security: { type: "none" },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: healthStatusResultSchema },
+  },
+});
+
 /**
  * Deliberately excludes `healthFullContract` — see its doc comment above. Only this manifest
  * (not `healthFullContract`) may ever be appended to `buildOpenApiDocument.ts`'s `MANIFESTS`.
  */
 export const healthContractManifest = defineContractRouter({
   prefix: "/health",
-  routes: [healthLiveContract, healthReadyContract],
+  routes: [healthLiveContract, healthReadyContract, healthStatusContract],
 });
 
 // ---- maintenance ----

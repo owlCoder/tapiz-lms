@@ -8,6 +8,26 @@
     "createFirst": "Első lap létrehozása",
     "transferDone": "Átvitel kész"
   },
+  "workspace": {
+    "student": "Hallgató",
+    "index": "Index",
+    "locked": "Zárolva",
+    "filtered": "Szűrt nézet",
+    "save": {
+      "idle": "Mentve",
+      "saving": "Mentés...",
+      "error": "Nincs mentve"
+    },
+    "fullscreen": {
+      "enter": "Teljes képernyő",
+      "exit": "Kilépés a teljes képernyőből",
+      "enterFocus": "Fókusz mód",
+      "exitFocus": "Kilépés a fókusz módból"
+    },
+    "unavailableAction": "{{action}} (jelenleg nem érhető el)",
+    "tabs": { "label": "Pontlap eszközei", "overview": "Áttekintés", "insert": "Beszúrás", "view": "Nézet" },
+    "groups": { "search": "Keresés", "output": "Export", "structure": "Oszlopok", "students": "Hallgatók", "transfer": "Átvitel", "table": "Táblázat", "insights": "Elemzés", "safety": "Védelem" }
+  },
   "history": {
     "title": "Változástörténet",
     "subtitle": "Mentett lap-verzió előzmények"

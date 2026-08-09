@@ -67,6 +67,12 @@
       html[data-landing] { background: #f5f7fa; }
       html.dark[data-landing] { background: #0d111c; }
 
+      /* Public status uses the same Ocean canvas as the landing page. Keep
+         this inline so a hard refresh never exposes the generic Ink/Amber
+         app canvas before the React bundle and status CSS arrive. */
+      html[data-public-page="status"] { background: #f5f7fa; }
+      html.dark[data-public-page="status"] { background: #0d111c; }
+
       body,
       #root {
         min-height: 100vh;
@@ -132,9 +138,16 @@
           } else {
             root.removeAttribute("data-landing");
           }
+
+          if (p === "/status") {
+            root.setAttribute("data-public-page", "status");
+          } else {
+            root.removeAttribute("data-public-page");
+          }
         } catch (_) {
           root.removeAttribute("data-skin");
           root.removeAttribute("data-landing");
+          root.removeAttribute("data-public-page");
         }
       })();
     </script>

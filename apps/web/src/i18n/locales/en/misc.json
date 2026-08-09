@@ -46,6 +46,35 @@
     "allOk": "All systems operational.",
     "overallDescription": "The application and database are responding to readiness checks.",
     "checkedAt": "Last checked: {{value}}",
+    "checkedAtUnavailable": "The server check time is not available.",
+    "apiUnavailableDescription": "The LMS status API did not respond. Other components are shown as unverified.",
+    "staleDescription": "This snapshot is older than the freshness window. We are checking again.",
+    "overall": {
+      "operational": "All systems operational.",
+      "operationalDescription": "The LMS and its measured integrations are responding normally.",
+      "degraded": "Some services are degraded.",
+      "degradedDescription": "The LMS is available, but one or more supporting services need attention.",
+      "outage": "LMS is unavailable.",
+      "outageDescription": "The core LMS service cannot confirm that it is ready.",
+      "unknown": "Status is being verified.",
+      "unknownDescription": "There is not enough fresh information to make a reliable statement."
+    },
+    "states": {
+      "operational": "Operational",
+      "degraded": "Degraded",
+      "unavailable": "Unavailable",
+      "unknown": "Unknown"
+    },
+    "components": {
+      "api": { "name": "Application", "description": "The web application, sign-in, and essential teaching workflows.", "impact": "Core LMS requests are responding." },
+      "database": { "name": "Database", "description": "Reading and storing LMS records, settings, and operational data.", "impact": "Core data access is responding." },
+      "cache": { "name": "Cache", "description": "Supporting cache for faster LMS responses.", "impact": "The LMS can use a database fallback when cache is unavailable." },
+      "email": { "name": "Email", "description": "SMTP delivery for sign-in, reset, and notification messages.", "impact": "Teaching data remains available; delivery-dependent actions may be delayed." },
+      "storage": { "name": "Storage", "description": "File uploads, downloads, and attached learning materials.", "impact": "Text and saved LMS data remain available; file operations may be affected." },
+      "pdf": { "name": "PDF export", "description": "Generation of PDF documents and reports.", "impact": "Editors and tables remain available; PDF generation may be affected." },
+      "excel": { "name": "Excel export", "description": "Generation of Excel workbooks from LMS data.", "impact": "Scoresheet work remains available; Excel export may be affected." },
+      "calendar": { "name": "Calendar", "description": "Built-in local iCalendar export for loaded events.", "impact": "Loaded events can still be exported locally without an external calendar connection." }
+    },
     "path": "/status",
     "operational": "Operational",
     "app": "Application",
@@ -56,7 +85,9 @@
     "sections": {
       "services": "Services",
       "componentsKicker": "Components",
-      "components": "What we are checking now"
+      "components": "What we are checking now",
+      "core": "LMS core",
+      "integrations": "Supporting services"
     },
     "componentsIntro": "This view reports on the health of the key components currently used by Tapiz LMS.",
     "maintenanceTitle": "Maintenance without surprises",

@@ -1,0 +1,230 @@
+.scoresheet-workspace-scroll-lock,
+.scoresheet-workspace-scroll-lock body {
+  overflow: hidden;
+}
+
+.scoresheet-workspace-scroll-lock :is(
+  .desktop-sidebar,
+  .mobile-nav-bar,
+  .app-mobile-header,
+  .app-scroll-top
+) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The route entrance animation retains a transform after it finishes. A fixed
+   descendant would otherwise use that route box as its containing block and
+   stop short of the browser viewport. */
+.scoresheet-workspace-scroll-lock [data-app-route-content="true"] {
+  animation: none;
+  transform: none;
+}
+
+.scoresheet-workspace {
+  height: clamp(36rem, calc(100svh - 8rem), 90rem);
+}
+
+.scoresheet-workspace--viewport {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scoresheet-command-actions {
+  scrollbar-width: none;
+}
+
+.scoresheet-workspace-header {
+  min-height: 4.25rem;
+}
+
+.scoresheet-workspace-canvas {
+  min-height: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 94%, var(--color-primary-300) 6%), var(--color-ink-100));
+}
+
+.scoresheet-save-state {
+  border-left: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  padding-left: 0.75rem;
+}
+
+.scoresheet-command-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.scoresheet-workspace-tabs {
+  scrollbar-width: none;
+}
+
+.scoresheet-workspace-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.scoresheet-workspace-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-txt-3);
+  padding: 0.7rem 0.8rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.scoresheet-workspace-tabs button:hover {
+  color: var(--color-txt-1);
+  background: color-mix(in srgb, var(--color-primary-300) 5%, transparent);
+}
+
+.scoresheet-workspace-tabs button.is-active {
+  border-bottom-color: var(--color-primary-300);
+  color: var(--color-primary-300);
+}
+
+.scoresheet-command-panel {
+  scrollbar-width: none;
+}
+
+.scoresheet-command-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.scoresheet-command-panel {
+  animation: scoresheet-command-panel-in 140ms ease-out both;
+  background: color-mix(in srgb, var(--color-ink-200) 25%, transparent);
+}
+
+.scoresheet-command-layout {
+  display: flex;
+  min-width: min-content;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scoresheet-command-group {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent);
+  padding: 0.1rem 0.75rem 0.1rem 0;
+}
+
+.scoresheet-command-group:last-child { border-right: 0; }
+
+.scoresheet-command-group-label {
+  color: var(--color-txt-3);
+  font-size: 0.675rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.scoresheet-status-bar {
+  background: color-mix(in srgb, var(--color-ink-200) 32%, transparent);
+}
+
+.scoresheet-status-bar [role="alert"] {
+  min-height: 2rem;
+  border-radius: 0.65rem;
+  padding-block: 0.4rem;
+}
+
+.scoresheet-sheet-tabs :is(button, [role="tab"]) {
+  min-height: 2rem;
+}
+
+.scoresheet-grid-surface {
+  background: var(--color-ink-100);
+}
+
+@keyframes scoresheet-command-panel-in {
+  from { opacity: 0; transform: translateY(-0.2rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scoresheet-frozen-student {
+  position: sticky;
+  z-index: 5;
+  left: 0;
+  width: 9rem;
+  min-width: 9rem;
+  max-width: 9rem;
+}
+
+.scoresheet-frozen-index {
+  position: sticky;
+  z-index: 5;
+  left: 9rem;
+  width: 7rem;
+  min-width: 7rem;
+  max-width: 7rem;
+  box-shadow: 0.3rem 0 0.65rem color-mix(in srgb, var(--color-ink-400) 16%, transparent);
+}
+
+thead .scoresheet-frozen-student,
+thead .scoresheet-frozen-index {
+  z-index: 25;
+}
+
+tbody tr:hover .scoresheet-frozen-student,
+tbody tr:hover .scoresheet-frozen-index {
+  background: color-mix(in srgb, var(--color-primary-300) 6%, var(--color-ink-100));
+}
+
+.scoresheet-grid td[data-selected="true"] {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-100));
+  box-shadow: inset 0 0 0 2px var(--color-primary-300);
+}
+
+@media (min-width: 768px) {
+  .scoresheet-frozen-student {
+    width: 11rem;
+    min-width: 11rem;
+    max-width: 11rem;
+  }
+
+  .scoresheet-frozen-index {
+    left: 11rem;
+    width: 8rem;
+    min-width: 8rem;
+    max-width: 8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .scoresheet-workspace-header { min-height: 3.75rem; padding-inline: 0.75rem; }
+  .scoresheet-save-state { border-left: 0; padding-left: 0; }
+
+  .scoresheet-command-layout {
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .scoresheet-command-group {
+    justify-content: space-between;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 45%, transparent);
+    padding: 0.45rem 0;
+  }
+
+  .scoresheet-command-group:last-child { border-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scoresheet-command-panel { animation: none; }
+}

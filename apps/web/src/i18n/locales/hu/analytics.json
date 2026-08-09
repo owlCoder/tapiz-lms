@@ -83,11 +83,7 @@
       "subtitle": "Átlagos jelenléti arány naptári hetenként (jelenlegi + előző tanév)",
       "dataset": "Jelenléti arány",
       "tooltip": "{{pct}}% jelenlét",
-      "noData": "Nincs elérhető heti trend adat",
-      "csvWeek": "Hét",
-      "csvSessions": "Foglalkozások",
-      "csvAttendances": "Jelenlétek",
-      "csvPct": "Jelenléti arány"
+      "noData": "Nincs elérhető heti trend adat"
     },
     "gradeHistogram": {
       "dataset": "Hallgatók",
@@ -120,12 +116,7 @@
         "Pén",
         "Szo",
         "Vas"
-      ],
-      "csvDay": "A hét napja",
-      "csvHour": "Óra",
-      "csvSessions": "Foglalkozások",
-      "csvAttendances": "Jelenlétek",
-      "csvRate": "Jelenléti arány"
+      ]
     }
   },
   "table": {

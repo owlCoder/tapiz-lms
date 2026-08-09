@@ -8,6 +8,26 @@
     "createFirst": "Créer la première feuille",
     "transferDone": "Transfert terminé"
   },
+  "workspace": {
+    "student": "Étudiant",
+    "index": "Numéro d'index",
+    "locked": "Verrouillé",
+    "filtered": "Vue filtrée",
+    "save": {
+      "idle": "Enregistré",
+      "saving": "Enregistrement...",
+      "error": "Non enregistré"
+    },
+    "fullscreen": {
+      "enter": "Plein écran",
+      "exit": "Quitter le plein écran",
+      "enterFocus": "Mode concentration",
+      "exitFocus": "Quitter le mode concentration"
+    },
+    "unavailableAction": "{{action}} (actuellement indisponible)",
+    "tabs": { "label": "Outils de feuille", "overview": "Révision", "insert": "Insertion", "view": "Affichage" },
+    "groups": { "search": "Recherche", "output": "Export", "structure": "Colonnes", "students": "Étudiants", "transfer": "Transfert", "table": "Tableau", "insights": "Analyse", "safety": "Protection" }
+  },
   "history": {
     "title": "Historique des modifications",
     "subtitle": "Historique des versions de la feuille enregistrées"

@@ -1,5 +1,46 @@
 import { z } from "zod";
 
+export const integrationHealthStatusSchema = z.enum(["operational", "degraded", "unavailable", "unknown"]);
+export const integrationHealthCheckModeSchema = z.enum(["request", "readiness", "liveness", "built_in"]);
+export const integrationHealthDetailCodeSchema = z.enum([
+  "responding",
+  "connected",
+  "db_fallback",
+  "smtp_reachable",
+  "provider_reachable",
+  "service_responding",
+  "service_unreachable",
+  "not_configured",
+  "readiness_unavailable",
+  "readiness_failed",
+  "smtp_unreachable",
+  "provider_unreachable",
+  "probe_failed",
+  "local_ics_export",
+]);
+
+export const integrationHealthComponentSchema = z.object({
+  status: integrationHealthStatusSchema,
+  checkMode: integrationHealthCheckModeSchema,
+  detailCode: integrationHealthDetailCodeSchema,
+});
+
+export const healthStatusResultSchema = z.object({
+  overall: z.enum(["operational", "degraded", "outage", "unknown"]),
+  checkedAt: z.string().datetime(),
+  staleAfterSeconds: z.int().positive(),
+  components: z.object({
+    api: integrationHealthComponentSchema,
+    database: integrationHealthComponentSchema,
+    cache: integrationHealthComponentSchema,
+    email: integrationHealthComponentSchema,
+    storage: integrationHealthComponentSchema,
+    pdf: integrationHealthComponentSchema,
+    excel: integrationHealthComponentSchema,
+    calendar: integrationHealthComponentSchema,
+  }),
+});
+
 /** Mirrors `healthRoutes.ts`'s `GET /` cached payload's `node` sub-object. */
 export const nodeInfoSchema = z.object({
   version: z.string(),

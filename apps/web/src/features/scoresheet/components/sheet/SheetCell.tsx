@@ -9,16 +9,18 @@ interface Props {
   isFormula: boolean;
   isText: boolean;
   isReadOnly?: boolean;
+  isSelected: boolean;
   rowId: number;
   colId: number;
   isEditing: boolean;
   onSave: (rowId: number, colId: number, v: string) => void;
   onStartEdit: (rowId: number, colId: number) => void;
+  onSelect: (rowId: number, colId: number) => void;
   onStopEdit: (rowId: number, colId: number) => void;
   onNavigate: (rowId: number, colId: number, dir: CellNavDirection) => void;
 }
 
-export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId, colId, isEditing, onSave, onStartEdit, onStopEdit, onNavigate }: Props) => {
+export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSelected, rowId, colId, isEditing, onSave, onStartEdit, onSelect, onStopEdit, onNavigate }: Props) => {
   const [draft, setDraft] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -64,7 +66,12 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-border/55 bg-primary-300/5 px-3 py-2.5 text-xs text-center">
+      <td
+        className="border-b border-r border-border/55 bg-primary-300/5 px-3 py-2.5 text-center text-xs outline-none"
+        data-selected={isSelected ? "true" : undefined}
+        tabIndex={isSelected ? 0 : -1}
+        onClick={() => onSelect(rowId, colId)}
+      >
         <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
       </td>
     );
@@ -72,9 +79,19 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
 
   return (
     <td
-      className={`border-b border-r border-border/55 px-0 py-0 text-xs transition-colors ${isEditing ? "bg-primary-300/8" : ""}`}
+      className={`border-b border-r border-border/55 px-0 py-0 text-xs outline-none transition-colors ${isEditing ? "bg-primary-300/8" : ""}`}
+      data-selected={isSelected ? "true" : undefined}
+      tabIndex={isSelected ? 0 : -1}
+      onClick={() => onSelect(rowId, colId)}
       onDoubleClick={() => {
+        onSelect(rowId, colId);
         if (!isReadOnly) onStartEdit(rowId, colId);
+      }}
+      onKeyDown={(event) => {
+        if (!isReadOnly && !isEditing && (event.key === "Enter" || event.key === "F2")) {
+          event.preventDefault();
+          onStartEdit(rowId, colId);
+        }
       }}
     >
       {isEditing ? (

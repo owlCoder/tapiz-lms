@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
+import { Activity, ArrowRight, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 import { useTheme } from "../../../../shared/hooks/useTheme";
@@ -68,6 +68,9 @@ export function Navbar() {
       desktopActions={(
         <Fragment>
           <NavAccessibilityToggle label={t("navbar.toggleAccessibility")} />
+          <Link to="/status" className="lp-icon-button lp-status-compact" title={t("navbar.status")} aria-label={t("navbar.status")}>
+            <Activity size={14} aria-hidden="true" />
+          </Link>
           {!isAuthenticated && (
             <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link>
           )}
@@ -76,6 +79,7 @@ export function Navbar() {
       )}
       mobileActions={(
         <Fragment>
+          <Link to="/status" className="lp-full-button lp-status-mobile">{t("navbar.status")}</Link>
           {!isAuthenticated && (
             <LandingButton href="/login" variant="secondary" className="lp-full-button">
               {t("navbar.login")}

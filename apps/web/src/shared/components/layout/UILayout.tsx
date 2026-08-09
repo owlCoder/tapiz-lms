@@ -116,7 +116,7 @@ export default function Layout({
       <Analytics />
 
       {/* Mobile header */}
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-ink-100 animate-fade-in-down sm:hidden">
+      <header className="app-mobile-header sticky top-0 z-30 border-b border-border/60 bg-ink-100 animate-fade-in-down sm:hidden">
         <div className="mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <LogoSection />
@@ -178,6 +178,7 @@ export default function Layout({
             {!isSettingsRoute && <PageSearchBar />}
             <div
               key={location.pathname}
+              data-app-route-content="true"
               className="pb-6 animate-fade-in-up [animation-delay:60ms]"
             >
               {children}
@@ -188,7 +189,7 @@ export default function Layout({
 
       {/* Mobile main content */}
       <main className="sm:hidden flex-1 pb-24">
-        <div key={location.pathname} className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
+        <div key={location.pathname} data-app-route-content="true" className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}
         </div>
       </main>
@@ -210,7 +211,7 @@ export default function Layout({
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-ink-100 text-txt-1 rounded-full shadow-md hover:bg-ink-200 hover:text-txt-1 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-border border border-border/60"
+          className="app-scroll-top fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-ink-100 text-txt-1 rounded-full shadow-md hover:bg-ink-200 hover:text-txt-1 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-border border border-border/60"
           aria-label={t("common.backToTop")}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

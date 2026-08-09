@@ -3,18 +3,28 @@ import React, { useMemo, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { BarChart, Button, Intersect } from "@tapizlabs/ui";
+import { BarChart, Intersect } from "@tapizlabs/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
-import { InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
-import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
+import type { SheetSummary } from "../../../../shared/models/SheetSummary";
+import type { CellSaveState } from "../../hooks/useSpreadsheets";
+import { ScoreSheetWorkspace } from "../workspace/ScoreSheetWorkspace";
+import type { SheetActionBarProps } from "./SheetActionBar";
 
 interface SheetLayoutProps {
   hiddenCount: number;
-  actionBarSlot?: React.ReactNode;
+  sheets?: SheetSummary[];
+  activeSheetId?: number | null;
+  saveState?: CellSaveState;
+  isFullscreen?: boolean;
+  nativeFullscreenSupported?: boolean;
+  onToggleFullscreen?: () => void;
+  onSelectSheet?: (id: number) => void;
+  onNewSheet?: () => void;
+  actionBar?: SheetActionBarProps;
 }
 
 interface SheetColumnActions {
@@ -55,7 +65,8 @@ export interface SheetContentProps {
   sheet: SheetFull;
   visibleCols: Column[];
   filterCols: Column[];
-  savingCell: boolean;
+  /** Compatibility for the interactive product-tour demo. Real sheets pass `layout.saveState`. */
+  savingCell?: boolean;
   isLocked: boolean;
   layout: SheetLayoutProps;
   filter: SheetFilterControls;
@@ -66,7 +77,7 @@ export interface SheetContentProps {
   deleteEnabled: boolean;
 }
 
-export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle, deleteEnabled }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, filterCols, savingCell = false, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle, deleteEnabled }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -82,12 +93,27 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
 
   const noop = () => {};
   const handleToggleFilter = () => setIsFilterOpen((open) => !open);
+  const actionBar = layout.actionBar ?? {
+    onExcelExport: noop,
+    onPdfExport: noop,
+    onBulkImport: noop,
+    onImportStudents: noop,
+    onCopyColumns: noop,
+    onTransfer: noop,
+    onHistory: noop,
+    exportingExcel: false,
+    exportingPdf: false,
+    excelAvailable: true,
+    pdfAvailable: true,
+    bulkImportDisabled: false,
+    importStudentsDisabled: false,
+    copyColumnsDisabled: false,
+    deleteEnabled,
+    onToggleDeleteEnabled: noop,
+  };
 
   return (
     <>
-      {isLocked && <SheetLockedBanner />}
-      {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
-
       {filterCols.length > 0 && (
         <SidePanel
           isOpen={isFilterOpen}
@@ -112,42 +138,60 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
         </SidePanel>
       )}
 
-      <div className="space-y-4">
+      <ScoreSheetWorkspace
+        sheetName={sheet.name}
+        academicYear={sheet.academicYear}
+        sheets={layout.sheets ?? [sheet]}
+        activeSheetId={layout.activeSheetId ?? sheet.id}
+        saveState={layout.saveState ?? (savingCell ? "saving" : "idle")}
+        isLocked={isLocked}
+        filterActive={filter.filterState.active}
+        fullscreenAvailable={Boolean(layout.onToggleFullscreen)}
+        isFullscreen={layout.isFullscreen ?? false}
+        nativeFullscreenSupported={layout.nativeFullscreenSupported ?? false}
+        onToggleFullscreen={layout.onToggleFullscreen ?? noop}
+        onSelectSheet={layout.onSelectSheet ?? noop}
+        onNewSheet={layout.onNewSheet ?? noop}
+        commands={{
+          searchQuery,
+          onSearchChange: setSearchQuery,
+          hiddenCount: layout.hiddenCount,
+          isLocked,
+          isReadOnly,
+          hasFilter: filterCols.length > 0,
+          isFilterOpen,
+          isStatsOpen,
+          onUnhideAll: columnActions.onUnhideAll,
+          onToggleFilter: handleToggleFilter,
+          onAddCol: isReadOnly ? noop : columnActions.onAddCol,
+          onLockToggle,
+          onToggleStats: () => setIsStatsOpen((open) => !open),
+          actionBar,
+        }}
+      >
         <SheetGrid
-          sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
-          hasFilter={filterCols.length > 0}
-          isFilterOpen={isFilterOpen}
+          sheet={sheet}
+          visibleCols={visibleCols}
+          hiddenCount={layout.hiddenCount}
           dragOverColId={dragHandlers.dragOverColId}
           onCellSave={isReadOnly ? noop : rowActions.onCellSave}
           onRenameCol={columnActions.onRenameCol}
-          onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
-          onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
-          onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
+          onDeleteCol={columnActions.onDeleteCol}
+          onToggleHide={columnActions.onToggleHide}
+          onEditCol={columnActions.onEditCol}
+          onDragStart={dragHandlers.onDragStart}
+          onDragOver={dragHandlers.onDragOver}
+          onDrop={dragHandlers.onDrop}
           onDeleteRow={isReadOnly ? noop : rowActions.onDeleteRow}
           onRowInfoSave={isReadOnly ? () => {} : rowActions.onRowInfoSave}
-          onUnhideAll={columnActions.onUnhideAll}
-          onAddCol={isReadOnly ? noop : columnActions.onAddCol}
           rows={processedRows}
-          searchQuery={searchQuery} onSearchChange={setSearchQuery}
-          sortConfig={sortConfig} onSort={setSortConfig}
-          isLocked={isLocked}
+          searchQuery={searchQuery}
+          sortConfig={sortConfig}
+          onSort={setSortConfig}
           isReadOnly={isReadOnly}
-          onLockToggle={onLockToggle}
-          onToggleFilter={handleToggleFilter}
           deleteEnabled={deleteEnabled}
-          statsSlot={
-            <Button
-              variant={isStatsOpen ? "primary" : "outline-primary"}
-              size="sm"
-              iconOnly
-              icon={<BarChart size={14} />}
-              title={t("statsTab")}
-              onClick={() => setIsStatsOpen((open) => !open)}
-            />
-          }
-          advancedSlot={layout.actionBarSlot ?? null}
         />
-      </div>
+      </ScoreSheetWorkspace>
 
       <SidePanel
         isOpen={isStatsOpen}

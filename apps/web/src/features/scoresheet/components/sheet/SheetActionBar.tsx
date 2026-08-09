@@ -1,7 +1,6 @@
-import { useNamespace } from '../../../../i18n/useNamespace';
 import { ExportDropdown } from "./ExportDropdown";
 
-interface SheetActionBarProps {
+export interface SheetActionBarProps {
   onExcelExport: () => void;
   onPdfExport: () => void;
   onBulkImport: () => void;
@@ -11,6 +10,8 @@ interface SheetActionBarProps {
   onHistory: () => void;
   exportingExcel: boolean;
   exportingPdf: boolean;
+  excelAvailable: boolean;
+  pdfAvailable: boolean;
   bulkImportDisabled: boolean;
   importStudentsDisabled: boolean;
   copyColumnsDisabled: boolean;
@@ -19,28 +20,21 @@ interface SheetActionBarProps {
 }
 
 export function SheetActionBar({
-  onExcelExport, onPdfExport, onBulkImport, onImportStudents, onCopyColumns, onTransfer, onHistory,
-  exportingExcel, exportingPdf, bulkImportDisabled, importStudentsDisabled, copyColumnsDisabled,
-  deleteEnabled, onToggleDeleteEnabled,
+  onExcelExport,
+  onPdfExport,
+  exportingExcel,
+  exportingPdf,
+  excelAvailable,
+  pdfAvailable,
 }: SheetActionBarProps) {
-  useNamespace('scoresheet');
   return (
     <ExportDropdown
       onExcelExport={onExcelExport}
       onPdfExport={onPdfExport}
-      onBulkImport={onBulkImport}
-      onImportStudents={onImportStudents}
-      onCopyColumns={onCopyColumns}
-      onTransfer={onTransfer}
-      onHistory={onHistory}
       exportingExcel={exportingExcel}
       exportingPdf={exportingPdf}
-      bulkImportDisabled={bulkImportDisabled}
-      importStudentsDisabled={importStudentsDisabled}
-      copyColumnsDisabled={copyColumnsDisabled}
-      deleteEnabled={deleteEnabled}
-      onToggleDeleteEnabled={onToggleDeleteEnabled}
+      excelAvailable={excelAvailable}
+      pdfAvailable={pdfAvailable}
     />
   );
 }
-

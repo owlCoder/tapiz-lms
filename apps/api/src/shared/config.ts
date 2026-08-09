@@ -10,6 +10,13 @@ function getIntEnv(name: string, fallback: number, min = 1): number {
   return parsed;
 }
 
+export const MAIL_SERVICE_URL = process.env.MAIL_SERVICE_URL ?? "";
+export const STORAGE_SERVICE_URL = process.env.STORAGE_SERVICE_URL ?? "";
+export const PDF_SERVICE_URL = process.env.PDF_SERVICE_URL ?? "";
+export const EXCEL_SERVICE_URL = process.env.EXCEL_SERVICE_URL ?? "";
+export const INTEGRATION_HEALTH_TIMEOUT_MS = getIntEnv("INTEGRATION_HEALTH_TIMEOUT_MS", 2_000, 100);
+export const INTEGRATION_HEALTH_TTL_SECONDS = getIntEnv("INTEGRATION_HEALTH_TTL_SECONDS", 60, 1);
+
 export const JWT_SECRET = getRequiredEnv("JWT_SECRET");
 export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
 // Access tokens stay short-lived. Mobile clients use the separately scoped

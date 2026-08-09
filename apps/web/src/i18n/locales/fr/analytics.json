@@ -83,11 +83,7 @@
       "subtitle": "Taux de présence moyen par semaine calendaire (année académique en cours + précédente)",
       "dataset": "Taux de présence",
       "tooltip": "{{pct}}% de présence",
-      "noData": "Aucune donnée de tendance hebdomadaire disponible",
-      "csvWeek": "Semaine",
-      "csvSessions": "Séances",
-      "csvAttendances": "Présences",
-      "csvPct": "Taux de présence"
+      "noData": "Aucune donnée de tendance hebdomadaire disponible"
     },
     "gradeHistogram": {
       "dataset": "Étudiants",
@@ -120,12 +116,7 @@
         "Ven",
         "Sam",
         "Dim"
-      ],
-      "csvDay": "Jour de la semaine",
-      "csvHour": "Heure",
-      "csvSessions": "Séances",
-      "csvAttendances": "Présences",
-      "csvRate": "Taux de présence"
+      ]
     }
   },
   "table": {

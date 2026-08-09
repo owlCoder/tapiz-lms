@@ -83,11 +83,7 @@
       "subtitle": "Prosečna posećenost po kalendarskoj nedelji (tekuća + prethodna akademska godina)",
       "dataset": "Stopa prisustva",
       "tooltip": "{{pct}}% prisustva",
-      "noData": "Nema dostupnih podataka za nedeljni trend",
-      "csvWeek": "Nedelja",
-      "csvSessions": "Termini",
-      "csvAttendances": "Prisustva",
-      "csvPct": "Procenat prisustva"
+      "noData": "Nema dostupnih podataka za nedeljni trend"
     },
     "gradeHistogram": {
       "dataset": "Studenti",
@@ -120,12 +116,7 @@
         "Pet",
         "Sub",
         "Ned"
-      ],
-      "csvDay": "Dan u nedelji",
-      "csvHour": "Sat",
-      "csvSessions": "Termini",
-      "csvAttendances": "Prisustva",
-      "csvRate": "Procenat prisustva"
+      ]
     }
   },
   "table": {

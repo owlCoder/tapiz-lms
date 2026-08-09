@@ -8,6 +8,26 @@
     "createFirst": "Create first sheet",
     "transferDone": "Transfer complete"
   },
+  "workspace": {
+    "student": "Student",
+    "index": "Index",
+    "locked": "Locked",
+    "filtered": "Filtered view",
+    "save": {
+      "idle": "Saved",
+      "saving": "Saving...",
+      "error": "Not saved"
+    },
+    "fullscreen": {
+      "enter": "Full screen",
+      "exit": "Exit full screen",
+      "enterFocus": "Focus mode",
+      "exitFocus": "Exit focus mode"
+    },
+    "unavailableAction": "{{action}} (currently unavailable)",
+    "tabs": { "label": "Score sheet tools", "overview": "Review", "insert": "Insert", "view": "View" },
+    "groups": { "search": "Find", "output": "Export", "structure": "Columns", "students": "Students", "transfer": "Transfer", "table": "Table", "insights": "Insights", "safety": "Safety" }
+  },
   "history": {
     "title": "Change history",
     "subtitle": "Saved sheet version history"

@@ -169,7 +169,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const admin = buildAdminServices(r, logger, emailService);
   const documents = buildDocumentServices(r);
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
-  const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService);
+  const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService, db);
 
   return {
     logger,
