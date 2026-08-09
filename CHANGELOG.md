@@ -7,6 +7,39 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.090826-w] - 2026-08-09
+
+### Added
+
+- Public service-status view backed by a contract-first health snapshot for the
+  LMS, database, mail, storage, PDF and Excel dependencies. Partial dependency
+  failures are shown as degraded operation rather than a full LMS outage.
+- Cross-subject seven-day agenda for teaching, assessment, form, exam and
+  office-hours deadlines, with structured internal notification targets.
+- Passkey sign-in, sign-in history and self-service active-session revocation.
+
+### Changed
+
+- Scoresheets now use a full-height workspace with command bar, grid, sheet
+  tabs, status bar and true fullscreen mode.
+- Tapiz Docs and Decks gained broader built-in templates and more consistent
+  editor/presentation workflows.
+- Subject templates can selectively roll content into a new academic year and
+  move relative deadlines after a preview.
+
+### Fixed
+
+- Shared presentations now preserve their intended access and playback flow.
+- Authentication state no longer races across two open browser tabs during
+  login/refresh synchronization.
+
+## [2.300726-w] - 2026-07-30
+
+### Changed
+
+- Refreshed the public landing experience and shared subject-material views.
+- Standardized dialog actions and corrected flashcard labels across locales.
+
 ## [2.260726-w] - 2026-07-26
 
 First major-2 release. Adds scheduling as a first-class part of the product:

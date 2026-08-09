@@ -1,9 +1,12 @@
 # Plan implementacije: status integracija i Scoresheet workspace
 
-Status dokumenta: spremno za implementaciju  
-Datum pregleda: 2026-08-08  
-Obuhvat: `tapiz-lms` (`apps/api`, `apps/web`, `packages/sdk/typescript`) i minimalne zavisne izmene u `tapiz-services/mail`  
-Ova faza menja samo dokumentaciju. Produkcioni kod nije menjan.
+Status dokumenta: **implementirano i verifikovano; dokument je istorijski plan**
+
+Datum pregleda: 2026-08-09
+
+Obuhvat: `tapiz-lms` (`apps/api`, `apps/web`, `packages/sdk/typescript`) i minimalne zavisne izmene u `tapiz-services/mail`
+
+Implementacija je završena u izdanju `2.090826-w`. Kanonsko trenutno stanje je u API `system` ugovorima, web `features/status` i `features/scoresheet`; sekcije ispod ostaju kao zapis odluka i prvobitnog plana, pa njihove formulacije u budućem vremenu nisu trenutni backlog.
 
 ## 1. Ciljevi
 

@@ -38,6 +38,9 @@ src/lib/tapizSdk.ts            jedina SDK instanca (export `tapiz`)
 - UI primitive isključivo iz `@tapizlabs/ui` (`FormError`, `InfoBanner`, `BaseModal`, …).
 
 Detaljna pravila su u [`CLAUDE.md`](CLAUDE.md).
+Kanonski popis implementiranih funkcija je u
+[`../../../_local/reference/lms/tapiz-lms-features.md`](../../../_local/reference/lms/tapiz-lms-features.md);
+`src/features` folderi su tehničke granice i nisu zaseban product roadmap.
 
 ## Komande
 

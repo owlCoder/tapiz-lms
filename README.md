@@ -2,8 +2,8 @@
 
 Tapiz LMS is the teaching and learning hub for the Tapiz ecosystem: subjects,
 materials, grades, attendance, scoresheets, quizzes, documents, decks, forms,
-timetables, resource booking, office hours, notifications, SSO/OAuth and
-licensing.
+timetables, resource booking, office hours, agenda, notifications, SSO/OAuth,
+licensing and operational status.
 
 The repository is an npm-workspaces monorepo:
 
@@ -33,7 +33,7 @@ The API needs the variables in `apps/api/.env`; the web app uses
 
 ## Contracts and SDKs
 
-The API has 40 contract-first domains. A contract manifest drives Hono routing,
+The API has 41 contract-first domains (verified 2026-08-09). A contract manifest drives Hono routing,
 OpenAPI and SDK generation. Use the root scripts after changing a contract:
 
 ```bash
@@ -75,3 +75,5 @@ per-request runtime dependencies.
 - [`apps/api/README.md`](apps/api/README.md) — API setup and environment.
 - [`apps/api/sql/migrations/README.md`](apps/api/sql/migrations/README.md) — schema state.
 - [`CHANGELOG.md`](CHANGELOG.md) — user-facing release history.
+- [`../_local/reference/lms/tapiz-lms-features.md`](../_local/reference/lms/tapiz-lms-features.md) — canonical implemented-feature inventory across API, web and Android.
+- [`../_local/reference/lms/lms-feature-proposals-backlog.md`](../_local/reference/lms/lms-feature-proposals-backlog.md) — deduplicated proposals that are not implemented.

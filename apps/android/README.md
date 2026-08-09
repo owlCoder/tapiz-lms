@@ -33,7 +33,7 @@ Debug builds use the dev API by default; release configuration uses
 
 | Concern | Choice |
 |---|---|
-| UI | Jetpack Compose, Material3, custom glass components |
+| UI | Jetpack Compose, Material3, Ink & Ember solid surfaces (`Glass*` class names are historical) |
 | DI | Hilt |
 | Networking | Retrofit + OkHttp + kotlinx.serialization |
 | Persistence | DataStore (token + cached display name) |
@@ -43,7 +43,7 @@ Debug builds use the dev API by default; release configuration uses
 ## Project layout
 
 ```
-app/src/main/java/site/tapiz/student/
+app/src/main/java/rs/tapizlabs/lms/
 ├─ core/            Outcome<T> result wrapper, error mapping, DI (NetworkModule)
 ├─ data/
 │  ├─ local/        TokenStore (DataStore)
@@ -61,25 +61,13 @@ app/src/main/java/site/tapiz/student/
    └─ navigation/   Routes, GlassBottomBar, MainScaffold, RootNavigation
 ```
 
-## API endpoints used
+## API coverage
 
-All under `https://api.tapiz.site/api`, authenticated with `Authorization: Bearer <jwt>`.
-
-| Feature | Endpoint |
-|---|---|
-| Login | `POST /auth/login` |
-| Register | `POST /auth/register` |
-| 2FA | `POST /auth/verify-2fa` |
-| Refresh token | `POST /auth/refresh` |
-| Profile | `GET /auth/student-profile` |
-| Enrolled subjects | `GET /subjects/enrolled` |
-| Browsable subjects | `GET /subjects/browsable` |
-| Self-enroll | `POST /subjects/{id}/self-enroll` |
-| Sessions | `GET /sessions/student?subjectId=` |
-| Materials | `GET /materials/subject/{subjectId}/grouped` |
-| Attendance summary | `GET /attendance/my?subjectId=` |
-| QR check-in | `POST /attendance/scan` |
-| Assistant timetable | `GET /timetable/my-timetable/current`, `GET /timetable/my-change-requests`, `POST /timetable/change-requests` |
+All calls use the `/api` base and Bearer authentication. Most supported
+operations come from the generated `:sdk-android` client; only the deliberate
+fallback surface listed in [`MAP.md`](MAP.md) remains hand-written. The filtered
+Android OpenAPI document and generated README are the endpoint-level source of
+truth, so this file does not duplicate an inevitably incomplete route table.
 
 > The data models are intentionally tolerant (`ignoreUnknownKeys`, optional
 > fields) so additive API changes don't break deserialization. If a response

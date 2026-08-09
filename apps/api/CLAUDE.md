@@ -4,7 +4,7 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 
 ## Structure
 
-- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (40 contract-first domains), middleware, OpenAPI and request schemas.
+- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (41 contract-first domains, verified 2026-08-09), middleware, OpenAPI and request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
