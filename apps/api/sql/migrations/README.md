@@ -27,6 +27,7 @@ deferred timetable tables below.
 | `2026-07-30_quiz_lockdown_mode.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
 | `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
 | `2026-08-02_timetable_enable_prod.sql` | applied 2026-08-02 (verified) | already in place (no action; dev has all 13 tables + indexes) |
+| `2026-08-09_api_lifecycle_data_quality.sql` | applied 2026-08-10 (verified; additive, row counts preserved) | applied 2026-08-09 (verified) |
 | `2026-08-08_smart_notifications.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-08_post_template_subject_scope.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-08_refresh_token_sessions.sql` | applied 2026-08-08 | applied 2026-08-08 |

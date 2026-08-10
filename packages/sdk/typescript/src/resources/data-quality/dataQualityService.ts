@@ -1,6 +1,6 @@
 import apiClient from "../../client/apiClient";
 
-export type DataQualityStatus = "open" | "acknowledged" | "resolved" | "ignored";
+export type DataQualityStatus = "open" | "acknowledged" | "resolved" | "ignored" | "stale";
 export type DataQualitySeverity = "low" | "medium" | "high" | "critical";
 export interface DataQualityScope { universityId?: number; facultyId?: number; }
 export interface DataQualityRun { id: number; universityId: number | null; facultyId: number | null; initiatedBy: number; status: "running" | "completed" | "failed"; startedAt: string; finishedAt: string | null; summary: { total: number; critical: number; high: number; medium: number; low: number }; errorCode: string | null; }

@@ -18,12 +18,12 @@ export function buildSwaggerDocsHtml(asset: SwaggerAssets, apiVersion: string): 
   return `
 <div class="tapiz-docs-shell">
   <header class="tapiz-topbar">
-    <a class="tapiz-brand" href="/api/docs" aria-label="Tapiz API documentation home">
+    <a class="tapiz-brand" href="/api/docs" aria-label="Tapiz LMS documentation home">
       <span class="tapiz-brand-mark" aria-hidden="true">T</span>
-      <span><strong>Tapiz API</strong><small>Developer documentation</small></span>
+      <span><strong>Tapiz LMS</strong><small>REST API documentation</small></span>
     </a>
     <nav class="tapiz-links" aria-label="Documentation links">
-      <span class="tapiz-environment"><span class="tapiz-live-dot"></span> Local API</span>
+      <span class="tapiz-environment"><span class="tapiz-live-dot"></span> <span id="tapiz-environment-label">Operational</span></span>
       <a href="/api/openapi.json" target="_blank" rel="noreferrer">OpenAPI JSON <span aria-hidden="true">↗</span></a>
       <a href="/api/health" target="_blank" rel="noreferrer">Health <span aria-hidden="true">↗</span></a>
     </nav>
@@ -51,11 +51,11 @@ export function buildSwaggerDocsHtml(asset: SwaggerAssets, apiVersion: string): 
       </div>
       <div class="health-grid">
         <article class="health-card"><span class="k">Service</span><strong id="h-service">-</strong></article>
-        <article class="health-card"><span class="k">Environment</span><strong id="h-env">-</strong></article>
+        <article class="health-card"><span class="k">API version</span><strong id="h-env">-</strong></article>
         <article class="health-card"><span class="k">Database</span><strong id="h-db">-</strong></article>
         <article class="health-card"><span class="k">DB latency</span><strong id="h-latency">-</strong></article>
-        <article class="health-card"><span class="k">Uptime</span><strong id="h-uptime">-</strong></article>
-        <article class="health-card"><span class="k">Heap used</span><strong id="h-heap">-</strong></article>
+        <article class="health-card"><span class="k">Cache</span><strong id="h-cache">-</strong></article>
+        <article class="health-card"><span class="k">Cache latency</span><strong id="h-cache-latency">-</strong></article>
       </div>
     </section>
 
@@ -163,16 +163,18 @@ main { overflow:hidden; }
 <script>
 function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
 function formatUptime(seconds) { if (!Number.isFinite(seconds)) return '-'; const s=Math.floor(seconds), d=Math.floor(s/86400), h=Math.floor((s%86400)/3600), m=Math.floor((s%3600)/60); if(d>0)return d+'d '+h+'h'; if(h>0)return h+'h '+m+'m'; return m+'m'; }
+document.querySelector('a[href="/api/health"]')?.setAttribute('href','/api/health/ready');
 window.onload = () => { window.ui = SwaggerUIBundle({ dom_id:'#swagger-ui', url:'/api/openapi.json', deepLinking:true, docExpansion:'list', displayRequestDuration:true, persistAuthorization:true, filter:true, tryItOutEnabled:true, tagsSorter:${tagsSorter()}, operationsSorter:${operationsSorter()} }); };
 (async function () {
   const badge=document.getElementById('tapiz-status'), dot=document.getElementById('health-dot');
   try {
-    const res=await fetch('/api/health'), data=await res.json(), ok=res.ok && data && (data.status==='healthy' || data.status==='ok');
-    if(badge){badge.textContent=ok?'UP':'DEGRADED';badge.classList.add(ok?'ok':'fail');} if(dot)dot.classList.add(ok?'ok':'fail');
+    const res=await fetch('/api/health/ready'), data=await res.json(), ok=res.ok && data && data.status==='healthy';
+    if(badge){badge.textContent=ok?'OPERATIONAL':'DEGRADED';badge.classList.add(ok?'ok':'fail');} if(dot)dot.classList.add(ok?'ok':'fail');
+    setText('tapiz-environment-label',ok?'Operational':'Degraded');
     setText('health-title',ok?'All systems operational':'System health needs attention'); setText('health-time',data?.timestamp?new Date(data.timestamp).toLocaleString():'-');
-    setText('h-service',data?.service??'-'); setText('h-env',data?.environment??'-'); setText('h-db',data?.database?.status??data?.dependencies?.database??'-');
-    setText('h-latency',Number.isFinite(data?.database?.latency_ms)?String(data.database.latency_ms)+' ms':'-'); setText('h-uptime',formatUptime(data?.uptime)); setText('h-heap',Number.isFinite(data?.memory?.heap_used_mb)?String(data.memory.heap_used_mb)+' MB':'-');
-  } catch { if(badge){badge.textContent='DOWN';badge.classList.add('fail');} if(dot)dot.classList.add('fail'); setText('health-title','Health endpoint unavailable'); }
+    setText('h-service',data?.service??'tapiz-rest-api'); setText('h-env',data?.version?'v'+data.version:'dev'); setText('h-db',data?.database?.status??'-');
+    setText('h-latency',Number.isFinite(data?.database?.latency_ms)?String(data.database.latency_ms)+' ms':'-'); setText('h-cache',data?.cache?.status??'-'); setText('h-cache-latency',Number.isFinite(data?.cache?.latency_ms)?String(data.cache.latency_ms)+' ms':'-');
+  } catch { if(badge){badge.textContent='UNAVAILABLE';badge.classList.add('fail');} if(dot)dot.classList.add('fail'); setText('tapiz-environment-label','Unavailable'); setText('health-title','Health endpoint unavailable'); }
 })();
 </script>
 `;

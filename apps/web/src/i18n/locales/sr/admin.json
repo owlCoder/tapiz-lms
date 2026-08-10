@@ -921,5 +921,10 @@
       "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili pitajte asistenta odnosno menadžera fakulteta za oznaku odgovarajućeg predmeta.",
       "tryIt": "Isprobaj odmah:"
     }
+  },
+  "centerMetrics": {
+    "apiKeys": { "total": "Ukupno ključeva", "totalHint": "Vidljivo u ovom opsegu", "active": "Aktivni", "activeHint": "Spremni za integracije", "revoked": "Opozvani", "revokedHint": "Više se ne prihvataju", "requests": "Zahtevi", "requestsHint": "Zabeleženo korišćenje" },
+    "apiLifecycle": { "versions": "Verzije", "versionsHint": "Objavljeni ugovori", "current": "Aktuelne", "currentHint": "Preporučeno za nove klijente", "deprecated": "Zastarele", "deprecatedHint": "Preporučena migracija", "breaking": "Prekidajuće promene", "breakingHint": "Pregledajte napomene za migraciju", "deprecationDate": "Zastarevanje", "sunsetDate": "Gašenje", "migrationGuide": "Vodič za migraciju" },
+    "dataQuality": { "scopeRequired": "Izaberite opseg za početak", "scope": "Aktivni opseg", "scopeHint": "Izuzeci i skeniranja su izdvojeni po ustanovi ili fakultetu.", "total": "Ukupno izuzetaka", "totalHint": "Nalazi poslednjeg skeniranja", "critical": "Kritični / visoki", "criticalHint": "Prvo zahteva pažnju", "open": "Otvoreni", "openHint": "Čekaju obradu", "resolved": "Rešeni / zastareli", "resolvedHint": "Skeniranje još nije pokrenuto", "assignedTo": "Dodeljeno", "error": "Nije moguće učitati nalaze kvaliteta podataka.", "runsError": "Nije moguće učitati istoriju skeniranja." }
   }
 }

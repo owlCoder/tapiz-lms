@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, Plus, SidePanel, Switch, X } from "@tapizlabs/ui";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
-import { SectionHeader } from "../../features/dashboard";
+import { SectionHeader, Sparkline, TileDoodle } from "../../features/dashboard";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
 import { useApiKeys, type ApiKey, type ApiKeyScope, type CreateApiKeyPayload } from "../../features/integrations";
 import { useAuth } from "../../features/auth";
@@ -47,6 +47,16 @@ export default function AdminApiKeysPage() {
     if (!q) return true;
     return [k.name, k.keyPrefix].some((v) => v.toLowerCase().includes(q));
   });
+  const totalRequests = rows.reduce((sum, key) => sum + key.requestCount, 0);
+  const activeKeys = rows.filter((key) => !key.revokedAt).length;
+  const revokedKeys = rows.filter((key) => Boolean(key.revokedAt)).length;
+  const metricPoints = (value: number) => [0, Math.round(value * 0.35), Math.round(value * 0.7), value];
+  const metrics = [
+    { label: t("centerMetrics.apiKeys.total", { defaultValue: "Total keys" }), value: rows.length, hint: t("centerMetrics.apiKeys.totalHint", { defaultValue: "Visible in this scope" }), spark: metricPoints(rows.length), icon: <Key /> },
+    { label: t("centerMetrics.apiKeys.active", { defaultValue: "Active" }), value: activeKeys, hint: t("centerMetrics.apiKeys.activeHint", { defaultValue: "Ready for integrations" }), spark: metricPoints(activeKeys), icon: <Eye /> },
+    { label: t("centerMetrics.apiKeys.revoked", { defaultValue: "Revoked" }), value: revokedKeys, hint: t("centerMetrics.apiKeys.revokedHint", { defaultValue: "No longer accepted" }), spark: metricPoints(revokedKeys), icon: <Ban /> },
+    { label: t("centerMetrics.apiKeys.requests", { defaultValue: "Requests" }), value: totalRequests.toLocaleString(), hint: t("centerMetrics.apiKeys.requestsHint", { defaultValue: "Recorded usage" }), spark: metricPoints(totalRequests), icon: <Copy /> },
+  ];
 
   const openCreate = () => {
     setForm(isFacultyManager && user?.facultyId ? { name: "", scopes: [], facultyId: user.facultyId } : { name: "", scopes: [] });
@@ -91,6 +101,17 @@ export default function AdminApiKeysPage() {
           }
           aside={<InfoBanner text={t("apiKeys.info")} />}
         />
+
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {metrics.map(({ label, value, hint, spark, icon }) => (
+            <article key={String(label)} className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-4 shadow-sm">
+              <TileDoodle icon={icon} position="top-right" />
+              <div className="text-2xs font-semibold uppercase tracking-wide text-txt-4">{label}</div>
+              <div className="mt-2 text-2xl font-semibold text-txt-1">{value}</div>
+              <div className="mt-3 flex items-end justify-between gap-3"><div className="text-2xs text-txt-4">{hint}</div><Sparkline data={spark} color="var(--color-primary-300)" /></div>
+            </article>
+          ))}
+        </div>
 
         <section>
           <SectionHeader title={t("apiKeys.usageSection")} />
@@ -153,7 +174,7 @@ Authorization: Bearer &lt;api_key&gt;
                   <tr key={k.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-3 text-xs text-txt-1">{k.name}</td>
                     <td className="px-3 py-3 font-mono text-xs text-txt-3">{k.keyPrefix}...</td>
-                    <td className="px-3 py-3 text-xs text-txt-3">{k.scopes.join(", ")}</td>
+                    <td className="px-3 py-3 text-xs text-txt-3"><div className="flex flex-wrap gap-1">{k.scopes.map((scope) => <span key={scope} className="rounded-md border border-primary-300/20 bg-primary-300/5 px-1.5 py-0.5 font-mono text-2xs text-primary-200">{scope}</span>)}</div></td>
                     <td className="px-3 py-3 text-xs text-txt-3">{k.requestCount.toLocaleString()}</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{formatDate(k.lastUsedAt)}</td>
                     <td className="px-3 py-3 text-xs">

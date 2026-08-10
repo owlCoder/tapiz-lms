@@ -4,8 +4,9 @@ Canonical migration:
 
 `apps/api/sql/migrations/2026-08-09_api_lifecycle_data_quality.sql`
 
-This migration was applied and verified on the PG dev database. It has **not** been executed on
-production.
+This migration was applied and verified on the PG dev database, then applied and verified on
+production on **2026-08-10**. It is additive: no test fixtures were inserted and no existing rows
+were deleted.
 
 ## Preflight
 
