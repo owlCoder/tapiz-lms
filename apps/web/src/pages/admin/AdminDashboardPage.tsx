@@ -11,6 +11,7 @@ import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
+import { adminRoutes } from "../../app/routing/routeCatalog";
 
 interface PageResult { total: number; }
 
@@ -44,12 +45,12 @@ export default function AdminDashboardPage() {
   const isLoading = loadingUnivs || loadingAssistants || loadingStudents || loadingManagers;
 
   const SECTIONS = [
-    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <UniversityIcon size={18} />, accent: "bg-primary-300" },
-    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Faculty size={18} />,        accent: "bg-primary-300" },
-    { label: t("admin.modules.departments"),  to: "/super-admin/departments",  desc: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} />,      accent: "bg-primary-300" },
-    { label: t("admin.modules.assistants"),   to: "/super-admin/assistants",   desc: t("admin.modules.assistantsDesc"),   icon: <Users size={18} />,     accent: "bg-signal-400" },
-    { label: t("admin.modules.students"),     to: "/super-admin/students",     desc: t("admin.modules.studentsDesc"),     icon: <UserCheck size={18} />, accent: "bg-signal-400" },
-    { label: t("admin.modules.managers"),     to: "/super-admin/managers",     desc: t("admin.modules.managersDesc"),     icon: <CheckSquare size={18} />, accent: "bg-signal-400" },
+    { label: t("admin.modules.universities"), to: adminRoutes.institutions, desc: t("admin.modules.universitiesDesc"), icon: <UniversityIcon size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.faculties"),    to: adminRoutes.institutions, desc: t("admin.modules.facultiesDesc"),    icon: <Faculty size={18} />,        accent: "bg-primary-300" },
+    { label: t("admin.modules.departments"),  to: adminRoutes.institutions, desc: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} />,      accent: "bg-primary-300" },
+    { label: t("admin.modules.assistants"),   to: adminRoutes.assistants,   desc: t("admin.modules.assistantsDesc"),   icon: <Users size={18} />,     accent: "bg-signal-400" },
+    { label: t("admin.modules.students"),     to: adminRoutes.students,     desc: t("admin.modules.studentsDesc"),     icon: <UserCheck size={18} />, accent: "bg-signal-400" },
+    { label: t("admin.modules.managers"),     to: adminRoutes.managers,     desc: t("admin.modules.managersDesc"),     icon: <CheckSquare size={18} />, accent: "bg-signal-400" },
   ];
 
   const activeUnivs = universities.filter((u) => u.isActive !== false).length;
@@ -134,6 +135,5 @@ export default function AdminDashboardPage() {
       </div>
   );
 }
-
 
 

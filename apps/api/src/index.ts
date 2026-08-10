@@ -8,17 +8,36 @@ import { startWorkers } from "./Infrastructure/di/container";
 import { getAppLogger } from "./Infrastructure/logging/appLogger";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
+const DOCS_PORT = process.env.NODE_ENV === "production"
+  ? null
+  : parseInt(process.env.DOCS_PORT ?? "3000", 10);
 startWorkers();
 const logger = getAppLogger();
 
 // pg Pool establishes connections lazily — just start the server directly
-serve({ fetch: app.fetch, port: PORT }, () => {});
+const apiServer = serve({ fetch: app.fetch, port: PORT }, () => {});
+const docsServer = DOCS_PORT && DOCS_PORT !== PORT
+  ? serve({ fetch: app.fetch, port: DOCS_PORT }, () => {})
+  : null;
+logger.info("Tapiz API servers started", { apiPort: PORT, docsPort: DOCS_PORT });
 
+let shuttingDown = false;
 async function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  apiServer.close();
+  docsServer?.close();
   await stopAttendanceFlushWorker().catch((err) => logger.error("Attendance flush worker shutdown failed", err));
   await pool.end().catch((err) => logger.error("DB pool shutdown failed", err));
   await closeValkeyClient().catch((err) => logger.error("Valkey shutdown failed", err));
 }
 
-process.on("SIGTERM", () => shutdown().then(() => process.exit(0)));
-process.on("SIGINT",  () => shutdown().then(() => process.exit(0)));
+const exitAfterShutdown = () => shutdown().then(() => process.exit(0));
+process.on("SIGTERM", exitAfterShutdown);
+process.on("SIGINT", exitAfterShutdown);
+// Nodemon uses SIGUSR2 for a reload. Closing both listeners first prevents
+// EADDRINUSE when the replacement process starts on Windows.
+process.once("SIGUSR2", async () => {
+  await shutdown();
+  process.kill(process.pid, "SIGUSR2");
+});

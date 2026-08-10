@@ -3,7 +3,7 @@ import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
 import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
-import { assistantHomeRoute, assistantRoutes } from "../app/routing/routeCatalog";
+import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
@@ -37,16 +37,16 @@ export function getStudentNav(t: TFunction): NavEntry[] {
 
 export function getSuperAdminNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"), to: "/super-admin", icon: Icons.home } },
-    { kind: "item", item: { label: t("nav.institutions"), to: "/super-admin/institutions", icon: Icons.university } },
+    { kind: "item", item: { label: t("nav.home"), to: adminRoutes.home, icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.institutions"), to: adminRoutes.institutions, icon: Icons.university } },
     {
       kind: "group",
       group: {
         key: "korisnici", label: t("nav.users"), icon: SectionIcons.studenti,
         items: [
-          { label: t("nav.assistants"), to: "/super-admin/assistants", icon: Icons.users },
-          { label: t("nav.students"),   to: "/super-admin/students",   icon: Icons.userCheck },
-          { label: t("nav.managers"),   to: "/super-admin/managers",   icon: Icons.fm },
+          { label: t("nav.assistants"), to: adminRoutes.assistants, icon: Icons.users },
+          { label: t("nav.students"),   to: adminRoutes.students,   icon: Icons.userCheck },
+          { label: t("nav.managers"),   to: adminRoutes.managers,   icon: Icons.fm },
         ],
       },
     },
@@ -55,10 +55,10 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
       group: {
         key: "pretplata", label: t("nav.licenses"), icon: LicenseIcon({ size: 13 }),
         items: [
-          { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
-          { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
-          { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.receipt },
-          { label: t("nav.billingUsage"), to: "/super-admin/billing/usage", icon: createElement(HardDrive, { size: 16 }) },
+          { label: t("nav.licenses"), to: adminRoutes.licenses, icon: LicenseIcon({ size: 16 }) },
+          { label: t("nav.plans"),    to: adminRoutes.plans,    icon: Icons.grid },
+          { label: t("nav.billing"),  to: adminRoutes.billing,  icon: Icons.receipt },
+          { label: t("nav.billingUsage"), to: adminRoutes.billingUsage, icon: createElement(HardDrive, { size: 16 }) },
         ],
       },
     },
@@ -67,32 +67,32 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
       group: {
         key: "storage", label: t("nav.storage"), icon: createElement(HardDrive, { size: 13 }),
         items: [
-          { label: t("nav.storageQuotas"),    to: "/super-admin/storage/quotas",     icon: createElement(HardDrive, { size: 16 }) },
-          { label: t("nav.storageFileTypes"), to: "/super-admin/storage/file-types", icon: Icons.fileText },
-          { label: t("nav.storageStatistics"), to: "/super-admin/storage/statistics", icon: Icons.barChart },
-          { label: t("nav.storageAudit"),     to: "/super-admin/storage/audit",      icon: Icons.history },
-          { label: t("nav.storageProvider"),  to: "/super-admin/storage/provider",   icon: createElement(Server, { size: 16 }) },
+          { label: t("nav.storageQuotas"),    to: adminRoutes.storageQuotas,     icon: createElement(HardDrive, { size: 16 }) },
+          { label: t("nav.storageFileTypes"), to: adminRoutes.storageFileTypes, icon: Icons.fileText },
+          { label: t("nav.storageStatistics"), to: adminRoutes.storageStatistics, icon: Icons.barChart },
+          { label: t("nav.storageAudit"),     to: adminRoutes.storageAudit,      icon: Icons.history },
+          { label: t("nav.storageProvider"),  to: adminRoutes.storageProvider,   icon: createElement(Server, { size: 16 }) },
         ],
       },
     },
-    { kind: "item", item: { label: t("nav.apiKeys"), to: "/super-admin/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
-    { kind: "item", item: { label: t("nav.apiLifecycle"), to: "/super-admin/api-lifecycle", icon: createElement(Wrench, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.dataQuality"), to: "/super-admin/data-quality", icon: createElement(ClipboardCheck, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.news"),  to: "/super-admin/news",  icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
+    { kind: "item", item: { label: t("nav.apiLifecycle"), to: adminRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.dataQuality"), to: adminRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.news"),  to: adminRoutes.announcements,  icon: Icons.fileText } },
+    { kind: "item", item: { label: t("nav.audit"), to: adminRoutes.audit, icon: Icons.history } },
   ];
 }
 
 export function getFacultyManagerNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"), to: "/faculty-manager", icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.home"), to: facultyManagerRoutes.home, icon: Icons.home } },
     {
       kind: "group",
       group: {
         key: "korisnici", label: t("nav.users"), icon: SectionIcons.studenti,
         items: [
-          { label: t("nav.assistants"), to: "/faculty-manager/assistants", icon: Icons.users },
-          { label: t("nav.students"),   to: "/faculty-manager/students",   icon: Icons.userCheck },
+          { label: t("nav.assistants"), to: facultyManagerRoutes.assistants, icon: Icons.users },
+          { label: t("nav.students"),   to: facultyManagerRoutes.students,   icon: Icons.userCheck },
         ],
       },
     },
@@ -101,9 +101,9 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
       group: {
         key: "struktura", label: t("nav.academicStructure"), icon: SectionIcons.nastava,
         items: [
-          { label: t("nav.departments"),   to: "/faculty-manager/departments",     icon: Icons.grid },
-          { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs",  icon: Icons.book },
-          { label: t("nav.timetable"),     to: "/faculty-manager/timetable",       icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.departments"),   to: facultyManagerRoutes.departments,     icon: Icons.grid },
+          { label: t("nav.studyPrograms"), to: facultyManagerRoutes.studyPrograms,  icon: Icons.book },
+          { label: t("nav.timetable"),     to: facultyManagerRoutes.timetable,       icon: createElement(CalendarMonth, { size: 16 }) },
         ],
       },
     },
@@ -112,8 +112,8 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
       group: {
         key: "resursi", label: t("nav.roomsAndEquipment"), icon: createElement(Server, { size: 13 }),
         items: [
-          { label: t("nav.resourceBooking"),  to: "/faculty-manager/resource-booking",  icon: createElement(CalendarMonth, { size: 16 }) },
-          { label: t("nav.resources"),        to: "/faculty-manager/resources",         icon: createElement(Server, { size: 16 }) },
+          { label: t("nav.resourceBooking"),  to: facultyManagerRoutes.resourceBooking,  icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.resources"),        to: facultyManagerRoutes.resources,         icon: createElement(Server, { size: 16 }) },
         ],
       },
     },
@@ -122,16 +122,16 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
       group: {
         key: "finansije", label: t("nav.financeAndLicense"), icon: createElement(CreditCard, { size: 13 }),
         items: [
-          { label: t("nav.costDashboard"), to: "/faculty-manager/cost-dashboard", icon: createElement(CreditCard, { size: 16 }) },
-          { label: t("nav.departmentUsage"),  to: "/faculty-manager/department-usage",  icon: createElement(HardDrive, { size: 16 }) },
-          { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) },
+          { label: t("nav.costDashboard"), to: facultyManagerRoutes.costs, icon: createElement(CreditCard, { size: 16 }) },
+          { label: t("nav.departmentUsage"),  to: facultyManagerRoutes.departmentUsage,  icon: createElement(HardDrive, { size: 16 }) },
+          { label: t("nav.license", { defaultValue: "Licenca" }), to: facultyManagerRoutes.license, icon: LicenseIcon({ size: 16 }) },
         ],
       },
     },
-    { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
-    { kind: "item", item: { label: t("nav.apiLifecycle"), to: "/faculty-manager/api-lifecycle", icon: createElement(Wrench, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.dataQuality"), to: "/faculty-manager/data-quality", icon: createElement(ClipboardCheck, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.audit"),   to: "/faculty-manager/audit",    icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
+    { kind: "item", item: { label: t("nav.apiLifecycle"), to: facultyManagerRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.dataQuality"), to: facultyManagerRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.audit"),   to: facultyManagerRoutes.audit,    icon: Icons.history } },
   ];
 }
 

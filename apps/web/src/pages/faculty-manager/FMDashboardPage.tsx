@@ -12,6 +12,7 @@ import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
+import { facultyManagerRoutes } from "../../app/routing/routeCatalog";
 
 export default function FMDashboardPage() {
   const { t } = useTranslation("dashboard");
@@ -41,10 +42,10 @@ export default function FMDashboardPage() {
   const isLoading = loadingAssistants || loadingStudents || loadingDepts;
 
   const SECTIONS = [
-    { label: t("fm.modules.assistants"),    to: "/faculty-manager/assistants",    desc: t("fm.modules.assistantsDesc"),    icon: <Users size={18} />,     accent: "bg-primary-300" },
-    { label: t("fm.modules.students"),      to: "/faculty-manager/students",      desc: t("fm.modules.studentsDesc"),      icon: <UserCheck size={18} />, accent: "bg-primary-300" },
-    { label: t("fm.modules.departments"),   to: "/faculty-manager/departments",   desc: t("fm.modules.departmentsDesc"),   icon: <Grid size={18} />,      accent: "bg-signal-400" },
-    { label: t("fm.modules.studyPrograms"), to: "/faculty-manager/study-programs", desc: t("fm.modules.studyProgramsDesc"), icon: <Book size={18} />,      accent: "bg-signal-400" },
+    { label: t("fm.modules.assistants"),    to: facultyManagerRoutes.assistants,    desc: t("fm.modules.assistantsDesc"),    icon: <Users size={18} />,     accent: "bg-primary-300" },
+    { label: t("fm.modules.students"),      to: facultyManagerRoutes.students,      desc: t("fm.modules.studentsDesc"),      icon: <UserCheck size={18} />, accent: "bg-primary-300" },
+    { label: t("fm.modules.departments"),   to: facultyManagerRoutes.departments,   desc: t("fm.modules.departmentsDesc"),   icon: <Grid size={18} />,      accent: "bg-signal-400" },
+    { label: t("fm.modules.studyPrograms"), to: facultyManagerRoutes.studyPrograms, desc: t("fm.modules.studyProgramsDesc"), icon: <Book size={18} />,      accent: "bg-signal-400" },
   ];
 
   const facultyLabel = [user?.facultyShortName, user?.universityShortName].filter(Boolean).join(" · ");
@@ -159,4 +160,3 @@ export default function FMDashboardPage() {
       </div>
   );
 }
-

@@ -45,6 +45,52 @@ export const assistantRoutes = Object.fromEntries(
 export const assistantHomeRoute = "/overview";
 export const legacyAssistantBaseRoute = LEGACY_ASSISTANT_BASE;
 
+/** Role-neutral routes used by institution administrators. The page behind a
+ * route is selected from the authenticated role, so URLs describe the
+ * product area instead of exposing the role name.
+ */
+export const adminRoutes = {
+  home: assistantHomeRoute,
+  settings: "/settings",
+  institutions: "/institutions",
+  assistants: "/assistants",
+  students: "/students",
+  managers: "/managers",
+  announcements: "/announcements",
+  audit: "/audit",
+  licenses: "/licenses",
+  apiKeys: "/api-keys",
+  apiLifecycle: "/api-lifecycle",
+  dataQuality: "/data-quality",
+  plans: "/plans",
+  billing: "/billing",
+  billingUsage: "/billing/usage",
+  storageQuotas: "/storage/quotas",
+  storageFileTypes: "/storage/file-types",
+  storageStatistics: "/storage/statistics",
+  storageAudit: "/storage/audit",
+  storageProvider: "/storage/provider",
+} as const;
+
+export const facultyManagerRoutes = {
+  home: assistantHomeRoute,
+  settings: "/settings",
+  assistants: "/assistants",
+  students: "/students",
+  departments: "/departments",
+  departmentUsage: "/department-usage",
+  costs: "/costs",
+  studyPrograms: "/study-programs",
+  resources: "/resources",
+  resourceBooking: "/resource-booking",
+  timetable: "/timetable",
+  audit: "/audit",
+  license: "/license",
+  apiKeys: "/api-keys",
+  apiLifecycle: "/api-lifecycle",
+  dataQuality: "/data-quality",
+} as const;
+
 /**
  * Previous public URLs remain available so saved links and notifications do not break.
  * All new navigation should use assistantRoutes instead.

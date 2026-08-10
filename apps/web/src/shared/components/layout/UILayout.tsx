@@ -73,8 +73,8 @@ export default function Layout({
   const isFacultyManager = user?.role === "faculty_manager";
   const isAssistant = user?.role === "assistant";
   const settingsPath =
-    user?.role === "super_admin" ? "/super-admin/settings" :
-    user?.role === "faculty_manager" ? "/faculty-manager/settings" :
+    user?.role === "super_admin" ? "/settings" :
+    user?.role === "faculty_manager" ? "/settings" :
     user?.role === "assistant" ? assistantRoutes.settings :
     "/dashboard/settings";
   const isSettingsRoute = location.pathname.endsWith("/settings");

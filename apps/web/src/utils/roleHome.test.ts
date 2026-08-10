@@ -6,9 +6,9 @@ describe("roleHome", () => {
     expect(roleHome("assistant")).toBe("/overview");
   });
 
-  it("preserves the established landing URLs for other roles", () => {
+  it("uses the shared role-neutral landing URL for privileged roles", () => {
     expect(roleHome("student")).toBe("/dashboard");
-    expect(roleHome("faculty_manager")).toBe("/faculty-manager");
-    expect(roleHome("super_admin")).toBe("/super-admin");
+    expect(roleHome("faculty_manager")).toBe("/overview");
+    expect(roleHome("super_admin")).toBe("/overview");
   });
 });

@@ -16,7 +16,7 @@ import { getReadyValkeyClient } from "./Infrastructure/cache/valkeyClient";
 import { MessageCode } from "./shared/errorCode";
 import { structuredError } from "./shared/result";
 
-const API_VERSION = process.env.API_VERSION ?? "0.0.0";
+const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 
 /**
  * Timetable + resource booking are switched off for this release. Their 15 tables are deliberately
