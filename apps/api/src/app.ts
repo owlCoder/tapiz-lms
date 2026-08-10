@@ -135,6 +135,9 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/api-contract-versions", routers.apiContracts);
   app.route("/api-key-subscriptions", routers.apiSubscriptions);
   app.route("/data-quality", routers.dataQuality);
+  app.route("/api-usage", routers.apiUsage);
+  app.route("/sis-sync", routers.sisSync);
+  app.route("/webhooks", routers.webhooks);
   app.route("/integrations/v1", routers.integrations);
   app.route("/agenda", routers.agenda);
 

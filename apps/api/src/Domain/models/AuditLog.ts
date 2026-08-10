@@ -76,6 +76,10 @@ export const auditActions = [
   "api_change_subscription_updated",
   "data_quality_run_started",
   "data_quality_exception_updated",
+  "data_quality_remediation_created",
+  "data_quality_remediation_approved",
+  "data_quality_remediation_applied",
+  "data_quality_remediation_rolled_back",
 ] as const;
 
 export type AuditAction = (typeof auditActions)[number];

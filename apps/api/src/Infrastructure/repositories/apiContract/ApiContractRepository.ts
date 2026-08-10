@@ -1,6 +1,6 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { apiChangeSubscriptions, apiContractChanges, apiContractVersions, apiKeys } from "../../db/schema";
+import { apiChangeSubscriptions, apiContractChanges, apiContractVersions, apiKeys, outboxEvents } from "../../db/schema";
 import type { IApiContractRepository } from "../../../Domain/repositories/apiContract/IApiContractRepository";
 import type { ApiContractScope, ApiContractSubscriptionInput, ApiContractVersionInput, ApiContractVersionPatch, ApiContractChangeInput } from "../../../Domain/services/apiContract/IApiContractService";
 import type { ApiChangeSubscription, ApiContractChange, ApiContractVersion } from "../../../Domain/models/ApiContractVersion";
@@ -37,19 +37,20 @@ export class ApiContractRepository implements IApiContractRepository {
   }
 
   async createVersion(actorId: number, input: ApiContractVersionInput, dates: { releaseAt: Date; deprecationAt: Date | null; sunsetAt: Date | null }): Promise<Result<ApiContractVersion>> {
-    return repoTry("ApiContractRepository.createVersion", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(apiContractVersions).values({
+    return repoTry("ApiContractRepository.createVersion", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
+      const [row] = await tx.insert(apiContractVersions).values({
         slug: input.slug, version: input.version, status: input.status, releaseAt: dates.releaseAt,
         deprecationAt: dates.deprecationAt, sunsetAt: dates.sunsetAt, migrationUrl: input.migrationUrl ?? null,
         notes: input.notes ?? null, createdBy: actorId, updatedBy: actorId,
       }).returning();
+      await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_version", aggregateId: String(row.id), payload: { versionId: row.id, slug: row.slug, version: row.version, status: row.status, change: "created" } });
       return versionModel(row);
-    });
+    }));
   }
 
   async updateVersion(actorId: number, id: number, input: ApiContractVersionPatch, dates: { releaseAt?: Date; deprecationAt?: Date | null; sunsetAt?: Date | null }): Promise<Result<ApiContractVersion | null>> {
-    return repoTry("ApiContractRepository.updateVersion", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(apiContractVersions).set({
+    return repoTry("ApiContractRepository.updateVersion", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
+      const [row] = await tx.update(apiContractVersions).set({
         ...(input.status !== undefined ? { status: input.status } : {}),
         ...(dates.releaseAt !== undefined ? { releaseAt: dates.releaseAt } : {}),
         ...(dates.deprecationAt !== undefined ? { deprecationAt: dates.deprecationAt } : {}),
@@ -58,18 +59,20 @@ export class ApiContractRepository implements IApiContractRepository {
         ...(input.notes !== undefined ? { notes: input.notes } : {}),
         updatedBy: actorId, updatedAt: new Date(),
       }).where(eq(apiContractVersions.id, id)).returning();
+      if (row) await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_version", aggregateId: String(id), payload: { versionId: row.id, slug: row.slug, version: row.version, status: row.status, change: "updated" } });
       return row ? versionModel(row) : null;
-    });
+    }));
   }
 
   async createChange(versionId: number, input: ApiContractChangeInput): Promise<Result<ApiContractChange>> {
-    return repoTry("ApiContractRepository.createChange", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(apiContractChanges).values({
+    return repoTry("ApiContractRepository.createChange", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
+      const [row] = await tx.insert(apiContractChanges).values({
         versionId, path: input.path, field: input.field ?? null, changeType: input.changeType,
         breaking: input.breaking, summary: input.summary, migrationNotes: input.migrationNotes ?? null,
       }).returning();
+      await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_change", aggregateId: String(row.id), payload: { versionId, path: row.path, changeType: row.changeType, breaking: row.breaking } });
       return changeModel(row);
-    });
+    }));
   }
 
   listChanges(versionId: number): Promise<Result<ApiContractChange[]>> {

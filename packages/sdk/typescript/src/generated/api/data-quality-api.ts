@@ -30,6 +30,14 @@ import type { DataQualityExceptionList200ResponseDataInner } from '../model';
 // @ts-ignore
 import type { DataQualityExceptionPatchRequest } from '../model';
 // @ts-ignore
+import type { DataQualityRemediationCreate200Response } from '../model';
+// @ts-ignore
+import type { DataQualityRemediationCreateRequest } from '../model';
+// @ts-ignore
+import type { DataQualityRemediationList200Response } from '../model';
+// @ts-ignore
+import type { DataQualityRemediationOptions200Response } from '../model';
+// @ts-ignore
 import type { DataQualityRunList200Response } from '../model';
 // @ts-ignore
 import type { DataQualityRunList200ResponseDataInner } from '../model';
@@ -261,6 +269,332 @@ export const DataQualityApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationApply: async (id: number, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('dataQualityRemediationApply', 'id', id)
+            const localVarPath = `/data-quality/remediations/{id}/apply`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationApprove: async (id: number, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('dataQualityRemediationApprove', 'id', id)
+            const localVarPath = `/data-quality/remediations/{id}/approve`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {DataQualityRemediationCreateRequest} dataQualityRemediationCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationCreate: async (dataQualityRemediationCreateRequest: DataQualityRemediationCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataQualityRemediationCreateRequest' is not null or undefined
+            assertParamExists('dataQualityRemediationCreate', 'dataQualityRemediationCreateRequest', dataQualityRemediationCreateRequest)
+            const localVarPath = `/data-quality/remediations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dataQualityRemediationCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationGet: async (id: number, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('dataQualityRemediationGet', 'id', id)
+            const localVarPath = `/data-quality/remediations/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationList: async (universityId?: number, facultyId?: number, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/data-quality/remediations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationOptions: async (id: number, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('dataQualityRemediationOptions', 'id', id)
+            const localVarPath = `/data-quality/exceptions/{id}/remediation-options`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationRollback: async (id: number, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('dataQualityRemediationRollback', 'id', id)
+            const localVarPath = `/data-quality/remediations/{id}/rollback`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (universityId !== undefined) {
+                localVarQueryParameter['universityId'] = universityId;
+            }
+
+            if (facultyId !== undefined) {
+                localVarQueryParameter['facultyId'] = facultyId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} [universityId] 
          * @param {number} [facultyId] 
          * @param {number} [page] 
@@ -423,6 +757,103 @@ export const DataQualityApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationApply(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationCreate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationApply(id, universityId, facultyId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationApply']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationApprove(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationCreate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationApprove(id, universityId, facultyId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationApprove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {DataQualityRemediationCreateRequest} dataQualityRemediationCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationCreate(dataQualityRemediationCreateRequest: DataQualityRemediationCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationCreate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationCreate(dataQualityRemediationCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationGet(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationCreate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationGet(id, universityId, facultyId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationList(universityId?: number, facultyId?: number, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationList200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationList(universityId, facultyId, page, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationOptions(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationOptions200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationOptions(id, universityId, facultyId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationOptions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async dataQualityRemediationRollback(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataQualityRemediationCreate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.dataQualityRemediationRollback(id, universityId, facultyId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataQualityApi.dataQualityRemediationRollback']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} [universityId] 
          * @param {number} [facultyId] 
          * @param {number} [page] 
@@ -509,6 +940,82 @@ export const DataQualityApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationApply(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response> {
+            return localVarFp.dataQualityRemediationApply(id, universityId, facultyId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationApprove(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response> {
+            return localVarFp.dataQualityRemediationApprove(id, universityId, facultyId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {DataQualityRemediationCreateRequest} dataQualityRemediationCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationCreate(dataQualityRemediationCreateRequest: DataQualityRemediationCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response> {
+            return localVarFp.dataQualityRemediationCreate(dataQualityRemediationCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationGet(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response> {
+            return localVarFp.dataQualityRemediationGet(id, universityId, facultyId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationList(universityId?: number, facultyId?: number, page?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationList200Response> {
+            return localVarFp.dataQualityRemediationList(universityId, facultyId, page, limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationOptions(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationOptions200Response> {
+            return localVarFp.dataQualityRemediationOptions(id, universityId, facultyId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} [universityId] 
+         * @param {number} [facultyId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        dataQualityRemediationRollback(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response> {
+            return localVarFp.dataQualityRemediationRollback(id, universityId, facultyId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} [universityId] 
          * @param {number} [facultyId] 
          * @param {number} [page] 
@@ -580,6 +1087,75 @@ export interface DataQualityApiInterface {
      * @throws {RequiredError}
      */
     dataQualityExceptionReopen(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityExceptionList200ResponseDataInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationApply(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationApprove(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response>;
+
+    /**
+     * 
+     * @param {DataQualityRemediationCreateRequest} dataQualityRemediationCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationCreate(dataQualityRemediationCreateRequest: DataQualityRemediationCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationGet(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response>;
+
+    /**
+     * 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationList(universityId?: number, facultyId?: number, page?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationList200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationOptions(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationOptions200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    dataQualityRemediationRollback(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DataQualityRemediationCreate200Response>;
 
     /**
      * 
@@ -658,6 +1234,89 @@ export class DataQualityApi extends BaseAPI implements DataQualityApiInterface {
      */
     public dataQualityExceptionReopen(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
         return DataQualityApiFp(this.configuration).dataQualityExceptionReopen(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationApply(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationApply(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationApprove(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationApprove(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {DataQualityRemediationCreateRequest} dataQualityRemediationCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationCreate(dataQualityRemediationCreateRequest: DataQualityRemediationCreateRequest, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationCreate(dataQualityRemediationCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationGet(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationGet(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationList(universityId?: number, facultyId?: number, page?: number, limit?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationList(universityId, facultyId, page, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationOptions(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationOptions(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [universityId] 
+     * @param {number} [facultyId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public dataQualityRemediationRollback(id: number, universityId?: number, facultyId?: number, options?: RawAxiosRequestConfig) {
+        return DataQualityApiFp(this.configuration).dataQualityRemediationRollback(id, universityId, facultyId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -86,6 +86,10 @@ export const AuditGetAll200ResponseDataInnerActionEnum = {
     api_change_subscription_updated: 'api_change_subscription_updated',
     data_quality_run_started: 'data_quality_run_started',
     data_quality_exception_updated: 'data_quality_exception_updated',
+    data_quality_remediation_created: 'data_quality_remediation_created',
+    data_quality_remediation_approved: 'data_quality_remediation_approved',
+    data_quality_remediation_applied: 'data_quality_remediation_applied',
+    data_quality_remediation_rolled_back: 'data_quality_remediation_rolled_back',
 } as const;
 
 export type AuditGetAll200ResponseDataInnerActionEnum = typeof AuditGetAll200ResponseDataInnerActionEnum[keyof typeof AuditGetAll200ResponseDataInnerActionEnum];

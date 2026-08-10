@@ -13,9 +13,46 @@ import {
   integrationStudentsContract,
   integrationChangelogContract,
 } from "../../contracts/integration/integrationContracts";
+import type { IApiUsageService } from "../../../Domain/services/apiUsage/IApiUsageService";
 
-export function createIntegrationRouter(integrationService: IIntegrationService, apiKeyService: IApiKeyService, apiContractService: IApiContractService): Hono {
+export function createIntegrationRouter(integrationService: IIntegrationService, apiKeyService: IApiKeyService, apiContractService: IApiContractService, apiUsageService?: IApiUsageService): Hono {
   const r = new Hono();
+
+  if (apiUsageService) {
+    const routesBySuffix = [...integrationContractManifest.routes]
+      .sort((a, b) => b.path.length - a.path.length)
+      .map((route) => ({ suffix: route.path, operationId: route.operationId }));
+    r.use("*", async (c, next) => {
+      const startedAt = performance.now();
+      try {
+        await next();
+      } finally {
+        const context = c.get("apiKeyContext");
+        if (!context) return;
+        // Hono exposes the path without query parameters; only this local suffix is used to
+        // resolve the contract operationId and is never sent to Valkey/PostgreSQL.
+        const pathname = c.req.path;
+        const matched = routesBySuffix.find((route) => pathname.endsWith(route.suffix));
+        // Never persist an ad-hoc URL label. Usage dimensions are intentionally limited to
+        // operationIds declared by the integration contract manifest.
+        if (!matched) return;
+        const status = c.res.status;
+        const statusClass = status >= 500 ? "5xx" : status >= 400 ? "4xx" : status >= 300 ? "3xx" : "2xx" as const;
+        const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
+        void apiUsageService.record({
+          apiKeyId: context.apiKeyId,
+          universityId: context.universityId,
+          facultyId: context.facultyId,
+          bucketStart: new Date(),
+          operationId: matched.operationId,
+          statusClass,
+          requestCount: 1,
+          latencySumMs: elapsedMs,
+          latencyMaxMs: elapsedMs,
+        });
+      }
+    });
+  }
 
   mountContractRouter(r, integrationContractManifest, {
     integrationGrades: async (c, { query }) => {

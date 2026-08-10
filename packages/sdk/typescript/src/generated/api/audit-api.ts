@@ -348,6 +348,10 @@ export const AuditGetAllActionEnum = {
     api_change_subscription_updated: 'api_change_subscription_updated',
     data_quality_run_started: 'data_quality_run_started',
     data_quality_exception_updated: 'data_quality_exception_updated',
+    data_quality_remediation_created: 'data_quality_remediation_created',
+    data_quality_remediation_approved: 'data_quality_remediation_approved',
+    data_quality_remediation_applied: 'data_quality_remediation_applied',
+    data_quality_remediation_rolled_back: 'data_quality_remediation_rolled_back',
 } as const;
 export type AuditGetAllActionEnum = typeof AuditGetAllActionEnum[keyof typeof AuditGetAllActionEnum];
 export const AuditGetForFacultyActionEnum = {
@@ -410,5 +414,9 @@ export const AuditGetForFacultyActionEnum = {
     api_change_subscription_updated: 'api_change_subscription_updated',
     data_quality_run_started: 'data_quality_run_started',
     data_quality_exception_updated: 'data_quality_exception_updated',
+    data_quality_remediation_created: 'data_quality_remediation_created',
+    data_quality_remediation_approved: 'data_quality_remediation_approved',
+    data_quality_remediation_applied: 'data_quality_remediation_applied',
+    data_quality_remediation_rolled_back: 'data_quality_remediation_rolled_back',
 } as const;
 export type AuditGetForFacultyActionEnum = typeof AuditGetForFacultyActionEnum[keyof typeof AuditGetForFacultyActionEnum];

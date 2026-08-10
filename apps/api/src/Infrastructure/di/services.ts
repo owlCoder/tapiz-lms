@@ -78,13 +78,22 @@ import { buildPlanningServices, type PlanningServices } from "./services/buildPl
 import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
 import { ApiContractService } from "../../Application/services/apiContract/ApiContractService";
 import { DataQualityService } from "../../Application/services/dataQuality/DataQualityService";
+import { DataQualityRemediationService } from "../../Application/services/dataQuality/DataQualityRemediationService";
+import { ApiUsageService } from "../../Application/services/apiUsage/ApiUsageService";
+import { ApiUsageCounterStore } from "../cache/apiUsageCounters";
+import type { IApiUsageService } from "../../Domain/services/apiUsage/IApiUsageService";
 import type { IApiContractService } from "../../Domain/services/apiContract/IApiContractService";
 import type { IDataQualityService } from "../../Domain/services/dataQuality/IDataQualityService";
+import type { IDataQualityRemediationService } from "../../Domain/services/dataQuality/IDataQualityRemediationService";
 import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
 import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
 import type { ITimetableService } from "../../Domain/services/timetable/ITimetableService";
 import type { TimetablePdfClient } from "../../Application/services/timetable/TimetablePdfClient";
 import { buildTimetableServices } from "./services/buildTimetableServices";
+import { WebhookService } from "../../Application/services/webhook/WebhookService";
+import type { IWebhookService } from "../../Domain/services/webhook/IWebhookService";
+import { SisSyncService } from "../../Application/services/sisSync/SisSyncService";
+import type { ISisSyncService } from "../../Domain/services/sisSync/ISisSyncService";
 
 export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices {
   logger:                  ILogger;
@@ -149,6 +158,10 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   timetablePdfClient:      TimetablePdfClient;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
+  dataQualityRemediationService: IDataQualityRemediationService;
+  apiUsageService:         IApiUsageService;
+  webhookService:          IWebhookService;
+  sisSyncService:          ISisSyncService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -176,6 +189,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const documents = buildDocumentServices(r);
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService, db);
+  const apiUsageCounters = new ApiUsageCounterStore();
 
   return {
     logger,
@@ -199,5 +213,9 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     agendaService: new AgendaService(r.agendaRepo),
     apiContractService: new ApiContractService(r.apiContractRepo, content.auditService),
     dataQualityService: new DataQualityService(r.dataQualityRepo, content.auditService),
+    dataQualityRemediationService: new DataQualityRemediationService(r.dataQualityRepo, r.dataQualityRemediationRepo, content.auditService),
+    apiUsageService: new ApiUsageService(r.apiUsageRepo, apiUsageCounters),
+    webhookService: new WebhookService(r.webhookRepo),
+    sisSyncService: new SisSyncService(r.sisSyncRepo, r.studentRepo, r.subjectBaseRepo, r.subjectEnrollmentRepo, r.facultyRepo),
   };
 }

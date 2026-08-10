@@ -88,8 +88,8 @@ export class ApiKeyService implements IApiKeyService {
     }
     if (found.value.revokedAt) return ErrCode(MessageCode.API_KEY_REVOKED);
 
-    // Best-effort, non-blocking: last-used tracking must never fail the actual request.
-    void this.repo.touchLastUsed(found.value.id);
+    // Usage telemetry is buffered in Valkey by the integration router. Do not issue a PostgreSQL
+    // write on every authenticated machine request; the API Usage Center is the durable aggregate.
 
     return Ok({
       apiKeyId: found.value.id,

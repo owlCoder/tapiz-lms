@@ -65,6 +65,9 @@ import { createIntegrationRouter }     from "../../Presentation/routes/integrati
 import { createAgendaRouter }          from "../../Presentation/routes/agenda/agendaRoutes";
 import { createApiContractRouter, createApiSubscriptionRouter } from "../../Presentation/routes/apiContract/apiContractRoutes";
 import { createDataQualityRouter } from "../../Presentation/routes/dataQuality/dataQualityRoutes";
+import { createApiUsageRouter } from "../../Presentation/routes/apiUsage/apiUsageRoutes";
+import { createSisSyncRouter } from "../../Presentation/routes/sisSync/sisSyncRoutes";
+import { createWebhookRouter } from "../../Presentation/routes/webhook/webhookRoutes";
 import { configureSessionFamilyAccess } from "../../Application/services/auth/token/sessionFamilyAccess";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
@@ -134,6 +137,9 @@ export interface AppRouters {
   apiContracts:     Hono;
   apiSubscriptions: Hono;
   dataQuality:      Hono;
+  apiUsage:         Hono;
+  webhooks:         Hono;
+  sisSync:           Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -206,11 +212,14 @@ export function buildContainer(db: Db): AppContainer {
     teams:           createTeamRouter(services.teamService),
     syllabus:        createSyllabusRouter(services.syllabusService),
     apiKeys:         createApiKeyRouter(services.apiKeyService),
-    integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService, services.apiContractService),
+    integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService, services.apiContractService, services.apiUsageService),
     agenda:          createAgendaRouter(services.agendaService),
     apiContracts:    createApiContractRouter(services.apiContractService),
     apiSubscriptions: createApiSubscriptionRouter(services.apiContractService),
-    dataQuality:     createDataQualityRouter(services.dataQualityService),
+    dataQuality:     createDataQualityRouter(services.dataQualityService, services.dataQualityRemediationService),
+    apiUsage:        createApiUsageRouter(services.apiUsageService),
+    webhooks:        createWebhookRouter(services.webhookService),
+    sisSync:         createSisSyncRouter(services.sisSyncService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

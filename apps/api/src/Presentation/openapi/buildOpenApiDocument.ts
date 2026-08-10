@@ -68,6 +68,9 @@ import { timetableContractManifest } from "../contracts/timetable/timetableContr
 import { agendaContractManifest } from "../contracts/agenda/agendaContracts";
 import { apiContractVersionContractManifest, apiSubscriptionContractManifest } from "../contracts/apiContract/apiContractContracts";
 import { dataQualityContractManifest } from "../contracts/dataQuality/dataQualityContracts";
+import { apiUsageContractManifest } from "../contracts/apiUsage/apiUsageContracts";
+import { webhookContractManifest } from "../contracts/webhook/webhookContracts";
+import { sisSyncContractManifest } from "../contracts/sisSync/sisSyncContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -147,6 +150,9 @@ const MANIFESTS: readonly ContractManifest[] = [
   apiContractVersionContractManifest,
   apiSubscriptionContractManifest,
   dataQualityContractManifest,
+  apiUsageContractManifest,
+  webhookContractManifest,
+  sisSyncContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

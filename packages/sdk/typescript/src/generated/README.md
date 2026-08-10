@@ -108,6 +108,12 @@ Class | Method | HTTP request | Description
 *ApiKeyApi* | [**apiKeyCreate**](docs/ApiKeyApi.md#apikeycreate) | **POST** /api-keys | 
 *ApiKeyApi* | [**apiKeyList**](docs/ApiKeyApi.md#apikeylist) | **GET** /api-keys | 
 *ApiKeyApi* | [**apiKeyRevoke**](docs/ApiKeyApi.md#apikeyrevoke) | **PATCH** /api-keys/{id}/revoke | 
+*ApiUsageApi* | [**apiUsageAlertAcknowledge**](docs/ApiUsageApi.md#apiusagealertacknowledge) | **POST** /api-usage/alerts/{id}/acknowledge | 
+*ApiUsageApi* | [**apiUsageAlerts**](docs/ApiUsageApi.md#apiusagealerts) | **GET** /api-usage/alerts | 
+*ApiUsageApi* | [**apiUsageApiKeyDetails**](docs/ApiUsageApi.md#apiusageapikeydetails) | **GET** /api-usage/api-keys/{id} | 
+*ApiUsageApi* | [**apiUsageQuotaUpdate**](docs/ApiUsageApi.md#apiusagequotaupdate) | **PUT** /api-usage/api-keys/{id}/quota | 
+*ApiUsageApi* | [**apiUsageSeries**](docs/ApiUsageApi.md#apiusageseries) | **GET** /api-usage/series | 
+*ApiUsageApi* | [**apiUsageSummary**](docs/ApiUsageApi.md#apiusagesummary) | **GET** /api-usage/summary | 
 *AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants | 
 *AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
 *AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
@@ -178,6 +184,13 @@ Class | Method | HTTP request | Description
 *DataQualityApi* | [**dataQualityExceptionList**](docs/DataQualityApi.md#dataqualityexceptionlist) | **GET** /data-quality/exceptions | 
 *DataQualityApi* | [**dataQualityExceptionPatch**](docs/DataQualityApi.md#dataqualityexceptionpatch) | **PATCH** /data-quality/exceptions/{id} | 
 *DataQualityApi* | [**dataQualityExceptionReopen**](docs/DataQualityApi.md#dataqualityexceptionreopen) | **POST** /data-quality/exceptions/{id}/reopen | 
+*DataQualityApi* | [**dataQualityRemediationApply**](docs/DataQualityApi.md#dataqualityremediationapply) | **POST** /data-quality/remediations/{id}/apply | 
+*DataQualityApi* | [**dataQualityRemediationApprove**](docs/DataQualityApi.md#dataqualityremediationapprove) | **POST** /data-quality/remediations/{id}/approve | 
+*DataQualityApi* | [**dataQualityRemediationCreate**](docs/DataQualityApi.md#dataqualityremediationcreate) | **POST** /data-quality/remediations | 
+*DataQualityApi* | [**dataQualityRemediationGet**](docs/DataQualityApi.md#dataqualityremediationget) | **GET** /data-quality/remediations/{id} | 
+*DataQualityApi* | [**dataQualityRemediationList**](docs/DataQualityApi.md#dataqualityremediationlist) | **GET** /data-quality/remediations | 
+*DataQualityApi* | [**dataQualityRemediationOptions**](docs/DataQualityApi.md#dataqualityremediationoptions) | **GET** /data-quality/exceptions/{id}/remediation-options | 
+*DataQualityApi* | [**dataQualityRemediationRollback**](docs/DataQualityApi.md#dataqualityremediationrollback) | **POST** /data-quality/remediations/{id}/rollback | 
 *DataQualityApi* | [**dataQualityRunList**](docs/DataQualityApi.md#dataqualityrunlist) | **GET** /data-quality/runs | 
 *DataQualityApi* | [**dataQualityRunStart**](docs/DataQualityApi.md#dataqualityrunstart) | **POST** /data-quality/runs | 
 *DecksApi* | [**deckAcquireLease**](docs/DecksApi.md#deckacquirelease) | **POST** /decks/{id}/lease | 
@@ -544,6 +557,20 @@ Class | Method | HTTP request | Description
 *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** /sessions | 
 *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** /sessions/rotate/{id} | 
 *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** /sessions/student | 
+*SisSyncApi* | [**sisConflictList**](docs/SisSyncApi.md#sisconflictlist) | **GET** /sis-sync/connectors/{id}/conflicts | 
+*SisSyncApi* | [**sisConflictResolve**](docs/SisSyncApi.md#sisconflictresolve) | **POST** /sis-sync/connectors/{id}/conflicts/{conflictId}/resolve | 
+*SisSyncApi* | [**sisConnectorCreate**](docs/SisSyncApi.md#sisconnectorcreate) | **POST** /sis-sync/connectors | 
+*SisSyncApi* | [**sisConnectorDelete**](docs/SisSyncApi.md#sisconnectordelete) | **DELETE** /sis-sync/connectors/{id} | 
+*SisSyncApi* | [**sisConnectorGet**](docs/SisSyncApi.md#sisconnectorget) | **GET** /sis-sync/connectors/{id} | 
+*SisSyncApi* | [**sisConnectorList**](docs/SisSyncApi.md#sisconnectorlist) | **GET** /sis-sync/connectors | 
+*SisSyncApi* | [**sisConnectorPatch**](docs/SisSyncApi.md#sisconnectorpatch) | **PATCH** /sis-sync/connectors/{id} | 
+*SisSyncApi* | [**sisConnectorPreview**](docs/SisSyncApi.md#sisconnectorpreview) | **POST** /sis-sync/connectors/{id}/preview | 
+*SisSyncApi* | [**sisConnectorRun**](docs/SisSyncApi.md#sisconnectorrun) | **POST** /sis-sync/connectors/{id}/run | 
+*SisSyncApi* | [**sisConnectorTest**](docs/SisSyncApi.md#sisconnectortest) | **POST** /sis-sync/connectors/{id}/test | 
+*SisSyncApi* | [**sisMappingList**](docs/SisSyncApi.md#sismappinglist) | **GET** /sis-sync/connectors/{id}/mappings | 
+*SisSyncApi* | [**sisMappingUpsert**](docs/SisSyncApi.md#sismappingupsert) | **PUT** /sis-sync/connectors/{id}/mappings | 
+*SisSyncApi* | [**sisRunGet**](docs/SisSyncApi.md#sisrunget) | **GET** /sis-sync/connectors/{id}/runs/{runId} | 
+*SisSyncApi* | [**sisRunList**](docs/SisSyncApi.md#sisrunlist) | **GET** /sis-sync/connectors/{id}/runs | 
 *StorageSettingsApi* | [**storageSettingsCurrent**](docs/StorageSettingsApi.md#storagesettingscurrent) | **GET** /storage-settings/current | 
 *StorageSettingsApi* | [**storageSettingsDisableByos**](docs/StorageSettingsApi.md#storagesettingsdisablebyos) | **DELETE** /storage-settings/byos | 
 *StorageSettingsApi* | [**storageSettingsEnableByos**](docs/StorageSettingsApi.md#storagesettingsenablebyos) | **PUT** /storage-settings/byos | 
@@ -638,6 +665,16 @@ Class | Method | HTTP request | Description
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos | 
 *TodosApi* | [**todoUpdate**](docs/TodosApi.md#todoupdate) | **PATCH** /todos/{id} | 
+*WebhooksApi* | [**webhookDeliveryList**](docs/WebhooksApi.md#webhookdeliverylist) | **GET** /webhooks/endpoints/{id}/deliveries | 
+*WebhooksApi* | [**webhookDeliveryRetry**](docs/WebhooksApi.md#webhookdeliveryretry) | **POST** /webhooks/deliveries/{id}/retry | 
+*WebhooksApi* | [**webhookEndpointCreate**](docs/WebhooksApi.md#webhookendpointcreate) | **POST** /webhooks/endpoints | 
+*WebhooksApi* | [**webhookEndpointDelete**](docs/WebhooksApi.md#webhookendpointdelete) | **DELETE** /webhooks/endpoints/{id} | 
+*WebhooksApi* | [**webhookEndpointGet**](docs/WebhooksApi.md#webhookendpointget) | **GET** /webhooks/endpoints/{id} | 
+*WebhooksApi* | [**webhookEndpointList**](docs/WebhooksApi.md#webhookendpointlist) | **GET** /webhooks/endpoints | 
+*WebhooksApi* | [**webhookEndpointPatch**](docs/WebhooksApi.md#webhookendpointpatch) | **PATCH** /webhooks/endpoints/{id} | 
+*WebhooksApi* | [**webhookRotateSecret**](docs/WebhooksApi.md#webhookrotatesecret) | **POST** /webhooks/endpoints/{id}/rotate-secret | 
+*WebhooksApi* | [**webhookSubscriptionsPut**](docs/WebhooksApi.md#webhooksubscriptionsput) | **PUT** /webhooks/endpoints/{id}/subscriptions | 
+*WebhooksApi* | [**webhookTest**](docs/WebhooksApi.md#webhooktest) | **POST** /webhooks/endpoints/{id}/test | 
 
 
 ### Documentation For Models
@@ -675,6 +712,13 @@ Class | Method | HTTP request | Description
  - [ApiKeyList200ResponseInner](docs/ApiKeyList200ResponseInner.md)
  - [ApiSubscriptionList200ResponseInner](docs/ApiSubscriptionList200ResponseInner.md)
  - [ApiSubscriptionUpsertRequest](docs/ApiSubscriptionUpsertRequest.md)
+ - [ApiUsageAlerts200ResponseInner](docs/ApiUsageAlerts200ResponseInner.md)
+ - [ApiUsageQuotaUpdate200Response](docs/ApiUsageQuotaUpdate200Response.md)
+ - [ApiUsageQuotaUpdateRequest](docs/ApiUsageQuotaUpdateRequest.md)
+ - [ApiUsageSeries200ResponseInner](docs/ApiUsageSeries200ResponseInner.md)
+ - [ApiUsageSummary200Response](docs/ApiUsageSummary200Response.md)
+ - [ApiUsageSummary200ResponseQuota](docs/ApiUsageSummary200ResponseQuota.md)
+ - [ApiUsageSummary200ResponseTotals](docs/ApiUsageSummary200ResponseTotals.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
@@ -771,6 +815,13 @@ Class | Method | HTTP request | Description
  - [DataQualityExceptionList200Response](docs/DataQualityExceptionList200Response.md)
  - [DataQualityExceptionList200ResponseDataInner](docs/DataQualityExceptionList200ResponseDataInner.md)
  - [DataQualityExceptionPatchRequest](docs/DataQualityExceptionPatchRequest.md)
+ - [DataQualityRemediationCreate200Response](docs/DataQualityRemediationCreate200Response.md)
+ - [DataQualityRemediationCreate200ResponseItemsInner](docs/DataQualityRemediationCreate200ResponseItemsInner.md)
+ - [DataQualityRemediationCreateRequest](docs/DataQualityRemediationCreateRequest.md)
+ - [DataQualityRemediationList200Response](docs/DataQualityRemediationList200Response.md)
+ - [DataQualityRemediationList200ResponseDataInner](docs/DataQualityRemediationList200ResponseDataInner.md)
+ - [DataQualityRemediationOptions200Response](docs/DataQualityRemediationOptions200Response.md)
+ - [DataQualityRemediationOptions200ResponseOptionsInner](docs/DataQualityRemediationOptions200ResponseOptionsInner.md)
  - [DataQualityRunList200Response](docs/DataQualityRunList200Response.md)
  - [DataQualityRunList200ResponseDataInner](docs/DataQualityRunList200ResponseDataInner.md)
  - [DataQualityRunList200ResponseDataInnerSummary](docs/DataQualityRunList200ResponseDataInnerSummary.md)
@@ -1140,6 +1191,21 @@ Class | Method | HTTP request | Description
  - [SessionRotate200Response](docs/SessionRotate200Response.md)
  - [SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
  - [SessionStudent200ResponseInnerAssistant](docs/SessionStudent200ResponseInnerAssistant.md)
+ - [SisConflictList200ResponseInner](docs/SisConflictList200ResponseInner.md)
+ - [SisConflictResolveRequest](docs/SisConflictResolveRequest.md)
+ - [SisConnectorCreateRequest](docs/SisConnectorCreateRequest.md)
+ - [SisConnectorDelete200Response](docs/SisConnectorDelete200Response.md)
+ - [SisConnectorList200ResponseInner](docs/SisConnectorList200ResponseInner.md)
+ - [SisConnectorPatchRequest](docs/SisConnectorPatchRequest.md)
+ - [SisConnectorPreview200Response](docs/SisConnectorPreview200Response.md)
+ - [SisConnectorPreview200ResponseItemsInner](docs/SisConnectorPreview200ResponseItemsInner.md)
+ - [SisConnectorRun200Response](docs/SisConnectorRun200Response.md)
+ - [SisConnectorRun200ResponseItemsInner](docs/SisConnectorRun200ResponseItemsInner.md)
+ - [SisConnectorRun200ResponseRun](docs/SisConnectorRun200ResponseRun.md)
+ - [SisConnectorTest200Response](docs/SisConnectorTest200Response.md)
+ - [SisConnectorTestRequest](docs/SisConnectorTestRequest.md)
+ - [SisMappingList200ResponseInner](docs/SisMappingList200ResponseInner.md)
+ - [SisMappingUpsertRequest](docs/SisMappingUpsertRequest.md)
  - [StorageSettingsCurrent200Response](docs/StorageSettingsCurrent200Response.md)
  - [StorageSettingsEnableByosRequest](docs/StorageSettingsEnableByosRequest.md)
  - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
@@ -1223,6 +1289,14 @@ Class | Method | HTTP request | Description
  - [WebauthnRegisterBegin200Response](docs/WebauthnRegisterBegin200Response.md)
  - [WebauthnRegisterFinishRequest](docs/WebauthnRegisterFinishRequest.md)
  - [WebauthnRegisterFinishRequestCredential](docs/WebauthnRegisterFinishRequestCredential.md)
+ - [WebhookDeliveryList200Response](docs/WebhookDeliveryList200Response.md)
+ - [WebhookDeliveryList200ResponseDataInner](docs/WebhookDeliveryList200ResponseDataInner.md)
+ - [WebhookEndpointCreate201Response](docs/WebhookEndpointCreate201Response.md)
+ - [WebhookEndpointCreateRequest](docs/WebhookEndpointCreateRequest.md)
+ - [WebhookEndpointList200ResponseInner](docs/WebhookEndpointList200ResponseInner.md)
+ - [WebhookEndpointPatchRequest](docs/WebhookEndpointPatchRequest.md)
+ - [WebhookSubscriptionsPutRequest](docs/WebhookSubscriptionsPutRequest.md)
+ - [WebhookTest200Response](docs/WebhookTest200Response.md)
 
 
 <a id="documentation-for-authorization"></a>

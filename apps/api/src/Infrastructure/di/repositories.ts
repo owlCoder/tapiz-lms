@@ -95,6 +95,12 @@ import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 import { ApiContractRepository } from "../repositories/apiContract/ApiContractRepository";
 import { DataQualityRepository } from "../repositories/dataQuality/DataQualityRepository";
+import { DataQualityRemediationRepository } from "../repositories/dataQuality/DataQualityRemediationRepository";
+import { ApiUsageRepository } from "../repositories/apiUsage/ApiUsageRepository";
+import { WebhookRepository } from "../repositories/webhook/WebhookRepository";
+import type { IWebhookRepository } from "../../Domain/repositories/webhook/IWebhookRepository";
+import { SisSyncRepository } from "../repositories/sisSync/SisSyncRepository";
+import type { ISisSyncRepository } from "../../Domain/repositories/sisSync/ISisSyncRepository";
 
 export interface AppRepositories extends PlanningRepositories, InfraRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -171,6 +177,10 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   integrationRepo:        IntegrationRepository;
   apiContractRepo:        ApiContractRepository;
   dataQualityRepo:        DataQualityRepository;
+  dataQualityRemediationRepo: DataQualityRemediationRepository;
+  apiUsageRepo:           ApiUsageRepository;
+  webhookRepo:            IWebhookRepository;
+  sisSyncRepo:            ISisSyncRepository;
   resourceBookingRepo:    IResourceBookingRepository;
   timetableRepo:          ITimetableRepository;
   agendaRepo:             IAgendaRepository;
@@ -195,6 +205,10 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildApiKeyRepositories(repoDb),
     apiContractRepo: new ApiContractRepository(repoDb("ApiContractRepository")),
     dataQualityRepo: new DataQualityRepository(repoDb("DataQualityRepository")),
+    dataQualityRemediationRepo: new DataQualityRemediationRepository(repoDb("DataQualityRemediationRepository")),
+    apiUsageRepo: new ApiUsageRepository(repoDb("ApiUsageRepository")),
+    webhookRepo: new WebhookRepository(repoDb("WebhookRepository")),
+    sisSyncRepo: new SisSyncRepository(repoDb("SisSyncRepository")),
     ...buildResourceBookingRepositories(repoDb),
     ...buildTimetableRepositories(repoDb),
     agendaRepo: new AgendaRepository(repoDb("AgendaRepository")),

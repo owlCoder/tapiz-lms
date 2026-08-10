@@ -40,7 +40,7 @@ export const errorEnvelopeSchema = z.object({
  * a route genuinely starts returning a new status.
  */
 export type ErrorStatus =
-  | 400 | 401 | 403 | 404 | 409 | 410 | 413 | 415 | 423 | 500 | 502;
+  | 400 | 401 | 403 | 404 | 409 | 410 | 413 | 415 | 423 | 500 | 502 | 503;
 
 type ErrorResponses<TStatuses extends readonly ErrorStatus[]> = {
   [K in TStatuses[number]]: { json: typeof errorEnvelopeSchema };
