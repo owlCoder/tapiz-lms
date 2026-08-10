@@ -2,8 +2,9 @@ import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingSta
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, Plus, SidePanel, Switch, X } from "@tapizlabs/ui";
-import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
+import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Input, Key, Plus, Select, SidePanel, Switch, X } from "@tapizlabs/ui";
+import { AdminSearchInput, Field, InfoBanner } from "../../features/admin";
+import { useFacultiesByUniversity, useUniversities } from "../../features/admin";
 import { SectionHeader, Sparkline, TileDoodle } from "../../features/dashboard";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
 import { useApiKeys, type ApiKey, type ApiKeyScope, type CreateApiKeyPayload } from "../../features/integrations";
@@ -33,14 +34,17 @@ export default function AdminApiKeysPage() {
   const { user } = useAuth();
   const isFacultyManager = user?.role === "faculty_manager";
   const apiKeys = useApiKeys();
+  const { data: universities = [], isLoading: universitiesLoading } = useUniversities(!isFacultyManager);
 
   const [search, setSearch] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
   const [form, setForm] = useState<CreateApiKeyPayload>({ name: "", scopes: [] });
+  const [scopeUniversityId, setScopeUniversityId] = useState<number | undefined>();
   const [revokeTarget, setRevokeTarget] = useState<ApiKey | null>(null);
   const [created, setCreated] = useState<{ apiKey: ApiKey; plaintextKey: string } | null>(null);
   const [keyShown, setKeyShown] = useState(false);
   const [keyCopied, setKeyCopied] = useState(false);
+  const { data: faculties = [], isLoading: facultiesLoading } = useFacultiesByUniversity(scopeUniversityId ?? null);
 
   const rows = (apiKeys.data ?? []).filter((k) => {
     const q = search.trim().toLowerCase();
@@ -59,6 +63,7 @@ export default function AdminApiKeysPage() {
   ];
 
   const openCreate = () => {
+    setScopeUniversityId(undefined);
     setForm(isFacultyManager && user?.facultyId ? { name: "", scopes: [], facultyId: user.facultyId } : { name: "", scopes: [] });
     setPanelOpen(true);
   };
@@ -231,32 +236,32 @@ Authorization: Bearer &lt;api_key&gt;
       >
         <div className="space-y-4">
           <Field label={t("apiKeys.form.name")}>
-            <input
+            <Input
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
               placeholder={t("apiKeys.form.namePlaceholder")}
-              className={inputClass}
             />
           </Field>
           {!isFacultyManager && (
             <>
-              <Field label={t("apiKeys.form.universityId")}>
-                <input
-                  type="number"
-                  min={1}
-                  value={form.universityId ?? ""}
-                  onChange={(e) => setForm((f) => ({ ...f, universityId: e.target.value ? Number(e.target.value) : undefined, facultyId: undefined }))}
-                  className={inputClass}
-                />
+              <Field label={t("dataQuality.universityLabel")}>
+                <Select className="w-full" value={String(scopeUniversityId ?? "")} onChange={(e) => {
+                  const next = e.target.value ? Number(e.target.value) : undefined;
+                  setScopeUniversityId(next);
+                  setForm((f) => ({ ...f, universityId: next, facultyId: undefined }));
+                }} disabled={universitiesLoading}>
+                  <option value="">{universitiesLoading ? t("dataQuality.loadingUniversities") : t("dataQuality.chooseUniversity")}</option>
+                  {universities.map((item) => <option key={item.id} value={item.id}>{item.name}{item.shortName ? ` · ${item.shortName}` : ""}</option>)}
+                </Select>
               </Field>
-              <Field label={t("apiKeys.form.facultyId")}>
-                <input
-                  type="number"
-                  min={1}
-                  value={form.facultyId ?? ""}
-                  onChange={(e) => setForm((f) => ({ ...f, facultyId: e.target.value ? Number(e.target.value) : undefined, universityId: undefined }))}
-                  className={inputClass}
-                />
+              <Field label={t("dataQuality.facultyLabel")}>
+                <Select className="w-full" value={String(form.facultyId ?? "")} onChange={(e) => {
+                  const next = e.target.value ? Number(e.target.value) : undefined;
+                  setForm((f) => ({ ...f, facultyId: next, universityId: next ? undefined : scopeUniversityId }));
+                }} disabled={!scopeUniversityId || facultiesLoading || faculties.length === 0}>
+                  <option value="">{!scopeUniversityId ? t("dataQuality.chooseUniversityFirst") : facultiesLoading ? t("dataQuality.loadingFaculties") : faculties.length === 0 ? t("dataQuality.noFaculties") : t("dataQuality.allFaculties")}</option>
+                  {faculties.map((item) => <option key={item.id} value={item.id}>{item.name}{item.shortName ? ` · ${item.shortName}` : ""}</option>)}
+                </Select>
               </Field>
             </>
           )}

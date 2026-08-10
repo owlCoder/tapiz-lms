@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Key, Plus, RefreshCw, Switch, Wrench } from "@tapizlabs/ui";
+import { Button, Input, Key, Plus, RefreshCw, Select, SidePanel, Switch, Textarea, Wrench, X } from "@tapizlabs/ui";
 import { ThemedPageHeader as PageHeader } from "../../shared/components/ui/ThemedPageHeader";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
@@ -8,6 +8,7 @@ import { SectionHeader, Sparkline, TileDoodle } from "../../features/dashboard";
 import { useAuth } from "../../features/auth";
 import { useApiKeys } from "../../features/integrations";
 import { useApiLifecycle } from "../../features/api-lifecycle";
+import { Field } from "../../features/admin";
 import type { ApiContractStatus } from "@tapizlabs/sdk/api-lifecycle";
 
 function iso(value: string) { return new Date(value).toISOString(); }
@@ -15,6 +16,7 @@ function dateLabel(value?: string | null) { return value ? new Date(value).toLoc
 
 export default function ApiLifecyclePage() {
   const { t } = useTranslation("admin");
+  const { t: tc } = useTranslation("common");
   const { user } = useAuth();
   const isSuperAdmin = user?.role === "super_admin";
   const scope = user?.role === "faculty_manager" && user.facultyId ? { facultyId: user.facultyId } : undefined;
@@ -37,7 +39,7 @@ export default function ApiLifecyclePage() {
     { label: t("centerMetrics.apiLifecycle.deprecated", { defaultValue: "Deprecated" }), value: statusCount("deprecated"), hint: t("centerMetrics.apiLifecycle.deprecatedHint", { defaultValue: "Migration recommended" }), spark: metricPoints(statusCount("deprecated")), icon: <RefreshCw /> },
     { label: t("centerMetrics.apiLifecycle.breaking", { defaultValue: "Breaking changes" }), value: breakingChanges, hint: t("centerMetrics.apiLifecycle.breakingHint", { defaultValue: "Review migration notes" }), spark: metricPoints(breakingChanges), icon: <Plus /> },
   ];
-  const create = () => lifecycle.create.mutate({ slug, version, status, releaseAt: iso(releaseAt), notes: notes || null }, { onSuccess: () => setFormOpen(false) });
+  const create = () => lifecycle.create.mutate({ slug: slug.trim(), version: version.trim(), status, releaseAt: iso(releaseAt), notes: notes.trim() || null }, { onSuccess: () => setFormOpen(false) });
 
   return (
     <div className="min-w-0 space-y-5">
@@ -47,17 +49,27 @@ export default function ApiLifecyclePage() {
         {metrics.map(({ label, value, hint, spark, icon }) => <article key={String(label)} className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-4 shadow-sm"><TileDoodle icon={icon} position="top-right" /><div className="text-2xs font-semibold uppercase tracking-wide text-txt-4">{label}</div><div className="mt-2 text-2xl font-semibold text-txt-1">{value}</div><div className="mt-3 flex items-end justify-between gap-3"><div className="text-2xs text-txt-4">{hint}</div><Sparkline data={spark} color="var(--color-primary-300)" /></div></article>)}
       </div>
 
-      {formOpen && isSuperAdmin && <section className="rounded-2xl border border-border/70 bg-ink-200 p-4 shadow-sm space-y-3">
-        <SectionHeader title={t("apiLifecycle.createTitle")} />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <input aria-label="API slug" className="rounded-lg border border-border bg-ink-300 px-3 py-2 text-xs" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="slug" />
-          <input aria-label="API version" className="rounded-lg border border-border bg-ink-300 px-3 py-2 text-xs" value={version} onChange={(e) => setVersion(e.target.value)} placeholder="v1" />
-          <select aria-label="Status" className="rounded-lg border border-border bg-ink-300 px-3 py-2 text-xs" value={status} onChange={(e) => setStatus(e.target.value as ApiContractStatus)}><option value="current">current</option><option value="deprecated">deprecated</option><option value="sunset">sunset</option></select>
-          <input aria-label="Release date" type="datetime-local" className="rounded-lg border border-border bg-ink-300 px-3 py-2 text-xs" value={releaseAt} onChange={(e) => setReleaseAt(e.target.value)} />
-          <textarea aria-label="Release notes" className="sm:col-span-2 rounded-lg border border-border bg-ink-300 px-3 py-2 text-xs" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("apiLifecycle.notesPlaceholder")} />
+      <SidePanel
+        isOpen={formOpen && isSuperAdmin}
+        onClose={() => setFormOpen(false)}
+        title={t("apiLifecycle.createTitle")}
+        subtitle={t("apiLifecycle.createSubtitle")}
+        icon={<Wrench size={18} />}
+        closeLabel={tc("common.cancel")}
+        showCloseButton={false}
+        footer={<>
+          <Button variant="secondary" icon={<X size={14} />} onClick={() => setFormOpen(false)}>{tc("common.cancel")}</Button>
+          <Button icon={<Plus size={14} />} onClick={create} loading={lifecycle.create.isPending} disabled={!releaseAt || !slug.trim() || !version.trim()}>{t("apiLifecycle.actions.publish")}</Button>
+        </>}
+      >
+        <div className="space-y-4">
+          <Field label={t("apiLifecycle.form.slug")}><Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="integrations" /></Field>
+          <Field label={t("apiLifecycle.form.version")}><Input value={version} onChange={(e) => setVersion(e.target.value)} placeholder="v1" /></Field>
+          <Field label={t("apiLifecycle.form.status")}><Select className="w-full" value={status} onChange={(e) => setStatus(e.target.value as ApiContractStatus)}><option value="current">{t("apiLifecycle.status.current")}</option><option value="deprecated">{t("apiLifecycle.status.deprecated")}</option><option value="sunset">{t("apiLifecycle.status.sunset")}</option></Select></Field>
+          <Field label={t("apiLifecycle.form.releaseAt")}><Input type="datetime-local" value={releaseAt} onChange={(e) => setReleaseAt(e.target.value)} /></Field>
+          <Field label={t("apiLifecycle.form.notes")}><Textarea rows={5} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("apiLifecycle.notesPlaceholder")} /></Field>
         </div>
-        <Button onClick={create} loading={lifecycle.create.isPending} disabled={!releaseAt || !slug || !version}>{t("apiLifecycle.actions.publish")}</Button>
-      </section>}
+      </SidePanel>
 
       <section>
         <SectionHeader title={t("apiLifecycle.timeline")} />
