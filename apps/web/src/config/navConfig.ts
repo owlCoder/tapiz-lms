@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation, Eye } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation, Eye, Grid } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
@@ -162,6 +162,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.gradingQueue"), to: assistantRoutes.assessmentGrading, icon: createElement(ClipboardCheck, { size: 16 }), requiredFeature: "quizzes" },
           { label: t("nav.syllabus"),  to: assistantRoutes.syllabus, icon: Icons.book },
           { label: t("nav.coursePreview"), to: assistantRoutes.coursePreview, icon: createElement(Eye, { size: 16 }) },
+          { label: t("nav.courseDesign"), to: assistantRoutes.courseDesign, icon: createElement(Grid, { size: 16 }) },
         ],
       },
     },

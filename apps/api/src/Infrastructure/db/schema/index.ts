@@ -37,3 +37,4 @@ export * from "./resourceBooking.schema";
 export * from "./timetable.schema";
 export * from "./sisSync.schema";
 export * from "./webhook.schema";
+export * from "./courseDesign.schema";

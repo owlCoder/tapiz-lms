@@ -75,7 +75,11 @@ interface AuditApi {
         @SerialName(value = "api_contract_change_created") api_contract_change_created("api_contract_change_created"),
         @SerialName(value = "api_change_subscription_updated") api_change_subscription_updated("api_change_subscription_updated"),
         @SerialName(value = "data_quality_run_started") data_quality_run_started("data_quality_run_started"),
-        @SerialName(value = "data_quality_exception_updated") data_quality_exception_updated("data_quality_exception_updated")
+        @SerialName(value = "data_quality_exception_updated") data_quality_exception_updated("data_quality_exception_updated"),
+        @SerialName(value = "data_quality_remediation_created") data_quality_remediation_created("data_quality_remediation_created"),
+        @SerialName(value = "data_quality_remediation_approved") data_quality_remediation_approved("data_quality_remediation_approved"),
+        @SerialName(value = "data_quality_remediation_applied") data_quality_remediation_applied("data_quality_remediation_applied"),
+        @SerialName(value = "data_quality_remediation_rolled_back") data_quality_remediation_rolled_back("data_quality_remediation_rolled_back")
     }
 
     /**

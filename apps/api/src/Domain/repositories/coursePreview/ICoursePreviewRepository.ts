@@ -21,6 +21,7 @@ export interface CoursePreviewContent {
     title: string;
     opensAt: Date | null;
     closesAt: Date | null;
+    durationMinutes: number | null;
   }>;
   quizTeamWindows: Array<{
     quizId: number;

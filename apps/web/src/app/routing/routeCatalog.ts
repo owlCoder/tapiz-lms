@@ -30,6 +30,7 @@ export const assistantRouteSegments = {
   teams: "teams",
   syllabus: "syllabus",
   coursePreview: "course-preview",
+  courseDesign: "course-design",
   assessments: "assessments",
   assessmentGrading: "assessments/grading",
   mail: "mail",

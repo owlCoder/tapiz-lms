@@ -91,7 +91,7 @@ export const studentSubjects = pgTable("student_subjects", {
   uniqueIndex("student_subjects_student_subject_unique").on(t.student_id, t.subject_id),
   index("idx_student_subjects_subject_student").on(t.subject_id, t.student_id),
   index("idx_student_subjects_student_id").on(t.student_id),
-  index("idx_student_subjects_enrolled").on(t.subject_id, t.enrolledAt),
+  index("idx_student_subjects_enrolled").on(t.subject_id, t.enrolledAt.desc()),
 ]);
 
 export const subjectAssistants = pgTable("subject_assistants", {

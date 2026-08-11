@@ -3,11 +3,10 @@
 Applied by hand against production. There is no migration-state table, so this
 file is the record of what is and is not in prod.
 
-Last verified against `pg-odp-ad-sistem` (prod) on **2026-08-08**, when the whole
-pending batch below was applied in a single transaction (row counts compared
-before and after — no table lost rows; a full JSON backup was taken first). The
-only remaining difference from the Drizzle schema is the 13 deliberately
-deferred timetable tables below.
+Last verified against `pg-odp-ad-sistem` (prod) on **2026-08-11**. The pending
+schema-alignment batch was applied with bounded locks and transactional rollback,
+after a full JSON backup and duplicate preflight. Production gained 15 empty
+tables; all 8,476 rows in pre-existing application tables were preserved.
 
 | File | Prod status | Dev status |
 | --- | --- | --- |
@@ -28,9 +27,28 @@ deferred timetable tables below.
 | `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
 | `2026-08-02_timetable_enable_prod.sql` | applied 2026-08-02 (verified) | already in place (no action; dev has all 13 tables + indexes) |
 | `2026-08-09_api_lifecycle_data_quality.sql` | applied 2026-08-10 (verified; additive, row counts preserved) | applied 2026-08-09 (verified) |
+| `2026-08-10_01_data_quality_remediation.sql` | applied 2026-08-11 (verified; additive, 2 empty tables) | applied |
+| `2026-08-10_02_api_usage_center.sql` | applied 2026-08-11 (verified; additive, 3 empty tables) | applied |
+| `2026-08-10_03_webhook_outbox.sql` | applied 2026-08-11 (verified; additive, 4 empty tables) | applied |
+| `2026-08-10_04_sis_sync_center.sql` | applied 2026-08-11 (verified; additive, 5 empty tables) | applied |
 | `2026-08-08_smart_notifications.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-08_post_template_subject_scope.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-08_refresh_token_sessions.sql` | applied 2026-08-08 | applied 2026-08-08 |
+| `2026-08-11_course_design_workspace.sql` | applied 2026-08-11 (verified; additive, 0 initial rows) | applied 2026-08-11 (verified) |
+
+## Applied production 2026-08-11: schema-alignment batch
+
+The batch added data-quality remediation, API usage, webhook/outbox, SIS sync and
+course-design storage: 15 tables, all initially empty. It also added the three
+previously missing query indexes (`idx_ohs_starts`, `idx_score_cells_column`,
+`idx_sessions_subject_created_at`) and aligned the existing `chairs.department_id`
+foreign key with the Drizzle `ON DELETE CASCADE` declaration.
+
+Before the write transaction, all eight historical unique-key candidates were
+checked and had zero duplicates. A complete 107-table JSON snapshot was stored in
+the local production-backup area. Postconditions confirmed all 15 new tables,
+four remediation audit enum values, the new indexes and the FK action. Existing
+table counts were identical before and after: 8,476 rows.
 
 ## Applied production 2026-08-08: notifications, rollover templates and active sessions
 

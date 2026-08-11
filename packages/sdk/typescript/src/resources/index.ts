@@ -35,6 +35,7 @@ import { apiLifecycleService } from "./api-lifecycle";
 import { dataQualityService } from "./data-quality";
 import { coursePreviewService } from "./course-preview";
 import { courseHealthService } from "./course-health";
+import { courseDesignService } from "./course-design";
 
 export * from "./activity-log";
 export * from "./admin";
@@ -72,6 +73,7 @@ export * from "./api-lifecycle";
 export * from "./data-quality";
 export * from "./course-preview";
 export * from "./course-health";
+export * from "./course-design";
 
 export const resources = {
   activityLog: activityLogService,
@@ -117,4 +119,5 @@ export const resources = {
   dataQuality: dataQualityService,
   coursePreview: coursePreviewService,
   courseHealth: courseHealthService,
+  courseDesign: courseDesignService,
 } as const;

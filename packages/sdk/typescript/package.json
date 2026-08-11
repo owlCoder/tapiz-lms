@@ -143,6 +143,10 @@
       "types": "./dist/resources/course-preview/index.d.ts",
       "import": "./dist/resources/course-preview/index.js"
     },
+    "./course-design": {
+      "types": "./dist/resources/course-design/index.d.ts",
+      "import": "./dist/resources/course-design/index.js"
+    },
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",
       "import": "./dist/resources/notifications/index.js"

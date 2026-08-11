@@ -1,4 +1,7 @@
 {
+  "v2_110826_2_course_design_workspace": "Visual course structure map with prerequisite paths and warnings for disconnected or inaccessible content",
+  "v2_110826_2_draft_simulation": "Prepare availability and workload changes in a draft, review the exact impact, then publish safely",
+  "v2_110826_2_workload_planner": "Weekly workload planning highlights clustered deadlines and overloaded weeks before students are affected",
   "v2_110826_course_insights": "Course insights highlight activity drop-off, difficult assessments and deadline pressure from real course data",
   "v2_110826_question_quality": "Question-quality analytics identify difficulty, weak distractors and questions that do not clearly separate knowledge from guessing",
   "v2_110826_student_preview": "Preview a course as a student, group or study program on a chosen date without changing real data",

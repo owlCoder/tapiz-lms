@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalizeFilesManifest } from "./canonicalizeFiles.js";
 
@@ -15,5 +16,11 @@ execFileSync(
 );
 
 canonicalizeFilesManifest(OUT_DIR);
+
+// OpenAPI Generator emits Markdown table rows with a trailing space. Normalize
+// the generated README so a clean regeneration also passes `git diff --check`.
+const readmePath = path.join(OUT_DIR, "README.md");
+const readme = readFileSync(readmePath, "utf8");
+writeFileSync(readmePath, readme.replace(/[ \t]+$/gm, ""), "utf8");
 
 console.log(`TypeScript SDK generated to ${OUT_DIR}`);

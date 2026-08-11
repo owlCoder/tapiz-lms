@@ -1,4 +1,7 @@
 {
+  "v2_110826_2_course_design_workspace": "Carte visuelle de la structure du cours avec prérequis et alertes pour les contenus déconnectés ou inaccessibles",
+  "v2_110826_2_draft_simulation": "Préparez les changements de disponibilité et de charge dans un brouillon, vérifiez leur impact exact, puis publiez-les en toute sécurité",
+  "v2_110826_2_workload_planner": "La planification hebdomadaire signale les échéances groupées et les semaines surchargées avant qu'elles n'affectent les étudiants",
   "v2_110826_course_insights": "Les indicateurs de cours signalent les abandons d'activité, les évaluations difficiles et la pression des échéances à partir des données réelles",
   "v2_110826_question_quality": "L'analyse de la qualité des questions détecte la difficulté, les distracteurs faibles et les questions qui distinguent mal les connaissances du hasard",
   "v2_110826_student_preview": "Prévisualisez un cours comme un étudiant, un groupe ou une filière à une date choisie sans modifier les données réelles",

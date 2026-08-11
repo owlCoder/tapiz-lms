@@ -124,6 +124,10 @@ CREATE INDEX IF NOT EXISTS idx_sessions_active_expires
 CREATE INDEX IF NOT EXISTS idx_sessions_qr_token
   ON sessions ("qrToken");
 
+-- Course activity timelines and heatmaps filter by subject and creation time.
+CREATE INDEX IF NOT EXISTS idx_sessions_subject_created_at
+  ON sessions (subject_id, "createdAt");
+
 -- ── attendances ──────────────────────────────────────────────
 -- getStatsBySubject — groups by session with student filter
 CREATE INDEX IF NOT EXISTS idx_attendances_session_stats
@@ -201,6 +205,9 @@ CREATE INDEX IF NOT EXISTS idx_score_rows_student_id
 -- Every cell load — cells fetched by row_id
 CREATE INDEX IF NOT EXISTS idx_score_cells_row
   ON score_cells (row_id);
+
+CREATE INDEX IF NOT EXISTS idx_score_cells_column
+  ON score_cells (column_id);
 
 -- upsert conflict detection — unique (row, column) pair is already enforced by the
 -- UNIQUE (row_id, column_id) table constraint (score_cells_row_id_column_id_key).
@@ -336,6 +343,7 @@ CREATE INDEX IF NOT EXISTS idx_materials_publish_at ON materials (publish_at) WH
 -- ── office_hours_slots ────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_oh_slots_assistant  ON office_hours_slots (assistant_id, starts_at);
 CREATE INDEX IF NOT EXISTS idx_oh_slots_subject    ON office_hours_slots (subject_id)  WHERE subject_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ohs_starts          ON office_hours_slots (starts_at);
 CREATE INDEX IF NOT EXISTS idx_oh_bookings_student ON office_hours_bookings (student_id);
 
 -- ── activity_logs ─────────────────────────────────────────────
@@ -412,11 +420,11 @@ CREATE INDEX IF NOT EXISTS idx_timetable_entries_student_group ON timetable_entr
 CREATE INDEX IF NOT EXISTS idx_timetable_entries_locked        ON timetable_entries (version_id, is_locked);
 
 -- ── decks feature (Tapiz Slides) ──────────────────────────────
-CREATE INDEX IF NOT EXISTS idx_deck_folders_subject   ON deck_folders (subject_id);
+CREATE INDEX IF NOT EXISTS idx_deck_folders_subject   ON deck_folders (subject_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_deck_folders_parent    ON deck_folders (parent_id);
 CREATE INDEX IF NOT EXISTS idx_deck_folders_assistant ON deck_folders (assistant_id);
 
-CREATE INDEX IF NOT EXISTS idx_decks_subject          ON decks (subject_id);
+CREATE INDEX IF NOT EXISTS idx_decks_subject          ON decks (subject_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_decks_folder           ON decks (folder_id);
 CREATE INDEX IF NOT EXISTS idx_decks_owner            ON decks (owner_assistant_id);
 -- Lease expiry sweeps
@@ -432,3 +440,61 @@ CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_folder_assistant_unique
   ON deck_shares (folder_id, assistant_id) WHERE folder_id IS NOT NULL;
 -- "Shared with me" lookup
 CREATE INDEX IF NOT EXISTS idx_deck_shares_assistant  ON deck_shares (assistant_id);
+
+-- ── data-quality remediation ────────────────────────────────────────────────
+CREATE UNIQUE INDEX IF NOT EXISTS uq_dq_remediation_scope_idempotency
+  ON data_quality_remediation_runs (
+    COALESCE(university_id, 0), COALESCE(faculty_id, 0), idempotency_key
+  );
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_scope_created
+  ON data_quality_remediation_runs (university_id, faculty_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_status
+  ON data_quality_remediation_runs (status);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_status_lease
+  ON data_quality_remediation_runs (status, lease_until);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_items_run_status
+  ON data_quality_remediation_items (run_id, status);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_items_exception
+  ON data_quality_remediation_items (exception_id);
+
+-- ── API usage and soft quotas ───────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_scope_time
+  ON api_usage_hourly (university_id, faculty_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_key_time
+  ON api_usage_hourly (api_key_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_operation_time
+  ON api_usage_hourly (operation_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_alerts_key_created
+  ON api_usage_alerts (api_key_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_alerts_unacknowledged
+  ON api_usage_alerts (created_at DESC) WHERE acknowledged_at IS NULL;
+
+-- ── webhooks and transactional outbox ──────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_webhook_endpoints_scope_active
+  ON webhook_endpoints (university_id, faculty_id, active);
+CREATE INDEX IF NOT EXISTS idx_webhook_subscriptions_event_active
+  ON webhook_subscriptions (event_type, active);
+CREATE INDEX IF NOT EXISTS idx_outbox_events_pending
+  ON outbox_events (published_at, created_at) WHERE published_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_queue
+  ON webhook_deliveries (status, next_attempt_at, locked_until);
+CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_endpoint_created
+  ON webhook_deliveries (endpoint_id, created_at DESC);
+
+-- ── SIS/ERP synchronization ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_sis_connectors_faculty_active
+  ON sis_connectors (faculty_id, is_active);
+CREATE INDEX IF NOT EXISTS idx_sis_entity_mappings_connector_entity
+  ON sis_entity_mappings (connector_id, entity_type);
+CREATE INDEX IF NOT EXISTS idx_sis_sync_runs_connector_created
+  ON sis_sync_runs (connector_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_sis_sync_runs_active
+  ON sis_sync_runs (connector_id) WHERE status IN ('queued', 'running');
+CREATE INDEX IF NOT EXISTS idx_sis_sync_items_run
+  ON sis_sync_items (run_id);
+CREATE INDEX IF NOT EXISTS idx_sis_sync_conflicts_connector_status
+  ON sis_sync_conflicts (connector_id, status, created_at DESC);
+
+-- ── course design workspace ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_course_designs_draft_updated
+  ON course_designs (draft_updated_at);

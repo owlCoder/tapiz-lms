@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { index, integer, jsonb, pgTable, serial, text, timestamp, uniqueIndex, uuid, varchar, boolean, bigint } from "drizzle-orm/pg-core";
 import { faculties, universities } from "./institution.schema";
 
@@ -35,7 +36,11 @@ export const outboxEvents = pgTable("outbox_events", {
   occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull().defaultNow(),
   publishedAt: timestamp("published_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (t) => [uniqueIndex("uq_outbox_events_event_id").on(t.eventId), index("idx_outbox_events_pending").on(t.publishedAt, t.createdAt)]);
+}, (t) => [
+  uniqueIndex("uq_outbox_events_event_id").on(t.eventId),
+  index("idx_outbox_events_pending").on(t.publishedAt, t.createdAt)
+    .where(sql`${t.publishedAt} IS NULL`),
+]);
 
 export const webhookDeliveries = pgTable("webhook_deliveries", {
   id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),

@@ -14,12 +14,9 @@
 --   3. Storage / autovacuum tuning   (from 2026-07-27_autosave_bloat_tuning.sql)
 --   4. pg_cron retention jobs        (from 03_pg_cron.sql)
 --
--- Scope note — timetable / rooms / resource booking (13 tables):
--- these ARE created by this file, because they are part of 01_create.sql. That
--- module is still in development and is deliberately absent from PRODUCTION,
--- which is why a fresh database built here has 90 public tables while production
--- has 77. That difference is intentional, not drift. Do not run this file against
--- production to "sync" it — production is patched through sql/migrations/ only.
+-- Scope note: this file includes timetable/resource booking, API operations,
+-- webhook/SIS centers and the course-design workspace. Production is still patched
+-- only through sql/migrations; never run this bootstrap against an existing database.
 --
 -- The per-migration files under sql/migrations/ are kept for the historical record
 -- and for patching databases that already exist. A fresh database needs only this
@@ -772,17 +769,22 @@ DO $$ BEGIN
   'login', 'logout', 'password_reset', 'two_factor_enabled', 'two_factor_disabled',
   'session_created', 'session_updated', 'session_deleted',
   'attendance_added', 'attendance_removed',
-  'student_activated', 'student_deactivated', 'student_approved', 'student_faculty_changed',
+  'student_activated', 'student_deactivated', 'student_faculty_changed',
   'assistant_activated', 'assistant_deactivated', 'assistant_institution_changed', 'assistant_plan_changed',
   'sheet_created', 'sheet_deleted', 'sheet_locked', 'sheet_unlocked',
   'form_created', 'form_deleted',
   'quiz_created', 'quiz_deleted', 'quiz_published',
   'assistant_created', 'department_created', 'department_archived', 'chair_created', 'chair_archived',
   'faculty_created', 'faculty_deleted', 'university_created', 'university_deleted',
+  'manager_created', 'manager_deleted',
+  'student_approved',
   'license_issued', 'license_activated', 'license_revoked', 'license_deactivated',
   'license_reactivated', 'license_extended', 'license_upgraded', 'license_expired', 'license_sent',
-  'manager_created', 'manager_deleted',
-  'invoice_created', 'invoice_updated', 'invoice_issued', 'invoice_paid', 'invoice_voided'
+  'invoice_created', 'invoice_updated', 'invoice_issued', 'invoice_paid', 'invoice_voided',
+  'api_contract_version_created', 'api_contract_version_updated', 'api_contract_change_created',
+  'api_change_subscription_updated', 'data_quality_run_started', 'data_quality_exception_updated',
+  'data_quality_remediation_created', 'data_quality_remediation_approved',
+  'data_quality_remediation_applied', 'data_quality_remediation_rolled_back'
 );
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
@@ -1527,6 +1529,251 @@ CREATE TABLE IF NOT EXISTS deck_shares (
 
 
 -- ============================================================================
+-- ── data-quality remediation ────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS data_quality_remediation_runs (
+  id SERIAL PRIMARY KEY,
+  university_id INTEGER REFERENCES universities(id) ON DELETE CASCADE,
+  faculty_id INTEGER REFERENCES faculties(id) ON DELETE CASCADE,
+  created_by INTEGER NOT NULL,
+  approved_by INTEGER,
+  action_code VARCHAR(80) NOT NULL,
+  rule_version VARCHAR(32) NOT NULL,
+  status VARCHAR(24) NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft', 'approved', 'applying', 'completed', 'partial_failed', 'failed', 'rolled_back')),
+  item_count INTEGER NOT NULL DEFAULT 0,
+  success_count INTEGER NOT NULL DEFAULT 0,
+  failure_count INTEGER NOT NULL DEFAULT 0,
+  idempotency_key VARCHAR(128) NOT NULL,
+  request_hash VARCHAR(64) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  approved_at TIMESTAMPTZ,
+  completed_at TIMESTAMPTZ,
+  lease_until TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  error_code VARCHAR(80),
+  CONSTRAINT data_quality_remediation_runs_one_scope
+    CHECK ((university_id IS NULL) <> (faculty_id IS NULL))
+);
+
+CREATE TABLE IF NOT EXISTS data_quality_remediation_items (
+  id SERIAL PRIMARY KEY,
+  run_id INTEGER NOT NULL REFERENCES data_quality_remediation_runs(id) ON DELETE CASCADE,
+  exception_id INTEGER NOT NULL REFERENCES data_quality_exceptions(id) ON DELETE RESTRICT,
+  action_code VARCHAR(80) NOT NULL,
+  status VARCHAR(16) NOT NULL DEFAULT 'preview'
+    CHECK (status IN ('preview', 'applied', 'failed', 'rolled_back', 'skipped')),
+  before_snapshot JSONB NOT NULL,
+  after_snapshot JSONB NOT NULL,
+  precondition_hash VARCHAR(64) NOT NULL,
+  applied_at TIMESTAMPTZ,
+  rolled_back_at TIMESTAMPTZ,
+  error_code VARCHAR(80),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_dq_remediation_items_run_exception UNIQUE (run_id, exception_id)
+);
+
+-- ── API usage and soft quotas ───────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS api_usage_hourly (
+  id BIGSERIAL PRIMARY KEY,
+  api_key_id INTEGER NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+  university_id INTEGER REFERENCES universities(id) ON DELETE SET NULL,
+  faculty_id INTEGER REFERENCES faculties(id) ON DELETE SET NULL,
+  bucket_start TIMESTAMPTZ NOT NULL,
+  operation_id VARCHAR(120) NOT NULL,
+  status_class VARCHAR(3) NOT NULL CHECK (status_class IN ('2xx', '3xx', '4xx', '5xx')),
+  request_count BIGINT NOT NULL CHECK (request_count >= 0),
+  latency_sum_ms BIGINT NOT NULL CHECK (latency_sum_ms >= 0),
+  latency_max_ms INTEGER NOT NULL CHECK (latency_max_ms >= 0),
+  flushed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_api_usage_hourly_bucket
+    UNIQUE (bucket_start, api_key_id, operation_id, status_class)
+);
+
+CREATE TABLE IF NOT EXISTS api_usage_quotas (
+  id SERIAL PRIMARY KEY,
+  api_key_id INTEGER NOT NULL UNIQUE REFERENCES api_keys(id) ON DELETE CASCADE,
+  monthly_request_budget BIGINT NOT NULL CHECK (monthly_request_budget > 0),
+  warning_thresholds SMALLINT[] NOT NULL DEFAULT ARRAY[75, 90, 100],
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT chk_api_usage_quota_thresholds CHECK (
+    cardinality(warning_thresholds) > 0
+    AND warning_thresholds <@ ARRAY[50, 75, 80, 90, 95, 100]::SMALLINT[]
+  )
+);
+
+CREATE TABLE IF NOT EXISTS api_usage_alerts (
+  id BIGSERIAL PRIMARY KEY,
+  api_key_id INTEGER NOT NULL REFERENCES api_keys(id) ON DELETE CASCADE,
+  period_start DATE NOT NULL,
+  threshold SMALLINT NOT NULL CHECK (threshold BETWEEN 1 AND 100),
+  observed_requests BIGINT NOT NULL CHECK (observed_requests >= 0),
+  budget BIGINT NOT NULL CHECK (budget > 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  acknowledged_at TIMESTAMPTZ,
+  acknowledged_by INTEGER,
+  CONSTRAINT uq_api_usage_alert_period UNIQUE (api_key_id, period_start, threshold)
+);
+
+-- ── webhooks and transactional outbox ──────────────────────────────────────
+CREATE TABLE IF NOT EXISTS webhook_endpoints (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  url TEXT NOT NULL,
+  university_id INTEGER REFERENCES universities(id) ON DELETE CASCADE,
+  faculty_id INTEGER REFERENCES faculties(id) ON DELETE CASCADE,
+  secret_ciphertext TEXT NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT webhook_endpoints_one_scope
+    CHECK ((university_id IS NULL) <> (faculty_id IS NULL))
+);
+
+CREATE TABLE IF NOT EXISTS webhook_subscriptions (
+  id SERIAL PRIMARY KEY,
+  endpoint_id INTEGER NOT NULL REFERENCES webhook_endpoints(id) ON DELETE CASCADE,
+  event_type VARCHAR(120) NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_webhook_subscriptions_endpoint_event UNIQUE (endpoint_id, event_type)
+);
+
+CREATE TABLE IF NOT EXISTS outbox_events (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  event_id UUID NOT NULL DEFAULT gen_random_uuid(),
+  event_type VARCHAR(120) NOT NULL,
+  aggregate_type VARCHAR(80) NOT NULL,
+  aggregate_id VARCHAR(120),
+  university_id INTEGER REFERENCES universities(id) ON DELETE CASCADE,
+  faculty_id INTEGER REFERENCES faculties(id) ON DELETE CASCADE,
+  payload JSONB NOT NULL,
+  occurred_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  published_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_outbox_events_event_id UNIQUE (event_id)
+);
+
+CREATE TABLE IF NOT EXISTS webhook_deliveries (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  outbox_event_id BIGINT NOT NULL REFERENCES outbox_events(id) ON DELETE CASCADE,
+  endpoint_id INTEGER NOT NULL REFERENCES webhook_endpoints(id) ON DELETE CASCADE,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  attempt_count INTEGER NOT NULL DEFAULT 0,
+  next_attempt_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  locked_until TIMESTAMPTZ,
+  last_status_code INTEGER,
+  last_error VARCHAR(500),
+  delivered_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_webhook_deliveries_event_endpoint UNIQUE (outbox_event_id, endpoint_id),
+  CONSTRAINT webhook_deliveries_status_check
+    CHECK (status IN ('pending', 'in_flight', 'succeeded', 'failed', 'dead_letter'))
+);
+
+-- ── SIS/ERP synchronization ─────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS sis_connectors (
+  id SERIAL PRIMARY KEY,
+  faculty_id INTEGER NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  name VARCHAR(120) NOT NULL,
+  provider VARCHAR(24) NOT NULL CHECK (provider IN ('csv', 'generic_rest')),
+  base_url TEXT,
+  endpoint_path VARCHAR(200) NOT NULL DEFAULT '/students',
+  field_mapping JSONB NOT NULL DEFAULT '{}'::jsonb,
+  schedule VARCHAR(80),
+  credentials_ciphertext TEXT,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  cursor TEXT,
+  last_test_at TIMESTAMPTZ,
+  last_run_at TIMESTAMPTZ,
+  last_error TEXT,
+  created_by INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sis_entity_mappings (
+  id SERIAL PRIMARY KEY,
+  connector_id INTEGER NOT NULL REFERENCES sis_connectors(id) ON DELETE CASCADE,
+  entity_type VARCHAR(16) NOT NULL CHECK (entity_type IN ('student', 'subject')),
+  external_id VARCHAR(255) NOT NULL,
+  local_id INTEGER NOT NULL,
+  last_seen_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (connector_id, entity_type, external_id)
+);
+
+CREATE TABLE IF NOT EXISTS sis_sync_runs (
+  id SERIAL PRIMARY KEY,
+  connector_id INTEGER NOT NULL REFERENCES sis_connectors(id) ON DELETE CASCADE,
+  triggered_by INTEGER,
+  mode VARCHAR(12) NOT NULL CHECK (mode IN ('preview', 'apply')),
+  status VARCHAR(16) NOT NULL CHECK (status IN ('queued', 'running', 'completed', 'partial', 'failed')),
+  cursor_before TEXT,
+  cursor_after TEXT,
+  counts JSONB NOT NULL DEFAULT '{}'::jsonb,
+  started_at TIMESTAMPTZ,
+  completed_at TIMESTAMPTZ,
+  error TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sis_sync_items (
+  id SERIAL PRIMARY KEY,
+  run_id INTEGER NOT NULL REFERENCES sis_sync_runs(id) ON DELETE CASCADE,
+  entity_type VARCHAR(16) NOT NULL CHECK (entity_type IN ('student', 'enrollment')),
+  external_id VARCHAR(255) NOT NULL,
+  action VARCHAR(16) NOT NULL CHECK (action IN ('create', 'update', 'enroll', 'skip', 'conflict', 'error')),
+  local_id INTEGER,
+  details JSONB NOT NULL DEFAULT '{}'::jsonb,
+  error TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sis_sync_conflicts (
+  id SERIAL PRIMARY KEY,
+  connector_id INTEGER NOT NULL REFERENCES sis_connectors(id) ON DELETE CASCADE,
+  run_id INTEGER REFERENCES sis_sync_runs(id) ON DELETE SET NULL,
+  entity_type VARCHAR(16) NOT NULL CHECK (entity_type IN ('student', 'enrollment')),
+  external_id VARCHAR(255) NOT NULL,
+  local_id INTEGER,
+  reason VARCHAR(80) NOT NULL,
+  incoming JSONB NOT NULL DEFAULT '{}'::jsonb,
+  current JSONB,
+  status VARCHAR(16) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved', 'ignored')),
+  resolved_by INTEGER,
+  resolved_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── course design workspace ─────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS course_designs (
+  subject_id INTEGER PRIMARY KEY REFERENCES subjects(id) ON DELETE CASCADE,
+  published_plan JSONB NOT NULL
+    DEFAULT '{"prerequisites":[],"estimates":[],"scheduleChanges":[]}'::jsonb,
+  draft_plan JSONB,
+  draft_base_version INTEGER,
+  version INTEGER NOT NULL DEFAULT 1,
+  draft_assistant_id INTEGER REFERENCES assistants(id) ON DELETE SET NULL,
+  draft_updated_at TIMESTAMPTZ,
+  published_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT ck_course_designs_version_positive CHECK (version > 0),
+  CONSTRAINT ck_course_designs_draft_version_pair CHECK (
+    (draft_plan IS NULL AND draft_base_version IS NULL AND draft_assistant_id IS NULL AND draft_updated_at IS NULL)
+    OR
+    (draft_plan IS NOT NULL AND draft_base_version IS NOT NULL AND draft_assistant_id IS NOT NULL AND draft_updated_at IS NOT NULL)
+  )
+);
+
+
 -- SECTION 2 — INDEXES
 -- Source: 02_indexes.sql. Every index is justified by a real query.
 -- ============================================================================
@@ -1652,6 +1899,9 @@ CREATE INDEX IF NOT EXISTS idx_sessions_active_expires
 CREATE INDEX IF NOT EXISTS idx_sessions_qr_token
   ON sessions ("qrToken");
 
+CREATE INDEX IF NOT EXISTS idx_sessions_subject_created_at
+  ON sessions (subject_id, "createdAt");
+
 -- ── attendances ──────────────────────────────────────────────
 -- getStatsBySubject — groups by session with student filter
 CREATE INDEX IF NOT EXISTS idx_attendances_session_stats
@@ -1729,6 +1979,9 @@ CREATE INDEX IF NOT EXISTS idx_score_rows_student_id
 -- Every cell load — cells fetched by row_id
 CREATE INDEX IF NOT EXISTS idx_score_cells_row
   ON score_cells (row_id);
+
+CREATE INDEX IF NOT EXISTS idx_score_cells_column
+  ON score_cells (column_id);
 
 -- upsert conflict detection — unique (row, column) pair is already enforced by the
 -- UNIQUE (row_id, column_id) table constraint (score_cells_row_id_column_id_key).
@@ -1864,6 +2117,7 @@ CREATE INDEX IF NOT EXISTS idx_materials_publish_at ON materials (publish_at) WH
 -- ── office_hours_slots ────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_oh_slots_assistant  ON office_hours_slots (assistant_id, starts_at);
 CREATE INDEX IF NOT EXISTS idx_oh_slots_subject    ON office_hours_slots (subject_id)  WHERE subject_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ohs_starts          ON office_hours_slots (starts_at);
 CREATE INDEX IF NOT EXISTS idx_oh_bookings_student ON office_hours_bookings (student_id);
 
 -- ── activity_logs ─────────────────────────────────────────────
@@ -1940,11 +2194,11 @@ CREATE INDEX IF NOT EXISTS idx_timetable_entries_student_group ON timetable_entr
 CREATE INDEX IF NOT EXISTS idx_timetable_entries_locked        ON timetable_entries (version_id, is_locked);
 
 -- ── decks feature (Tapiz Slides) ──────────────────────────────
-CREATE INDEX IF NOT EXISTS idx_deck_folders_subject   ON deck_folders (subject_id);
+CREATE INDEX IF NOT EXISTS idx_deck_folders_subject   ON deck_folders (subject_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_deck_folders_parent    ON deck_folders (parent_id);
 CREATE INDEX IF NOT EXISTS idx_deck_folders_assistant ON deck_folders (assistant_id);
 
-CREATE INDEX IF NOT EXISTS idx_decks_subject          ON decks (subject_id);
+CREATE INDEX IF NOT EXISTS idx_decks_subject          ON decks (subject_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_decks_folder           ON decks (folder_id);
 CREATE INDEX IF NOT EXISTS idx_decks_owner            ON decks (owner_assistant_id);
 -- Lease expiry sweeps
@@ -1963,6 +2217,65 @@ CREATE INDEX IF NOT EXISTS idx_deck_shares_assistant  ON deck_shares (assistant_
 
 
 -- ============================================================================
+-- ── data-quality remediation ────────────────────────────────────────────────
+CREATE UNIQUE INDEX IF NOT EXISTS uq_dq_remediation_scope_idempotency
+  ON data_quality_remediation_runs (
+    COALESCE(university_id, 0), COALESCE(faculty_id, 0), idempotency_key
+  );
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_scope_created
+  ON data_quality_remediation_runs (university_id, faculty_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_status
+  ON data_quality_remediation_runs (status);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_runs_status_lease
+  ON data_quality_remediation_runs (status, lease_until);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_items_run_status
+  ON data_quality_remediation_items (run_id, status);
+CREATE INDEX IF NOT EXISTS idx_dq_remediation_items_exception
+  ON data_quality_remediation_items (exception_id);
+
+-- ── API usage and soft quotas ───────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_scope_time
+  ON api_usage_hourly (university_id, faculty_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_key_time
+  ON api_usage_hourly (api_key_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_hourly_operation_time
+  ON api_usage_hourly (operation_id, bucket_start DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_alerts_key_created
+  ON api_usage_alerts (api_key_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_api_usage_alerts_unacknowledged
+  ON api_usage_alerts (created_at DESC) WHERE acknowledged_at IS NULL;
+
+-- ── webhooks and transactional outbox ──────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_webhook_endpoints_scope_active
+  ON webhook_endpoints (university_id, faculty_id, active);
+CREATE INDEX IF NOT EXISTS idx_webhook_subscriptions_event_active
+  ON webhook_subscriptions (event_type, active);
+CREATE INDEX IF NOT EXISTS idx_outbox_events_pending
+  ON outbox_events (published_at, created_at) WHERE published_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_queue
+  ON webhook_deliveries (status, next_attempt_at, locked_until);
+CREATE INDEX IF NOT EXISTS idx_webhook_deliveries_endpoint_created
+  ON webhook_deliveries (endpoint_id, created_at DESC);
+
+-- ── SIS/ERP synchronization ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_sis_connectors_faculty_active
+  ON sis_connectors (faculty_id, is_active);
+CREATE INDEX IF NOT EXISTS idx_sis_entity_mappings_connector_entity
+  ON sis_entity_mappings (connector_id, entity_type);
+CREATE INDEX IF NOT EXISTS idx_sis_sync_runs_connector_created
+  ON sis_sync_runs (connector_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_sis_sync_runs_active
+  ON sis_sync_runs (connector_id) WHERE status IN ('queued', 'running');
+CREATE INDEX IF NOT EXISTS idx_sis_sync_items_run
+  ON sis_sync_items (run_id);
+CREATE INDEX IF NOT EXISTS idx_sis_sync_conflicts_connector_status
+  ON sis_sync_conflicts (connector_id, status, created_at DESC);
+
+-- ── course design workspace ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_course_designs_draft_updated
+  ON course_designs (draft_updated_at);
+
+
 -- SECTION 3 — STORAGE / AUTOVACUUM TUNING
 -- Source: migrations/2026-07-27_autosave_bloat_tuning.sql.
 --

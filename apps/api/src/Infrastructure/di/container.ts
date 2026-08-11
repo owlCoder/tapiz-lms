@@ -71,6 +71,7 @@ import { createWebhookRouter } from "../../Presentation/routes/webhook/webhookRo
 import { configureSessionFamilyAccess } from "../../Application/services/auth/token/sessionFamilyAccess";
 import { createCoursePreviewRouter } from "../../Presentation/routes/coursePreview/coursePreviewRoutes";
 import { createCourseHealthRouter } from "../../Presentation/routes/courseHealth/courseHealthRoutes";
+import { createCourseDesignRouter } from "../../Presentation/routes/courseDesign/courseDesignRoutes";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
@@ -144,6 +145,7 @@ export interface AppRouters {
   sisSync:           Hono;
   coursePreview:     Hono;
   courseHealth:      Hono;
+  courseDesign:      Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -226,6 +228,7 @@ export function buildContainer(db: Db): AppContainer {
     sisSync:         createSisSyncRouter(services.sisSyncService),
     coursePreview:   createCoursePreviewRouter(services.coursePreviewService),
     courseHealth:    createCourseHealthRouter(services.courseHealthService),
+    courseDesign:    createCourseDesignRouter(services.courseDesignService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

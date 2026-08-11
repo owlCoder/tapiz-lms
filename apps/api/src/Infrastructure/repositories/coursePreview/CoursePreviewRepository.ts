@@ -69,7 +69,7 @@ export class CoursePreviewRepository implements ICoursePreviewRepository {
         publishAt: materials.publishAt,
         expiresAt: materials.expiresAt,
       }).from(materials).where(eq(materials.subject_id, subjectId)).orderBy(asc(materials.sortOrder), asc(materials.id)),
-      this.db.select({ id: quizzes.id, title: quizzes.title, opensAt: quizzes.opensAt, closesAt: quizzes.closesAt })
+      this.db.select({ id: quizzes.id, title: quizzes.title, opensAt: quizzes.opensAt, closesAt: quizzes.closesAt, durationMinutes: quizzes.durationMinutes })
         .from(quizzes).where(eq(quizzes.subject_id, subjectId)).orderBy(asc(quizzes.id)),
       this.db.select({
         quizId: quizTeamWindows.quiz_id,

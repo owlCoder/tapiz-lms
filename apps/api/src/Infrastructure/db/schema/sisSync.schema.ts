@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { pgTable, serial, integer, varchar, text, boolean, timestamp, jsonb, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { faculties } from "./institution.schema";
 
@@ -46,7 +47,11 @@ export const sisSyncRuns = pgTable("sis_sync_runs", {
   error: text("error"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-}, (t) => [index("idx_sis_sync_runs_connector_created").on(t.connectorId, t.createdAt)]);
+}, (t) => [
+  index("idx_sis_sync_runs_connector_created").on(t.connectorId, t.createdAt),
+  uniqueIndex("uq_sis_sync_runs_active").on(t.connectorId)
+    .where(sql`${t.status} IN ('queued', 'running')`),
+]);
 
 export const sisSyncItems = pgTable("sis_sync_items", {
   id: serial("id").primaryKey(),

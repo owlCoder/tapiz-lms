@@ -20,6 +20,7 @@ import type { KnowledgeQuizQuestionStats200ResponseQuestionsInner } from './know
 export interface KnowledgeQuizQuestionStats200Response {
     'quizId': number;
     'totalAttempts': number;
+    'minimumResponses': number;
     'questions': Array<KnowledgeQuizQuestionStats200ResponseQuestionsInner>;
 }
 

@@ -7,6 +7,17 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.110826.2-w] - 2026-08-11
+
+### Added
+
+- Course planning workspace with a visual structure map, explicit prerequisite
+  paths and diagnostics for inaccessible or disconnected content.
+- Draft simulation for availability windows and workload estimates, with an
+  exact change preview and guarded publishing flow.
+- Weekly student workload planner that compares the current and proposed plan
+  and flags clustered deadlines and overloaded weeks.
+
 ## [2.110826-w] - 2026-08-11
 
 ### Added

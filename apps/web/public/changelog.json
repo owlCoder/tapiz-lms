@@ -1,5 +1,25 @@
 [
   {
+    "version": "2.110826.2-w",
+    "date": "2026-08-11",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v2_110826_2_course_design_workspace",
+        "type": "new"
+      },
+      {
+        "key": "v2_110826_2_draft_simulation",
+        "type": "new"
+      },
+      {
+        "key": "v2_110826_2_workload_planner",
+        "type": "new"
+      }
+    ]
+  },
+  {
     "version": "2.110826-w",
     "date": "2026-08-11",
     "tag": "release",

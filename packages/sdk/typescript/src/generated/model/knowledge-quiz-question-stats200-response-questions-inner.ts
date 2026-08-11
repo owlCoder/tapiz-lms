@@ -13,6 +13,12 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { KnowledgeQuizQuestionStats200ResponseQuestionsInnerOptionsInner } from './knowledge-quiz-question-stats200-response-questions-inner-options-inner';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { KnowledgeQuizQuestionStats200ResponseQuestionsInnerQuality } from './knowledge-quiz-question-stats200-response-questions-inner-quality';
 
 export interface KnowledgeQuizQuestionStats200ResponseQuestionsInner {
     'questionId': number;
@@ -25,6 +31,8 @@ export interface KnowledgeQuizQuestionStats200ResponseQuestionsInner {
     'discrimination': number | null;
     'discriminationLabel': KnowledgeQuizQuestionStats200ResponseQuestionsInnerDiscriminationLabelEnum | null;
     'suspectFlag': boolean;
+    'quality': KnowledgeQuizQuestionStats200ResponseQuestionsInnerQuality;
+    'options': Array<KnowledgeQuizQuestionStats200ResponseQuestionsInnerOptionsInner>;
 }
 
 export const KnowledgeQuizQuestionStats200ResponseQuestionsInnerDifficultyEnum = {

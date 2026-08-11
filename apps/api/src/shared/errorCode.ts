@@ -338,6 +338,10 @@ export const MessageCode = {
   RESOURCE_BOOKING_INVALID_TARGET: "RESOURCE_BOOKING_INVALID_TARGET",
   RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: "RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED",
 
+  COURSE_DESIGN_VERSION_CONFLICT: "COURSE_DESIGN_VERSION_CONFLICT",
+  COURSE_DESIGN_DRAFT_NOT_FOUND: "COURSE_DESIGN_DRAFT_NOT_FOUND",
+  COURSE_DESIGN_PUBLISH_BLOCKED: "COURSE_DESIGN_PUBLISH_BLOCKED",
+
   // — Timetable (raspored nastave) ————————————————————————————————————————
   TIMETABLE_VERSION_NOT_FOUND: "TIMETABLE_VERSION_NOT_FOUND",
   TIMETABLE_VERSION_NOT_DRAFT: "TIMETABLE_VERSION_NOT_DRAFT",
@@ -696,6 +700,10 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   RESOURCE_BOOKING_INVALID_TARGET: 400,
   RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: 400,
 
+  COURSE_DESIGN_VERSION_CONFLICT: 409,
+  COURSE_DESIGN_DRAFT_NOT_FOUND: 404,
+  COURSE_DESIGN_PUBLISH_BLOCKED: 409,
+
   TIMETABLE_VERSION_NOT_FOUND: 404,
   TIMETABLE_VERSION_NOT_DRAFT: 409,
   TIMETABLE_ENTRY_NOT_FOUND: 404,
@@ -1028,6 +1036,10 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   RESOURCE_BOOKING_GUEST_INCOMPLETE: "Guest bookings require both a guest name and email",
   RESOURCE_BOOKING_INVALID_TARGET: "Exactly one of roomId/resourceId must be set",
   RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: "Defense bookings require candidateName, mentorName, and thesisTitle",
+
+  COURSE_DESIGN_VERSION_CONFLICT: "The course changed after this draft was opened",
+  COURSE_DESIGN_DRAFT_NOT_FOUND: "No course design draft exists for this subject",
+  COURSE_DESIGN_PUBLISH_BLOCKED: "The course design draft contains critical diagnostics",
 
   TIMETABLE_VERSION_NOT_FOUND: "Timetable version not found",
   TIMETABLE_VERSION_NOT_DRAFT: "Timetable version is not a draft",

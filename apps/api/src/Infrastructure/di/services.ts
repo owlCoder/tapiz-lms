@@ -97,8 +97,9 @@ import type { ISisSyncService } from "../../Domain/services/sisSync/ISisSyncServ
 import { buildCoursePreviewServices, type CoursePreviewServices } from "./services/buildCoursePreviewServices";
 import type { ICourseHealthService } from "../../Domain/services/courseHealth/ICourseHealthService";
 import { buildCourseHealthServices } from "./services/buildCourseHealthServices";
+import { buildCourseDesignServices, type CourseDesignServices } from "./services/buildCourseDesignServices";
 
-export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices, CoursePreviewServices {
+export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -213,6 +214,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildPlanningServices(r),
     ...buildCoursePreviewServices(r),
     ...buildCourseHealthServices(r),
+    ...buildCourseDesignServices(r),
     ...buildApiKeyServices(r),
     ...buildResourceBookingServices(r, logger),
     ...buildTimetableServices(r, logger),

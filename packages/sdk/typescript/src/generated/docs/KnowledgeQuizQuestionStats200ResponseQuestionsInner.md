@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **discrimination** | **number** |  | [default to undefined]
 **discriminationLabel** | **string** |  | [default to undefined]
 **suspectFlag** | **boolean** |  | [default to undefined]
+**quality** | [**KnowledgeQuizQuestionStats200ResponseQuestionsInnerQuality**](KnowledgeQuizQuestionStats200ResponseQuestionsInnerQuality.md) |  | [default to undefined]
+**_options** | [**Array&lt;KnowledgeQuizQuestionStats200ResponseQuestionsInnerOptionsInner&gt;**](KnowledgeQuizQuestionStats200ResponseQuestionsInnerOptionsInner.md) |  | [default to undefined]
 
 ## Example
 
@@ -32,6 +34,8 @@ const instance: KnowledgeQuizQuestionStats200ResponseQuestionsInner = {
     discrimination,
     discriminationLabel,
     suspectFlag,
+    quality,
+    _options,
 };
 ```
 

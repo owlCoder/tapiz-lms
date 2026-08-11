@@ -26,6 +26,7 @@ export const dataQualityRemediationRuns = pgTable("data_quality_remediation_runs
 }, (t) => [
   uniqueIndex("uq_dq_remediation_scope_idempotency").on(sql`coalesce(${t.universityId}, 0)`, sql`coalesce(${t.facultyId}, 0)`, t.idempotencyKey),
   index("idx_dq_remediation_runs_scope_created").on(t.universityId, t.facultyId, t.createdAt),
+  index("idx_dq_remediation_runs_status").on(t.status),
   index("idx_dq_remediation_runs_status_lease").on(t.status, t.leaseUntil),
 ]);
 

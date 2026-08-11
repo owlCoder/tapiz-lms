@@ -76,6 +76,7 @@ import {
   TeamsPage,
   SyllabusPage,
   CoursePreviewPage,
+  CourseDesignPage,
   NewsPage,
   NotFoundPage,
   OAuthAuthorizePage,
@@ -279,6 +280,7 @@ export function AppRoutes() {
         <Route path={assistantRouteSegments.teams} element={<TeamsPage />} />
         <Route path={assistantRouteSegments.syllabus} element={<SyllabusPage />} />
         <Route path={assistantRouteSegments.coursePreview} element={<CoursePreviewPage />} />
+        <Route path={assistantRouteSegments.courseDesign} element={<CourseDesignPage />} />
         <Route path={assistantRouteSegments.assessments} element={<KnowledgePage />} />
         <Route path={assistantRouteSegments.assessmentGrading} element={<GradingQueuePage />} />
         <Route path={assistantRouteSegments.tasks} element={<TodosPage />} />

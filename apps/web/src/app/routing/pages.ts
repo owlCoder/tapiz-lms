@@ -36,6 +36,7 @@ export const ExamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/
 export const TeamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/TeamsPage"), ["subjects"]);
 export const SyllabusPage = lazyWithNs(() => import("../../pages/assistant/nastava/SyllabusPage"), ["subjects"]);
 export const CoursePreviewPage = lazyWithNs(() => import("../../pages/assistant/nastava/CoursePreviewPage"), ["coursePreview"]);
+export const CourseDesignPage = lazyWithNs(() => import("../../pages/assistant/nastava/CourseDesignPage"), ["courseDesign"]);
 export const KnowledgePage = lazyWithNs(() => import("../../pages/assistant/nastava/KnowledgePage"), ["knowledge"]);
 export const GradingQueuePage = lazyWithNs(() => import("../../pages/assistant/nastava/GradingQueuePage"), ["knowledge"]);
 export const AttendancesPage = lazyWithNs(() => import("../../pages/assistant/evidencija/AttendancesPage"), ["attendance"]);

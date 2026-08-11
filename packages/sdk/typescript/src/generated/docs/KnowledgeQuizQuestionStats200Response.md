@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **quizId** | **number** |  | [default to undefined]
 **totalAttempts** | **number** |  | [default to undefined]
+**minimumResponses** | **number** |  | [default to undefined]
 **questions** | [**Array&lt;KnowledgeQuizQuestionStats200ResponseQuestionsInner&gt;**](KnowledgeQuizQuestionStats200ResponseQuestionsInner.md) |  | [default to undefined]
 
 ## Example
@@ -17,6 +18,7 @@ import { KnowledgeQuizQuestionStats200Response } from '@tapizlabs/sdk-generated-
 const instance: KnowledgeQuizQuestionStats200Response = {
     quizId,
     totalAttempts,
+    minimumResponses,
     questions,
 };
 ```

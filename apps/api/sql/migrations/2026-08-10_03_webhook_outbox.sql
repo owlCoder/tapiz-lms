@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS webhook_subscriptions (
 CREATE INDEX IF NOT EXISTS idx_webhook_subscriptions_event_active ON webhook_subscriptions(event_type, active);
 
 CREATE TABLE IF NOT EXISTS outbox_events (
-  id bigserial PRIMARY KEY,
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   event_id uuid NOT NULL DEFAULT gen_random_uuid(),
   event_type varchar(120) NOT NULL,
   aggregate_type varchar(80) NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS outbox_events (
 CREATE INDEX IF NOT EXISTS idx_outbox_events_pending ON outbox_events(published_at, created_at) WHERE published_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS webhook_deliveries (
-  id bigserial PRIMARY KEY,
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   outbox_event_id bigint NOT NULL REFERENCES outbox_events(id) ON DELETE CASCADE,
   endpoint_id integer NOT NULL REFERENCES webhook_endpoints(id) ON DELETE CASCADE,
   status varchar(20) NOT NULL DEFAULT 'pending',

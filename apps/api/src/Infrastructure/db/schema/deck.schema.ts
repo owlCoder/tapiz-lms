@@ -19,7 +19,7 @@ export const deckFolders = pgTable("deck_folders", {
   createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:    timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  index("idx_deck_folders_subject").on(t.subject_id),
+  index("idx_deck_folders_subject").on(t.subject_id, t.sort_order),
   index("idx_deck_folders_parent").on(t.parent_id),
   index("idx_deck_folders_assistant").on(t.assistant_id),
 ]);
@@ -52,7 +52,7 @@ export const decks = pgTable("decks", {
   createdAt:               timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:               timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  index("idx_decks_subject").on(t.subject_id),
+  index("idx_decks_subject").on(t.subject_id, t.sort_order),
   index("idx_decks_folder").on(t.folder_id),
   index("idx_decks_owner").on(t.owner_assistant_id),
   index("idx_decks_editing_expires").on(t.editing_expires_at),

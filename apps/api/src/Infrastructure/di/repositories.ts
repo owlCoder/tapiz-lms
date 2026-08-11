@@ -104,8 +104,9 @@ import type { ISisSyncRepository } from "../../Domain/repositories/sisSync/ISisS
 import { buildCoursePreviewRepositories, type CoursePreviewRepositories } from "./repositories/buildCoursePreviewRepositories";
 import type { ICourseHealthRepository } from "../../Domain/repositories/courseHealth/ICourseHealthRepository";
 import { buildCourseHealthRepositories } from "./repositories/buildCourseHealthRepositories";
+import { buildCourseDesignRepositories, type CourseDesignRepositories } from "./repositories/buildCourseDesignRepositories";
 
-export interface AppRepositories extends PlanningRepositories, InfraRepositories, CoursePreviewRepositories {
+export interface AppRepositories extends PlanningRepositories, InfraRepositories, CoursePreviewRepositories, CourseDesignRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
   assistantRepo:          AssistantRepository;
   notificationRepo:       NotificationBaseRepository;
@@ -207,6 +208,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildPlanningRepositories(repoDb),
     ...buildCoursePreviewRepositories(repoDb),
     ...buildCourseHealthRepositories(logger),
+    ...buildCourseDesignRepositories(repoDb),
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
     apiContractRepo: new ApiContractRepository(repoDb("ApiContractRepository")),
