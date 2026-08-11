@@ -11,6 +11,7 @@ import type {
   PracticalActivitySummaryDto,
   UpdatePracticalActivityDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import { hasVisibilityStarted } from "../../../shared/visibility";
 
 export async function loadPracticalActivitySummaries(
   db: Db,
@@ -48,7 +49,7 @@ export async function loadPracticalActivitySummaries(
   const now = new Date();
 
   return rows
-    .filter((row) => !visibleOnly || !row.visibleFrom || row.visibleFrom <= now)
+    .filter((row) => !visibleOnly || hasVisibilityStarted(row.visibleFrom, now))
     .map((row) => ({ ...row, submissionCount: submissionsByActivity.get(row.id) ?? 0 }));
 }
 

@@ -30,8 +30,21 @@ interface ResourceDayTimelineProps {
   resolveBookedByName?: (userId: number) => string | null;
 }
 
-function formatTime(d: Date, locale: string): string {
+function formatTime(d: Date, locale: string, endBoundary = false): string {
+  if (endBoundary && d.getHours() === 0 && d.getMinutes() === 0) return "24:00";
   return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+}
+
+function suggestedSlot(start: Date, end: Date): EmptySlot | null {
+  const now = new Date();
+  const nextStart = new Date(start);
+  if (nextStart <= now) {
+    nextStart.setTime(now.getTime());
+    const roundedMinutes = Math.ceil(nextStart.getMinutes() / 30) * 30;
+    nextStart.setMinutes(roundedMinutes, 0, 0);
+  }
+  if (nextStart >= end) return null;
+  return { startTime: nextStart, endTime: new Date(Math.min(end.getTime(), nextStart.getTime() + 60 * 60 * 1000)) };
 }
 
 /** Resolves department/chair/study-program ids to display names; falls back to `#id` when unresolved. */
@@ -100,7 +113,7 @@ export function ResourceDayTimeline({
           <Button type="button" variant="ghost" size="xs" icon={<Icon.ChevronRight size={14} />} onClick={onNextDay} aria-label={t("timeline.nextDay")} />
         </div>
         {!isToday && (
-          <Button type="button" variant="outline-secondary" size="xs" onClick={onToday}>
+          <Button type="button" variant="outline-secondary" size="xs" icon={<Icon.CalendarMonth size={13} />} onClick={onToday}>
             {t("timeline.today")}
           </Button>
         )}
@@ -120,16 +133,17 @@ export function ResourceDayTimeline({
             if (seg.kind === "empty") {
               const durationMin = (seg.end.getTime() - seg.start.getTime()) / 60000;
               if (durationMin < 15) return null;
+              const suggested = suggestedSlot(seg.start, seg.end);
               return (
                 <li key={`empty-${idx}`}>
-                  {canRequestOrBook ? (
+                  {canRequestOrBook && suggested ? (
                     <button
                       type="button"
-                      onClick={() => onSelectEmptySlot({ startTime: seg.start, endTime: seg.end })}
+                      onClick={() => onSelectEmptySlot(suggested)}
                       className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-primary-300/50 hover:bg-primary-300/5"
                     >
                       <span className="text-sm text-txt-4">
-                        {formatTime(seg.start, locale)} – {formatTime(seg.end, locale)}
+                        {formatTime(seg.start, locale)} – {formatTime(seg.end, locale, true)}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300">
                         <Icon.Plus size={12} />
@@ -138,7 +152,7 @@ export function ResourceDayTimeline({
                     </button>
                   ) : (
                     <div className="rounded-xl border border-dashed border-border/40 px-4 py-3 text-sm text-txt-4">
-                      {formatTime(seg.start, locale)} – {formatTime(seg.end, locale)} · {t("timeline.free")}
+                      {formatTime(seg.start, locale)} – {formatTime(seg.end, locale, true)} · {suggested ? t("timeline.free") : t("timeline.past")}
                     </div>
                   )}
                 </li>
@@ -169,7 +183,7 @@ export function ResourceDayTimeline({
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-txt-1">
-                        {formatTime(new Date(booking.startTime), locale)} – {formatTime(new Date(booking.endTime), locale)}
+                        {formatTime(new Date(booking.startTime), locale)} – {formatTime(new Date(booking.endTime), locale, true)}
                       </span>
                       <StatusBadge
                         label={isPending ? t("timeline.statusPending") : t("timeline.statusConfirmed")}

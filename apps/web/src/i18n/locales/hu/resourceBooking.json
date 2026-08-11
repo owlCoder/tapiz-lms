@@ -136,7 +136,9 @@
     "statusConfirmed": "Megerősítve",
     "guestBadge": "Vendég",
     "unknownRequester": "Ismeretlen",
-    "assistantInfo": "Ez az ütemterv csak megtekinthető. Kattintson egy szabad időpontra a foglalás igényléséhez."
+    "assistantInfo": "Ez az ütemterv csak megtekinthető. Kattintson egy szabad időpontra a foglalás igényléséhez.",
+    "selectResourceTitle": "Válasszon erőforrást",
+    "past": "Elmúlt"
   },
   "request": {
     "title": "Foglalás igénylése",
@@ -174,5 +176,24 @@
     "equipmentSaved": "Az eszköz mentve.",
     "equipmentDeleted": "Az eszköz törölve.",
     "deleteError": "A törlés nem sikerült. Próbálja újra."
+  },
+  "picker": {
+    "searchLabel": "Erőforrás keresése",
+    "resourceKindLabel": "Erőforrás típusa",
+    "roomTypeLabel": "Teremtípus",
+    "capacityLabel": "Minimális kapacitás",
+    "searchPlaceholder": "Keresés kód, név, épület vagy leírás alapján",
+    "all": "Mind",
+    "allRoomTypes": "Minden teremtipus",
+    "results": "{{shown}} / {{total}} találat",
+    "clear": "Szűrők törlése",
+    "noResultsTitle": "Nincs megfelelő erőforrás",
+    "noResultsDescription": "Próbáljon másik teremkódot, épületet vagy erőforrástípust.",
+    "showMore": "További {{count}} megjelenítése",
+    "anyCapacity": "Bármilyen kapacitás",
+    "minimumCapacity": "{{count}}+ fő",
+    "catalogTitle": "Foglalható erőforrások",
+    "catalogSubtitle": "Válasszon termet vagy eszközt",
+    "selectedLabel": "Kiválasztott erőforrás"
   }
 }

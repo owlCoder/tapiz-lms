@@ -1,0 +1,12 @@
+{
+  "page": { "title": "Hallgatói nézet", "subtitle": "Ellenőrizze pontosan, mit lát a hallgató, mely határidők érvényesek, és hogyan néz ki a tárgy egy adott napon.", "safeMode": "Biztonságos szimuláció · nincs módosítás", "subject": "Szimulált tantárgy" },
+  "controls": { "title": "Nézőpont kiválasztása", "description": "Tekintse meg a tárgyat egy hallgató, csoport vagy szakirány szemszögéből. A szimuláció csak olvasható.", "targetType": "Előnézet mint", "student": "Hallgató", "group": "Csoport", "direction": "Szakirány", "asOf": "Dátum és idő", "availableCount": "{{count}} elérhető", "studentSearch": "Keresés név vagy indexszám alapján", "automaticDirection": "A kurzus szakja automatikusan kiválasztva: {{direction}}" },
+  "target": { "student": "Hallgató", "group": "Csoport", "direction": "Szakirány", "groupLabel": "{{group}}. csoport" },
+  "status": { "visible": "Látható", "locked": "Zárolt", "scheduled": "Ütemezett", "expired": "Lejárt", "hidden": "Rejtett", "mixed": "Eltérő" },
+  "kind": { "material": "Tananyag", "quiz": "Kvíz", "activity": "Tevékenység", "syllabus": "Tematika" },
+  "reason": { "published": "Közzétéve és elérhető.", "draft": "Nincs közzétéve a hallgatóknak.", "opens_later": "Később válik elérhetővé.", "window_active": "Jelenleg elérhető.", "window_closed": "Az elérhetőségi időszak véget ért.", "upload_not_open": "A tartalom látható, de a beadás még nem nyílt meg.", "upload_closed": "A tartalom látható, de a beadás lezárult.", "always_visible": "Ez a tematikaelem látható a hallgatóknak.", "varies_by_student": "Az elérhetőség eltér a kiválasztott {{count}} hallgató között." },
+  "results": { "title": "Tartalomelérési térkép", "description": "Szűrje az elemeket, és azonnal lássa, mi elérhető, zárolt vagy ütemezett.", "context": "Előnézet: {{target}} · {{count}} hallgató", "readOnly": "Csak olvasható", "from": "ettől: {{date}}", "until": "eddig: {{date}}", "linkedMaterials": "Kapcsolt tananyagok: {{visible}} látható, {{hidden}} nem látható" },
+  "filter": { "all": "Mind" },
+  "empty": { "noSubjects": "Nincs előnézhető aktív kurzus.", "noStudents": "Nincs beiratkozott hallgató ezen a kurzuson.", "noContent": "Ehhez a kurzushoz még nincs megjeleníthető tartalom.", "noFilteredContent": "Nincs a kiválasztott szűrőnek megfelelő tartalom." },
+  "error": "Az előnézet nem tölthető be. Próbálja újra."
+}

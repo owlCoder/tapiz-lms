@@ -1,4 +1,10 @@
 {
+  "v2_110826_course_insights": "A tantárgyi áttekintés valós adatokból jelzi az aktivitás megszakadását, a nehéz felméréseket és a határidők terhelését",
+  "v2_110826_question_quality": "A kérdésminőség-elemzés felismeri a nehézséget, a gyenge zavaró válaszokat és a tudást a találgatástól rosszul elválasztó kérdéseket",
+  "v2_110826_student_preview": "Tekintse meg a tantárgyat hallgató, csoport vagy szak nézetében egy kiválasztott napon a valós adatok módosítása nélkül",
+  "v2_110826_resource_booking_workspace": "Az erőforrás-foglalás gyorsabb keresést, kiegyensúlyozott szűrőket és áttekinthetőbb munkateret kapott nagy terem- és eszközkészletekhez",
+  "v2_110826_loading_and_public_pages": "Gyorsabb, témához igazodó betöltés és helyreállított, igényes elrendezés a nyilvános állapot-, jogi, változásnapló- és híroldalakon",
+  "v2_110826_settings_navigation": "A beállítások lapjai mostantól a teljes oldal frissítése nélkül váltják a tartalmat",
   "v2_090826_scoresheet_workspace": "A pontozólap mostantól teljes képernyős munkateret, gyorsabb táblázatkezelést és exportálást kínál",
   "v2_090826_service_status": "Az új szolgáltatásállapot-oldal egy helyen mutatja az API és az integrációk elérhetőségét",
   "v2_090826_shared_presentations": "A kollégák mappáiban tárolt prezentációkat mostantól a tantárgy minden asszisztense láthatja és szerkesztheti",

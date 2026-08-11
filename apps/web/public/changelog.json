@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.110826-w",
+    "date": "2026-08-11",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v2_110826_course_insights",
+        "type": "new"
+      },
+      {
+        "key": "v2_110826_question_quality",
+        "type": "new"
+      },
+      {
+        "key": "v2_110826_student_preview",
+        "type": "new"
+      },
+      {
+        "key": "v2_110826_resource_booking_workspace",
+        "type": "improved"
+      },
+      {
+        "key": "v2_110826_loading_and_public_pages",
+        "type": "improved"
+      },
+      {
+        "key": "v2_110826_settings_navigation",
+        "type": "fix"
+      }
+    ]
+  },
+  {
     "version": "2.090826-w",
     "date": "2026-08-09",
     "tag": "release",

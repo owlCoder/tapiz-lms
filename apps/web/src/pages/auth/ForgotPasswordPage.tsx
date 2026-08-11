@@ -1,4 +1,5 @@
 import { useNamespace } from '../../i18n/useNamespace';
+import "../../css/auth-page.css";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
@@ -114,4 +115,3 @@ export default function ForgotPasswordPage() {
     </div>
   );
 }
-

@@ -13,6 +13,7 @@ import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
 import { useApiError } from "../../shared/hooks/useApiError";
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
+import "../../css/auth-page.css";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

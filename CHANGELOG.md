@@ -7,6 +7,31 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.110826-w] - 2026-08-11
+
+### Added
+
+- Course insights dashboard for detecting activity drop-off, difficult quiz
+  signals and deadline pressure from real course data.
+- Question-quality analytics with difficulty, discrimination and distractor
+  evidence, including explicit insufficient-sample states.
+- Read-only student preview for simulating course visibility by student, group,
+  study program and date without changing real enrolments or content.
+
+### Changed
+
+- Resource booking now uses a searchable, filterable workspace designed for
+  large room and equipment inventories, with a clearer day timeline.
+- Initial loading, theme prepaint, public-page styling, dashboards and the new
+  analytics surfaces received a broad visual and localization pass.
+- Settings tabs now update in place without remounting the complete route.
+
+### Fixed
+
+- Public status, legal, changelog and news routes load their own lazy style
+  bundle after the global CSS optimization.
+- Query-parameter navigation no longer resets the page-level loading scope.
+
 ## [2.090826-w] - 2026-08-09
 
 ### Added

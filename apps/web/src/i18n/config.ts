@@ -32,6 +32,7 @@ export type Namespace =
   | 'timetable'
   | 'productTour'
   | 'agenda'
+  | 'coursePreview'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -66,6 +67,7 @@ const loaders: Record<Lang, NsLoaders> = {
     timetable:     () => import('./locales/sr/timetable.json'),
     productTour:   () => import('./locales/sr/productTour.json'),
     agenda:        () => import('./locales/sr/agenda.json'),
+    coursePreview: () => import('./locales/sr/coursePreview.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -97,6 +99,7 @@ const loaders: Record<Lang, NsLoaders> = {
     timetable:     () => import('./locales/sr-Cyrl/timetable.json'),
     productTour:   () => import('./locales/sr-Cyrl/productTour.json'),
     agenda:        () => import('./locales/sr-Cyrl/agenda.json'),
+    coursePreview: () => import('./locales/sr-Cyrl/coursePreview.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -128,6 +131,7 @@ const loaders: Record<Lang, NsLoaders> = {
     timetable:     () => import('./locales/en/timetable.json'),
     productTour:   () => import('./locales/en/productTour.json'),
     agenda:        () => import('./locales/en/agenda.json'),
+    coursePreview: () => import('./locales/en/coursePreview.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -159,6 +163,7 @@ const loaders: Record<Lang, NsLoaders> = {
   timetable:     () => import('./locales/hu/timetable.json'),
     productTour:   () => import('./locales/hu/productTour.json'),
     agenda:        () => import('./locales/hu/agenda.json'),
+    coursePreview: () => import('./locales/hu/coursePreview.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -190,6 +195,7 @@ fr: {
   timetable:     () => import('./locales/fr/timetable.json'),
     productTour:   () => import('./locales/fr/productTour.json'),
     agenda:        () => import('./locales/fr/agenda.json'),
+    coursePreview: () => import('./locales/fr/coursePreview.json'),
 },
 }
 
@@ -236,7 +242,8 @@ const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
   'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'slides', 'mail',
-  'storageAdmin', 'transcript', 'agenda',
+  'storageAdmin', 'integration', 'transcript', 'flashcards', 'resourceBooking',
+  'timetable', 'productTour', 'agenda', 'coursePreview',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

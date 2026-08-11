@@ -234,19 +234,39 @@ test("knowledgeQuizSyncGrades: ownership is enforced via getResults before synci
 test("knowledgeQuizQuestionStats: a schema-valid stats payload is returned as 200", async () => {
   const sampleStats = {
     quizId: 1,
-    totalAttempts: 5,
+    totalAttempts: 20,
+    minimumResponses: 20,
     questions: [
       {
         questionId: 1,
         questionText: "Q1",
-        totalAnswers: 5,
-        correctCount: 3,
-        incorrectCount: 2,
+        totalAnswers: 20,
+        correctCount: 12,
+        incorrectCount: 8,
         correctPercentage: 60,
         difficulty: "medium" as const,
         discrimination: 0.4,
         discriminationLabel: "fair" as const,
         suspectFlag: false,
+        quality: {
+          status: "healthy" as const,
+          confidence: "limited" as const,
+          responseCount: 20,
+          minimumResponses: 20,
+          sufficientData: true,
+          reviewCandidate: false,
+          signals: [],
+        },
+        options: [
+          {
+            optionId: 1,
+            optionText: "A",
+            isCorrect: true,
+            selectionCount: 12,
+            selectionPercentage: 60,
+            status: "correct_option" as const,
+          },
+        ],
       },
     ],
   };

@@ -1,5 +1,5 @@
 export const SITE_NAME = "Tapiz LMS";
 export const DEFAULT_DESCRIPTION =
-  "Tapiz LMS - sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi.";
+  "Tapiz LMS objedinjuje nastavu, prisustvo, ocene, rasporede, materijale, kvizove i komunikaciju za obrazovne ustanove.";
 export const DEFAULT_OG_IMAGE = "/og-image.png";
-export const BASE_URL = import.meta.env.VITE_APP_URL ?? "https://tapizlabs.com";
+export const BASE_URL = import.meta.env.VITE_APP_URL ?? "https://tapiz.site";

@@ -1,4 +1,10 @@
 {
+  "v2_110826_course_insights": "Course insights highlight activity drop-off, difficult assessments and deadline pressure from real course data",
+  "v2_110826_question_quality": "Question-quality analytics identify difficulty, weak distractors and questions that do not clearly separate knowledge from guessing",
+  "v2_110826_student_preview": "Preview a course as a student, group or study program on a chosen date without changing real data",
+  "v2_110826_resource_booking_workspace": "Resource booking now has faster search, balanced filters and a clearer workspace for large room and equipment inventories",
+  "v2_110826_loading_and_public_pages": "Faster themed loading and restored polished layouts across public status, legal, changelog and news pages",
+  "v2_110826_settings_navigation": "Settings tabs now switch content in place without refreshing the whole page",
   "v2_090826_scoresheet_workspace": "The scoresheet now has a focused full-screen workspace with faster spreadsheet navigation and exports",
   "v2_090826_service_status": "A new service-status dashboard shows API and integration availability in one place",
   "v2_090826_shared_presentations": "Presentations stored in a colleague's folder are now visible and editable to every assistant on the subject",

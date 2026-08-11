@@ -9,10 +9,13 @@ import { armBootTelemetry, reportBootFailure } from "./lib/bootstrapTelemetry";
 armBootTelemetry();
 
 async function bootstrap(): Promise<void> {
-  await import("./lib/tapizSdk");
-  await import("./lib/env");
-  await import("@tapizlabs/ui/fonts");
-  await import("./index.css");
+  // Start independent boot resources together. In particular, CSS should not
+  // wait behind SDK initialization before the browser can parse it.
+  await Promise.all([
+    import("./lib/tapizSdk"),
+    import("./lib/env"),
+    import("./index.css"),
+  ]);
 
   const [
     { StrictMode },
@@ -49,6 +52,22 @@ async function bootstrap(): Promise<void> {
       </AppProviders>
     </StrictMode>,
   );
+
+  // React now owns the loading state (including lazy route chunks). Wait for
+  // its first committed DOM node before removing the zero-JS splash.
+  const root = document.getElementById("root")!;
+  const removeStaticSplash = () =>
+    requestAnimationFrame(() => document.getElementById("boot-splash")?.remove());
+  if (root.childElementCount > 0) {
+    removeStaticSplash();
+  } else {
+    const observer = new MutationObserver(() => {
+      if (root.childElementCount === 0) return;
+      observer.disconnect();
+      removeStaticSplash();
+    });
+    observer.observe(root, { childList: true });
+  }
 }
 
 void bootstrap().catch(async (error: unknown) => {

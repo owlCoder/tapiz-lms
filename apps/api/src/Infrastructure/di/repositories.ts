@@ -101,8 +101,11 @@ import { WebhookRepository } from "../repositories/webhook/WebhookRepository";
 import type { IWebhookRepository } from "../../Domain/repositories/webhook/IWebhookRepository";
 import { SisSyncRepository } from "../repositories/sisSync/SisSyncRepository";
 import type { ISisSyncRepository } from "../../Domain/repositories/sisSync/ISisSyncRepository";
+import { buildCoursePreviewRepositories, type CoursePreviewRepositories } from "./repositories/buildCoursePreviewRepositories";
+import type { ICourseHealthRepository } from "../../Domain/repositories/courseHealth/ICourseHealthRepository";
+import { buildCourseHealthRepositories } from "./repositories/buildCourseHealthRepositories";
 
-export interface AppRepositories extends PlanningRepositories, InfraRepositories {
+export interface AppRepositories extends PlanningRepositories, InfraRepositories, CoursePreviewRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
   assistantRepo:          AssistantRepository;
   notificationRepo:       NotificationBaseRepository;
@@ -184,6 +187,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   resourceBookingRepo:    IResourceBookingRepository;
   timetableRepo:          ITimetableRepository;
   agendaRepo:             IAgendaRepository;
+  courseHealthRepo:       ICourseHealthRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -201,6 +205,8 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildDocumentRepositories(repoDb),
     ...buildDeckRepositories(repoDb),
     ...buildPlanningRepositories(repoDb),
+    ...buildCoursePreviewRepositories(repoDb),
+    ...buildCourseHealthRepositories(logger),
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
     apiContractRepo: new ApiContractRepository(repoDb("ApiContractRepository")),

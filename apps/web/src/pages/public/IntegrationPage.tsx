@@ -2,6 +2,7 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useNamespace } from "../../i18n/useNamespace";
 import { BackToTop, Footer, Navbar } from "../../features/landing";
 import { IntegrationHero, IntegrationSectionsSwitcher, IntegrationTabsNav, useIntegrationTabs } from "../../features/integration";
+import "../../features/landing/styles/effects.css";
 
 export default function IntegrationPage() {
   const { t } = useNamespace("integration");

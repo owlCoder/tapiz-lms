@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "../../shared/components/ui/LanguageSwitcher";
 import { SystemStatusSummary, useSystemStatusQuery } from "../../features/status";
 import { Brand } from "../../features/landing/components/primitives/Brand";
 import { Eyebrow } from "../../features/landing/components/primitives/Eyebrow";
+import "../../features/landing/styles/effects.css";
 
 export default function StatusPage() {
   const { t } = useNamespace("misc");

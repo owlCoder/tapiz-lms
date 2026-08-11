@@ -1,0 +1,12 @@
+{
+  "page": { "title": "Studentski prikaz", "subtitle": "Proverite tačno šta student vidi, za koga važe rokovi i kako će predmet izgledati određenog datuma.", "safeMode": "Bezbedna simulacija · bez izmena", "subject": "Predmet za simulaciju" },
+  "controls": { "title": "Izaberite perspektivu", "description": "Prikažite predmet kao konkretan student, grupa ili ceo smer. Simulacija je samo za čitanje.", "targetType": "Prikaži kao", "student": "Student", "group": "Grupa", "direction": "Smer", "asOf": "Datum i vreme", "availableCount": "{{count}} dostupno", "studentSearch": "Pretražite ime ili broj indeksa", "automaticDirection": "Smer predmeta se bira automatski: {{direction}}" },
+  "target": { "student": "Student", "group": "Grupa", "direction": "Smer", "groupLabel": "Grupa {{group}}" },
+  "status": { "visible": "Vidljivo", "locked": "Zaključano", "scheduled": "Zakazano", "expired": "Isteklo", "hidden": "Sakriveno", "mixed": "Različito" },
+  "kind": { "material": "Materijal", "quiz": "Kviz", "activity": "Aktivnost", "syllabus": "Plan rada" },
+  "reason": { "published": "Objavljeno i dostupno.", "draft": "Nije objavljeno studentima.", "opens_later": "Biće dostupno kasnije.", "window_active": "Trenutno je dostupno.", "window_closed": "Period dostupnosti je završen.", "upload_not_open": "Sadržaj je vidljiv, ali predaja još nije otvorena.", "upload_closed": "Sadržaj je vidljiv, ali je predaja zatvorena.", "always_visible": "Ova stavka plana rada je vidljiva studentima.", "varies_by_student": "Dostupnost se razlikuje među izabranih {{count}} studenata." },
+  "results": { "title": "Mapa dostupnosti sadržaja", "description": "Filtrirajte stavke i odmah uočite šta je vidljivo, zaključano ili zakazano.", "context": "Prikaz za: {{target}} · {{count}} student(a)", "readOnly": "Samo pregled", "from": "od {{date}}", "until": "do {{date}}", "linkedMaterials": "Povezani materijali: {{visible}} vidljivo, {{hidden}} nije vidljivo" },
+  "filter": { "all": "Sve" },
+  "empty": { "noSubjects": "Nema aktivnih predmeta za pregled.", "noStudents": "Na ovom predmetu nema upisanih studenata.", "noContent": "Na ovom predmetu još nema sadržaja za prikaz.", "noFilteredContent": "Nema sadržaja koji odgovara izabranom filteru." },
+  "error": "Pregled trenutno nije moguće učitati. Pokušajte ponovo."
+}

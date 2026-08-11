@@ -5,6 +5,9 @@ import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
 import { AppErrorFallback } from "./app/AppErrorFallback";
 import { MaintenanceScheduleBanner } from "./shared/components/layout/MaintenanceScheduleBanner";
 import { ErrorBoundary, setConfirmDialogDefaults } from "@tapizlabs/ui";
+import { BootLoadingScreen } from "./app/BootLoadingScreen";
+import { RouteSeoPolicy } from "./shared/components/seo/RouteSeoPolicy";
+import { PageLoadingScope } from "./shared/components/ui/skeleton/PageLoadingScope";
 
 export default function App() {
   // Keep ConfirmDialog's fallback labels in sync with the active language.
@@ -15,12 +18,15 @@ export default function App() {
   });
   return (
     <ErrorBoundary fallback={<AppErrorFallback />}>
-      <Suspense fallback={null}>
+      <RouteSeoPolicy />
+      <Suspense fallback={<BootLoadingScreen />}>
         <DevEnvironmentBadge />
         <OfflineGate>
           <MaintenanceScheduleBanner />
           <MaintenanceGate>
-            <AppRoutes />
+            <PageLoadingScope>
+              <AppRoutes />
+            </PageLoadingScope>
           </MaintenanceGate>
         </OfflineGate>
       </Suspense>

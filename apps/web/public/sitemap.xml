@@ -1,23 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tapizlabs.com/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://tapiz.site/</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tapizlabs.com/login</loc>
-    <changefreq>yearly</changefreq>
+    <loc>https://tapiz.site/integration</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tapizlabs.com/register</loc>
-    <changefreq>yearly</changefreq>
+    <loc>https://tapiz.site/product-tour</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tapiz.site/news</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tapizlabs.com/changelog</loc>
+    <loc>https://tapiz.site/changelog</loc>
+    <lastmod>2026-08-11</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tapiz.site/status</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tapiz.site/privacy-policy</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tapiz.site/terms-of-service</loc>
+    <lastmod>2026-08-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

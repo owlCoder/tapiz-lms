@@ -1,4 +1,10 @@
 {
+  "v2_110826_course_insights": "Les indicateurs de cours signalent les abandons d'activité, les évaluations difficiles et la pression des échéances à partir des données réelles",
+  "v2_110826_question_quality": "L'analyse de la qualité des questions détecte la difficulté, les distracteurs faibles et les questions qui distinguent mal les connaissances du hasard",
+  "v2_110826_student_preview": "Prévisualisez un cours comme un étudiant, un groupe ou une filière à une date choisie sans modifier les données réelles",
+  "v2_110826_resource_booking_workspace": "La réservation de ressources offre une recherche plus rapide, des filtres équilibrés et un espace plus clair pour de grands inventaires",
+  "v2_110826_loading_and_public_pages": "Chargement thématique plus rapide et mise en page restaurée sur les pages publiques d'état, juridiques, d'actualités et de changements",
+  "v2_110826_settings_navigation": "Les onglets des paramètres changent désormais le contenu sans actualiser toute la page",
   "v2_090826_scoresheet_workspace": "Le barème dispose désormais d'un espace plein écran ciblé, avec une navigation et des exports plus rapides",
   "v2_090826_service_status": "Un nouveau tableau d'état regroupe la disponibilité de l'API et des intégrations",
   "v2_090826_shared_presentations": "Les présentations enregistrées dans le dossier d'un collègue sont désormais visibles et modifiables par tous les assistants du cours",

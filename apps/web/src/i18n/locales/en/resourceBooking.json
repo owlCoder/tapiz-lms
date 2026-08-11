@@ -136,7 +136,9 @@
     "statusConfirmed": "Confirmed",
     "guestBadge": "Guest",
     "unknownRequester": "Unknown",
-    "assistantInfo": "This is a read-only schedule. Click an empty slot to request a booking."
+    "assistantInfo": "This is a read-only schedule. Click an empty slot to request a booking.",
+    "selectResourceTitle": "Choose a resource",
+    "past": "Past"
   },
   "request": {
     "title": "Request booking",
@@ -174,5 +176,24 @@
     "equipmentSaved": "Equipment saved.",
     "equipmentDeleted": "Equipment deleted.",
     "deleteError": "Delete failed. Please try again."
+  },
+  "picker": {
+    "searchLabel": "Find a resource",
+    "resourceKindLabel": "Resource category",
+    "roomTypeLabel": "Room type",
+    "capacityLabel": "Minimum capacity",
+    "searchPlaceholder": "Search by code, name, building, or description",
+    "all": "All",
+    "allRoomTypes": "All room types",
+    "results": "Showing {{shown}} of {{total}} results",
+    "clear": "Clear filters",
+    "noResultsTitle": "No matching resources",
+    "noResultsDescription": "Try a different room code, building, or resource type.",
+    "showMore": "Show {{count}} more",
+    "anyCapacity": "Any capacity",
+    "minimumCapacity": "{{count}}+ seats",
+    "catalogTitle": "Bookable inventory",
+    "catalogSubtitle": "Select a room or a piece of equipment",
+    "selectedLabel": "Selected resource"
   }
 }

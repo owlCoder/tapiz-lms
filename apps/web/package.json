@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "2.090826-w",
+  "version": "2.110826-w",
   "type": "module",
   "scripts": {
     "dev": "vite",

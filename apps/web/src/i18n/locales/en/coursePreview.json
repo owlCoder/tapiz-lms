@@ -1,0 +1,12 @@
+{
+  "page": { "title": "Student view", "subtitle": "Check exactly what a student sees, which deadlines apply, and how the subject will look on a chosen date.", "safeMode": "Safe simulation · no changes", "subject": "Subject to simulate" },
+  "controls": { "title": "Choose a perspective", "description": "View the subject as a specific student, group or study programme. The simulation is read-only.", "targetType": "Preview as", "student": "Student", "group": "Group", "direction": "Study direction", "asOf": "Date and time", "availableCount": "{{count}} available", "studentSearch": "Search by name or index number", "automaticDirection": "The course programme is selected automatically: {{direction}}" },
+  "target": { "student": "Student", "group": "Group", "direction": "Study direction", "groupLabel": "Group {{group}}" },
+  "status": { "visible": "Visible", "locked": "Locked", "scheduled": "Scheduled", "expired": "Expired", "hidden": "Hidden", "mixed": "Varies" },
+  "kind": { "material": "Material", "quiz": "Quiz", "activity": "Activity", "syllabus": "Syllabus" },
+  "reason": { "published": "Published and available.", "draft": "Not published to students.", "opens_later": "Will become available later.", "window_active": "Currently available.", "window_closed": "The availability window has ended.", "upload_not_open": "The content is visible, but submissions are not open yet.", "upload_closed": "The content is visible, but submissions are closed.", "always_visible": "This syllabus item is visible to students.", "varies_by_student": "Availability differs among the {{count}} selected students." },
+  "results": { "title": "Content availability map", "description": "Filter items and quickly spot what is visible, locked or scheduled.", "context": "Previewing: {{target}} · {{count}} student(s)", "readOnly": "Read only", "from": "from {{date}}", "until": "until {{date}}", "linkedMaterials": "Linked materials: {{visible}} visible, {{hidden}} not visible" },
+  "filter": { "all": "All" },
+  "empty": { "noSubjects": "There are no active courses to preview.", "noStudents": "There are no enrolled students in this course.", "noContent": "This course does not have any content to preview yet.", "noFilteredContent": "No content matches the selected filter." },
+  "error": "The preview could not be loaded. Please try again."
+}

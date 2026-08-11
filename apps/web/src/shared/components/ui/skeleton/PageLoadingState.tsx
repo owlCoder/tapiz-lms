@@ -1,5 +1,7 @@
+import { useContext, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { EcosystemLogoMark } from "../EcosystemLogoMark";
+import { PageLoadingScopeContext } from "./PageLoadingScopeContext";
 import "./PageLoadingState.css";
 
 interface Props {
@@ -20,6 +22,28 @@ interface Props {
 export function PageLoadingState({ size = "default", className }: Props) {
   const { t } = useTranslation("common");
   const message = t("common.preparingData");
+  const instanceId = useId();
+  const scope = useContext(PageLoadingScopeContext);
+  const isBrandedLoader = scope?.claimBrandedLoader(instanceId) ?? true;
+
+  if (!isBrandedLoader) {
+    return (
+      <div
+        className={`tapiz-section-loader tapiz-section-loader--${size}${className ? ` ${className}` : ""}`}
+        role="status"
+        aria-live="polite"
+        aria-label={message}
+      >
+        <span className="tapiz-section-loader__line tapiz-section-loader__line--wide" />
+        <span className="tapiz-section-loader__line" />
+        <span className="tapiz-section-loader__tiles">
+          <span />
+          <span />
+          <span />
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -52,11 +76,6 @@ export function PageLoadingState({ size = "default", className }: Props) {
 
       <div className="tapiz-loader__copy" aria-hidden="true">
         <span>{message}</span>
-        <span className="tapiz-loader__dots">
-          <i />
-          <i />
-          <i />
-        </span>
       </div>
       <span className="tapiz-loader__progress" aria-hidden="true">
         <span />

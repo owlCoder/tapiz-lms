@@ -136,7 +136,9 @@
     "statusConfirmed": "Potvrđeno",
     "guestBadge": "Gost",
     "unknownRequester": "Nepoznato",
-    "assistantInfo": "Ovo je raspored samo za pregled. Kliknite na slobodan termin da zatražite rezervaciju."
+    "assistantInfo": "Ovo je raspored samo za pregled. Kliknite na slobodan termin da zatražite rezervaciju.",
+    "selectResourceTitle": "Izaberite resurs",
+    "past": "Prošlo"
   },
   "request": {
     "title": "Zahtev za rezervaciju",
@@ -174,5 +176,24 @@
     "equipmentSaved": "Oprema je sačuvana.",
     "equipmentDeleted": "Oprema je obrisana.",
     "deleteError": "Brisanje nije uspelo. Pokušajte ponovo."
+  },
+  "picker": {
+    "searchLabel": "Pronađite resurs",
+    "resourceKindLabel": "Vrsta resursa",
+    "roomTypeLabel": "Tip prostorije",
+    "capacityLabel": "Minimalni kapacitet",
+    "searchPlaceholder": "Pretražite po oznaci, nazivu, zgradi ili opisu",
+    "all": "Sve",
+    "allRoomTypes": "Svi tipovi prostorija",
+    "results": "Prikazano {{shown}} od {{total}} rezultata",
+    "clear": "Obriši filtere",
+    "noResultsTitle": "Nema odgovarajućih resursa",
+    "noResultsDescription": "Pokušajte drugu oznaku prostorije, zgradu ili tip resursa.",
+    "showMore": "Prikaži još {{count}}",
+    "anyCapacity": "Bilo koji kapacitet",
+    "minimumCapacity": "{{count}}+ mesta",
+    "catalogTitle": "Resursi za rezervaciju",
+    "catalogSubtitle": "Izaberite prostoriju ili opremu",
+    "selectedLabel": "Izabrani resurs"
   }
 }

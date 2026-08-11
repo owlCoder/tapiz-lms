@@ -1,4 +1,10 @@
 {
+  "v2_110826_course_insights": "Uvid u tok predmeta izdvaja odustajanje od aktivnosti, zahtevne provere i pritisak rokova iz stvarnih podataka",
+  "v2_110826_question_quality": "Analitika kvaliteta pitanja prepoznaje težinu, slabe distraktore i pitanja koja ne razlikuju jasno znanje od pogađanja",
+  "v2_110826_student_preview": "Pregledajte predmet kao student, grupa ili smer za izabrani datum, bez menjanja stvarnih podataka",
+  "v2_110826_resource_booking_workspace": "Rezervacija resursa sada ima bržu pretragu, uravnotežene filtere i pregledniji radni prostor za veliki broj prostorija i opreme",
+  "v2_110826_loading_and_public_pages": "Brže učitavanje usklađeno sa temom i vraćen doteran izgled javnih statusnih, pravnih, changelog i stranica vesti",
+  "v2_110826_settings_navigation": "Tabovi u podešavanjima sada menjaju samo sadržaj, bez osvežavanja cele stranice",
   "v2_090826_scoresheet_workspace": "Bodovna lista sada ima fokusiran prikaz preko celog ekrana, sa bržom navigacijom kroz tabele i izvozom",
   "v2_090826_service_status": "Novi pregled statusa servisa prikazuje dostupnost API-ja i integracija na jednom mestu",
   "v2_090826_shared_presentations": "Prezentacije u folderu kolege sada su vidljive i dostupne za izmenu svim asistentima na predmetu",

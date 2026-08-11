@@ -8,6 +8,7 @@ import { Brand } from "../../features/landing/components/primitives/Brand";
 import { Eyebrow } from "../../features/landing/components/primitives/Eyebrow";
 import { HandDrawnMark } from "../../features/landing/components/primitives/HandDrawnMark";
 import { ThematicBgGlyphs } from "../../features/landing/components/primitives/ThematicGlyphs";
+import "../../features/landing/styles/effects.css";
 
 export type LegalSection = { title: string; text: string };
 

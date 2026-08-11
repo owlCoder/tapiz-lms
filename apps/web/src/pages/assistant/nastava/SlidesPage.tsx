@@ -7,6 +7,7 @@ import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { SlidesWorkspace } from "../../../features/slides";
+import "../../../features/slides/styles/slides.css";
 
 export default function SlidesPage() {
   const { t } = useTranslation("slides");

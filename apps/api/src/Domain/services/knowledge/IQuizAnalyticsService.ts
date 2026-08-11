@@ -2,6 +2,22 @@ import type { Result } from "../../../shared/result";
 import type { QuizResultsSummaryDto } from "../../dto/knowledge/QuizDto";
 
 export type DiscriminationLabel = "good" | "fair" | "poor";
+export type AnalysisConfidence = "insufficient" | "limited" | "moderate" | "high";
+export type QuestionQualitySignal =
+  | "too_easy"
+  | "too_hard"
+  | "non_functioning_distractor"
+  | "low_discrimination"
+  | "negative_discrimination";
+
+export interface QuestionOptionStatEntry {
+  optionId: number;
+  optionText: string;
+  isCorrect: boolean;
+  selectionCount: number;
+  selectionPercentage: number;
+  status: "correct_option" | "functioning" | "non_functioning" | "insufficient_data";
+}
 
 export interface QuestionStatEntry {
   questionId: number;
@@ -13,23 +29,33 @@ export interface QuestionStatEntry {
   difficulty: "easy" | "medium" | "hard";
   /**
    * Upper-lower group discrimination index (−1..1): how much better the top-scoring
-   * students did on this question vs the bottom-scoring ones. null when there are too
-   * few graded attempts to split into groups. <= ~0.1 flags ambiguous/miskeyed questions.
+   * students did on this question vs the bottom-scoring ones. null until that question
+   * has at least the declared minimum number of responses. A low value is statistical
+   * evidence for review, not a semantic diagnosis of the wording.
    */
   discrimination: number | null;
   discriminationLabel: DiscriminationLabel | null;
   /**
-   * true when the question is likely flawed:
-   * - correctPercentage > 95 (trivially easy / bad question)
-   * - discrimination < 0 (negative discrimination — wrong students get it right)
-   * - correctPercentage < 5 AND discrimination < 0.1 (too hard and no discrimination power)
+   * Backward-compatible alias of `quality.reviewCandidate`. False below the sample threshold.
    */
   suspectFlag: boolean;
+  /** Deterministic, sample-aware classification. It never claims semantic wording analysis. */
+  quality: {
+    status: "insufficient_data" | "healthy" | "review";
+    confidence: AnalysisConfidence;
+    responseCount: number;
+    minimumResponses: number;
+    sufficientData: boolean;
+    reviewCandidate: boolean;
+    signals: QuestionQualitySignal[];
+  };
+  options: QuestionOptionStatEntry[];
 }
 
 export interface QuestionStatsDto {
   quizId: number;
   totalAttempts: number;
+  minimumResponses: number;
   questions: QuestionStatEntry[];
 }
 

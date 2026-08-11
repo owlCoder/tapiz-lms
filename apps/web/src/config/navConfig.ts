@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation, Eye } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
@@ -161,6 +161,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.knowledge"), to: assistantRoutes.assessments, icon: Icons.checkSquare, requiredFeature: "quizzes" },
           { label: t("nav.gradingQueue"), to: assistantRoutes.assessmentGrading, icon: createElement(ClipboardCheck, { size: 16 }), requiredFeature: "quizzes" },
           { label: t("nav.syllabus"),  to: assistantRoutes.syllabus, icon: Icons.book },
+          { label: t("nav.coursePreview"), to: assistantRoutes.coursePreview, icon: createElement(Eye, { size: 16 }) },
         ],
       },
     },
@@ -203,6 +204,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.scoresheets"), to: assistantRoutes.scoresheets, icon: Icons.table },
           { label: t("nav.analytics"),   to: assistantRoutes.analytics, icon: Icons.barChart, requiredFeature: "analytics" },
+          { label: t("nav.courseHealth"), to: assistantRoutes.courseHealth, icon: Icons.activity, requiredFeature: "analytics" },
           { label: t("nav.reports"),    to: assistantRoutes.analyticsReports, icon: Icons.report, requiredFeature: "analytics" },
           { label: t("nav.comparison"), to: assistantRoutes.analyticsComparison, icon: Icons.compare, requiredFeature: "analytics" },
         ],

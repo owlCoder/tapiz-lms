@@ -7,10 +7,13 @@ export function buildSeoMetadata({
   ogImage = DEFAULT_OG_IMAGE,
   canonical,
 }: SEOHeadProps): SEOMetadata {
+  const absoluteUrl = (value: string) =>
+    /^https?:\/\//i.test(value) ? value : `${BASE_URL}${value.startsWith("/") ? value : `/${value}`}`;
+
   return {
     fullTitle: title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Tapiz Labs`,
     description,
-    ogImageUrl: `${BASE_URL}${ogImage}`,
-    canonicalUrl: canonical ? `${BASE_URL}${canonical}` : undefined,
+    ogImageUrl: absoluteUrl(ogImage),
+    canonicalUrl: canonical ? absoluteUrl(canonical) : undefined,
   };
 }

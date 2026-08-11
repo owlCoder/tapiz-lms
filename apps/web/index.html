@@ -1,32 +1,60 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Tapiz — Kompletna platforma za obrazovne timove</title>
-    <meta name="title" content="Tapiz — Kompletna platforma za obrazovne timove" />
-    <meta name="description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
+    <title>Tapiz LMS — platforma za savremenu nastavu</title>
+    <meta data-static-seo name="description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, rasporede, materijale, kvizove i komunikaciju za obrazovne ustanove." />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Theme must be resolved before the inline splash styles and body are
+      // parsed. React's ThemeProvider intentionally starts later, after the
+      // application bundles have loaded, which is too late for first paint.
+      (function () {
+        var root = document.documentElement;
+        var dark = false;
+        try {
+          var mode = localStorage.getItem("ev-theme");
+          dark = mode === "dark" || (
+            mode === "auto" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        } catch (_) {
+          dark = false;
+        }
+
+        root.classList.toggle("dark", dark);
+        root.style.colorScheme = dark ? "dark" : "light";
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute("content", dark ? "#171321" : "#ffffff");
+      })();
+    </script>
+    <meta data-static-seo name="robots" content="index, follow, max-image-preview:large" />
+    <link data-static-seo rel="canonical" href="https://tapiz.site/" />
 
     <meta name="google-site-verification" content="UIMI2OJNr9VMbco_pVhgWHzdpjt4_4SvpVR4iRKSP5s" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tapiz.site/" />
-    <meta property="og:title" content="Tapiz — Kompletna platforma za obrazovne timove" />
-    <meta property="og:description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
-    <meta property="og:image" content="/og-image.png" />
-    <meta property="og:locale" content="sr_RS" />
-    <meta property="og:site_name" content="Tapiz" />
+    <meta data-static-seo property="og:type" content="website" />
+    <meta data-static-seo property="og:url" content="https://tapiz.site/" />
+    <meta data-static-seo property="og:title" content="Tapiz LMS — platforma za savremenu nastavu" />
+    <meta data-static-seo property="og:description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, rasporede, materijale, kvizove i komunikaciju za obrazovne ustanove." />
+    <meta data-static-seo property="og:image" content="https://tapiz.site/og-image.png" />
+    <meta data-static-seo property="og:image:width" content="1200" />
+    <meta data-static-seo property="og:image:height" content="630" />
+    <meta data-static-seo property="og:image:alt" content="Tapiz LMS platforma za obrazovne ustanove" />
+    <meta data-static-seo property="og:locale" content="sr_RS" />
+    <meta data-static-seo property="og:site_name" content="Tapiz" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tapiz — Kompletna platforma za obrazovne timove" />
-    <meta name="twitter:description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:title" content="Tapiz LMS — platforma za savremenu nastavu" />
+    <meta data-static-seo name="twitter:description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, rasporede, materijale, kvizove i komunikaciju za obrazovne ustanove." />
+    <meta data-static-seo name="twitter:image" content="https://tapiz.site/og-image.png" />
+    <meta data-static-seo name="twitter:image:alt" content="Tapiz LMS platforma za obrazovne ustanove" />
 
     <style>
       html {
@@ -70,8 +98,8 @@
       /* Public status uses the same Ocean canvas as the landing page. Keep
          this inline so a hard refresh never exposes the generic Ink/Amber
          app canvas before the React bundle and status CSS arrive. */
-      html[data-public-page="status"] { background: #f5f7fa; }
-      html.dark[data-public-page="status"] { background: #0d111c; }
+      html[data-public-page="ocean"] { background: #f5f7fa; }
+      html.dark[data-public-page="ocean"] { background: #0d111c; }
 
       body,
       #root {
@@ -81,27 +109,223 @@
         color: inherit;
       }
 
-      #root:empty::before {
-        content: "";
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .boot-splash {
         position: fixed;
         inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
         background: inherit;
+        color: inherit;
+      }
+
+      .boot-splash::before {
+        position: absolute;
+        inset: -18%;
+        background:
+          radial-gradient(circle at 24% 26%, color-mix(in srgb, currentColor 5%, transparent), transparent 26%),
+          radial-gradient(circle at 78% 72%, color-mix(in srgb, currentColor 4%, transparent), transparent 24%);
+        content: "";
+        animation: boot-ambient-drift 16s ease-in-out infinite alternate;
+      }
+
+      .boot-splash::after {
+        position: absolute;
+        inset: -3rem;
+        background-image:
+          linear-gradient(color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px);
+        background-position: center;
+        background-size: 52px 52px;
+        content: "";
+        opacity: .42;
+        -webkit-mask-image: radial-gradient(circle at center, #000 0, transparent 68%);
+        mask-image: radial-gradient(circle at center, #000 0, transparent 68%);
+        animation: boot-grid-drift 18s linear infinite;
+      }
+
+      .boot-splash__ambient {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .boot-splash__ambient span {
+        position: absolute;
+        display: block;
+        border: 1px solid color-mix(in srgb, currentColor 7%, transparent);
+        border-radius: 50%;
+      }
+
+      .boot-splash__ambient span::after {
+        position: absolute;
+        inset: 12%;
+        border: 1px dashed color-mix(in srgb, currentColor 6%, transparent);
+        border-radius: inherit;
+        content: "";
+      }
+
+      .boot-splash__ambient--one {
+        top: -13rem;
+        left: -10rem;
+        width: 31rem;
+        height: 31rem;
+        animation: boot-ambient-orbit 22s linear infinite;
+      }
+
+      .boot-splash__ambient--two {
+        right: -12rem;
+        bottom: -15rem;
+        width: 36rem;
+        height: 36rem;
+        animation: boot-ambient-orbit 28s linear infinite reverse;
+      }
+
+      .boot-splash__ambient--three {
+        top: 18%;
+        right: 13%;
+        width: 7rem;
+        height: 7rem;
+        opacity: .65;
+        animation: boot-ambient-float 8s ease-in-out infinite;
+      }
+
+      .boot-splash__content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+        padding: 32px;
+        animation: boot-enter .55s cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      .boot-splash__orbit {
+        position: relative;
+        display: grid;
+        width: 94px;
+        height: 94px;
+        place-items: center;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 50%;
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        animation: boot-breathe 2.2s ease-in-out infinite;
+      }
+
+      .boot-splash__orbit::before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px dashed color-mix(in srgb, currentColor 28%, transparent);
+        border-radius: inherit;
+        animation: boot-spin 5s linear infinite;
+      }
+
+      .boot-splash__mark {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 62px;
+        height: 62px;
+        place-items: center;
+        filter: drop-shadow(0 10px 22px color-mix(in srgb, currentColor 12%, transparent));
+      }
+
+      .boot-splash__orb {
+        position: absolute;
+        z-index: 2;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 10%, transparent);
+      }
+
+      .boot-splash__orb--one { top: 9px; right: 16px; animation: boot-float 1.6s ease-in-out infinite; }
+      .boot-splash__orb--two { bottom: 12px; left: 11px; width: 5px; height: 5px; opacity: .55; animation: boot-float 1.6s .35s ease-in-out infinite; }
+      .boot-splash__copy { display: grid; justify-items: center; gap: 4px; }
+
+      .boot-splash__brand {
+        margin: 0;
+        color: currentColor;
+        font-size: 22px;
+        font-weight: 780;
+        letter-spacing: -.035em;
+      }
+
+      .boot-splash__brand span { color: currentColor; opacity: .68; }
+
+      .boot-splash__label {
+        margin: 0;
+        color: currentColor;
+        font-size: 12px;
+        font-weight: 560;
+        letter-spacing: .015em;
+        opacity: .56;
+      }
+
+      .boot-splash__bar {
+        position: relative;
+        width: 210px;
+        height: 5px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: color-mix(in srgb, currentColor 9%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 5%, transparent);
+      }
+
+      .boot-splash__bar > span {
+        position: relative;
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, color-mix(in srgb, currentColor 30%, transparent), currentColor 48%, color-mix(in srgb, currentColor 58%, transparent));
+        box-shadow: 0 0 10px color-mix(in srgb, currentColor 16%, transparent);
+        animation: boot-progress 2.15s cubic-bezier(.45, 0, .25, 1) infinite;
+      }
+
+      .boot-splash__bar > span::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent 12%, rgba(255,255,255,.72) 52%, transparent 88%);
+        animation: boot-shimmer 1.25s ease-in-out infinite;
+      }
+
+      @keyframes boot-progress {
+        0% { transform: translateX(-112%) scaleX(.72); opacity: .45; }
+        18% { opacity: 1; }
+        55% { transform: translateX(118%) scaleX(1); opacity: 1; }
+        82% { opacity: .9; }
+        100% { transform: translateX(352%) scaleX(.78); opacity: .35; }
+      }
+      @keyframes boot-shimmer { 0%, 100% { transform: translateX(-35%); opacity: .25; } 50% { transform: translateX(35%); opacity: .8; } }
+      @keyframes boot-enter { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-breathe { 50% { transform: scale(1.035); box-shadow: 0 0 0 12px color-mix(in srgb, currentColor 3%, transparent); } }
+      @keyframes boot-float { 50% { transform: translateY(-4px); } }
+      @keyframes boot-ambient-drift { 50% { transform: translate3d(2.5%, -1.5%, 0) scale(1.04); } }
+      @keyframes boot-grid-drift { to { transform: translate3d(52px, 52px, 0); } }
+      @keyframes boot-ambient-orbit { to { transform: rotate(360deg); } }
+      @keyframes boot-ambient-float { 50% { transform: translate3d(-1.2rem, 1.6rem, 0) scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-splash__content, .boot-splash__orbit, .boot-splash__orbit::before,
+        .boot-splash__orb, .boot-splash__bar > span, .boot-splash__bar > span::after,
+        .boot-splash::before, .boot-splash::after, .boot-splash__ambient span { animation: none; }
+        .boot-splash__bar > span { transform: translateX(64%); }
       }
     </style>
     <script>
       (function () {
         var root = document.documentElement;
-        try {
-          var theme = localStorage.getItem("ev-theme");
-          if (theme === "dark") {
-            root.classList.add("dark");
-          } else {
-            root.classList.remove("dark");
-          }
-        } catch (_) {
-          root.classList.remove("dark");
-        }
-
         // Apply the chosen skin synchronously, before React boots, so the app
         // never flashes the default brand for a frame and then swaps to the
         // user's skin (see useApplySkin — that runs post-hydration). Skins only
@@ -113,11 +337,7 @@
             p === "/" ||
             p === "/privacy-policy" ||
             p === "/terms-of-service" ||
-            p === "/status" ||
-            p === "/changelog" ||
-            p.indexOf("/news") === 0 ||
-            p.indexOf("/forms/") === 0 ||
-            p.indexOf("/public/") === 0;
+            p === "/status";
           // Fallback must match ThemeContext's skinSchema.catch("ocean") — if they
           // disagree, the first paint uses one skin and React then swaps to the
           // other, which is exactly the flash this script exists to prevent.
@@ -139,8 +359,8 @@
             root.removeAttribute("data-landing");
           }
 
-          if (p === "/status") {
-            root.setAttribute("data-public-page", "status");
+          if (p === "/status" || p === "/privacy-policy" || p === "/terms-of-service") {
+            root.setAttribute("data-public-page", "ocean");
           } else {
             root.removeAttribute("data-public-page");
           }
@@ -155,24 +375,26 @@
     <!-- Icons -->
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Fraunces (display serif, landing page only): the app's other font,
-         "Inter Variable", is self-hosted via @font-face in the
-         @tapizlabs/ui design-system package (see tapiz-design-system/src/fonts.css)
-         because it is used on every authenticated screen. Fraunces is used
-         ONLY on the public marketing landing (features/landing) for H1/H2 —
-         shipping and maintaining self-hosted woff2 files for a single-route
-         display font isn't worth it, so it's loaded from Google Fonts
-         instead, scoped to the variation axes actually used
-         (opsz 72, SOFT 0-100, wght 300-600). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
+    <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-label="Tapiz LMS se učitava">
+      <div class="boot-splash__ambient" aria-hidden="true">
+        <span class="boot-splash__ambient--one"></span>
+        <span class="boot-splash__ambient--two"></span>
+        <span class="boot-splash__ambient--three"></span>
+      </div>
+      <div class="boot-splash__content">
+        <div class="boot-splash__orbit" aria-hidden="true">
+          <span class="boot-splash__orb boot-splash__orb--one"></span>
+          <span class="boot-splash__orb boot-splash__orb--two"></span>
+          <span class="boot-splash__mark"><svg viewBox="0 0 48 48" width="54" height="54" xmlns="http://www.w3.org/2000/svg"><path d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="boot-splash__copy"><p class="boot-splash__brand">Tapiz <span>LMS</span></p><p class="boot-splash__label">Pripremamo vaš radni prostor</p></div>
+        <div class="boot-splash__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -94,8 +94,11 @@ import { WebhookService } from "../../Application/services/webhook/WebhookServic
 import type { IWebhookService } from "../../Domain/services/webhook/IWebhookService";
 import { SisSyncService } from "../../Application/services/sisSync/SisSyncService";
 import type { ISisSyncService } from "../../Domain/services/sisSync/ISisSyncService";
+import { buildCoursePreviewServices, type CoursePreviewServices } from "./services/buildCoursePreviewServices";
+import type { ICourseHealthService } from "../../Domain/services/courseHealth/ICourseHealthService";
+import { buildCourseHealthServices } from "./services/buildCourseHealthServices";
 
-export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices {
+export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices, CoursePreviewServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -162,6 +165,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   apiUsageService:         IApiUsageService;
   webhookService:          IWebhookService;
   sisSyncService:          ISisSyncService;
+  courseHealthService:     ICourseHealthService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -207,6 +211,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...infra,
     mailboxClient,
     ...buildPlanningServices(r),
+    ...buildCoursePreviewServices(r),
+    ...buildCourseHealthServices(r),
     ...buildApiKeyServices(r),
     ...buildResourceBookingServices(r, logger),
     ...buildTimetableServices(r, logger),

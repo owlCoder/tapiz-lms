@@ -127,6 +127,23 @@ export interface AttemptAnswerResultDto {
   explanation: string | null;
 }
 
+/** Repository projection used only for deterministic item-quality analytics. */
+export interface QuestionAnalyticsDataDto {
+  questionId: number;
+  questionText: string;
+  questionType: "single" | "multiple" | "truefalse";
+  options: {
+    optionId: number;
+    optionText: string;
+    isCorrect: boolean;
+  }[];
+  responses: {
+    attemptId: number;
+    selectedOptions: number[];
+    isCorrect: boolean;
+  }[];
+}
+
 export interface QuizResultsSummaryDto {
   quizId: number;
   title: string;

@@ -33,7 +33,10 @@ export function QuizQuestionStats({ quizId, compact = false }: QuizQuestionStats
 
   return (
     <div className="space-y-4">
-      <p className="text-xs text-txt-4">{t("quiz.qstats.basedOn", { count: data.totalAttempts })}</p>
+      <p className="text-xs text-txt-4">{t("quiz.qstats.basedOn", {
+        count: data.totalAttempts,
+        minimum: data.minimumResponses,
+      })}</p>
 
       {suspectCount > 0 && (
         <InfoBanner

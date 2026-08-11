@@ -5,6 +5,7 @@ import type {
   AttemptQuestionDto,
   StudentAttemptRowDto,
   AttemptAnswerResultDto,
+  QuestionAnalyticsDataDto,
   SubmitAnswerDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
@@ -27,6 +28,7 @@ interface IQuizAttemptLifecycleRepository {
 interface IQuizAttemptQueryRepository {
   findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>>;
   findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>>;
+  findQuestionAnalyticsData(attemptIds: number[]): Promise<Result<QuestionAnalyticsDataDto[]>>;
   findSubmissions(quizId: number): Promise<Result<StudentAttemptRowDto[]>>;
 }
 
@@ -80,6 +82,9 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   }
   findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>> {
     return this.query.findAttemptAnswersBatch(attemptIds);
+  }
+  findQuestionAnalyticsData(attemptIds: number[]): Promise<Result<QuestionAnalyticsDataDto[]>> {
+    return this.query.findQuestionAnalyticsData(attemptIds);
   }
   findSubmissions(quizId: number): Promise<Result<StudentAttemptRowDto[]>> {
     return this.query.findSubmissions(quizId);

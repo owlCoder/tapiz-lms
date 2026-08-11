@@ -136,7 +136,9 @@
     "statusConfirmed": "Confirmée",
     "guestBadge": "Invité",
     "unknownRequester": "Inconnu",
-    "assistantInfo": "Ce planning est en lecture seule. Cliquez sur un créneau libre pour demander une réservation."
+    "assistantInfo": "Ce planning est en lecture seule. Cliquez sur un créneau libre pour demander une réservation.",
+    "selectResourceTitle": "Choisissez une ressource",
+    "past": "Passé"
   },
   "request": {
     "title": "Demande de réservation",
@@ -174,5 +176,24 @@
     "equipmentSaved": "Équipement enregistré.",
     "equipmentDeleted": "Équipement supprimé.",
     "deleteError": "La suppression a échoué. Veuillez réessayer."
+  },
+  "picker": {
+    "searchLabel": "Rechercher une ressource",
+    "resourceKindLabel": "Catégorie de ressource",
+    "roomTypeLabel": "Type de salle",
+    "capacityLabel": "Capacité minimale",
+    "searchPlaceholder": "Rechercher par code, nom, bâtiment ou description",
+    "all": "Tout",
+    "allRoomTypes": "Tous les types de salles",
+    "results": "{{shown}} résultats affichés sur {{total}}",
+    "clear": "Effacer les filtres",
+    "noResultsTitle": "Aucune ressource correspondante",
+    "noResultsDescription": "Essayez un autre code de salle, bâtiment ou type de ressource.",
+    "showMore": "Afficher {{count}} de plus",
+    "anyCapacity": "Toute capacité",
+    "minimumCapacity": "{{count}}+ places",
+    "catalogTitle": "Ressources réservables",
+    "catalogSubtitle": "Sélectionnez une salle ou un équipement",
+    "selectedLabel": "Ressource sélectionnée"
   }
 }

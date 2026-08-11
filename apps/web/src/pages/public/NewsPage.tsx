@@ -11,6 +11,7 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { matchesQuery } from "../../utils/search";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
+import "../../features/landing/styles/effects.css";
 
 export default function NewsPage() {
   const { t, i18n } = useNamespace("misc");
@@ -71,6 +72,9 @@ export default function NewsPage() {
     );
   }, [cards, query, typeLabel]);
   const isSingle = !isDetail && filteredCards.length === 1;
+  const selectedImage = selectedPost ? extractFirstImage(selectedPost.contentMarkdown) : undefined;
+  const seoImage = selectedImage && /^(https?:\/\/|\/)/i.test(selectedImage) ? selectedImage : undefined;
+  const absoluteSeoImage = seoImage?.startsWith("/") ? `https://tapiz.site${seoImage}` : seoImage;
 
   const formatPostDate = (value: string) =>
     new Date(value).toLocaleDateString(locale, {
@@ -81,7 +85,31 @@ export default function NewsPage() {
 
   return (
     <>
-      <SEOHead title={t("news.metaTitle")} description={t("news.metaDescription")} canonical={canonical} />
+      <SEOHead
+        title={selectedPost?.title ?? t("news.metaTitle")}
+        description={selectedPost?.summary ?? t("news.metaDescription")}
+        canonical={canonical}
+        type={selectedPost ? "article" : "website"}
+        ogImage={seoImage}
+        imageAlt={selectedPost?.title}
+        publishedTime={selectedPost?.publishedAt ?? selectedPost?.createdAt}
+        modifiedTime={selectedPost?.updatedAt}
+        structuredData={selectedPost ? {
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          headline: selectedPost.title,
+          description: selectedPost.summary,
+          datePublished: selectedPost.publishedAt ?? selectedPost.createdAt,
+          dateModified: selectedPost.updatedAt,
+          mainEntityOfPage: `https://tapiz.site${canonical}`,
+          image: [absoluteSeoImage ?? "https://tapiz.site/og-image.png"],
+          publisher: {
+            "@type": "Organization",
+            name: "Tapiz Labs",
+            logo: { "@type": "ImageObject", url: "https://tapiz.site/icon.svg" },
+          },
+        } : undefined}
+      />
       <div className="min-h-screen bg-ink-100">
         <Navbar />
         <div className="mx-auto max-w-400 px-4 py-10 pt-24 md:px-6">
@@ -155,4 +183,3 @@ export default function NewsPage() {
     </>
   );
 }
-

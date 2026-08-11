@@ -273,11 +273,35 @@ export const questionStatEntrySchema = z.object({
   discrimination: z.number().nullable(),
   discriminationLabel: z.enum(["good", "fair", "poor"]).nullable(),
   suspectFlag: z.boolean(),
+  quality: z.object({
+    status: z.enum(["insufficient_data", "healthy", "review"]),
+    confidence: z.enum(["insufficient", "limited", "moderate", "high"]),
+    responseCount: z.int(),
+    minimumResponses: z.int(),
+    sufficientData: z.boolean(),
+    reviewCandidate: z.boolean(),
+    signals: z.array(z.enum([
+      "too_easy",
+      "too_hard",
+      "non_functioning_distractor",
+      "low_discrimination",
+      "negative_discrimination",
+    ])),
+  }),
+  options: z.array(z.object({
+    optionId: z.int(),
+    optionText: z.string(),
+    isCorrect: z.boolean(),
+    selectionCount: z.int(),
+    selectionPercentage: z.number(),
+    status: z.enum(["correct_option", "functioning", "non_functioning", "insufficient_data"]),
+  })),
 });
 
 export const questionStatsSchema = z.object({
   quizId: z.int(),
   totalAttempts: z.int(),
+  minimumResponses: z.int(),
   questions: z.array(questionStatEntrySchema),
 });
 

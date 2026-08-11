@@ -1,0 +1,12 @@
+{
+  "page": { "title": "Vue étudiant", "subtitle": "Vérifiez exactement ce qu’un étudiant voit, les échéances applicables et l’état du cours à une date choisie.", "safeMode": "Simulation sûre · aucune modification", "subject": "Cours à simuler" },
+  "controls": { "title": "Choisir une perspective", "description": "Affichez le cours comme un étudiant, un groupe ou une filière. La simulation est en lecture seule.", "targetType": "Prévisualiser comme", "student": "Étudiant", "group": "Groupe", "direction": "Filière", "asOf": "Date et heure", "availableCount": "{{count}} disponibles", "studentSearch": "Rechercher par nom ou numéro", "automaticDirection": "La filière du cours est sélectionnée automatiquement : {{direction}}" },
+  "target": { "student": "Étudiant", "group": "Groupe", "direction": "Filière", "groupLabel": "Groupe {{group}}" },
+  "status": { "visible": "Visible", "locked": "Verrouillé", "scheduled": "Programmé", "expired": "Expiré", "hidden": "Masqué", "mixed": "Variable" },
+  "kind": { "material": "Ressource", "quiz": "Quiz", "activity": "Activité", "syllabus": "Plan du cours" },
+  "reason": { "published": "Publié et disponible.", "draft": "Non publié pour les étudiants.", "opens_later": "Sera disponible plus tard.", "window_active": "Actuellement disponible.", "window_closed": "La période de disponibilité est terminée.", "upload_not_open": "Le contenu est visible, mais les remises ne sont pas encore ouvertes.", "upload_closed": "Le contenu est visible, mais les remises sont fermées.", "always_visible": "Cet élément du plan est visible pour les étudiants.", "varies_by_student": "La disponibilité varie parmi les {{count}} étudiants sélectionnés." },
+  "results": { "title": "Carte de disponibilité", "description": "Filtrez les éléments et repérez rapidement ce qui est visible, verrouillé ou programmé.", "context": "Prévisualisation : {{target}} · {{count}} étudiant(s)", "readOnly": "Lecture seule", "from": "du {{date}}", "until": "au {{date}}", "linkedMaterials": "Ressources liées : {{visible}} visibles, {{hidden}} non visibles" },
+  "filter": { "all": "Tout" },
+  "empty": { "noSubjects": "Aucun cours actif à prévisualiser.", "noStudents": "Aucun étudiant n’est inscrit à ce cours.", "noContent": "Ce cours ne contient encore aucun contenu à prévisualiser.", "noFilteredContent": "Aucun contenu ne correspond au filtre sélectionné." },
+  "error": "Impossible de charger la prévisualisation. Réessayez."
+}

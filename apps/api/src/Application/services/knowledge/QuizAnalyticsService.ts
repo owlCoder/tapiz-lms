@@ -3,14 +3,9 @@ import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { QuizResultsSummaryDto } from "../../../Domain/dto/knowledge/QuizDto";
-import type { IQuizAnalyticsService, QuestionStatsDto, QuestionStatEntry } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
+import type { IQuizAnalyticsService, QuestionStatsDto } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
 import { buildDistribution, computeDiscrimination } from "./quizScoringHelper";
-
-function discriminationLabel(value: number): "good" | "fair" | "poor" {
-  if (value >= 0.3) return "good";
-  if (value >= 0.1) return "fair";
-  return "poor";
-}
+import { analyzeQuestionQuality, QUESTION_QUALITY_MIN_RESPONSES } from "./questionQualityAnalytics";
 
 export class QuizAnalyticsService implements IQuizAnalyticsService {
   constructor(
@@ -29,11 +24,21 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
     if (!quizResult.ok) return quizResult;
     if (!submissionsResult.ok) return submissionsResult;
     const quiz = quizResult.value!;
-    const subs = submissionsResult.value.filter(s => s.submittedAt !== null);
-    const scores = subs.map(s => s.score ?? 0);
-    const avgScore = scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
-    const maxPossible = quiz.questionCount > 0 ? (subs[0]?.maxScore ?? 0) : 0;
-    return Ok({ quizId, title: quiz.title, totalSubmissions: subs.length, avgScore, maxPossible, distribution: buildDistribution(scores, maxPossible), submissions: subs });
+    const submissions = submissionsResult.value.filter((submission) => submission.submittedAt !== null);
+    const scores = submissions.map((submission) => submission.score ?? 0);
+    const avgScore = scores.length > 0
+      ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+      : null;
+    const maxPossible = quiz.questionCount > 0 ? (submissions[0]?.maxScore ?? 0) : 0;
+    return Ok({
+      quizId,
+      title: quiz.title,
+      totalSubmissions: submissions.length,
+      avgScore,
+      maxPossible,
+      distribution: buildDistribution(scores, maxPossible),
+      submissions,
+    });
   }
 
   async getQuestionStats(quizId: number, assistantId: number): Promise<Result<QuestionStatsDto>> {
@@ -43,52 +48,55 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
 
     const submissionsResult = await this.quizAttemptRepo.findSubmissions(quizId);
     if (!submissionsResult.ok) return submissionsResult;
-    const submitted = submissionsResult.value.filter(s => s.submittedAt !== null);
-    if (submitted.length === 0) return Ok({ quizId, totalAttempts: 0, questions: [] });
+    const submitted = submissionsResult.value.filter((submission) => submission.submittedAt !== null);
+    if (submitted.length === 0) {
+      return Ok({
+        quizId,
+        totalAttempts: 0,
+        minimumResponses: QUESTION_QUALITY_MIN_RESPONSES,
+        questions: [],
+      });
+    }
 
-    const batchResult = await this.quizAttemptRepo.findAttemptAnswersBatch(submitted.map(a => a.attemptId));
+    const batchResult = await this.quizAttemptRepo.findQuestionAnalyticsData(
+      submitted.map((attempt) => attempt.attemptId),
+    );
     if (!batchResult.ok) return batchResult;
 
-    const statsMap = new Map<number, { text: string; total: number; correct: number }>();
-    // Per attempt: the set of question ids answered correctly — feeds the discrimination index.
     const correctByAttempt = new Map<number, Set<number>>();
-    for (const [attemptId, answers] of batchResult.value) {
-      const correctSet = new Set<number>();
-      for (const ans of answers) {
-        const entry = statsMap.get(ans.questionId) ?? { text: ans.questionText, total: 0, correct: 0 };
-        entry.total++;
-        if (ans.isCorrect) {
-          entry.correct++;
-          correctSet.add(ans.questionId);
-        }
-        statsMap.set(ans.questionId, entry);
+    const answeredByAttempt = new Map<number, Set<number>>();
+    for (const question of batchResult.value) {
+      for (const response of question.responses) {
+        const correctSet = correctByAttempt.get(response.attemptId) ?? new Set<number>();
+        const answeredSet = answeredByAttempt.get(response.attemptId) ?? new Set<number>();
+        if (response.isCorrect) correctSet.add(question.questionId);
+        answeredSet.add(question.questionId);
+        correctByAttempt.set(response.attemptId, correctSet);
+        answeredByAttempt.set(response.attemptId, answeredSet);
       }
-      correctByAttempt.set(attemptId, correctSet);
     }
 
     const discriminationByQuestion = computeDiscrimination(
-      submitted.map(a => ({ attemptId: a.attemptId, score: a.score ?? 0 })),
+      submitted.map((attempt) => ({
+        attemptId: attempt.attemptId,
+        score: attempt.maxScore && attempt.maxScore > 0
+          ? ((attempt.score ?? 0) / attempt.maxScore) * 100
+          : 0,
+      })),
       correctByAttempt,
-      Array.from(statsMap.keys()),
+      batchResult.value.map((question) => question.questionId),
+      answeredByAttempt,
     );
+    const questions = batchResult.value.map((question) => analyzeQuestionQuality(
+      question,
+      discriminationByQuestion.get(question.questionId) ?? null,
+    ));
 
-    const questions: QuestionStatEntry[] = Array.from(statsMap.entries()).map(([questionId, s]) => {
-      const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
-      const discrimination = discriminationByQuestion.has(questionId) ? discriminationByQuestion.get(questionId)! : null;
-      const suspectFlag =
-        pct > 95 ||
-        (discrimination !== null && discrimination < 0) ||
-        (pct < 5 && (discrimination === null || discrimination < 0.1));
-      return {
-        questionId, questionText: s.text, totalAnswers: s.total, correctCount: s.correct,
-        incorrectCount: s.total - s.correct, correctPercentage: pct,
-        difficulty: pct >= 70 ? "easy" : pct >= 40 ? "medium" : "hard",
-        discrimination,
-        discriminationLabel: discrimination === null ? null : discriminationLabel(discrimination),
-        suspectFlag,
-      };
+    return Ok({
+      quizId,
+      totalAttempts: submitted.length,
+      minimumResponses: QUESTION_QUALITY_MIN_RESPONSES,
+      questions,
     });
-
-    return Ok({ quizId, totalAttempts: submitted.length, questions });
   }
 }

@@ -148,6 +148,7 @@ export default function AssistantDashboard() {
                   sub={activeSubjCount !== null ? t("assistant.kpi.onSubjects", { count: activeSubjCount }) : undefined}
                   spark={kpiSparks.students}
                   color="text-txt-1"
+                  icon={<Users size={19} />}
                 />
                 <DashboardKpiCard
                   label={t("assistant.kpi.activeSubjects")}
@@ -155,6 +156,7 @@ export default function AssistantDashboard() {
                   sub={inactiveSubjCount > 0 ? t("assistant.kpi.inactive", { count: inactiveSubjCount }) : t("assistant.kpi.allActive")}
                   spark={kpiSparks.subjects.length > 1 ? kpiSparks.subjects : [0, activeSubjCount ?? 0]}
                   color="text-txt-1"
+                  icon={<BookOpen size={19} />}
                 />
                 <DashboardKpiCard
                   label={t("assistant.kpi.avgAttendance")}
@@ -162,6 +164,7 @@ export default function AssistantDashboard() {
                   sub={t("assistant.kpi.weeklyAvg")}
                   spark={kpiSparks.attend.length > 1 ? kpiSparks.attend : [0, weeklyAvg ?? 0]}
                   color={weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1"}
+                  icon={<Activity size={19} />}
                   trend={weeklyAvg !== null ? { dir: weeklyAvg >= 65 ? "up" : "down", val: `${weeklyAvg}%` } : undefined}
                 />
                 <DashboardKpiCard
@@ -170,6 +173,7 @@ export default function AssistantDashboard() {
                   sub={monthlyAvg !== null ? t("assistant.kpi.monthlyAvg", { pct: monthlyAvg }) : undefined}
                   spark={kpiSparks.risk.length > 1 ? kpiSparks.risk : [0, uniqueAtRisk.length]}
                   color={uniqueAtRisk.length === 0 ? "text-good" : "text-warn"}
+                  icon={uniqueAtRisk.length > 0 ? <WarningTriangle size={19} /> : <Clock size={19} />}
                   trend={uniqueAtRisk.length > 0 ? { dir: "up", val: `+${uniqueAtRisk.length}` } : { dir: "flat", val: DASH_PLACEHOLDER }}
                 />
               </div>

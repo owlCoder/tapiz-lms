@@ -135,6 +135,14 @@
       "types": "./dist/resources/data-quality/index.d.ts",
       "import": "./dist/resources/data-quality/index.js"
     },
+    "./course-health": {
+      "types": "./dist/resources/course-health/index.d.ts",
+      "import": "./dist/resources/course-health/index.js"
+    },
+    "./course-preview": {
+      "types": "./dist/resources/course-preview/index.d.ts",
+      "import": "./dist/resources/course-preview/index.js"
+    },
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",
       "import": "./dist/resources/notifications/index.js"

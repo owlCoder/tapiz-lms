@@ -82,16 +82,10 @@ export function computeDiscrimination(
   attempts: { attemptId: number; score: number }[],
   correctByAttempt: Map<number, Set<number>>,
   questionIds: number[],
+  answeredByAttempt?: Map<number, Set<number>>,
 ): Map<number, number> {
   const result = new Map<number, number>();
-  // Need at least a few attempts for the split to mean anything.
-  if (attempts.length < 4) return result;
-
   const ranked = [...attempts].sort((a, b) => b.score - a.score);
-  const groupSize = Math.max(1, Math.round(ranked.length * 0.27));
-  const top = ranked.slice(0, groupSize);
-  const bottom = ranked.slice(ranked.length - groupSize);
-
   const proportionCorrect = (group: { attemptId: number }[], questionId: number): number => {
     const correct = group.reduce(
       (acc, a) => acc + (correctByAttempt.get(a.attemptId)?.has(questionId) ? 1 : 0),
@@ -101,6 +95,14 @@ export function computeDiscrimination(
   };
 
   for (const questionId of questionIds) {
+    const eligible = answeredByAttempt
+      ? ranked.filter((attempt) => answeredByAttempt.get(attempt.attemptId)?.has(questionId))
+      : ranked;
+    // Threshold is per item: random-draw quizzes can have many attempts but few responses to one item.
+    if (eligible.length < 20) continue;
+    const groupSize = Math.max(1, Math.round(eligible.length * 0.27));
+    const top = eligible.slice(0, groupSize);
+    const bottom = eligible.slice(eligible.length - groupSize);
     const d = proportionCorrect(top, questionId) - proportionCorrect(bottom, questionId);
     result.set(questionId, Math.round(d * 100) / 100);
   }

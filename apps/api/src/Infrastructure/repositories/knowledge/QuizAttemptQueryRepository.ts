@@ -3,6 +3,7 @@ import type { Db } from "../../db/index";
 import { quizAttempts, attemptAnswers, questions, questionOptions, students } from "../../db/schema";
 import type {
   AttemptAnswerResultDto,
+  QuestionAnalyticsDataDto,
   StudentAttemptRowDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
@@ -84,6 +85,58 @@ export class QuizAttemptQueryRepository {
       return Ok(map);
     } catch (err) {
       this.logger.error("[QuizAttemptQueryRepository.findAttemptAnswersBatch]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
+    }
+  }
+
+  async findQuestionAnalyticsData(attemptIds: number[]): Promise<Result<QuestionAnalyticsDataDto[]>> {
+    if (attemptIds.length === 0) return Ok([]);
+    try {
+      const answers = await this.db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, attemptIds));
+      const questionIds = [...new Set(answers.map((answer) => answer.question_id))];
+      if (questionIds.length === 0) return Ok([]);
+
+      const [questionRows, optionRows] = await Promise.all([
+        this.db.select().from(questions).where(inArray(questions.id, questionIds)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+      ]);
+      const answersByQuestion = new Map<number, typeof answers>();
+      for (const answer of answers) {
+        const current = answersByQuestion.get(answer.question_id) ?? [];
+        current.push(answer);
+        answersByQuestion.set(answer.question_id, current);
+      }
+      const optionsByQuestion = new Map<number, typeof optionRows>();
+      for (const option of optionRows) {
+        const current = optionsByQuestion.get(option.question_id) ?? [];
+        current.push(option);
+        optionsByQuestion.set(option.question_id, current);
+      }
+
+      return Ok(questionRows.map((question) => {
+        const options = optionsByQuestion.get(question.id) ?? [];
+        const correctIds = options.filter((option) => option.is_correct).map((option) => option.id);
+        return {
+          questionId: question.id,
+          questionText: question.text,
+          questionType: question.type as QuestionAnalyticsDataDto["questionType"],
+          options: options.map((option) => ({
+            optionId: option.id,
+            optionText: option.text,
+            isCorrect: option.is_correct,
+          })),
+          responses: (answersByQuestion.get(question.id) ?? []).map((answer) => {
+            const selectedOptions = (answer.selectedOptions as number[]) ?? [];
+            return {
+              attemptId: answer.attempt_id,
+              selectedOptions,
+              isCorrect: scoreAnswer(question.type, question.points, selectedOptions, correctIds).isCorrect,
+            };
+          }),
+        };
+      }));
+    } catch (err) {
+      this.logger.error("[QuizAttemptQueryRepository.findQuestionAnalyticsData]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }

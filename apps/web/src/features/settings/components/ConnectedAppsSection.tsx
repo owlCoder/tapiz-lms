@@ -112,7 +112,7 @@ export function ConnectedAppsSection() {
                       <dd>{t("connectedApps.lastUsed", { date: formatDate(conn.lastUsedAt) })}</dd>
                     </div>
                 </dl>
-                <Button className="mt-3 w-full sm:w-auto sm:self-end" variant="secondary" size="sm" icon={<X size={13} />} onClick={() => setConfirmTarget(conn)}>
+                <Button className="mt-3 w-full sm:w-auto sm:self-end" variant="primary" size="sm" icon={<X size={13} />} onClick={() => setConfirmTarget(conn)}>
                   {t("connectedApps.revoke")}
                 </Button>
               </li>

@@ -71,6 +71,8 @@ import { dataQualityContractManifest } from "../contracts/dataQuality/dataQualit
 import { apiUsageContractManifest } from "../contracts/apiUsage/apiUsageContracts";
 import { webhookContractManifest } from "../contracts/webhook/webhookContracts";
 import { sisSyncContractManifest } from "../contracts/sisSync/sisSyncContracts";
+import { coursePreviewContractManifest } from "../contracts/coursePreview/coursePreviewContracts";
+import { courseHealthContractManifest } from "../contracts/courseHealth/courseHealthContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -153,6 +155,8 @@ const MANIFESTS: readonly ContractManifest[] = [
   apiUsageContractManifest,
   webhookContractManifest,
   sisSyncContractManifest,
+  coursePreviewContractManifest,
+  courseHealthContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

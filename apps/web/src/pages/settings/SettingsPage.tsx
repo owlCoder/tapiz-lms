@@ -84,7 +84,7 @@ export default function SettingsPage() {
         next.set("section", id);
         next.delete("detail");
         return next;
-      });
+      }, { replace: true });
     });
   };
 

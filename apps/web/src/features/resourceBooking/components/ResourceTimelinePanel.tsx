@@ -96,37 +96,58 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
     });
   };
 
+  const selectedName = selected?.kind === "room" ? selected.room.name : selected?.resource.name;
+  const selectedMeta = selected?.kind === "room"
+    ? [t(`roomType.${selected.room.roomType}`), selected.room.capacity ? t("booking.capacity", { capacity: selected.room.capacity }) : null].filter(Boolean).join(" · ")
+    : selected?.resource.equipmentType || t("type.equipment");
+
   return (
     <div className="space-y-5">
-      <ResourcePicker
-        rooms={rooms}
-        resources={resources}
-        isLoading={loadingRooms || loadingResources}
-        selected={selected}
-        onSelect={(target) => setSelected(target)}
-      />
-
-      {!selected && (
-        <Surface padding="none" className="overflow-hidden">
-          <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} message={t("timeline.selectResource")} />
-        </Surface>
-      )}
-
-      {selected && (
-        <ResourceDayTimeline
-          date={date}
-          bookings={bookings}
-          isLoading={loadingBookings}
-          onPrevDay={() => shiftDay(-1)}
-          onNextDay={() => shiftDay(1)}
-          onToday={() => setDate(new Date())}
-          onSelectEmptySlot={(slot) => setSlotForm(slot)}
-          onCancelBooking={mode === "fm" ? (booking) => setCancelTarget(booking) : undefined}
-          canRequestOrBook
-          resolveOrgContext={resolveOrgContext}
-          resolveBookedByName={resolveBookedByName}
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(30rem,1fr)_minmax(0,1.18fr)]">
+        <ResourcePicker
+          rooms={rooms}
+          resources={resources}
+          isLoading={loadingRooms || loadingResources}
+          selected={selected}
+          onSelect={(target) => setSelected(target)}
         />
-      )}
+
+        <div className="space-y-3 lg:sticky lg:top-6">
+          {selected ? (
+            <Surface variant="muted" padding="sm" className="relative overflow-hidden">
+              <Icon.CheckCircle aria-hidden="true" className="pointer-events-none absolute -bottom-5 -right-3 size-20 text-primary-300 opacity-[0.06]" />
+              <div className="relative flex items-center gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-good/10 text-good"><Icon.Check size={17} /></span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-txt-4">{t("picker.selectedLabel")}</p>
+                  <p className="truncate text-sm font-semibold text-txt-1">{selectedName}</p>
+                  <p className="truncate text-xs text-txt-3">{selectedMeta}</p>
+                </div>
+              </div>
+            </Surface>
+          ) : null}
+
+          {!selected ? (
+            <Surface padding="none" className="overflow-hidden">
+              <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} title={t("timeline.selectResourceTitle")} description={t("timeline.selectResource")} />
+            </Surface>
+          ) : (
+            <ResourceDayTimeline
+              date={date}
+              bookings={bookings}
+              isLoading={loadingBookings}
+              onPrevDay={() => shiftDay(-1)}
+              onNextDay={() => shiftDay(1)}
+              onToday={() => setDate(new Date())}
+              onSelectEmptySlot={(slot) => setSlotForm(slot)}
+              onCancelBooking={mode === "fm" ? (booking) => setCancelTarget(booking) : undefined}
+              canRequestOrBook
+              resolveOrgContext={resolveOrgContext}
+              resolveBookedByName={resolveBookedByName}
+            />
+          )}
+        </div>
+      </div>
 
       <BookingSlotForm
         mode={mode}

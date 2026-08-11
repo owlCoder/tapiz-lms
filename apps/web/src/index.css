@@ -3,13 +3,10 @@
 @import "@tapizlabs/ui/tailwind-theme.css";
 @import "./shared/styles/presence.css";
 @import "./shared/styles/fullscreen-motion.css";
-@import "./css/login-form.css";
 @import "./css/news.css";
 @import "./css/mail.css";
 @import "./css/admin-tables.css";
 @import "./css/finder-motion.css";
-@import "./features/landing/styles/effects.css";
-@import "./features/slides/styles/slides.css";
 @source "./**/*.{ts,tsx}";
 /* Design-system components carry their own Tailwind classes (rounded-md,
    rounded-full, …) — scan the built package too so those utilities are
@@ -19,6 +16,12 @@
 /* Theme is toggled via the `dark` class on <html> (see theme.css token swaps),
    so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Render on the first paint and avoid a late web-font swap. */
+:root {
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
 @theme {
   /* Two extra steps below Tailwind's `text-xs` (12px). The app leans heavily on

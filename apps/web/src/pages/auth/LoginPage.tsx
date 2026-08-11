@@ -14,6 +14,7 @@ import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect"
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { signInWithPasskey, passkeySupported } from "../../features/settings";
 import type { UserRole } from "../../types/UserRole";
+import "../../css/auth-page.css";
 
 type View = "login" | "2fa" | "totp-setup";
 
@@ -256,4 +257,3 @@ export default function LoginPage() {
     </>
   );
 }
-

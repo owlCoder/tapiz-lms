@@ -11,7 +11,10 @@ const PORT = parseInt(process.env.PORT ?? "3001", 10);
 const DOCS_PORT = process.env.NODE_ENV === "production"
   ? null
   : parseInt(process.env.DOCS_PORT ?? "3000", 10);
-startWorkers();
+// Local visual QA and deterministic demo seeding can opt out of cache flushers. Production keeps
+// the safe default (workers on); this flag only prevents existing buffered events from changing
+// while a developer is inspecting a read-only screen.
+if (process.env.DISABLE_BACKGROUND_WORKERS !== "true") startWorkers();
 const logger = getAppLogger();
 
 // pg Pool establishes connections lazily — just start the server directly

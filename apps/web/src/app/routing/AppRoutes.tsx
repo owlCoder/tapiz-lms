@@ -13,6 +13,7 @@ import {
   legacyAssistantRouteRedirects,
 } from "./routeCatalog";
 import { RoleAwarePage, RoleNeutralLayoutRoute } from "./RoleNeutralRoutes";
+import { BootLoadingScreen } from "../BootLoadingScreen";
 import {
   AbsencesReportPage,
   AdminAssistantsPage,
@@ -35,6 +36,7 @@ import {
   AdminStorageProviderPage,
   AdminStudentsPage,
   AnalyticsPage,
+  CourseHealthPage,
   AssistantDashboard,
   AttendancesPage,
   CalendarPage,
@@ -73,6 +75,7 @@ import {
   ExamsPage,
   TeamsPage,
   SyllabusPage,
+  CoursePreviewPage,
   NewsPage,
   NotFoundPage,
   OAuthAuthorizePage,
@@ -121,9 +124,9 @@ function LegacyRouteRedirect({ to }: { to: string }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Suspense fallback={null}><LandingPage /></Suspense>} />
-      <Route path="/integration" element={<Suspense fallback={null}><IntegrationPage /></Suspense>} />
-      <Route path="/product-tour" element={<Suspense fallback={null}><ProductTourPage /></Suspense>} />
+      <Route path="/" element={<Suspense fallback={<BootLoadingScreen />}><LandingPage /></Suspense>} />
+      <Route path="/integration" element={<Suspense fallback={<BootLoadingScreen />}><IntegrationPage /></Suspense>} />
+      <Route path="/product-tour" element={<Suspense fallback={<BootLoadingScreen />}><ProductTourPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms-of-service" element={<TermsOfServicePage />} />
       <Route path="/home" element={<HomeRedirect />} />
@@ -258,6 +261,7 @@ export function AppRoutes() {
         <Route path={assistantRouteSegments.attendanceCalendar} element={<CalendarPage />} />
         <Route path={assistantRouteSegments.attendance} element={<AttendancesPage />} />
         <Route path={assistantRouteSegments.analytics} element={<AnalyticsPage />} />
+        <Route path={assistantRouteSegments.courseHealth} element={<CourseHealthPage />} />
         <Route path={assistantRouteSegments.analyticsComparison} element={<SubjectComparisonPage />} />
         <Route path={assistantRouteSegments.attendanceComparison} element={<SessionComparisonPage />} />
         <Route path={assistantRouteSegments.scoresheets} element={<ScoreSheetsPage />} />
@@ -274,6 +278,7 @@ export function AppRoutes() {
         <Route path={assistantRouteSegments.exams} element={<ExamsPage />} />
         <Route path={assistantRouteSegments.teams} element={<TeamsPage />} />
         <Route path={assistantRouteSegments.syllabus} element={<SyllabusPage />} />
+        <Route path={assistantRouteSegments.coursePreview} element={<CoursePreviewPage />} />
         <Route path={assistantRouteSegments.assessments} element={<KnowledgePage />} />
         <Route path={assistantRouteSegments.assessmentGrading} element={<GradingQueuePage />} />
         <Route path={assistantRouteSegments.tasks} element={<TodosPage />} />

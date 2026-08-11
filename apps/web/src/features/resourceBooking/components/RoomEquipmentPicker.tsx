@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { ResourceDto, RoomEquipmentDto } from "@tapizlabs/sdk/resource-booking";
-import { Checkbox } from "@tapizlabs/ui";
+import { Switch } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface RoomEquipmentPickerProps {
@@ -36,9 +36,9 @@ export function RoomEquipmentPicker({ fixedEquipment, bookableResources, selecte
       {bookableResources.length > 0 && (
         <div className="space-y-1.5">
           <p className="text-xs font-semibold text-txt-4">{t("room.extraEquipmentLabel")}</p>
-          <div className="space-y-1.5">
+          <div className="grid gap-2">
             {bookableResources.map((resource) => (
-              <Checkbox
+              <Switch
                 key={resource.id}
                 checked={selectedResourceIds.includes(resource.id)}
                 onChange={() => onToggle(resource.id)}

@@ -140,6 +140,8 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/webhooks", routers.webhooks);
   app.route("/integrations/v1", routers.integrations);
   app.route("/agenda", routers.agenda);
+  app.route("/course-preview", routers.coursePreview);
+  app.route("/course-health", routers.courseHealth);
 
   app.get("/openapi.json", (c) => {
     const reqUrl = new URL(c.req.url);

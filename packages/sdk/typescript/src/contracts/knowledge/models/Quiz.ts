@@ -110,6 +110,13 @@ export interface QuizResultsSummaryDto {
 }
 
 export type DiscriminationLabel = "good" | "fair" | "poor";
+export type AnalysisConfidence = "insufficient" | "limited" | "moderate" | "high";
+export type QuestionQualitySignal =
+  | "too_easy"
+  | "too_hard"
+  | "non_functioning_distractor"
+  | "low_discrimination"
+  | "negative_discrimination";
 
 export interface QuestionStatEntry {
   questionId: number;
@@ -122,11 +129,29 @@ export interface QuestionStatEntry {
   discrimination: number | null;
   discriminationLabel: DiscriminationLabel | null;
   suspectFlag: boolean;
+  quality: {
+    status: "insufficient_data" | "healthy" | "review";
+    confidence: AnalysisConfidence;
+    responseCount: number;
+    minimumResponses: number;
+    sufficientData: boolean;
+    reviewCandidate: boolean;
+    signals: QuestionQualitySignal[];
+  };
+  options: {
+    optionId: number;
+    optionText: string;
+    isCorrect: boolean;
+    selectionCount: number;
+    selectionPercentage: number;
+    status: "correct_option" | "functioning" | "non_functioning" | "insufficient_data";
+  }[];
 }
 
 export interface QuizQuestionStatsDto {
   quizId: number;
   totalAttempts: number;
+  minimumResponses: number;
   questions: QuestionStatEntry[];
 }
 

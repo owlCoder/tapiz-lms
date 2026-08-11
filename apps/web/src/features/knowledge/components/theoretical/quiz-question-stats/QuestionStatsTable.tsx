@@ -5,6 +5,7 @@ import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { DiscriminationBadge } from "./DiscriminationBadge";
 import { ProgressBar } from "./ProgressBar";
+import { QuestionQualityDetails } from "./QuestionQualityDetails";
 import type { QuestionStatEntry } from "../../../models/Quiz";
 import type { QuestionStatsTableProps } from "./types";
 
@@ -50,6 +51,9 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
                     <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />
                   </div>
                 </div>
+              </div>
+              <div className="border-t border-border/60 pt-2">
+                <QuestionQualityDetails question={q} />
               </div>
             </div>
           ))}
@@ -114,16 +118,10 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
       ),
     },
     {
-      id: "suspect",
-      header: t("quiz.qstats.colSuspect"),
-      cell: (q) => q.suspectFlag ? (
-        <span
-          className="inline-block rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-2xs font-medium text-warn"
-          title={t("quiz.qstats.suspectTitle")}
-        >
-          ⚠ {t("quiz.qstats.suspectBadge")}
-        </span>
-      ) : null,
+      id: "quality",
+      header: t("quiz.qstats.colQuality"),
+      cell: (q) => <QuestionQualityDetails question={q} />,
+      className: "min-w-52",
     },
   ];
 
@@ -154,6 +152,7 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
                   <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />
                 </span>
               </div>
+              <QuestionQualityDetails question={q} />
             </div>
           );
         }}

@@ -18,6 +18,7 @@ export const assistantRouteSegments = {
   forms: "forms",
   absenceReports: "attendance/absences",
   analyticsReports: "analytics/reports",
+  courseHealth: "analytics/course-health",
   announcements: "announcements",
   materials: "materials",
   docs: "docs",
@@ -28,6 +29,7 @@ export const assistantRouteSegments = {
   exams: "exams",
   teams: "teams",
   syllabus: "syllabus",
+  coursePreview: "course-preview",
   assessments: "assessments",
   assessmentGrading: "assessments/grading",
   mail: "mail",
@@ -120,4 +122,5 @@ export const legacyAssistantRouteRedirects = [
   ["my-timetable", assistantRoutes.timetable],
   ["knowledge", assistantRoutes.assessments],
   ["grading-queue", assistantRoutes.assessmentGrading],
+  ["course-sandbox", assistantRoutes.coursePreview],
 ] as const;
