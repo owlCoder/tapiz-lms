@@ -33,7 +33,7 @@
 -- WHY NO CHECK CONSTRAINT
 -- -----------------------
 -- The 10..300 second bounds are enforced in Zod at the edge
--- (`Presentation/schemas/subjectSchemas.ts`) and re-clamped in `SubjectBaseService`.
+-- (`presentation/schemas/subjectSchemas.ts`) and re-clamped in `SubjectBaseService`.
 -- Rationale for the bounds themselves lives in `shared/config.ts`: below 10s the code
 -- can be swapped while a phone camera is still focusing; above 300s it would outlive
 -- the session (QR_EXPIRY_SEC default), degrading to a static code. No CHECK is added

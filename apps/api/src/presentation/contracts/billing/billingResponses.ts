@@ -90,7 +90,7 @@ export const invoiceWithLinesSchema = invoiceSchema.extend({
   lines: z.array(invoiceLineSchema),
 });
 
-/** Mirrors `invoiceListQuerySchema`'s output (`Presentation/schemas/billingSchemas.ts`) — list route returns bare `Invoice[]`, no lines. */
+/** Mirrors `invoiceListQuerySchema`'s output (`presentation/schemas/billingSchemas.ts`) — list route returns bare `Invoice[]`, no lines. */
 export const invoiceListResultSchema = z.array(invoiceSchema);
 
 /** Mirrors `Domain/dto/billing/invoiceDtos.ts`'s `InvoiceActionResultDto`. */

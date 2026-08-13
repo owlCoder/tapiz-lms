@@ -44,8 +44,8 @@ async function buildDocumentApp(
   templateService: Partial<IDocumentTemplateService> = {},
   transferService: unknown = undefined,
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDocumentRouter } = await import("../src/Presentation/routes/documents/documentRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDocumentRouter } = await import("../src/presentation/routes/documents/documentRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -66,8 +66,8 @@ async function buildDocumentApp(
 }
 
 async function buildFolderApp(folderService: Partial<IDocumentFolderService>, planFeatures: string[] = ["documents"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDocumentFolderRouter } = await import("../src/Presentation/routes/documents/documentFolderRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDocumentFolderRouter } = await import("../src/presentation/routes/documents/documentFolderRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -884,7 +884,7 @@ test("documentExportArchiveBulk: without a bearer token is rejected with 401", a
 // --- manifest sanity ---
 
 test("documentsContractManifest: 21 routes, assistant-only, 'documents' feature-gated", async () => {
-  const { documentsContractManifest } = await import("../src/Presentation/contracts/documents/documentsContracts");
+  const { documentsContractManifest } = await import("../src/presentation/contracts/documents/documentsContracts");
   // 15 document routes + 5 faculty-template routes (#171) + bulk archive export (#181).
   assert.equal(documentsContractManifest.routes.length, 21);
   for (const route of documentsContractManifest.routes) {
@@ -894,7 +894,7 @@ test("documentsContractManifest: 21 routes, assistant-only, 'documents' feature-
 });
 
 test("documentFoldersContractManifest: 6 routes, assistant-only, 'documents' feature-gated", async () => {
-  const { documentFoldersContractManifest } = await import("../src/Presentation/contracts/documents/documentFoldersContracts");
+  const { documentFoldersContractManifest } = await import("../src/presentation/contracts/documents/documentFoldersContracts");
   assert.equal(documentFoldersContractManifest.routes.length, 6);
   for (const route of documentFoldersContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });

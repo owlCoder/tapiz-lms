@@ -14,7 +14,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
 import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema, recordFocusEventsBodySchema } from "../../schemas/knowledge/quizSchemas";
-import { flushQuizSubmissions } from "../../../Infrastructure/cache/quizSubmitFlush";
+import type { QuizSubmitFlushService } from "../../../Infrastructure/cache/quizSubmitFlush";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
@@ -33,10 +33,11 @@ export function createKnowledgeRouter(
   tagService?: IQuestionTagService,
   /** Per-team quiz availability windows (#52). Optional, mirroring `tagService`. */
   availabilityService?: IQuizAvailabilityService,
+  quizSubmitFlush?: QuizSubmitFlushService,
 ): Hono {
   const r = new Hono();
 
-  r.route("/quizzes",   createQuizRouter(quizService, availabilityService));
+  r.route("/quizzes",   createQuizRouter(quizService, availabilityService, quizSubmitFlush));
   r.route("/banks",     createBankRouter(bankService, tagService));
   r.route("/practical", createPracticalRouter(practicalService, submissionService));
 
@@ -49,7 +50,9 @@ export function createKnowledgeRouter(
     if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
       return c.json({ error: "Unauthorized" }, 401);
     }
-    const result = await flushQuizSubmissions();
+    const result = quizSubmitFlush
+      ? await quizSubmitFlush.flushQuizSubmissions()
+      : { flushed: 0, skipped: 0 };
     return c.json(result);
   });
 
@@ -62,7 +65,7 @@ export function createKnowledgeRouter(
       const qId = parseInt(k, 10);
       if (!isNaN(qId)) answers[qId] = v;
     }
-    const result = await quizService.saveDraft(attemptId, c.get("user").sub, answers);
+    const result = await quizService.saveDraft({ attemptId, studentId: c.get("user").sub }, answers);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true }, 200);
   });
@@ -74,7 +77,7 @@ export function createKnowledgeRouter(
   r.post("/attempts/:attemptId/focus-events", authenticate, authorize("student"), async (c) => {
     const { attemptId } = parseParams(c, attemptIdParamSchema);
     const body = await parseBody(c, recordFocusEventsBodySchema);
-    const result = await quizService.recordFocusEvents(attemptId, c.get("user").sub, body.events);
+    const result = await quizService.recordFocusEvents({ attemptId, studentId: c.get("user").sub }, body.events);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true }, 200);
   });
@@ -82,14 +85,14 @@ export function createKnowledgeRouter(
   r.post("/attempts/:attemptId/submit", authenticate, authorize("student"), async (c) => {
     const { attemptId } = parseParams(c, attemptIdParamSchema);
     const body = await parseBody(c, quizSubmitBodySchema);
-    const result = await quizService.submitAttempt(attemptId, c.get("user").sub, body);
+    const result = await quizService.submitAttempt({ attemptId, studentId: c.get("user").sub }, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.get("/attempts/:attemptId/result", authenticate, authorize("student"), async (c) => {
     const { attemptId } = parseParams(c, attemptIdParamSchema);
-    const result = await quizService.getAttemptResult(attemptId, c.get("user").sub);
+    const result = await quizService.getAttemptResult({ attemptId, studentId: c.get("user").sub });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

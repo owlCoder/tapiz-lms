@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(draftService: Partial<IDraftService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDraftRouter } = await import("../src/Presentation/routes/draft/draftRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDraftRouter } = await import("../src/presentation/routes/draft/draftRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/drafts", createDraftRouter(draftService as IDraftService));

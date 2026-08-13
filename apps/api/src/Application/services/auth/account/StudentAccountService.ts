@@ -7,7 +7,7 @@ import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStude
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
-import { StudentEmailPreferencesDto } from "../../../../Domain/services/auth/account/IAssistantAccountService";
+import type { StudentEmailPreferencesDto } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
@@ -15,18 +15,23 @@ import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { randomBytes } from "crypto";
 import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
+import { StudentEmailPreferencesService } from "./StudentEmailPreferencesService";
 
 function generateTemporaryPassword(): string {
   return randomBytes(12).toString("base64url");
 }
 
 export class StudentAccountService implements IStudentAccountService {
+  private readonly emailPreferences: StudentEmailPreferencesService;
+
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly emailService: IEmailService,
     private readonly studyProgramRepo?: IStudyProgramRepository,
     private readonly facultyRepo?: IFacultyRepository,
-  ) {}
+  ) {
+    this.emailPreferences = new StudentEmailPreferencesService(studentRepo);
+  }
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
     const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId, allowDuplicateIndex, isApproved, isActive } = dto;
@@ -210,18 +215,13 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async getEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>> {
-    const result = await this.studentRepo.getDigestCadence(studentId);
-    if (!result.ok) return result;
-    if (result.value === null) return ErrCode(MessageCode.USER_NOT_FOUND);
-    return Ok({ digestCadence: result.value });
+    return this.emailPreferences.get(studentId);
   }
 
   async updateEmailPreferences(
     studentId: number,
     dto: Partial<StudentEmailPreferencesDto>,
   ): Promise<Result<void>> {
-    // A PATCH that names no field is a no-op rather than an error, matching the assistant path.
-    if (dto.digestCadence === undefined) return Ok(undefined);
-    return this.studentRepo.setDigestCadence(studentId, dto.digestCadence);
+    return this.emailPreferences.update(studentId, dto);
   }
 }

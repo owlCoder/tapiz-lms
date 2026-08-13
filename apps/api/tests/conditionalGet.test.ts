@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Context } from "hono";
 
-import { computeEtag, isNotModified } from "../src/Presentation/contracts/conditionalGet";
+import { computeEtag, isNotModified } from "../src/presentation/contracts/conditionalGet";
 
 /**
  * Conditional GET is used on the assistant timetable reads. It is not a cache: the handler still

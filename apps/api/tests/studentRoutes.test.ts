@@ -6,7 +6,7 @@ import { Hono } from "hono";
 test("student filter-options route returns distinct sorted values scoped to assistant faculty", async () => {
   process.env.JWT_SECRET = "test-secret";
 
-  const { createStudentRouter } = await import("../src/Presentation/routes/student/studentRoutes");
+  const { createStudentRouter } = await import("../src/presentation/routes/student/studentRoutes");
 
   const service = {
     async getFilterOptions(facultyId: number) {

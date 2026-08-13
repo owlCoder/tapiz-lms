@@ -23,6 +23,36 @@ export interface PendingSubmission {
   submittedAt:   string; // ISO 8601
 }
 
+function isPendingSubmission(value: unknown): value is PendingSubmission {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Partial<PendingSubmission>;
+  return Number.isInteger(entry.attemptId)
+    && Number.isInteger(entry.studentId)
+    && Number.isInteger(entry.quizId)
+    && typeof entry.score === "number"
+    && Number.isFinite(entry.score)
+    && typeof entry.maxScore === "number"
+    && Number.isFinite(entry.maxScore)
+    && Array.isArray(entry.answers)
+    && entry.answers.every((answer) => (
+      answer
+      && Number.isInteger(answer.questionId)
+      && Array.isArray(answer.selectedOptions)
+      && answer.selectedOptions.every((option) => Number.isInteger(option))
+    ))
+    && (entry.scoreColumnId === null || Number.isInteger(entry.scoreColumnId))
+    && typeof entry.submittedAt === "string";
+}
+
+export function parsePendingSubmission(raw: string): PendingSubmission | null {
+  try {
+    const value: unknown = JSON.parse(raw);
+    return isPendingSubmission(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export type BufferResult = "ok" | "already_pending" | "already_committed";
 
 // Single Lua round-trip:
@@ -66,7 +96,7 @@ export async function readBufferedSubmission(attemptId: number): Promise<Pending
   try {
     const raw = await getValkeyClient().get(pendingSubmitKey(attemptId));
     if (raw === null) return null;
-    return JSON.parse(raw) as PendingSubmission;
+    return parsePendingSubmission(raw);
   } catch {
     return null;
   }

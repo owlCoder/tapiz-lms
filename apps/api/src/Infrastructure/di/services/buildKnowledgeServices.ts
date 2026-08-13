@@ -10,19 +10,44 @@ import { SubmissionGradingService } from "../../../Application/services/knowledg
 import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
 import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import type { AppRepositories } from "../repositories";
-import type { AppServices } from "../services";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
+import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
+import type { IQuestionTagService } from "../../../Domain/services/knowledge/IQuestionTagService";
+import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
+import type { IQuizAvailabilityService } from "../../../Domain/services/knowledge/IQuizAvailabilityService";
+import type { IQuizService } from "../../../Domain/services/knowledge/IQuizService";
+import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
+import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
+import type { buildKnowledgeRepositories } from "../repositories/buildKnowledgeRepositories";
+
+type KnowledgeRepositories = ReturnType<typeof buildKnowledgeRepositories> & {
+  subjectAssistantRepo: ISubjectAssistantBaseRepository;
+  columnRepo: IScoreColumnRepository;
+  rowRepo: IScoreRowRepository;
+  cellRepo: IScoreCellRepository;
+  enrollmentChecker: IEnrollmentChecker;
+};
+
+interface KnowledgeServices {
+  quizService: IQuizService;
+  quizAvailabilityService: IQuizAvailabilityService;
+  bankService: IQuestionBankService;
+  practicalService: IPracticalActivityService;
+  submissionService: ISubmissionGradingService;
+  questionTagService: IQuestionTagService;
+}
 
 export function buildKnowledgeServices(
-  r: AppRepositories,
+  r: KnowledgeRepositories,
   logger: ILogger,
   storageService: HttpFileStorageService,
-  activityLogService: AppServices["activityLogService"],
+  activityLogService: IActivityLogService,
   scopeResolver: SubjectScopeResolver,
-): Pick<
-  AppServices,
-  "quizService" | "quizAvailabilityService" | "bankService" | "practicalService" | "submissionService" | "questionTagService"
-> {
+): KnowledgeServices {
   const bankService = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo, r.subjectAssistantRepo);
   const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo);
   // Per-team availability windows (#52): the window repo is passed into the attempt service so

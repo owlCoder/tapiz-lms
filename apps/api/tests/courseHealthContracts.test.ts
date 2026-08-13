@@ -21,8 +21,8 @@ function token(role: "student" | "assistant") {
 }
 
 async function buildApp(service: Partial<ICourseHealthService>, planFeatures: string[] = ["analytics"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createCourseHealthRouter } = await import("../src/Presentation/routes/courseHealth/courseHealthRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createCourseHealthRouter } = await import("../src/presentation/routes/courseHealth/courseHealthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", (c, next) => {

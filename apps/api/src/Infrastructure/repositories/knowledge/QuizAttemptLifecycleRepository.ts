@@ -2,7 +2,7 @@ import { eq, and, asc, isNull, count, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, questions } from "../../db/schema";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
-import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptQuestionDto, SubmitAnswerDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import { MessageCode } from "../../../shared/errorCode";
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
@@ -158,7 +158,8 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
+  async saveDraft(scope: AttemptStudentScope, answers: Record<number, number[]>): Promise<Result<void>> {
+    const { attemptId, studentId } = scope;
     try {
       const saved = await saveDraftWithFallback(this.db, attemptId, studentId, answers, DRAFT_TTL_S);
       if (!saved) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
@@ -169,7 +170,8 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>> {
+  async recordFocusEvents(scope: AttemptStudentScope, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>> {
+    const { attemptId, studentId } = scope;
     try {
       const recorded = await appendFocusEvents(this.db, attemptId, studentId, events, countIncrement, maxEvents);
       if (!recorded) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
@@ -180,7 +182,8 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+  async submitAttempt(scope: AttemptStudentScope, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+    const { attemptId, studentId } = scope;
     try {
       const updateResult = await submitAttemptTransaction(this.db, attemptId, studentId, score, maxScore, answers);
       if (!updateResult) {

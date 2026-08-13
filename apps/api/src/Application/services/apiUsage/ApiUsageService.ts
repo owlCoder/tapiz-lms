@@ -1,7 +1,7 @@
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IApiUsageRepository } from "../../../Domain/repositories/apiUsage/IApiUsageRepository";
-import type { IApiUsageService, ApiUsageRecordInput } from "../../../Domain/services/apiUsage/IApiUsageService";
+import type { IApiUsageService, ApiUsageRecordInput, SetQuotaInput } from "../../../Domain/services/apiUsage/IApiUsageService";
 import type { ApiUsageAlert, ApiUsageFilter, ApiUsageQuota, ApiUsageScope, ApiUsageSeriesPoint, ApiUsageSummary } from "../../../Domain/models/ApiUsage";
 import type { IApiUsageCounterStore } from "../../../Infrastructure/cache/apiUsageCounters";
 import { counterKey, hourStart } from "../../../Infrastructure/cache/apiUsageCounters";
@@ -47,7 +47,8 @@ export class ApiUsageService implements IApiUsageService {
     return this.repo.getQuota(apiKeyId);
   }
 
-  async setQuota(apiKeyId: number, budget: number, thresholds: number[], enabled: boolean, actorId: number, scope: ApiUsageScope): Promise<Result<ApiUsageQuota>> {
+  async setQuota(input: SetQuotaInput): Promise<Result<ApiUsageQuota>> {
+    const { apiKeyId, budget, thresholds, enabled, actorId, scope } = input;
     const allowedThresholds = new Set([50, 75, 80, 90, 95, 100]);
     if (!Number.isInteger(budget) || budget <= 0 || budget > 2_147_483_647 || thresholds.length === 0 || thresholds.some((threshold) => !allowedThresholds.has(threshold))) return ErrCode(MessageCode.INVALID_REQUEST);
     const binding = await this.repo.getApiKeyBinding(apiKeyId);

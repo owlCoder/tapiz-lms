@@ -8,8 +8,9 @@ import {
   attemptCounterKey,
   COMMITTED_TTL_S,
   type PendingSubmission,
+  parsePendingSubmission,
 } from "./quizSubmitBuffer";
-import { getFlushDbOrThrow, getFlushLogger } from "./quizSubmitFlushContext";
+import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 import { finalizeExpiredAttempts } from "./quizSubmitExpiredAttemptFinalizer";
 import { flushScoreCells } from "./quizSubmitScoreSync";
 
@@ -18,8 +19,8 @@ export interface FlushResult {
   skipped: number;
 }
 
-export async function flushPendingSubmissions(valkey: Redis): Promise<FlushResult> {
-  await finalizeExpiredAttempts();
+export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlushDeps): Promise<FlushResult> {
+  await finalizeExpiredAttempts(deps);
 
   const keys = await valkey.smembers(pendingSubmitsSetKey());
   if (keys.length === 0) {
@@ -28,9 +29,15 @@ export async function flushPendingSubmissions(valkey: Redis): Promise<FlushResul
   }
 
   const rawValues = await valkey.mget(...keys);
-  const entries: PendingSubmission[] = rawValues
-    .filter((value): value is string => value !== null)
-    .map((value) => JSON.parse(value) as PendingSubmission);
+  const entries: PendingSubmission[] = rawValues.flatMap((value) => {
+    if (value === null) return [];
+    const entry = parsePendingSubmission(value);
+    if (!entry) {
+      deps.logger.warn("QuizSubmitBuffer ignored malformed pending entry");
+      return [];
+    }
+    return [entry];
+  });
 
   if (entries.length === 0) {
     await valkey.del(pendingSubmitsSetKey()).catch(() => {});
@@ -38,7 +45,7 @@ export async function flushPendingSubmissions(valkey: Redis): Promise<FlushResul
     return { flushed: 0, skipped: 0 };
   }
 
-  const db = getFlushDbOrThrow();
+  const db = deps.db;
 
   await db.execute(sql`
     UPDATE quiz_attempts AS qa
@@ -75,7 +82,7 @@ export async function flushPendingSubmissions(valkey: Redis): Promise<FlushResul
     `);
   }
 
-  await flushScoreCells(entries);
+  await flushScoreCells(entries, deps);
 
   const pipeline = valkey.pipeline();
   const pendingKeys = entries.map((entry) => pendingSubmitKey(entry.attemptId));
@@ -89,6 +96,6 @@ export async function flushPendingSubmissions(valkey: Redis): Promise<FlushResul
 
   const flushed = entries.length;
   await markFlushRun("quiz-submit");
-  getFlushLogger().info(`QuizSubmitBuffer flush: flushed=${flushed}`);
+  deps.logger.info(`QuizSubmitBuffer flush: flushed=${flushed}`);
   return { flushed, skipped: keys.length - rawValues.filter((value) => value !== null).length };
 }

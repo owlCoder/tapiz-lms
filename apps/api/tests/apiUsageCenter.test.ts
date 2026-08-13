@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyStatus } from "../src/Presentation/middleware/apiUsageTelemetry";
+import { classifyStatus } from "../src/presentation/middleware/apiUsageTelemetry";
 import { hourStart, parseCounterKey } from "../src/Infrastructure/cache/apiUsageCounters";
 
 for (const [status, expected] of [[200, "2xx"], [299, "2xx"], [301, "3xx"], [404, "4xx"], [429, "4xx"], [500, "5xx"], [503, "5xx"]] as const) {

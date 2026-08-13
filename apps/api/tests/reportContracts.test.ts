@@ -12,8 +12,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(reportService: Partial<IReportBaseService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createReportRouter } = await import("../src/Presentation/routes/report/reportRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createReportRouter } = await import("../src/presentation/routes/report/reportRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/reports", createReportRouter(reportService as IReportBaseService));
@@ -187,7 +187,7 @@ test("reportMonthly: a structured service error (ErrCode) surfaces with its mapp
 });
 
 test("reportContractManifest: both routes are Android-targeted", async () => {
-  const { reportContractManifest } = await import("../src/Presentation/contracts/report/reportContracts");
+  const { reportContractManifest } = await import("../src/presentation/contracts/report/reportContracts");
 
   assert.equal(reportContractManifest.routes.length, 2);
   for (const route of reportContractManifest.routes) {

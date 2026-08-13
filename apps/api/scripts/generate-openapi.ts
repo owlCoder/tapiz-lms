@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { buildOpenApiDocument } from "../src/Presentation/openapi/buildOpenApiDocument";
+import { buildOpenApiDocument } from "../src/presentation/openapi/buildOpenApiDocument";
 
 const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 

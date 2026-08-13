@@ -1,6 +1,6 @@
 import { Hono } from "hono";
-import { timingSafeEqual } from "crypto";
 import type { IRetentionService } from "../../../Domain/services/maintenance/IRetentionService";
+import { isCronAuthorized } from "../../middleware/cronAuth";
 
 /**
  * POST /retention/run[?dryRun=1] — protected external cron endpoint; requires the
@@ -15,10 +15,7 @@ export function createRetentionRouter(retentionService: IRetentionService): Hono
   const r = new Hono();
 
   r.post("/run", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     const dryRun = c.req.query("dryRun") === "1";

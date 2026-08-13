@@ -6,7 +6,7 @@ import type { IQuestionRepository } from "../../../Domain/repositories/knowledge
 import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { isWithinWindow } from "./QuizAvailabilityService";
-import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { AttemptFocusEvent, AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
@@ -216,8 +216,8 @@ export class QuizAttemptStartService {
     });
   }
 
-  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
-    return this.quizAttemptRepo.saveDraft(attemptId, studentId, answers);
+  saveDraft(scope: AttemptStudentScope, answers: Record<number, number[]>): Promise<Result<void>> {
+    return this.quizAttemptRepo.saveDraft(scope, answers);
   }
 
   /**
@@ -240,8 +240,7 @@ export class QuizAttemptStartService {
    * undercount, which is the wrong direction to fail when the number is read as evidence.
    */
   async recordFocusEvents(
-    attemptId: number,
-    studentId: number,
+    scope: AttemptStudentScope,
     events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>,
   ): Promise<Result<void>> {
     if (events.length === 0) return Ok(undefined);
@@ -261,8 +260,7 @@ export class QuizAttemptStartService {
       }));
 
     return this.quizAttemptRepo.recordFocusEvents(
-      attemptId,
-      studentId,
+      scope,
       normalized,
       // The true number reported, independent of how many survived the batch cap above.
       events.length,

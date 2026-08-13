@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(assistantService: Partial<IAssistantService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAssistantRouter } = await import("../src/Presentation/routes/assistant/assistantRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAssistantRouter } = await import("../src/presentation/routes/assistant/assistantRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/assistants", createAssistantRouter(assistantService as IAssistantService));
@@ -171,7 +171,7 @@ test("assistantUpdateMyInstitution: a service error surfaces with its mapped sta
 });
 
 test("assistantContractManifest: both routes are typescript-only (no android target)", async () => {
-  const { assistantContractManifest } = await import("../src/Presentation/contracts/assistant/assistantContracts");
+  const { assistantContractManifest } = await import("../src/presentation/contracts/assistant/assistantContracts");
 
   assert.equal(assistantContractManifest.routes.length, 2);
   for (const route of assistantContractManifest.routes) {

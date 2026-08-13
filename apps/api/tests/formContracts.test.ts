@@ -28,8 +28,8 @@ async function buildApp(
   formStudentService: Partial<IFormStudentService> = {},
   options: { featuresGranted?: string[] } = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createFormRouter } = await import("../src/Presentation/routes/form/formRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createFormRouter } = await import("../src/presentation/routes/form/formRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", fakePlanDefinitionMiddleware(options.featuresGranted ?? ["forms"]));
@@ -540,7 +540,7 @@ test("formUnshare: a successful unshare returns the preserved Serbian message as
 // ── Client targeting ──────────────────────────────────────────────────────────
 
 test("formContractManifest: android targets are formListOpenForSubject (student) + 6 assistant CRUD/stats routes (the other 3 student routes stay excluded for dynamic-answer Kotlin codegen limitations)", async () => {
-  const { formContractManifest } = await import("../src/Presentation/contracts/form/formContracts");
+  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
 
   const androidRoutes = formContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
 
@@ -563,7 +563,7 @@ test("formContractManifest: android targets are formListOpenForSubject (student)
 });
 
 test("formContractManifest: assistant routes all require the 'forms' feature", async () => {
-  const { formContractManifest } = await import("../src/Presentation/contracts/form/formContracts");
+  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
 
   const assistantRoutes = formContractManifest.routes.filter(
     (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),
@@ -576,7 +576,7 @@ test("formContractManifest: assistant routes all require the 'forms' feature", a
 });
 
 test("formContractManifest: public routes have no security and no feature gate", async () => {
-  const { formContractManifest } = await import("../src/Presentation/contracts/form/formContracts");
+  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
 
   const publicRoutes = formContractManifest.routes.filter((c) => c.path.startsWith("/public/"));
 

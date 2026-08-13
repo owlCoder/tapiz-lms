@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(todoService: Partial<ITodoService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createTodoRouter } = await import("../src/Presentation/routes/todo/todoRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createTodoRouter } = await import("../src/presentation/routes/todo/todoRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/todos", createTodoRouter(todoService as ITodoService));
@@ -141,7 +141,7 @@ test("todoUpdate: a not-found service error surfaces as 404", async () => {
 });
 
 test("todoUpdate: the contract declares a 404 response (matches the runtime TASK_NOT_FOUND behavior)", async () => {
-  const { updateTodoContract } = await import("../src/Presentation/contracts/todo/todoContracts");
+  const { updateTodoContract } = await import("../src/presentation/contracts/todo/todoContracts");
 
   assert.ok(updateTodoContract.responses[404], "updateTodoContract must declare a 404 response");
 });

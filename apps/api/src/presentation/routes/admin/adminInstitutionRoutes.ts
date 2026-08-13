@@ -25,6 +25,10 @@ import {
   adminInstitutionUpdateUniversityContract,
 } from "../../contracts/admin/adminInstitutionContracts";
 
+function changedFields(body: Record<string, unknown>): string {
+  return JSON.stringify({ changedFields: Object.keys(body).sort() });
+}
+
 /**
  * `super_admin`-only institution CRUD, mounted at `/institutions/admin` by `institutionRoutes.ts`.
  * Migrated onto the RouteContract pattern (Phase 25): all auth/role checks now come from
@@ -67,6 +71,13 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     adminInstitutionUpdateUniversity: async (c, { params, body }) => {
       const result = await svc.updateUniversity(params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: null,
+        action: "university_updated",
+        entityType: "university",
+        entityId: params.id,
+        meta: changedFields(body),
+      });
       return respond(c, adminInstitutionUpdateUniversityContract, 200, result.value);
     },
 
@@ -116,6 +127,13 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     adminInstitutionUpdateFaculty: async (c, { params, body }) => {
       const result = await svc.updateFaculty(params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: params.id,
+        action: "faculty_updated",
+        entityType: "faculty",
+        entityId: params.id,
+        meta: changedFields(body),
+      });
       return respond(c, adminInstitutionUpdateFacultyContract, 200, result.value);
     },
 
@@ -163,6 +181,13 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     adminInstitutionUpdateDepartment: async (c, { params, body }) => {
       const result = await svc.updateDepartment(params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: null,
+        action: "department_updated",
+        entityType: "department",
+        entityId: params.id,
+        meta: changedFields(body),
+      });
       return respond(c, adminInstitutionUpdateDepartmentContract, 200, result.value);
     },
 
@@ -205,6 +230,13 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     adminInstitutionUpdateChair: async (c, { params, body }) => {
       const result = await svc.updateChair(params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: null,
+        action: "chair_updated",
+        entityType: "chair",
+        entityId: params.id,
+        meta: changedFields(body),
+      });
       return respond(c, adminInstitutionUpdateChairContract, 200, result.value);
     },
 

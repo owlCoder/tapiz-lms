@@ -32,8 +32,8 @@ async function buildApp(
   availabilityService: Partial<IQuizAvailabilityService>,
   quizService: Partial<IQuizService> = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createQuizRouter } = await import("../src/Presentation/routes/knowledge/quizRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createQuizRouter } = await import("../src/presentation/routes/knowledge/quizRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -379,7 +379,7 @@ test("route ordering: GET /:quizId still resolves to the detail route, not an av
 });
 
 test("quizContractManifest: the four availability routes are typescript-only (not exposed to Android)", async () => {
-  const { quizContractManifest } = await import("../src/Presentation/contracts/knowledge/quizContracts");
+  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
 
   const availability = quizContractManifest.routes.filter((r) => r.operationId.startsWith("knowledgeQuizAvailability") || r.operationId === "knowledgeQuizMyAvailability");
   assert.equal(availability.length, 4);

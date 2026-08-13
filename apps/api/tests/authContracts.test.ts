@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(authService: Partial<IAuthService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAuthRouter } = await import("../src/Presentation/routes/auth/authRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAuthRouter } = await import("../src/presentation/routes/auth/authRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/auth", createAuthRouter(authService as IAuthService));

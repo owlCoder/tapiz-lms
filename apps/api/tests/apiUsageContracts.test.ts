@@ -14,8 +14,8 @@ function token(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(service: Partial<IApiUsageService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createApiUsageRouter } = await import("../src/Presentation/routes/apiUsage/apiUsageRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createApiUsageRouter } = await import("../src/presentation/routes/apiUsage/apiUsageRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", (c, next) => {

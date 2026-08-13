@@ -5,13 +5,19 @@ import { MessageCode } from "../../shared/errorCode";
 
 /** Parse a Hono route param (always string) to int. Returns NaN on invalid input. */
 export function intParam(p: string): number {
-  return parseInt(p, 10);
+  return parseStrictInt(p);
 }
 
 /** Parse an optional query string value to int. Returns NaN if missing or non-numeric. */
 export function intQuery(p: string | undefined): number {
   if (p === undefined || p === "") return NaN;
-  return parseInt(p, 10);
+  return parseStrictInt(p);
+}
+
+function parseStrictInt(value: string): number {
+  if (!/^[+-]?\d+$/.test(value)) return NaN;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) ? parsed : NaN;
 }
 
 /**

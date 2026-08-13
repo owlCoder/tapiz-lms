@@ -5,12 +5,13 @@ import { secureHeaders } from "hono/secure-headers";
 import { sql } from "drizzle-orm";
 import { db } from "./Infrastructure/db/index";
 import { buildContainer } from "./Infrastructure/di/container";
-import { errorHandler } from "./Presentation/middleware/errorHandler";
-import { correlationId } from "./Presentation/middleware/correlationId";
+import type { QuizSubmitFlushService } from "./Infrastructure/cache/quizSubmitFlush";
+import { errorHandler } from "./presentation/middleware/errorHandler";
+import { correlationId } from "./presentation/middleware/correlationId";
 import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
-import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
-import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
+import { buildSwaggerDocsHtml } from "./presentation/docsSwagger";
+import { buildOpenApiDocument } from "./presentation/openapi/buildOpenApiDocument";
 import { resolveAllowedOrigins } from "./shared/config";
 import { getReadyValkeyClient } from "./Infrastructure/cache/valkeyClient";
 import { MessageCode } from "./shared/errorCode";
@@ -32,6 +33,7 @@ const API_VERSION = process.env.API_VERSION?.trim() || "dev";
  * Set TIMETABLE_ENABLED=true once PART C (2026-07-26_timetable_deferred.sql) has been applied.
  */
 const TIMETABLE_ENABLED = process.env.TIMETABLE_ENABLED === "true";
+let quizSubmitFlushForWorkers: QuizSubmitFlushService | null = null;
 
 function featureUnavailable(): Hono {
   const r = new Hono();
@@ -43,7 +45,8 @@ function featureUnavailable(): Hono {
 }
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
-  const { routers, planDefinitionService } = buildContainer(db);
+  const { routers, planDefinitionService, quizSubmitFlush } = buildContainer(db);
+  quizSubmitFlushForWorkers = quizSubmitFlush;
 
   app.use("*", (c, next) => {
     c.set("planDefinitionService", planDefinitionService);
@@ -194,5 +197,14 @@ app.use("*", cors({
 
 registerRoutes(app, db);
 app.onError(errorHandler);
+
+export function startWorkers(): void {
+  if (!quizSubmitFlushForWorkers) throw new Error("Application routes are not registered");
+  quizSubmitFlushForWorkers.startWorker();
+}
+
+export async function stopQuizSubmitWorker(): Promise<void> {
+  await quizSubmitFlushForWorkers?.stopWorker();
+}
 
 export { app };

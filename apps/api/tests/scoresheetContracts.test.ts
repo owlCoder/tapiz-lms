@@ -16,8 +16,8 @@ async function buildScoreSheetApp(
   scoreSheetService: Partial<IScoreSheetService>,
   bulkGradeImportService: Partial<IBulkGradeImportService> = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createScoreSheetRouter } = await import("../src/Presentation/routes/scoresheet/scoreSheetRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createScoreSheetRouter } = await import("../src/presentation/routes/scoresheet/scoreSheetRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route(
@@ -31,8 +31,8 @@ async function buildScoreSheetApp(
 }
 
 async function buildVersionApp(versionService: Partial<IScoresheetVersionService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createSheetVersionRouter } = await import("../src/Presentation/routes/scoresheet/scoresheetVersionRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createSheetVersionRouter } = await import("../src/presentation/routes/scoresheet/scoresheetVersionRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/versions", createSheetVersionRouter(versionService as IScoresheetVersionService));
@@ -272,7 +272,7 @@ test("scoreSheetGet: a not-found sheet surfaces as 404 SHEET_NOT_FOUND", async (
 });
 
 test("scoreSheetGet: the contract declares a 404 response (matches runtime SHEET_NOT_FOUND behavior)", async () => {
-  const { scoreSheetGetContract } = await import("../src/Presentation/contracts/scoresheet/scoreSheetContracts");
+  const { scoreSheetGetContract } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
 
   assert.ok(scoreSheetGetContract.responses[404], "scoreSheetGetContract must declare a 404 response");
 });
@@ -356,7 +356,7 @@ test("scoreSheetSetCell: a locked sheet surfaces as 423 SHEET_LOCKED", async () 
 });
 
 test("scoreSheetSetCell: the contract declares a 423 response (matches runtime SHEET_LOCKED behavior)", async () => {
-  const { scoreSheetSetCellContract } = await import("../src/Presentation/contracts/scoresheet/scoreSheetContracts");
+  const { scoreSheetSetCellContract } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
 
   assert.ok(scoreSheetSetCellContract.responses[423], "scoreSheetSetCellContract must declare a 423 response");
 });
@@ -410,7 +410,7 @@ test("scoreSheetAddRow: a schema-valid body returns the created row as 201", asy
 });
 
 test("scoreSheetDeleteRow: the contract declares a 423 response (matches runtime SHEET_LOCKED behavior)", async () => {
-  const { scoreSheetDeleteRowContract } = await import("../src/Presentation/contracts/scoresheet/scoreSheetContracts");
+  const { scoreSheetDeleteRowContract } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
 
   assert.ok(scoreSheetDeleteRowContract.responses[423], "scoreSheetDeleteRowContract must declare a 423 response");
 });
@@ -613,7 +613,7 @@ test("scoresheetVersionGet: a not-found version surfaces as 404 VERSION_NOT_FOUN
 });
 
 test("scoresheetVersionGet: the contract declares a 404 response (matches runtime VERSION_NOT_FOUND behavior)", async () => {
-  const { scoresheetVersionGetContract } = await import("../src/Presentation/contracts/scoresheet/scoresheetVersionContracts");
+  const { scoresheetVersionGetContract } = await import("../src/presentation/contracts/scoresheet/scoresheetVersionContracts");
 
   assert.ok(scoresheetVersionGetContract.responses[404], "scoresheetVersionGetContract must declare a 404 response");
 });
@@ -633,7 +633,7 @@ test("scoresheetVersionGet: an assistant gets a schema-valid version as 200", as
 // ── Client targeting ──────────────────────────────────────────────────────────
 
 test("scoreSheetContractManifest: exactly 5 routes target android (3 student/list/get, plus cell)", async () => {
-  const { scoreSheetContractManifest } = await import("../src/Presentation/contracts/scoresheet/scoreSheetContracts");
+  const { scoreSheetContractManifest } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
 
   const androidRoutes = scoreSheetContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const androidOperationIds = androidRoutes.map((c) => c.operationId).sort();
@@ -648,7 +648,7 @@ test("scoreSheetContractManifest: exactly 5 routes target android (3 student/lis
 });
 
 test("scoreSheetContractManifest: all other routes are typescript-only (no android target)", async () => {
-  const { scoreSheetContractManifest } = await import("../src/Presentation/contracts/scoresheet/scoreSheetContracts");
+  const { scoreSheetContractManifest } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
 
   const tsOnlyRoutes = scoreSheetContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
@@ -659,8 +659,8 @@ test("scoreSheetContractManifest: all other routes are typescript-only (no andro
 });
 
 test("bulkGradeImportContractManifest and scoresheetVersionContractManifest: typescript-only (no android consumer found)", async () => {
-  const { bulkGradeImportContractManifest } = await import("../src/Presentation/contracts/scoresheet/bulkGradeImportContracts");
-  const { scoresheetVersionContractManifest } = await import("../src/Presentation/contracts/scoresheet/scoresheetVersionContracts");
+  const { bulkGradeImportContractManifest } = await import("../src/presentation/contracts/scoresheet/bulkGradeImportContracts");
+  const { scoresheetVersionContractManifest } = await import("../src/presentation/contracts/scoresheet/scoresheetVersionContracts");
 
   for (const route of [...bulkGradeImportContractManifest.routes, ...scoresheetVersionContractManifest.routes]) {
     assert.deepEqual(route.clientTargets, ["typescript"]);

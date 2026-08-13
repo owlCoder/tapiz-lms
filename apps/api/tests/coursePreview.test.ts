@@ -77,8 +77,8 @@ test("group preview automatically scopes the group to the course direction", asy
 });
 
 async function buildApp(service: Partial<ICoursePreviewService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createCoursePreviewRouter } = await import("../src/Presentation/routes/coursePreview/coursePreviewRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createCoursePreviewRouter } = await import("../src/presentation/routes/coursePreview/coursePreviewRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/course-preview", createCoursePreviewRouter(service as ICoursePreviewService));

@@ -24,6 +24,7 @@ build/
 
 # Claude Code local state (worktrees, session data) — never project source.
 .claude/
+.desloppify/
 
 .vercel
 .env*

@@ -32,6 +32,25 @@ function getDbOrThrow(): Db {
   return attendanceDb;
 }
 
+function parsePendingAttendance(raw: string): PendingAttendance | null {
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== "object") return null;
+    const entry = value as Partial<PendingAttendance>;
+    if (typeof entry.sessionId !== "number" || !Number.isInteger(entry.sessionId)) return null;
+    if (typeof entry.studentId !== "number" || !Number.isInteger(entry.studentId)) return null;
+    if (typeof entry.tokenAtScan !== "string" || typeof entry.recordedAt !== "string") return null;
+    return {
+      sessionId: entry.sessionId,
+      studentId: entry.studentId,
+      tokenAtScan: entry.tokenAtScan,
+      recordedAt: entry.recordedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function configureAttendanceBuffer(deps: { db: Db; logger: ILogger }): void {
   attendanceDb = deps.db;
   attendanceLogger = deps.logger;
@@ -88,9 +107,15 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
 
   // Read without deleting — keys stay in Valkey until DB insert is confirmed.
   const rawValues = await valkey.mget(...keys);
-  const entries: PendingAttendance[] = rawValues
-    .filter((v): v is string => v !== null)
-    .map((v) => JSON.parse(v));
+  const entries: PendingAttendance[] = rawValues.flatMap((value) => {
+    if (value === null) return [];
+    const entry = parsePendingAttendance(value);
+    if (!entry) {
+      logger().warn("AttendanceBuffer ignored malformed pending entry");
+      return [];
+    }
+    return [entry];
+  });
 
   if (entries.length === 0) {
     // All individual keys expired between SMEMBERS and MGET — clean up the set atomically.

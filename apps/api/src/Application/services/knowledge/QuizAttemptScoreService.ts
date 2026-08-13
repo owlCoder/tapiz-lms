@@ -5,7 +5,7 @@ import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowle
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
-import type { QuizSubmitDto, AttemptResultDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { QuizSubmitDto, AttemptResultDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import { toAttemptResultDto } from "./quizScoringHelper";
 import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
@@ -24,7 +24,8 @@ export class QuizAttemptScoreService {
     private readonly startService: QuizAttemptStartService,
   ) {}
 
-  async submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
+  async submitAttempt(scope: AttemptStudentScope, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
+    const { attemptId, studentId } = scope;
     const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND);
@@ -74,7 +75,7 @@ export class QuizAttemptScoreService {
       // "already_pending" = network retry of the same submit — return same score, no error.
       // "already_committed" = flush already wrote to DB — read from DB for accurate result.
       if (bufferResult === "already_committed") {
-        return this.getAttemptResult(attemptId, studentId);
+        return this.getAttemptResult(scope);
       }
       // "ok" or "already_pending": score is in buffer (or already buffered), return immediately.
       return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, submittedAt));
@@ -82,7 +83,7 @@ export class QuizAttemptScoreService {
       // Valkey down — synchronous DB fallback so the submission is never lost.
       getAppLogger().warn("[QuizAttemptScoreService.submitAttempt] Valkey unavailable, falling back to sync DB submit");
       const [submitResult, colResult] = await Promise.all([
-        this.quizAttemptRepo.submitAttempt(attemptId, studentId, totalScore, maxScore, answers),
+        this.quizAttemptRepo.submitAttempt(scope, totalScore, maxScore, answers),
         quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
       ]);
       if (!submitResult.ok) return submitResult;
@@ -96,7 +97,8 @@ export class QuizAttemptScoreService {
     }
   }
 
-  async getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> {
+  async getAttemptResult(scope: AttemptStudentScope): Promise<Result<AttemptResultDto>> {
+    const { attemptId, studentId } = scope;
     const [attemptResult, quizAnswersResult] = await Promise.all([
       this.quizAttemptRepo.findAttempt(attemptId),
       this.quizAttemptRepo.findAttemptAnswers(attemptId),

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { serializeDates } from "../src/Presentation/contracts/respond";
+import { serializeDates } from "../src/presentation/contracts/respond";
 
 test("returns the exact same reference for a payload with no Date", () => {
   const payload = { id: 1, name: "x", tags: ["a", "b"], nested: { ok: true } };

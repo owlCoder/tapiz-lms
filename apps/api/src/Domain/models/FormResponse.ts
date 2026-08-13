@@ -1,4 +1,4 @@
-import { Form } from "./Form";
+import type { Form } from "./Form";
 
 export class FormResponse {
   id!: number;

@@ -8,7 +8,7 @@ import type { IScoreCellRepository } from "../../../Domain/repositories/scoreshe
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
-import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { QuizAttemptStartService } from "./QuizAttemptStartService";
 import { QuizAttemptScoreService } from "./QuizAttemptScoreService";
@@ -46,19 +46,19 @@ export class QuizAttemptService implements IQuizAttemptService {
     return this.startService.startAttempt(quizId, studentId);
   }
 
-  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
-    return this.startService.saveDraft(attemptId, studentId, answers);
+  saveDraft(scope: AttemptStudentScope, answers: Record<number, number[]>): Promise<Result<void>> {
+    return this.startService.saveDraft(scope, answers);
   }
-  recordFocusEvents(attemptId: number, studentId: number, events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>): Promise<Result<void>> {
-    return this.startService.recordFocusEvents(attemptId, studentId, events);
-  }
-
-  submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
-    return this.scoreService.submitAttempt(attemptId, studentId, dto);
+  recordFocusEvents(scope: AttemptStudentScope, events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>): Promise<Result<void>> {
+    return this.startService.recordFocusEvents(scope, events);
   }
 
-  getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> {
-    return this.scoreService.getAttemptResult(attemptId, studentId);
+  submitAttempt(scope: AttemptStudentScope, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
+    return this.scoreService.submitAttempt(scope, dto);
+  }
+
+  getAttemptResult(scope: AttemptStudentScope): Promise<Result<AttemptResultDto>> {
+    return this.scoreService.getAttemptResult(scope);
   }
 
   getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> {

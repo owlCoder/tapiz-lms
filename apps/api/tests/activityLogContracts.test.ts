@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(activityLogService: Partial<IActivityLogService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createActivityLogRouter } = await import("../src/Presentation/routes/activityLog/activityLogRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createActivityLogRouter } = await import("../src/presentation/routes/activityLog/activityLogRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/activity-log", createActivityLogRouter(activityLogService as IActivityLogService));

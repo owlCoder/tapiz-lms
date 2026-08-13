@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(studentService: Partial<IStudentBaseService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createStudentRouter } = await import("../src/Presentation/routes/student/studentRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createStudentRouter } = await import("../src/presentation/routes/student/studentRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/students", createStudentRouter(studentService as IStudentBaseService));
@@ -617,7 +617,7 @@ test("studentDelete: a service error (STUDENT_NOT_FOUND) surfaces with its mappe
 // ── manifest ──────────────────────────────────────────────────────────────────
 
 test("studentContractManifest: only studentList is Android-targeted, the other 5 routes are typescript-only", async () => {
-  const { studentContractManifest } = await import("../src/Presentation/contracts/student/studentContracts");
+  const { studentContractManifest } = await import("../src/presentation/contracts/student/studentContracts");
 
   assert.equal(studentContractManifest.routes.length, 6);
   for (const route of studentContractManifest.routes) {

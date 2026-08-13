@@ -245,7 +245,7 @@ test("activateLicense still revokes superseded key and syncs faculty snapshot", 
   assert.ok(cache.has(licenseCacheKey("faculty", 55)));
 });
 
-test("getCurrentForBinding still returns cached snapshot without hitting repositories again", async () => {
+test("getOrSyncCurrentForBinding still returns cached snapshot without hitting repositories again", async () => {
   const [{ LicenseService, Ok }, { licenseCacheKey }, { setAppLogger }] = await Promise.all([
     loadLicenseService(),
     loadLicenseCache(),
@@ -291,7 +291,7 @@ test("getCurrentForBinding still returns cached snapshot without hitting reposit
     universityRepo as never,
   );
 
-  const result = await service.getCurrentForBinding("faculty", 10);
+  const result = await service.getOrSyncCurrentForBinding("faculty", 10);
 
   assert.equal(result.ok, true);
   if (!result.ok) return;

@@ -8,8 +8,8 @@ process.env.JWT_SECRET = "test-secret";
 const studentToken = () => jwt.sign({ sub: 9, email: "student@example.com", role: "student" }, process.env.JWT_SECRET as string);
 
 async function buildApp(service: Partial<IAgendaService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAgendaRouter } = await import("../src/Presentation/routes/agenda/agendaRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAgendaRouter } = await import("../src/presentation/routes/agenda/agendaRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/agenda", createAgendaRouter(service as IAgendaService));

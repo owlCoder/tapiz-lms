@@ -4,7 +4,7 @@ import { cacheKey } from "../../shared/cacheKey";
 import { quizQuestionsKey } from "./quizCacheKeys";
 import { bufferSubmission, isSubmissionCommitted } from "./quizSubmitBuffer";
 import { getValkeyClient } from "./valkeyClient";
-import { getFlushDbOrThrow, getFlushLogger } from "./quizSubmitFlushContext";
+import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 
 const FINALIZE_BATCH_SIZE = 200;
 const ATTEMPT_DRAFT_KEY = (attemptId: number, studentId: number) =>
@@ -30,8 +30,8 @@ type QuizQuestionRow = {
   options: { id: number; is_correct: boolean }[];
 };
 
-async function loadQuestionsForQuiz(quizId: number): Promise<QuizQuestionRow[]> {
-  const db = getFlushDbOrThrow();
+async function loadQuestionsForQuiz(quizId: number, deps: QuizSubmitFlushDeps): Promise<QuizQuestionRow[]> {
+  const db = deps.db;
   const valkey = getValkeyClient();
 
   try {
@@ -56,8 +56,8 @@ async function loadQuestionsForQuiz(quizId: number): Promise<QuizQuestionRow[]> 
   }
 }
 
-export async function finalizeExpiredAttempts(): Promise<void> {
-  const db = getFlushDbOrThrow();
+export async function finalizeExpiredAttempts(deps: QuizSubmitFlushDeps): Promise<void> {
+  const db = deps.db;
   const valkey = getValkeyClient();
 
   const expiredRows = await db.execute(sql`
@@ -89,7 +89,7 @@ export async function finalizeExpiredAttempts(): Promise<void> {
   const quizIds = [...new Set(rows.map((row) => row.quiz_id))];
   const questionsByQuiz = new Map<number, QuizQuestionRow[]>();
   await Promise.all(quizIds.map(async (quizId) => {
-    questionsByQuiz.set(quizId, await loadQuestionsForQuiz(quizId));
+    questionsByQuiz.set(quizId, await loadQuestionsForQuiz(quizId, deps));
   }));
 
   const counterTtlSeconds = 72 * 3600;
@@ -137,9 +137,9 @@ export async function finalizeExpiredAttempts(): Promise<void> {
       }, counterTtlSeconds);
       finalized++;
     } catch (err) {
-      getFlushLogger().error(`[QuizSubmitBuffer.finalizeExpiredAttempts] attemptId=${row.attempt_id}`, err);
+      deps.logger.error(`[QuizSubmitBuffer.finalizeExpiredAttempts] attemptId=${row.attempt_id}`, err);
     }
   }));
 
-  if (finalized > 0) getFlushLogger().info(`[QuizSubmitBuffer.finalizeExpiredAttempts] finalized=${finalized}`);
+  if (finalized > 0) deps.logger.info(`[QuizSubmitBuffer.finalizeExpiredAttempts] finalized=${finalized}`);
 }

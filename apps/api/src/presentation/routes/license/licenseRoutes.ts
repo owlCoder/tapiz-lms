@@ -20,14 +20,14 @@ export function createLicenseRouter(licenseService: ILicenseService): Hono {
       }
 
       const facultyResult = user.facultyId
-        ? await licenseService.getCurrentForBinding("faculty", user.facultyId)
+        ? await licenseService.getOrSyncCurrentForBinding("faculty", user.facultyId)
         : null;
       if (facultyResult && !facultyResult.ok) {
         return sendError(c, facultyResult.error, facultyResult.statusCode);
       }
 
       const universityResult = user.universityId
-        ? await licenseService.getCurrentForBinding("university", user.universityId)
+        ? await licenseService.getOrSyncCurrentForBinding("university", user.universityId)
         : null;
       if (universityResult && !universityResult.ok) {
         return sendError(c, universityResult.error, universityResult.statusCode);

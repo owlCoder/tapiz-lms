@@ -17,8 +17,8 @@ async function buildApp(
   auditService?: Partial<IAuditService>,
   facultyAnalyticsService?: Partial<IFacultyAnalyticsService>,
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createFacultyManagerRouter } = await import("../src/Presentation/routes/faculty-manager/facultyManagerRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createFacultyManagerRouter } = await import("../src/presentation/routes/faculty-manager/facultyManagerRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route(

@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { z } from "zod";
 import { Hono } from "hono";
-import { respond } from "../src/Presentation/contracts/respond";
-import type { RouteContract } from "../src/Presentation/contracts/defineContract";
+import { respond } from "../src/presentation/contracts/respond";
+import type { RouteContract } from "../src/presentation/contracts/defineContract";
 
 /**
  * `respond()` must send the payload its contract describes — nothing more.

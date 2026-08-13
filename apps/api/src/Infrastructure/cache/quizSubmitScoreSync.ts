@@ -3,7 +3,7 @@ import { scoreColumns, scoreSheets } from "../db/schema";
 import { ScoreColumn } from "../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../Domain/models/ScoreSheet";
 import type { PendingSubmission } from "./quizSubmitBuffer";
-import { getFlushDbOrThrow, getFlushLogger, getFlushScoreCellRepo } from "./quizSubmitFlushContext";
+import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 
 export interface ScoreCellWriteResult {
   written: number;
@@ -21,8 +21,8 @@ export interface BackfillResult {
   reason?: string;
 }
 
-export async function flushScoreCells(entries: PendingSubmission[]): Promise<void> {
-  if (!getFlushScoreCellRepo()) return;
+export async function flushScoreCells(entries: PendingSubmission[], deps: QuizSubmitFlushDeps): Promise<void> {
+  if (!deps.scoreCellRepo) return;
 
   const byColumn = new Map<number, PendingSubmission[]>();
   for (const entry of entries) {
@@ -33,7 +33,7 @@ export async function flushScoreCells(entries: PendingSubmission[]): Promise<voi
   }
   if (byColumn.size === 0) return;
 
-  const db = getFlushDbOrThrow();
+  const db = deps.db;
   const columnIds = [...byColumn.keys()];
   const colRows = await db
     .select({ col: scoreColumns, sheet: scoreSheets })
@@ -52,19 +52,20 @@ export async function flushScoreCells(entries: PendingSubmission[]): Promise<voi
   for (const [columnId, group] of byColumn) {
     const colMeta = colMap.get(columnId);
     if (!colMeta) {
-      getFlushLogger().warn(`[QuizSubmitBuffer.flushScoreCells] columnId=${columnId} has no column/sheet; skipping ${group.length} score(s)`);
+      deps.logger.warn(`[QuizSubmitBuffer.flushScoreCells] columnId=${columnId} has no column/sheet; skipping ${group.length} score(s)`);
       continue;
     }
     await writeScoreCellsForColumn(
       colMeta.sheetId,
       columnId,
       group.map((entry) => ({ studentId: entry.studentId, score: entry.score })),
-    ).catch((err) => getFlushLogger().error(`[QuizSubmitBuffer.flushScoreCells] columnId=${columnId}`, err));
+      deps,
+    ).catch((err) => deps.logger.error(`[QuizSubmitBuffer.flushScoreCells] columnId=${columnId}`, err));
   }
 
   const withoutColumn = entries.filter((entry) => entry.scoreColumnId === null).length;
   if (withoutColumn > 0) {
-    getFlushLogger().warn(`[QuizSubmitBuffer.flushScoreCells] ${withoutColumn} submission(s) have no scoreColumnId - quiz not linked to a sheet column`);
+    deps.logger.warn(`[QuizSubmitBuffer.flushScoreCells] ${withoutColumn} submission(s) have no scoreColumnId - quiz not linked to a sheet column`);
   }
 }
 
@@ -72,12 +73,13 @@ export async function writeScoreCellsForColumn(
   sheetId: number,
   columnId: number,
   scores: Array<{ studentId: number; score: number }>,
+  deps: QuizSubmitFlushDeps,
 ): Promise<ScoreCellWriteResult> {
-  const scoreCellRepo = getFlushScoreCellRepo();
+  const scoreCellRepo = deps.scoreCellRepo;
   if (!scoreCellRepo) return { written: 0, rowsResolved: 0, reason: "flush not configured (scoreCellRepo missing)" };
   if (scores.length === 0) return { written: 0, rowsResolved: 0 };
 
-  const db = getFlushDbOrThrow();
+  const db = deps.db;
   const studentIds = scores.map((score) => score.studentId);
   const studentIdArray = sql`ARRAY[${sql.join(studentIds.map((id) => sql`${id}`), sql`, `)}]::int[]`;
 
@@ -114,7 +116,7 @@ export async function writeScoreCellsForColumn(
 
   const missing = scores.length - cells.length;
   if (missing > 0) {
-    getFlushLogger().warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: ${missing} score(s) had no resolvable student row`);
+    deps.logger.warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: ${missing} score(s) had no resolvable student row`);
   }
 
   if (cells.length === 0) {
@@ -125,14 +127,14 @@ export async function writeScoreCellsForColumn(
     cells.map((cell) => ({ rowId: cell.rowId, columnId: cell.columnId, value: String(cell.score) })),
   );
   if (!upsertResult.ok) {
-    getFlushLogger().error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);
+    deps.logger.error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);
     return { written: 0, rowsResolved: cells.length, reason: `upsertCells failed: ${upsertResult.error}` };
   }
   return { written: cells.length, rowsResolved: cells.length };
 }
 
-export async function backfillScoreCellsForQuiz(quizId: number): Promise<BackfillResult> {
-  const db = getFlushDbOrThrow();
+export async function backfillScoreCellsForQuiz(quizId: number, deps: QuizSubmitFlushDeps): Promise<BackfillResult> {
+  const db = deps.db;
   const base: BackfillResult = {
     written: 0,
     quizId,
@@ -149,7 +151,7 @@ export async function backfillScoreCellsForQuiz(quizId: number): Promise<Backfil
   base.columnId = columnId;
   if (columnId === null) {
     base.reason = "quiz has no scoreColumnId (not linked to a sheet column)";
-    getFlushLogger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
+    deps.logger.warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
     return base;
   }
 
@@ -162,7 +164,7 @@ export async function backfillScoreCellsForQuiz(quizId: number): Promise<Backfil
   base.sheetId = sheetId;
   if (!sheetId) {
     base.reason = `scoreColumnId=${columnId} does not exist (deleted column?)`;
-    getFlushLogger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
+    deps.logger.warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
     return base;
   }
 
@@ -180,10 +182,10 @@ export async function backfillScoreCellsForQuiz(quizId: number): Promise<Backfil
     return base;
   }
 
-  const result = await writeScoreCellsForColumn(sheetId, columnId, scores);
+  const result = await writeScoreCellsForColumn(sheetId, columnId, scores, deps);
   base.written = result.written;
   base.rowsResolved = result.rowsResolved;
   if (result.written === 0) base.reason = result.reason;
-  getFlushLogger().info(`[QuizSubmitBuffer.backfill] quizId=${quizId} sheetId=${sheetId} columnId=${columnId} attempts=${scores.length} written=${result.written}`);
+  deps.logger.info(`[QuizSubmitBuffer.backfill] quizId=${quizId} sheetId=${sheetId} columnId=${columnId} attempts=${scores.length} written=${result.written}`);
   return base;
 }

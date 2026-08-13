@@ -55,9 +55,9 @@ function buildAuto() {
   // Backend (Clean Architecture, optionally with RouteContract pilot)
   if (existsSync(join(ROOT, "src/Application/services"))) {
     add("Domains (services)", dirs("src/Application/services"));
-    add("Routes (legacy pattern)", dirs("src/Presentation/routes"));
-    if (existsSync(join(ROOT, "src/Presentation/contracts"))) {
-      add("Domains on RouteContract pattern", dirs("src/Presentation/contracts"));
+    add("Routes (legacy pattern)", dirs("src/presentation/routes"));
+    if (existsSync(join(ROOT, "src/presentation/contracts"))) {
+      add("Domains on RouteContract pattern", dirs("src/presentation/contracts"));
     }
     add("Repositories", dirs("src/Infrastructure/repositories"));
     return lines;

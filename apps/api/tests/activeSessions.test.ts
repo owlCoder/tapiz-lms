@@ -40,7 +40,7 @@ test("active sessions expose only opaque family DTOs and self-scoped revocation"
 test("revoked family access JWT is rejected immediately while the preserved current family remains valid", async () => {
   process.env.JWT_SECRET = "access-test-secret";
   const [{ configureSessionFamilyAccess }, { authenticate }] = await Promise.all([
-    import("../src/Application/services/auth/token/sessionFamilyAccess"), import("../src/Presentation/middleware/auth"),
+    import("../src/Application/services/auth/token/sessionFamilyAccess"), import("../src/presentation/middleware/auth"),
   ]);
   const revoked = "44444444-4444-4444-8444-444444444444";
   const current = "55555555-5555-4555-8555-555555555555";

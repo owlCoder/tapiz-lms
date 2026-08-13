@@ -27,8 +27,8 @@ async function buildApp(
   storageSettingsService: Partial<IStorageSettingsService>,
   planFeatures: string[] = ["byos_storage"],
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createStorageSettingsRouter } = await import("../src/Presentation/routes/storageSettings/storageSettingsRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createStorageSettingsRouter } = await import("../src/presentation/routes/storageSettings/storageSettingsRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -298,7 +298,7 @@ test("storageSettingsDisableByos: a service error surfaces with its mapped statu
 });
 
 test("storageSettingsContractManifest: all 3 routes require byos_storage feature, are institution-plan-gated, typescript-only", async () => {
-  const { storageSettingsContractManifest } = await import("../src/Presentation/contracts/storageSettings/storageSettingsContracts");
+  const { storageSettingsContractManifest } = await import("../src/presentation/contracts/storageSettings/storageSettingsContracts");
 
   assert.equal(storageSettingsContractManifest.routes.length, 3);
   for (const route of storageSettingsContractManifest.routes) {

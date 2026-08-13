@@ -9,7 +9,7 @@ import { runStaticDiagnostics } from "../src/Application/services/timetable/solv
 import { validateSolverResult } from "../src/Application/services/timetable/solver/validateResult";
 import { DEFAULT_OBJECTIVE_WEIGHTS, type SolverActivity, type SolverSlot } from "../src/Application/services/timetable/solver/TimetableOptimizer";
 import { expandWorkloadToRequirements } from "../src/Application/services/timetable/solver/workloadExpansion";
-import { generateFacultyScheduleBodySchema } from "../src/Presentation/schemas/timetableSchemas";
+import { generateFacultyScheduleBodySchema } from "../src/presentation/schemas/timetableSchemas";
 import type { RoomDto } from "../src/Domain/dto/resourceBooking/ResourceBookingDto";
 import { Ok } from "../src/shared/result";
 
@@ -854,7 +854,7 @@ test("generateVersion request guard: a realistic multi-subject fond semester is 
   // The guard bounds each workload from its own `studentCount` rather than charging every workload
   // the studentCount=2000 worst case — which rejected any request with 3+ workloads, including this
   // 5-subject/30-student semester that really expands to ~20 groups.
-  const { generateVersionBodySchema } = await import("../src/Presentation/schemas/timetableSchemas");
+  const { generateVersionBodySchema } = await import("../src/presentation/schemas/timetableSchemas");
   const workloads = Array.from({ length: 5 }, (_, i) => ({
     subjectId: i + 1, studentCount: 30, instructorIds: [100],
   }));

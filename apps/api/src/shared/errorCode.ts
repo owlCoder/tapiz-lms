@@ -98,6 +98,7 @@ export const MessageCode = {
   INVALID_OR_EXPIRED_CODE: "INVALID_OR_EXPIRED_CODE",
   INVALID_TOTP_CODE: "INVALID_TOTP_CODE",
   TWO_FA_INTERNAL_ERROR: "TWO_FA_INTERNAL_ERROR",
+  TWO_FA_DELIVERY_ERROR: "TWO_FA_DELIVERY_ERROR",
   WEBAUTHN_CHALLENGE_EXPIRED: "WEBAUTHN_CHALLENGE_EXPIRED",
   WEBAUTHN_VERIFICATION_FAILED: "WEBAUTHN_VERIFICATION_FAILED",
   WEBAUTHN_UNKNOWN_CREDENTIAL: "WEBAUTHN_UNKNOWN_CREDENTIAL",
@@ -482,6 +483,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   INVALID_OR_EXPIRED_CODE: 400,
   INVALID_TOTP_CODE: 400,
   TWO_FA_INTERNAL_ERROR: 500,
+  TWO_FA_DELIVERY_ERROR: 503,
   // 401 rather than 400: an unusable challenge means the sign-in did not happen, and the client
   // should restart the ceremony rather than treat it as a malformed request.
   WEBAUTHN_CHALLENGE_EXPIRED: 401,
@@ -781,7 +783,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   FORM_NOT_FOUND: "Form not found",
   FORM_NOT_FOUND_OR_FORBIDDEN: "Form not found or no permission",
   DOCUMENT_NOT_FOUND: "Document not found",
-  DECK_NOT_FOUND: "Presentation not found",
+  DECK_NOT_FOUND: "presentation not found",
   FOLDER_NOT_FOUND: "Folder not found",
   PARENT_FOLDER_NOT_FOUND: "Parent folder not found in this subject",
   TARGET_FOLDER_NOT_FOUND: "Target folder not found in this subject",
@@ -819,6 +821,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   INVALID_OR_EXPIRED_CODE: "Incorrect or expired code",
   INVALID_TOTP_CODE: "TOTP code is incorrect — check device time",
   TWO_FA_INTERNAL_ERROR: "Internal error while storing/verifying the 2FA code",
+  TWO_FA_DELIVERY_ERROR: "Unable to deliver the 2FA code; please try again",
   // Deliberately uniform and vague across the three sign-in failures: distinguishing "no such
   // credential" from "signature did not verify" would tell an attacker which credential IDs exist.
   WEBAUTHN_CHALLENGE_EXPIRED: "Sign-in request expired — try again",
@@ -862,8 +865,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   SLOT_FULL: "Slot is full",
   SLOT_ALREADY_REGISTERED: "Already registered for this slot",
   DOCUMENT_BEING_EDITED: "Document is currently being edited",
-  DECK_BEING_EDITED: "Presentation is currently being edited",
-  DECK_LOCKED: "Presentation is locked by its owner",
+  DECK_BEING_EDITED: "presentation is currently being edited",
+  DECK_LOCKED: "presentation is locked by its owner",
   QUESTION_LOCKED: "Question is locked because quiz attempts exist",
   QUESTION_BANK_LOCKED: "Question bank is locked because a student is currently taking a quiz",
   QUIZ_ALREADY_ACTIVE: "Quiz is already active, refresh the page",

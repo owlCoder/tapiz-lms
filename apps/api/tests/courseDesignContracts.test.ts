@@ -22,8 +22,8 @@ const workspace: CourseDesignWorkspaceDto = {
 };
 
 async function buildApp(service: Partial<ICourseDesignService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createCourseDesignRouter } = await import("../src/Presentation/routes/courseDesign/courseDesignRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createCourseDesignRouter } = await import("../src/presentation/routes/courseDesign/courseDesignRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/course-design", createCourseDesignRouter(service as ICourseDesignService));

@@ -138,7 +138,7 @@ export class LicenseLifecycleService {
     return Ok(undefined);
   }
 
-  getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
-    return this.snapshotService.getCurrentForBinding(boundType, boundId);
+  getOrSyncCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
+    return this.snapshotService.getOrSyncCurrentForBinding(boundType, boundId);
   }
 }

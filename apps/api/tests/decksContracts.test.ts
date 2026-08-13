@@ -42,8 +42,8 @@ async function buildDeckApp(
   realtimeTokenService: RealtimeTokenService = fakeRealtimeTokenService(),
   transferService: unknown = undefined,
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDeckRouter } = await import("../src/Presentation/routes/decks/deckRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDeckRouter } = await import("../src/presentation/routes/decks/deckRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -64,8 +64,8 @@ async function buildDeckApp(
 }
 
 async function buildFolderApp(folderService: Partial<IDeckFolderService>, planFeatures: string[] = ["decks"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDeckFolderRouter } = await import("../src/Presentation/routes/decks/deckFolderRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDeckFolderRouter } = await import("../src/presentation/routes/decks/deckFolderRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -698,7 +698,7 @@ test("deckExportArchiveBulk: without a bearer token is rejected with 401", async
 });
 
 test("decksContractManifest: 17 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
-  const { decksContractManifest } = await import("../src/Presentation/contracts/decks/decksContracts");
+  const { decksContractManifest } = await import("../src/presentation/contracts/decks/decksContracts");
   // setLock + exportPdf came with deck locking / PDF export; the two "shared with me" badge
   // routes were dropped when subject membership started granting edit outright. realtimeToken
   // came with deck presence, mirroring the document one.
@@ -712,7 +712,7 @@ test("decksContractManifest: 17 routes, assistant-only, 'decks' feature-gated, t
 });
 
 test("deckFoldersContractManifest: 6 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
-  const { deckFoldersContractManifest } = await import("../src/Presentation/contracts/decks/deckFoldersContracts");
+  const { deckFoldersContractManifest } = await import("../src/presentation/contracts/decks/deckFoldersContracts");
   assert.equal(deckFoldersContractManifest.routes.length, 6);
   for (const route of deckFoldersContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });

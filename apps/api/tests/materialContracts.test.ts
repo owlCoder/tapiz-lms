@@ -32,8 +32,8 @@ async function buildApp(
   planFeatures: string[] = ["materials"],
   archiveService: Partial<IMaterialArchiveService> = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createMaterialRouter } = await import("../src/Presentation/routes/material/materialRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createMaterialRouter } = await import("../src/presentation/routes/material/materialRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -48,8 +48,8 @@ async function buildApp(
 }
 
 async function buildPublicApp(tokenService: Partial<IMaterialPublicTokenService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createPublicMaterialRouter } = await import("../src/Presentation/routes/material/materialPublicRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createPublicMaterialRouter } = await import("../src/presentation/routes/material/materialPublicRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/public/materials", createPublicMaterialRouter(tokenService as IMaterialPublicTokenService));
@@ -598,7 +598,7 @@ test("publicMaterialDownload: attachment download streams bytes with caller-set 
 // ── manifest sanity ──────────────────────────────────────────────────────────
 
 test("materialContractManifest: 14 routes, assistant-only writes use [assistant], reads use the full authenticated role list", async () => {
-  const { materialContractManifest } = await import("../src/Presentation/contracts/material/materialContracts");
+  const { materialContractManifest } = await import("../src/presentation/contracts/material/materialContracts");
 
   assert.equal(materialContractManifest.routes.length, 14);
   const readOps = new Set([
@@ -617,7 +617,7 @@ test("materialContractManifest: 14 routes, assistant-only writes use [assistant]
 });
 
 test("publicMaterialContractManifest: 2 routes, unauthenticated", async () => {
-  const { publicMaterialContractManifest } = await import("../src/Presentation/contracts/material/materialContracts");
+  const { publicMaterialContractManifest } = await import("../src/presentation/contracts/material/materialContracts");
 
   assert.equal(publicMaterialContractManifest.routes.length, 2);
   for (const route of publicMaterialContractManifest.routes) {

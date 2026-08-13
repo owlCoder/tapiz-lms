@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import { timingSafeEqual } from "crypto";
 import type { WeeklyDigestService } from "../../../Application/services/report/WeeklyDigestService";
 import { sendError } from "../../middleware/errorHandler";
+import { isCronAuthorized } from "../../middleware/cronAuth";
 
 /**
  * @deprecated Superseded by `/reports/digest/run?cadence=weekly` (#71), which covers both cadences
@@ -18,10 +18,7 @@ export function createWeeklyDigestCronRouter(weeklyDigestService: WeeklyDigestSe
   const r = new Hono();
 
   r.post("/weekly-digest/run", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     const result = await weeklyDigestService.sendDigests();

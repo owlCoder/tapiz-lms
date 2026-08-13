@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Hono } from "hono";
 
-import { correlationId, CORRELATION_ID_HEADER } from "../src/Presentation/middleware/correlationId";
+import { correlationId, CORRELATION_ID_HEADER } from "../src/presentation/middleware/correlationId";
 import { getCorrelationId } from "../src/Infrastructure/logging/requestContext";
 
 function buildApp() {

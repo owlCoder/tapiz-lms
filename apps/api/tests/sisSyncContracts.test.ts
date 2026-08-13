@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sisSyncContractManifest } from "../src/Presentation/contracts/sisSync/sisSyncContracts";
+import { sisSyncContractManifest } from "../src/presentation/contracts/sisSync/sisSyncContracts";
 
 test("sis sync contracts expose admin-only TypeScript operations", () => {
   const operationIds = sisSyncContractManifest.routes.map((route) => route.operationId);

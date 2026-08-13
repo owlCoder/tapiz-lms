@@ -1,6 +1,6 @@
 import type { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
 import type { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
-import type { IAttendanceStatisticsService } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
+import type { IAttendanceStatisticsService, StudentStatsPagedInput } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
 import type { Result } from "../../../shared/result";
 import type { Attendance } from "../../../Domain/models/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
@@ -34,7 +34,7 @@ export class AttendanceService implements IAttendanceService {
 
   getStatsBySubject(subjectId: number, assistantId: number): Promise<Result<AttendanceStats>> { return this.stats.getStatsBySubject(subjectId, assistantId); }
   getMatrixBySubject(subjectId: number, assistantId: number): Promise<Result<AttendanceMatrix>> { return this.stats.getMatrixBySubject(subjectId, assistantId); }
-  getStudentStatsPaged(subjectId: number, query: PageQuery, search: string | undefined, sortKey: string, sortDir: "asc" | "desc", absenceThreshold: number, assistantId: number): Promise<Result<PageResult<StudentStatsRow>>> { return this.stats.getStudentStatsPaged(subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId); }
+  getStudentStatsPaged(input: StudentStatsPagedInput): Promise<Result<PageResult<StudentStatsRow>>> { return this.stats.getStudentStatsPaged(input); }
   getWeeklyTrend(subjectId: number, assistantId: number): Promise<Result<AttendanceWeeklyTrend>> { return this.stats.getWeeklyTrend(subjectId, assistantId); }
   getHeatmap(subjectId: number, assistantId: number, minSessions: number): Promise<Result<AttendanceHeatmap>> { return this.stats.getHeatmap(subjectId, assistantId, minSessions); }
 }

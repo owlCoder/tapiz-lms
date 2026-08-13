@@ -83,8 +83,8 @@ async function buildApp(profileRepo: Partial<IOAuthProfileRepository>, grantRepo
   setAppLogger(silentLogger);
   setValkeyClient(makeFakeRedis());
 
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createOAuthRouter } = await import("../src/Presentation/routes/oauth/oauthRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createOAuthRouter } = await import("../src/presentation/routes/oauth/oauthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/oauth", createOAuthRouter(profileRepo as IOAuthProfileRepository, grantRepo ?? makeFakeGrantRepo()));
@@ -648,7 +648,7 @@ test("oauthConnectionRevoke: a valid, owned grant is revoked and returns { ok: t
 // ── Manifest sanity ────────────────────────────────────────────────────────
 
 test("oauthContractManifest: all 5 routes are typescript-only clientTargets (no Android consumer)", async () => {
-  const { oauthContractManifest } = await import("../src/Presentation/contracts/oauth/oauthContracts");
+  const { oauthContractManifest } = await import("../src/presentation/contracts/oauth/oauthContracts");
 
   assert.equal(oauthContractManifest.routes.length, 5);
   for (const route of oauthContractManifest.routes) {

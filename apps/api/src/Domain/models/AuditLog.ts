@@ -58,9 +58,13 @@ export const auditActions = [
   "chair_archived",
   // Admin
   "faculty_created",
+  "faculty_updated",
   "faculty_deleted",
   "university_created",
+  "university_updated",
   "university_deleted",
+  "department_updated",
+  "chair_updated",
   "manager_created",
   "manager_deleted",
   // Billing / invoices

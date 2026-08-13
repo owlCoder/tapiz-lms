@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(sessionService: Partial<ISessionBaseService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createSessionRouter } = await import("../src/Presentation/routes/session/sessionRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createSessionRouter } = await import("../src/presentation/routes/session/sessionRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/sessions", createSessionRouter(sessionService as ISessionBaseService));
@@ -502,7 +502,7 @@ test("sessionInvalidate: a not-found/not-owned session surfaces as 404 SLOT_NOT_
 // ── Client targeting ──────────────────────────────────────────────────────────
 
 test("sessionContractManifest: 4 of 7 routes target android (excludes sessionDelete, sessionGenerate, sessionInvalidate)", async () => {
-  const { sessionContractManifest } = await import("../src/Presentation/contracts/session/sessionContracts");
+  const { sessionContractManifest } = await import("../src/presentation/contracts/session/sessionContracts");
 
   const androidRoutes = sessionContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = sessionContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
@@ -520,7 +520,7 @@ test("sessionContractManifest: 4 of 7 routes target android (excludes sessionDel
 });
 
 test("sessionContractManifest: 6 routes are assistant-only, 1 (sessionStudent) is student-only", async () => {
-  const { sessionContractManifest } = await import("../src/Presentation/contracts/session/sessionContracts");
+  const { sessionContractManifest } = await import("../src/presentation/contracts/session/sessionContracts");
 
   const assistantRoutes = sessionContractManifest.routes.filter(
     (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),

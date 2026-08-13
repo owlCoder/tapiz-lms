@@ -52,8 +52,8 @@ async function buildApp(
   service: Partial<ITimetableService>,
   pdfClient: Partial<TimetablePdfClient> = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createTimetableRouter } = await import("../src/Presentation/routes/timetable/timetableRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createTimetableRouter } = await import("../src/presentation/routes/timetable/timetableRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/timetable", createTimetableRouter(

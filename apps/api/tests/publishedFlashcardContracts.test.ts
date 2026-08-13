@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(service: Partial<IPublishedFlashcardService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createPublishedFlashcardRouter } = await import("../src/Presentation/routes/flashcard/publishedFlashcardRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createPublishedFlashcardRouter } = await import("../src/presentation/routes/flashcard/publishedFlashcardRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/published-flashcards", createPublishedFlashcardRouter(service as IPublishedFlashcardService));
@@ -464,7 +464,7 @@ test("studentPublishedFlashcardCards: the reading student comes from the token",
 // ── Manifest shape: role split and path ordering ─────────────────────────────
 
 test("publishedFlashcardContractManifest: literal paths are registered before the /:id ones", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/Presentation/contracts/flashcard/publishedFlashcardContracts");
+  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
 
   const paths = publishedFlashcardContractManifest.routes.map((r) => r.path);
   // Hono matches in registration order, so a `/:id`-shaped route registered before `/mine`
@@ -495,7 +495,7 @@ test("publishedFlashcardContractManifest: GET /mine resolves to the list route, 
 });
 
 test("publishedFlashcardContractManifest: mutating routes are assistant-only, browse routes student-only", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/Presentation/contracts/flashcard/publishedFlashcardContracts");
+  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
 
   const byId = new Map(publishedFlashcardContractManifest.routes.map((r) => [r.operationId, r]));
 
@@ -511,7 +511,7 @@ test("publishedFlashcardContractManifest: mutating routes are assistant-only, br
 });
 
 test("publishedFlashcardContractManifest: no route is dual-role, so there is no owner-kind branch", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/Presentation/contracts/flashcard/publishedFlashcardContracts");
+  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
 
   for (const route of publishedFlashcardContractManifest.routes) {
     assert.equal(route.security?.roles?.length, 1, `${route.operationId} must be single-role`);

@@ -72,7 +72,14 @@ export function createApiUsageRouter(apiUsageService: IApiUsageService): Hono {
     apiUsageQuotaUpdate: async (c, { params, body }) => {
       const user = c.get("user");
       const scope = scopeForUser(user, {});
-      const result = await apiUsageService.setQuota(params.id, body.monthlyRequestBudget, body.warningThresholds, body.enabled, user.sub, scope);
+      const result = await apiUsageService.setQuota({
+        apiKeyId: params.id,
+        budget: body.monthlyRequestBudget,
+        thresholds: body.warningThresholds,
+        enabled: body.enabled,
+        actorId: user.sub,
+        scope,
+      });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, apiUsageQuotaUpdateContract, 200, result.value);
     },

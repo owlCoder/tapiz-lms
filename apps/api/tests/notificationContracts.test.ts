@@ -22,8 +22,8 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
 }
 
 async function buildApp(notificationService: Partial<INotificationBaseService>, planFeatures: string[] = ["notifications"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createNotificationRouter } = await import("../src/Presentation/routes/notification/notificationRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createNotificationRouter } = await import("../src/presentation/routes/notification/notificationRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {

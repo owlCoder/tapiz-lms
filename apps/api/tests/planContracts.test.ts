@@ -7,8 +7,8 @@ import type { PlanDefinition } from "../src/Domain/repositories/plan/IPlanDefini
 process.env.JWT_SECRET = "test-secret";
 
 async function buildApp(planDefinitionService: Partial<IPlanDefinitionService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createPlanRouter } = await import("../src/Presentation/routes/plan/planRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createPlanRouter } = await import("../src/presentation/routes/plan/planRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/plans", createPlanRouter(planDefinitionService as IPlanDefinitionService));

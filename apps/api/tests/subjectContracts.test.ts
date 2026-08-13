@@ -12,8 +12,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(subjectService: Partial<ISubjectService>, subjectTemplateService: Partial<ISubjectTemplateService> = {}) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createSubjectRouter } = await import("../src/Presentation/routes/subject/subjectRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createSubjectRouter } = await import("../src/presentation/routes/subject/subjectRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/subjects", createSubjectRouter(subjectService as ISubjectService, subjectTemplateService as ISubjectTemplateService));
@@ -938,13 +938,13 @@ test("subjectTemplatePreview: student and malformed academic year are rejected b
 });
 
 test("subjectContractManifest: has exactly 26 routes", async () => {
-  const { subjectContractManifest } = await import("../src/Presentation/contracts/subject/subjectContracts");
+  const { subjectContractManifest } = await import("../src/presentation/contracts/subject/subjectContracts");
 
   assert.equal(subjectContractManifest.routes.length, 26);
 });
 
 test("subjectContractManifest: Android-consumed routes (verified against apps/android Retrofit interfaces) include the android clientTarget", async () => {
-  const { subjectContractManifest } = await import("../src/Presentation/contracts/subject/subjectContracts");
+  const { subjectContractManifest } = await import("../src/presentation/contracts/subject/subjectContracts");
 
   const androidOperationIds = [
     "subjectGetAvailableStudents", "subjectGetMy", "subjectGetMyInactive", "subjectGetEnrolled",
@@ -959,7 +959,7 @@ test("subjectContractManifest: Android-consumed routes (verified against apps/an
 });
 
 test("subjectContractManifest: routes with no Android consumer stay typescript-only", async () => {
-  const { subjectContractManifest } = await import("../src/Presentation/contracts/subject/subjectContracts");
+  const { subjectContractManifest } = await import("../src/presentation/contracts/subject/subjectContracts");
 
   const typescriptOnlyIds = [
     "subjectGetAll", "subjectSelfUnenroll", "subjectCreate", "subjectReorder",

@@ -18,7 +18,7 @@ export const subjects = pgTable("subjects", {
   // global QR_ROTATE_INTERVAL_SEC default", which is exactly what every existing subject did
   // before this column existed, so no subject changes cadence on deploy. Only a subject that
   // explicitly opts into a faster/slower roll stores a number here.
-  // Bounds are enforced in Zod (see Presentation/schemas/subjectSchemas.ts), not by a CHECK,
+  // Bounds are enforced in Zod (see presentation/schemas/subjectSchemas.ts), not by a CHECK,
   // matching how absenceThreshold/minAttendancePct are handled on this table.
   qrRotateIntervalSec:  integer("qr_rotate_interval_sec"),
   isActive:             boolean("isActive").notNull().default(true),

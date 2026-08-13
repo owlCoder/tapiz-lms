@@ -35,14 +35,13 @@ async function buildService(captured: Captured, recordResult: unknown = { ok: tr
     {} as never,
     {
       recordFocusEvents: async (
-        attemptId: number,
-        studentId: number,
+        scope: { attemptId: number; studentId: number },
         events: AttemptFocusEvent[],
         countIncrement: number,
         maxEvents: number,
       ) => {
-        captured.attemptId = attemptId;
-        captured.studentId = studentId;
+        captured.attemptId = scope.attemptId;
+        captured.studentId = scope.studentId;
         captured.events = events;
         captured.countIncrement = countIncrement;
         captured.maxEvents = maxEvents;
@@ -64,7 +63,7 @@ test("focus events: the server assigns `at`, so a client cannot backdate a depar
   const service = await buildService(captured);
   const before = Date.now();
 
-  await service.recordFocusEvents(10, 3, [
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [
     { kind: "window-blur", awayMs: 1200, at: "1999-01-01T00:00:00.000Z" } as never,
   ]);
 
@@ -78,7 +77,7 @@ test("focus events: successive events in one batch keep a distinct, increasing o
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  await service.recordFocusEvents(10, 3, [
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [
     ev("window-blur", 100), ev("visibility-hidden", 200), ev("fullscreen-exit", 300),
   ]);
 
@@ -93,7 +92,7 @@ test("focus events: an implausible awayMs is recorded as unknown rather than as 
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  await service.recordFocusEvents(10, 3, [
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [
     ev("window-blur", -5),
     ev("window-blur", Number.NaN),
     ev("window-blur", 99 * 24 * 60 * 60 * 1000),
@@ -113,7 +112,7 @@ test("focus events: one request cannot write an unbounded batch", async () => {
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  await service.recordFocusEvents(10, 3, Array.from({ length: 500 }, () => ev("window-blur", 10)));
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, Array.from({ length: 500 }, () => ev("window-blur", 10)));
 
   assert.ok(captured.events!.length <= 20, `a batch must be bounded, got ${captured.events!.length}`);
 });
@@ -128,7 +127,7 @@ test("focus events: the counter counts departures reported, not the events that 
   const service = await buildService(captured);
 
   // The route schema admits up to 50 events per request, which is more than the list keeps.
-  await service.recordFocusEvents(10, 3, Array.from({ length: 50 }, () => ev("window-blur", 10)));
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, Array.from({ length: 50 }, () => ev("window-blur", 10)));
 
   assert.equal(captured.countIncrement, 50, "every reported departure must be counted");
   assert.ok(
@@ -142,7 +141,7 @@ test("focus events: an ordinary batch counts exactly once per event", async () =
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  await service.recordFocusEvents(10, 3, [ev("window-blur", 10), ev("fullscreen-exit", 20)]);
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [ev("window-blur", 10), ev("fullscreen-exit", 20)]);
 
   assert.equal(captured.countIncrement, 2);
   assert.equal(captured.events!.length, 2);
@@ -156,7 +155,7 @@ test("focus events: an over-long batch keeps its NEWEST events, matching how the
   const service = await buildService(captured);
 
   // Distinguishable head and tail: the first 40 are blurs, the last 10 are fullscreen exits.
-  await service.recordFocusEvents(10, 3, [
+  await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [
     ...Array.from({ length: 40 }, () => ev("window-blur", 10)),
     ...Array.from({ length: 10 }, () => ev("fullscreen-exit", 20)),
   ]);
@@ -172,7 +171,7 @@ test("focus events: an empty batch is a no-op that never reaches the database", 
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  const result = await service.recordFocusEvents(10, 3, []);
+  const result = await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, []);
 
   assert.equal(result.ok, true);
   assert.equal(captured.calls, 0);
@@ -183,7 +182,7 @@ test("focus events: the caller's own student id is passed through, never one fro
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured);
 
-  await service.recordFocusEvents(10, 42, [ev("window-blur", 10)]);
+  await service.recordFocusEvents({ attemptId: 10, studentId: 42 }, [ev("window-blur", 10)]);
 
   assert.equal(captured.studentId, 42);
   assert.equal(captured.attemptId, 10);
@@ -194,7 +193,7 @@ test("focus events: a failed write surfaces as an error instead of a false succe
   const captured: Captured = { calls: 0 };
   const service = await buildService(captured, { ok: false, error: "nope", statusCode: 404 });
 
-  const result = await service.recordFocusEvents(10, 3, [ev("window-blur", 10)]);
+  const result = await service.recordFocusEvents({ attemptId: 10, studentId: 3 }, [ev("window-blur", 10)]);
 
   assert.equal(result.ok, false);
 });
@@ -244,7 +243,7 @@ test("lockdown: what is recorded actually reaches the assistant's results view",
   assert.match(dto, /StudentAttemptRowDto[\s\S]*?focusLossCount: number;/, "the assistant-facing row DTO must carry the counter");
 
   // ...and the response schema lets them through `respond()`, which strips undeclared keys.
-  const schema = read("src/Presentation/contracts/knowledge/knowledgeResponses.ts");
+  const schema = read("src/presentation/contracts/knowledge/knowledgeResponses.ts");
   assert.match(schema, /focusLossCount: z\.int\(\)\.default\(0\)/, "the response schema must declare the counter or respond() strips it");
   assert.match(schema, /focusEvents: z[\s\S]{0,400}?\.default\(\[\]\)/, "the response schema must declare the events");
 });

@@ -6,7 +6,7 @@ import { Hono } from "hono";
 process.env.JWT_SECRET = "test-secret";
 
 test("faculty manager mutation waits for audit log before responding", async () => {
-  const { createFmStudentRouter } = await import("../src/Presentation/routes/faculty-manager/fmStudentRoutes");
+  const { createFmStudentRouter } = await import("../src/presentation/routes/faculty-manager/fmStudentRoutes");
 
   let releaseAudit!: () => void;
   const auditStarted = new Promise<void>((resolve) => {

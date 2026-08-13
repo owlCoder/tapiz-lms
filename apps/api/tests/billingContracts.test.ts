@@ -12,8 +12,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(invoiceService: Partial<IInvoiceService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createBillingRouter } = await import("../src/Presentation/routes/billing/billingRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createBillingRouter } = await import("../src/presentation/routes/billing/billingRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/admin/billing", createBillingRouter(invoiceService as IInvoiceService));
@@ -447,7 +447,7 @@ test("billingPdf: without a bearer token is rejected with 401", async () => {
 });
 
 test("billingContractManifest: 11 of 14 routes are super_admin-only (billingUsage/billingUsageForecast also allow faculty_manager, billingCostSummary is faculty_manager-only); billingPdf/billingUsageOverview/billingCostSummary stay typescript-only", async () => {
-  const { billingContractManifest } = await import("../src/Presentation/contracts/billing/billingContracts");
+  const { billingContractManifest } = await import("../src/presentation/contracts/billing/billingContracts");
 
   assert.equal(billingContractManifest.routes.length, 14);
   const typescriptOnly = new Set(["billingPdf", "billingUsageOverview", "billingCostSummary"]);

@@ -9,7 +9,7 @@ import { Ok } from "../src/shared/result";
 
 test("integration telemetry records stable operationId/status/latency only", async () => {
   process.env.JWT_SECRET = "test-secret";
-  const { createIntegrationRouter } = await import("../src/Presentation/routes/integration/integrationRoutes");
+  const { createIntegrationRouter } = await import("../src/presentation/routes/integration/integrationRoutes");
   const records: Array<Record<string, unknown>> = [];
   const apiKeyService = { verify: async () => Ok({ apiKeyId: 7, universityId: 1, facultyId: null, scopes: ["students:read"] }) } as unknown as IApiKeyService;
   const integrationService = { getStudents: async () => Ok([]) } as unknown as IIntegrationService;

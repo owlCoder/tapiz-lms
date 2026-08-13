@@ -18,8 +18,8 @@ const studentToken = signToken({
 });
 
 async function buildApp(service: Partial<IWebauthnService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createWebauthnRouter } = await import("../src/Presentation/routes/auth/webauthnRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createWebauthnRouter } = await import("../src/presentation/routes/auth/webauthnRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/auth", createWebauthnRouter(service as IWebauthnService));

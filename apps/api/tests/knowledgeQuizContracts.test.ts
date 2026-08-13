@@ -25,8 +25,8 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
 }
 
 async function buildApp(quizService: Partial<IQuizService>, planFeatures: string[] = ["quizzes"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createQuizRouter } = await import("../src/Presentation/routes/knowledge/quizRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createQuizRouter } = await import("../src/presentation/routes/knowledge/quizRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -361,7 +361,7 @@ test("GET /:quizId/my-attempts (NOT migrated, Android-consumed): a student gets 
 // ── Client targeting / scope confirmation ──────────────────────────────────────
 
 test("quizContractManifest: every migrated route is typescript-only (no android target)", async () => {
-  const { quizContractManifest } = await import("../src/Presentation/contracts/knowledge/quizContracts");
+  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
 
   for (const route of quizContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
@@ -369,7 +369,7 @@ test("quizContractManifest: every migrated route is typescript-only (no android 
 });
 
 test("quizContractManifest: contains exactly the 11 migrated operations (start/my-attempts/subject excluded)", async () => {
-  const { quizContractManifest } = await import("../src/Presentation/contracts/knowledge/quizContracts");
+  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
 
   const operationIds = quizContractManifest.routes.map((r) => r.operationId).sort();
   assert.deepEqual(operationIds, [

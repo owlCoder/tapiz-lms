@@ -39,8 +39,13 @@ export class TwoFactorService implements ITwoFactorService {
     const code = generateCode();
     const stored = await this._storeEntry(email, { code, id: identity.id, role: identity.role });
     if (!stored.ok) return stored;
-    try { await this.emailService.send2FACode(email, code); } catch (e) { this.logger.error("Greška pri slanju email 2FA koda", e); }
-    return Ok(undefined);
+    try {
+      await this.emailService.send2FACode(email, code);
+      return Ok(undefined);
+    } catch (e) {
+      this.logger.error("2FA email delivery failed", e);
+      return ErrCode(MessageCode.TWO_FA_DELIVERY_ERROR);
+    }
   }
 
   // ── TOTP identity store (no email) ───────────────────────────────────────

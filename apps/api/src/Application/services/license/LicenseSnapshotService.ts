@@ -68,7 +68,7 @@ export class LicenseSnapshotService {
     }
   }
 
-  async getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
+  async getOrSyncCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
     const cached = await getLicenseSnapshot(boundType, boundId);
     if (cached) return Ok(cached);
 

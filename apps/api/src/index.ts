@@ -1,10 +1,9 @@
 import "dotenv/config";
 import { serve } from "@hono/node-server";
-import { app } from "./app";
+import { app, startWorkers, stopQuizSubmitWorker } from "./app";
 import { pool } from "./Infrastructure/db/index";
 import { stopAttendanceFlushWorker } from "./Infrastructure/cache/attendanceBuffer";
 import { closeValkeyClient } from "./Infrastructure/cache/valkeyClient";
-import { startWorkers } from "./Infrastructure/di/container";
 import { getAppLogger } from "./Infrastructure/logging/appLogger";
 
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
@@ -31,6 +30,7 @@ async function shutdown() {
   apiServer.close();
   docsServer?.close();
   await stopAttendanceFlushWorker().catch((err) => logger.error("Attendance flush worker shutdown failed", err));
+  await stopQuizSubmitWorker().catch((err) => logger.error("Quiz submit flush worker shutdown failed", err));
   await pool.end().catch((err) => logger.error("DB pool shutdown failed", err));
   await closeValkeyClient().catch((err) => logger.error("Valkey shutdown failed", err));
 }

@@ -1,7 +1,7 @@
-import { Attendance } from "./Attendance";
-import { Subject } from "./Subject";
-import { Assistant } from "./Assistant";
-import { SessionType } from "../types";
+import type { Attendance } from "./Attendance";
+import type { Subject } from "./Subject";
+import type { Assistant } from "./Assistant";
+import type { SessionType } from "../types";
 
 export class Session {
   id!: number;

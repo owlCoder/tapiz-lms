@@ -58,7 +58,7 @@ export class QuestionRepository implements IQuestionRepository {
     }
   }
 
-  async updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
+  async updateQuestion(bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
       if (await hasStartedAttempts(this.db, questionId)) {
         return ErrCode(MessageCode.QUESTION_LOCKED);
@@ -107,7 +107,7 @@ export class QuestionRepository implements IQuestionRepository {
     }
   }
 
-  async deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>> {
+  async deleteQuestion(bankId: number, questionId: number): Promise<Result<boolean>> {
     try {
       if (await hasStartedAttempts(this.db, questionId)) {
         return ErrCode(MessageCode.QUESTION_LOCKED);

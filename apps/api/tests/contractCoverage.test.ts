@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import type { ContractManifest } from "../src/Presentation/contracts/defineContract";
+import type { ContractManifest } from "../src/presentation/contracts/defineContract";
 import { UNTESTED_ROUTE_BASELINE } from "./contractCoverageBaseline";
 
 /*
@@ -19,7 +19,7 @@ import { UNTESTED_ROUTE_BASELINE } from "./contractCoverageBaseline";
  * moment its manifest file lands; there is no list to forget to update.
  */
 
-const CONTRACTS_DIR = path.join(import.meta.dirname, "../src/Presentation/contracts");
+const CONTRACTS_DIR = path.join(import.meta.dirname, "../src/presentation/contracts");
 const TESTS_DIR = import.meta.dirname;
 
 /**

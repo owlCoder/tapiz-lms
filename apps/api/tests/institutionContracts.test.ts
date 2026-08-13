@@ -6,8 +6,8 @@ import type { IInstitutionService } from "../src/Domain/services/institution/IIn
 process.env.JWT_SECRET = "test-secret";
 
 async function buildApp(institutionService: Partial<IInstitutionService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createInstitutionRouter } = await import("../src/Presentation/routes/institution/institutionRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createInstitutionRouter } = await import("../src/presentation/routes/institution/institutionRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/institutions", createInstitutionRouter(institutionService as IInstitutionService));

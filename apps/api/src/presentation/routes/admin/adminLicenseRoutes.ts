@@ -1,4 +1,3 @@
-import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
@@ -10,6 +9,7 @@ import {
   licenseAdminUpgradeContract,
 } from "../../contracts/license/licenseAdminContracts";
 import { respond } from "../../contracts/respond";
+import { isCronAuthorized } from "../../middleware/cronAuth";
 
 export function createAdminLicenseRouter(licenseService: ILicenseService): Hono {
   const r = new Hono();
@@ -18,10 +18,7 @@ export function createAdminLicenseRouter(licenseService: ILicenseService): Hono 
   // `ContractSecurity` variant, so it stays directly registered outside the contract manifest
   // (same precedent as `oauthToken`'s Basic-or-body-secret check).
   r.post("/expire-due", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
 
@@ -33,10 +30,7 @@ export function createAdminLicenseRouter(licenseService: ILicenseService): Hono 
   // Same CRON_SECRET-bearer precedent as `/expire-due` above — a scheduled job (not a user),
   // no `ContractSecurity` variant fits, so this stays outside the contract manifest too.
   r.post("/send-expiry-reminders", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
 

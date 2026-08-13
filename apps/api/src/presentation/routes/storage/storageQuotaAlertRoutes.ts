@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import { timingSafeEqual } from "crypto";
 import type { StorageQuotaAlertService } from "../../../Application/services/storage/StorageQuotaAlertService";
 import { sendError } from "../../middleware/errorHandler";
+import { isCronAuthorized } from "../../middleware/cronAuth";
 
 /**
  * POST /storage/quota-alerts/run — protected external cron endpoint; requires the
@@ -13,10 +13,7 @@ export function createStorageQuotaAlertRouter(storageQuotaAlertService: StorageQ
   const r = new Hono();
 
   r.post("/quota-alerts/run", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     const result = await storageQuotaAlertService.checkAndSendAlerts();

@@ -13,8 +13,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(licenseService: Partial<ILicenseService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAdminLicenseRouter } = await import("../src/Presentation/routes/admin/adminLicenseRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAdminLicenseRouter } = await import("../src/presentation/routes/admin/adminLicenseRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/admin/licenses", createAdminLicenseRouter(licenseService as ILicenseService));
@@ -172,7 +172,7 @@ test("expire-due: with the correct CRON_SECRET bearer succeeds even without a us
 });
 
 test("licenseAdminContractManifest: all 11 routes are super_admin-only and Android-targeted", async () => {
-  const { licenseAdminContractManifest } = await import("../src/Presentation/contracts/license/licenseAdminContracts");
+  const { licenseAdminContractManifest } = await import("../src/presentation/contracts/license/licenseAdminContracts");
 
   assert.equal(licenseAdminContractManifest.routes.length, 11);
   for (const route of licenseAdminContractManifest.routes) {

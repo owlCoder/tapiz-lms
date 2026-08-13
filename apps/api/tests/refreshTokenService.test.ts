@@ -112,7 +112,7 @@ test("refresh credentials are rejected by normal API authentication", async () =
   setSecrets();
   const [{ RefreshTokenService }, { authenticate }] = await Promise.all([
     import("../src/Application/services/auth/token/RefreshTokenService"),
-    import("../src/Presentation/middleware/auth"),
+    import("../src/presentation/middleware/auth"),
   ]);
   const app = new Hono();
   app.get("/protected", authenticate, (c) => c.json({ ok: true }));

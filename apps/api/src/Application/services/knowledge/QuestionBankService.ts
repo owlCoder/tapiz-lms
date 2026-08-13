@@ -112,7 +112,7 @@ export class QuestionBankService implements IQuestionBankService {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
-    return this.questionRepo.updateQuestion(questionId, bankId, dto);
+    return this.questionRepo.updateQuestion(bankId, questionId, dto);
   }
 
   async importBank(
@@ -128,7 +128,7 @@ export class QuestionBankService implements IQuestionBankService {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
-    const result = await this.questionRepo.deleteQuestion(questionId, bankId);
+    const result = await this.questionRepo.deleteQuestion(bankId, questionId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.QUESTION_NOT_FOUND);
     return Ok(undefined);

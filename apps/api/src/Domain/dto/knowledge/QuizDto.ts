@@ -108,6 +108,12 @@ export interface QuizSubmitDto {
   answers: SubmitAnswerDto[];
 }
 
+/** Identifies a student-owned attempt across draft, focus, submit, and result workflows. */
+export interface AttemptStudentScope {
+  attemptId: number;
+  studentId: number;
+}
+
 export interface AttemptResultDto {
   attemptId: number;
   score: number;

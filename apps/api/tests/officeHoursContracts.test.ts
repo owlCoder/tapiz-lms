@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(officeHoursService: Partial<IOfficeHoursService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createOfficeHoursRouter } = await import("../src/Presentation/routes/officeHours/officeHoursRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createOfficeHoursRouter } = await import("../src/presentation/routes/officeHours/officeHoursRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/office-hours", createOfficeHoursRouter(officeHoursService as IOfficeHoursService));
@@ -181,7 +181,7 @@ test("officeHoursSlotBookings: a not-owned/not-found slot surfaces as 404 SLOT_N
 });
 
 test("officeHoursSlotBookings: the contract declares a 404 response (matches runtime SLOT_NOT_FOUND behavior)", async () => {
-  const { getSlotBookingsContract } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { getSlotBookingsContract } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   assert.ok(getSlotBookingsContract.responses[404], "getSlotBookingsContract must declare a 404 response");
 });
@@ -217,7 +217,7 @@ test("officeHoursUpdateSlot: a not-found/not-owned slot surfaces as 404 SLOT_NOT
 });
 
 test("officeHoursUpdateSlot: the contract declares a 404 response (matches runtime SLOT_NOT_FOUND behavior)", async () => {
-  const { updateSlotContract } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { updateSlotContract } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   assert.ok(updateSlotContract.responses[404], "updateSlotContract must declare a 404 response");
 });
@@ -234,7 +234,7 @@ test("officeHoursDeleteSlot: a not-found/not-owned slot surfaces as 404 SLOT_NOT
 });
 
 test("officeHoursDeleteSlot: the contract declares a 404 response (matches runtime SLOT_NOT_FOUND behavior)", async () => {
-  const { deleteSlotContract } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { deleteSlotContract } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   assert.ok(deleteSlotContract.responses[404], "deleteSlotContract must declare a 404 response");
 });
@@ -325,7 +325,7 @@ test("officeHoursBookSlot: a not-found slot surfaces as 404 SLOT_NOT_FOUND", asy
 });
 
 test("officeHoursBookSlot: the contract declares a 404 response (matches runtime SLOT_NOT_FOUND behavior)", async () => {
-  const { bookSlotContract } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { bookSlotContract } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   assert.ok(bookSlotContract.responses[404], "bookSlotContract must declare a 404 response");
 });
@@ -379,7 +379,7 @@ test("officeHoursCancelBooking: a not-found registration surfaces as 404 REGISTR
 });
 
 test("officeHoursCancelBooking: the contract declares a 404 response (matches runtime REGISTRATION_NOT_FOUND behavior)", async () => {
-  const { cancelBookingContract } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { cancelBookingContract } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   assert.ok(cancelBookingContract.responses[404], "cancelBookingContract must declare a 404 response");
 });
@@ -422,7 +422,7 @@ test("officeHoursMyBookings: a student gets a schema-valid list with nullable fi
 // ── Client targeting ──────────────────────────────────────────────────────────
 
 test("officeHoursContractManifest: all 9 routes target android (student app + apps/android-admin)", async () => {
-  const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   const androidRoutes = officeHoursContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
 
@@ -433,7 +433,7 @@ test("officeHoursContractManifest: all 9 routes target android (student app + ap
 });
 
 test("officeHoursContractManifest: student routes target android with student role", async () => {
-  const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   const studentRoutes = officeHoursContractManifest.routes.filter(
     (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
@@ -446,7 +446,7 @@ test("officeHoursContractManifest: student routes target android with student ro
 });
 
 test("officeHoursContractManifest: assistant routes target android too (apps/android-admin)", async () => {
-  const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
 
   const assistantRoutes = officeHoursContractManifest.routes.filter(
     (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),

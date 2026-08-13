@@ -1,25 +1,10 @@
 import { getValkeyClient } from "./valkeyClient";
 import { getAppLogger } from "../logging/appLogger";
+import { withTimeout } from "../../shared/withTimeout";
 
 // Mirror cacheHelper's per-op timeout so a slow/unavailable Valkey never blocks
 // the request: a queued command that resolves seconds later is worse than a miss.
 const VALKEY_OP_TIMEOUT_MS = 250;
-
-function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("valkey_timeout")), timeoutMs);
-    promise.then(
-      (value) => {
-        clearTimeout(timer);
-        resolve(value);
-      },
-      (err) => {
-        clearTimeout(timer);
-        reject(err);
-      },
-    );
-  });
-}
 
 export interface CacheWithFallbackOptions<T> {
   /** Full cache key (already namespaced via cacheKey()). */
@@ -52,7 +37,7 @@ export async function cacheWithFallback<T>(opts: CacheWithFallbackOptions<T>): P
   const redis = getValkeyClient();
 
   try {
-    const cached = await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS);
+    const cached = await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS, "cache read");
     if (cached !== null) {
       try {
         return deserialize(cached);
@@ -67,7 +52,7 @@ export async function cacheWithFallback<T>(opts: CacheWithFallbackOptions<T>): P
 
   const fresh = await fetch();
   try {
-    await withTimeout(redis.setex(key, ttlSeconds, serialize(fresh)), VALKEY_OP_TIMEOUT_MS);
+    await withTimeout(redis.setex(key, ttlSeconds, serialize(fresh)), VALKEY_OP_TIMEOUT_MS, "cache write");
   } catch (err) {
     getAppLogger().warn("[cacheWithFallback] cache write-back failed", { key, err });
   }

@@ -63,8 +63,8 @@ afterEach(async () => {
 });
 
 async function buildHealthApp(healthStatusService?: { getSnapshot: () => Promise<unknown> }) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createHealthRouter } = await import("../src/Presentation/routes/system/healthRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createHealthRouter } = await import("../src/presentation/routes/system/healthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/health", createHealthRouter(undefined, healthStatusService as never));
@@ -72,8 +72,8 @@ async function buildHealthApp(healthStatusService?: { getSnapshot: () => Promise
 }
 
 async function buildMaintenanceApp(maintenanceService: Partial<IMaintenanceService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createMaintenanceRouter } = await import("../src/Presentation/routes/system/maintenanceRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createMaintenanceRouter } = await import("../src/presentation/routes/system/maintenanceRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/maintenance", createMaintenanceRouter(maintenanceService as IMaintenanceService));
@@ -90,8 +90,8 @@ async function buildMaintenanceApp(maintenanceService: Partial<IMaintenanceServi
  * `systemContracts.ts`.
  */
 async function buildAppWithHealthAlias() {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createHealthRouter } = await import("../src/Presentation/routes/system/healthRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createHealthRouter } = await import("../src/presentation/routes/system/healthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.get("/health", (c) =>
@@ -463,7 +463,7 @@ test("maintenanceStop: super_admin deactivates maintenance and gets the exact le
 // ---- manifest sanity ----
 
 test("systemContracts: healthContractManifest contains the three reachable public routes — healthFull is deliberately excluded", async () => {
-  const { healthContractManifest } = await import("../src/Presentation/contracts/system/systemContracts");
+  const { healthContractManifest } = await import("../src/presentation/contracts/system/systemContracts");
 
   const byId = Object.fromEntries(healthContractManifest.routes.map((r) => [r.operationId, r]));
   assert.equal(healthContractManifest.routes.length, 3);
@@ -474,14 +474,14 @@ test("systemContracts: healthContractManifest contains the three reachable publi
 });
 
 test("systemContracts: healthFullContract is exported standalone (for the route file/respond() to use) but is not reachable via healthContractManifest", async () => {
-  const { healthFullContract, healthContractManifest } = await import("../src/Presentation/contracts/system/systemContracts");
+  const { healthFullContract, healthContractManifest } = await import("../src/presentation/contracts/system/systemContracts");
 
   assert.deepEqual(healthFullContract.security, { type: "bearer", roles: ["super_admin"] });
   assert.ok(!healthContractManifest.routes.includes(healthFullContract));
 });
 
 test("systemContracts: maintenance mutation routes are super_admin-only, status read is public", async () => {
-  const { maintenanceContractManifest } = await import("../src/Presentation/contracts/system/systemContracts");
+  const { maintenanceContractManifest } = await import("../src/presentation/contracts/system/systemContracts");
 
   const byId = Object.fromEntries(maintenanceContractManifest.routes.map((r) => [r.operationId, r]));
   assert.deepEqual(byId.maintenanceStatus?.security, { type: "none" });
@@ -491,7 +491,7 @@ test("systemContracts: maintenance mutation routes are super_admin-only, status 
 
 test("systemContracts: health stays typescript-only; all 3 maintenance routes are now Android-targeted", async () => {
   const { healthContractManifest, maintenanceContractManifest } = await import(
-    "../src/Presentation/contracts/system/systemContracts"
+    "../src/presentation/contracts/system/systemContracts"
   );
 
   for (const route of healthContractManifest.routes) {

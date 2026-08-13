@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type Redis from "ioredis";
 import { getReadyValkeyClient } from "./valkeyClient";
 import type { ApiUsageRecordInput } from "../../Domain/services/apiUsage/IApiUsageService";
@@ -129,7 +130,7 @@ export class ApiUsageCounterStore implements IApiUsageCounterStore {
 
   async acquireFlushLock(bucketStart: Date): Promise<string | null> {
     const redis = await this.client();
-    const token = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const token = randomUUID();
     const acquired = await redis.set(lockKey(bucketStart), token, "EX", LOCK_TTL_SECONDS, "NX");
     return acquired === "OK" ? token : null;
   }

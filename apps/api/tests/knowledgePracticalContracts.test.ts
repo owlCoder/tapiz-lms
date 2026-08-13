@@ -33,8 +33,8 @@ async function buildPracticalApp(
   submissionService: Partial<ISubmissionGradingService> = {},
   planFeatures: string[] = ["practical_activities"],
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createPracticalRouter } = await import("../src/Presentation/routes/knowledge/practicalRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createPracticalRouter } = await import("../src/presentation/routes/knowledge/practicalRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -49,8 +49,8 @@ async function buildPracticalApp(
 }
 
 async function buildKnowledgeApp(tagService?: Partial<IQuestionTagService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createKnowledgeRouter } = await import("../src/Presentation/routes/knowledge/knowledgeRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createKnowledgeRouter } = await import("../src/presentation/routes/knowledge/knowledgeRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route(
@@ -384,9 +384,9 @@ test("knowledgeQuestionTagsSet: returns the preserved Serbian message as 200", a
 // ── Client targeting ────────────────────────────────────────────────────────────
 
 test("practicalContractManifest + submissionContractManifest + tagContractManifest: every route is typescript-only (no android target)", async () => {
-  const { practicalContractManifest } = await import("../src/Presentation/contracts/knowledge/practicalContracts");
-  const { submissionContractManifest } = await import("../src/Presentation/contracts/knowledge/submissionContracts");
-  const { tagContractManifest } = await import("../src/Presentation/contracts/knowledge/tagContracts");
+  const { practicalContractManifest } = await import("../src/presentation/contracts/knowledge/practicalContracts");
+  const { submissionContractManifest } = await import("../src/presentation/contracts/knowledge/submissionContracts");
+  const { tagContractManifest } = await import("../src/presentation/contracts/knowledge/tagContracts");
 
   for (const manifest of [practicalContractManifest, submissionContractManifest, tagContractManifest]) {
     for (const route of manifest.routes) {

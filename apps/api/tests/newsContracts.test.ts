@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(newsService: Partial<INewsService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createNewsRouter } = await import("../src/Presentation/routes/news/newsRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createNewsRouter } = await import("../src/presentation/routes/news/newsRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/news", createNewsRouter(newsService as INewsService));

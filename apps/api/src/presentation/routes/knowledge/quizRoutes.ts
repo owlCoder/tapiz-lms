@@ -6,7 +6,7 @@ import type { IQuizService } from "../../../Domain/services/knowledge/IQuizServi
 import type { IQuizAvailabilityService } from "../../../Domain/services/knowledge/IQuizAvailabilityService";
 import { quizIdParamSchema } from "../../schemas/knowledge/quizSchemas";
 import { pageQuerySchema, subjectIdParamSchema } from "../../schemas/knowledge/bankSchemas";
-import { flushQuizSubmissions, backfillScoreCellsForQuiz } from "../../../Infrastructure/cache/quizSubmitFlush";
+import type { QuizSubmitFlushService } from "../../../Infrastructure/cache/quizSubmitFlush";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
@@ -32,6 +32,7 @@ export function createQuizRouter(
    * respond 501, rather than silently 404-ing and looking like a routing bug.
    */
   availabilityService?: IQuizAvailabilityService,
+  quizSubmitFlush?: QuizSubmitFlushService,
 ): Hono {
   const r = new Hono();
 
@@ -75,7 +76,7 @@ export function createQuizRouter(
   // waiting for the periodic cron. Global + lock-guarded (no-op if a flush is already running),
   // and best-effort: a flush failure must not block viewing results — the cron is the safety net.
   const drainBufferBeforeRead = async () => {
-    try { await flushQuizSubmissions(true); } catch { /* cron will catch up */ }
+    try { await quizSubmitFlush?.flushQuizSubmissions(true); } catch { /* cron will catch up */ }
   };
 
   mountContractRouter(r, quizContractManifest, {
@@ -116,7 +117,7 @@ export function createQuizRouter(
       // Ownership is enforced by getResults above. Now reconcile the score sheet from submitted
       // attempts so grades land even for submissions that flushed before the score-cell write was
       // correct, or students added to the sheet later. Idempotent, best-effort.
-      try { await backfillScoreCellsForQuiz(params.quizId); } catch { /* non-fatal */ }
+      try { await quizSubmitFlush?.backfillScoreCellsForQuiz(params.quizId); } catch { /* non-fatal */ }
       return respond(c, quizResultsContract, 200, result.value);
     },
 
@@ -125,7 +126,7 @@ export function createQuizRouter(
       const owner = await quizService.getResults(params.quizId, c.get("user").sub);
       if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
       await drainBufferBeforeRead();
-      const { written } = await backfillScoreCellsForQuiz(params.quizId);
+      const { written } = await quizSubmitFlush!.backfillScoreCellsForQuiz(params.quizId);
       return respond(c, quizSyncGradesContract, 200, { written });
     },
 

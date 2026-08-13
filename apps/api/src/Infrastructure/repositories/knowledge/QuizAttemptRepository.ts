@@ -7,6 +7,7 @@ import type {
   AttemptAnswerResultDto,
   QuestionAnalyticsDataDto,
   SubmitAnswerDto,
+  AttemptStudentScope,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { Result } from "../../../shared/result";
@@ -19,9 +20,9 @@ interface IQuizAttemptLifecycleRepository {
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
-  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>>;
-  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>>;
-  submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
+  saveDraft(scope: AttemptStudentScope, answers: Record<number, number[]>): Promise<Result<void>>;
+  recordFocusEvents(scope: AttemptStudentScope, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>>;
+  submitAttempt(scope: AttemptStudentScope, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
   findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>>;
 }
 
@@ -64,14 +65,14 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>> {
     return this.lifecycle.findAttemptQuestions(attemptId);
   }
-  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
-    return this.lifecycle.saveDraft(attemptId, studentId, answers);
+  saveDraft(scope: AttemptStudentScope, answers: Record<number, number[]>): Promise<Result<void>> {
+    return this.lifecycle.saveDraft(scope, answers);
   }
-  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>> {
-    return this.lifecycle.recordFocusEvents(attemptId, studentId, events, countIncrement, maxEvents);
+  recordFocusEvents(scope: AttemptStudentScope, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>> {
+    return this.lifecycle.recordFocusEvents(scope, events, countIncrement, maxEvents);
   }
-  submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
-    return this.lifecycle.submitAttempt(attemptId, studentId, score, maxScore, answers);
+  submitAttempt(scope: AttemptStudentScope, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+    return this.lifecycle.submitAttempt(scope, score, maxScore, answers);
   }
   findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>> {
     return this.lifecycle.findStudentAttempts(quizId, studentId);

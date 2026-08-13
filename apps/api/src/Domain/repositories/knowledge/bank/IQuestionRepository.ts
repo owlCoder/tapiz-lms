@@ -10,8 +10,8 @@ import type {
 export interface IQuestionRepository {
   addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;
   addQuestionsBulk(bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>>;
-  updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
-  deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>>;
+  updateQuestion(bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
+  deleteQuestion(bankId: number, questionId: number): Promise<Result<boolean>>;
   findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
   /**
    * Like `findQuestionsByIds`, but additionally constrained to one bank.

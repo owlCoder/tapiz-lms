@@ -27,8 +27,8 @@ async function buildApp(
   planFeatures: string[] = ["posts"],
   postTemplateService: Partial<IPostTemplateService> = {},
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createPostRouter } = await import("../src/Presentation/routes/post/postRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createPostRouter } = await import("../src/presentation/routes/post/postRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {

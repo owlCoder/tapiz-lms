@@ -1,5 +1,6 @@
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { cacheKey } from "../../../shared/cacheKey";
+import { withTimeout } from "../../../shared/withTimeout";
 import type {
   IIntegrationHealthProbe,
   IntegrationHealthComponent,
@@ -38,22 +39,6 @@ const DEFAULT_STALE_AFTER_SECONDS = 180;
 const DEFAULT_TIMEOUT_MS = 2_000;
 const STATUS_CACHE_KEY = cacheKey("health", "status");
 const EXTERNAL_COMPONENTS: IntegrationHealthExternalComponent[] = ["email", "storage", "pdf", "excel"];
-
-function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("health_check_timeout")), timeoutMs);
-    promise.then(
-      (value) => {
-        clearTimeout(timer);
-        resolve(value);
-      },
-      (error) => {
-        clearTimeout(timer);
-        reject(error);
-      },
-    );
-  });
-}
 
 function unavailable(detailCode: IntegrationHealthDetailCode): IntegrationHealthComponent {
   return { status: "unavailable", checkMode: "readiness", detailCode };
@@ -95,11 +80,11 @@ export class IntegrationHealthService {
     const timeoutMs = this.deps.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     const [coreResults, externalResults] = await Promise.all([
       Promise.allSettled([
-        withTimeout(this.deps.checkDatabase(), timeoutMs),
-        withTimeout(this.deps.checkCache(), timeoutMs),
+        withTimeout(this.deps.checkDatabase(), timeoutMs, "database health check"),
+        withTimeout(this.deps.checkCache(), timeoutMs, "cache health check"),
       ]),
       Promise.allSettled(
-        EXTERNAL_COMPONENTS.map((component) => withTimeout(this.deps.probe.check(component), timeoutMs)),
+        EXTERNAL_COMPONENTS.map((component) => withTimeout(this.deps.probe.check(component), timeoutMs, `${component} health check`)),
       ),
     ]);
 
@@ -148,4 +133,3 @@ export class IntegrationHealthService {
     return "operational";
   }
 }
-

@@ -111,8 +111,8 @@ export class LicenseService implements ILicenseService {
     return this.lifecycleService.deleteLicense(existing.value, actorId);
   }
 
-  async getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
-    return this.lifecycleService.getCurrentForBinding(boundType, boundId);
+  async getOrSyncCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {
+    return this.lifecycleService.getOrSyncCurrentForBinding(boundType, boundId);
   }
 
   async expireDueLicenses(now = new Date()): Promise<Result<License[]>> {

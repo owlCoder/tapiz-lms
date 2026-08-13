@@ -1,4 +1,4 @@
-import { IAttendanceStatisticsService } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
+import { IAttendanceStatisticsService, StudentStatsPagedInput } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
 import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
 import { IAttendanceWeeklyTrendRepository } from "../../../Domain/repositories/attendance/IAttendanceWeeklyTrendRepository";
 import { IAttendanceHeatmapRepository } from "../../../Domain/repositories/attendance/IAttendanceHeatmapRepository";
@@ -9,7 +9,7 @@ import { AttendanceHeatmap } from "../../../Domain/dto/attendance/AttendanceHeat
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
 import { Result, ErrCode, Ok, resultErrorMessage } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { PageQuery, PageResult } from "../../../shared/pagination";
+import { PageResult } from "../../../shared/pagination";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
@@ -39,11 +39,11 @@ export class AttendanceStatisticsService implements IAttendanceStatisticsService
     return this.statsRepo.getMatrixBySubject(subjectId);
   }
 
-  async getStudentStatsPaged(subjectId: number, query: PageQuery, search: string | undefined, sortKey: string, sortDir: "asc" | "desc", absenceThreshold: number, assistantId: number): Promise<Result<PageResult<StudentStatsRow>>> {
-    const access = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+  async getStudentStatsPaged(input: StudentStatsPagedInput): Promise<Result<PageResult<StudentStatsRow>>> {
+    const access = await this.subjectAssistantRepo.hasAccess(input.assistantId, input.subjectId);
     if (!access.ok) return access;
     if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
-    return this.statsRepo.getStudentStatsPaged(subjectId, query, search, sortKey, sortDir, absenceThreshold);
+    return this.statsRepo.getStudentStatsPaged(input.subjectId, input.query, input.search, input.sortKey, input.sortDir, input.absenceThreshold);
   }
 
   async getWeeklyTrend(subjectId: number, assistantId: number): Promise<Result<AttendanceWeeklyTrend>> {

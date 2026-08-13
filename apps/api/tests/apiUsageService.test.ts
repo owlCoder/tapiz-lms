@@ -31,7 +31,7 @@ test("quota validation remains soft and only stores metadata", async () => {
     upsertQuota: async (...args: unknown[]) => { saved = args; return Ok({ apiKeyId: 4, monthlyRequestBudget: 100, warningThresholds: [75, 100], enabled: true, createdBy: 2, createdAt: new Date(), updatedAt: new Date() }); },
   } as unknown as IApiUsageRepository;
   const service = new ApiUsageService(repo, counter({ count: 0 }));
-  const result = await service.setQuota(4, 100, [100, 75], true, 2, { facultyId: 9 });
+  const result = await service.setQuota({ apiKeyId: 4, budget: 100, thresholds: [100, 75], enabled: true, actorId: 2, scope: { facultyId: 9 } });
   assert.equal(result.ok, true);
   assert.deepEqual(saved, [4, 100, [75, 100], true, 2]);
 });

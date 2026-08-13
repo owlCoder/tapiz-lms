@@ -1,7 +1,7 @@
-import { Assistant } from "./Assistant";
-import { Subject } from "./Subject";
-import { ScoreColumn } from "./ScoreColumn";
-import { ScoreRow } from "./ScoreRow";
+import type { Assistant } from "./Assistant";
+import type { Subject } from "./Subject";
+import type { ScoreColumn } from "./ScoreColumn";
+import type { ScoreRow } from "./ScoreRow";
 
 export class ScoreSheet {
   id!: number;

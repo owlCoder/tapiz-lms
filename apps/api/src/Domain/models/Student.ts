@@ -1,6 +1,6 @@
-import { Attendance } from "./Attendance";
-import { DigestCadence } from "./DigestCadence";
-import { StudentSubject } from "./StudentSubject";
+import type { Attendance } from "./Attendance";
+import type { DigestCadence } from "./DigestCadence";
+import type { StudentSubject } from "./StudentSubject";
 
 export class Student {
   id!: number;

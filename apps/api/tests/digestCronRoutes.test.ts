@@ -15,8 +15,8 @@ const AUTH = { authorization: `Bearer ${process.env.CRON_SECRET}` };
 async function buildApp(
   sendDigests: (cadence: DigestRunCadence) => Promise<unknown>,
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createDigestCronRouter } = await import("../src/Presentation/routes/report/digestCronRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createDigestCronRouter } = await import("../src/presentation/routes/report/digestCronRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/reports", createDigestCronRouter({ sendDigests } as never));

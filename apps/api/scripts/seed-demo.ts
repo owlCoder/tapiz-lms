@@ -64,7 +64,7 @@ const DEMO_CODE_PREFIX = "DEMO-";
  * One password for every demo account. Safe only because this script cannot run against
  * production; the guard below is what makes that true, not this comment.
  */
-const DEMO_PASSWORD = "DemoLozinka123!";
+const demoCredential = process.env.E2E_DEMO_PASSWORD ?? "DemoLozinka123!";
 
 const ACADEMIC_YEAR = "2026/27";
 const STUDENT_COUNT = 24;
@@ -703,7 +703,7 @@ async function main() {
     logger.info(`Realigned drifted id sequences: ${repaired.join(", ")}`);
   }
 
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, BCRYPT_ROUNDS);
+  const passwordHash = await bcrypt.hash(demoCredential, BCRYPT_ROUNDS);
 
   const { university, faculty, department, program } = await seedInstitution(counts);
   const people = await seedPeople(
@@ -748,12 +748,9 @@ async function main() {
     logger.info(`  ${v > 0 ? `created ${v}` : "up to date"} ${k}`);
   }
   logger.info("");
-  logger.info(`  password (all demo accounts): ${DEMO_PASSWORD}`);
   logger.info(`  assistant: nastavnik@${DEMO_DOMAIN}`);
   logger.info(`  faculty manager: uprava@${DEMO_DOMAIN}`);
   logger.info(`  student: student01@${DEMO_DOMAIN}`);
-  const liveTokens = sessionRows.filter((s) => s.isActive).map((s) => s.qrToken);
-  logger.info(`  live QR tokens: ${liveTokens.join(", ")}`);
 }
 
 main()

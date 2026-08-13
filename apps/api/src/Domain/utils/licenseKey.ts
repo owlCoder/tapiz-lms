@@ -1,3 +1,5 @@
+import { randomInt } from "node:crypto";
+
 const KEY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function checksum(body: string): string {
@@ -23,7 +25,7 @@ export function isValidLicenseKeyFormat(key: string): boolean {
 }
 
 export function makeLicenseKey(): string {
-  const chunk = () => Array.from({ length: 4 }, () => KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)]).join("");
+  const chunk = () => Array.from({ length: 4 }, () => KEY_ALPHABET[randomInt(KEY_ALPHABET.length)]).join("");
   const body = `TPZ-${chunk()}-${chunk()}-${chunk()}-${chunk()}`;
   return `${body}-${checksum(body)}`;
 }

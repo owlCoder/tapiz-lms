@@ -22,8 +22,8 @@ const adminToken = signToken({
 });
 
 async function buildApp(service: Partial<ILoginAnomalyService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createLoginEventRouter } = await import("../src/Presentation/routes/auth/loginEventRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createLoginEventRouter } = await import("../src/presentation/routes/auth/loginEventRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/auth", createLoginEventRouter(service as ILoginAnomalyService));

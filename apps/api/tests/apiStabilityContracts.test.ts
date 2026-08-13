@@ -3,10 +3,10 @@ import { test } from "node:test";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 
-import { buildOpenApiDocument } from "../src/Presentation/openapi/buildOpenApiDocument";
-import { errorEnvelopeSchema } from "../src/Presentation/contracts/envelopes";
-import { correlationId } from "../src/Presentation/middleware/correlationId";
-import { errorHandler, sendError } from "../src/Presentation/middleware/errorHandler";
+import { buildOpenApiDocument } from "../src/presentation/openapi/buildOpenApiDocument";
+import { errorEnvelopeSchema } from "../src/presentation/contracts/envelopes";
+import { correlationId } from "../src/presentation/middleware/correlationId";
+import { errorHandler, sendError } from "../src/presentation/middleware/errorHandler";
 import { structuredError } from "../src/shared/result";
 
 test("contract freeze: auth, subject and timetable operations are documented with correlation headers", () => {

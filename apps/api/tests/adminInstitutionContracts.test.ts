@@ -15,8 +15,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(institutionService: Partial<IInstitutionService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAdminInstitutionRouter } = await import("../src/Presentation/routes/admin/adminInstitutionRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAdminInstitutionRouter } = await import("../src/presentation/routes/admin/adminInstitutionRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/institutions/admin", createAdminInstitutionRouter(institutionService as IInstitutionService));
@@ -380,7 +380,7 @@ test("adminInstitutionListDepartmentsByFaculty: an invalid response shape is rej
 // ── Manifest sanity ───────────────────────────────────────────────────────────
 
 test("adminInstitutionContractManifest: all 16 routes are super_admin-only and now Android-targeted", async () => {
-  const { adminInstitutionContractManifest } = await import("../src/Presentation/contracts/admin/adminInstitutionContracts");
+  const { adminInstitutionContractManifest } = await import("../src/presentation/contracts/admin/adminInstitutionContracts");
 
   assert.equal(adminInstitutionContractManifest.routes.length, 16);
   for (const route of adminInstitutionContractManifest.routes) {

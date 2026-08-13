@@ -8,6 +8,7 @@
     "dev": "nodemon --exec tsx src/index.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src api",
     "test": "tsx --test tests/**/*.test.ts",
     "test:e2e": "tsx --test tests/e2e/*.e2e.ts",
     "check:env": "node scripts/checkRequiredEnv.mjs",

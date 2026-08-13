@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { webhookContractManifest } from "../src/Presentation/contracts/webhook/webhookContracts";
+import { webhookContractManifest } from "../src/presentation/contracts/webhook/webhookContracts";
 
 test("webhook contracts cover endpoint, subscription and delivery workflows", () => {
   const operationIds = webhookContractManifest.routes.map((route) => route.operationId);

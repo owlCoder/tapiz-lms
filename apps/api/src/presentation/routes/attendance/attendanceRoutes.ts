@@ -1,4 +1,3 @@
-import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import { sendError, sendSuccess } from "../../middleware/errorHandler";
 import { SuccessCode } from "../../../shared/successCode";
@@ -23,6 +22,7 @@ import {
   attendanceWeeklyTrendContract,
   attendanceHeatmapContract,
 } from "../../contracts/attendance/attendanceContracts";
+import { isCronAuthorized } from "../../middleware/cronAuth";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();
@@ -32,10 +32,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // auth, a dynamic env-backed secret compared via timingSafeEqual — doesn't fit any
   // ContractSecurity variant cleanly.
   r.post("/flush", async (c) => {
-    const secret = process.env.CRON_SECRET;
-    const provided = Buffer.from(c.req.header("authorization") ?? "");
-    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
-    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+    if (!isCronAuthorized(c.req.header("authorization"))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     await flushAll();
@@ -112,13 +109,15 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
     // GET /student-stats?subjectId=N&page=1&limit=20&search=&sortKey=index&sortDir=asc&absenceThreshold=5
     attendanceStudentStats: async (c, { query }) => {
       const result = await attendanceService.getStudentStatsPaged(
-        query.subjectId,
-        { page: query.page, limit: query.limit },
-        query.search,
-        query.sortKey,
-        query.sortDir,
-        query.absenceThreshold,
-        c.get("user").sub,
+        {
+          subjectId: query.subjectId,
+          query: { page: query.page, limit: query.limit },
+          search: query.search,
+          sortKey: query.sortKey,
+          sortDir: query.sortDir,
+          absenceThreshold: query.absenceThreshold,
+          assistantId: c.get("user").sub,
+        },
       );
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, studentStatsContract, 200, result.value);

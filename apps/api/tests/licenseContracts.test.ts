@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(licenseService: Partial<ILicenseService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createLicenseRouter } = await import("../src/Presentation/routes/license/licenseRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createLicenseRouter } = await import("../src/presentation/routes/license/licenseRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/licenses", createLicenseRouter(licenseService as ILicenseService));
@@ -61,7 +61,7 @@ const sampleLicense = {
 };
 
 test("licenseCurrent: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
+  const app = await buildApp({ getOrSyncCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
 
   const res = await app.request("/licenses/current");
 
@@ -69,7 +69,7 @@ test("licenseCurrent: without a bearer token is rejected with 401", async () => 
 });
 
 test("licenseCurrent: missing facultyId and universityId is rejected with 400 NO_FACULTY_ASSIGNED", async () => {
-  const app = await buildApp({ getCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
+  const app = await buildApp({ getOrSyncCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
 
   const res = await app.request("/licenses/current", {
     headers: { authorization: `Bearer ${studentTokenNoFaculty()}` },
@@ -81,7 +81,7 @@ test("licenseCurrent: missing facultyId and universityId is rejected with 400 NO
 });
 
 test("licenseCurrent: a student (non-faculty_manager) gets the bare snapshot as 200", async () => {
-  const app = await buildApp({ getCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
+  const app = await buildApp({ getOrSyncCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
 
   const res = await app.request("/licenses/current", {
     headers: { authorization: `Bearer ${studentToken()}` },
@@ -95,7 +95,7 @@ test("licenseCurrent: a student (non-faculty_manager) gets the bare snapshot as 
 
 test("licenseCurrent: a faculty_manager with a resolved licenseId gets activationId/licenseKey as 200", async () => {
   const app = await buildApp({
-    getCurrentForBinding: async () => ({
+    getOrSyncCurrentForBinding: async () => ({
       ok: true,
       value: { ...sampleSnapshot, licenseId: 9, status: "active", licenseActive: true },
     }),
@@ -115,7 +115,7 @@ test("licenseCurrent: a faculty_manager with a resolved licenseId gets activatio
 test("licenseCurrent: a faculty_manager whose license lookup fails falls back to the bare snapshot as 200", async () => {
   const { Err } = await import("../src/shared/result");
   const app = await buildApp({
-    getCurrentForBinding: async () => ({
+    getOrSyncCurrentForBinding: async () => ({
       ok: true,
       value: { ...sampleSnapshot, licenseId: 9, status: "active", licenseActive: true },
     }),
@@ -133,7 +133,7 @@ test("licenseCurrent: a faculty_manager whose license lookup fails falls back to
 
 test("licenseCurrent: an invalid response shape is rejected, not sent as 200", async () => {
   const app = await buildApp({
-    getCurrentForBinding: async () => ({
+    getOrSyncCurrentForBinding: async () => ({
       ok: true,
       value: { ...sampleSnapshot, licenseId: "x" as never, status: "active", licenseActive: true },
     }),
@@ -149,7 +149,7 @@ test("licenseCurrent: an invalid response shape is rejected, not sent as 200", a
 
 test("licenseCurrent: a service error surfaces with its mapped status code", async () => {
   const { Err } = await import("../src/shared/result");
-  const app = await buildApp({ getCurrentForBinding: async () => Err("boom", 500) });
+  const app = await buildApp({ getOrSyncCurrentForBinding: async () => Err("boom", 500) });
 
   const res = await app.request("/licenses/current", {
     headers: { authorization: `Bearer ${studentToken()}` },
@@ -260,7 +260,7 @@ test("licenseActivate: a service error surfaces with its mapped status code (e.g
 });
 
 test("licenseContractManifest: licenseCurrent is typescript+android, licenseActivate is typescript-only", async () => {
-  const { licenseContractManifest } = await import("../src/Presentation/contracts/license/licenseContracts");
+  const { licenseContractManifest } = await import("../src/presentation/contracts/license/licenseContracts");
 
   assert.equal(licenseContractManifest.routes.length, 2);
   const current = licenseContractManifest.routes.find((r) => r.operationId === "licenseCurrent");

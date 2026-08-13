@@ -18,8 +18,8 @@ function signToken(payload: Record<string, unknown>): string {
  * having to know about the gate, and the analytics-gating test below overrides it to `[]`.
  */
 async function buildApp(attendanceService: Partial<IAttendanceService>, planFeatures: string[] = ["analytics"]) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAttendanceRouter } = await import("../src/Presentation/routes/attendance/attendanceRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAttendanceRouter } = await import("../src/presentation/routes/attendance/attendanceRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", (c, next) => {
@@ -544,9 +544,9 @@ test("attendanceStudentStats: without a bearer token is rejected with 401", asyn
 test("attendanceStudentStats: defaults are applied and passed through to the service", async () => {
   let received: unknown[] = [];
   const app = await buildApp({
-    getStudentStatsPaged: async (subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId) => {
-      received = [subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId];
-      return { ok: true, value: { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 } };
+    getStudentStatsPaged: async (input) => {
+      received = [input.subjectId, input.query, input.search, input.sortKey, input.sortDir, input.absenceThreshold, input.assistantId];
+      return { ok: true, value: { data: [], total: 0, page: input.query.page, limit: input.query.limit, totalPages: 0 } };
     },
   });
 
@@ -561,9 +561,9 @@ test("attendanceStudentStats: defaults are applied and passed through to the ser
 test("attendanceStudentStats: explicit query params are passed through", async () => {
   let received: unknown[] = [];
   const app = await buildApp({
-    getStudentStatsPaged: async (subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId) => {
-      received = [subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId];
-      return { ok: true, value: { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 } };
+    getStudentStatsPaged: async (input) => {
+      received = [input.subjectId, input.query, input.search, input.sortKey, input.sortDir, input.absenceThreshold, input.assistantId];
+      return { ok: true, value: { data: [], total: 0, page: input.query.page, limit: input.query.limit, totalPages: 0 } };
     },
   });
 
@@ -1035,7 +1035,7 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 // ── Client targeting ──────────────────────────────────────────────────────────
 
 test("attendanceContractManifest: 8 of 15 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll, attendanceHeatmap)", async () => {
-  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+  const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
@@ -1049,7 +1049,7 @@ test("attendanceContractManifest: 8 of 15 routes target android (excludes attend
 });
 
 test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix/weekly-trend/heatmap", async () => {
-  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+  const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const gated = attendanceContractManifest.routes.filter((c) => c.requiredFeatures.includes("analytics"));
 
@@ -1060,7 +1060,7 @@ test("attendanceContractManifest: analytics-gated routes are exactly stats/stude
 });
 
 test("attendanceContractManifest: 11 routes are assistant-only, 4 are student-only", async () => {
-  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+  const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
     (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),

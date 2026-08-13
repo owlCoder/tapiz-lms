@@ -11,8 +11,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(auditService: Partial<IAuditService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAuditRouter } = await import("../src/Presentation/routes/audit/auditRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAuditRouter } = await import("../src/presentation/routes/audit/auditRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/audit", createAuditRouter(auditService as IAuditService));
@@ -240,7 +240,7 @@ test("auditGetForFaculty: a service error surfaces with its mapped status code",
 });
 
 test("auditContractManifest: auditGetAll is now Android-targeted, auditGetForFaculty stays typescript-only", async () => {
-  const { auditContractManifest } = await import("../src/Presentation/contracts/audit/auditContracts");
+  const { auditContractManifest } = await import("../src/presentation/contracts/audit/auditContracts");
 
   assert.equal(auditContractManifest.routes.length, 2);
   for (const route of auditContractManifest.routes) {

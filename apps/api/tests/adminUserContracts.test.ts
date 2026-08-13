@@ -17,8 +17,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(adminService: Partial<IAdminService>, institutionService: Partial<IInstitutionService> = {}) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAdminRouter } = await import("../src/Presentation/routes/admin/adminRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAdminRouter } = await import("../src/presentation/routes/admin/adminRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/admin", createAdminRouter(adminService as IAdminService, institutionService as IInstitutionService));
@@ -470,7 +470,7 @@ test("adminUserListFaculties: a super_admin gets a faculty array as 200", async 
 });
 
 test("adminUserContractManifest: all 22 routes are super_admin-only and Android-targeted", async () => {
-  const { adminUserContractManifest } = await import("../src/Presentation/contracts/adminUser/adminUserContracts");
+  const { adminUserContractManifest } = await import("../src/presentation/contracts/adminUser/adminUserContracts");
 
   assert.equal(adminUserContractManifest.routes.length, 22);
   for (const route of adminUserContractManifest.routes) {

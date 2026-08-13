@@ -1,5 +1,5 @@
-import { FormQuestion } from "./FormQuestion";
-import { FormResponse } from "./FormResponse";
+import type { FormQuestion } from "./FormQuestion";
+import type { FormResponse } from "./FormResponse";
 
 export class Form {
   id!: number;

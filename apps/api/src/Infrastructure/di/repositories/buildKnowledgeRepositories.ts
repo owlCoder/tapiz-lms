@@ -12,22 +12,22 @@ import { PracticalActivityRepository } from "../../repositories/knowledge/Practi
 import { ActivityAttachmentRepository } from "../../repositories/knowledge/ActivityAttachmentRepository";
 import { ActivitySubmissionRepository } from "../../repositories/knowledge/ActivitySubmissionRepository";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import type { AppRepositories } from "../repositories";
+
+interface KnowledgeRepositories {
+  questionBankRepo: QuestionBankRepository;
+  questionRepo: QuestionRepository;
+  questionTagRepo: QuestionTagRepository;
+  quizReadRepo: QuizReadRepository;
+  quizWriteRepo: QuizWriteRepository;
+  quizAttemptRepo: QuizAttemptRepository;
+  quizTeamWindowRepo: QuizTeamWindowRepository;
+  practicalRepo: PracticalActivityRepository;
+}
 
 export function buildKnowledgeRepositories(
   repoDb: (name: string) => Db,
   logger: ILogger,
-): Pick<
-  AppRepositories,
-  | "questionBankRepo"
-  | "questionRepo"
-  | "questionTagRepo"
-  | "quizReadRepo"
-  | "quizWriteRepo"
-  | "quizAttemptRepo"
-  | "quizTeamWindowRepo"
-  | "practicalRepo"
-> {
+): KnowledgeRepositories {
   const quizAttemptDb = repoDb("QuizAttemptRepository");
   const practicalDb = repoDb("PracticalActivityRepository");
   const activityAttachmentRepo = new ActivityAttachmentRepository(practicalDb, logger);

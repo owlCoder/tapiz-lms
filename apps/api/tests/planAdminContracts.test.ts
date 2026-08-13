@@ -12,8 +12,8 @@ function signToken(payload: Record<string, unknown>): string {
 }
 
 async function buildApp(planDefinitionService: Partial<IPlanDefinitionService>) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createAdminPlanRouter } = await import("../src/Presentation/routes/admin/adminPlanRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createAdminPlanRouter } = await import("../src/presentation/routes/admin/adminPlanRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/admin/plans", createAdminPlanRouter(planDefinitionService as IPlanDefinitionService));
@@ -141,7 +141,7 @@ test("planAdminUpdate: a super_admin updates a plan, gets 200", async () => {
 });
 
 test("planAdminContractManifest: all 4 routes are super_admin-only and Android-targeted", async () => {
-  const { planAdminContractManifest } = await import("../src/Presentation/contracts/plan/planAdminContracts");
+  const { planAdminContractManifest } = await import("../src/presentation/contracts/plan/planAdminContracts");
 
   assert.equal(planAdminContractManifest.routes.length, 4);
   for (const route of planAdminContractManifest.routes) {

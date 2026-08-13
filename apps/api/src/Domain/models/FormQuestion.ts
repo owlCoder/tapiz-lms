@@ -1,5 +1,5 @@
-import { Form } from "./Form";
-import { QuestionCondition, QuestionOptions } from "../dto/forms/FormQuestionDto";
+import type { Form } from "./Form";
+import type { QuestionCondition, QuestionOptions } from "../dto/forms/FormQuestionDto";
 
 export class FormQuestion {
   id!: number;

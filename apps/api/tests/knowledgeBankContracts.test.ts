@@ -30,8 +30,8 @@ async function buildApp(
   tagService?: Partial<IQuestionTagService>,
   planFeatures: string[] = ["quizzes"],
 ) {
-  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
-  const { createBankRouter } = await import("../src/Presentation/routes/knowledge/bankRoutes");
+  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
+  const { createBankRouter } = await import("../src/presentation/routes/knowledge/bankRoutes");
   const app = new Hono();
   app.onError(errorHandler);
   app.use("*", async (c, next) => {
@@ -304,7 +304,7 @@ test("knowledgeBankDrawByDistribution: when no tagService is supplied, the route
 // ── Client targeting: no android consumer for this domain ─────────────────────
 
 test("bankContractManifest: every route is typescript-only (no android target — no Android quiz-bank consumer found)", async () => {
-  const { bankContractManifest } = await import("../src/Presentation/contracts/knowledge/bankContracts");
+  const { bankContractManifest } = await import("../src/presentation/contracts/knowledge/bankContracts");
 
   for (const route of bankContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
@@ -312,7 +312,7 @@ test("bankContractManifest: every route is typescript-only (no android target �
 });
 
 test("bankContractManifest: every route is assistant-only", async () => {
-  const { bankContractManifest } = await import("../src/Presentation/contracts/knowledge/bankContracts");
+  const { bankContractManifest } = await import("../src/presentation/contracts/knowledge/bankContracts");
 
   for (const route of bankContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });

@@ -367,7 +367,7 @@ export function buildOpenApiDocument(apiVersion: string, serverUrl?: string): Re
     info: {
       title: "Tapiz REST API",
       version: apiVersion,
-      description: "Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).",
+      description: "Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts).",
     },
     servers: [{ url: serverUrl ?? "/api" }],
     paths,

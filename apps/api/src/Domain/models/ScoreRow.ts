@@ -1,5 +1,5 @@
-import { ScoreSheet } from "./ScoreSheet";
-import { ScoreCell } from "./ScoreCell";
+import type { ScoreSheet } from "./ScoreSheet";
+import type { ScoreCell } from "./ScoreCell";
 
 export class ScoreRow {
   id!: number;

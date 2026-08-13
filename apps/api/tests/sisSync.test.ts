@@ -4,7 +4,7 @@ import { encryptSisCredentials, decryptSisCredentials } from "../src/Infrastruct
 import { CsvSisAdapter } from "../src/Infrastructure/sisSync/adapters/csvSisAdapter";
 import { GenericRestSisAdapter } from "../src/Infrastructure/sisSync/adapters/genericRestSisAdapter";
 import { normalizeStudent } from "../src/Infrastructure/sisSync/adapters/sisAdapter";
-import { sisSyncContractManifest } from "../src/Presentation/contracts/sisSync/sisSyncContracts";
+import { sisSyncContractManifest } from "../src/presentation/contracts/sisSync/sisSyncContracts";
 
 test("SIS credentials round-trip through authenticated encryption", () => {
   const previous = process.env.SIS_SYNC_ENCRYPTION_KEY;
