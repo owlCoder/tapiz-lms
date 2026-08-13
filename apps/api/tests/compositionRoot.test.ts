@@ -35,3 +35,15 @@ test("composition root builds every router from injected dependency boundaries",
   }
   assert.ok(Object.keys(routers).length >= 50, "composition root registered too few routers");
 });
+
+test("background worker startup includes attendance and quiz flush workers", async () => {
+  const { startWorkers } = await import("../src/Infrastructure/di/container");
+  const started: string[] = [];
+
+  startWorkers(
+    { startWorker: () => started.push("quiz") },
+    () => started.push("attendance"),
+  );
+
+  assert.deepEqual(started, ["attendance", "quiz"]);
+});

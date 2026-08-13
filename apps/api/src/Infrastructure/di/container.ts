@@ -36,7 +36,10 @@ export function buildContainer(db: Db): AppContainer {
   return { routers, planDefinitionService: services.planDefinitionService, quizSubmitFlush };
 }
 
-export function startWorkers(quizSubmitFlush: QuizSubmitFlushService): void {
-  startAttendanceFlushWorker();
+export function startWorkers(
+  quizSubmitFlush: Pick<QuizSubmitFlushService, "startWorker">,
+  startAttendanceWorker: () => void = startAttendanceFlushWorker,
+): void {
+  startAttendanceWorker();
   quizSubmitFlush.startWorker();
 }

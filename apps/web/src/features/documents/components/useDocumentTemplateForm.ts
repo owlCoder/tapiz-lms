@@ -1,6 +1,10 @@
 import { useState } from "react";
-import type { DocumentCreateTarget } from "./DocumentTemplateGallery";
 import type { DocumentTemplateCategory } from "../templates/templateTypes";
+
+export interface DocumentCreateTarget {
+  subjectId: number;
+  folderId: number | null;
+}
 
 export function useDocumentTemplateForm({ open, defaultTitle, defaultTarget, firstSubjectId }: { open: boolean; defaultTitle: string; defaultTarget: DocumentCreateTarget | null; firstSubjectId: number | null }) {
   const [category, setCategory] = useState<DocumentTemplateCategory | "all">("all");

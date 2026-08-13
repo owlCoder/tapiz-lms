@@ -13,9 +13,9 @@ import type { DocumentTemplate, DocumentTemplateIcon } from "../templates/templa
 import { useDocumentTemplatePreview, useDocumentTemplates } from "../hooks/useDocumentTemplates";
 import { DocumentTemplateOption } from "./DocumentTemplateOption";
 import { DocumentTemplatePreview } from "./DocumentTemplatePreview";
-import { useDocumentTemplateForm } from "./useDocumentTemplateForm";
+import { useDocumentTemplateForm, type DocumentCreateTarget } from "./useDocumentTemplateForm";
 
-export interface DocumentCreateTarget { subjectId: number; folderId: number | null; }
+export type { DocumentCreateTarget } from "./useDocumentTemplateForm";
 
 interface Props {
   open: boolean;

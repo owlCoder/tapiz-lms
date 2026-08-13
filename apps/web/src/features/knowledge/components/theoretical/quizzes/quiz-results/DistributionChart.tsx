@@ -1,7 +1,7 @@
 import { Bar } from "react-chartjs-2";
 import { useTranslation } from "react-i18next";
 import { BarChart, Surface } from "@tapizlabs/ui";
-import "../../../../../lib/chartSetup";
+import "../../../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../../../utils/theme";
 
 interface DistributionChartProps {

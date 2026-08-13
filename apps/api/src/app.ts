@@ -4,7 +4,7 @@ import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 import { sql } from "drizzle-orm";
 import { db } from "./Infrastructure/db/index";
-import { buildContainer } from "./Infrastructure/di/container";
+import { buildContainer, startWorkers as startContainerWorkers } from "./Infrastructure/di/container";
 import type { QuizSubmitFlushService } from "./Infrastructure/cache/quizSubmitFlush";
 import { errorHandler } from "./presentation/middleware/errorHandler";
 import { correlationId } from "./presentation/middleware/correlationId";
@@ -200,7 +200,7 @@ app.onError(errorHandler);
 
 export function startWorkers(): void {
   if (!quizSubmitFlushForWorkers) throw new Error("Application routes are not registered");
-  quizSubmitFlushForWorkers.startWorker();
+  startContainerWorkers(quizSubmitFlushForWorkers);
 }
 
 export async function stopQuizSubmitWorker(): Promise<void> {
