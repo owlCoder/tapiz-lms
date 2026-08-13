@@ -4,6 +4,7 @@ import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
 
 import { CLIENT_URL } from "../../../../shared/config";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { getAppLogger } from "../../../../Infrastructure/logging/appLogger";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
 import type { IEmailService, StudentCredentialsRecipient } from "../../../../Domain/ports/IEmailService";
@@ -79,6 +80,7 @@ export class StudentImportService implements IStudentImportService {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly emailService: IEmailService,
     private readonly facultyRepo?: IFacultyRepository,
+    private readonly logger = getAppLogger(),
   ) {}
 
   async preview(csv: string): Promise<Result<StudentImportPreviewResult>> {
@@ -258,7 +260,7 @@ export class StudentImportService implements IStudentImportService {
       });
     } catch (error) {
       // Valkey unreachable: every student falls back to the "forgot password" link below.
-      console.error("[StudentImport] minting set-password tokens failed:", error);
+      this.logger.error("[StudentImport] minting set-password tokens failed; using recovery links", error);
     }
 
     return links;
@@ -291,7 +293,11 @@ export class StudentImportService implements IStudentImportService {
         sent += result.sent;
         failed += result.failed.length;
       } catch (error) {
-        console.error("[StudentImport] credentials batch failed:", error);
+        this.logger.error("[StudentImport] credentials batch failed; marking the batch as undelivered", {
+          batchStart: i,
+          batchSize: chunk.length,
+          error,
+        });
         failed += chunk.length;
       }
     }

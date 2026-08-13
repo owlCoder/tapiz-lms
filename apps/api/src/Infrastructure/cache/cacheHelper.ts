@@ -2,8 +2,8 @@ import { getValkeyClient } from "./valkeyClient";
 import { getAppLogger } from "../logging/appLogger";
 import { cacheWithFallback } from "./cacheWithFallback";
 
-function warnCacheFailure(operation: string, error: unknown): void {
-  getAppLogger().warn(`[cacheHelper] ${operation} failed`, { error });
+function cacheKeyMetadata(key: string): { keyLength: number; namespace: string } {
+  return { keyLength: key.length, namespace: key.split(":").slice(0, 2).join(":") };
 }
 
 /**
@@ -22,7 +22,7 @@ export async function invalidate(key: string): Promise<void> {
   try {
     await getValkeyClient().del(key);
   } catch (error) {
-    warnCacheFailure("cache invalidation", error);
+    getAppLogger().warn("[cacheHelper] cache invalidation failed", { ...cacheKeyMetadata(key), error });
   }
 }
 
@@ -32,7 +32,7 @@ export async function invalidateMany(keys: string[]): Promise<void> {
   try {
     await getValkeyClient().del(...keys);
   } catch (error) {
-    warnCacheFailure("cache invalidation", error);
+    getAppLogger().warn("[cacheHelper] cache invalidation failed", { keyCount: keys.length, error });
   }
 }
 
@@ -49,6 +49,6 @@ export async function invalidatePattern(pattern: string): Promise<void> {
     } while (cursor !== "0");
     if (collected.length) await redis.del(...collected);
   } catch (error) {
-    warnCacheFailure("cache pattern invalidation", error);
+    getAppLogger().warn("[cacheHelper] cache pattern invalidation failed", { patternLength: pattern.length, error });
   }
 }

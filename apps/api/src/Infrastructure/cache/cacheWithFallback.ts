@@ -6,6 +6,10 @@ import { withTimeout } from "../../shared/withTimeout";
 // the request: a queued command that resolves seconds later is worse than a miss.
 const VALKEY_OP_TIMEOUT_MS = 250;
 
+function cacheKeyMetadata(key: string): { keyLength: number; namespace: string } {
+  return { keyLength: key.length, namespace: key.split(":").slice(0, 2).join(":") };
+}
+
 export interface CacheWithFallbackOptions<T> {
   /** Full cache key (already namespaced via cacheKey()). */
   key: string;
@@ -43,18 +47,18 @@ export async function cacheWithFallback<T>(opts: CacheWithFallbackOptions<T>): P
         return deserialize(cached);
       } catch (err) {
         // Corrupt/stale-shape entry: fall through to fetch + rewrite.
-        getAppLogger().warn("[cacheWithFallback] deserialize failed, falling back to fetch", { key, err });
+        getAppLogger().warn("[cacheWithFallback] deserialize failed, falling back to fetch", { ...cacheKeyMetadata(key), err });
       }
     }
   } catch (err) {
-    getAppLogger().warn("[cacheWithFallback] cache get failed, falling back to fetch", { key, err });
+    getAppLogger().warn("[cacheWithFallback] cache get failed, falling back to fetch", { ...cacheKeyMetadata(key), err });
   }
 
   const fresh = await fetch();
   try {
     await withTimeout(redis.setex(key, ttlSeconds, serialize(fresh)), VALKEY_OP_TIMEOUT_MS, "cache write");
   } catch (err) {
-    getAppLogger().warn("[cacheWithFallback] cache write-back failed", { key, err });
+    getAppLogger().warn("[cacheWithFallback] cache write-back failed", { ...cacheKeyMetadata(key), err });
   }
   return fresh;
 }
