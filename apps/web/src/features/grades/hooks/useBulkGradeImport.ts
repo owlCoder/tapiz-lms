@@ -1,18 +1,16 @@
 // Container hook orchestrating the bulk grade import preview + commit mutations.
 import { useCallback } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useToast } from "../../../shared/hooks/useToast";
 import { qk } from "../../../shared/queryKeys";
 import { bulkGradeImportService } from "@tapizlabs/sdk/grades";
 import { selectCommitRows } from "../models/bulkGradeImport.helpers";
+import { getApiErrorMessage, getApiErrorStatus } from "../../../shared/hooks/apiErrorDetails";
 import type {
   BulkGradeImportCommitRequest,
   BulkGradeImportPreviewRow,
 } from "../models/bulkGradeImport.types";
-
-type ApiError = AxiosError<{ message?: string }>;
 
 interface PreviewArgs {
   file: File;
@@ -33,9 +31,8 @@ export function useBulkGradeImport() {
 
   const resolveError = useCallback(
     (error: unknown) => {
-      const ax = error as ApiError;
-      if (ax.response?.status === 423) return t("bulkImport.errors.sheetLocked");
-      return ax.response?.data?.message ?? t("bulkImport.errors.generic");
+      if (getApiErrorStatus(error) === 423) return t("bulkImport.errors.sheetLocked");
+      return getApiErrorMessage(error) ?? t("bulkImport.errors.generic");
     },
     [t],
   );

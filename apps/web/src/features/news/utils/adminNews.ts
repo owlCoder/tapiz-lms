@@ -1,10 +1,9 @@
-import type { AxiosError } from "axios";
+import { getApiErrorMessage } from "../../../shared/hooks/apiErrorDetails";
 
 const DATA_IMAGE_REGEX = /(data:image\/[a-z0-9.+-]+;base64,[^)\s]+)/gi;
 
 export function toAdminNewsErrorMessage(error: unknown): string | null {
-  const ax = error as AxiosError<{ message?: string }>;
-  return ax?.response?.data?.message ?? null;
+  return getApiErrorMessage(error);
 }
 
 export function prepareEditorMarkdown(markdown: string) {
