@@ -6,7 +6,6 @@ import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfEx
 import { useAuth } from "../../auth/hooks/useAuth";
 import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
 import type { Subject } from "../../../shared/models/Subject";
-import type { FinderLocation } from "../../../shared/components/browser";
 import { DeckImageProvider } from "./canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -31,6 +30,7 @@ import { deckService } from "@tapizlabs/sdk/decks";
 import { deckTreeKey } from "../hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
+import { useSlidesWorkspacePanels } from "./useSlidesWorkspacePanels";
 
 interface SlidesWorkspaceProps {
   /** Every active subject the assistant teaches; each gets its own tree section. */
@@ -53,23 +53,19 @@ export function SlidesWorkspace({
   const [deckId, setDeckId] = useState<number | null>(null);
   // Set while the editor plays its exit transition, so the deck stays mounted
   // for the duration instead of the list snapping back instantly.
-  const [leavingEditor, setLeavingEditor] = useState(false);
-  const [presenting, setPresenting] = useState(false);
-  const [presentationStartIndex, setPresentationStartIndex] = useState(0);
-  const [presentationPortalTarget, setPresentationPortalTarget] = useState<HTMLElement | null>(null);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [galleryMode, setGalleryMode] = useState<"apply" | null>(null);
-  const [creating, setCreating] = useState(false);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const { leavingEditor, setLeavingEditor, presenting, presentationStartIndex, presentationPortalTarget,
+    isAboutOpen, setIsAboutOpen, galleryMode, setGalleryMode, creating, setCreating, createTarget,
+    setCreateTarget, browserLocation, setBrowserLocation, pendingTemplate, setPendingTemplate,
+    beginPresentation, endPresentation } = useSlidesWorkspacePanels(workspaceRef);
   /*
    * Where a new deck will land. Set from the tree (subject header or a folder's "new deck" action)
    * and, for the page header's create button, defaulted to the first subject's root.
    */
-  const [createTarget, setCreateTarget] = useState<{ subjectId: number; folderId: number | null } | null>(null);
   /*
    * Held here rather than inside the browser because the sidebar unmounts while a deck is open.
    * Keeping it at this level is what lets Back return to the folder the deck was opened from.
    */
-  const [browserLocation, setBrowserLocation] = useState<FinderLocation | null>(null);
   const [exitingSlideId, setExitingSlideId] = useState<string | null>(null);
   const deleteTimerRef = useRef<number | null>(null);
   /*
@@ -93,7 +89,6 @@ export function SlidesWorkspace({
   useEffect(() => {
     localStorage.setItem(NOTES_COLLAPSED_KEY, String(notesCollapsed));
   }, [notesCollapsed]);
-  const workspaceRef = useRef<HTMLDivElement>(null);
   /* Fullscreen editing is distinct from presenting; only the editor workspace
      enters the browser top layer here. */
   const {
@@ -105,10 +100,6 @@ export function SlidesWorkspace({
      cannot close over the current render's values. */
   const zoomRef = useRef<number | null>(null);
   const goToSlideRef = useRef<(delta: number) => void>(() => {});
-  const [pendingTemplate, setPendingTemplate] = useState<{
-    deckId: number;
-    templateId: string;
-  } | null>(null);
 
   const { data: deck } = useDeck(deckId);
   const wm = useDecksWorkspaceManager(subjects, {
@@ -141,7 +132,7 @@ export function SlidesWorkspace({
   const startCreate = useCallback(() => {
     setCreateTarget(null);
     onCreateOpenChange(true);
-  }, [onCreateOpenChange]);
+  }, [onCreateOpenChange, setCreateTarget]);
 
   const editor = useDeckEditorManager(deck ?? null);
 
@@ -293,17 +284,6 @@ export function SlidesWorkspace({
     // re-attached. `presenting` re-binds after the player unmounts it.
   }, [deck, presenting]);
 
-  const beginPresentation = useCallback((index: number) => {
-    setPresentationStartIndex(index);
-    setPresentationPortalTarget(
-      document.fullscreenElement === workspaceRef.current ? workspaceRef.current : null,
-    );
-    setPresenting(true);
-    if (!document.fullscreenElement) {
-      void document.documentElement.requestFullscreen?.().catch(() => {});
-    }
-  }, []);
-
   useSlidesWorkspaceShortcuts({
     hasDeck: Boolean(deck),
     canEdit,
@@ -338,9 +318,9 @@ export function SlidesWorkspace({
   useEffect(() => {
     if (!pendingTemplate || !deck || deck.id !== pendingTemplate.deckId || !editor.canEdit) return;
     editor.applyTemplate(pendingTemplate.templateId, true);
-    setPendingTemplate(null); // eslint-disable-line react-hooks/set-state-in-effect
+    setPendingTemplate(null);
     void editor.flush();
-  }, [deck, editor, pendingTemplate]);
+  }, [deck, editor, pendingTemplate, setPendingTemplate]);
 
   return (
     <DeckImageProvider value={resolveDeckImageUrl}>
@@ -577,8 +557,7 @@ export function SlidesWorkspace({
           slides={editor.slides}
           startIndex={presentationStartIndex}
           onExit={() => {
-            setPresenting(false);
-            setPresentationPortalTarget(null);
+            endPresentation();
           }}
           portalTarget={presentationPortalTarget}
         />
