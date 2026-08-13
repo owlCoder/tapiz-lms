@@ -257,6 +257,7 @@
     "cancelScheduleBtn": "Cancel schedule",
     "scheduledCountdown": "Starts in",
     "bannerText": "Scheduled maintenance on {{date}}, lasting {{duration}} min.",
+    "actionError": "Maintenance action failed. Please try again.",
     "bannerDismiss": "Dismiss"
   },
   "attendanceChart": {

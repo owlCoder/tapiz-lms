@@ -1,17 +1,20 @@
 import { ExportDropdown } from "./ExportDropdown";
 
-export interface SheetActionBarProps {
+export interface SheetExportControls {
   onExcelExport: () => void;
   onPdfExport: () => void;
+  exportingExcel: boolean;
+  exportingPdf: boolean;
+  excelAvailable: boolean;
+  pdfAvailable: boolean;
+}
+
+export interface SheetWorkspaceActions extends SheetExportControls {
   onBulkImport: () => void;
   onImportStudents: () => void;
   onCopyColumns: () => void;
   onTransfer: () => void;
   onHistory: () => void;
-  exportingExcel: boolean;
-  exportingPdf: boolean;
-  excelAvailable: boolean;
-  pdfAvailable: boolean;
   bulkImportDisabled: boolean;
   importStudentsDisabled: boolean;
   copyColumnsDisabled: boolean;
@@ -26,7 +29,7 @@ export function SheetActionBar({
   exportingPdf,
   excelAvailable,
   pdfAvailable,
-}: SheetActionBarProps) {
+}: SheetExportControls) {
   return (
     <ExportDropdown
       onExcelExport={onExcelExport}

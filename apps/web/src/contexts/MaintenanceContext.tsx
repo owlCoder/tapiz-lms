@@ -47,44 +47,28 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
   }, [poll]);
 
   const start = useCallback(async (durationMinutes: number) => {
-    try {
-      const res = await systemService.startMaintenance(durationMinutes);
-      setState(res.data);
-    } catch {
-      // ignore
-    }
+    const res = await systemService.startMaintenance(durationMinutes);
+    setState(res.data);
   }, []);
 
   const stop = useCallback(async () => {
-    try {
-      await systemService.stopMaintenance();
-      setState(emptyState);
-    } catch {
-      // ignore
-    }
+    await systemService.stopMaintenance();
+    setState(emptyState);
   }, []);
 
   const schedule = useCallback(async (scheduledStartAt: number, durationMinutes: number, message: string | null) => {
-    try {
-      const res = await systemService.scheduleMaintenance(scheduledStartAt, durationMinutes, message);
-      setState((prev) => ({
-        ...prev,
-        scheduledStartAt: res.data.scheduledStartAt,
-        scheduledDurationMinutes: res.data.scheduledDurationMinutes,
-        scheduledMessage: res.data.scheduledMessage,
-      }));
-    } catch {
-      // ignore
-    }
+    const res = await systemService.scheduleMaintenance(scheduledStartAt, durationMinutes, message);
+    setState((prev) => ({
+      ...prev,
+      scheduledStartAt: res.data.scheduledStartAt,
+      scheduledDurationMinutes: res.data.scheduledDurationMinutes,
+      scheduledMessage: res.data.scheduledMessage,
+    }));
   }, []);
 
   const cancelSchedule = useCallback(async () => {
-    try {
-      await systemService.cancelScheduledMaintenance();
-      setState((prev) => ({ ...prev, scheduledStartAt: null, scheduledDurationMinutes: null, scheduledMessage: null }));
-    } catch {
-      // ignore
-    }
+    await systemService.cancelScheduledMaintenance();
+    setState((prev) => ({ ...prev, scheduledStartAt: null, scheduledDurationMinutes: null, scheduledMessage: null }));
   }, []);
 
   return (

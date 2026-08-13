@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Shield, Ban, Check, X, Clock, SegmentedTabs } from "@tapizlabs/ui";
 import { useMaintenance } from "../../hooks/useMaintenance";
+import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -13,12 +15,18 @@ function minScheduleValue(): string {
   return new Date(d.getTime() - tzOffsetMs).toISOString().slice(0, 16);
 }
 
-export function MaintenanceCard({ userId }: { userId: number }) {
+export function MaintenanceCard() {
   const { t } = useTranslation("dashboard");
+  const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const {
     isActive, expiresAt, start, stop,
     scheduledStartAt, scheduledDurationMinutes, schedule, cancelSchedule,
   } = useMaintenance();
+
+  const runAction = (action: () => Promise<void>) => {
+    void action().catch((error) => showToast(resolveApiError(error, t("maintenance.actionError")), false));
+  };
   const [duration, setDuration] = useState(15);
   const [confirm, setConfirm] = useState(false);
   const [remaining, setRemaining] = useState(0);
@@ -72,7 +80,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           </div>
           <div className="flex-1" />
           <button
-            onClick={stop}
+            onClick={() => runAction(stop)}
             className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-2xs font-medium shrink-0"
           >
             <Ban size={12} />
@@ -94,7 +102,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           </div>
           <div className="flex-1" />
           <button
-            onClick={cancelSchedule}
+            onClick={() => runAction(cancelSchedule)}
             className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-2xs font-medium shrink-0"
           >
             <Ban size={12} />
@@ -170,7 +178,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
                 disabled={!scheduleAt}
                 onClick={() => {
                   const startAt = new Date(scheduleAt).getTime();
-                  schedule(startAt, scheduleDuration, scheduleMessage.trim() || null);
+                  runAction(() => schedule(startAt, scheduleDuration, scheduleMessage.trim() || null));
                 }}
                 className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-2xs font-medium shrink-0 disabled:opacity-40 disabled:pointer-events-none"
               >
@@ -194,7 +202,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex-1 hidden sm:block" />
           <div className="flex shrink-0">
             <button
-              onClick={() => { start(duration, userId); setConfirm(false); }}
+              onClick={() => { runAction(() => start(duration)); setConfirm(false); }}
               className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors text-2xs font-medium"
             >
               <Check size={12} /> {t("maintenance.confirmBtn")}

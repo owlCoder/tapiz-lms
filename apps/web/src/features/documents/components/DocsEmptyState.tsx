@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
-import { DOCUMENT_TEMPLATES, type DocumentTemplateIcon } from "../templates/documentTemplates";
+import { DOCUMENT_TEMPLATES } from "../templates/documentTemplates";
+import type { DocumentTemplateIcon } from "../templates/templateTypes";
 import { DocsLogoMark } from "./DocsLogoMark";
 
 interface Props {

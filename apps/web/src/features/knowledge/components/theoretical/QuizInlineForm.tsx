@@ -107,22 +107,17 @@ export function QuizInlineForm({
         <QuizQuestionSelectionSection
           t={t}
           mode={mode}
-          banks={banks}
-          form={form}
-          setForm={setForm}
-          selectedBankId={manager.selectedBankId}
-          onSelectBank={manager.setSelectedBankId}
-          bankTags={manager.bankTags}
-          allQuestionsInBank={manager.allQuestionsInBank}
-          showTagDistribution={manager.showTagDistribution}
-          setShowTagDistribution={manager.setShowTagDistribution}
-          tagDistribution={manager.tagDistribution}
-          setTagDistribution={manager.setTagDistribution}
-          onToggleQuestion={manager.toggleQuestion}
-          onSelectRandom={manager.selectRandom}
-          onSelectAllQuestions={manager.selectAllQuestions}
-          onClearSelectedQuestions={manager.clearSelectedQuestions}
-          onDrawByTagDistribution={manager.drawByTagDistribution}
+          selection={{
+            banks, form, setForm, selectedBankId: manager.selectedBankId, bankTags: manager.bankTags,
+            allQuestionsInBank: manager.allQuestionsInBank, showTagDistribution: manager.showTagDistribution,
+            setShowTagDistribution: manager.setShowTagDistribution, tagDistribution: manager.tagDistribution,
+            setTagDistribution: manager.setTagDistribution,
+          }}
+          actions={{
+            onSelectBank: manager.setSelectedBankId, onToggleQuestion: manager.toggleQuestion,
+            onSelectRandom: manager.selectRandom, onSelectAllQuestions: manager.selectAllQuestions,
+            onClearSelectedQuestions: manager.clearSelectedQuestions, onDrawByTagDistribution: manager.drawByTagDistribution,
+          }}
         />
 
         {mode === "edit" && editingQuiz && (

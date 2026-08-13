@@ -1,9 +1,5 @@
 import type { TiptapDoc } from "../models/DocumentContent";
-import type {
-  DocumentTemplate,
-  DocumentTemplateCategory,
-  DocumentTemplateIcon,
-} from "./documentTemplates";
+import type { DocumentTemplate, DocumentTemplateCategory, DocumentTemplateIcon } from "./templateTypes";
 
 type SectionSpec =
   | { title: string; kind: "paragraph" }

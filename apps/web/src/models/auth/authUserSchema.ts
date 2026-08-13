@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { USER_ROLES } from "../../types/UserRole";
 
-export const authUserRoleSchema = z.enum(["student", "assistant", "faculty_manager", "super_admin"]);
+export const authUserRoleSchema = z.enum(USER_ROLES);
 export const planTypeSchema = z.enum(["starter", "pro", "institution"]);
 
 export const storedAuthUserSchema = z.object({

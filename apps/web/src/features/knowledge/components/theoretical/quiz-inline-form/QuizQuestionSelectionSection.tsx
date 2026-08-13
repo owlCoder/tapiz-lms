@@ -1,52 +1,25 @@
 import { Checkbox } from "@tapizlabs/ui";
 import { Input, SegmentedTabs, Select, Surface } from "@tapizlabs/ui";
 import { ClipboardCheck, Layers } from "@tapizlabs/ui";
-import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
-import type { QuizFormState } from "./types";
+import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
 import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 import { QuizFixedPoolPicker } from "./QuizFixedPoolPicker";
 
 interface QuizQuestionSelectionSectionProps {
   t: (key: string, options?: Record<string, unknown>) => string;
   mode: "create" | "edit" | "duplicate";
-  banks: QuestionBankSummaryDto[];
-  form: QuizFormState;
-  setForm: React.Dispatch<React.SetStateAction<QuizFormState>>;
-  selectedBankId: number | null;
-  onSelectBank: (bankId: number) => void;
-  bankTags: QuestionTagDto[];
-  allQuestionsInBank: Array<{ id: number; text: string; points: number }>;
-  showTagDistribution: boolean;
-  setShowTagDistribution: React.Dispatch<React.SetStateAction<boolean>>;
-  tagDistribution: Record<number, string>;
-  setTagDistribution: React.Dispatch<React.SetStateAction<Record<number, string>>>;
-  onToggleQuestion: (questionId: number) => void;
-  onSelectRandom: () => void;
-  onSelectAllQuestions: () => void;
-  onClearSelectedQuestions: () => void;
-  onDrawByTagDistribution: () => void;
+  selection: QuizQuestionSelectionData;
+  actions: QuizQuestionSelectionActions;
 }
 
 export function QuizQuestionSelectionSection({
   t,
   mode,
-  banks,
-  form,
-  setForm,
-  selectedBankId,
-  onSelectBank,
-  bankTags,
-  allQuestionsInBank,
-  showTagDistribution,
-  setShowTagDistribution,
-  tagDistribution,
-  setTagDistribution,
-  onToggleQuestion,
-  onSelectRandom,
-  onSelectAllQuestions,
-  onClearSelectedQuestions,
-  onDrawByTagDistribution,
+  selection,
+  actions,
 }: QuizQuestionSelectionSectionProps) {
+  const { banks, form, setForm, selectedBankId, bankTags } = selection;
+  const { onSelectBank } = actions;
   return (
     <div>
       <div className="mb-3">
@@ -148,22 +121,8 @@ export function QuizQuestionSelectionSection({
         <QuizFixedPoolPicker
           t={t}
           mode={mode}
-          banks={banks}
-          form={form}
-          setForm={setForm}
-          selectedBankId={selectedBankId}
-          onSelectBank={onSelectBank}
-          bankTags={bankTags}
-          allQuestionsInBank={allQuestionsInBank}
-          showTagDistribution={showTagDistribution}
-          setShowTagDistribution={setShowTagDistribution}
-          tagDistribution={tagDistribution}
-          setTagDistribution={setTagDistribution}
-          onToggleQuestion={onToggleQuestion}
-          onSelectRandom={onSelectRandom}
-          onSelectAllQuestions={onSelectAllQuestions}
-          onClearSelectedQuestions={onClearSelectedQuestions}
-          onDrawByTagDistribution={onDrawByTagDistribution}
+          selection={selection}
+          actions={actions}
         />
       )}
     </div>

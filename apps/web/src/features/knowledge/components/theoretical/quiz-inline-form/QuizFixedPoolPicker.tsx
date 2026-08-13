@@ -1,50 +1,23 @@
 import { Button, Checkbox, Input, Select, Surface, Switch } from "@tapizlabs/ui";
 import { Check, RefreshCw, X } from "@tapizlabs/ui";
-import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
-import type { QuizFormState } from "./types";
+import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
 
 interface QuizFixedPoolPickerProps {
   t: (key: string, options?: Record<string, unknown>) => string;
   mode: "create" | "edit" | "duplicate";
-  banks: QuestionBankSummaryDto[];
-  form: QuizFormState;
-  setForm: React.Dispatch<React.SetStateAction<QuizFormState>>;
-  selectedBankId: number | null;
-  onSelectBank: (bankId: number) => void;
-  bankTags: QuestionTagDto[];
-  allQuestionsInBank: Array<{ id: number; text: string; points: number }>;
-  showTagDistribution: boolean;
-  setShowTagDistribution: React.Dispatch<React.SetStateAction<boolean>>;
-  tagDistribution: Record<number, string>;
-  setTagDistribution: React.Dispatch<React.SetStateAction<Record<number, string>>>;
-  onToggleQuestion: (questionId: number) => void;
-  onSelectRandom: () => void;
-  onSelectAllQuestions: () => void;
-  onClearSelectedQuestions: () => void;
-  onDrawByTagDistribution: () => void;
+  selection: QuizQuestionSelectionData;
+  actions: QuizQuestionSelectionActions;
 }
 
 export function QuizFixedPoolPicker({
   t,
   mode,
-  banks,
-  form,
-  setForm,
-  selectedBankId,
-  onSelectBank,
-  bankTags,
-  allQuestionsInBank,
-  showTagDistribution,
-  setShowTagDistribution,
-  tagDistribution,
-  setTagDistribution,
-  onToggleQuestion,
-  onSelectRandom,
-  onSelectAllQuestions,
-  onClearSelectedQuestions,
-  onDrawByTagDistribution,
+  selection,
+  actions,
 }: QuizFixedPoolPickerProps) {
+  const { banks, form, setForm, selectedBankId, bankTags, allQuestionsInBank, showTagDistribution, setShowTagDistribution, tagDistribution, setTagDistribution } = selection;
+  const { onSelectBank, onToggleQuestion, onSelectRandom, onSelectAllQuestions, onClearSelectedQuestions, onDrawByTagDistribution } = actions;
   return (
     <div>
       <label className="mb-2 block text-xs font-semibold text-txt-3">

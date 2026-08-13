@@ -14,6 +14,7 @@ import {
 } from "./routeCatalog";
 import { RoleAwarePage, RoleNeutralLayoutRoute } from "./RoleNeutralRoutes";
 import { BootLoadingScreen } from "../BootLoadingScreen";
+import type { UserRole } from "../../types/UserRole";
 import {
   AbsencesReportPage,
   AdminAssistantsPage,
@@ -111,7 +112,7 @@ import {
   SettingsPage,
 } from "./pages";
 
-function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
+function protectedElement(requiredRole: UserRole, element: ReactNode) {
   return (
     <ProtectedPageRoute requiredRole={requiredRole}>{element}</ProtectedPageRoute>
   );

@@ -2,11 +2,12 @@ import type { ReactNode } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { ErrorBoundary } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth/hooks/useAuth";
+import { STAFF_ROLES } from "../../types/UserRole";
 import type { UserRole } from "../../types/UserRole";
 import Layout from "../../shared/components/layout/UILayout";
 import { AppErrorFallback } from "../AppErrorFallback";
 
-export const roleNeutralRoles: UserRole[] = ["assistant", "super_admin", "faculty_manager"];
+export const roleNeutralRoles = STAFF_ROLES;
 
 export function RoleNeutralLayoutRoute() {
   const { user, isAuthenticated, isLoading } = useAuth();

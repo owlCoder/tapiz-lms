@@ -7,10 +7,10 @@ export interface MaintenanceCtx {
   scheduledStartAt: number | null;
   scheduledDurationMinutes: number | null;
   scheduledMessage: string | null;
-  start: (durationMinutes: number, byUserId: number) => void;
-  stop: () => void;
-  schedule: (scheduledStartAt: number, durationMinutes: number, message: string | null) => void;
-  cancelSchedule: () => void;
+  start: (durationMinutes: number) => Promise<void>;
+  stop: () => Promise<void>;
+  schedule: (scheduledStartAt: number, durationMinutes: number, message: string | null) => Promise<void>;
+  cancelSchedule: () => Promise<void>;
 }
 
 export const Ctx = createContext<MaintenanceCtx | null>(null);

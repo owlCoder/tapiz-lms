@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "@tapizlabs/ui";
 import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
+import type { UserRole } from "../../types/UserRole";
 import { AppErrorFallback } from "../AppErrorFallback";
 
 interface ProtectedPageRouteProps {
-  requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager";
+  requiredRole: UserRole;
   children: ReactNode;
 }
 

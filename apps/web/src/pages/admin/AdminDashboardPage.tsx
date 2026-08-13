@@ -77,7 +77,7 @@ export default function AdminDashboardPage() {
             <SectionHeader title={t("admin.sections.system")} />
             <div className="flex flex-col gap-3">
               <StatusBar />
-              <MaintenanceCard userId={user?.sub ?? 0} />
+              <MaintenanceCard />
             </div>
           </section>
 
@@ -135,5 +135,4 @@ export default function AdminDashboardPage() {
       </div>
   );
 }
-
 

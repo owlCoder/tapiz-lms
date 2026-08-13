@@ -1,49 +1,6 @@
 import type { TiptapDoc } from "../models/DocumentContent";
 import { ADDITIONAL_DOCUMENT_TEMPLATES } from "./additionalDocumentTemplates";
-
-export type DocumentTemplateCategory =
-  | "featured"
-  | "teaching"
-  | "assessment"
-  | "administration"
-  | "research"
-  | "student";
-
-/**
- * A starter document: a content skeleton, not a visual theme.
- *
- * Unlike deck templates (which carry a palette and fonts), a document template only prefills the
- * body - headings, prompts and tables the author then fills in. Page setup and header/footer stay
- * on their existing defaults, so a template never silently changes how a document prints.
- */
-export interface DocumentTemplate {
-  id: string;
-  /** Inline copy for catalogues added after the original localized set. */
-  name?: string;
-  description?: string;
-  /** i18n key suffix, resolved as `templates.<id>.name` / `.description` in the documents namespace. */
-  category: DocumentTemplateCategory;
-  /** Glyph name from the curated icon set, chosen per template in the gallery. */
-  icon: DocumentTemplateIcon;
-  featured?: boolean;
-  /** Builds the starter body. Called once on create; the result is saved as the document content. */
-  build: () => TiptapDoc;
-}
-
-/** Names must exist in the `@tapizlabs/ui` icon barrel; the gallery maps each to its glyph. */
-export type DocumentTemplateIcon =
-  | "FileText"
-  | "BookOpen"
-  | "ClipboardCheck"
-  | "Calendar"
-  | "Users"
-  | "Trophy"
-  | "FlaskConical"
-  | "BarChart"
-  | "CheckSquare"
-  | "Mail"
-  | "Presentation"
-  | "Search";
+import type { DocumentTemplate, DocumentTemplateCategory } from "./templateTypes";
 
 export const DOCUMENT_TEMPLATE_CATEGORIES: DocumentTemplateCategory[] = [
   "featured",

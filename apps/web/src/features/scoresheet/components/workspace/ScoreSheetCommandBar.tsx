@@ -5,7 +5,7 @@ import {
   SearchInput, Shield, Trash, Unlock, UserPlus,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SheetActionBar, type SheetActionBarProps } from "../sheet/SheetActionBar";
+import { SheetActionBar, type SheetWorkspaceActions } from "../sheet/SheetActionBar";
 
 export interface ScoreSheetCommandBarProps {
   searchQuery: string;
@@ -21,7 +21,7 @@ export interface ScoreSheetCommandBarProps {
   onAddCol: () => void;
   onLockToggle: () => void;
   onToggleStats: () => void;
-  actionBar: SheetActionBarProps;
+  actionBar: SheetWorkspaceActions;
 }
 
 type WorkspaceTab = "overview" | "insert" | "view";

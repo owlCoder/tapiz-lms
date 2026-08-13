@@ -5,4 +5,4 @@ export { PrintRosterDialog } from "./PrintRosterDialog";
 export { RadialProgress } from "./RadialProgress";
 export { SessionAttendancePanel } from "./SessionAttendancePanel";
 export { AttendanceTable } from "./SessionAttendanceTable";
-export { BulkAddButton, SessionSelector, StudentGridCard } from "./session_panel";
+export { BulkAddButton, SessionSelector, StudentGridCard } from "./session-panel";

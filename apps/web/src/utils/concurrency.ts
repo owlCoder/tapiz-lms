@@ -1,3 +1,9 @@
+function assertPositiveInteger(limit: number): void {
+  if (!Number.isInteger(limit) || limit <= 0) {
+    throw new RangeError(`Concurrency limit must be a positive integer; received ${String(limit)}`);
+  }
+}
+
 /**
  * Runs `fn` over `items` with at most `limit` calls in flight at once.
  * Use for per-subject/per-entity fan-out fetches so the number of simultaneous
@@ -10,6 +16,7 @@ export async function mapWithConcurrency<T, R>(
   limit: number,
   fn: (item: T, index: number) => Promise<R>,
 ): Promise<R[]> {
+  assertPositiveInteger(limit);
   const results: R[] = new Array(items.length);
   let nextIndex = 0;
 
@@ -33,6 +40,7 @@ export async function mapWithConcurrency<T, R>(
  * e.g. per-subject `queryFn`s registered via `useQueries`.
  */
 export function createConcurrencyLimiter(limit: number) {
+  assertPositiveInteger(limit);
   let active = 0;
   const queue: (() => void)[] = [];
 

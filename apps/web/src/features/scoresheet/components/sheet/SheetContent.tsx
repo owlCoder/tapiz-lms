@@ -12,7 +12,7 @@ import { SheetFilterPanel } from "./SheetFilterPanel";
 import type { SheetSummary } from "../../../../shared/models/SheetSummary";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
 import { ScoreSheetWorkspace } from "../workspace/ScoreSheetWorkspace";
-import type { SheetActionBarProps } from "./SheetActionBar";
+import type { SheetWorkspaceActions } from "./SheetActionBar";
 
 interface SheetLayoutProps {
   hiddenCount: number;
@@ -32,7 +32,7 @@ interface SheetLayoutProps {
   onToggleFullscreen?: () => void;
   onSelectSheet?: (id: number) => void;
   onNewSheet?: () => void;
-  actionBar?: SheetActionBarProps;
+  actionBar?: SheetWorkspaceActions;
 }
 
 interface SheetColumnActions {
