@@ -146,7 +146,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
           onClick={() => setOpen(o => !o)}
           title={t('language.label')}
           className="flex items-center justify-center w-8 h-8 rounded-md transition-colors duration-150"
-          style={{ color: 'var(--color-txt-3)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
+          style={{ color: 'var(--color-txt-2)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
         >
           <Globe size={15} />
         </button>
@@ -164,7 +164,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
           onClick={() => setOpen(o => !o)}
           title={t('language.label')}
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150"
-          style={{ color: 'var(--color-txt-3)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
+          style={{ color: 'var(--color-txt-2)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
         >
           <Globe size={14} />
           <span className="text-xs font-bold">{current.short}</span>

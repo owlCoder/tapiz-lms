@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = process.env.TAPIZ_E2E_BASE_URL ?? "http://127.0.0.1:5173";
+const baseURL = process.env.TAPIZ_E2E_BASE_URL ?? "http://localhost:5173";
 const usesExternalServer = Boolean(process.env.TAPIZ_E2E_BASE_URL);
 
 export default defineConfig({
@@ -24,7 +24,7 @@ export default defineConfig({
   webServer: usesExternalServer
     ? undefined
     : {
-        command: "npm run dev -- --host 127.0.0.1 --port 5173",
+        command: "npm run dev -- --host localhost --port 5173",
         url: `${baseURL}/login`,
         reuseExistingServer: true,
         timeout: 120_000,

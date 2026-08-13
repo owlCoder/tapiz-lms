@@ -30,7 +30,7 @@ export const UserInitialsAvatar = ({
   // inset akcentni ring - usklađeno sa DESIGN.md icon-chip jezikom. Izbegava
   // puni jaki akcenat koji je presvetao na tamnoj temi.
   const background = useSignal ? "var(--tapiz-signal-soft)" : "var(--tapiz-accent-soft)";
-  const textColor = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  const textColor = useSignal ? "var(--color-signal-500)" : "var(--color-primary-300)";
   const ring = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
 
   return (

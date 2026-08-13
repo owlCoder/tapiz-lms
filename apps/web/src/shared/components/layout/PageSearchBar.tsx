@@ -20,7 +20,7 @@ export function PageSearchBar() {
         <span className="flex-1 text-sm text-txt-3">
           {t("commandPalette.placeholder")}
         </span>
-        <kbd className="shrink-0 rounded-lg border border-border/70 bg-ink-300 px-2 py-1 text-xs font-medium text-txt-4">
+        <kbd className="shrink-0 rounded-lg border border-border/70 bg-ink-300 px-2 py-1 text-xs font-medium text-txt-2">
           Ctrl+K
         </kbd>
       </button>

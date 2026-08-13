@@ -45,6 +45,8 @@ test.describe("public and protected route smoke", () => {
 });
 
 test.describe("authenticated assistant smoke", () => {
+  test.describe.configure({ mode: "serial" });
+
   test.skip(
     !process.env.TAPIZ_E2E_EMAIL || !process.env.TAPIZ_E2E_PASSWORD,
     "Set TAPIZ_E2E_EMAIL and TAPIZ_E2E_PASSWORD to run the authenticated smoke.",
@@ -68,7 +70,7 @@ test.describe("authenticated assistant smoke", () => {
       await page.goto(route);
       await expect(page).not.toHaveURL(/\/login$/);
       await expect(page.locator("body")).not.toContainText(/application error|something went wrong/i);
-      await expect(page.locator("main")).toBeVisible();
+      await expect(page.getByRole("main").first()).toBeVisible();
     }
   });
 });
@@ -78,4 +80,8 @@ async function signIn(page: Page) {
   await page.locator("input[type=email]").fill(process.env.TAPIZ_E2E_EMAIL!);
   await page.locator("input[type=password]").fill(process.env.TAPIZ_E2E_PASSWORD!);
   await page.locator("button[type=submit]").click();
+  await page.waitForURL(/\/overview(?:\/|$)/);
+  const whatsNewDismiss = page.getByRole("button", { name: /razumem|got it/i });
+  await whatsNewDismiss.waitFor({ state: "visible", timeout: 2_000 }).catch(() => undefined);
+  if (await whatsNewDismiss.isVisible()) await whatsNewDismiss.click();
 }

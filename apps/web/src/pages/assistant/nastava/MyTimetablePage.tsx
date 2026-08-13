@@ -144,6 +144,7 @@ export default function MyTimetablePage() {
         <div className="space-y-5">
           <Field label={t("generate.studyProgramLabel")}>
             <Select
+              aria-label={t("generate.studyProgramLabel")}
               value={filterDraft.studyProgramId}
               onChange={(e) => setFilterDraft((current) => ({ ...current, studyProgramId: e.target.value }))}
               className={iS}
@@ -182,6 +183,7 @@ export default function MyTimetablePage() {
           </div>
           <Field label={t("generate.academicYearLabel")}>
             <Select
+              aria-label={t("generate.academicYearLabel")}
               value={filterDraft.academicYear}
               onChange={(e) => setFilterDraft((current) => ({ ...current, academicYear: e.target.value }))}
               className={iS}

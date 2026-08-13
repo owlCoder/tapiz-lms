@@ -57,7 +57,7 @@ export function DesktopSidebarFooter({
               </span>
               {institutionLabel && (
                 <div
-                  className="mt-1.5 max-w-full truncate text-2xs font-semibold text-signal-400"
+                  className="mt-1.5 max-w-full truncate text-2xs font-semibold text-signal-500"
                   title={institutionTooltip}
                 >
                   <span className="truncate">{institutionLabel}</span>
