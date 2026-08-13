@@ -1,5 +1,5 @@
-import type { Student } from "./Student";
-import type { Session } from "./Session";
+import type { Student } from "../Student";
+import type { Session } from "../Session";
 
 export class Attendance {
   id!: number;

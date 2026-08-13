@@ -24,6 +24,11 @@ export interface SystemHealthSnapshot {
   };
 }
 
+export interface CoreHealthReadiness {
+  database: { status: "connected" | "error"; latencyMs: number | null };
+  cache: { status: "connected" | "error"; latencyMs: number | null };
+}
+
 interface IntegrationHealthServiceDependencies {
   probe: IIntegrationHealthProbe;
   checkDatabase: () => Promise<void>;
@@ -76,26 +81,37 @@ export class IntegrationHealthService {
     return this.inFlight;
   }
 
+  async getCoreReadiness(): Promise<CoreHealthReadiness> {
+    const timeoutMs = this.deps.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    const [databaseResult, cacheResult] = await Promise.allSettled([
+      this.measureCheck(() => this.deps.checkDatabase(), timeoutMs, "database health check"),
+      this.measureCheck(() => this.deps.checkCache(), timeoutMs, "cache health check"),
+    ]);
+
+    return {
+      database: databaseResult.status === "fulfilled"
+        ? { status: "connected", latencyMs: databaseResult.value.latencyMs }
+        : { status: "error", latencyMs: null },
+      cache: cacheResult.status === "fulfilled" && cacheResult.value.result
+        ? { status: "connected", latencyMs: cacheResult.value.latencyMs }
+        : { status: "error", latencyMs: null },
+    };
+  }
+
   private async createSnapshot(): Promise<SystemHealthSnapshot> {
     const timeoutMs = this.deps.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-    const [coreResults, externalResults] = await Promise.all([
-      Promise.allSettled([
-        withTimeout(this.deps.checkDatabase(), timeoutMs, "database health check"),
-        withTimeout(this.deps.checkCache(), timeoutMs, "cache health check"),
-      ]),
+    const [core, externalResults] = await Promise.all([
+      this.getCoreReadiness(),
       Promise.allSettled(
         EXTERNAL_COMPONENTS.map((component) => withTimeout(this.deps.probe.check(component), timeoutMs, `${component} health check`)),
       ),
     ]);
 
-    const [databaseResult, cacheResult] = coreResults;
-    const database: IntegrationHealthComponent = databaseResult.status === "fulfilled"
+    const database: IntegrationHealthComponent = core.database.status === "connected"
       ? { status: "operational", checkMode: "readiness", detailCode: "connected" }
       : unavailable("service_unreachable");
-    const cache: IntegrationHealthComponent = cacheResult.status === "fulfilled"
-      ? cacheResult.value
-        ? { status: "operational", checkMode: "readiness", detailCode: "connected" }
-        : { status: "degraded", checkMode: "readiness", detailCode: "db_fallback" }
+    const cache: IntegrationHealthComponent = core.cache.status === "connected"
+      ? { status: "operational", checkMode: "readiness", detailCode: "connected" }
       : { status: "degraded", checkMode: "readiness", detailCode: "db_fallback" };
 
     const external = Object.fromEntries(EXTERNAL_COMPONENTS.map((component, index) => {
@@ -120,6 +136,16 @@ export class IntegrationHealthService {
       staleAfterSeconds: this.deps.staleAfterSeconds ?? DEFAULT_STALE_AFTER_SECONDS,
       components,
     };
+  }
+
+  private async measureCheck<T>(
+    check: () => Promise<T>,
+    timeoutMs: number,
+    label: string,
+  ): Promise<{ result: T; latencyMs: number }> {
+    const start = Date.now();
+    const result = await withTimeout(check(), timeoutMs, label);
+    return { result, latencyMs: Date.now() - start };
   }
 
   private getOverallStatus(components: SystemHealthSnapshot["components"]): SystemHealthSnapshot["overall"] {

@@ -1,5 +1,5 @@
 import { Result } from "../../../shared/result";
-import { Attendance } from "../../models/Attendance";
+import { Attendance } from "../../models/attendance/Attendance";
 import { Session } from "../../models/Session";
 import { Student } from "../../models/Student";
 import type { AttendanceSubjectSummary } from "../../dto/attendance/AttendanceSubjectSummary";

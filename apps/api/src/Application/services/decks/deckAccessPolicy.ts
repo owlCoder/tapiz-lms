@@ -1,7 +1,7 @@
 import type { IDeckRepository } from "../../../Domain/repositories/deck/IDeckRepository";
 import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { Deck } from "../../../Domain/models/Deck";
+import type { Deck } from "../../../Domain/models/documents/Deck";
 import type { DeckPermission, SharePermission } from "../../../Domain/dto/decks/DeckPermission";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";

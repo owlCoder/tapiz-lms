@@ -20,7 +20,7 @@ export interface DataQualityRemediationItem {
   id: number;
   runId: number;
   exceptionId: number;
-  actionCode: string;
+  actionCode: DataQualityRemediationAction;
   status: DataQualityRemediationItemStatus;
   before: RemediationSnapshot;
   after: RemediationSnapshot;
@@ -37,7 +37,7 @@ export interface DataQualityRemediationRun {
   facultyId: number | null;
   createdBy: number;
   approvedBy: number | null;
-  actionCode: string;
+  actionCode: DataQualityRemediationAction;
   ruleVersion: string;
   status: DataQualityRemediationStatus;
   itemCount: number;
@@ -57,7 +57,7 @@ export interface DataQualityRemediationDetails {
 
 export interface RemediationPreview {
   exception: DataQualityException;
-  actionCode: string;
+  actionCode: DataQualityRemediationAction;
   ruleVersion: string;
   reversible: boolean;
   before: RemediationSnapshot;

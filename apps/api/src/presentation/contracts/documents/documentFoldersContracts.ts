@@ -7,7 +7,7 @@ import {
   moveFolderSchema,
   shareFolderSchema,
   updateFolderSchema,
-} from "../../schemas/documentSchemas";
+} from "../../schemas/documents/documentSchemas";
 import { documentFolderSchema, okResultSchema } from "./documentsResponses";
 
 export const documentFolderCreateContract = defineContract({

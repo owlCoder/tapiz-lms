@@ -1,7 +1,7 @@
 import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
-import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
+import type { PracticalActivity } from "../../../Domain/models/attendance/PracticalActivity";
+import type { ActivityAttachment } from "../../../Domain/models/attendance/ActivityAttachment";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import { MAX_TASK_FILE_SIZE } from "../../../shared/fileUpload";

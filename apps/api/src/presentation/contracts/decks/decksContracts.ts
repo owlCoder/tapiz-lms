@@ -13,8 +13,8 @@ import {
   shareDeckSchema,
   subjectIdParamSchema,
   updateDeckSchema,
-} from "../../schemas/deckSchemas";
-import { bulkArchiveSchema } from "../../schemas/transferSchemas";
+} from "../../schemas/decks/deckSchemas";
+import { bulkArchiveSchema } from "../../schemas/transfer/transferSchemas";
 import {
   deckLeaseSchema,
   deckSchema,

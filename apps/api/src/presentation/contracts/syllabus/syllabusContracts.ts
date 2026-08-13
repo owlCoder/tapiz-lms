@@ -5,7 +5,7 @@ import {
   syllabusSubjectIdParamSchema,
   syllabusWeekIdParamSchema,
   updateSyllabusWeekSchema,
-} from "../../schemas/syllabusSchemas";
+} from "../../schemas/syllabus/syllabusSchemas";
 import { syllabusDeleteResultSchema, syllabusWeekListSchema, syllabusWeekSchema } from "./syllabusResponses";
 
 export const syllabusListContract = defineContract({

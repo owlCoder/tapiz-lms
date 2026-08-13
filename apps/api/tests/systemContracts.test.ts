@@ -184,6 +184,33 @@ test("healthStatus: is public, returns a complete snapshot, and keeps 200 for de
   assert.equal(Object.keys(body.components).length, 8);
 });
 
+test("health routes: readiness and status share the production integration-health service boundary", async () => {
+  const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
+  const { IntegrationHealthService } = await import("../src/Application/services/system/IntegrationHealthService");
+  setValkeyClient(fakeRedis() as unknown as Redis);
+
+  const service = new IntegrationHealthService({
+    probe: { check: async () => ({ status: "operational", checkMode: "readiness", detailCode: "connected" }) },
+    checkDatabase: async () => {},
+    checkCache: async () => false,
+    now: () => new Date("2026-08-13T10:00:00.000Z"),
+  });
+  const app = await buildHealthApp(service);
+
+  const ready = await app.request("/health/ready");
+  assert.equal(ready.status, 200);
+  const readyBody = await ready.json() as { database: { status: string }; cache: { status: string } };
+  assert.equal(readyBody.database.status, "connected");
+  assert.equal(readyBody.cache.status, "error");
+
+  const status = await app.request("/health/status");
+  assert.equal(status.status, 200);
+  const statusBody = await status.json() as { overall: string; components: { database: { status: string }; cache: { status: string } } };
+  assert.equal(statusBody.overall, "degraded");
+  assert.equal(statusBody.components.database.status, "operational");
+  assert.equal(statusBody.components.cache.status, "degraded");
+});
+
 // ---- health: / (full) ----
 
 test("healthFull: without a bearer token is rejected with 401", async () => {

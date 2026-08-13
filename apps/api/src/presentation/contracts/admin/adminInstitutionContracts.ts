@@ -18,7 +18,7 @@ import {
   updateDepartmentBodySchema,
   updateFacultyBodySchema,
   updateUniversityBodySchema,
-} from "../../schemas/institutionSchemas";
+} from "../../schemas/institution/institutionSchemas";
 import { adminInstitutionMessageResultSchema } from "./adminInstitutionResponses";
 
 /**

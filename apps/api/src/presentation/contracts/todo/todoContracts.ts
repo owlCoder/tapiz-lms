@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { createTodoSchema, todoIdParamSchema, updateTodoSchema } from "../../schemas/todoSchemas";
+import { createTodoSchema, todoIdParamSchema, updateTodoSchema } from "../../schemas/todo/todoSchemas";
 import { todoDeleteResultSchema, todoListResultSchema, todoSchema } from "./todoResponses";
 
 export const listTodosContract = defineContract({

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { compareOpSchema } from "../../schemas/examSchemas";
+import { compareOpSchema } from "../../schemas/exam/examSchemas";
 
 /** Mirrors `Domain/dto/exam/ExamDto.ts` (wire shape: `Date` fields serialize to ISO strings). */
 export const examTermSchema = z.object({

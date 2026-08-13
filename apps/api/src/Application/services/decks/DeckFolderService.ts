@@ -1,7 +1,7 @@
 import type { IDeckFolderService } from "../../../Domain/services/decks/IDeckFolderService";
 import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { DeckFolder } from "../../../Domain/models/DeckFolder";
+import type { DeckFolder } from "../../../Domain/models/documents/DeckFolder";
 import type {
   CreateDeckFolderDto, UpdateDeckFolderDto, MoveDeckFolderDto,
 } from "../../../Domain/dto/decks/DeckFolderDto";

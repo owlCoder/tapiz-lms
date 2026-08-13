@@ -16,7 +16,7 @@ import {
   scanStudentBodySchema,
   sessionIdParamSchema,
   subjectIdQuerySchema,
-} from "../../schemas/attendanceSchemas";
+} from "../../schemas/attendance/attendanceSchemas";
 import {
   attendanceMatrixSchema,
   attendancePageResultSchema,

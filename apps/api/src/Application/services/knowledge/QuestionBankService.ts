@@ -1,7 +1,7 @@
 import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import type { QuestionBank } from "../../../Domain/models/QuestionBank";
+import type { QuestionBank } from "../../../Domain/models/knowledge/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";

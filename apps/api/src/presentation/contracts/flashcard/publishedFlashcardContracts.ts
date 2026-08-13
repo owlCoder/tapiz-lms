@@ -6,7 +6,7 @@ import {
   publishedSetIdParamSchema,
   publishedSubjectIdParamSchema,
   setPublishedBodySchema,
-} from "../../schemas/flashcardSchemas";
+} from "../../schemas/flashcard/flashcardSchemas";
 import {
   flashcardOkResultSchema,
   publishedFlashcardListSchema,

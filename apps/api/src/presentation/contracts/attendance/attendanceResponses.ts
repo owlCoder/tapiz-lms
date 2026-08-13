@@ -75,7 +75,7 @@ export const attendanceSessionSchema = z.object({
 });
 
 /**
- * Mirrors `Domain/models/Attendance.ts` as returned by `getMyAttendance` (no `student` — only
+ * Mirrors `Domain/models/attendance/Attendance.ts` as returned by `getMyAttendance` (no `student` — only
  * `session`, per `findByStudentAndSubject`'s `buildAttendance(row, undefined, session)` call).
  */
 export const myAttendanceItemSchema = z.object({
@@ -91,7 +91,7 @@ export const myAttendanceResponseSchema = z.object({
 });
 
 /**
- * Mirrors `Domain/models/Attendance.ts` as returned by `findBySession`/`findAllBySubjectPaged`
+ * Mirrors `Domain/models/attendance/Attendance.ts` as returned by `findBySession`/`findAllBySubjectPaged`
  * (both `student` and `session` populated, no nested `subject` on `session`).
  */
 export const attendanceWithStudentSchema = z.object({

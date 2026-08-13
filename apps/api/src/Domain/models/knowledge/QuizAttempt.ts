@@ -1,4 +1,4 @@
-import type { AttemptFocusEvent } from "../dto/knowledge/AttemptFocusEvent";
+import type { AttemptFocusEvent } from "../../dto/knowledge/AttemptFocusEvent";
 
 export class QuizAttempt {
   id!: number;

@@ -1,4 +1,4 @@
-import type { Deck } from "../../../Domain/models/Deck";
+import type { Deck } from "../../../Domain/models/documents/Deck";
 import type { DeckDto } from "../../../Domain/dto/decks/DeckDto";
 import type { DeckLeaseDto } from "../../../Domain/dto/decks/DeckLeaseDto";
 import type { DeckPermission } from "../../../Domain/dto/decks/DeckPermission";

@@ -1,6 +1,6 @@
 import type { Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import type { QuestionBank } from "../../models/QuestionBank";
+import type { QuestionBank } from "../../models/knowledge/QuestionBank";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,

@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../../schemas/studentSchemas";
+import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../../schemas/student/studentSchemas";
 import { studentFilterOptionsSchema, studentFullSchema, studentPageSchema, studentPublicListSchema, studentPublicSchema, okResultSchema } from "./studentResponses";
 
 export const studentFilterOptionsContract = defineContract({

@@ -7,7 +7,7 @@ import {
   moveDeckFolderSchema,
   shareDeckFolderSchema,
   updateDeckFolderSchema,
-} from "../../schemas/deckSchemas";
+} from "../../schemas/decks/deckSchemas";
 import { deckFolderSchema, okResultSchema } from "./decksResponses";
 
 /** Same Kotlin-codegen reasoning as decksContracts.ts — decks have no Android consumer. */

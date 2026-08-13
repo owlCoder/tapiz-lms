@@ -5,7 +5,7 @@ import { dataQualityRemediationItems, dataQualityRemediationRuns } from "../../d
 import type { IDataQualityRemediationRepository } from "../../../Domain/repositories/dataQuality/IDataQualityRemediationRepository";
 import type { DataQualityException, DataQualityScope } from "../../../Domain/models/DataQuality";
 import type { DataQualityRemediationAction, DataQualityRemediationDetails, DataQualityRemediationItem, DataQualityRemediationRun, RemediationPreview, RemediationSnapshot } from "../../../Domain/models/DataQualityRemediation";
-import { remediationPreconditionHash } from "../../../Domain/models/DataQualityRemediation";
+import { DATA_QUALITY_REMEDIATION_ACTIONS, remediationPreconditionHash } from "../../../Domain/models/DataQualityRemediation";
 import { MessageCode } from "../../../shared/errorCode";
 import { ErrCode, type Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
@@ -27,7 +27,7 @@ function exceptionScopeConditions(scope: DataQualityScope) {
 function runModel(row: typeof dataQualityRemediationRuns.$inferSelect): DataQualityRemediationRun {
   return {
     id: row.id, universityId: row.universityId, facultyId: row.facultyId, createdBy: row.createdBy,
-    approvedBy: row.approvedBy, actionCode: row.actionCode, ruleVersion: row.ruleVersion,
+    approvedBy: row.approvedBy, actionCode: actionModel(row.actionCode), ruleVersion: row.ruleVersion,
     status: row.status as DataQualityRemediationRun["status"], itemCount: row.itemCount,
     successCount: row.successCount, failureCount: row.failureCount, createdAt: row.createdAt,
     approvedAt: row.approvedAt, completedAt: row.completedAt, errorCode: row.errorCode, idempotencyKey: row.idempotencyKey,
@@ -36,12 +36,17 @@ function runModel(row: typeof dataQualityRemediationRuns.$inferSelect): DataQual
 
 function itemModel(row: typeof dataQualityRemediationItems.$inferSelect): DataQualityRemediationItem {
   return {
-    id: row.id, runId: row.runId, exceptionId: row.exceptionId, actionCode: row.actionCode,
+    id: row.id, runId: row.runId, exceptionId: row.exceptionId, actionCode: actionModel(row.actionCode),
     status: row.status as DataQualityRemediationItem["status"],
     before: row.beforeSnapshot as RemediationSnapshot, after: row.afterSnapshot as RemediationSnapshot,
     preconditionHash: row.preconditionHash, appliedAt: row.appliedAt, rolledBackAt: row.rolledBackAt,
     errorCode: row.errorCode, updatedAt: row.updatedAt,
   };
+}
+
+function actionModel(value: string): DataQualityRemediationAction {
+  if ((DATA_QUALITY_REMEDIATION_ACTIONS as readonly string[]).includes(value)) return value as DataQualityRemediationAction;
+  throw new Error(`Unsupported data-quality remediation action: ${value}`);
 }
 
 function exceptionModel(row: typeof dataQualityExceptions.$inferSelect): DataQualityException {

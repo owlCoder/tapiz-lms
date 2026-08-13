@@ -2,7 +2,7 @@ import type { IAttendanceService } from "../../../Domain/services/attendance/IAt
 import type { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import type { IAttendanceStatisticsService, StudentStatsPagedInput } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
 import type { Result } from "../../../shared/result";
-import type { Attendance } from "../../../Domain/models/Attendance";
+import type { Attendance } from "../../../Domain/models/attendance/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
 import type { AttendanceWeeklyTrend } from "../../../Domain/dto/attendance/AttendanceWeeklyTrend";
 import type { AttendanceHeatmap } from "../../../Domain/dto/attendance/AttendanceHeatmap";

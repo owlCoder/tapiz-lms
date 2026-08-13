@@ -15,7 +15,7 @@ import {
   updateResourceBodySchema,
   updateRoomBodySchema,
   updateRoomEquipmentBodySchema,
-} from "../../schemas/resourceBookingSchemas";
+} from "../../schemas/resourceBooking/resourceBookingSchemas";
 import {
   messageResultSchema,
   resourceBookingListSchema,

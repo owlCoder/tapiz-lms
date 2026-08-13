@@ -4,7 +4,7 @@ import { ScanResult } from "../../dto/attendance/ScanResult";
 import { ScanStudentQRDto } from "../../dto/attendance/ScanStudentQRDto";
 import { ScanStudentResult } from "../../dto/attendance/ScanStudentResult";
 import { StudentQrTokenResult } from "../../dto/attendance/StudentQrTokenResult";
-import { Attendance } from "../../models/Attendance";
+import { Attendance } from "../../models/attendance/Attendance";
 import type { AttendanceSubjectSummary } from "../../dto/attendance/AttendanceSubjectSummary";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 

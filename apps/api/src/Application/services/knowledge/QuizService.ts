@@ -1,7 +1,7 @@
 import type { Result } from "../../../shared/result";
 import type { AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import type { Quiz } from "../../../Domain/models/Quiz";
+import type { Quiz } from "../../../Domain/models/knowledge/Quiz";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto, AttemptStudentScope,

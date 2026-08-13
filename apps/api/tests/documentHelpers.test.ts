@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { strongestDocumentPermission } from "../src/Application/services/documents/documentAccessPolicy";
 import { toDocumentDto, toDocumentLeaseDto } from "../src/Application/services/documents/documentMappers";
 import { buildDocumentTree, strongestSharedPermission } from "../src/Infrastructure/repositories/documents/documentRepositoryHelpers";
-import type { Document } from "../src/Domain/models/Document";
+import type { Document } from "../src/Domain/models/documents/Document";
 
 function makeDocument(overrides: Partial<Document> = {}): Document {
   return {

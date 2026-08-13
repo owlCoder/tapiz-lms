@@ -1,5 +1,5 @@
 import type { Result } from "../../../../shared/result";
-import type { QuizAttempt } from "../../../models/QuizAttempt";
+import type { QuizAttempt } from "../../../models/knowledge/QuizAttempt";
 import type {
   AttemptQuestionDto,
   StudentAttemptRowDto,

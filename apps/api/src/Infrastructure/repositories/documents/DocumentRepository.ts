@@ -1,7 +1,7 @@
 import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { documents, documentFolders, documentShares, assistants } from "../../db/schema";
-import type { Document } from "../../../Domain/models/Document";
+import type { Document } from "../../../Domain/models/documents/Document";
 import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";

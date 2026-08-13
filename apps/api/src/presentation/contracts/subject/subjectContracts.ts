@@ -7,7 +7,7 @@ import {
   subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
   subjectAssistantParamSchema, availableStudentsQuerySchema, enrolledStudentsQuerySchema,
   subjectTemplatePreviewParamSchema, subjectTemplatePreviewQuerySchema,
-} from "../../schemas/subjectSchemas";
+} from "../../schemas/subject/subjectSchemas";
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
   availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,

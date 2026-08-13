@@ -15,8 +15,8 @@ import {
   createDocumentTemplateSchema,
   updateDocumentTemplateSchema,
   templateIdParamSchema,
-} from "../../schemas/documentSchemas";
-import { bulkArchiveSchema } from "../../schemas/transferSchemas";
+} from "../../schemas/documents/documentSchemas";
+import { bulkArchiveSchema } from "../../schemas/transfer/transferSchemas";
 import {
   documentLeaseSchema,
   documentSchema,

@@ -108,7 +108,7 @@ function buildService(opts: { ownerId?: number; subject?: Subject } = {}) {
 // ── Bounds (Zod, at the edge) ─────────────────────────────────────────────────
 
 test("qrRotateIntervalSec: the edge schema accepts the documented bounds and the null clear", async () => {
-  const { updateSubjectSchema } = await import("../src/presentation/schemas/subjectSchemas");
+  const { updateSubjectSchema } = await import("../src/presentation/schemas/subject/subjectSchemas");
 
   for (const value of [10, 30, 120, 300, null]) {
     const parsed = updateSubjectSchema.safeParse({ qrRotateIntervalSec: value });
@@ -117,7 +117,7 @@ test("qrRotateIntervalSec: the edge schema accepts the documented bounds and the
 });
 
 test("qrRotateIntervalSec: the edge schema rejects intervals outside 10..300s", async () => {
-  const { updateSubjectSchema } = await import("../src/presentation/schemas/subjectSchemas");
+  const { updateSubjectSchema } = await import("../src/presentation/schemas/subject/subjectSchemas");
 
   // 9s: below the floor, the token can roll while a phone camera is still focusing.
   // 301s: past the ceiling, it outlives the session and degrades to a static code.
@@ -133,7 +133,7 @@ test("qrRotateIntervalSec: the schema's inlined bounds stay in sync with shared/
   // (config reads required env at load time and would break standalone OpenAPI generation).
   // This test is what keeps the duplicate honest.
   const { QR_ROTATE_INTERVAL_MIN_SEC, QR_ROTATE_INTERVAL_MAX_SEC } = await import("../src/shared/config");
-  const { updateSubjectSchema } = await import("../src/presentation/schemas/subjectSchemas");
+  const { updateSubjectSchema } = await import("../src/presentation/schemas/subject/subjectSchemas");
 
   assert.equal(updateSubjectSchema.safeParse({ qrRotateIntervalSec: QR_ROTATE_INTERVAL_MIN_SEC }).success, true);
   assert.equal(updateSubjectSchema.safeParse({ qrRotateIntervalSec: QR_ROTATE_INTERVAL_MAX_SEC }).success, true);

@@ -1,7 +1,7 @@
 import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizzes, quizQuestions } from "../../db/schema";
-import { Quiz } from "../../../Domain/models/Quiz";
+import { Quiz } from "../../../Domain/models/knowledge/Quiz";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
 import type { CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import { MessageCode } from "../../../shared/errorCode";

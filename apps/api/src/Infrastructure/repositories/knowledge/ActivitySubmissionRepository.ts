@@ -1,8 +1,8 @@
 import { eq, and, asc, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activitySubmissions, submissionFiles, students, practicalActivities, subjects } from "../../db/schema";
-import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
-import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import { ActivitySubmission } from "../../../Domain/models/attendance/ActivitySubmission";
+import { SubmissionFile } from "../../../Domain/models/attendance/SubmissionFile";
 import type { IActivitySubmissionRepository } from "../../../Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
 import type { SubmissionDto, MySubmissionDto, GradeSubmissionDto, UngradedSubmissionDto } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import { isNull } from "drizzle-orm";

@@ -1,5 +1,5 @@
 import type { Result } from "../../../../shared/result";
-import type { QuestionTag } from "../../../models/QuestionTag";
+import type { QuestionTag } from "../../../models/knowledge/QuestionTag";
 
 export interface IQuestionTagRepository {
   listByBank(bankId: number): Promise<Result<QuestionTag[]>>;

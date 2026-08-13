@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { generateSessionSchema, invalidateSessionSchema, sessionIdParamSchema, subjectIdQuerySchema } from "../../schemas/sessionSchemas";
+import { generateSessionSchema, invalidateSessionSchema, sessionIdParamSchema, subjectIdQuerySchema } from "../../schemas/session/sessionSchemas";
 import {
   messageResultSchema,
   qrSessionListSchema,

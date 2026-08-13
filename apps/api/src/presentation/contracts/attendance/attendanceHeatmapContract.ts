@@ -1,6 +1,6 @@
 import { defineContract } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { attendanceHeatmapQuerySchema } from "../../schemas/attendanceSchemas";
+import { attendanceHeatmapQuerySchema } from "../../schemas/attendance/attendanceSchemas";
 import { attendanceHeatmapSchema } from "./attendanceResponses";
 
 export const attendanceHeatmapContract = defineContract({

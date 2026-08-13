@@ -1,6 +1,6 @@
 import type { Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import type { Quiz } from "../../models/Quiz";
+import type { Quiz } from "../../models/knowledge/Quiz";
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../dto/knowledge/QuizDto";
 
 export interface IQuizCrudService {

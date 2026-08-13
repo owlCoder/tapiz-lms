@@ -1,5 +1,5 @@
 import type { Db } from "../../db/index";
-import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type {
   AttemptQuestionDto,

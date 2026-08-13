@@ -11,7 +11,7 @@ import { respond } from "../../contracts/respond";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
-import { documentIdParamSchema } from "../../schemas/documentSchemas";
+import { documentIdParamSchema } from "../../schemas/documents/documentSchemas";
 import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
 import { archiveFileName } from "../../../Application/services/transfer/tapizArchive";
 import {

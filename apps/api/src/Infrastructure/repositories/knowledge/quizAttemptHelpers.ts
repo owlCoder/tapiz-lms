@@ -1,4 +1,4 @@
-import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import { quizAttempts } from "../../db/schema";
 

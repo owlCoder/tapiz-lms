@@ -1,4 +1,4 @@
-import type { DeckContent, DeckConfig } from "../dto/decks/DeckContent";
+import type { DeckContent, DeckConfig } from "../../dto/decks/DeckContent";
 
 export class Deck {
   id!: number;

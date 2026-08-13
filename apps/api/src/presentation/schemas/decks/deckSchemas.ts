@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH, DECK_CONTENT_VERSION } from "../../Domain/dto/decks/DeckContent";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH, DECK_CONTENT_VERSION } from "../../../Domain/dto/decks/DeckContent";
 
 const id = z.coerce.number().int().positive();
 

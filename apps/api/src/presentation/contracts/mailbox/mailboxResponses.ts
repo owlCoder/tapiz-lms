@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mailboxSecuritySchema } from "../../schemas/mailboxSchemas";
+import { mailboxSecuritySchema } from "../../schemas/mailbox/mailboxSchemas";
 
 /** Mirrors `tapiz-services/mailbox`'s `ProviderPreset` (`src/core/providerPresets.ts`). */
 export const mailboxPresetSchema = z.object({

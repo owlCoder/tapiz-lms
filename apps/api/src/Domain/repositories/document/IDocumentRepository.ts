@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { Document } from "../../models/Document";
+import type { Document } from "../../models/documents/Document";
 import type { DocumentTreeDto } from "../../dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../dto/documents/DocumentShareDto";

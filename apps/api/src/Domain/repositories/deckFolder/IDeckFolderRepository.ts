@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { DeckFolder } from "../../models/DeckFolder";
+import type { DeckFolder } from "../../models/documents/DeckFolder";
 import type { SharePermission } from "../../dto/decks/DeckPermission";
 
 export interface IDeckFolderRepository {

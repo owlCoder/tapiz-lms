@@ -1,7 +1,7 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { documentFolders, documents, documentShares } from "../../db/schema";
-import { DocumentFolder } from "../../../Domain/models/DocumentFolder";
+import { DocumentFolder } from "../../../Domain/models/documents/DocumentFolder";
 import type { IDocumentFolderRepository } from "../../../Domain/repositories/documentFolder/IDocumentFolderRepository";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";

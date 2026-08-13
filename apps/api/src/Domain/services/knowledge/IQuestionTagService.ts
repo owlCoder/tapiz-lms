@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { QuestionTag } from "../../models/QuestionTag";
+import type { QuestionTag } from "../../models/knowledge/QuestionTag";
 import type { QuestionDrawDto } from "../../dto/knowledge/QuestionBankDto";
 import type { TagDistributionEntryDto } from "../../dto/knowledge/QuestionTagPayloadDto";
 

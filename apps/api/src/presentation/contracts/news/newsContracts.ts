@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema, withErrors } from "../envelopes";
-import { createNewsSchema, newsIdParamSchema, updateNewsSchema } from "../../schemas/newsSchemas";
+import { createNewsSchema, newsIdParamSchema, updateNewsSchema } from "../../schemas/news/newsSchemas";
 import { newsDeleteResultSchema, newsPostSchema } from "./newsResponses";
 
 export const listPublicNewsContract = defineContract({

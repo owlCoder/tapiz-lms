@@ -1,7 +1,7 @@
-import { PracticalActivity } from "../../../Domain/models/PracticalActivity";
-import { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
-import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
-import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import { PracticalActivity } from "../../../Domain/models/attendance/PracticalActivity";
+import { ActivityAttachment } from "../../../Domain/models/attendance/ActivityAttachment";
+import { ActivitySubmission } from "../../../Domain/models/attendance/ActivitySubmission";
+import { SubmissionFile } from "../../../Domain/models/attendance/SubmissionFile";
 import { practicalActivities, activityAttachments, activitySubmissions, submissionFiles } from "../../db/schema";
 
 export function rowToActivity(row: typeof practicalActivities.$inferSelect): PracticalActivity {

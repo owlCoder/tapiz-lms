@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { DocumentFolder } from "../../models/DocumentFolder";
+import type { DocumentFolder } from "../../models/documents/DocumentFolder";
 import type {
   CreateFolderDto, UpdateFolderDto, MoveFolderDto,
 } from "../../dto/documents/DocumentFolderDto";

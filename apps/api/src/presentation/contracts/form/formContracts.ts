@@ -11,7 +11,7 @@ import {
   tokenParamSchema,
   updateFormSchema,
   updateResponseSchema,
-} from "../../schemas/formSchemas";
+} from "../../schemas/form/formSchemas";
 import {
   createFormResultSchema,
   formDetailOrNullSchema,

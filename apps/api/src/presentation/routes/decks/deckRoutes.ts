@@ -11,7 +11,7 @@ import { respond } from "../../contracts/respond";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
-import { deckIdParamSchema } from "../../schemas/deckSchemas";
+import { deckIdParamSchema } from "../../schemas/decks/deckSchemas";
 import {
   deckAcquireLeaseContract,
   deckCreateContract,

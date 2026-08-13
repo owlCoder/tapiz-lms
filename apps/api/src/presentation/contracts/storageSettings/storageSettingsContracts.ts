@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { enableByosStorageSchema } from "../../schemas/storageSettingsSchemas";
+import { enableByosStorageSchema } from "../../schemas/storageSettings/storageSettingsSchemas";
 import { storageSettingsStatusResultSchema } from "./storageSettingsResponses";
 
 // Institution plan only (requiredFeatures: ["byos_storage"] — this feature key is

@@ -1,5 +1,5 @@
-import type { TiptapDoc } from "../dto/documents/TiptapContent";
-import type { HeaderConfig, FooterConfig, PageConfig } from "../dto/documents/DocumentConfig";
+import type { TiptapDoc } from "../../dto/documents/TiptapContent";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../../dto/documents/DocumentConfig";
 
 export class Document {
   id!: number;

@@ -1,4 +1,4 @@
-import type { Document } from "../../../Domain/models/Document";
+import type { Document } from "../../../Domain/models/documents/Document";
 import type { DocumentDto } from "../../../Domain/dto/documents/DocumentDto";
 import type { DocumentLeaseDto } from "../../../Domain/dto/documents/DocumentLeaseDto";
 import type { DocumentPermission } from "../../../Domain/dto/documents/DocumentPermission";

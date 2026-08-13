@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { auditActions } from "../../Domain/models/AuditLog";
+import { auditActions } from "../../../Domain/models/AuditLog";
 
 export const auditQuerySchema = z.object({
   page:         z.coerce.number().int().min(1).default(1),

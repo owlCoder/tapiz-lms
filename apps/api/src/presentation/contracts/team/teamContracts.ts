@@ -9,7 +9,7 @@ import {
   teamIdParamSchema,
   teamMemberParamSchema,
   teamSubjectIdParamSchema,
-} from "../../schemas/teamSchemas";
+} from "../../schemas/team/teamSchemas";
 import { myTeamResultSchema, teamAddMembersBulkResultSchema, teamListSchema, teamOkResultSchema, teamSchema } from "./teamResponses";
 
 export const teamListContract = defineContract({

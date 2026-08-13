@@ -9,7 +9,7 @@ import {
   examTermIdParamSchema,
   setEligibilityConditionsSchema,
   updateExamTermSchema,
-} from "../../schemas/examSchemas";
+} from "../../schemas/exam/examSchemas";
 import {
   eligibilityConditionListSchema,
   examOkResultSchema,

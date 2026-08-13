@@ -1,7 +1,7 @@
 import type { IDocumentRepository } from "../../../Domain/repositories/document/IDocumentRepository";
 import type { IDocumentFolderRepository } from "../../../Domain/repositories/documentFolder/IDocumentFolderRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { Document } from "../../../Domain/models/Document";
+import type { Document } from "../../../Domain/models/documents/Document";
 import type { DocumentPermission, SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import { Ok, isErr, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";

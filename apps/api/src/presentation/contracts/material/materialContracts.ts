@@ -11,7 +11,7 @@ import {
   scheduleMaterialBodySchema,
   subjectIdParamSchema,
   updateMaterialBodySchema,
-} from "../../schemas/materialSchemas";
+} from "../../schemas/material/materialSchemas";
 import {
   materialDetailSchema,
   materialDownloadUrlSchema,

@@ -13,7 +13,7 @@ import {
   updatePostBodySchema,
   updatePostTemplateBodySchema,
   votePollBodySchema,
-} from "../../schemas/postSchemas";
+} from "../../schemas/post/postSchemas";
 import {
   postAttachmentDeleteResultSchema,
   postAttachmentDownloadUrlSchema,

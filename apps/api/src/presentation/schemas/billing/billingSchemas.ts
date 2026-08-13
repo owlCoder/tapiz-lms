@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { INVOICE_STATUSES } from "../../Domain/models/Invoice";
+import { INVOICE_STATUSES } from "../../../Domain/models/Invoice";
 
 export const invoiceIdParamSchema = z.object({ id: z.coerce.number().int().positive() });
 

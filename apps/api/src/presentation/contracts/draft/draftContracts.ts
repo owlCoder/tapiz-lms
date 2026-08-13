@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { saveDraftBodySchema, entityIdQuerySchema } from "../../schemas/draftSchemas";
+import { saveDraftBodySchema, entityIdQuerySchema } from "../../schemas/draft/draftSchemas";
 import { draftDeleteResultSchema, draftListResultSchema, draftOrNullSchema, draftSchema } from "./draftResponses";
 
 /**

@@ -22,7 +22,7 @@ import {
   updateEntryBodySchema,
   updateStudentGroupBodySchema,
   versionIdParamSchema,
-} from "../../schemas/timetableSchemas";
+} from "../../schemas/timetable/timetableSchemas";
 import {
   conflictCheckResultSchema,
   generateFacultyScheduleResultSchema,

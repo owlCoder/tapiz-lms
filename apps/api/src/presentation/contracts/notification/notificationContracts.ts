@@ -3,7 +3,7 @@ import { withErrors } from "../envelopes";
 import {
   notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema,
   setNotificationSnoozeBodySchema, updateNotificationPreferencesBodySchema,
-} from "../../schemas/notificationSchemas";
+} from "../../schemas/notification/notificationSchemas";
 import {
   notificationMessageResultSchema,
   notificationPageSchema,

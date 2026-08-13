@@ -1,6 +1,6 @@
 import type { Result } from "../../../shared/result";
-import type { PracticalActivity } from "../../models/PracticalActivity";
-import type { ActivityAttachment } from "../../models/ActivityAttachment";
+import type { PracticalActivity } from "../../models/attendance/PracticalActivity";
+import type { ActivityAttachment } from "../../models/attendance/ActivityAttachment";
 import type {
   PracticalActivitySummaryDto,
   PracticalActivityDetailDto,

@@ -1,4 +1,4 @@
-import type { Attendance } from "./Attendance";
+import type { Attendance } from "./attendance/Attendance";
 import type { DigestCadence } from "./DigestCadence";
 import type { StudentSubject } from "./StudentSubject";
 

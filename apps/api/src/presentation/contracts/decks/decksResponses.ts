@@ -108,7 +108,7 @@ export const deckShareListSchema = z.array(
 export const okResultSchema = z.object({ ok: z.literal(true) });
 
 /**
- * Mirrors `Domain/models/DeckFolder.ts`, returned as-is (snake_case) by the folder
+ * Mirrors `Domain/models/documents/DeckFolder.ts`, returned as-is (snake_case) by the folder
  * create/update/move handlers — same precedent as `documentFolderSchema`.
  */
 export const deckFolderSchema = z.object({

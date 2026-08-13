@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { Deck } from "../../models/Deck";
+import type { Deck } from "../../models/documents/Deck";
 import type { DeckTreeDto } from "../../dto/decks/DeckTreeDto";
 import type { SharePermission } from "../../dto/decks/DeckPermission";
 import type { DeckShareListItem } from "../../dto/decks/DeckShareDto";

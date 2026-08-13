@@ -1,7 +1,7 @@
 import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { deckFolders, decks, deckShares } from "../../db/schema";
-import { DeckFolder } from "../../../Domain/models/DeckFolder";
+import { DeckFolder } from "../../../Domain/models/documents/DeckFolder";
 import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
 import type { SharePermission } from "../../../Domain/dto/decks/DeckPermission";
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";

@@ -118,7 +118,7 @@ export const documentShareListSchema = z.array(
 export const okResultSchema = z.object({ ok: z.literal(true) });
 
 /**
- * Mirrors `Domain/models/DocumentFolder.ts`'s `DocumentFolder` model, returned as-is (snake_case)
+ * Mirrors `Domain/models/documents/DocumentFolder.ts`'s `DocumentFolder` model, returned as-is (snake_case)
  * by the legacy folder create/update/move handlers — same leaky-but-pre-existing precedent as
  * `billingResponses.ts`'s `invoiceSchema` (the repository row goes straight to `c.json()`).
  */

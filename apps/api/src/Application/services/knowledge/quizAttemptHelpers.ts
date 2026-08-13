@@ -1,6 +1,6 @@
 import type { QuizSubmitDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import type { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import { scoreSubmission } from "./quizScoringHelper";
 
 export function getAttemptExpiryDate(startedAt: Date, durationMinutes: number | null): Date | null {

@@ -8,7 +8,7 @@ import {
   flashcardSetIdParamSchema,
   updateFlashcardBodySchema,
   updateFlashcardSetBodySchema,
-} from "../../schemas/flashcardSchemas";
+} from "../../schemas/flashcard/flashcardSchemas";
 import {
   flashcardListSchema,
   flashcardOkResultSchema,

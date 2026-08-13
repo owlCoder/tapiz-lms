@@ -1,10 +1,10 @@
 import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { practicalActivities } from "../../db/schema";
-import { PracticalActivity } from "../../../Domain/models/PracticalActivity";
-import { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
-import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
-import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import { PracticalActivity } from "../../../Domain/models/attendance/PracticalActivity";
+import { ActivityAttachment } from "../../../Domain/models/attendance/ActivityAttachment";
+import { ActivitySubmission } from "../../../Domain/models/attendance/ActivitySubmission";
+import { SubmissionFile } from "../../../Domain/models/attendance/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type {
   PracticalActivitySummaryDto, PracticalActivityDetailDto, SubmissionDto,

@@ -17,7 +17,7 @@ import {
   updateStudentProfileSchema,
   verify2faSchema,
 } from "../../schemas/auth/authSchemas";
-import { entityIdParamSchema } from "../../schemas/institutionSchemas";
+import { entityIdParamSchema } from "../../schemas/institution/institutionSchemas";
 import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, activeSessionSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
 
 const sessionFamilyParamSchema = z.object({ id: z.string().uuid() });

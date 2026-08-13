@@ -9,7 +9,7 @@ import { isWithinWindow } from "./QuizAvailabilityService";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { AttemptFocusEvent, AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
-import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import type { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import { shuffle } from "./quizScoringHelper";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";

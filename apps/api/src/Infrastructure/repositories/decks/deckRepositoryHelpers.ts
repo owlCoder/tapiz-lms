@@ -1,9 +1,9 @@
-import type { Deck } from "../../../Domain/models/Deck";
+import type { Deck } from "../../../Domain/models/documents/Deck";
 import type { DeckTreeDto } from "../../../Domain/dto/decks/DeckTreeDto";
 import type { SharePermission } from "../../../Domain/dto/decks/DeckPermission";
 import type { DeckContent, DeckConfig } from "../../../Domain/dto/decks/DeckContent";
 import type { DeckLeaseRow } from "../../../Domain/repositories/deck/IDeckRepository";
-import { Deck as DeckModel } from "../../../Domain/models/Deck";
+import { Deck as DeckModel } from "../../../Domain/models/documents/Deck";
 import { EMPTY_DECK_CONTENT } from "../../../Domain/dto/decks/DeckContent";
 import { decks } from "../../db/schema";
 

@@ -1,7 +1,7 @@
 import { eq, and, ne, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects, assistants } from "../../db/schema";
-import { Attendance } from "../../../Domain/models/Attendance";
+import { Attendance } from "../../../Domain/models/attendance/Attendance";
 import { Student } from "../../../Domain/models/Student";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";

@@ -10,7 +10,7 @@ import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { ScanStudentQRDto } from "../../../Domain/dto/attendance/ScanStudentQRDto";
 import { ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
 import { StudentQrTokenResult } from "../../../Domain/dto/attendance/StudentQrTokenResult";
-import { Attendance } from "../../../Domain/models/Attendance";
+import { Attendance } from "../../../Domain/models/attendance/Attendance";
 import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { PageQuery, PageResult } from "../../../shared/pagination";

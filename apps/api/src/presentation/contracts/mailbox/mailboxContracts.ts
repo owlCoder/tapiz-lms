@@ -13,7 +13,7 @@ import {
   mailboxSyncBodySchema,
   mailboxTestConnectionBodySchema,
   mailboxUidParamSchema,
-} from "../../schemas/mailboxSchemas";
+} from "../../schemas/mailbox/mailboxSchemas";
 import {
   mailboxAccountListResultSchema,
   mailboxAccountResultSchema,

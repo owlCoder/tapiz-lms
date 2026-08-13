@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { auditQuerySchema } from "../../schemas/auditSchemas";
+import { auditQuerySchema } from "../../schemas/audit/auditSchemas";
 import { auditPageSchema } from "./auditResponses";
 
 export const auditGetAllContract = defineContract({

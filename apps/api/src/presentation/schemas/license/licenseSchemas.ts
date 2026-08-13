@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { LICENSE_STATUSES } from "../../Domain/models/License";
-import { PLAN_TYPES } from "../../Domain/types";
+import { LICENSE_STATUSES } from "../../../Domain/models/License";
+import { PLAN_TYPES } from "../../../Domain/types";
 
 export const licenseIdParamSchema = z.object({ id: z.coerce.number().int().positive() });
 

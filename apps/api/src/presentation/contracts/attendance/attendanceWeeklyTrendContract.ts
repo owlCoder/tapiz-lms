@@ -1,6 +1,6 @@
 import { defineContract } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { subjectIdQuerySchema } from "../../schemas/attendanceSchemas";
+import { subjectIdQuerySchema } from "../../schemas/attendance/attendanceSchemas";
 import { attendanceWeeklyTrendSchema } from "./attendanceResponses";
 
 export const attendanceWeeklyTrendContract = defineContract({

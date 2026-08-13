@@ -7,7 +7,7 @@ import {
   subjectIdParamSchema,
   updateSlotBodySchema,
   upcomingQuerySchema,
-} from "../../schemas/officeHoursSchemas";
+} from "../../schemas/officeHours/officeHoursSchemas";
 import { bookingListSchema, bookingSchema, messageResultSchema, slotListSchema, slotSchema } from "./officeHoursResponses";
 
 // ── Assistant routes ──────────────────────────────────────────────────────────

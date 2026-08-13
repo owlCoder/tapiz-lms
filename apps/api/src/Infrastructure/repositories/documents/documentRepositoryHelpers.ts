@@ -1,10 +1,10 @@
-import type { Document } from "../../../Domain/models/Document";
+import type { Document } from "../../../Domain/models/documents/Document";
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../../../Domain/dto/documents/DocumentConfig";
 import type { LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
-import { Document as DocumentModel } from "../../../Domain/models/Document";
+import { Document as DocumentModel } from "../../../Domain/models/documents/Document";
 import { documents } from "../../db/schema";
 
 export type DocumentRow = typeof documents.$inferSelect;

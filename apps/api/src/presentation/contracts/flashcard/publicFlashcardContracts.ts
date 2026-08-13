@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { flashcardPublicTokenParamSchema } from "../../schemas/flashcardSchemas";
+import { flashcardPublicTokenParamSchema } from "../../schemas/flashcard/flashcardSchemas";
 import { publicFlashcardSetSchema } from "./flashcardResponses";
 
 /** Public (unauthenticated) read of a shared flashcard set via opaque token — read-only. */

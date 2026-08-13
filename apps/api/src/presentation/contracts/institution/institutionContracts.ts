@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema, withErrors } from "../envelopes";
-import { departmentIdParamSchema, facultyIdParamSchema, universityIdParamSchema } from "../../schemas/institutionSchemas";
+import { departmentIdParamSchema, facultyIdParamSchema, universityIdParamSchema } from "../../schemas/institution/institutionSchemas";
 import { chairSchema, departmentSchema, facultySchema, studyProgramSchema, universitySchema } from "./institutionResponses";
 
 export const listUniversitiesContract = defineContract({

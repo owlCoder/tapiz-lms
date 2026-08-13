@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { maintenanceScheduleBodySchema, maintenanceStartBodySchema } from "../../schemas/maintenanceSchemas";
+import { maintenanceScheduleBodySchema, maintenanceStartBodySchema } from "../../schemas/system/maintenanceSchemas";
 import {
   healthFullResultSchema,
   healthLiveResultSchema,

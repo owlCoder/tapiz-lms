@@ -4,7 +4,7 @@ import { withErrors } from "../envelopes";
 import {
   billingUsageParamSchema, createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
   markInvoicePaidSchema, voidInvoiceSchema,
-} from "../../schemas/billingSchemas";
+} from "../../schemas/billing/billingSchemas";
 import {
   billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
 } from "./billingResponses";

@@ -1,7 +1,7 @@
 import { eq, and, asc, isNull, count, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, questions } from "../../db/schema";
-import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import type { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import { MessageCode } from "../../../shared/errorCode";

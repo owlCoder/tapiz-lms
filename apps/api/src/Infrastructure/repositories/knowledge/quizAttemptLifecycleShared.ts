@@ -1,4 +1,4 @@
-import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import { cacheKey } from "../../../shared/cacheKey";
 
 // Attempt questions are fixed at creation time — safe to cache until submit/expire.

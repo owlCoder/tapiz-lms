@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAX_BULK_EXPORT_ITEMS } from "../../Application/services/transfer/tapizArchive";
+import { MAX_BULK_EXPORT_ITEMS } from "../../../Application/services/transfer/tapizArchive";
 
 /**
  * Bulk archive export (proposal #181). Shared by documents and decks, so it lives here rather than

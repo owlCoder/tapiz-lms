@@ -1,5 +1,5 @@
 import type { Result } from "../../../../shared/result";
-import type { PracticalActivity } from "../../../models/PracticalActivity";
+import type { PracticalActivity } from "../../../models/attendance/PracticalActivity";
 import type {
   CreatePracticalActivityDto,
   UpdatePracticalActivityDto,

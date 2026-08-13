@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { activityLogQuerySchema } from "../../schemas/activityLogSchemas";
+import { activityLogQuerySchema } from "../../schemas/activityLog/activityLogSchemas";
 import { activityLogPageSchema } from "./activityLogResponses";
 
 export const myActivityLogContract = defineContract({

@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { DocumentFolder } from "../../models/DocumentFolder";
+import type { DocumentFolder } from "../../models/documents/DocumentFolder";
 import type { SharePermission } from "../../dto/documents/DocumentPermission";
 
 export interface IDocumentFolderRepository {

@@ -1,4 +1,4 @@
-import type { Attendance } from "./Attendance";
+import type { Attendance } from "./attendance/Attendance";
 import type { Subject } from "./Subject";
 import type { Assistant } from "./Assistant";
 import type { SessionType } from "../types";

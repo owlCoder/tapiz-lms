@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activityAttachments } from "../../db/schema";
-import { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
+import { ActivityAttachment } from "../../../Domain/models/attendance/ActivityAttachment";
 import type { IActivityAttachmentRepository } from "../../../Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
 import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";

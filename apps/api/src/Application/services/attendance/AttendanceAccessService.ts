@@ -1,7 +1,7 @@
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
-import type { Attendance } from "../../../Domain/models/Attendance";
+import type { Attendance } from "../../../Domain/models/attendance/Attendance";
 import type { Session } from "../../../Domain/models/Session";
 import { MessageCode } from "../../../shared/errorCode";
 import { Ok, type Result, ErrCode } from "../../../shared/result";

@@ -1,6 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { fmActivateLicenseSchema } from "../../schemas/licenseSchemas";
+import { fmActivateLicenseSchema } from "../../schemas/license/licenseSchemas";
 import { licenseActivateResultSchema, licenseCurrentResultSchema } from "./licenseResponses";
 
 export const licenseCurrentContract = defineContract({

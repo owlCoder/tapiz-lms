@@ -1,7 +1,7 @@
 import type { IDocumentFolderService } from "../../../Domain/services/documents/IDocumentFolderService";
 import type { IDocumentFolderRepository } from "../../../Domain/repositories/documentFolder/IDocumentFolderRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import type { DocumentFolder } from "../../../Domain/models/DocumentFolder";
+import type { DocumentFolder } from "../../../Domain/models/documents/DocumentFolder";
 import type {
   CreateFolderDto, UpdateFolderDto, MoveFolderDto,
 } from "../../../Domain/dto/documents/DocumentFolderDto";

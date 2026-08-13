@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
+import type { SubmissionFile } from "../../../Domain/models/attendance/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type {

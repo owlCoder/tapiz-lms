@@ -1,6 +1,6 @@
 import type { Result } from "../../../../shared/result";
-import type { ActivitySubmission } from "../../../models/ActivitySubmission";
-import type { SubmissionFile } from "../../../models/SubmissionFile";
+import type { ActivitySubmission } from "../../../models/attendance/ActivitySubmission";
+import type { SubmissionFile } from "../../../models/attendance/SubmissionFile";
 import type {
   SubmissionDto,
   MySubmissionDto,

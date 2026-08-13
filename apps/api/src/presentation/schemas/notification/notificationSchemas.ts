@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { notificationCategories, notificationChannels, notificationTargetTypes } from "../../Domain/models/Notification";
+import { notificationCategories, notificationChannels, notificationTargetTypes } from "../../../Domain/models/Notification";
 
 const id = z.coerce.number().int().positive();
 

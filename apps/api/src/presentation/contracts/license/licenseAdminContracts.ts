@@ -3,7 +3,7 @@ import { withErrors } from "../envelopes";
 import {
   activateLicenseSchema, extendLicenseSchema, issueLicenseSchema, licenseIdParamSchema,
   licenseListQuerySchema, revokeLicenseSchema, sendLicenseSchema,
-} from "../../schemas/licenseSchemas";
+} from "../../schemas/license/licenseSchemas";
 import { licenseActionResultSchema, licenseListResultSchema, licenseSchema } from "./licenseAdminResponses";
 
 /** All admin license routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */

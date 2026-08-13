@@ -4,7 +4,7 @@ import { questionTags, questionTagAssignments, questions } from "../../db/schema
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
-import type { QuestionTag } from "../../../Domain/models/QuestionTag";
+import type { QuestionTag } from "../../../Domain/models/knowledge/QuestionTag";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 function toTag(row: typeof questionTags.$inferSelect): QuestionTag {
   return Object.assign(Object.create(null), { id: row.id, bank_id: row.bank_id, name: row.name, color: row.color });

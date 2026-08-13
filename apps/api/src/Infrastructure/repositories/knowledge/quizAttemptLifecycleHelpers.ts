@@ -3,7 +3,7 @@ import type { Db } from "../../db/index";
 import { quizAttempts, questions, questionOptions, attemptAnswers } from "../../db/schema";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
-import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
+import type { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import { getValkeyClient } from "../../cache/valkeyClient";
 import {
   isSubmissionCommitted,

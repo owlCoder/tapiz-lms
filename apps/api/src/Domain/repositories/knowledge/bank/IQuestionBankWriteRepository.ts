@@ -1,5 +1,5 @@
 import type { Result } from "../../../../shared/result";
-import type { QuestionBank } from "../../../models/QuestionBank";
+import type { QuestionBank } from "../../../models/knowledge/QuestionBank";
 import type {
   CreateQuestionBankDto,
   UpdateQuestionBankDto,

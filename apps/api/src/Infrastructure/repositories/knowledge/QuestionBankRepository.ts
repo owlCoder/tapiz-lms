@@ -1,7 +1,7 @@
 import { eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionBanks, questionBankSubjects } from "../../db/schema";
-import type { QuestionBank } from "../../../Domain/models/QuestionBank";
+import type { QuestionBank } from "../../../Domain/models/knowledge/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
 import type {

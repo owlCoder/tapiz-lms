@@ -26,7 +26,7 @@ import {
   materialScheduleContract,
   materialUpdateContract,
 } from "../../contracts/material/materialContracts";
-import { materialIdParamSchema } from "../../schemas/materialSchemas";
+import { materialIdParamSchema } from "../../schemas/material/materialSchemas";
 
 function isStudentVisibleMaterial(publishAt: Date | null, expiresAt: Date | null): boolean {
   const now = new Date();
