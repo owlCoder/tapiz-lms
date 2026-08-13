@@ -6,39 +6,10 @@ import type {
   TextElement,
 } from "../models";
 import { newId } from "../models/geometry";
-import type { DeckFontId } from "./deckFonts";
+import type { DeckTemplate, DeckTemplateCategory } from "./templateTypes";
+export type { DeckTemplate, DeckTemplateCategory } from "./templateTypes";
 import { ensureLessonContrast } from "./lessonContrast";
 import { ADDITIONAL_DECK_THEMES } from "./additionalDeckThemes";
-
-export type DeckTemplateCategory =
-  | "Istaknuto"
-  | "Obrazovanje"
-  | "Minimalno"
-  | "Kreativno"
-  | "Poslovno"
-  | "Tehnologija"
-  | "Urađeno";
-
-export interface DeckTemplate {
-  id: string;
-  name: string;
-  category: DeckTemplateCategory;
-  description: string;
-  /** Theme font. Values come from the shared catalogue in `deckFonts.ts`. */
-  fontFamily: DeckFontId;
-  palette: {
-    background: string;
-    surface: string;
-    soft: string;
-    ink: string;
-    muted: string;
-    accent: string;
-    secondary: string;
-  };
-  /** Optional art direction for a complete lesson deck. */
-  lessonStyle?: "blueprint";
-  featured?: boolean;
-}
 
 export interface TemplateDeck {
   slides: Slide[];

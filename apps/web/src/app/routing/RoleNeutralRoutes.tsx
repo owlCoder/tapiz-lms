@@ -7,7 +7,7 @@ import type { UserRole } from "../../types/UserRole";
 import Layout from "../../shared/components/layout/UILayout";
 import { AppErrorFallback } from "../AppErrorFallback";
 
-export const roleNeutralRoles = STAFF_ROLES;
+const roleNeutralRoles = STAFF_ROLES;
 
 export function RoleNeutralLayoutRoute() {
   const { user, isAuthenticated, isLoading } = useAuth();

@@ -1,4 +1,4 @@
-import type { DeckTemplate } from "./deckTemplates";
+import type { DeckTemplate } from "./templateTypes";
 
 /**
  * Second curated theme collection. Kept separate from the original catalogue so
