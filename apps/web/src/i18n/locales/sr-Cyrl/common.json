@@ -526,6 +526,7 @@
     "TIMETABLE_PDF_RENDER_FAILED": "PDF распореда није могао да се направи. Покушајте поново.",
     "TIMETABLE_VERSION_NOT_DRAFT": "Ова верзија распореда више није нацрт.",
     "TIMETABLE_VERSION_NOT_FOUND": "Верзија распореда није пронађена.",
+    "TWO_FA_DELIVERY_ERROR": "Верификациони код није могао да се пошаље. Покушајте поново.",
     "TWO_FA_INTERNAL_ERROR": "Верификациони код није могао да се провери. Покушајте поново.",
     "WEBAUTHN_CHALLENGE_EXPIRED": "Захтев за пријаву је истекао. Покушајте поново.",
     "WEBAUTHN_CREDENTIAL_EXISTS": "Овај приступни кључ је већ регистрован.",

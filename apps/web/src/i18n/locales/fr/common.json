@@ -526,6 +526,7 @@
     "TIMETABLE_PDF_RENDER_FAILED": "Le PDF de l'emploi du temps n'a pas pu être créé. Veuillez réessayer.",
     "TIMETABLE_VERSION_NOT_DRAFT": "Cette version de l'emploi du temps n'est plus un brouillon.",
     "TIMETABLE_VERSION_NOT_FOUND": "Version de l'emploi du temps introuvable.",
+    "TWO_FA_DELIVERY_ERROR": "Le code de vérification n'a pas pu être envoyé. Veuillez réessayer.",
     "TWO_FA_INTERNAL_ERROR": "Le code de vérification n'a pas pu être vérifié. Veuillez réessayer.",
     "WEBAUTHN_CHALLENGE_EXPIRED": "La demande de connexion a expiré. Veuillez réessayer.",
     "WEBAUTHN_CREDENTIAL_EXISTS": "Cette clé d'accès est déjà enregistrée.",

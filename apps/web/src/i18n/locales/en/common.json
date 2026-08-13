@@ -526,6 +526,7 @@
     "TIMETABLE_PDF_RENDER_FAILED": "The timetable PDF could not be created. Please try again.",
     "TIMETABLE_VERSION_NOT_DRAFT": "This timetable version is no longer a draft.",
     "TIMETABLE_VERSION_NOT_FOUND": "Timetable version not found.",
+    "TWO_FA_DELIVERY_ERROR": "The verification code could not be sent. Please try again.",
     "TWO_FA_INTERNAL_ERROR": "The verification code could not be checked. Please try again.",
     "WEBAUTHN_CHALLENGE_EXPIRED": "The sign-in request expired. Please try again.",
     "WEBAUTHN_CREDENTIAL_EXISTS": "This passkey is already registered.",

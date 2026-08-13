@@ -96,7 +96,7 @@ export function PlanStatusCard() {
           <p className="text-xs text-txt-3 leading-relaxed">{desc}</p>
           {isStarter && (
             <Button
-              variant="secondary"
+              variant="primary"
               size="sm"
               icon={<ArrowRight size={13} />}
               onClick={() => setShowUpgradeDialog(true)}
