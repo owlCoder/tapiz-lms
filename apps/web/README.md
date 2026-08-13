@@ -49,3 +49,14 @@ npm install
 npm run dev
 npm run lint && npm run typecheck && npm run audit:cycles && npm run audit:locales
 ```
+# Tapiz LMS web
+
+## Feature integration boundaries
+
+Feature barrels are the app-facing surface for feature UI, hooks, models, and service facades. The
+SDK subpath imports (`@tapizlabs/sdk/<domain>`) are an intentional implementation dependency for
+feature hooks and composition roots; they are not a second UI boundary. When a page or another
+feature needs a service, it should import the facade from the owning feature barrel (for example,
+`features/subjects`), while SDK subpaths remain inside that feature's hooks/components or are
+re-exported explicitly by its barrel. This keeps product-facing dependencies discoverable without
+forcing SDK transport types into feature components.

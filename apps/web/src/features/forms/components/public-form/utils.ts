@@ -1,7 +1,7 @@
 import type { Form } from "../../models";
 import type { PublicFormStatus } from "./types";
 import { dateLocale } from "../../../../utils/date";
-import type { QuestionCondition } from "../../../../types/question";
+import type { QuestionCondition } from "../../models/question";
 
 export function formatPublicFormDateTime(iso: string): string {
   return new Date(iso).toLocaleString(dateLocale(), {

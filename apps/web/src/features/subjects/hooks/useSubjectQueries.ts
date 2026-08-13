@@ -2,8 +2,8 @@
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { SubjectAssistant, subjectService } from "@tapizlabs/sdk/subjects";
 import { qk } from "../../../shared/queryKeys";
-import type { Subject } from "../../../shared/models/Subject";
 import { AvailableStudentFilters } from "../../../shared/types/studentFilters";
+import type { Subject } from "../../../shared/models/Subject";
 
 export function useMySubjects() {
   return useQuery({
@@ -16,8 +16,7 @@ export function useMySubjects() {
 export function useInactiveSubjects() {
   return useQuery({
     queryKey: qk.subjectsMyInactive(),
-    queryFn: () =>
-      subjectService.getInactive().then((r) => r.data).catch(() => [] as Subject[]),
+    queryFn: () => subjectService.getInactive().then((r) => r.data),
     staleTime: 10 * 60 * 1000,
   });
 }

@@ -2,7 +2,7 @@ import { useNamespace } from '../../../i18n/useNamespace';
 import * as Icon from "@tapizlabs/ui";
 import { Checkbox, Select } from "@tapizlabs/ui";
 import { FormQuestion } from "../models/FormQuestion";
-import { QuestionConditionOperator, QuestionType } from "../../../types/question";
+import { QuestionConditionOperator, QuestionType } from "../models/question";
 
 function needsOptions(type: QuestionType) {
   return ["select", "radio", "checkbox"].includes(type);
@@ -162,4 +162,3 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
     </div>
   );
 }
-

@@ -1,4 +1,4 @@
-import { QuestionCondition, QuestionType } from "../../../types/question";
+import { QuestionCondition, QuestionType } from "./question";
 
 export interface FormQuestion {
   id?: number;

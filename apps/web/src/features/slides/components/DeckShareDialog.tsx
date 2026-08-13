@@ -41,10 +41,11 @@ export function DeckShareDialog({
 }: DeckShareDialogProps) {
   const { t } = useTranslation("slides");
   const { showToast } = useToast();
-  const { data: members = [] } = useSubjectAssistants(open ? subjectId : null);
+  const { data: members = [], isError: membersError } = useSubjectAssistants(open ? subjectId : null);
 
   // null = not loaded yet, [] = loaded and empty. Keeps the skeleton distinct from "no shares".
   const [shares, setShares] = useState<DeckShareListItem[] | null>(null);
+  const [sharesError, setSharesError] = useState(false);
   const [assistantId, setAssistantId] = useState<number | null>(null);
   const [permission, setPermission] = useState<DeckSharePermission>("edit");
   const [busy, setBusy] = useState(false);
@@ -58,12 +59,12 @@ export function DeckShareDialog({
     if (!open) return;
     let active = true;
     deckService.getShares(deckId)
-      .then((r) => { if (active) setShares(r.data); })
-      .catch(() => { if (active) setShares([]); });
+      .then((r) => { if (active) { setShares(r.data); setSharesError(false); } })
+      .catch(() => { if (active) setSharesError(true); });
     return () => { active = false; };
   }, [open, deckId]);
 
-  const loadingShares = shares === null;
+  const loadingShares = shares === null && !sharesError;
   const sharedIds = new Set((shares ?? []).map((s) => s.assistantId));
   // Everyone on the subject except the owner and whoever already holds a share.
   const candidates = members.filter((m) => m.id !== ownerAssistantId && !sharedIds.has(m.id));
@@ -112,7 +113,7 @@ export function DeckShareDialog({
             fullWidth
             icon={<Icon.Users size={14} />}
             loading={busy}
-            disabled={assistantId == null}
+            disabled={assistantId == null || loadingShares || sharesError || membersError}
             onClick={() => void submit()}
           >
             {t("share.confirm")}
@@ -132,13 +133,17 @@ export function DeckShareDialog({
             <div className="rounded-xl bg-ink-100/40 px-3 py-4 text-center text-xs text-txt-3">
               {t("list.loading")}
             </div>
-          ) : shares.length === 0 ? (
+          ) : sharesError ? (
+            <div className="rounded-xl bg-warn/10 px-3 py-4 text-center text-xs text-warn">
+              {t("share.loadError", "Unable to load shares. Try again.")}
+            </div>
+          ) : shares && shares.length === 0 ? (
             <div className="rounded-xl bg-ink-100/40 px-3 py-4 text-center text-xs text-txt-3">
               {t("share.noShares")}
             </div>
           ) : (
             <ul className="flex flex-col gap-2">
-              {shares.map((s) => (
+              {shares?.map((s) => (
                 <li
                   key={s.assistantId}
                   className="flex items-center justify-between gap-2 rounded-xl border border-border/45 bg-ink-300/70 px-3 py-2.5"
