@@ -18,6 +18,7 @@ export default function QrLoginPanel() {
   const tokenRef = useRef<string>("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollGenerationRef = useRef(0);
   // Refs mirror state/expiry so the visibilitychange handler (registered once) never reads stale values.
   const statusRef = useRef<typeof status>("loading");
   const expiresAtRef = useRef(0);
@@ -29,11 +30,13 @@ export default function QrLoginPanel() {
   }, [status]);
 
   const stopPolling = () => {
+    pollGenerationRef.current += 1;
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
     if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; }
   };
 
   const startPolling = (token: string, expiresIn: number) => {
+    const generation = ++pollGenerationRef.current;
     setTimeLeft(expiresIn);
     expiresAtRef.current = Date.now() + expiresIn * 1000;
     timerRef.current = setInterval(() => {
@@ -44,8 +47,10 @@ export default function QrLoginPanel() {
     }, 1000);
 
     pollRef.current = setInterval(async () => {
+      if (pollGenerationRef.current !== generation) return;
       try {
         const res = await authService.qrPoll(token);
+        if (pollGenerationRef.current !== generation) return;
         const { status: s, token: jwt, role, firstName, lastName } = res.data;
         if (s === "confirmed" && jwt && role && firstName && lastName) {
           if (!["student", "assistant", "faculty_manager", "super_admin"].includes(role)) {

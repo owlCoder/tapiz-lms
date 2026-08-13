@@ -5,8 +5,9 @@ import type { AxiosError } from "axios";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
-import { keepTokenFreshForUnload, unloadAuthHeaders } from "@tapizlabs/sdk/auth";
+import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
 import { env } from "../../../lib/env";
+import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 
 const DRAFT_INTERVAL_MS = 30_000;
 const SUBMIT_MAX_RETRIES = 3;
@@ -175,16 +176,9 @@ export function useQuizAttemptManager({
       // Synchronous handler: cannot await a token refresh, so send only a token that is still
       // valid. `null` means the write would 401 anyway — the 30s interval save above is the
       // fallback for that (rare) case.
-      const authHeaders = unloadAuthHeaders();
-      if (!authHeaders) return;
       const record = answersToRecord(currentAttempt, answersRef.current);
       // keepalive lets the browser finish the request during navigation/unload.
-      void fetch(`${env.restApiUrl}/knowledge/attempts/${currentAttempt.attemptId}/draft`, {
-        method: "PATCH",
-        keepalive: true,
-        headers: { "Content-Type": "application/json", ...authHeaders },
-        body: JSON.stringify({ answers: record }),
-      });
+      sendKeepaliveRequest(`${env.restApiUrl}/knowledge/attempts/${currentAttempt.attemptId}/draft`, "PATCH", { answers: record });
     };
 
     window.addEventListener("beforeunload", handleUnload);

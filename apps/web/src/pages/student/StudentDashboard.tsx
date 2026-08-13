@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../../features/auth";
 import "../../lib/chartSetup";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
+import { getPrimaryColor } from "../../utils/attendance";
 import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
@@ -12,7 +12,6 @@ import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subject
 import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, UserPlus, ChevronDown } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
-import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { usePlan } from "../../features/plan";
 import { PostList } from "../../features/posts/components";
 import { StudentFormsView } from "../../features/forms";
@@ -33,6 +32,7 @@ import { AttendanceByTypePanel } from "./dashboard/AttendanceByTypePanel";
 import type { PerTypeData } from "./dashboard/types";
 import { notificationTargetFocus } from "../../models/notifications/notificationTarget";
 import { agendaDashboardFocus } from "../../features/agenda";
+import { buildStudentAttendanceByType, overallAttendancePercent } from "./dashboard/studentDashboardAttendance";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -75,79 +75,26 @@ export default function StudentDashboard() {
 
   const allAttendances = useMemo(() => attendanceData?.attendances ?? [], [attendanceData]);
 
-  const availableSessionTypes = useMemo(
-    () => new Set(allSessions.map((s) => s.sessionType as SessionType)),
-    [allSessions],
-  );
-
-  const totalSessionsByType = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const s of allSessions) {
-      map[s.sessionType] = (map[s.sessionType] ?? 0) + 1;
-    }
-    return map;
-  }, [allSessions]);
-
   const p700 = useMemo(() => getPrimaryColor(700), []);
 
   const perTypeDataList = useMemo<PerTypeData[]>(
-    () =>
-      ALL_SESSION_TYPES
-        .filter((type) => availableSessionTypes.has(type))
-        .map((type) => {
-          const attendances = allAttendances.filter((a) => a.session.sessionType === type);
-          const totalSessions = totalSessionsByType[type] ?? 0;
-          const {
-            attended,
-            pct,
-            missing,
-            absenceThreshold,
-            remainingAbsences,
-            meetsRequirement,
-            streak,
-            examEligibility,
-          } = computeStats(attendances, totalSessions, selectedSubject, type);
-          const { doughnut: doughnutData } = buildChartData(attendances, totalSessions, p700, [
-            t("student.kpi.present"),
-            t("student.kpi.absent"),
-          ]);
-
-          return {
-            type,
-            attendances,
-            totalSessions,
-            attended,
-            pct,
-            missing,
-            absenceThreshold,
-            remainingAbsences,
-            meetsRequirement,
-            streak,
-            doughnutData,
-            examEligibility,
-          };
-        }),
-    [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700, t],
+    () => buildStudentAttendanceByType(allAttendances, allSessions, selectedSubject, p700, t),
+    [allAttendances, allSessions, selectedSubject, p700, t],
   );
 
   const overallAttendancePct = useMemo(() => {
-    const totalAttended = perTypeDataList.reduce((s, d) => s + d.attended, 0);
-    const totalSessions = perTypeDataList.reduce((s, d) => s + d.totalSessions, 0);
-    if (totalSessions === 0) {
-      return null;
-    }
-    return Math.round((totalAttended / totalSessions) * 100);
+    return overallAttendancePercent(perTypeDataList);
   }, [perTypeDataList]);
 
   const resolvedTab = useMemo(() => {
     if (perTypeDataList.length === 0) {
       return null;
     }
-    if (activeTab && availableSessionTypes.has(activeTab)) {
+    if (activeTab && perTypeDataList.some((data) => data.type === activeTab)) {
       return activeTab;
     }
     return perTypeDataList[0].type;
-  }, [perTypeDataList, activeTab, availableSessionTypes]);
+  }, [perTypeDataList, activeTab]);
 
   const activeData = perTypeDataList.find((d) => d.type === resolvedTab) ?? null;
 

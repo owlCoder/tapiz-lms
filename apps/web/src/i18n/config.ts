@@ -273,7 +273,7 @@ i18n.use(initReactI18next).init({
   react: { useSuspense: false },
 })
 
-// Load all namespaces for the initial language before announcing it
-loadAndSwitch(initialLang)
+// Bootstrap awaits this promise before rendering; consumers can also await it in alternate entry points.
+export const i18nReady = loadAndSwitch(initialLang)
 
 export default i18n

@@ -3,7 +3,7 @@ import type { AttendanceStats } from "../shared/models/AttendanceStats";
 import { pct } from "./math";
 import { getPrimary } from "./theme";
 
-export function getPrimaryColor(): string {
+export function getDefaultPrimaryColor(): string {
   return getPrimary(600);
 }
 

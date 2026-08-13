@@ -10,7 +10,7 @@ import type {
 } from "../models";
 import { deckTreeKey } from "./useDeckTree";
 import type { DeckTreeActions } from "../components/tree/deckTreeTypes";
-import type { DeckFolderNameDialogState } from "../components/DeckFolderNameDialog";
+import type { DeckFolderNameDialogState } from "../components/dialogs/DeckFolderNameDialog";
 
 /** Which subject section a tree row belongs to, so mutations hit the right subject's tree. */
 export interface DeckSection {

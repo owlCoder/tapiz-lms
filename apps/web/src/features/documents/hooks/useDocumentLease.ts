@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { documentService } from "@tapizlabs/sdk/documents";
-import { unloadAuthHeaders } from "@tapizlabs/sdk/auth";
+import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 const REFRESH_INTERVAL_MS = 45 * 1000; // comfortably within the server's 2-min lease
 /*
  * Retry cadence while the lease is NOT held. Much shorter than the refresh interval: a denied lease
@@ -36,16 +36,7 @@ interface UseDocumentLeaseResult {
 function releaseBeacon(id: number, sessionId: string): void {
   // Best-effort: keepalive so it survives navigation; the server still expires the lease anyway.
   // An expired token is skipped rather than sent — the 2-min lease expiry is the fallback.
-  const authHeaders = unloadAuthHeaders();
-  if (!authHeaders) return;
-  try {
-    void fetch(`${env.restApiUrl}/documents/${id}/lease`, {
-      method: "DELETE",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", ...authHeaders },
-      body: JSON.stringify({ sessionId }),
-    });
-  } catch { /* best-effort */ }
+  sendKeepaliveRequest(`${env.restApiUrl}/documents/${id}/lease`, "DELETE", { sessionId });
 }
 
 /**

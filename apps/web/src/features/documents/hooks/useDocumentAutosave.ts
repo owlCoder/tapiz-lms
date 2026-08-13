@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { documentService } from "@tapizlabs/sdk/documents";
-import { keepTokenFreshForUnload, unloadAuthHeaders } from "@tapizlabs/sdk/auth";
+import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
 
@@ -16,22 +17,13 @@ const AUTOSAVE_INTERVAL_MS = 30 * 1000;
  */
 function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: string): void {
   // Synchronous unload path: cannot await a refresh, so skip a token that would 401 anyway.
-  const authHeaders = unloadAuthHeaders();
-  if (!authHeaders) return;
-  try {
-    void fetch(`${env.restApiUrl}/documents/${documentId}`, {
-      method: "PATCH",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", ...authHeaders },
-      body: JSON.stringify({
-        content: draft.content,
-        headerConfig: draft.headerConfig,
-        footerConfig: draft.footerConfig,
-        pageConfig: draft.pageConfig,
-        editingSessionId: sessionId,
-      }),
-    });
-  } catch { /* best-effort */ }
+  sendKeepaliveRequest(`${env.restApiUrl}/documents/${documentId}`, "PATCH", {
+    content: draft.content,
+    headerConfig: draft.headerConfig,
+    footerConfig: draft.footerConfig,
+    pageConfig: draft.pageConfig,
+    editingSessionId: sessionId,
+  });
 }
 
 export type SaveStatus = "saved" | "saving" | "dirty" | "conflict";

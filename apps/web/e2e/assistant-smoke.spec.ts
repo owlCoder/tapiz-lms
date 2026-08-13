@@ -51,10 +51,7 @@ test.describe("authenticated assistant smoke", () => {
   );
 
   test("timetable filter opens and keeps one coherent panel", async ({ page }) => {
-    await page.goto("/login");
-    await page.locator("input[type=email]").fill(process.env.TAPIZ_E2E_EMAIL!);
-    await page.locator("input[type=password]").fill(process.env.TAPIZ_E2E_PASSWORD!);
-    await page.locator("button[type=submit]").click();
+    await signIn(page);
     await page.goto("/assistant/my-timetable");
 
     await expect(page.getByRole("heading", { name: /moj raspored|my timetable/i })).toBeVisible();
@@ -63,4 +60,22 @@ test.describe("authenticated assistant smoke", () => {
     await expect(page.getByRole("button", { name: "1", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expectAccessible(page);
   });
+
+  test("principal assistant workspaces load without an error boundary", async ({ page }) => {
+    await signIn(page);
+
+    for (const route of ["/assistant/docs", "/assistant/decks", "/assistant/assessments", "/assistant/attendance"]) {
+      await page.goto(route);
+      await expect(page).not.toHaveURL(/\/login$/);
+      await expect(page.locator("body")).not.toContainText(/application error|something went wrong/i);
+      await expect(page.locator("main")).toBeVisible();
+    }
+  });
 });
+
+async function signIn(page: Page) {
+  await page.goto("/login");
+  await page.locator("input[type=email]").fill(process.env.TAPIZ_E2E_EMAIL!);
+  await page.locator("input[type=password]").fill(process.env.TAPIZ_E2E_PASSWORD!);
+  await page.locator("button[type=submit]").click();
+}

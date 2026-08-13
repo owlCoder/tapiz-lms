@@ -15,26 +15,40 @@ const envSchema = z.object({
   VITE_APP_VERSION: z.string().optional(),
 });
 
-const parsed = envSchema.safeParse(import.meta.env);
-
-if (!parsed.success) {
-  const invalidKeys = parsed.error.issues.map(issue => issue.path.join(".")).join(", ");
-  throw new Error(`[env] Missing or invalid env variables: ${invalidKeys}`);
+export function createEnv(source: unknown): {
+  restApiUrl: string;
+  excelApiUrl: string;
+  pdfApiUrl: string;
+  storageApiUrl?: string;
+  storageDefaultProviderId: string;
+  prodUrl?: string;
+  specsUrl: string;
+  devEnv?: string;
+  qrExpirySeconds?: string;
+  telemetryUrl?: string;
+  telemetryKey?: string;
+  appVersion?: string;
+} {
+  const parsed = envSchema.safeParse(source);
+  if (!parsed.success) {
+    const invalidKeys = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
+    throw new Error(`[env] Missing or invalid env variables: ${invalidKeys}`);
+  }
+  const raw = parsed.data;
+  return {
+    restApiUrl: raw.VITE_TAPIZ_REST_API_URL,
+    excelApiUrl: raw.VITE_TAPIZ_EXCEL_API_URL,
+    pdfApiUrl: raw.VITE_TAPIZ_PDF_API_URL,
+    storageApiUrl: raw.VITE_TAPIZ_STORAGE_API_URL,
+    storageDefaultProviderId: raw.VITE_TAPIZ_STORAGE_DEFAULT_PROVIDER_ID ?? "r2-primary",
+    prodUrl: raw.VITE_TAPIZ_PROD_URL,
+    specsUrl: raw.VITE_TAPIZ_SPECS_URL ?? "https://specs.tapizlabs.com",
+    devEnv: raw.VITE_TAPIZ_DEV_ENV,
+    qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
+    telemetryUrl: raw.VITE_TELEMETRY_URL,
+    telemetryKey: raw.VITE_TELEMETRY_KEY,
+    appVersion: raw.VITE_APP_VERSION,
+  };
 }
 
-const raw = parsed.data;
-
-export const env = {
-  restApiUrl: raw.VITE_TAPIZ_REST_API_URL,
-  excelApiUrl: raw.VITE_TAPIZ_EXCEL_API_URL,
-  pdfApiUrl: raw.VITE_TAPIZ_PDF_API_URL,
-  storageApiUrl: raw.VITE_TAPIZ_STORAGE_API_URL,
-  storageDefaultProviderId: raw.VITE_TAPIZ_STORAGE_DEFAULT_PROVIDER_ID ?? "r2-primary",
-  prodUrl: raw.VITE_TAPIZ_PROD_URL,
-  specsUrl: raw.VITE_TAPIZ_SPECS_URL ?? "https://specs.tapizlabs.com",
-  devEnv: raw.VITE_TAPIZ_DEV_ENV,
-  qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
-  telemetryUrl: raw.VITE_TELEMETRY_URL,
-  telemetryKey: raw.VITE_TELEMETRY_KEY,
-  appVersion: raw.VITE_APP_VERSION,
-} as const;
+export const env = createEnv(import.meta.env);

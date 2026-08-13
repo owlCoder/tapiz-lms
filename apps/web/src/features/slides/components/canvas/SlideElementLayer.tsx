@@ -3,7 +3,7 @@ import type { CSSProperties, MouseEvent, PointerEvent } from "react";
 import type { SlideElement, TableElement, TextElement } from "../../models";
 import { RESIZE_HANDLES, type Rect, type ResizeHandle } from "../../models/geometry";
 import { LineHitArea, SlideElementView } from "./SlideElementView";
-import { docFromText, tableCellText, textFormattingOf, textOf } from "../textElementFormat";
+import { docFromText, tableCellText, textFormattingOf, textOf } from "../editor/textElementFormat";
 import { deckFontStack } from "../../templates/deckFonts";
 
 const HANDLE_CURSOR: Record<ResizeHandle, string> = {

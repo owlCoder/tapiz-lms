@@ -29,7 +29,7 @@ import { useProfile } from "../hooks/useProfile";
 import { useAdminProfile, useFacultyManagerProfile } from "../hooks/useProfileQueries";
 import { DeactivationForm } from "./DeactivationForm";
 import { ProfileEditForm } from "./ProfileEditForm";
-import { StorageSettingsSection } from "./StorageSettingsSection";
+import { StorageSettingsSection } from "./storage/StorageSettingsSection";
 import { SettingsDisclosure } from "./shared/SettingsDisclosure";
 import { SettingsPageSection } from "./shared/SettingsPageSection";
 

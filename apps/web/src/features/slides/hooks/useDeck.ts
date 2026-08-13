@@ -7,9 +7,10 @@ import { deckTreeKey } from "./useDeckTree";
 export const deckKey = (id: number) => ["decks", "detail", id] as const;
 
 export function useDeck(id: number | null) {
+  const queryId = id ?? 0;
   return useQuery({
-    queryKey: deckKey(id ?? 0),
-    queryFn: () => deckService.get(id!).then((r) => r.data as DeckDto),
+    queryKey: deckKey(queryId),
+    queryFn: () => deckService.get(queryId).then((r) => r.data as DeckDto),
     enabled: id != null,
     staleTime: 0,
   });

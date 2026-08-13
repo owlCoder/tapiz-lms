@@ -1,7 +1,6 @@
 // React Query hooks for score sheets and student score views.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
-import apiClient from "@tapizlabs/sdk/client";
 import { qk, studentScoreQk } from "../../../shared/queryKeys";
 
 export function useSheets(subjectId: number | null) {
@@ -50,8 +49,7 @@ export interface StudentSheetView {
 export function useStudentScoreSubjects() {
   return useQuery({
     queryKey: studentScoreQk.subjects(),
-    queryFn: () =>
-      apiClient.get<StudentSubjectWithSheets[]>("/score-sheets/student/subjects").then((r) => r.data),
+    queryFn: () => scoreSheetService.studentSubjects().then((r) => r.data),
     staleTime: 2 * 60 * 1000,
   });
 }
@@ -59,8 +57,7 @@ export function useStudentScoreSubjects() {
 export function useStudentSheetView(sheetId: number | null) {
   return useQuery({
     queryKey: studentScoreQk.sheet(sheetId!),
-    queryFn: () =>
-      apiClient.get<StudentSheetView>(`/score-sheets/student/sheet/${sheetId}`).then((r) => r.data),
+    queryFn: () => scoreSheetService.studentSheet(sheetId!).then((r) => r.data),
     enabled: sheetId !== null,
     staleTime: 2 * 60 * 1000,
   });

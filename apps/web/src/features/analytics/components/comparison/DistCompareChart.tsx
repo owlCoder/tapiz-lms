@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
-import { getPrimaryColor } from "../../../../utils/comparisonHelpers";
+import { getDefaultPrimaryColor } from "../../../../utils/comparisonHelpers";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
 import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -17,7 +17,7 @@ export interface DistCompareChartProps {
 
 export function DistCompareChart({ matrixA, matrixB, nameA, nameB }: DistCompareChartProps) {
   const { t } = useNamespace("analytics");
-  const primaryColor = useMemo(() => getPrimaryColor(), []);
+  const primaryColor = useMemo(() => getDefaultPrimaryColor(), []);
 
   const hasData = matrixA?.rows?.length > 0 && matrixB?.rows?.length > 0;
 

@@ -10,9 +10,10 @@ import type { CreateFolderDto, UpdateFolderDto, MoveFolderDto } from "../models/
 export const documentTreeKey = (subjectId: number) => ["documents", "tree", subjectId] as const;
 
 export function useDocumentTree(subjectId: number | null) {
+  const querySubjectId = subjectId ?? 0;
   return useQuery({
-    queryKey: documentTreeKey(subjectId ?? 0),
-    queryFn: () => documentService.tree(subjectId!).then((r) => r.data as DocumentTreeDto),
+    queryKey: documentTreeKey(querySubjectId),
+    queryFn: () => documentService.tree(querySubjectId).then((r) => r.data as DocumentTreeDto),
     enabled: subjectId != null,
     staleTime: 15 * 1000,
   });

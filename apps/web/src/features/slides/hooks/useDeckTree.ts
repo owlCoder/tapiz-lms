@@ -8,9 +8,10 @@ import type {
 export const deckTreeKey = (subjectId: number) => ["decks", "tree", subjectId] as const;
 
 export function useDeckTree(subjectId: number | null) {
+  const querySubjectId = subjectId ?? 0;
   return useQuery({
-    queryKey: deckTreeKey(subjectId ?? 0),
-    queryFn: () => deckService.tree(subjectId!).then((r) => r.data as DeckTreeDto),
+    queryKey: deckTreeKey(querySubjectId),
+    queryFn: () => deckService.tree(querySubjectId).then((r) => r.data as DeckTreeDto),
     enabled: subjectId != null,
     staleTime: 15 * 1000,
   });

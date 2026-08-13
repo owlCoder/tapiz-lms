@@ -7,6 +7,8 @@ import { ScoreDistribution } from "../../shared/models/ScoreDistribution";
 import apiClient from "../../client/apiClient";
 
 export const scoreSheetService = {
+  studentSubjects: () => apiClient.get<StudentSubjectWithSheets[]>("/score-sheets/student/subjects"),
+  studentSheet: (sheetId: number) => apiClient.get<StudentSheetView>(`/score-sheets/student/sheet/${sheetId}`),
   list: (subjectId: number) =>
     apiClient.get<SheetSummary[]>(`/score-sheets?subjectId=${subjectId}`),
 
@@ -67,3 +69,18 @@ export const scoreSheetService = {
       `/score-sheets/${sheetId}/distribution${columnId ? `?columnId=${columnId}` : ""}`,
     ),
 };
+
+export interface StudentSubjectWithSheets {
+  subject: { id: number; name: string; code: string; absenceThreshold: number };
+  sheets: { id: number; name: string; academicYear: string }[];
+}
+
+export interface StudentSheetView {
+  sheetId: number;
+  sheetName: string;
+  academicYear: string;
+  subjectName: string;
+  subjectCode: string;
+  columns: { id: number; name: string; type: string; maxPoints: number | null; passThreshold: number | null; position: number }[];
+  row: { studentName: string | null; indexNumber: string | null; computedCells: Record<number, string> } | null;
+}

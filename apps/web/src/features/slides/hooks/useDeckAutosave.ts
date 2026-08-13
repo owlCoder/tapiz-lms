@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { deckService } from "@tapizlabs/sdk/decks";
-import { keepTokenFreshForUnload, unloadAuthHeaders } from "@tapizlabs/sdk/auth";
+import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 import type { DeckContent, DeckConfig } from "../models";
 
 const AUTOSAVE_INTERVAL_MS = 30 * 1000;
@@ -12,20 +13,11 @@ const AUTOSAVE_INTERVAL_MS = 30 * 1000;
  * the lease.
  */
 function keepaliveSave(deckId: number, draft: DeckDraft, sessionId: string): void {
-  const authHeaders = unloadAuthHeaders();
-  if (!authHeaders) return;
-  try {
-    void fetch(`${env.restApiUrl}/decks/${deckId}`, {
-      method: "PATCH",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", ...authHeaders },
-      body: JSON.stringify({
-        slides: draft.slides,
-        deckConfig: draft.deckConfig,
-        editingSessionId: sessionId,
-      }),
-    });
-  } catch { /* best-effort */ }
+  sendKeepaliveRequest(`${env.restApiUrl}/decks/${deckId}`, "PATCH", {
+    slides: draft.slides,
+    deckConfig: draft.deckConfig,
+    editingSessionId: sessionId,
+  });
 }
 
 export type DeckSaveStatus = "saved" | "saving" | "dirty" | "conflict";

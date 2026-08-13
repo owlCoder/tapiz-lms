@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Line } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
-import { getPrimaryColor, resolveEnrolled } from "../../../../utils/comparisonHelpers";
+import { getDefaultPrimaryColor, resolveEnrolled } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -17,7 +17,7 @@ export interface TrendCompareChartProps {
 
 export function TrendCompareChart({ statsA, statsB, nameA, nameB }: TrendCompareChartProps) {
   const { t } = useNamespace("analytics");
-  const primaryColor = useMemo(() => getPrimaryColor(), []);
+  const primaryColor = useMemo(() => getDefaultPrimaryColor(), []);
 
   const hasData = statsA?.perSession?.length > 0 || statsB?.perSession?.length > 0;
 

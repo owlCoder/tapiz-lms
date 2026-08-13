@@ -25,6 +25,7 @@ async function bootstrap(): Promise<void> {
     { initTelemetry },
     { initAccessibility },
     { registerServiceWorker },
+    { i18nReady },
   ] = await Promise.all([
     import("react"),
     import("react-dom/client"),
@@ -33,7 +34,10 @@ async function bootstrap(): Promise<void> {
     import("./lib/telemetry"),
     import("./shared/hooks/useAccessibility"),
     import("./lib/registerSW"),
+    import("./i18n/config"),
   ]);
+
+  await i18nReady;
 
   // Re-init through the app's own module so tracing is installed too; the boot
   // guard above only set up error capture.
