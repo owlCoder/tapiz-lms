@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { releaseCalendarService } from "@tapizlabs/sdk/release-calendar";
 import {
   Check,
   Clock,
@@ -11,11 +13,7 @@ import {
   X,
 } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import {
-  useContentSourceCatalog,
-  useManagedSubjects,
-  type ContentSourceKind,
-} from "../../../shared/hooks/useContentSourceCatalog";
+import { useManagedSubjects } from "../../../shared/hooks/useContentSourceCatalog";
 import type {
   AcademicCalendarBlackout,
   AcademicCalendarCategory,
@@ -96,9 +94,6 @@ function dayEnd(value: string) {
 function localDate(value: string | undefined) {
   return value ? value.slice(0, 10) : "";
 }
-function sourceKind(contentType: ReleaseCalendarEntry["contentType"]): ContentSourceKind {
-  return contentType === "practical" ? "practical_activity" : contentType;
-}
 
 export function AcademicCalendarActionModal({
   action,
@@ -148,13 +143,18 @@ export function AcademicCalendarActionModal({
   const [releaseAt, setReleaseAt] = useState("");
   const releaseSubjects = useManagedSubjects(action === "release");
   const releaseSubjectId = Number(subjectId) || null;
-  const releaseCatalog = useContentSourceCatalog(
-    action === "release" ? releaseSubjectId : null,
-  );
+  const releaseCatalog = useQuery({
+    queryKey: ["release-calendar", "catalog", releaseSubjectId],
+    enabled: action === "release" && releaseSubjectId !== null,
+    queryFn: () =>
+      releaseCalendarService
+        .catalog(releaseSubjectId!)
+        .then((response) => response.data),
+  });
   const releaseOptions = useMemo(
     () =>
       (releaseCatalog.data ?? []).filter(
-        (source) => source.kind === sourceKind(contentType),
+        (source) => source.contentType === contentType,
       ),
     [contentType, releaseCatalog.data],
   );
@@ -375,6 +375,7 @@ export function AcademicCalendarActionModal({
                   onChange={(event) => {
                     setSubjectId(event.target.value);
                     setContentId("");
+                    setName("");
                   }}
                 >
                   <option value="">—</option>
@@ -395,6 +396,7 @@ export function AcademicCalendarActionModal({
                       event.target.value as ReleaseCalendarEntry["contentType"],
                     );
                     setContentId("");
+                    setName("");
                   }}
                 >
                   {Object.entries(copy.contentTypes).map(([value, label]) => (
@@ -415,14 +417,17 @@ export function AcademicCalendarActionModal({
                   const nextId = event.target.value;
                   setContentId(nextId);
                   const selected = releaseOptions.find(
-                    (source) => source.id === Number(nextId),
+                    (source) => source.contentId === Number(nextId),
                   );
                   if (selected) setName(selected.title);
                 }}
               >
                 <option value="">—</option>
                 {releaseOptions.map((source) => (
-                  <option key={`${source.kind}:${source.id}`} value={source.id}>
+                  <option
+                    key={`${source.contentType}:${source.contentId}`}
+                    value={source.contentId}
+                  >
                     {source.title}
                   </option>
                 ))}
