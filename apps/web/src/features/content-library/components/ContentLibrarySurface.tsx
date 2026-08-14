@@ -27,6 +27,7 @@ export interface ContentLibrarySurfaceProps {
     state: Record<ContentCollection["state"], string>;
     scope: Record<ContentCollection["scope"], string>;
     contentTypes: Record<ContentType, string>;
+    view: string;
     edit: string;
     publish: string;
     archive: string;
@@ -35,6 +36,7 @@ export interface ContentLibrarySurfaceProps {
   canEdit: boolean;
   currentUserId?: number;
   onCreate?: () => void;
+  onView?: (collection: ContentCollection) => void;
   onEdit?: (collection: ContentCollection) => void;
   onPublish?: (collection: ContentCollection) => void;
   onArchive?: (collection: ContentCollection) => void;
@@ -55,10 +57,12 @@ export function ContentLibrarySurface({
   canEdit,
   currentUserId,
   onCreate,
+  onView,
   onEdit,
   onPublish,
   onArchive,
 }: ContentLibrarySurfaceProps) {
+  const hasActions = Boolean(onView || (canEdit && (onEdit || onPublish || onArchive)));
   return (
     <Surface className="p-4" radius="xl">
       {collections.length === 0 ? <ThemedSplitEmptyState
@@ -96,16 +100,16 @@ export function ContentLibrarySurface({
               </p> : null}
             </div>,
           },
-          ...(canEdit ? [{
+          ...(hasActions ? [{
             id: "actions",
             header: "",
             cell: (collection: ContentCollection) => {
               const owned = currentUserId !== undefined && collection.ownerId === currentUserId;
-              if (!owned) return null;
               return <div className="flex flex-wrap justify-end gap-1.5">
-                {collection.state === "draft" && onEdit ? <Button type="button" variant="secondary" size="sm" icon={<Edit size={14} />} onClick={(event) => { event.stopPropagation(); onEdit(collection); }}>{labels.edit}</Button> : null}
-                {collection.state === "draft" && collection.references.length > 0 && onPublish ? <Button type="button" variant="secondary" size="sm" icon={<Eye size={14} />} onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>{labels.publish}</Button> : null}
-                {collection.state !== "archived" && onArchive ? <Button type="button" variant="secondary" size="sm" icon={<Archive size={14} />} onClick={(event) => { event.stopPropagation(); onArchive(collection); }}>{labels.archive}</Button> : null}
+                {onView ? <Button type="button" variant="secondary" size="sm" icon={<Eye size={14} />} onClick={(event) => { event.stopPropagation(); onView(collection); }}>{labels.view}</Button> : null}
+                {canEdit && owned && collection.state === "draft" && onEdit ? <Button type="button" variant="secondary" size="sm" icon={<Edit size={14} />} onClick={(event) => { event.stopPropagation(); onEdit(collection); }}>{labels.edit}</Button> : null}
+                {canEdit && owned && collection.state === "draft" && collection.references.length > 0 && onPublish ? <Button type="button" variant="secondary" size="sm" onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>{labels.publish}</Button> : null}
+                {canEdit && owned && collection.state !== "archived" && onArchive ? <Button type="button" variant="secondary" size="sm" icon={<Archive size={14} />} onClick={(event) => { event.stopPropagation(); onArchive(collection); }}>{labels.archive}</Button> : null}
               </div>;
             },
           }] : []),
