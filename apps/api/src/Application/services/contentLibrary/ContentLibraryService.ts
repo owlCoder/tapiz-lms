@@ -7,7 +7,7 @@ export class ContentLibraryService implements IContentLibraryService {
   constructor(private readonly repository: IContentLibraryRepository) {}
 
   async listTaxonomies(actor: ContentLibraryActor, includeArchived: boolean): Promise<Result<ContentLibraryTaxonomy[]>> {
-    const access = this.requireEditor(actor);
+    const access = this.requireReader(actor);
     return access.ok ? this.repository.listTaxonomies(actor.tenant, includeArchived) : access;
   }
 
