@@ -40,10 +40,7 @@ export interface ContentLibrarySurfaceProps {
   onArchive?: (collection: ContentCollection) => void;
 }
 
-function referenceSummary(
-  collection: ContentCollection,
-  labels: Record<ContentType, string>,
-) {
+function referenceSummary(collection: ContentCollection) {
   const counts = new Map<ContentType, number>();
   for (const reference of collection.references) {
     counts.set(reference.contentType, (counts.get(reference.contentType) ?? 0) + 1);
@@ -82,13 +79,23 @@ export function ContentLibrarySurface({
               <p className="truncate font-medium text-txt-1">{collection.title}</p>
               {collection.description ? <p className="mt-0.5 truncate text-xs text-txt-3">{collection.description}</p> : null}
               {collection.references.length > 0 ? <div className="mt-2 flex flex-wrap gap-1.5">
-                {referenceSummary(collection, labels.contentTypes).map(([type, count]) => <Badge key={type} variant="muted">{labels.contentTypes[type]} · {count}</Badge>)}
+                {referenceSummary(collection).map(([type, count]) => <Badge key={type} variant="muted">{labels.contentTypes[type]} · {count}</Badge>)}
               </div> : null}
             </div>,
           },
           { id: "scope", header: labels.scopeLabel, cell: (collection) => <Badge variant="muted">{labels.scope[collection.scope]}</Badge> },
           { id: "state", header: labels.stateLabel, cell: (collection) => <Badge>{labels.state[collection.state]}</Badge> },
-          { id: "references", header: labels.references, cell: (collection) => collection.references.length },
+          {
+            id: "references",
+            header: labels.references,
+            cell: (collection) => <div className="min-w-[170px]">
+              <p className="font-medium text-txt-1">{collection.references.length}</p>
+              {collection.references.length > 0 ? <p className="mt-0.5 max-w-[260px] truncate text-xs text-txt-3">
+                {collection.references.slice(0, 3).map((reference) => reference.title).join(" · ")}
+                {collection.references.length > 3 ? ` · +${collection.references.length - 3}` : ""}
+              </p> : null}
+            </div>,
+          },
           ...(canEdit ? [{
             id: "actions",
             header: "",
