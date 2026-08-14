@@ -1,10 +1,11 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { releaseCalendarQuerySchema, releaseIdParamSchema, releaseScheduleSchema } from "../../schemas/releaseCalendar/releaseCalendarSchemas";
-import { releaseCalendarEntryResponseSchema, releaseCalendarResponseSchema } from "./releaseCalendarResponses";
+import { releaseCalendarQuerySchema, releaseContentCatalogQuerySchema, releaseIdParamSchema, releaseScheduleSchema } from "../../schemas/releaseCalendar/releaseCalendarSchemas";
+import { releaseCalendarEntryResponseSchema, releaseCalendarResponseSchema, releaseContentCatalogResponseSchema } from "./releaseCalendarResponses";
 const read = { type: "bearer" as const, roles: ["student" as const, "assistant" as const, "faculty_manager" as const, "super_admin" as const] };
 const manage = { type: "bearer" as const, roles: ["assistant" as const, "faculty_manager" as const, "super_admin" as const] };
 export const releaseCalendarListContract = defineContract({ operationId: "releaseCalendarList", tags: ["releaseCalendar"], method: "get", path: "/", security: read, requiredFeatures: [], clientTargets: ["typescript"], request: { query: releaseCalendarQuerySchema }, responses: withErrors({ 200: { json: releaseCalendarResponseSchema } }, [400, 401, 403, 500]) });
+export const releaseContentCatalogContract = defineContract({ operationId: "releaseContentCatalog", tags: ["releaseCalendar"], method: "get", path: "/catalog", security: manage, requiredFeatures: [], clientTargets: ["typescript"], request: { query: releaseContentCatalogQuerySchema }, responses: withErrors({ 200: { json: releaseContentCatalogResponseSchema } }, [400, 401, 403, 500]) });
 export const releaseCalendarScheduleContract = defineContract({ operationId: "releaseCalendarSchedule", tags: ["releaseCalendar"], method: "post", path: "/", security: manage, requiredFeatures: [], clientTargets: ["typescript"], request: { body: releaseScheduleSchema, contentType: "application/json" }, responses: withErrors({ 201: { json: releaseCalendarEntryResponseSchema } }, [400, 401, 403, 404, 409, 500]) });
 export const releaseCalendarUnscheduleContract = defineContract({ operationId: "releaseCalendarUnschedule", tags: ["releaseCalendar"], method: "delete", path: "/:id", security: manage, requiredFeatures: [], clientTargets: ["typescript"], request: { params: releaseIdParamSchema }, responses: withErrors({ 204: { empty: true } }, [401, 403, 404, 500]) });
-export const releaseCalendarContractManifest = defineContractRouter({ prefix: "/release-calendar", routes: [releaseCalendarListContract, releaseCalendarScheduleContract, releaseCalendarUnscheduleContract] });
+export const releaseCalendarContractManifest = defineContractRouter({ prefix: "/release-calendar", routes: [releaseCalendarListContract, releaseContentCatalogContract, releaseCalendarScheduleContract, releaseCalendarUnscheduleContract] });
