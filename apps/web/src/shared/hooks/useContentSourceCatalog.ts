@@ -33,10 +33,11 @@ function unique(items: ContentSourceCatalogItem[]) {
   });
 }
 
-export function useAssistantSubjects() {
+export function useAssistantSubjects(enabled = true) {
   return useQuery({
     queryKey: ["content-source-catalog", "subjects"],
     queryFn: () => subjectService.getMy().then((response) => response.data),
+    enabled,
     staleTime: 60_000,
   });
 }
