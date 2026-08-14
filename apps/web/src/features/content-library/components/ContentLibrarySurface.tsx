@@ -1,5 +1,4 @@
 import {
-  Archive,
   Badge,
   Button,
   DataTable,
@@ -109,7 +108,7 @@ export function ContentLibrarySurface({
                 {onView ? <Button type="button" variant="secondary" size="sm" icon={<Eye size={14} />} onClick={(event) => { event.stopPropagation(); onView(collection); }}>{labels.view}</Button> : null}
                 {canEdit && owned && collection.state === "draft" && onEdit ? <Button type="button" variant="secondary" size="sm" icon={<Edit size={14} />} onClick={(event) => { event.stopPropagation(); onEdit(collection); }}>{labels.edit}</Button> : null}
                 {canEdit && owned && collection.state === "draft" && collection.references.length > 0 && onPublish ? <Button type="button" variant="secondary" size="sm" onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>{labels.publish}</Button> : null}
-                {canEdit && owned && collection.state !== "archived" && onArchive ? <Button type="button" variant="secondary" size="sm" icon={<Archive size={14} />} onClick={(event) => { event.stopPropagation(); onArchive(collection); }}>{labels.archive}</Button> : null}
+                {canEdit && owned && collection.state !== "archived" && onArchive ? <Button type="button" variant="secondary" size="sm" icon={<Folder size={14} />} onClick={(event) => { event.stopPropagation(); onArchive(collection); }}>{labels.archive}</Button> : null}
               </div>;
             },
           }] : []),
