@@ -19,6 +19,11 @@ export class ReleaseCalendarService implements IReleaseCalendarService {
     return this.repo.list(actor, actor, query);
   }
 
+  listContent(actor: ReleaseCalendarActor, subjectId: number) {
+    if (!Number.isInteger(subjectId) || subjectId <= 0) return Promise.resolve(ErrCode(MessageCode.INVALID_REQUEST));
+    return this.repo.listContent(actor, actor, subjectId);
+  }
+
   async schedule(actor: ReleaseCalendarActor, input: ScheduleReleaseInput): Promise<Result<ReleaseCalendarEntry>> {
     if (!Number.isFinite(input.releaseAt.getTime()) || input.title.trim().length === 0) return ErrCode(MessageCode.INVALID_REQUEST);
     const access = await this.repo.canManageContent(actor, actor, input);
