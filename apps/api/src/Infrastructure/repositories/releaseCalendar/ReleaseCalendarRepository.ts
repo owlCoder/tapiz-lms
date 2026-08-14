@@ -9,7 +9,7 @@ import { forms } from "../../db/schema/form.schema";
 import { quizzes, practicalActivities } from "../../db/schema/knowledge.schema";
 import { documents } from "../../db/schema/document.schema";
 import { decks } from "../../db/schema/deck.schema";
-import type { ReleaseCalendarEntry, ReleaseContentType } from "../../../Domain/models/ReleaseCalendar";
+import type { ReleaseCalendarEntry, ReleaseContentOption, ReleaseContentType } from "../../../Domain/models/ReleaseCalendar";
 import type { IReleaseCalendarRepository, ReleaseCalendarActor, ReleaseCalendarInput } from "../../../Domain/repositories/releaseCalendar/IReleaseCalendarRepository";
 import type { CalendarTenant } from "../../../Domain/repositories/academicCalendar/IAcademicCalendarRepository";
 import { ErrCodeFrom, Ok, type Result } from "../../../shared/result";
@@ -41,6 +41,56 @@ export class ReleaseCalendarRepository implements IReleaseCalendarRepository {
       const db = getDb(tenant);
       const rows = await db.select({ entry: releaseCalendarEntries }).from(releaseCalendarEntries).innerJoin(subjects, eq(releaseCalendarEntries.subjectId, subjects.id)).innerJoin(assistants, eq(subjects.assistant_id, assistants.id)).where(and(subjectFilter(actor), gte(releaseCalendarEntries.releaseAt, range.startsAt), lte(releaseCalendarEntries.releaseAt, range.endsAt), range.subjectId === undefined ? undefined : eq(releaseCalendarEntries.subjectId, range.subjectId))).orderBy(asc(releaseCalendarEntries.releaseAt));
       return rows.map(({ entry }) => model(entry));
+    });
+  }
+
+  async listContent(tenant: CalendarTenant, actor: ReleaseCalendarActor, subjectId: number): Promise<Result<ReleaseContentOption[]>> {
+    return dbTry("ReleaseCalendarRepository.listContent", async () => {
+      const db = getDb(tenant);
+      if (actor.role !== "super_admin" && actor.role !== "faculty_manager" && actor.role !== "assistant") return [];
+
+      const scope = subjectFilter(actor);
+      const subjectWhere = and(eq(subjects.id, subjectId), scope);
+      if (actor.role === "assistant") {
+        const [visibleSubject] = await db
+          .select({ id: subjects.id })
+          .from(subjects)
+          .leftJoin(subjectAssistants, eq(subjectAssistants.subject_id, subjects.id))
+          .where(and(subjectWhere, or(eq(subjects.assistant_id, actor.id), eq(subjectAssistants.assistant_id, actor.id))))
+          .limit(1);
+        if (!visibleSubject) return [];
+      } else {
+        const [visibleSubject] = await db
+          .select({ id: subjects.id })
+          .from(subjects)
+          .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
+          .where(subjectWhere)
+          .limit(1);
+        if (!visibleSubject) return [];
+      }
+
+      const [materialRows, postRows, formRows, quizRows, practicalRows, documentRows, deckRows] = await Promise.all([
+        db.select({ contentId: materials.id, title: materials.title }).from(materials).where(eq(materials.subject_id, subjectId)),
+        db.select({ contentId: posts.id, title: posts.title }).from(posts).where(eq(posts.subject_id, subjectId)),
+        db.select({ contentId: forms.id, title: forms.title }).from(forms).where(eq(forms.subject_id, subjectId)),
+        db.select({ contentId: quizzes.id, title: quizzes.title }).from(quizzes).where(eq(quizzes.subject_id, subjectId)),
+        db.select({ contentId: practicalActivities.id, title: practicalActivities.title }).from(practicalActivities).where(eq(practicalActivities.subject_id, subjectId)),
+        db.select({ contentId: documents.id, title: documents.title }).from(documents).where(eq(documents.subject_id, subjectId)),
+        db.select({ contentId: decks.id, title: decks.title }).from(decks).where(eq(decks.subject_id, subjectId)),
+      ]);
+
+      const withType = (contentType: ReleaseContentType, rows: Array<{ contentId: number; title: string }>): ReleaseContentOption[] =>
+        rows.map((row) => ({ contentType, contentId: row.contentId, subjectId, title: row.title }));
+
+      return [
+        ...withType("material", materialRows),
+        ...withType("post", postRows),
+        ...withType("form", formRows),
+        ...withType("quiz", quizRows),
+        ...withType("practical", practicalRows),
+        ...withType("document", documentRows),
+        ...withType("deck", deckRows),
+      ].sort((a, b) => a.contentType.localeCompare(b.contentType) || a.title.localeCompare(b.title));
     });
   }
 
