@@ -70,7 +70,7 @@ export function CollectionViewerSidePanel({
                       className="rounded-lg border border-border-1 p-3"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[11px] font-semibold text-txt-2">
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-2xs font-semibold text-txt-2">
                           {index + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -78,14 +78,14 @@ export function CollectionViewerSidePanel({
                           <div className="mt-1.5 flex flex-wrap gap-1.5">
                             <Badge variant="muted">{labels.contentTypes[reference.contentType]}</Badge>
                             {reference.subjectId !== null ? (
-                              <span className="text-[11px] text-txt-3">
+                              <span className="text-2xs text-txt-3">
                                 {labels.subject} #{reference.subjectId}
                               </span>
                             ) : null}
                           </div>
                           {namedTaxonomies.length > 0 ? (
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                              <span className="text-[10px] font-semibold uppercase tracking-wide text-txt-3">
+                              <span className="text-3xs font-semibold uppercase tracking-wide text-txt-3">
                                 {labels.taxonomy}
                               </span>
                               {namedTaxonomies.map((taxonomy) => (
