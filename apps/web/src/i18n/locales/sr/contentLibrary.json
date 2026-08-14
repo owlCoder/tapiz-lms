@@ -55,6 +55,7 @@
     "scopeSubject": "Predmet",
     "filterTaxonomy": "Oznaka ili kategorija",
     "allTaxonomies": "Sve oznake i kategorije",
+    "allContentTypes": "Svi tipovi sadržaja",
     "sourceSubject": "Predmet iz kog dodajete sadržaj",
     "contentType": "Tip sadržaja",
     "searchContent": "Pretražite sadržaj...",
@@ -82,7 +83,8 @@
       "archiveConfirm": "Arhivirati ovu oznaku ili kategoriju?",
       "empty": "Još nema oznaka ni kategorija.",
       "tagsHeading": "Oznake",
-      "categoriesHeading": "Kategorije"
+      "categoriesHeading": "Kategorije",
+      "saveError": "Oznaka ili kategorija nije mogla da se sačuva."
     }
   }
 }
