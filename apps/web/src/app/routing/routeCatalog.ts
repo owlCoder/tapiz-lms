@@ -65,6 +65,7 @@ export const adminRoutes = {
   apiKeys: "/api-keys",
   apiLifecycle: "/api-lifecycle",
   dataQuality: "/data-quality",
+  integrationCatalog: "/integrations/catalog",
   plans: "/plans",
   billing: "/billing",
   billingUsage: "/billing/usage",
@@ -92,6 +93,8 @@ export const facultyManagerRoutes = {
   apiKeys: "/api-keys",
   apiLifecycle: "/api-lifecycle",
   dataQuality: "/data-quality",
+  integrationCatalog: "/integrations/catalog",
+  academicCalendar: "/academic-calendar",
 } as const;
 
 /**

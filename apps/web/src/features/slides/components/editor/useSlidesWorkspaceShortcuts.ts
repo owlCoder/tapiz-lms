@@ -10,6 +10,7 @@ interface UseSlidesWorkspaceShortcutsOptions {
   selectedElementCount: number;
   selectedSlideCount: number;
   hasSelectedElement: boolean;
+  hasElementClipboard: boolean;
   hasSlideClipboard: boolean;
   slidesLength: number;
   lastPointerRegionRef: MutableRefObject<"canvas" | "other">;
@@ -42,6 +43,7 @@ export function useSlidesWorkspaceShortcuts({
   selectedElementCount,
   selectedSlideCount,
   hasSelectedElement,
+  hasElementClipboard,
   hasSlideClipboard,
   slidesLength,
   lastPointerRegionRef,
@@ -66,7 +68,9 @@ export function useSlidesWorkspaceShortcuts({
     if (!hasDeck || !canEdit || presenting || createOpen || galleryOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
+      // KeyboardEvent targets can be Window or another EventTarget, neither of which has the
+      // HTMLElement APIs used below.
+      const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextEditing = target?.isContentEditable
         || target?.tagName === "INPUT"
         || target?.tagName === "TEXTAREA"
@@ -149,10 +153,11 @@ export function useSlidesWorkspaceShortcuts({
         else cutSlide(activeIndex);
       } else if (modifier && key === "v") {
         event.preventDefault();
-        // Prefer pasting elements when the canvas has focus, so a copied element
-        // doesn't get shadowed by a slide sitting in the slide clipboard.
-        if (inCanvas || !hasSlideClipboard) pasteElements();
-        else pasteSlide(activeIndex);
+        // The existing element clipboard wins on the canvas, even after Ctrl+X cleared the
+        // selection. Without one, a copied slide must still paste from the canvas.
+        if (inCanvas && hasElementClipboard) pasteElements();
+        else if (hasSlideClipboard) pasteSlide(activeIndex);
+        else pasteElements();
       } else if (
         (event.key === "Delete" || event.key === "Backspace")
         && !hasSelectedElement
@@ -179,6 +184,7 @@ export function useSlidesWorkspaceShortcuts({
     selectedElementCount,
     selectedSlideCount,
     hasSelectedElement,
+    hasElementClipboard,
     hasSlideClipboard,
     slidesLength,
     lastPointerRegionRef,

@@ -1,12 +1,22 @@
+import { createHash, randomUUID } from "node:crypto";
 import type { IExamRepository } from "../../../Domain/repositories/exam/IExamRepository";
+import type { IExamPaperRepository } from "../../../Domain/repositories/exam/IExamPaperRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IExamService } from "../../../Domain/services/exam/IExamService";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import type {
+  AssessmentBlueprintDto,
   CreateExamTermDto,
+  CreateExamPaperPackageDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  ExamPaperPackageDto,
+  ExamPaperPackageSummaryDto,
+  ExamPaperQuestionSnapshot,
+  ExamPaperSnapshotInput,
   ExamSeatAssignmentDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
@@ -17,6 +27,7 @@ import type { StudentSheetView } from "../../../Domain/dto/scoresheet/ScoreSheet
 import { compareNumbers } from "../../../Domain/utils/evalFormula";
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { buildAssessmentBlueprint, buildExamPaperVariants } from "../../../Domain/services/exam/examPaperAssembly";
 
 /** The moment (un)registration closes: the explicit deadline when set, otherwise the exam start. */
 function registrationClosesAt(term: ExamTermDto): Date {
@@ -36,6 +47,9 @@ function overlaps(aStart: Date, bStart: Date, durationMinutes: number): boolean 
 export class ExamService implements IExamService {
   constructor(
     private readonly repo: IExamRepository,
+    private readonly paperRepo: IExamPaperRepository,
+    private readonly questionBankRepo: IQuestionBankReadRepository,
+    private readonly questionRepo: IQuestionRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly enrollmentChecker: IEnrollmentChecker,
     private readonly studentSheetQuery: IStudentSheetQueryService,
@@ -199,6 +213,127 @@ export class ExamService implements IExamService {
     const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
     if (!access.ok) return access;
     return this.repo.getSeating(termId);
+  }
+
+  async listPaperPackages(assistantId: number, subjectId: number): Promise<Result<ExamPaperPackageSummaryDto[]>> {
+    const access = await this.assertAssistantAccess(assistantId, subjectId);
+    if (!access.ok) return access;
+    return this.paperRepo.listBySubject(subjectId);
+  }
+
+  async getPaperPackage(assistantId: number, packageId: number): Promise<Result<ExamPaperPackageDto>> {
+    const packageResult = await this.paperRepo.getById(packageId);
+    if (!packageResult.ok) return packageResult;
+    const access = await this.assertAssistantAccess(assistantId, packageResult.value.subjectId);
+    if (!access.ok) return access;
+    return Ok(this.withBlueprint(packageResult.value));
+  }
+
+  async createPaperPackage(
+    assistantId: number,
+    subjectId: number,
+    dto: CreateExamPaperPackageDto,
+  ): Promise<Result<ExamPaperPackageDto>> {
+    const access = await this.assertAssistantAccess(assistantId, subjectId);
+    if (!access.ok) return access;
+
+    if (dto.examTermId != null) {
+      const term = await this.repo.getTermById(dto.examTermId);
+      if (!term.ok) return term;
+      if (term.value.subjectId !== subjectId) return ErrCode(MessageCode.EXAM_TERM_NOT_FOUND);
+    }
+
+    const visibleBanks = await this.questionBankRepo.findBySubject(subjectId);
+    if (!visibleBanks.ok) return visibleBanks;
+    if (!visibleBanks.value.some((bank) => bank.id === dto.bankId)) {
+      return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
+    }
+    const bankAccess = await this.questionBankRepo.isOwner(dto.bankId, assistantId);
+    if (!bankAccess.ok) return bankAccess;
+    if (!bankAccess.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
+
+    const sourceIds = dto.questions.map((question) => question.questionId);
+    const questionsResult = await this.questionRepo.findQuestionsByIdsInBank(dto.bankId, sourceIds);
+    if (!questionsResult.ok) return questionsResult;
+    const questionMap = new Map(questionsResult.value.map((question) => [question.id, question]));
+    if (questionMap.size !== sourceIds.length) return ErrCode(MessageCode.QUESTION_NOT_FOUND);
+
+    const snapshots: ExamPaperQuestionSnapshot[] = dto.questions.map((selected, position) => {
+      const question = questionMap.get(selected.questionId)!;
+      return {
+        id: question.id,
+        sourceQuestionId: question.id,
+        position,
+        text: question.text,
+        type: question.type,
+        points: question.points,
+        explanation: question.explanation,
+        options: question.options.map((option) => ({
+          id: option.id,
+          text: option.text,
+          isCorrect: option.is_correct,
+          position: option.position,
+        })),
+        outcome: selected.outcome ?? null,
+        topic: selected.topic ?? question.tags?.[0]?.name ?? null,
+        difficulty: selected.difficulty ?? "unspecified",
+      };
+    });
+
+    const seed = dto.seed ?? randomUUID();
+    const variants = buildExamPaperVariants(snapshots, dto.variantCount, seed);
+    const snapshotHash = createHash("sha256").update(JSON.stringify({
+      subjectId,
+      examTermId: dto.examTermId ?? null,
+      title: dto.title,
+      bankId: dto.bankId,
+      seed,
+      variantCount: dto.variantCount,
+      questions: snapshots,
+      variants,
+    })).digest("hex");
+    const exportMetadata: ExamPaperSnapshotInput["exportMetadata"] = {
+      answerKey: { format: "json", status: "pending", contentHash: snapshotHash, generatedAt: null },
+      printPackage: { format: "json", status: "pending", contentHash: snapshotHash, generatedAt: null },
+    };
+
+    const created = await this.paperRepo.createSnapshot(assistantId, {
+      subjectId,
+      examTermId: dto.examTermId ?? null,
+      title: dto.title,
+      bankId: dto.bankId,
+      seed,
+      variantCount: dto.variantCount,
+      snapshotHash,
+      questions: snapshots,
+      variants,
+      exportMetadata,
+    });
+    if (!created.ok) return created;
+    return Ok(this.withBlueprint(created.value));
+  }
+
+  async finalizePaperPackage(assistantId: number, packageId: number): Promise<Result<ExamPaperPackageDto>> {
+    const packageResult = await this.paperRepo.getById(packageId);
+    if (!packageResult.ok) return packageResult;
+    const access = await this.assertAssistantAccess(assistantId, packageResult.value.subjectId);
+    if (!access.ok) return access;
+    const finalized = await this.paperRepo.finalize(packageId, assistantId);
+    if (!finalized.ok) return finalized;
+    return Ok(this.withBlueprint(finalized.value));
+  }
+
+  async getAssessmentBlueprint(assistantId: number, packageId: number): Promise<Result<AssessmentBlueprintDto>> {
+    const packageResult = await this.getPaperPackage(assistantId, packageId);
+    if (!packageResult.ok) return packageResult;
+    return Ok(packageResult.value.blueprint);
+  }
+
+  private withBlueprint(packageDto: ExamPaperPackageDto): ExamPaperPackageDto {
+    return {
+      ...packageDto,
+      blueprint: buildAssessmentBlueprint(packageDto.id, packageDto.subjectId, packageDto.questions),
+    };
   }
 
   /**

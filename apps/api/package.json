@@ -1,6 +1,6 @@
 {
   "name": "tapiz-rest-api",
-  "version": "15.1.38",
+  "version": "15.1.39",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/api/index.js",

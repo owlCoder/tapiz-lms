@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
@@ -31,6 +31,14 @@ export interface ShareTarget {
 // the user has (each fetch still gets its own react-query cache entry/loading
 // state - only the underlying request is throttled).
 const treeFetchLimiter = createConcurrencyLimiter(4);
+const OPEN_DOCUMENT_KEY = "tapiz.docs.openDocumentId";
+
+function restoredDocumentId(): number | null {
+  const value = sessionStorage.getItem(OPEN_DOCUMENT_KEY);
+  if (!value) return null;
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
 
 /** Orchestrates the documents workspace: selection, subject-grouped trees and the share dialog. */
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
@@ -46,7 +54,12 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     })),
   });
 
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedIdState] = useState<number | null>(restoredDocumentId);
+  const setSelectedId = useCallback((id: number | null) => {
+    if (id == null) sessionStorage.removeItem(OPEN_DOCUMENT_KEY);
+    else sessionStorage.setItem(OPEN_DOCUMENT_KEY, String(id));
+    setSelectedIdState(id);
+  }, []);
   /*
    * Non-null while the template gallery is open. Holds where the create started from: a subject and
    * folder when launched from the tree, a null subject when launched from the page header or the

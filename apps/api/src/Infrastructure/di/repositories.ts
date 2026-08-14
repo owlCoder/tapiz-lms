@@ -84,6 +84,8 @@ import { NewsRepository } from "../repositories/news/NewsRepository";
 import { AuditRepository } from "../repositories/audit/AuditRepository";
 import { buildInfraRepositories, type InfraRepositories } from "./repositories/buildInfraRepositories";
 import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
+import { buildCalendarRepositories, type CalendarRepositories } from "./repositories/buildCalendarRepositories";
+import { buildContentLibraryRepositories, type ContentLibraryRepositories } from "./repositories/buildContentLibraryRepositories";
 import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
 import { buildResourceBookingRepositories } from "./repositories/buildResourceBookingRepositories";
 import type { IResourceBookingRepository } from "../../Domain/repositories/resourceBooking/IResourceBookingRepository";
@@ -106,7 +108,7 @@ import type { ICourseHealthRepository } from "../../Domain/repositories/courseHe
 import { buildCourseHealthRepositories } from "./repositories/buildCourseHealthRepositories";
 import { buildCourseDesignRepositories, type CourseDesignRepositories } from "./repositories/buildCourseDesignRepositories";
 
-export interface AppRepositories extends PlanningRepositories, InfraRepositories, CoursePreviewRepositories, CourseDesignRepositories {
+export interface AppRepositories extends PlanningRepositories, CalendarRepositories, ContentLibraryRepositories, InfraRepositories, CoursePreviewRepositories, CourseDesignRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
   assistantRepo:          AssistantRepository;
   notificationRepo:       NotificationBaseRepository;
@@ -206,6 +208,8 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildDocumentRepositories(repoDb),
     ...buildDeckRepositories(repoDb),
     ...buildPlanningRepositories(repoDb),
+    ...buildCalendarRepositories(),
+    ...buildContentLibraryRepositories(),
     ...buildCoursePreviewRepositories(repoDb),
     ...buildCourseHealthRepositories(logger),
     ...buildCourseDesignRepositories(repoDb),

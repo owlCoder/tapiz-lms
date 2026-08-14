@@ -1,5 +1,15 @@
-import { useMemo, useState } from "react";
-import { Button, Check, EmptyState, Grid, Repeat, SearchInput, SidePanel, Surface } from "@tapizlabs/ui";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
+import {
+  Button,
+  Check,
+  EmptyState,
+  Grid,
+  Repeat,
+  SearchInput,
+  SidePanel,
+  Surface,
+} from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../models/Subject";
 
@@ -17,11 +27,16 @@ export function SubjectPicker({
   className = "",
 }: SubjectPickerProps) {
   const { t } = useNamespace("subjects");
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const storageKey = `tapiz:subject-picker:${location.pathname}`;
 
   const selectedSubject = useMemo(
-    () => subjects.find((subject) => subject.id === selectedId) ?? subjects[0] ?? null,
+    () =>
+      subjects.find((subject) => subject.id === selectedId) ??
+      subjects[0] ??
+      null,
     [selectedId, subjects],
   );
 
@@ -35,11 +50,37 @@ export function SubjectPicker({
         subject.code,
         subject.academicYear,
         subject.smer,
-      ].join(" ").toLowerCase();
+      ]
+        .join(" ")
+        .toLowerCase();
 
       return haystack.includes(normalizedQuery);
     });
   }, [query, subjects]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || subjects.length === 0) return;
+
+    const storedId = Number(window.localStorage.getItem(storageKey));
+    const storedSubject = Number.isInteger(storedId)
+      ? subjects.find((subject) => subject.id === storedId)
+      : undefined;
+
+    // Parent pages often use the first subject as a rendering fallback while the
+    // controlled value is still null. Restore the page-specific choice before
+    // that fallback becomes the user's effective selection.
+    if (storedSubject && selectedId !== storedSubject.id) {
+      onSelect(storedSubject.id);
+      return;
+    }
+
+    if (
+      selectedId !== null &&
+      subjects.some((subject) => subject.id === selectedId)
+    ) {
+      window.localStorage.setItem(storageKey, String(selectedId));
+    }
+  }, [onSelect, selectedId, storageKey, subjects]);
 
   if (subjects.length === 0 || !selectedSubject) return null;
 
@@ -51,7 +92,10 @@ export function SubjectPicker({
   return (
     <div className={`w-full ${className}`.trim()}>
       <Surface padding="md" className="relative overflow-hidden">
-        <Grid aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rotate-12 text-primary-300 opacity-[0.055]" />
+        <Grid
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rotate-12 text-primary-300 opacity-[0.055]"
+        />
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/16 bg-primary-300/8 text-primary-300">
@@ -101,7 +145,11 @@ export function SubjectPicker({
           />
 
           {filteredSubjects.length === 0 ? (
-            <EmptyState glyph="search" icon={<Grid size={20} />} message={t("selector.noResults")} />
+            <EmptyState
+              glyph="search"
+              icon={<Grid size={20} />}
+              message={t("selector.noResults")}
+            />
           ) : (
             <div className="flex flex-col gap-2">
               {filteredSubjects.map((subject) => {
@@ -112,6 +160,10 @@ export function SubjectPicker({
                     key={subject.id}
                     type="button"
                     onClick={() => {
+                      window.localStorage.setItem(
+                        storageKey,
+                        String(subject.id),
+                      );
                       onSelect(subject.id);
                       closePanel();
                     }}
@@ -128,7 +180,9 @@ export function SubjectPicker({
                         </p>
                       ) : null}
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <p className={`min-w-0 truncate text-sm font-semibold ${active ? "text-primary-300" : "text-txt-1"}`}>
+                        <p
+                          className={`min-w-0 truncate text-sm font-semibold ${active ? "text-primary-300" : "text-txt-1"}`}
+                        >
                           {subject.name}
                         </p>
                         <span className="text-xs text-txt-4">

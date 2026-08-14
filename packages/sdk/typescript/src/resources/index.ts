@@ -36,6 +36,10 @@ import { dataQualityService } from "./data-quality";
 import { coursePreviewService } from "./course-preview";
 import { courseHealthService } from "./course-health";
 import { courseDesignService } from "./course-design";
+import { integrationCatalogService } from "./integration-catalog";
+import { academicCalendarService } from "./academic-calendar";
+import { contentLibraryService } from "./content-library";
+import { releaseCalendarService } from "./release-calendar";
 
 export * from "./activity-log";
 export * from "./admin";
@@ -74,6 +78,10 @@ export * from "./data-quality";
 export * from "./course-preview";
 export * from "./course-health";
 export * from "./course-design";
+export * from "./integration-catalog";
+export * from "./academic-calendar";
+export * from "./content-library";
+export * from "./release-calendar";
 
 export const resources = {
   activityLog: activityLogService,
@@ -120,4 +128,8 @@ export const resources = {
   coursePreview: coursePreviewService,
   courseHealth: courseHealthService,
   courseDesign: courseDesignService,
+  integrationCatalog: integrationCatalogService,
+  academicCalendar: academicCalendarService,
+  contentLibrary: contentLibraryService,
+  releaseCalendar: releaseCalendarService,
 } as const;

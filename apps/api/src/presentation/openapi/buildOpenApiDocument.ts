@@ -74,6 +74,10 @@ import { sisSyncContractManifest } from "../contracts/sisSync/sisSyncContracts";
 import { coursePreviewContractManifest } from "../contracts/coursePreview/coursePreviewContracts";
 import { courseHealthContractManifest } from "../contracts/courseHealth/courseHealthContracts";
 import { courseDesignContractManifest } from "../contracts/courseDesign/courseDesignContracts";
+import { integrationCatalogContractManifest } from "../contracts/integration/integrationCatalogContracts";
+import { academicCalendarContractManifest } from "../contracts/academicCalendar/academicCalendarContracts";
+import { contentLibraryContractManifest } from "../contracts/contentLibrary/contentLibraryContracts";
+import { releaseCalendarContractManifest } from "../contracts/releaseCalendar/releaseCalendarContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -159,6 +163,10 @@ const MANIFESTS: readonly ContractManifest[] = [
   coursePreviewContractManifest,
   courseHealthContractManifest,
   courseDesignContractManifest,
+  integrationCatalogContractManifest,
+  academicCalendarContractManifest,
+  contentLibraryContractManifest,
+  releaseCalendarContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

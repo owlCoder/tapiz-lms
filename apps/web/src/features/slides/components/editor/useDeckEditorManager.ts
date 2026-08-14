@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMPTY_DECK_CONTENT } from "@tapizlabs/sdk/contracts";
 import type { DeckContent, DeckConfig, DeckDto } from "../../models";
 import { useDeckAutosave, useDeckLease, type DeckDraft } from "../../hooks";
-import { useDeckElementOperations } from "./useDeckElementOperations";
+import { useDeckElementOperations, useElementClipboard } from "./useDeckElementOperations";
 import { useDeckHistory } from "./useDeckHistory";
 import { useDeckSelection } from "./useDeckSelection";
-import { emptySlide, useDeckSlideOperations, type SlideClipboard } from "./useDeckSlideOperations";
+import { emptySlide, useDeckSlideOperations } from "./useDeckSlideOperations";
+import { useSlideClipboard, writeSlideClipboard } from "./slideClipboard";
 
 export type { ElementAlign } from "./useDeckElementOperations";
 
@@ -49,7 +50,8 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     selectManyIds,
     toggleSelectedSlideId,
   } = useDeckSelection();
-  const [slideClipboard, setSlideClipboard] = useState<SlideClipboard | null>(null);
+  const slideClipboard = useSlideClipboard();
+  const hasElementClipboard = useElementClipboard();
 
   const { status, markDirty, flush } = useDeckAutosave(deck?.id ?? null, draftRef, sessionId, canEdit);
   const {
@@ -84,7 +86,6 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     setDraft(next); // eslint-disable-line react-hooks/set-state-in-effect
     setActiveIndex(0);
     setSelectedId(null);
-    setSlideClipboard(null);
     resetHistory();
   }, [deck, resetHistory, setSelectedId]);
 
@@ -101,7 +102,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     slideClipboard,
     selectedSlideIds,
     setSelectedSlideIds,
-    setSlideClipboard,
+    setSlideClipboard: writeSlideClipboard,
   });
 
   const {
@@ -181,6 +182,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     distributeSelectedElements: elementOperations.distributeSelectedElements,
     addSlide, deleteSlide, moveSlide, duplicateSlide, copySlide, cutSlide, pasteSlide,
     slideClipboard,
+    hasElementClipboard,
     setSlideBackground, setAllSlideBackgrounds, setSlideNotes,
     addText: elementOperations.addText,
     addShape: elementOperations.addShape,

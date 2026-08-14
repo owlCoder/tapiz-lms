@@ -19,7 +19,15 @@ export function buildPlanningServices(r: AppRepositories): PlanningServices {
   // StudentSheetQueryService instance keeps this builder independent of buildAcademicServices.
   const studentSheetQuery = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectEnrollmentRepo);
   return {
-    examService:     new ExamService(r.examRepo, r.subjectAssistantRepo, r.enrollmentChecker, studentSheetQuery),
+    examService:     new ExamService(
+      r.examRepo,
+      r.examPaperRepo,
+      r.questionBankRepo,
+      r.questionRepo,
+      r.subjectAssistantRepo,
+      r.enrollmentChecker,
+      studentSheetQuery,
+    ),
     teamService:     new TeamService(r.teamRepo, r.subjectAssistantRepo, r.enrollmentChecker),
     syllabusService: new SyllabusService(r.syllabusRepo, r.subjectAssistantRepo, r.enrollmentChecker),
   };

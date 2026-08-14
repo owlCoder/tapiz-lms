@@ -1,4 +1,10 @@
-import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
+import {
+  useCallback,
+  useSyncExternalStore,
+  type Dispatch,
+  type MutableRefObject,
+  type SetStateAction,
+} from "react";
 import { DECK_CANVAS_WIDTH, DECK_CANVAS_HEIGHT } from "@tapizlabs/sdk/contracts";
 import type { DeckDraft } from "../../hooks";
 import type { ShapeKind, SlideElement } from "../../models";
@@ -24,6 +30,22 @@ const DEFAULT_TEXT_SIZE = { w: 800, h: 200 };
 const DEFAULT_SHAPE_SIZE = { w: 320, h: 240 };
 
 let elementClipboard: SlideElement[] = [];
+const elementClipboardListeners = new Set<() => void>();
+
+function notifyElementClipboard() {
+  for (const listener of elementClipboardListeners) listener();
+}
+
+export function useElementClipboard(): boolean {
+  return useSyncExternalStore(
+    (listener) => {
+      elementClipboardListeners.add(listener);
+      return () => elementClipboardListeners.delete(listener);
+    },
+    () => elementClipboard.length > 0,
+    () => elementClipboard.length > 0,
+  );
+}
 
 function nextZ(slide: { elements: SlideElement[] }): number {
   return slide.elements.reduce((max, e) => Math.max(max, e.z), -1) + 1;
@@ -250,6 +272,7 @@ export function useDeckElementOperations({
     const picked = slide.elements.filter((e) => selectedIds.includes(e.id));
     if (!picked.length) return;
     elementClipboard = picked.map((e) => structuredClone(e));
+    notifyElementClipboard();
   }, [activeIndex, draftRef, selectedIds]);
 
   const pasteElements = useCallback(() => {

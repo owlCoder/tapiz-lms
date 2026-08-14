@@ -12,6 +12,11 @@ import {
   examRegistrationListContract,
   examSeatingGenerateContract,
   examSeatingListContract,
+  examPaperPackageListContract,
+  examPaperPackageCreateContract,
+  examPaperPackageGetContract,
+  examPaperPackageFinalizeContract,
+  assessmentBlueprintGetContract,
   examTermCreateContract,
   examTermDeleteContract,
   examTermListContract,
@@ -121,6 +126,36 @@ export function createExamRouter(examService: IExamService): Hono {
       const result = await examService.getSeatingChart(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, examSeatingListContract, 200, result.value);
+    },
+
+    examPaperPackageList: async (c, { params }) => {
+      const result = await examService.listPaperPackages(c.get("user").sub, params.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examPaperPackageListContract, 200, result.value);
+    },
+
+    examPaperPackageCreate: async (c, { params, body }) => {
+      const result = await examService.createPaperPackage(c.get("user").sub, params.subjectId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examPaperPackageCreateContract, 201, result.value);
+    },
+
+    examPaperPackageGet: async (c, { params }) => {
+      const result = await examService.getPaperPackage(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examPaperPackageGetContract, 200, result.value);
+    },
+
+    examPaperPackageFinalize: async (c, { params }) => {
+      const result = await examService.finalizePaperPackage(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examPaperPackageFinalizeContract, 200, result.value);
+    },
+
+    assessmentBlueprintGet: async (c, { params }) => {
+      const result = await examService.getAssessmentBlueprint(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, assessmentBlueprintGetContract, 200, result.value);
     },
   });
 

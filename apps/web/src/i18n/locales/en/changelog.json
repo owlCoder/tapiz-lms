@@ -1,4 +1,9 @@
 {
+  "v2_140826_work_calendar": "Plan faculty semesters, teaching days, holidays and exam periods, then reuse or export the work calendar",
+  "v2_140826_exam_assembly": "Build fixed exam variants from a searchable question bank and verify coverage before finalizing the package",
+  "v2_140826_content_library": "Organize documents, presentations, forms and activities into shared faculty collections and clear categories",
+  "v2_140826_docs_decks": "Docs and Decks now preserve your work on smaller screens, support richer import and make cross-presentation editing smoother",
+  "v2_140826_reliability": "Subject selection, newly created collections, PDF export and exam-period views now behave consistently",
   "v2_110826_2_course_design_workspace": "Visual course structure map with prerequisite paths and warnings for disconnected or inaccessible content",
   "v2_110826_2_draft_simulation": "Prepare availability and workload changes in a draft, review the exact impact, then publish safely",
   "v2_110826_2_workload_planner": "Weekly workload planning highlights clustered deadlines and overloaded weeks before students are affected",

@@ -43,6 +43,14 @@ interface SlidesWorkspaceProps {
 const EDITOR_EXIT_MS = 220;
 
 const NOTES_COLLAPSED_KEY = "tapiz.slides.notesCollapsed";
+const OPEN_DECK_KEY = "tapiz.slides.openDeckId";
+
+function restoredDeckId(): number | null {
+  const value = sessionStorage.getItem(OPEN_DECK_KEY);
+  if (!value) return null;
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
 
 export function SlidesWorkspace({
   subjects,
@@ -50,7 +58,12 @@ export function SlidesWorkspace({
   onCreateOpenChange,
 }: SlidesWorkspaceProps) {
   const { t } = useTranslation("slides");
-  const [deckId, setDeckId] = useState<number | null>(null);
+  const [deckId, setDeckIdState] = useState<number | null>(restoredDeckId);
+  const setDeckId = useCallback((id: number | null) => {
+    if (id == null) sessionStorage.removeItem(OPEN_DECK_KEY);
+    else sessionStorage.setItem(OPEN_DECK_KEY, String(id));
+    setDeckIdState(id);
+  }, []);
   // Set while the editor plays its exit transition, so the deck stays mounted
   // for the duration instead of the list snapping back instantly.
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -215,6 +228,7 @@ export function SlidesWorkspace({
     selectedId,
     selectedSlideIds,
     deleteSelectedSlides,
+    hasElementClipboard,
     slideClipboard,
     slides,
     undo,
@@ -294,6 +308,7 @@ export function SlidesWorkspace({
     selectedElementCount: selectedIds.length,
     selectedSlideCount: selectedSlideIds.length,
     hasSelectedElement: Boolean(selectedId),
+    hasElementClipboard,
     hasSlideClipboard: Boolean(slideClipboard),
     slidesLength: slides.length,
     lastPointerRegionRef,
@@ -362,7 +377,7 @@ export function SlidesWorkspace({
       ) : null}
 
       {!deck ? (
-        <>
+        <div className="slides-empty-pane contents">
           <DecksEmptyState
             templates={DECK_TEMPLATES}
             importing={importer.importing}
@@ -370,7 +385,7 @@ export function SlidesWorkspace({
             onImport={importer.pick}
           />
           <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
-        </>
+        </div>
       ) : (
         <div className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
           <SlideToolbar
@@ -448,7 +463,7 @@ export function SlidesWorkspace({
             />
           ) : null}
 
-          <div className="flex min-h-0 flex-1">
+          <div className="slides-editor-body flex min-h-0 flex-1">
             <SlideSorter
               slides={editor.slides}
               activeIndex={editor.activeIndex}
@@ -456,10 +471,14 @@ export function SlidesWorkspace({
               onToggleSelect={editor.toggleSelectedSlideId}
               editable={editor.canEdit}
               cutSlideId={editor.slideClipboard?.mode === "cut"
+                && editor.slideClipboard.sourceDeckId === deck.id
                 ? editor.slideClipboard.sourceSlideId
                 : null}
               exitingSlideId={exitingSlideId}
-              canPaste={editor.slideClipboard !== null}
+              canPaste={Boolean(editor.slideClipboard && (
+                editor.slideClipboard.mode === "copy"
+                || editor.slideClipboard.sourceDeckId === deck.id
+              ))}
               onSelect={(index) => {
                 // A plain click replaces any multi-selection with just this slide.
                 clearSelection();

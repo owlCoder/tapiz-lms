@@ -2,13 +2,13 @@ import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction 
 import type { DeckDraft } from "../../hooks";
 import type { DeckDto, Slide } from "../../models";
 import { newId } from "../../models/geometry";
+import {
+  getSlideClipboard,
+  type SlideClipboard,
+  writeSlideClipboard,
+} from "./slideClipboard";
 
-export interface SlideClipboard {
-  mode: "copy" | "cut";
-  sourceDeckId: number;
-  sourceSlideId: string;
-  slide: Slide;
-}
+export type { SlideClipboard } from "./slideClipboard";
 
 interface UseDeckSlideOperationsOptions {
   deck: DeckDto | null;
@@ -20,7 +20,7 @@ interface UseDeckSlideOperationsOptions {
   slideClipboard: SlideClipboard | null;
   selectedSlideIds: string[];
   setSelectedSlideIds: Dispatch<SetStateAction<string[]>>;
-  setSlideClipboard: Dispatch<SetStateAction<SlideClipboard | null>>;
+  setSlideClipboard: (value: SlideClipboard | null) => void;
 }
 
 export function emptySlide(background = "#ffffff"): Slide {
@@ -28,11 +28,12 @@ export function emptySlide(background = "#ffffff"): Slide {
 }
 
 function cloneSlide(source: Slide): Slide {
+  const cloned = structuredClone(source);
   return {
-    ...structuredClone(source),
+    ...cloned,
     id: newId("s"),
-    elements: source.elements.map((element) => ({
-      ...structuredClone(element),
+    elements: cloned.elements.map((element) => ({
+      ...element,
       id: newId("e"),
     })),
   };
@@ -78,10 +79,14 @@ export function useDeckSlideOperations({
     setActiveIndex((i) => Math.max(0, i >= index ? i - 1 : i));
     setSelectedId(null);
     if (deletedId) {
-      setSlideClipboard((current) =>
-        current?.mode === "cut" && current.sourceSlideId === deletedId ? null : current);
+      const currentClipboard = getSlideClipboard();
+      if (currentClipboard?.mode === "cut"
+        && currentClipboard.sourceDeckId === deck?.id
+        && currentClipboard.sourceSlideId === deletedId) {
+        setSlideClipboard(null);
+      }
     }
-  }, [draftRef, mutateSlides, setActiveIndex, setSelectedId, setSlideClipboard]);
+  }, [deck, draftRef, mutateSlides, setActiveIndex, setSelectedId, setSlideClipboard]);
 
   const moveSlide = useCallback((from: number, to: number) => {
     mutateSlides((s) => {
@@ -106,50 +111,57 @@ export function useDeckSlideOperations({
   const copySlide = useCallback((index: number) => {
     const source = draftRef.current.slides.slides[index];
     if (!source || !deck) return;
-    setSlideClipboard({
+    writeSlideClipboard({
       mode: "copy",
       sourceDeckId: deck.id,
       sourceSlideId: source.id,
       slide: structuredClone(source),
     });
-  }, [deck, draftRef, setSlideClipboard]);
+  }, [deck, draftRef]);
 
   const cutSlide = useCallback((index: number) => {
     const source = draftRef.current.slides.slides[index];
     if (!source || !deck) return;
-    setSlideClipboard({
+    writeSlideClipboard({
       mode: "cut",
       sourceDeckId: deck.id,
       sourceSlideId: source.id,
       slide: structuredClone(source),
     });
-  }, [deck, draftRef, setSlideClipboard]);
+  }, [deck, draftRef]);
 
   const pasteSlide = useCallback((afterIndex: number) => {
     if (!slideClipboard || !deck) return;
+    // A cut is a move, so it must never silently become a cross-deck copy. Copy is the explicit
+    // operation for moving slide content between decks.
+    if (slideClipboard.mode === "cut" && slideClipboard.sourceDeckId !== deck.id) return;
     const current = draftRef.current;
     const items = current.slides.slides;
     const safeAfterIndex = Math.max(0, Math.min(afterIndex, items.length - 1));
 
-    if (slideClipboard.mode === "cut" && slideClipboard.sourceDeckId === deck.id) {
+    if (slideClipboard.mode === "cut") {
       const sourceIndex = items.findIndex((item) => item.id === slideClipboard.sourceSlideId);
-      if (sourceIndex >= 0) {
-        const next = [...items];
-        const [moved] = next.splice(sourceIndex, 1);
-        const insertIndex = Math.max(
-          0,
-          Math.min(
-            safeAfterIndex + 1 - (sourceIndex <= safeAfterIndex ? 1 : 0),
-            next.length,
-          ),
-        );
-        next.splice(insertIndex, 0, moved);
-        commit({ ...current, slides: { ...current.slides, slides: next } });
-        setActiveIndex(insertIndex);
-        setSelectedId(null);
+      if (sourceIndex < 0) {
+        // The source was removed through another deletion path; never turn a stale cut into a copy.
         setSlideClipboard(null);
         return;
       }
+
+      const next = [...items];
+      const [moved] = next.splice(sourceIndex, 1);
+      const insertIndex = Math.max(
+        0,
+        Math.min(
+          safeAfterIndex + 1 - (sourceIndex <= safeAfterIndex ? 1 : 0),
+          next.length,
+        ),
+      );
+      next.splice(insertIndex, 0, moved);
+      commit({ ...current, slides: { ...current.slides, slides: next } });
+      setActiveIndex(insertIndex);
+      setSelectedId(null);
+      setSlideClipboard(null);
+      return;
     }
 
     const pasted = cloneSlide(slideClipboard.slide);
@@ -163,7 +175,6 @@ export function useDeckSlideOperations({
     });
     setActiveIndex(insertIndex);
     setSelectedId(null);
-    if (slideClipboard.mode === "cut") setSlideClipboard(null);
   }, [commit, deck, draftRef, setActiveIndex, setSelectedId, setSlideClipboard, slideClipboard]);
 
   const setSlideBackground = useCallback((color: string) => {
@@ -197,7 +208,13 @@ export function useDeckSlideOperations({
     });
     setActiveIndex((prev) => Math.min(prev, remaining.length - 1));
     setSelectedSlideIds([]);
-  }, [commit, draftRef, selectedSlideIds, setActiveIndex, setSelectedSlideIds]);
+    const currentClipboard = getSlideClipboard();
+    if (currentClipboard?.mode === "cut"
+      && currentClipboard.sourceDeckId === deck?.id
+      && removing.has(currentClipboard.sourceSlideId)) {
+      setSlideClipboard(null);
+    }
+  }, [commit, deck, draftRef, selectedSlideIds, setActiveIndex, setSelectedSlideIds, setSlideClipboard]);
 
   return {
     mutateSlides,

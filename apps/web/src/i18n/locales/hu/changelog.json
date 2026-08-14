@@ -1,4 +1,9 @@
 {
+  "v2_140826_work_calendar": "Tervezze meg a kari féléveket, tanítási napokat, szüneteket és vizsgaidőszakokat, majd használja újra vagy exportálja a munkanaptárt",
+  "v2_140826_exam_assembly": "Állítson össze rögzített vizsgaváltozatokat a kereshető kérdésbankból, és véglegesítés előtt ellenőrizze a lefedettséget",
+  "v2_140826_content_library": "Rendezze a dokumentumokat, prezentációkat, űrlapokat és tevékenységeket közös kari gyűjteményekbe és kategóriákba",
+  "v2_140826_docs_decks": "A Docs és a Decks kisebb képernyőn is megőrzi a munkát, jobb importot és gördülékenyebb prezentációk közötti szerkesztést kínál",
+  "v2_140826_reliability": "A tantárgyválasztás, az új gyűjtemények, a PDF-export és a vizsgaidőszakok nézete mostantól következetesen működik",
   "v2_110826_2_course_design_workspace": "Vizuális tantárgyi struktúratérkép előfeltételekkel és figyelmeztetésekkel a leválasztott vagy nem elérhető tartalmakhoz",
   "v2_110826_2_draft_simulation": "Készítse elő az elérhetőségi és terhelési változásokat piszkozatban, ellenőrizze a pontos hatást, majd tegye közzé biztonságosan",
   "v2_110826_2_workload_planner": "A heti terheléstervező még a hallgatók érintése előtt jelzi a torlódó határidőket és a túlterhelt heteket",

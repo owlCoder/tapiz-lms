@@ -24,7 +24,7 @@ export function DeckSidebar({
   sections, wm, isLoading, activeDeckId, onSelectDeck, onRequestCreate, location, onNavigate,
 }: Props) {
   return (
-    <div className="relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
+    <div className="slides-browser-pane relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
       {/* Thematic edge graphic, token-colored and pointer-transparent per the design guidelines. */}
       <Icon.Presentation
         size={112}

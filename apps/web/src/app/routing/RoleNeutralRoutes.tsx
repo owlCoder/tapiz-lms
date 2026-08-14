@@ -8,6 +8,22 @@ import Layout from "../../shared/components/layout/UILayout";
 import { AppErrorFallback } from "../AppErrorFallback";
 
 const roleNeutralRoles = STAFF_ROLES;
+const contentLibraryRoles: readonly UserRole[] = ["assistant", "student"];
+
+export function ContentLibraryLayoutRoute() {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!user || !contentLibraryRoles.includes(user.role)) return <Navigate to="/403" replace />;
+
+  return (
+    <ErrorBoundary fallback={<AppErrorFallback />}>
+      <Layout wide>
+        <Outlet />
+      </Layout>
+    </ErrorBoundary>
+  );
+}
 
 export function RoleNeutralLayoutRoute() {
   const { user, isAuthenticated, isLoading } = useAuth();

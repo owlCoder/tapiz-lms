@@ -10,7 +10,9 @@ interface Props {
   onImport: () => void;
 }
 
-const FEATURED_TEMPLATES = DOCUMENT_TEMPLATES.filter((template) => template.featured).slice(0, 3);
+const FEATURED_TEMPLATES = DOCUMENT_TEMPLATES.filter(
+  (template) => template.featured,
+).slice(0, 3);
 
 const TEMPLATE_ICONS: Record<DocumentTemplateIcon, React.ReactNode> = {
   FileText: <Icon.FileText size={18} />,
@@ -30,9 +32,15 @@ const TEMPLATE_ICONS: Record<DocumentTemplateIcon, React.ReactNode> = {
 function DocumentPreview() {
   return (
     <div className="relative mx-auto w-full max-w-70 py-4">
-      <div aria-hidden className="absolute inset-x-5 inset-y-2 rotate-3 rounded-2xl border border-border/50 bg-ink-300/70" />
-      <div aria-hidden className="absolute inset-x-2 inset-y-6 -rotate-2 rounded-2xl bg-primary-300/7" />
-      <div className="relative aspect-[0.72] overflow-hidden rounded-2xl border border-border/60 bg-white p-[10%] shadow-2xl">
+      <div
+        aria-hidden
+        className="absolute inset-x-5 inset-y-2 rotate-3 rounded-2xl border border-border/50 bg-ink-300/70"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-x-2 inset-y-6 -rotate-2 rounded-2xl bg-primary-300/7"
+      />
+      <div className="tapiz-doc-paper relative aspect-[0.72] overflow-hidden rounded-2xl border border-border/60 p-[10%] shadow-2xl">
         <span className="block h-2 w-1/4 rounded-full bg-primary-300" />
         <span className="mt-[8%] block h-4 w-3/4 rounded-full bg-slate-800" />
         <span className="mt-[4%] block h-2 w-1/2 rounded-full bg-slate-300" />
@@ -44,8 +52,12 @@ function DocumentPreview() {
         </div>
         <div className="mt-[13%] overflow-hidden rounded-lg border border-slate-200">
           <div className="grid grid-cols-3 gap-px bg-slate-200">
-            {[0, 1, 2].map((cell) => <span key={cell} className="h-5 bg-primary-300/12" />)}
-            {[0, 1, 2, 3, 4, 5].map((cell) => <span key={cell} className="h-5 bg-white" />)}
+            {[0, 1, 2].map((cell) => (
+              <span key={cell} className="h-5 bg-primary-300/12" />
+            ))}
+            {[0, 1, 2, 3, 4, 5].map((cell) => (
+              <span key={cell} className="h-5 bg-white" />
+            ))}
           </div>
         </div>
         <div className="mt-[13%] space-y-[5%]">
@@ -82,14 +94,18 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
                 <div className="text-3xs font-bold uppercase tracking-[0.12em] text-primary-300">
                   {t("emptyState.kicker")}
                 </div>
-                <div className="mt-0.5 text-xs font-semibold text-txt-2">Tapiz Docs</div>
+                <div className="mt-0.5 text-xs font-semibold text-txt-2">
+                  Tapiz Docs
+                </div>
               </div>
             </div>
 
             <h2 className="max-w-xl font-display text-3xl font-bold tracking-tight text-txt-1">
               {t("emptySelection")}
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-txt-3">{t("emptySelectionHint")}</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-txt-3">
+              {t("emptySelectionHint")}
+            </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <button
@@ -106,18 +122,31 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
                 disabled={importing}
                 className="btn-secondary flex h-11 items-center gap-2 px-5 text-sm disabled:pointer-events-none disabled:opacity-50"
               >
+                {importing ? (
+                  <Icon.RefreshCw size={16} className="animate-spin" />
+                ) : (
+                  <Icon.Upload size={16} />
+                )}
                 {importing
-                  ? <Icon.RefreshCw size={16} className="animate-spin" />
-                  : <Icon.Upload size={16} />}
-                {importing ? t("actions.importArchiveBusy") : t("actions.importArchive")}
+                  ? t("actions.importArchiveBusy")
+                  : t("actions.importArchive")}
               </button>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                { icon: <Icon.Layers size={13} />, label: t("emptyState.templatesIncluded") },
-                { icon: <Icon.FileText size={13} />, label: t("emptyState.structureIncluded") },
-                { icon: <Icon.Pdf size={13} />, label: t("emptyState.exportIncluded") },
+                {
+                  icon: <Icon.Layers size={13} />,
+                  label: t("emptyState.templatesIncluded"),
+                },
+                {
+                  icon: <Icon.FileText size={13} />,
+                  label: t("emptyState.structureIncluded"),
+                },
+                {
+                  icon: <Icon.Pdf size={13} />,
+                  label: t("emptyState.exportIncluded"),
+                },
               ].map((item) => (
                 <span
                   key={item.label}
@@ -138,8 +167,12 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
         <div className="border-t border-border/50 bg-ink-100/35 px-7 py-5 lg:px-9">
           <div className="mb-3 flex items-end justify-between gap-4">
             <div>
-              <h3 className="text-sm font-semibold text-txt-1">{t("emptyState.featuredTemplates")}</h3>
-              <p className="mt-0.5 text-2xs text-txt-4">{t("emptyState.featuredTemplatesHint")}</p>
+              <h3 className="text-sm font-semibold text-txt-1">
+                {t("emptyState.featuredTemplates")}
+              </h3>
+              <p className="mt-0.5 text-2xs text-txt-4">
+                {t("emptyState.featuredTemplatesHint")}
+              </p>
             </div>
             <button
               type="button"

@@ -108,5 +108,22 @@ export function setImageUrlResolver(editor: Editor, resolveUrl: ImageUrlResolver
   const storage = (editor.storage as unknown as Record<string, StorageImageStorage | undefined>)[
     StorageImage.name
   ];
-  if (storage) storage.resolveUrl = resolveUrl;
+  if (!storage) return;
+
+  storage.resolveUrl = resolveUrl;
+
+  /*
+   * Tiptap does not re-run a node's `renderHTML` when only extension storage changes. An empty
+   * transaction is still useful for editor consumers, but it cannot update an already-mounted
+   * `<img>` node whose persisted attributes stayed the same. Update the mounted image elements
+   * explicitly after a signed URL resolves; the URL remains presentation-only and the document
+   * JSON is untouched.
+   */
+  editor.view.dom
+    .querySelectorAll<HTMLImageElement>("img.tapiz-doc-image[data-file-id]")
+    .forEach((image) => {
+      const fileId = image.dataset.fileId;
+      if (!fileId) return;
+      image.src = resolveUrl?.(fileId) ?? "";
+    });
 }

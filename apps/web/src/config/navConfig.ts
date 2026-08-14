@@ -14,6 +14,8 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         key: "nastava", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.calendar"),  to: "/dashboard/calendar", icon: Icons.calendarAlt },
+          { label: t("nav.academicCalendar"), to: "/dashboard/academic-calendar", icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.contentLibrary"), to: "/content-library", icon: createElement(Grid, { size: 16 }) },
           { label: t("nav.myWeek"), to: "/dashboard/agenda", icon: Icons.calendar },
           { label: t("nav.myPoints"), to: "/dashboard/grades",   icon: Icons.grades },
           { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText },
@@ -75,11 +77,14 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
         ],
       },
     },
-    { kind: "item", item: { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
-    { kind: "item", item: { label: t("nav.apiLifecycle"), to: adminRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.dataQuality"), to: adminRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) } },
+    { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
+      { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
+      { label: t("nav.apiLifecycle"), to: adminRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) },
+      { label: t("nav.dataQuality"), to: adminRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
+      { label: t("nav.integrationCatalog"), to: adminRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
+      { label: t("nav.audit"), to: adminRoutes.audit, icon: Icons.history },
+    ] } },
     { kind: "item", item: { label: t("nav.news"),  to: adminRoutes.announcements,  icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.audit"), to: adminRoutes.audit, icon: Icons.history } },
   ];
 }
 
@@ -104,6 +109,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
           { label: t("nav.departments"),   to: facultyManagerRoutes.departments,     icon: Icons.grid },
           { label: t("nav.studyPrograms"), to: facultyManagerRoutes.studyPrograms,  icon: Icons.book },
           { label: t("nav.timetable"),     to: facultyManagerRoutes.timetable,       icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.academicCalendar"), to: facultyManagerRoutes.academicCalendar, icon: createElement(CalendarMonth, { size: 16 }) },
         ],
       },
     },
@@ -128,10 +134,13 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
         ],
       },
     },
-    { kind: "item", item: { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
-    { kind: "item", item: { label: t("nav.apiLifecycle"), to: facultyManagerRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.dataQuality"), to: facultyManagerRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.audit"),   to: facultyManagerRoutes.audit,    icon: Icons.history } },
+    { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
+      { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
+      { label: t("nav.apiLifecycle"), to: facultyManagerRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) },
+      { label: t("nav.dataQuality"), to: facultyManagerRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
+      { label: t("nav.integrationCatalog"), to: facultyManagerRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
+      { label: t("nav.audit"), to: facultyManagerRoutes.audit, icon: Icons.history },
+    ] } },
   ];
 }
 
@@ -163,6 +172,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.syllabus"),  to: assistantRoutes.syllabus, icon: Icons.book },
           { label: t("nav.coursePreview"), to: assistantRoutes.coursePreview, icon: createElement(Eye, { size: 16 }) },
           { label: t("nav.courseDesign"), to: assistantRoutes.courseDesign, icon: createElement(Grid, { size: 16 }) },
+          { label: t("nav.contentLibrary"), to: "/content-library", icon: createElement(Grid, { size: 16 }) },
         ],
       },
     },
@@ -177,6 +187,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.resourceBooking"), to: assistantRoutes.resourceBookings, icon: createElement(Server, { size: 16 }) },
           { label: t("nav.officeHours"), to: assistantRoutes.officeHours, icon: Icons.officeHours },
           { label: t("nav.exams"),       to: assistantRoutes.exams, icon: Icons.calendarAlt },
+          { label: t("nav.academicCalendar"), to: "/academic-calendar", icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.teams"),       to: assistantRoutes.teams, icon: Icons.users },
           { label: t("nav.posts"),       to: assistantRoutes.announcements, icon: Icons.postClipboard, requiredFeature: "posts" },
         ],

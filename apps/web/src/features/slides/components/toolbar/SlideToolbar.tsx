@@ -203,7 +203,7 @@ export function SlideToolbar({
       {/* Fixed height (not min-h): the lock badge and save indicator appear and
           disappear with state, and a content-driven header nudged the whole
           editor down every time. */}
-      <div className="flex h-14 items-center gap-3 px-3 py-2">
+      <div className="slides-editor-topbar flex h-14 items-center gap-3 px-3 py-2">
         <button
           type="button"
           onClick={onBack}
@@ -212,10 +212,10 @@ export function SlideToolbar({
         >
           <Icon.ChevronLeft size={17} />
         </button>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+        <span className="slides-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
           <Icon.Presentation size={16} />
         </span>
-        <div className="min-w-0">
+        <div className="slides-editor-title min-w-0">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="truncate text-sm font-semibold text-txt-1">{deckTitle}</span>
             {viewOnly ? (
@@ -265,19 +265,20 @@ export function SlideToolbar({
             <div className="mt-0.5 text-2xs text-txt-4">{t("lock.statusHint")}</div>
           ) : null}
         </div>
-        {presence}
-        <span className="mx-1 h-7 w-px bg-border/60" />
-        <ToolButton onClick={onUndo} title={`${t("toolbar.undo")} (Ctrl+Z)`} disabled={!editable || !canUndo}>
-          <Icon.RotateCcw size={15} />
-        </ToolButton>
-        <ToolButton onClick={onRedo} title={`${t("toolbar.redo")} (Ctrl+Y)`} disabled={!editable || !canRedo}>
-          <Icon.RotateCcw size={15} className="-scale-x-100" />
-        </ToolButton>
-        <ToolButton onClick={onSave} title={`${t("toolbar.save")} (Ctrl+S)`} disabled={!editable}>
-          <Icon.Save size={15} />
-        </ToolButton>
+        <div className="slides-editor-presence">{presence}</div>
+        <div className="slides-editor-history flex shrink-0 items-center gap-1 border-l border-border/60 pl-2">
+          <ToolButton onClick={onUndo} title={`${t("toolbar.undo")} (Ctrl+Z)`} disabled={!editable || !canUndo}>
+            <Icon.RotateCcw size={15} />
+          </ToolButton>
+          <ToolButton onClick={onRedo} title={`${t("toolbar.redo")} (Ctrl+Y)`} disabled={!editable || !canRedo}>
+            <Icon.RotateCcw size={15} className="-scale-x-100" />
+          </ToolButton>
+          <ToolButton onClick={onSave} title={`${t("toolbar.save")} (Ctrl+S)`} disabled={!editable}>
+            <Icon.Save size={15} />
+          </ToolButton>
+        </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="slides-editor-actions ml-auto flex items-center gap-2">
           <button
             type="button"
             onClick={onPresentFromCurrent}

@@ -390,7 +390,7 @@ export function PresentationMode({
           <div className="slides-player-overview-grid">
             {slides.map((item, itemIndex) => (
               <button
-                key={item.id}
+                key={`${item.id}-${itemIndex}`}
                 type="button"
                 onClick={() => {
                   go(itemIndex);

@@ -12,7 +12,7 @@ import {
   legacyAssistantBaseRoute,
   legacyAssistantRouteRedirects,
 } from "./routeCatalog";
-import { RoleAwarePage, RoleNeutralLayoutRoute } from "./RoleNeutralRoutes";
+import { ContentLibraryLayoutRoute, RoleAwarePage, RoleNeutralLayoutRoute } from "./RoleNeutralRoutes";
 import { BootLoadingScreen } from "../BootLoadingScreen";
 import type { UserRole } from "../../types/UserRole";
 import {
@@ -35,6 +35,9 @@ import {
   AdminStorageStatisticsPage,
   AdminStorageAuditPage,
   AdminStorageProviderPage,
+  IntegrationCatalogPage,
+  AcademicCalendarPage,
+  ContentLibraryPage,
   AdminStudentsPage,
   AnalyticsPage,
   CourseHealthPage,
@@ -185,6 +188,7 @@ export function AppRoutes() {
         <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="calendar" element={<StudentCalendarPage />} />
         <Route path="agenda" element={<StudentAgendaPage />} />
+        <Route path="academic-calendar" element={<AcademicCalendarPage />} />
         <Route path="mail" element={<MailPage />} />
       </Route>
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />
@@ -234,7 +238,11 @@ export function AppRoutes() {
           super_admin: <DataQualityPage />,
           faculty_manager: <DataQualityPage />,
         }} />} />
-
+        <Route path="integrations/catalog" element={<RoleAwarePage views={{
+          super_admin: <IntegrationCatalogPage />,
+          faculty_manager: <IntegrationCatalogPage />,
+        }} />} />
+        <Route path="academic-calendar" element={<RoleAwarePage views={{ assistant: <AcademicCalendarPage />, faculty_manager: <AcademicCalendarPage />, super_admin: <AcademicCalendarPage /> }} />} />
         <Route path="institutions" element={<RoleAwarePage views={{ super_admin: <AdminInstitutionsPage /> }} />} />
         <Route path="managers" element={<RoleAwarePage views={{ super_admin: <AdminFacultyManagersPage /> }} />} />
         <Route path="licenses" element={<RoleAwarePage views={{ super_admin: <AdminLicensesPage /> }} />} />
@@ -254,6 +262,10 @@ export function AppRoutes() {
         <Route path="resources" element={<RoleAwarePage views={{ faculty_manager: <FMResourcesPage /> }} />} />
         <Route path="resource-booking" element={<RoleAwarePage views={{ faculty_manager: <ResourceBookingPage /> }} />} />
         <Route path="license" element={<RoleAwarePage views={{ faculty_manager: <FMLicensePage /> }} />} />
+      </Route>
+
+      <Route element={<ContentLibraryLayoutRoute />}>
+        <Route path="content-library" element={<ContentLibraryPage />} />
       </Route>
 
       <Route element={<ProtectedLayoutRoute requiredRole="assistant" />}>
@@ -311,6 +323,7 @@ export function AppRoutes() {
         <Route path="api-keys" element={<LegacyRouteRedirect to={adminRoutes.apiKeys} />} />
         <Route path="api-lifecycle" element={<LegacyRouteRedirect to={adminRoutes.apiLifecycle} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={adminRoutes.dataQuality} />} />
+        <Route path="integrations/catalog" element={<LegacyRouteRedirect to={adminRoutes.integrationCatalog} />} />
         <Route path="plans" element={<LegacyRouteRedirect to={adminRoutes.plans} />} />
         <Route path="billing" element={<LegacyRouteRedirect to={adminRoutes.billing} />} />
         <Route path="billing/usage" element={<LegacyRouteRedirect to={adminRoutes.billingUsage} />} />
@@ -339,6 +352,7 @@ export function AppRoutes() {
         <Route path="api-keys" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiKeys} />} />
         <Route path="api-lifecycle" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiLifecycle} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={facultyManagerRoutes.dataQuality} />} />
+        <Route path="integrations/catalog" element={<LegacyRouteRedirect to={facultyManagerRoutes.integrationCatalog} />} />
       </Route>
 
       <Route path="/403" element={<ForbiddenPage />} />

@@ -7,6 +7,36 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.140826-w] - 2026-08-14
+
+### Added
+
+- Faculty work calendar with configurable categories, semester and exam-period
+  views, reusable yearly templates, CSV transfer, print-ready PDF export and
+  role-appropriate controls.
+- Exam-paper assembly with question search, fixed variants, answer packages and
+  coverage checks across outcomes, topics and difficulty.
+- Faculty content taxonomy and cross-product collections for documents,
+  presentations, forms, activities and assessments, plus a clearer integration
+  status catalog.
+
+### Changed
+
+- Tapiz Docs and Tapiz Decks keep the current document and subject on smaller
+  screens, provide responsive editing, and use local export services in local
+  development.
+- Upgrade, empty-state, service-status and calendar surfaces now follow the LMS
+  design system and use clearer, user-facing Serbian terminology.
+
+### Fixed
+
+- Imported Tapiz Docs files now show embedded images with an explicit loading
+  state and visually separated pages.
+- Slides can be copied between decks, duplication uses the application shortcut,
+  and browser resize no longer returns Docs or Decks to their start screens.
+- Subject selection persists after refresh, content collections update after
+  creation, and exam-period views no longer include unrelated empty dates.
+
 ## [2.110826.2-w] - 2026-08-11
 
 ### Added

@@ -84,3 +84,127 @@ export interface ExamSeatAssignmentDto {
   indexNumber: number;
   seatNumber: number;
 }
+
+export const examPaperStatuses = ["draft", "finalized"] as const;
+export type ExamPaperStatus = (typeof examPaperStatuses)[number];
+
+export const examPaperDifficulties = ["unspecified", "easy", "medium", "hard"] as const;
+export type ExamPaperDifficulty = (typeof examPaperDifficulties)[number];
+
+export interface ExamPaperOptionSnapshot {
+  id: number;
+  text: string;
+  isCorrect: boolean;
+  position: number;
+}
+
+export interface ExamPaperQuestionSnapshot {
+  id: number;
+  sourceQuestionId: number;
+  position: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+  explanation: string | null;
+  options: ExamPaperOptionSnapshot[];
+  outcome: string | null;
+  topic: string | null;
+  difficulty: ExamPaperDifficulty;
+}
+
+export interface ExamPaperVariantDto {
+  id: number;
+  variantNumber: number;
+  seed: string;
+  questionIds: number[];
+  optionOrders: Record<string, number[]>;
+}
+
+export interface ExamPaperExportDescriptor {
+  format: "json";
+  status: "pending" | "ready";
+  contentHash: string;
+  generatedAt: Date | null;
+}
+
+export interface ExamPaperExportMetadata {
+  answerKey: ExamPaperExportDescriptor;
+  printPackage: ExamPaperExportDescriptor;
+}
+
+export interface AssessmentBlueprintBucketDto {
+  key: string;
+  questionCount: number;
+  points: number;
+  percentage: number;
+}
+
+export interface AssessmentBlueprintMatrixCellDto {
+  outcome: string | null;
+  topic: string | null;
+  difficulty: ExamPaperDifficulty;
+  questionCount: number;
+  points: number;
+}
+
+export interface AssessmentBlueprintDto {
+  packageId: number;
+  subjectId: number;
+  totalQuestions: number;
+  totalPoints: number;
+  outcomes: AssessmentBlueprintBucketDto[];
+  topics: AssessmentBlueprintBucketDto[];
+  difficulties: AssessmentBlueprintBucketDto[];
+  matrix: AssessmentBlueprintMatrixCellDto[];
+}
+
+export interface ExamPaperPackageSummaryDto {
+  id: number;
+  subjectId: number;
+  examTermId: number | null;
+  title: string;
+  status: ExamPaperStatus;
+  version: number;
+  variantCount: number;
+  questionCount: number;
+  totalPoints: number;
+  createdBy: number;
+  createdAt: Date;
+  finalizedAt: Date | null;
+}
+
+export interface ExamPaperPackageDto extends ExamPaperPackageSummaryDto {
+  seed: string;
+  snapshotHash: string;
+  questions: ExamPaperQuestionSnapshot[];
+  variants: ExamPaperVariantDto[];
+  exportMetadata: ExamPaperExportMetadata;
+  blueprint: AssessmentBlueprintDto;
+}
+
+export interface CreateExamPaperPackageDto {
+  title: string;
+  examTermId?: number | null;
+  bankId: number;
+  variantCount: number;
+  seed?: string;
+  questions: Array<{
+    questionId: number;
+    outcome?: string | null;
+    topic?: string | null;
+    difficulty?: ExamPaperDifficulty;
+  }>;
+}
+
+export interface ExamPaperSnapshotInput {
+  subjectId: number;
+  examTermId: number | null;
+  title: string;
+  bankId: number;
+  seed: string;
+  variantCount: number;
+  snapshotHash: string;
+  questions: ExamPaperQuestionSnapshot[];
+  variants: Array<Omit<ExamPaperVariantDto, "id">>;
+  exportMetadata: ExamPaperExportMetadata;
+}

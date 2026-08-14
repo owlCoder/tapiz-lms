@@ -4,10 +4,15 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**assessmentBlueprintGet**](#assessmentblueprintget) | **GET** /exams/papers/{id}/blueprint | |
 |[**examAssignSlot**](#examassignslot) | **PATCH** /exams/terms/{id}/registrations/{registrationId} | |
 |[**examEligibilityList**](#exameligibilitylist) | **GET** /exams/terms/{id}/eligibility | |
 |[**examEligibilitySet**](#exameligibilityset) | **PUT** /exams/terms/{id}/eligibility | |
 |[**examMyTerms**](#exammyterms) | **GET** /exams/my | |
+|[**examPaperPackageCreate**](#exampaperpackagecreate) | **POST** /exams/subjects/{subjectId}/papers | |
+|[**examPaperPackageFinalize**](#exampaperpackagefinalize) | **POST** /exams/papers/{id}/finalize | |
+|[**examPaperPackageGet**](#exampaperpackageget) | **GET** /exams/papers/{id} | |
+|[**examPaperPackageList**](#exampaperpackagelist) | **GET** /exams/subjects/{subjectId}/papers | |
 |[**examRegister**](#examregister) | **POST** /exams/terms/{id}/register | |
 |[**examRegistrationList**](#examregistrationlist) | **GET** /exams/terms/{id}/registrations | |
 |[**examSeatingGenerate**](#examseatinggenerate) | **POST** /exams/terms/{id}/seating | |
@@ -17,6 +22,61 @@ All URIs are relative to */api*
 |[**examTermList**](#examtermlist) | **GET** /exams/subjects/{subjectId}/terms | |
 |[**examTermUpdate**](#examtermupdate) | **PATCH** /exams/terms/{id} | |
 |[**examUnregister**](#examunregister) | **DELETE** /exams/terms/{id}/register | |
+
+# **assessmentBlueprintGet**
+> ExamPaperPackageCreate201ResponseBlueprint assessmentBlueprintGet()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.assessmentBlueprintGet(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ExamPaperPackageCreate201ResponseBlueprint**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examAssignSlot**
 > ExamRegistrationList200ResponseInner examAssignSlot(examAssignSlotRequest)
@@ -234,6 +294,229 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examPaperPackageCreate**
+> ExamPaperPackageCreate201Response examPaperPackageCreate(examPaperPackageCreateRequest)
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration,
+    ExamPaperPackageCreateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let subjectId: number; // (default to undefined)
+let examPaperPackageCreateRequest: ExamPaperPackageCreateRequest; //
+
+const { status, data } = await apiInstance.examPaperPackageCreate(
+    subjectId,
+    examPaperPackageCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **examPaperPackageCreateRequest** | **ExamPaperPackageCreateRequest**|  | |
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ExamPaperPackageCreate201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examPaperPackageFinalize**
+> ExamPaperPackageCreate201Response examPaperPackageFinalize()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examPaperPackageFinalize(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ExamPaperPackageCreate201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examPaperPackageGet**
+> ExamPaperPackageCreate201Response examPaperPackageGet()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examPaperPackageGet(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ExamPaperPackageCreate201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examPaperPackageList**
+> Array<ExamPaperPackageList200ResponseInner> examPaperPackageList()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examPaperPackageList(
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ExamPaperPackageList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |

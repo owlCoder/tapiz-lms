@@ -52,6 +52,19 @@
   }
 }
 
+@media (max-width: 767px) {
+  .tapiz-doc-scroll-shell {
+    padding: 0.5rem 0.625rem 4rem;
+  }
+
+  .tapiz-doc-sheet {
+    border-radius: 0.25rem;
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.08),
+      0 0.75rem 2rem rgba(15, 23, 42, 0.2);
+  }
+}
+
 .tapiz-doc-sheet-header,
 .tapiz-doc-sheet-footer {
   position: relative;
@@ -152,9 +165,56 @@
 }
 
 .tapiz-doc-flow {
+  position: relative;
   min-height: var(--doc-body-h);
   padding: 14mm var(--doc-margin-x) 12mm;
   color: #111827;
+}
+
+/* The editor keeps one ProseMirror flow for reliable editing, while these guides make the PDF
+   pagination visible without inserting fake nodes into the document JSON. */
+.tapiz-doc-page-guides {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tapiz-doc-page-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  transform: translateY(-50%);
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #dbe2ea;
+  background: linear-gradient(
+    180deg,
+    #f8fafc,
+    #e7edf3 50%,
+    #f8fafc
+  );
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08), 0 -2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.tapiz-doc-page-guide span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tapiz-doc-page-guides + .ProseMirror {
+  position: relative;
+  z-index: 2;
 }
 
 .tapiz-doc-flow .ProseMirror {
@@ -379,8 +439,26 @@ html.a11y-reduce-motion .tapiz-doc-context-menu {
 /* An unresolved src (signed URL still loading, or expired) must not show a broken-image glyph. */
 .tapiz-doc-image[src=""] {
   min-height: 6rem;
-  background: color-mix(in srgb, var(--color-ink-300) 40%, transparent);
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--color-ink-300) 35%, transparent) 25%,
+    color-mix(in srgb, var(--color-primary-300) 12%, transparent) 50%,
+    color-mix(in srgb, var(--color-ink-300) 35%, transparent) 75%
+  );
+  background-size: 220% 100%;
   border: 1px dashed var(--color-border);
+  animation: tapiz-doc-image-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes tapiz-doc-image-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapiz-doc-image[src=""] {
+    animation: none;
+  }
 }
 
 .ProseMirror .tapiz-doc-image.ProseMirror-selectednode {

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Tapiz REST API
- * Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).
+ * Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts).
  *
  * The version of the OpenAPI document: 0.0.0
  * 
@@ -32,6 +32,14 @@ import type { ExamEligibilitySetRequest } from '../model';
 // @ts-ignore
 import type { ExamMyTerms200ResponseInner } from '../model';
 // @ts-ignore
+import type { ExamPaperPackageCreate201Response } from '../model';
+// @ts-ignore
+import type { ExamPaperPackageCreate201ResponseBlueprint } from '../model';
+// @ts-ignore
+import type { ExamPaperPackageCreateRequest } from '../model';
+// @ts-ignore
+import type { ExamPaperPackageList200ResponseInner } from '../model';
+// @ts-ignore
 import type { ExamRegisterRequest } from '../model';
 // @ts-ignore
 import type { ExamRegistrationList200ResponseInner } from '../model';
@@ -50,6 +58,43 @@ import type { NewsDelete200Response } from '../model';
  */
 export const ExamsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        assessmentBlueprintGet: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('assessmentBlueprintGet', 'id', id)
+            const localVarPath = `/exams/papers/{id}/blueprint`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {number} id 
@@ -182,6 +227,159 @@ export const ExamsApiAxiosParamCreator = function (configuration?: Configuration
          */
         examMyTerms: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/exams/my`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {ExamPaperPackageCreateRequest} examPaperPackageCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageCreate: async (subjectId: number, examPaperPackageCreateRequest: ExamPaperPackageCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('examPaperPackageCreate', 'subjectId', subjectId)
+            // verify required parameter 'examPaperPackageCreateRequest' is not null or undefined
+            assertParamExists('examPaperPackageCreate', 'examPaperPackageCreateRequest', examPaperPackageCreateRequest)
+            const localVarPath = `/exams/subjects/{subjectId}/papers`
+                .replace('{subjectId}', encodeURIComponent(String(subjectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(examPaperPackageCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageFinalize: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('examPaperPackageFinalize', 'id', id)
+            const localVarPath = `/exams/papers/{id}/finalize`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageGet: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('examPaperPackageGet', 'id', id)
+            const localVarPath = `/exams/papers/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageList: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('examPaperPackageList', 'subjectId', subjectId)
+            const localVarPath = `/exams/subjects/{subjectId}/papers`
+                .replace('{subjectId}', encodeURIComponent(String(subjectId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -568,6 +766,18 @@ export const ExamsApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async assessmentBlueprintGet(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExamPaperPackageCreate201ResponseBlueprint>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.assessmentBlueprintGet(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.assessmentBlueprintGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} registrationId 
          * @param {ExamAssignSlotRequest} examAssignSlotRequest 
          * @param {*} [options] Override http request option.
@@ -613,6 +823,55 @@ export const ExamsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.examMyTerms(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ExamsApi.examMyTerms']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {ExamPaperPackageCreateRequest} examPaperPackageCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examPaperPackageCreate(subjectId: number, examPaperPackageCreateRequest: ExamPaperPackageCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExamPaperPackageCreate201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examPaperPackageCreate(subjectId, examPaperPackageCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examPaperPackageCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examPaperPackageFinalize(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExamPaperPackageCreate201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examPaperPackageFinalize(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examPaperPackageFinalize']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examPaperPackageGet(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExamPaperPackageCreate201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examPaperPackageGet(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examPaperPackageGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examPaperPackageList(subjectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExamPaperPackageList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examPaperPackageList(subjectId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examPaperPackageList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -738,6 +997,15 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        assessmentBlueprintGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201ResponseBlueprint> {
+            return localVarFp.assessmentBlueprintGet(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} registrationId 
          * @param {ExamAssignSlotRequest} examAssignSlotRequest 
          * @param {*} [options] Override http request option.
@@ -772,6 +1040,43 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
          */
         examMyTerms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamMyTerms200ResponseInner>> {
             return localVarFp.examMyTerms(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {ExamPaperPackageCreateRequest} examPaperPackageCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageCreate(subjectId: number, examPaperPackageCreateRequest: ExamPaperPackageCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response> {
+            return localVarFp.examPaperPackageCreate(subjectId, examPaperPackageCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageFinalize(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response> {
+            return localVarFp.examPaperPackageFinalize(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response> {
+            return localVarFp.examPaperPackageGet(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examPaperPackageList(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamPaperPackageList200ResponseInner>> {
+            return localVarFp.examPaperPackageList(subjectId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -867,6 +1172,14 @@ export interface ExamsApiInterface {
     /**
      * 
      * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    assessmentBlueprintGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201ResponseBlueprint>;
+
+    /**
+     * 
+     * @param {number} id 
      * @param {number} registrationId 
      * @param {ExamAssignSlotRequest} examAssignSlotRequest 
      * @param {*} [options] Override http request option.
@@ -897,6 +1210,39 @@ export interface ExamsApiInterface {
      * @throws {RequiredError}
      */
     examMyTerms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamMyTerms200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {ExamPaperPackageCreateRequest} examPaperPackageCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examPaperPackageCreate(subjectId: number, examPaperPackageCreateRequest: ExamPaperPackageCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examPaperPackageFinalize(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examPaperPackageGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ExamPaperPackageCreate201Response>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examPaperPackageList(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamPaperPackageList200ResponseInner>>;
 
     /**
      * 
@@ -982,6 +1328,16 @@ export class ExamsApi extends BaseAPI implements ExamsApiInterface {
     /**
      * 
      * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public assessmentBlueprintGet(id: number, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).assessmentBlueprintGet(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
      * @param {number} registrationId 
      * @param {ExamAssignSlotRequest} examAssignSlotRequest 
      * @param {*} [options] Override http request option.
@@ -1019,6 +1375,47 @@ export class ExamsApi extends BaseAPI implements ExamsApiInterface {
      */
     public examMyTerms(options?: RawAxiosRequestConfig) {
         return ExamsApiFp(this.configuration).examMyTerms(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {ExamPaperPackageCreateRequest} examPaperPackageCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examPaperPackageCreate(subjectId: number, examPaperPackageCreateRequest: ExamPaperPackageCreateRequest, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examPaperPackageCreate(subjectId, examPaperPackageCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examPaperPackageFinalize(id: number, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examPaperPackageFinalize(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examPaperPackageGet(id: number, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examPaperPackageGet(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examPaperPackageList(subjectId: number, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examPaperPackageList(subjectId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

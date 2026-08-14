@@ -1,4 +1,9 @@
 {
+  "v2_140826_work_calendar": "Planifiez les semestres, les jours de cours, les congés et les périodes d’examens, puis réutilisez ou exportez le calendrier de travail",
+  "v2_140826_exam_assembly": "Composez des variantes d’examen depuis une banque de questions consultable et vérifiez la couverture avant validation",
+  "v2_140826_content_library": "Regroupez documents, présentations, formulaires et activités dans des collections et catégories partagées par la faculté",
+  "v2_140826_docs_decks": "Docs et Decks conservent désormais votre travail sur les petits écrans, améliorent l’import et fluidifient l’édition entre présentations",
+  "v2_140826_reliability": "Le choix du cours, les nouvelles collections, l’export PDF et les périodes d’examens fonctionnent désormais de façon cohérente",
   "v2_110826_2_course_design_workspace": "Carte visuelle de la structure du cours avec prérequis et alertes pour les contenus déconnectés ou inaccessibles",
   "v2_110826_2_draft_simulation": "Préparez les changements de disponibilité et de charge dans un brouillon, vérifiez leur impact exact, puis publiez-les en toute sécurité",
   "v2_110826_2_workload_planner": "La planification hebdomadaire signale les échéances groupées et les semaines surchargées avant qu'elles n'affectent les étudiants",

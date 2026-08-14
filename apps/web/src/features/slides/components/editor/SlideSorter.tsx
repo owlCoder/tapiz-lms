@@ -163,10 +163,9 @@ export function SlideSorter({
 
   return (
     <div
-      className="flex h-full shrink-0 flex-col border-r border-border/60 bg-ink-200/45"
-      style={{ width: 220, minWidth: 220, maxWidth: 220 }}
+      className="slides-filmstrip flex h-full shrink-0 flex-col border-r border-border/60 bg-ink-200/45"
     >
-      <div className="flex items-center justify-between px-4 py-2.5">
+      <div className="slides-filmstrip-header flex items-center justify-between px-4 py-2.5">
         <span className="text-2xs font-semibold uppercase tracking-[0.12em] text-txt-4">
           {t("sorter.count", { count: slides.length })}
         </span>
@@ -185,11 +184,11 @@ export function SlideSorter({
 
       <div
         ref={scrollerRef}
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pb-3"
+        className="slides-filmstrip-scroll min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pb-3"
       >
         {slides.map((slide, index) => (
           <div
-            key={slide.id}
+            key={`${slide.id}-${index}`}
             data-slide-index={index}
             className={`slides-filmstrip-item group relative transition-opacity ${
               exitingSlideId === slide.id ? "slides-filmstrip-item-exit" : ""

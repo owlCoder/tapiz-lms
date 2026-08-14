@@ -3,7 +3,7 @@
   "info": {
     "title": "Tapiz REST API",
     "version": "0.0.0",
-    "description": "Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts)."
+    "description": "Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts)."
   },
   "servers": [
     {
@@ -10899,9 +10899,13 @@
                 "chair_created",
                 "chair_archived",
                 "faculty_created",
+                "faculty_updated",
                 "faculty_deleted",
                 "university_created",
+                "university_updated",
                 "university_deleted",
+                "department_updated",
+                "chair_updated",
                 "manager_created",
                 "manager_deleted",
                 "invoice_created",
@@ -11033,9 +11037,13 @@
                               "chair_created",
                               "chair_archived",
                               "faculty_created",
+                              "faculty_updated",
                               "faculty_deleted",
                               "university_created",
+                              "university_updated",
                               "university_deleted",
+                              "department_updated",
+                              "chair_updated",
                               "manager_created",
                               "manager_deleted",
                               "invoice_created",

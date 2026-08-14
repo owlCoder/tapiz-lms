@@ -3,10 +3,11 @@
 Applied by hand against production. There is no migration-state table, so this
 file is the record of what is and is not in prod.
 
-Last verified against `pg-odp-ad-sistem` (prod) on **2026-08-11**. The pending
-schema-alignment batch was applied with bounded locks and transactional rollback,
-after a full JSON backup and duplicate preflight. Production gained 15 empty
-tables; all 8,476 rows in pre-existing application tables were preserved.
+Last verified against `pg-odp-ad-sistem` (prod) on **2026-08-14**. The catalog
+check ran in an explicitly read-only transaction. The four 2026-08-13/14 feature
+migrations below have not been applied to production; their 12 target tables and
+the `btree_gist` extension are currently absent there. Existing prerequisite
+tables (`assistants`, `exam_terms`, `faculties`, and `subjects`) are present.
 
 | File | Prod status | Dev status |
 | --- | --- | --- |
@@ -35,6 +36,28 @@ tables; all 8,476 rows in pre-existing application tables were preserved.
 | `2026-08-08_post_template_subject_scope.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-08_refresh_token_sessions.sql` | applied 2026-08-08 | applied 2026-08-08 |
 | `2026-08-11_course_design_workspace.sql` | applied 2026-08-11 (verified; additive, 0 initial rows) | applied 2026-08-11 (verified) |
+| `2026-08-13_exam_paper_assembly.sql` | pending | applied 2026-08-13 (verified) |
+| `2026-08-13_academic_release_calendars.sql` | pending | applied 2026-08-13 (verified); core calendar and release scheduling tables |
+| `2026-08-14_academic_calendar_categories.sql` | pending; run after `2026-08-13_academic_release_calendars.sql` | equivalent schema applied to dev 2026-08-13 (verified); migration renamed to guarantee ordering |
+| `2026-08-13_content_library.sql` | pending | applied 2026-08-13 (verified) |
+
+## Prepared production batch 2026-08-14 (not applied)
+
+Run these files manually in this exact order after taking the normal production
+backup and preflight snapshot:
+
+1. `2026-08-13_exam_paper_assembly.sql`
+2. `2026-08-13_academic_release_calendars.sql`
+3. `2026-08-14_academic_calendar_categories.sql`
+4. `2026-08-13_content_library.sql`
+
+The academic-calendar base migration installs `btree_gist`, which is required by
+its overlap exclusion constraints and is not currently installed in production.
+Every file is transactional and additive. The calendar files now use bounded
+lock/statement timeouts and explicit prerequisite checks; the category follow-up
+was moved to 2026-08-14 so filename ordering cannot place it before its base
+table. This README records preparation only and must not be changed to “applied”
+until post-deploy catalog and row-count verification succeeds.
 
 ## Applied production 2026-08-11: schema-alignment batch
 

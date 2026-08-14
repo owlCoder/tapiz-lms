@@ -132,7 +132,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     toggle: toggleEditorFullscreen,
   } = useTapizFullscreen(shellRef);
 
-  const { urlFor, uploadImage, ensureResolved, validate } = useInlineImages({
+  const { urlFor, uploadImage, ensureResolved, isResolving: imagesLoading, validate } = useInlineImages({
     upload: (file) => documentService.uploadImage(documentId, file).then((r) => r.data),
     resolveUrl: (fileId) => documentService.getImageUrl(documentId, fileId).then((r) => r.data.url),
   });
@@ -432,7 +432,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
         {/* Fixed height (not min-h), mirroring the Decks toolbar: the presence bar, word count and
             save indicator all appear and disappear with state, and a content-driven header nudged
             the whole document down every time one of them showed up. */}
-        <div className="flex h-14 items-center gap-3 px-3 py-2 text-txt-1">
+        <div className="tapiz-doc-editor-topbar flex h-14 items-center gap-3 px-3 py-2 text-txt-1">
           <button
             type="button"
             onClick={onBackClick}
@@ -443,12 +443,12 @@ export function DocumentEditor({ documentId, onBack }: Props) {
             <ChevronLeft size={17} />
           </button>
           <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300"
+            className="tapiz-doc-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300"
             title={t("help.appName")}
           >
             <DocsLogoMark size={16} />
           </span>
-          <div className="min-w-0">
+          <div className="tapiz-doc-editor-title min-w-0">
             {titleEditing ? (
               <input
                 ref={titleInputRef}
@@ -478,30 +478,31 @@ export function DocumentEditor({ documentId, onBack }: Props) {
               <SaveStatusIndicator status={status} leaseState={leaseState} reason={readOnlyNotice} />
             </div>
           </div>
-          <span className="mx-1 h-7 w-px bg-border/60" />
-          <ToolButton
-            onClick={() => editorInstance?.chain().focus().undo().run()}
-            title={`${t("editor.undo")} (Ctrl+Z)`}
-            disabled={!editorInstance?.can().undo()}
-          >
-            <UndoGlyph />
-          </ToolButton>
-          <ToolButton
-            onClick={() => editorInstance?.chain().focus().redo().run()}
-            title={`${t("editor.redo")} (Ctrl+Y)`}
-            disabled={!editorInstance?.can().redo()}
-          >
-            <RedoGlyph />
-          </ToolButton>
-          <ToolButton
-            onClick={onManualSave}
-            title={`${t("actions.saveNow")} (Ctrl+S)`}
-            disabled={!editorEditable}
-          >
-            <Save size={15} />
-          </ToolButton>
+          <div className="tapiz-doc-editor-history flex shrink-0 items-center gap-1 border-l border-border/60 pl-2">
+            <ToolButton
+              onClick={() => editorInstance?.chain().focus().undo().run()}
+              title={`${t("editor.undo")} (Ctrl+Z)`}
+              disabled={!editorInstance?.can().undo()}
+            >
+              <UndoGlyph />
+            </ToolButton>
+            <ToolButton
+              onClick={() => editorInstance?.chain().focus().redo().run()}
+              title={`${t("editor.redo")} (Ctrl+Y)`}
+              disabled={!editorInstance?.can().redo()}
+            >
+              <RedoGlyph />
+            </ToolButton>
+            <ToolButton
+              onClick={onManualSave}
+              title={`${t("actions.saveNow")} (Ctrl+S)`}
+              disabled={!editorEditable}
+            >
+              <Save size={15} />
+            </ToolButton>
+          </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1">
+          <div className="tapiz-doc-editor-actions ml-auto flex shrink-0 items-center gap-1">
             {editorInstance && wordCount > 0 && (
               <span className="mr-1 hidden rounded-md bg-ink-200/70 px-2 py-1 text-xs text-txt-3 lg:inline-flex">
                 {wordCount} {t("review.words").toLowerCase()}
@@ -601,6 +602,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
           onChange={onContentChange}
           onReady={onEditorReady}
           resolveImageUrl={urlFor}
+          imagesLoading={imagesLoading}
         />
         {/* Hidden picker driven by the ribbon's image button. */}
         <input

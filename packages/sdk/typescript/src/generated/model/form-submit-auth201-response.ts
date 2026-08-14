@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Tapiz REST API
- * Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).
+ * Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts).
  *
  * The version of the OpenAPI document: 0.0.0
  * 

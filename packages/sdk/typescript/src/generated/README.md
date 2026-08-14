@@ -51,6 +51,21 @@ All URIs are relative to */api*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AcademicCalendarApi* | [**academicBlackoutCreate**](docs/AcademicCalendarApi.md#academicblackoutcreate) | **POST** /academic-calendar/blackouts |
+*AcademicCalendarApi* | [**academicBlackoutDelete**](docs/AcademicCalendarApi.md#academicblackoutdelete) | **DELETE** /academic-calendar/blackouts/{id} |
+*AcademicCalendarApi* | [**academicBlackoutPatch**](docs/AcademicCalendarApi.md#academicblackoutpatch) | **PATCH** /academic-calendar/blackouts/{id} |
+*AcademicCalendarApi* | [**academicCalendarCategories**](docs/AcademicCalendarApi.md#academiccalendarcategories) | **GET** /academic-calendar/categories |
+*AcademicCalendarApi* | [**academicCalendarCategoryCreate**](docs/AcademicCalendarApi.md#academiccalendarcategorycreate) | **POST** /academic-calendar/categories |
+*AcademicCalendarApi* | [**academicCalendarCategoryDelete**](docs/AcademicCalendarApi.md#academiccalendarcategorydelete) | **DELETE** /academic-calendar/categories/{key} |
+*AcademicCalendarApi* | [**academicCalendarCategoryPatch**](docs/AcademicCalendarApi.md#academiccalendarcategorypatch) | **PATCH** /academic-calendar/categories/{key} |
+*AcademicCalendarApi* | [**academicCalendarCopy**](docs/AcademicCalendarApi.md#academiccalendarcopy) | **POST** /academic-calendar/copy-template |
+*AcademicCalendarApi* | [**academicCalendarCsvExport**](docs/AcademicCalendarApi.md#academiccalendarcsvexport) | **GET** /academic-calendar/export.csv |
+*AcademicCalendarApi* | [**academicCalendarCsvImport**](docs/AcademicCalendarApi.md#academiccalendarcsvimport) | **POST** /academic-calendar/import.csv |
+*AcademicCalendarApi* | [**academicCalendarList**](docs/AcademicCalendarApi.md#academiccalendarlist) | **GET** /academic-calendar |
+*AcademicCalendarApi* | [**academicCalendarPdfExport**](docs/AcademicCalendarApi.md#academiccalendarpdfexport) | **GET** /academic-calendar/export.pdf |
+*AcademicCalendarApi* | [**academicPeriodCreate**](docs/AcademicCalendarApi.md#academicperiodcreate) | **POST** /academic-calendar/periods |
+*AcademicCalendarApi* | [**academicPeriodDelete**](docs/AcademicCalendarApi.md#academicperioddelete) | **DELETE** /academic-calendar/periods/{id} |
+*AcademicCalendarApi* | [**academicPeriodPatch**](docs/AcademicCalendarApi.md#academicperiodpatch) | **PATCH** /academic-calendar/periods/{id} |
 *ActivityLogApi* | [**activityLogFaculty**](docs/ActivityLogApi.md#activitylogfaculty) | **GET** /activity-log/faculty |
 *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my |
 *AdminApi* | [**adminInstitutionCreateChair**](docs/AdminApi.md#admininstitutioncreatechair) | **POST** /institutions/admin/chairs |
@@ -180,6 +195,19 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast |
 *BillingApi* | [**billingUsageOverview**](docs/BillingApi.md#billingusageoverview) | **GET** /admin/billing/usage-overview |
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void |
+*ContentLibraryApi* | [**contentLibraryCollectionArchive**](docs/ContentLibraryApi.md#contentlibrarycollectionarchive) | **POST** /content-library/collections/{id}/archive |
+*ContentLibraryApi* | [**contentLibraryCollectionCreate**](docs/ContentLibraryApi.md#contentlibrarycollectioncreate) | **POST** /content-library/collections |
+*ContentLibraryApi* | [**contentLibraryCollectionGet**](docs/ContentLibraryApi.md#contentlibrarycollectionget) | **GET** /content-library/collections/{id} |
+*ContentLibraryApi* | [**contentLibraryCollectionList**](docs/ContentLibraryApi.md#contentlibrarycollectionlist) | **GET** /content-library/collections |
+*ContentLibraryApi* | [**contentLibraryCollectionPatch**](docs/ContentLibraryApi.md#contentlibrarycollectionpatch) | **PATCH** /content-library/collections/{id} |
+*ContentLibraryApi* | [**contentLibraryCollectionPublish**](docs/ContentLibraryApi.md#contentlibrarycollectionpublish) | **POST** /content-library/collections/{id}/publish |
+*ContentLibraryApi* | [**contentLibraryCollectionReferencesReplace**](docs/ContentLibraryApi.md#contentlibrarycollectionreferencesreplace) | **PUT** /content-library/collections/{id}/references |
+*ContentLibraryApi* | [**contentLibraryReferenceList**](docs/ContentLibraryApi.md#contentlibraryreferencelist) | **GET** /content-library/references |
+*ContentLibraryApi* | [**contentLibraryReferenceTaxonomyReplace**](docs/ContentLibraryApi.md#contentlibraryreferencetaxonomyreplace) | **PUT** /content-library/references/{contentType}/{contentId}/taxonomies |
+*ContentLibraryApi* | [**contentLibraryTaxonomyArchive**](docs/ContentLibraryApi.md#contentlibrarytaxonomyarchive) | **POST** /content-library/taxonomy/{id}/archive |
+*ContentLibraryApi* | [**contentLibraryTaxonomyCreate**](docs/ContentLibraryApi.md#contentlibrarytaxonomycreate) | **POST** /content-library/taxonomy |
+*ContentLibraryApi* | [**contentLibraryTaxonomyList**](docs/ContentLibraryApi.md#contentlibrarytaxonomylist) | **GET** /content-library/taxonomy |
+*ContentLibraryApi* | [**contentLibraryTaxonomyRename**](docs/ContentLibraryApi.md#contentlibrarytaxonomyrename) | **PATCH** /content-library/taxonomy/{id} |
 *CourseDesignApi* | [**courseDesignDiscardDraft**](docs/CourseDesignApi.md#coursedesigndiscarddraft) | **DELETE** /course-design/subjects/{subjectId}/draft |
 *CourseDesignApi* | [**courseDesignGet**](docs/CourseDesignApi.md#coursedesignget) | **GET** /course-design/subjects/{subjectId} |
 *CourseDesignApi* | [**courseDesignPublish**](docs/CourseDesignApi.md#coursedesignpublish) | **POST** /course-design/subjects/{subjectId}/publish |
@@ -258,10 +286,15 @@ Class | Method | HTTP request | Description
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} |
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts |
 *DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts |
+*ExamsApi* | [**assessmentBlueprintGet**](docs/ExamsApi.md#assessmentblueprintget) | **GET** /exams/papers/{id}/blueprint |
 *ExamsApi* | [**examAssignSlot**](docs/ExamsApi.md#examassignslot) | **PATCH** /exams/terms/{id}/registrations/{registrationId} |
 *ExamsApi* | [**examEligibilityList**](docs/ExamsApi.md#exameligibilitylist) | **GET** /exams/terms/{id}/eligibility |
 *ExamsApi* | [**examEligibilitySet**](docs/ExamsApi.md#exameligibilityset) | **PUT** /exams/terms/{id}/eligibility |
 *ExamsApi* | [**examMyTerms**](docs/ExamsApi.md#exammyterms) | **GET** /exams/my |
+*ExamsApi* | [**examPaperPackageCreate**](docs/ExamsApi.md#exampaperpackagecreate) | **POST** /exams/subjects/{subjectId}/papers |
+*ExamsApi* | [**examPaperPackageFinalize**](docs/ExamsApi.md#exampaperpackagefinalize) | **POST** /exams/papers/{id}/finalize |
+*ExamsApi* | [**examPaperPackageGet**](docs/ExamsApi.md#exampaperpackageget) | **GET** /exams/papers/{id} |
+*ExamsApi* | [**examPaperPackageList**](docs/ExamsApi.md#exampaperpackagelist) | **GET** /exams/subjects/{subjectId}/papers |
 *ExamsApi* | [**examRegister**](docs/ExamsApi.md#examregister) | **POST** /exams/terms/{id}/register |
 *ExamsApi* | [**examRegistrationList**](docs/ExamsApi.md#examregistrationlist) | **GET** /exams/terms/{id}/registrations |
 *ExamsApi* | [**examSeatingGenerate**](docs/ExamsApi.md#examseatinggenerate) | **POST** /exams/terms/{id}/seating |
@@ -366,6 +399,7 @@ Class | Method | HTTP request | Description
 *IntegrationApi* | [**integrationGrades**](docs/IntegrationApi.md#integrationgrades) | **GET** /integrations/v1/grades |
 *IntegrationApi* | [**integrationGradesExport**](docs/IntegrationApi.md#integrationgradesexport) | **GET** /integrations/v1/grades/export |
 *IntegrationApi* | [**integrationStudents**](docs/IntegrationApi.md#integrationstudents) | **GET** /integrations/v1/students |
+*IntegrationCatalogApi* | [**integrationCatalogList**](docs/IntegrationCatalogApi.md#integrationcataloglist) | **GET** /integration-catalog |
 *KnowledgeApi* | [**knowledgeBankAttemptsExport**](docs/KnowledgeApi.md#knowledgebankattemptsexport) | **GET** /knowledge/banks/{bankId}/attempts-export |
 *KnowledgeApi* | [**knowledgeBankCreate**](docs/KnowledgeApi.md#knowledgebankcreate) | **POST** /knowledge/banks/subject/{subjectId} |
 *KnowledgeApi* | [**knowledgeBankDelete**](docs/KnowledgeApi.md#knowledgebankdelete) | **DELETE** /knowledge/banks/{bankId} |
@@ -503,6 +537,9 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postUpdate**](docs/PostsApi.md#postupdate) | **PATCH** /posts/{id} |
 *PostsApi* | [**postUploadAttachment**](docs/PostsApi.md#postuploadattachment) | **POST** /posts/{id}/attachments |
 *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** /posts/{id}/poll/vote |
+*ReleaseCalendarApi* | [**releaseCalendarList**](docs/ReleaseCalendarApi.md#releasecalendarlist) | **GET** /release-calendar |
+*ReleaseCalendarApi* | [**releaseCalendarSchedule**](docs/ReleaseCalendarApi.md#releasecalendarschedule) | **POST** /release-calendar |
+*ReleaseCalendarApi* | [**releaseCalendarUnschedule**](docs/ReleaseCalendarApi.md#releasecalendarunschedule) | **DELETE** /release-calendar/{id} |
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly |
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly |
 *ResourceBookingApi* | [**resourceBookingAddRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingaddroomequipment) | **POST** /resource-booking/rooms/{roomId}/equipment |
@@ -686,6 +723,20 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
+ - [AcademicBlackoutCreateRequest](docs/AcademicBlackoutCreateRequest.md)
+ - [AcademicBlackoutPatchRequest](docs/AcademicBlackoutPatchRequest.md)
+ - [AcademicCalendarCategoryCreateRequest](docs/AcademicCalendarCategoryCreateRequest.md)
+ - [AcademicCalendarCategoryPatchRequest](docs/AcademicCalendarCategoryPatchRequest.md)
+ - [AcademicCalendarCopyRequest](docs/AcademicCalendarCopyRequest.md)
+ - [AcademicCalendarCsvImportRequest](docs/AcademicCalendarCsvImportRequest.md)
+ - [AcademicCalendarList200Response](docs/AcademicCalendarList200Response.md)
+ - [AcademicCalendarList200ResponseBlackoutsInner](docs/AcademicCalendarList200ResponseBlackoutsInner.md)
+ - [AcademicCalendarList200ResponseCategoriesInner](docs/AcademicCalendarList200ResponseCategoriesInner.md)
+ - [AcademicCalendarList200ResponsePeriodsInner](docs/AcademicCalendarList200ResponsePeriodsInner.md)
+ - [AcademicCalendarList200ResponseScope](docs/AcademicCalendarList200ResponseScope.md)
+ - [AcademicPeriodCreateRequest](docs/AcademicPeriodCreateRequest.md)
+ - [AcademicPeriodCreateRequestScope](docs/AcademicPeriodCreateRequestScope.md)
+ - [AcademicPeriodPatchRequest](docs/AcademicPeriodPatchRequest.md)
  - [ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
  - [ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
  - [AdminInstitutionCreateChairRequest](docs/AdminInstitutionCreateChairRequest.md)
@@ -819,6 +870,16 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
  - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
+ - [ContentLibraryCollectionCreateRequest](docs/ContentLibraryCollectionCreateRequest.md)
+ - [ContentLibraryCollectionCreateRequestReferencesInner](docs/ContentLibraryCollectionCreateRequestReferencesInner.md)
+ - [ContentLibraryCollectionList200ResponseInner](docs/ContentLibraryCollectionList200ResponseInner.md)
+ - [ContentLibraryCollectionPatchRequest](docs/ContentLibraryCollectionPatchRequest.md)
+ - [ContentLibraryCollectionReferencesReplaceRequest](docs/ContentLibraryCollectionReferencesReplaceRequest.md)
+ - [ContentLibraryReferenceList200ResponseInner](docs/ContentLibraryReferenceList200ResponseInner.md)
+ - [ContentLibraryReferenceTaxonomyReplaceRequest](docs/ContentLibraryReferenceTaxonomyReplaceRequest.md)
+ - [ContentLibraryTaxonomyCreateRequest](docs/ContentLibraryTaxonomyCreateRequest.md)
+ - [ContentLibraryTaxonomyList200ResponseInner](docs/ContentLibraryTaxonomyList200ResponseInner.md)
+ - [ContentLibraryTaxonomyRenameRequest](docs/ContentLibraryTaxonomyRenameRequest.md)
  - [CourseDesignGet200Response](docs/CourseDesignGet200Response.md)
  - [CourseDesignGet200ResponseChangesInner](docs/CourseDesignGet200ResponseChangesInner.md)
  - [CourseDesignGet200ResponseDiagnosticsInner](docs/CourseDesignGet200ResponseDiagnosticsInner.md)
@@ -930,6 +991,18 @@ Class | Method | HTTP request | Description
  - [ExamEligibilitySetRequest](docs/ExamEligibilitySetRequest.md)
  - [ExamEligibilitySetRequestConditionsInner](docs/ExamEligibilitySetRequestConditionsInner.md)
  - [ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
+ - [ExamPaperPackageCreate201Response](docs/ExamPaperPackageCreate201Response.md)
+ - [ExamPaperPackageCreate201ResponseBlueprint](docs/ExamPaperPackageCreate201ResponseBlueprint.md)
+ - [ExamPaperPackageCreate201ResponseBlueprintMatrixInner](docs/ExamPaperPackageCreate201ResponseBlueprintMatrixInner.md)
+ - [ExamPaperPackageCreate201ResponseBlueprintOutcomesInner](docs/ExamPaperPackageCreate201ResponseBlueprintOutcomesInner.md)
+ - [ExamPaperPackageCreate201ResponseExportMetadata](docs/ExamPaperPackageCreate201ResponseExportMetadata.md)
+ - [ExamPaperPackageCreate201ResponseExportMetadataAnswerKey](docs/ExamPaperPackageCreate201ResponseExportMetadataAnswerKey.md)
+ - [ExamPaperPackageCreate201ResponseQuestionsInner](docs/ExamPaperPackageCreate201ResponseQuestionsInner.md)
+ - [ExamPaperPackageCreate201ResponseQuestionsInnerOptionsInner](docs/ExamPaperPackageCreate201ResponseQuestionsInnerOptionsInner.md)
+ - [ExamPaperPackageCreate201ResponseVariantsInner](docs/ExamPaperPackageCreate201ResponseVariantsInner.md)
+ - [ExamPaperPackageCreateRequest](docs/ExamPaperPackageCreateRequest.md)
+ - [ExamPaperPackageCreateRequestQuestionsInner](docs/ExamPaperPackageCreateRequestQuestionsInner.md)
+ - [ExamPaperPackageList200ResponseInner](docs/ExamPaperPackageList200ResponseInner.md)
  - [ExamRegisterRequest](docs/ExamRegisterRequest.md)
  - [ExamRegistrationList200ResponseInner](docs/ExamRegistrationList200ResponseInner.md)
  - [ExamSeatingList200ResponseInner](docs/ExamSeatingList200ResponseInner.md)
@@ -1000,6 +1073,8 @@ Class | Method | HTTP request | Description
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [IntegrationCatalogList200Response](docs/IntegrationCatalogList200Response.md)
+ - [IntegrationCatalogList200ResponseProvidersInner](docs/IntegrationCatalogList200ResponseProvidersInner.md)
  - [IntegrationChangelog200ResponseInner](docs/IntegrationChangelog200ResponseInner.md)
  - [IntegrationChangelog200ResponseInnerChangesInner](docs/IntegrationChangelog200ResponseInnerChangesInner.md)
  - [IntegrationGrades200ResponseInner](docs/IntegrationGrades200ResponseInner.md)
@@ -1167,6 +1242,8 @@ Class | Method | HTTP request | Description
  - [PublishedFlashcardSetCreateRequest](docs/PublishedFlashcardSetCreateRequest.md)
  - [PublishedFlashcardSetList200ResponseInner](docs/PublishedFlashcardSetList200ResponseInner.md)
  - [PublishedFlashcardSetPublishRequest](docs/PublishedFlashcardSetPublishRequest.md)
+ - [ReleaseCalendarList200ResponseInner](docs/ReleaseCalendarList200ResponseInner.md)
+ - [ReleaseCalendarScheduleRequest](docs/ReleaseCalendarScheduleRequest.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)
  - [ReportWeekly200Response](docs/ReportWeekly200Response.md)
  - [ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)

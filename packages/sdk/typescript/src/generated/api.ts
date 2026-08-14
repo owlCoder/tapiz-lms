@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Tapiz REST API
- * Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).
+ * Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts).
  *
  * The version of the OpenAPI document: 0.0.0
  * 
@@ -14,6 +14,7 @@
 
 
 
+export * from './api/academic-calendar-api';
 export * from './api/activity-log-api';
 export * from './api/admin-api';
 export * from './api/admin-user-api';
@@ -26,6 +27,7 @@ export * from './api/attendance-api';
 export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/billing-api';
+export * from './api/content-library-api';
 export * from './api/course-design-api';
 export * from './api/course-health-api';
 export * from './api/course-preview-api';
@@ -40,6 +42,7 @@ export * from './api/flashcards-api';
 export * from './api/forms-api';
 export * from './api/institutions-api';
 export * from './api/integration-api';
+export * from './api/integration-catalog-api';
 export * from './api/knowledge-api';
 export * from './api/license-api';
 export * from './api/license-admin-api';
@@ -52,6 +55,7 @@ export * from './api/office-hours-api';
 export * from './api/plan-api';
 export * from './api/plan-admin-api';
 export * from './api/posts-api';
+export * from './api/release-calendar-api';
 export * from './api/reports-api';
 export * from './api/resource-booking-api';
 export * from './api/scoresheet-api';

@@ -9,6 +9,9 @@ import {
   examTermIdParamSchema,
   setEligibilityConditionsSchema,
   updateExamTermSchema,
+  createExamPaperPackageSchema,
+  examPaperIdParamSchema,
+  examPaperSubjectIdParamSchema,
 } from "../../schemas/exam/examSchemas";
 import {
   eligibilityConditionListSchema,
@@ -19,6 +22,9 @@ import {
   examTermListSchema,
   examTermSchema,
   studentExamTermListSchema,
+  assessmentBlueprintSchema,
+  examPaperPackageListSchema,
+  examPaperPackageSchema,
 } from "./examResponses";
 
 export const examTermListContract = defineContract({
@@ -208,6 +214,76 @@ export const examSeatingListContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
+export const examPaperPackageListContract = defineContract({
+  operationId: "examPaperPackageList",
+  tags: ["exams"],
+  method: "get",
+  path: "/subjects/:subjectId/papers",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examPaperSubjectIdParamSchema },
+  responses: withErrors({
+    200: { json: examPaperPackageListSchema },
+  }, [400, 401, 403, 500]),
+});
+
+export const examPaperPackageCreateContract = defineContract({
+  operationId: "examPaperPackageCreate",
+  tags: ["exams"],
+  method: "post",
+  path: "/subjects/:subjectId/papers",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createExamPaperPackageSchema, contentType: "application/json", params: examPaperSubjectIdParamSchema },
+  responses: withErrors({
+    201: { json: examPaperPackageSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
+export const examPaperPackageGetContract = defineContract({
+  operationId: "examPaperPackageGet",
+  tags: ["exams"],
+  method: "get",
+  path: "/papers/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examPaperIdParamSchema },
+  responses: withErrors({
+    200: { json: examPaperPackageSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
+export const examPaperPackageFinalizeContract = defineContract({
+  operationId: "examPaperPackageFinalize",
+  tags: ["exams"],
+  method: "post",
+  path: "/papers/:id/finalize",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examPaperIdParamSchema },
+  responses: withErrors({
+    200: { json: examPaperPackageSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
+export const assessmentBlueprintGetContract = defineContract({
+  operationId: "assessmentBlueprintGet",
+  tags: ["exams"],
+  method: "get",
+  path: "/papers/:id/blueprint",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examPaperIdParamSchema },
+  responses: withErrors({
+    200: { json: assessmentBlueprintSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
 export const examContractManifest = defineContractRouter({
   prefix: "/exams",
   routes: [
@@ -224,5 +300,10 @@ export const examContractManifest = defineContractRouter({
     examEligibilitySetContract,
     examSeatingGenerateContract,
     examSeatingListContract,
+    examPaperPackageListContract,
+    examPaperPackageCreateContract,
+    examPaperPackageGetContract,
+    examPaperPackageFinalizeContract,
+    assessmentBlueprintGetContract,
   ],
 });

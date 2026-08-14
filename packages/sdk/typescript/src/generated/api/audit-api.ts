@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Tapiz REST API
- * Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).
+ * Auto-generated OpenAPI from contract manifests (apps/api/src/presentation/contracts).
  *
  * The version of the OpenAPI document: 0.0.0
  * 
@@ -332,9 +332,13 @@ export const AuditGetAllActionEnum = {
     chair_created: 'chair_created',
     chair_archived: 'chair_archived',
     faculty_created: 'faculty_created',
+    faculty_updated: 'faculty_updated',
     faculty_deleted: 'faculty_deleted',
     university_created: 'university_created',
+    university_updated: 'university_updated',
     university_deleted: 'university_deleted',
+    department_updated: 'department_updated',
+    chair_updated: 'chair_updated',
     manager_created: 'manager_created',
     manager_deleted: 'manager_deleted',
     invoice_created: 'invoice_created',
@@ -398,9 +402,13 @@ export const AuditGetForFacultyActionEnum = {
     chair_created: 'chair_created',
     chair_archived: 'chair_archived',
     faculty_created: 'faculty_created',
+    faculty_updated: 'faculty_updated',
     faculty_deleted: 'faculty_deleted',
     university_created: 'university_created',
+    university_updated: 'university_updated',
     university_deleted: 'university_deleted',
+    department_updated: 'department_updated',
+    chair_updated: 'chair_updated',
     manager_created: 'manager_created',
     manager_deleted: 'manager_deleted',
     invoice_created: 'invoice_created',

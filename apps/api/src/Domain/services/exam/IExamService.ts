@@ -3,7 +3,11 @@ import type {
   CreateExamTermDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  AssessmentBlueprintDto,
+  CreateExamPaperPackageDto,
   ExamSeatAssignmentDto,
+  ExamPaperPackageDto,
+  ExamPaperPackageSummaryDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
   StudentExamTermDto,
@@ -33,4 +37,13 @@ export interface IExamService {
   /** Fails with EXAM_TERM_FULL if registeredCount exceeds maxSeats — never silently truncates. */
   generateSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
   getSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
+  listPaperPackages(assistantId: number, subjectId: number): Promise<Result<ExamPaperPackageSummaryDto[]>>;
+  getPaperPackage(assistantId: number, packageId: number): Promise<Result<ExamPaperPackageDto>>;
+  createPaperPackage(
+    assistantId: number,
+    subjectId: number,
+    dto: CreateExamPaperPackageDto,
+  ): Promise<Result<ExamPaperPackageDto>>;
+  finalizePaperPackage(assistantId: number, packageId: number): Promise<Result<ExamPaperPackageDto>>;
+  getAssessmentBlueprint(assistantId: number, packageId: number): Promise<Result<AssessmentBlueprintDto>>;
 }

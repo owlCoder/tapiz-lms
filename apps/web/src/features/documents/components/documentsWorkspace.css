@@ -19,3 +19,28 @@
 .documents-workspace {
   height: clamp(44rem, calc(100svh - 8.5rem), 110rem);
 }
+
+@media (max-width: 1023px) {
+  .documents-page:has(.documents-editor-pane) > :first-child {
+    display: none;
+  }
+
+  .documents-page {
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+  }
+
+  .documents-workspace {
+    height: max(44rem, calc(100svh - 1rem));
+    border-radius: 1rem;
+  }
+
+  .documents-browser-pane {
+    width: 100%;
+    border-right: 0;
+  }
+
+  .documents-empty-pane {
+    display: none;
+  }
+}

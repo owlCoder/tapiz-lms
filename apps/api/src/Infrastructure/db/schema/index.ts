@@ -38,3 +38,6 @@ export * from "./timetable.schema";
 export * from "./sisSync.schema";
 export * from "./webhook.schema";
 export * from "./courseDesign.schema";
+export * from "./academicCalendar.schema";
+export * from "./releaseCalendar.schema";
+export * from "./contentLibrary.schema";

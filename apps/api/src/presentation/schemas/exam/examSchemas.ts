@@ -47,3 +47,33 @@ export const eligibilityConditionSchema = z.object({
 export const setEligibilityConditionsSchema = z.object({
   conditions: z.array(eligibilityConditionSchema).max(20),
 });
+
+export const examPaperDifficultySchema = z.enum(["unspecified", "easy", "medium", "hard"]);
+
+const examPaperQuestionSelectionSchema = z.object({
+  questionId: id,
+  outcome: z.string().trim().max(200).nullable().optional(),
+  topic: z.string().trim().max(200).nullable().optional(),
+  difficulty: examPaperDifficultySchema.optional(),
+});
+
+export const examPaperSubjectIdParamSchema = z.object({ subjectId: id });
+export const examPaperIdParamSchema = z.object({ id });
+
+export const createExamPaperPackageSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  examTermId: id.nullable().optional(),
+  bankId: id,
+  variantCount: z.int().min(1).max(20),
+  seed: z.string().trim().min(1).max(128).optional(),
+  questions: z.array(examPaperQuestionSelectionSchema).min(1).max(500).superRefine((questions, context) => {
+    const seen = new Set<number>();
+    for (const question of questions) {
+      if (seen.has(question.questionId)) {
+        context.addIssue({ code: "custom", message: "Question ids must be unique" });
+        return;
+      }
+      seen.add(question.questionId);
+    }
+  }),
+});

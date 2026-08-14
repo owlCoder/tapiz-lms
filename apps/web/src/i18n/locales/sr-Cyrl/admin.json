@@ -18,7 +18,7 @@
       "city": "Град",
       "plan": "План",
       "license": "Лиценца",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "empty": "Нема универзитета",
     "confirm": {
@@ -106,7 +106,7 @@
       "email": "Е-пошта",
       "institution": "Институција",
       "status": "Статус",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "empty": "Нема асистената",
     "info": "Преглед свих асистената са могућношћу претраге, измене институције и активације налога. План се наслеђује од факултета.",
@@ -135,7 +135,7 @@
       "short": "Кратко",
       "plan": "План",
       "license": "Лиценца",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "universityLabel": "Универзитет",
     "empty": "Нема факултета",
@@ -205,7 +205,7 @@
       "index": "Индекс",
       "status": "Статус",
       "institution": "Институција",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "empty": "Нема студената",
     "info": "Преглед свих регистрованих студената са могућношћу претраге, измене података и промене статуса налога.",
@@ -229,7 +229,7 @@
       "email": "Е-пошта",
       "institution": "Институција",
       "status": "Статус",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "empty": "Нема менаџера",
     "toggleOpen": "Нови менаџер",
@@ -315,7 +315,7 @@
       "total": "Укупно",
       "issued": "Издато",
       "due": "Рок",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "statuses": {
       "draft": "Нацрт",
@@ -402,7 +402,7 @@
       "recipient": "Прималац",
       "binding": "Везивање",
       "expires": "Истек",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "form": {
       "plan": "План",
@@ -476,7 +476,7 @@
         "name": "Име и презиме",
         "email": "Е-пошта",
         "status": "Статус",
-        "actions": "Акције"
+        "actions": "Радње"
       },
       "subtitle": "Наставно особље · {{count}} асистената",
       "info": "Преглед и управљање асистентима - креирање налога, измена података и контрола приступа.",
@@ -505,7 +505,7 @@
         "email": "Е-пошта",
         "major": "Смер / индекс",
         "status": "Статус",
-        "actions": "Акције"
+        "actions": "Радње"
       },
       "pending": {
         "tab": "На чекању",
@@ -637,7 +637,7 @@
       "columns": {
         "name": "Назив",
         "short": "Кратко име",
-        "actions": "Акције"
+        "actions": "Радње"
       },
       "toggleOpenDept": "Нови департман",
       "toggleCloseDept": "Затвори",
@@ -714,7 +714,7 @@
         "fullName": "Пуни назив",
         "english": "Енглески",
         "status": "Статус",
-        "actions": "Акције"
+        "actions": "Радње"
       },
       "confirm": {
         "deactivateTitle": "Деактивирати \"{{name}}\"?",
@@ -830,7 +830,7 @@
       "features": "Функционалности",
       "maxSubjects": "Макс предмета",
       "maxStorage": "Макс простор",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "unlimited": "Неограничено",
     "editTitle": "Измени план",
@@ -867,8 +867,21 @@
       "all": "Све (неограничено)"
     }
   },
-  "apiLifecycle": { "title": "API lifecycle центар", "subtitle": "Верзије и промене за /integrations/v1.", "createTitle": "Нова верзија", "createSubtitle": "Објавите нову верзију уговора и додајте напомене за интеграторе.", "notesPlaceholder": "Напомене за миграцију", "timeline": "Временска линија", "subscriptions": "Обавештења по API кључу", "inApp": "Обавештења у апликацији", "noNotes": "Без напомена.", "breaking": "прекидајућа промена", "empty": "Нема верзија.", "error": "Грешка при учитавању.", "noScope": "Опсег није доступан.", "unchangedBehavior": "Постојећи pull endpoint-и остају непромењени.", "form": { "slug": "Назив уговора", "version": "Верзија", "status": "Статус верзије", "releaseAt": "Датум објаве", "notes": "Напомене" }, "status": { "current": "Актуелна", "deprecated": "Застарела", "sunset": "Угашена" }, "actions": { "newVersion": "Нова верзија", "publish": "Објави" } },
-  "dataQuality": { "title": "Центар за квалитет података", "subtitle": "Дијагностика са експлицитним статусом изузетака.", "exceptions": "Изузеци", "empty": "Нема изузетака.", "resolutionPrompt": "Додајте кратко објашњење за ову промену.", "resolutionLabel": "Напомена", "resolutionPlaceholder": "Шта је проверено или урађено?", "resolveTitle": "Реши изузетак", "ignoreTitle": "Игнориши изузетак", "myFaculty": "Мој факултет", "lastRun": "Последње скенирање: {{status}} · {{count}} изузетака", "universityPlaceholder": "Универзитет", "facultyPlaceholder": "Факултет", "universityLabel": "Универзитет", "facultyLabel": "Факултет", "chooseUniversity": "Изаберите универзитет", "chooseUniversityFirst": "Прво изаберите универзитет", "loadingUniversities": "Учитавање универзитета…", "loadingFaculties": "Учитавање факултета…", "noFaculties": "Нема факултета за ову установу", "allFaculties": "Цела установа", "columns": { "check": "Провера", "entity": "Ентитет", "severity": "Озбиљност", "status": "Статус", "lastSeen": "Последњи пут", "actions": "Акције" }, "actions": { "run": "Покрени скенирање", "acknowledge": "Потврди", "resolve": "Реши", "reopen": "Поново отвори", "cancel": "Откажи", "confirm": "Потврди" } },
+  "apiLifecycle": { "title": "Верзије повезивања", "subtitle": "Преглед објављених верзија начина повезивања са Tapiz-ом.", "createTitle": "Нова верзија", "createSubtitle": "Објавите нову верзију уговора и додајте напомене за интеграторе.", "notesPlaceholder": "Напомене за миграцију", "timeline": "Временска линија", "subscriptions": "Обавештења по API кључу", "inApp": "Обавештења у апликацији", "noNotes": "Без напомена.", "breaking": "прекидајућа промена", "empty": "Нема верзија.", "error": "Грешка при учитавању.", "noScope": "Опсег није доступан.", "unchangedBehavior": "Постојећи начини преузимања података остају непромењени.", "form": { "slug": "Назив уговора", "version": "Верзија", "status": "Статус верзије", "releaseAt": "Датум објаве", "notes": "Напомене" }, "status": { "current": "Актуелна", "deprecated": "Застарела", "sunset": "Угашена" }, "actions": { "newVersion": "Нова верзија", "publish": "Објави" } },
+  "dataQuality": { "title": "Провера исправности података", "subtitle": "Пронађите непотпуне, неусаглашене или сумњиве податке и пратите њихово решавање.", "exceptions": "Пронађени проблеми", "empty": "Нема пронађених проблема.", "resolutionPrompt": "Додајте кратко објашњење за ову промену.", "resolutionLabel": "Напомена", "resolutionPlaceholder": "Шта је проверено или урађено?", "resolveTitle": "Означи проблем као решен", "ignoreTitle": "Занемари проблем", "myFaculty": "Мој факултет", "lastRun": "Последња провера: {{status}} · {{count}} проблема", "universityPlaceholder": "Универзитет", "facultyPlaceholder": "Факултет", "universityLabel": "Универзитет", "facultyLabel": "Факултет", "chooseUniversity": "Изаберите универзитет", "chooseUniversityFirst": "Прво изаберите универзитет", "loadingUniversities": "Учитавање универзитета…", "loadingFaculties": "Учитавање факултета…", "noFaculties": "Нема факултета за ову установу", "allFaculties": "Цела установа", "columns": { "check": "Провера", "entity": "Врста податка", "severity": "Озбиљност", "status": "Статус", "lastSeen": "Последњи пут", "actions": "Радње" }, "actions": { "run": "Покрени проверу", "acknowledge": "Потврди", "resolve": "Реши", "reopen": "Поново отвори", "cancel": "Откажи", "confirm": "Потврди" } },
+  "integrationCatalog": {
+    "title": "Повезане услуге", "subtitle": "Погледајте шта се повезује са Tapiz-ом, шта је уграђено и шта је спремно за рад.", "info": "Овде се приказују само безбедни подаци о стању. Приступни подаци, адресе, опсези и тајне се никада не приказују.", "error": "Стање повезаних услуга није могуће учитати.", "configurationLabel": "Подешавање", "connectionLabel": "Веза", "capabilitiesLabel": "Шта омогућава", "lastCheck": "Проверено {{value}}",
+    "kinds": { "external_provider": "Спољна услуга", "built_in_export": "Уграђено" },
+    "configurationStates": { "configured": "Подешено", "not_configured": "Потребно подешавање", "not_applicable": "Није потребно", "unknown": "Непознато" },
+    "connectionStates": { "connected": "Повезано", "degraded": "Ограничено", "disconnected": "Није повезано", "not_configured": "Није повезано", "not_applicable": "Веза није потребна", "unknown": "Непознато" },
+    "healthStates": { "operational": "Ради исправно", "degraded": "Ограничено", "unavailable": "Недоступно", "unknown": "Није проверено" },
+    "sections": { "externalEyebrow": "Спољне услуге", "externalTitle": "Спољне услуге повезане са Tapiz-ом", "externalDescription": "Ове услуге подешава администратор система. Овде можете проверити да ли су спремне за рад, без приказивања лозинки и других поверљивих података.", "builtInEyebrow": "Уграђени извози", "builtInTitle": "Функције које раде без спољне услуге", "builtInDescription": "Ове могућности раде унутар Tapiz-а и приказане су одвојено од спољних интеграција." },
+    "summary": { "externalProviders": "Спољне услуге", "externalProvidersHint": "Услуге које Tapiz проверава", "configured": "Подешено", "configuredHint": "Спољне услуге спремни за рад", "attention": "Захтева пажњу", "attentionHint": "Проблем са подешавањем или радом услуге" },
+    "emptyTitle": "Нема интеграција у овој групи", "emptyDescription": "Тренутно нема ничега за подешавање или праћење.",
+    "providers": { "email": { "name": "Слање е-поште", "description": "Шаље обавештења платформе и трансакционе поруке." }, "storage": { "name": "Складиште датотека", "description": "Чува датотеке које платформа прими или генерише." }, "pdf": { "name": "PDF извоз", "description": "Прави подржане PDF извозе из података Tapiz-а." }, "excel": { "name": "Извоз табела", "description": "Прави извозе табела за подржане извештаје." }, "calendar": { "name": "Извоз календара", "description": "Извози датуме из Tapiz-а као датотеку календара без спољног пружаоца." } },
+    "capabilities": { "email": { "delivery": "Слање е-поште платформе" }, "storage": { "files": "Читање и чување датотека платформе" }, "exports": { "pdf": "Генерисање PDF извоза", "spreadsheets": "Генерисање извоза табела", "calendar": "Извоз датума календара" } },
+    "errors": { "service_unreachable": "Услуга није доступна", "not_configured": "Услуга није подешена", "readiness_failed": "Провера није успела", "readiness_unavailable": "Провера није доступна", "smtp_unreachable": "Услуга е-поште није доступна", "provider_unreachable": "Услуга није доступна", "probe_failed": "Провера стања није успела", "db_fallback": "Користи се резервна база", "service_responding": "Услуга одговара", "local_ics_export": "Уграђени извоз", "responding": "Одговара", "connected": "Повезано", "smtp_reachable": "Услуга е-поште је доступна", "provider_reachable": "Услуга је доступна" }
+  },
   "apiKeys": {
     "title": "API кључеви",
     "subtitle": "Управљање приступним кључевима за машина-до-машина интеграције · {{count}} запис(а)",
@@ -888,7 +901,7 @@
       "requests": "Захтеви",
       "lastUsed": "Последње коришћен",
       "status": "Статус",
-      "actions": "Акције"
+      "actions": "Радње"
     },
     "form": {
       "name": "Назив",
@@ -925,6 +938,6 @@
   "centerMetrics": {
     "apiKeys": { "total": "Укупно кључева", "totalHint": "Видљиво у овом опсегу", "active": "Активни", "activeHint": "Спремни за интеграције", "revoked": "Опозвани", "revokedHint": "Више се не прихватају", "requests": "Захтеви", "requestsHint": "Забележено коришћење" },
     "apiLifecycle": { "versions": "Верзије", "versionsHint": "Објављени уговори", "current": "Актуелне", "currentHint": "Препоручено за нове клијенте", "deprecated": "Застареле", "deprecatedHint": "Препоручена миграција", "breaking": "Прекидајуће промене", "breakingHint": "Прегледајте напомене за миграцију", "deprecationDate": "Застаревање", "sunsetDate": "Гашење", "migrationGuide": "Водич за миграцију" },
-    "dataQuality": { "scopeRequired": "Изаберите опсег за почетак", "scope": "Активни опсег", "scopeHint": "Изузеци и скенирања су издвојени по установи или факултету.", "total": "Укупно изузетака", "totalHint": "Налази последњег скенирања", "critical": "Критични / високи", "criticalHint": "Прво захтева пажњу", "open": "Отворени", "openHint": "Чекају обраду", "resolved": "Решени / застарели", "resolvedHint": "Скенирање још није покренуто", "assignedTo": "Додељено", "error": "Није могуће учитати налазе квалитета података.", "runsError": "Није могуће учитати историју скенирања." }
+    "dataQuality": { "scopeRequired": "Изаберите опсег за почетак", "scope": "Активни опсег", "scopeHint": "Пронађени проблеми и скенирања су издвојени по установи или факултету.", "total": "Укупно проблема", "totalHint": "Резултати последње провере", "critical": "Критични / високи", "criticalHint": "Прво захтева пажњу", "open": "Отворени", "openHint": "Чекају обраду", "resolved": "Решени / застарели", "resolvedHint": "Провера још није покренута", "assignedTo": "Додељено", "error": "Није могуће учитати налазе квалитета података.", "runsError": "Није могуће учитати историју провера." }
   }
 }

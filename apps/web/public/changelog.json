@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.140826-w",
+    "date": "2026-08-14",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      { "key": "v2_140826_work_calendar", "type": "new" },
+      { "key": "v2_140826_exam_assembly", "type": "new" },
+      { "key": "v2_140826_content_library", "type": "new" },
+      { "key": "v2_140826_docs_decks", "type": "improved" },
+      { "key": "v2_140826_reliability", "type": "fixed" }
+    ]
+  },
+  {
     "version": "2.110826.2-w",
     "date": "2026-08-11",
     "tag": "release",

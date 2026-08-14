@@ -74,7 +74,7 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
      */
     <div className="documents-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg">
       {!wm.selectedId ? (
-        <div className="relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
+        <div className="documents-browser-pane relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
           {/* Thematic edge graphic, token-colored and pointer-transparent per the design guidelines. */}
           <Icon.FileText
             size={112}
@@ -86,7 +86,7 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
       ) : null}
 
       {wm.selectedId ? (
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="documents-editor-pane flex min-w-0 flex-1 flex-col">
           <DocumentEditor
             key={wm.selectedId}
             documentId={wm.selectedId}
@@ -95,14 +95,14 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
         </div>
       ) : (
         firstSubjectId != null ? (
-          <>
+          <div className="documents-empty-pane contents">
             <DocsEmptyState
               importing={importer.importing}
               onCreate={() => wm.createDocument(null, null)}
               onImport={importer.pick}
             />
             <input {...importer.inputProps} accept={TAPIZ_DOC_ACCEPT} />
-          </>
+          </div>
         ) : null
       )}
 

@@ -282,7 +282,7 @@
       },
       "security": {
         "title": "Bezbednost prva",
-        "description": "2FA i audit log na svakom proizvodu."
+        "description": "Dvofaktorska prijava i evidencija aktivnosti u svakom proizvodu."
       }
     }
   },
@@ -317,7 +317,7 @@
       },
       {
         "question": "Da li je ekosistem bezbedan?",
-        "answer": "Da. Autentikacija je zaštićena dvofaktorskom prijavom, šifrovanim sesijama i audit logovanjem, dosledno primenjenim na svakom proizvodu."
+          "answer": "Da. Prijava je zaštićena dodatnom potvrdom identiteta, šifrovanim sesijama i evidencijom aktivnosti u svakom proizvodu."
       }
     ]
   },
@@ -400,7 +400,7 @@
       },
       {
         "title": "6. Sigurnost i kontrola pristupa",
-        "text": "Tapiz primenjuje tehničke i organizacione mere zaštite, uključujući enkripciju u prenosu, kontrolu pristupa po ulozi, dvofaktorsku autentikaciju, audit log događaje, ograničavanje administratorskih privilegija, sigurnosne kopije i nadzor ključnih servisnih tokova, dosledno primenjene kroz ceo ekosistem.\n\nNijedan sistem nije potpuno imun na rizik. Zbog toga redovno unapređujemo bezbednosne kontrole, pratimo incidentne signale, ograničavamo pristup podacima i podstičemo jake lozinke, 2FA i jasne interne procedure za dodelu i ukidanje pristupa."
+      "text": "Tapiz primenjuje tehničke i organizacione mere zaštite, uključujući šifrovanje podataka u prenosu, kontrolu pristupa prema ulozi, dodatnu potvrdu identiteta, evidenciju bezbednosnih događaja, ograničavanje administratorskih ovlašćenja, sigurnosne kopije i nadzor ključnih delova sistema. Ove mere se dosledno primenjuju u celom Tapiz sistemu.\n\nNijedan sistem nije potpuno otporan na rizik. Zato redovno unapređujemo zaštitu, pratimo znake mogućih problema, ograničavamo pristup podacima i podstičemo upotrebu jakih lozinki, dodatne potvrde identiteta i jasnih pravila za dodelu i ukidanje pristupa."
       },
       {
         "title": "7. Čuvanje, arhiviranje i brisanje",

@@ -1,6 +1,6 @@
 {
   "name": "@tapizlabs/sdk",
-  "version": "0.1.26",
+  "version": "0.1.27",
   "type": "module",
   "private": false,
   "description": "Framework-agnostic TypeScript SDK for Tapiz APIs.",
@@ -146,6 +146,22 @@
     "./course-design": {
       "types": "./dist/resources/course-design/index.d.ts",
       "import": "./dist/resources/course-design/index.js"
+    },
+    "./integration-catalog": {
+      "types": "./dist/resources/integration-catalog/index.d.ts",
+      "import": "./dist/resources/integration-catalog/index.js"
+    },
+    "./academic-calendar": {
+      "types": "./dist/resources/academic-calendar/index.d.ts",
+      "import": "./dist/resources/academic-calendar/index.js"
+    },
+    "./content-library": {
+      "types": "./dist/resources/content-library/index.d.ts",
+      "import": "./dist/resources/content-library/index.js"
+    },
+    "./release-calendar": {
+      "types": "./dist/resources/release-calendar/index.d.ts",
+      "import": "./dist/resources/release-calendar/index.js"
     },
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",

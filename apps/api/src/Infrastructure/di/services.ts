@@ -75,6 +75,8 @@ import { buildInfraServices, type InfraServices } from "./services/buildInfraSer
 import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
+import { buildCalendarServices, type CalendarServices } from "./services/buildCalendarServices";
+import { buildContentLibraryServices, type ContentLibraryServices } from "./services/buildContentLibraryServices";
 import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
 import { ApiContractService } from "../../Application/services/apiContract/ApiContractService";
 import { DataQualityService } from "../../Application/services/dataQuality/DataQualityService";
@@ -99,7 +101,7 @@ import type { ICourseHealthService } from "../../Domain/services/courseHealth/IC
 import { buildCourseHealthServices } from "./services/buildCourseHealthServices";
 import { buildCourseDesignServices, type CourseDesignServices } from "./services/buildCourseDesignServices";
 
-export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices {
+export interface AppServices extends PlanningServices, CalendarServices, ContentLibraryServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -212,10 +214,12 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...infra,
     mailboxClient,
     ...buildPlanningServices(r),
+    ...buildCalendarServices(r),
+    ...buildContentLibraryServices(r),
     ...buildCoursePreviewServices(r),
     ...buildCourseHealthServices(r),
     ...buildCourseDesignServices(r),
-    ...buildApiKeyServices(r),
+    ...buildApiKeyServices(r, infra.integrationHealthService),
     ...buildResourceBookingServices(r, logger),
     ...buildTimetableServices(r, logger),
     agendaService: new AgendaService(r.agendaRepo),

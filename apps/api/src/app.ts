@@ -142,10 +142,14 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/sis-sync", routers.sisSync);
   app.route("/webhooks", routers.webhooks);
   app.route("/integrations/v1", routers.integrations);
+  app.route("/integration-catalog", routers.integrationCatalog);
   app.route("/agenda", routers.agenda);
   app.route("/course-preview", routers.coursePreview);
   app.route("/course-health", routers.courseHealth);
   app.route("/course-design", routers.courseDesign);
+  app.route("/academic-calendar", routers.academicCalendar);
+  app.route("/content-library", routers.contentLibrary);
+  app.route("/release-calendar", routers.releaseCalendar);
 
   app.get("/openapi.json", (c) => {
     const reqUrl = new URL(c.req.url);

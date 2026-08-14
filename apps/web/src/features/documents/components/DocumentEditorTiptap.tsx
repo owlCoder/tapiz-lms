@@ -70,6 +70,8 @@ interface Props {
   onReady?: (editor: Editor | null) => void;
   /** Resolves a storage file id to a signed URL for inline images. */
   resolveImageUrl?: ImageUrlResolver;
+  /** Non-blocking status while imported image URLs are being signed by the API. */
+  imagesLoading?: boolean;
 }
 
 /**
@@ -80,9 +82,12 @@ interface Props {
  * excluded. Every styling option here is whitelisted by the server sanitizer and rendered by the PDF
  * generator so the export stays WYSIWYG.
  */
-export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl }: Props) {
+export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl, imagesLoading = false }: Props) {
   const { t } = useTranslation("documents");
   const [zoom, setZoom] = useState(1);
+  const [fitZoom, setFitZoom] = useState(1);
+  const scrollShellRef = useRef<HTMLDivElement>(null);
+  const zoomChangedByUserRef = useRef(false);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -162,9 +167,48 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
     editor.view.dispatch(editor.view.state.tr.setMeta("addToHistory", false));
   }, [editor, resolveImageUrl]);
 
+  /*
+   * A4 is wider than a phone even before the editor chrome is counted. On narrow screens the
+   * initial zoom follows the available viewport so the whole page is readable immediately, while
+   * an explicit user zoom remains authoritative across later resizes.
+   */
+  useEffect(() => {
+    const shell = scrollShellRef.current;
+    if (!shell) return;
+    const pageWidthCssPixels = 210 * 96 / 25.4;
+    const measure = () => {
+      const availableWidth = Math.max(0, shell.clientWidth - 20);
+      const nextFit = shell.clientWidth <= 767
+        ? Math.min(1, Math.max(ZOOM_MIN, availableWidth / pageWidthCssPixels))
+        : 1;
+      setFitZoom(nextFit);
+      if (!zoomChangedByUserRef.current) setZoom(nextFit);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, []);
+
+  const onZoom = useCallback((nextZoom: number) => {
+    zoomChangedByUserRef.current = Math.abs(nextZoom - fitZoom) > 0.01;
+    setZoom(nextZoom);
+  }, [fitZoom]);
+
   return (
     <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">
+      {imagesLoading ? (
+        <div
+          className="tapiz-doc-image-loading pointer-events-none absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary-300/30 bg-ink-100/95 px-3 py-1.5 text-xs font-medium text-txt-2 shadow-lg backdrop-blur"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-300/30 border-t-primary-300" aria-hidden="true" />
+          <span>{t("loading")}</span>
+        </div>
+      ) : null}
       <div
+        ref={scrollShellRef}
         /* Tight top padding: the sheet sits directly under the ribbon, and the generous py-8 here
            was pure dead space that pushed the paper's bottom edge out of view. */
         className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 pb-6 pt-3"
@@ -184,16 +228,16 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           }}
         />
       </div>
-      <ZoomControl zoom={zoom} onZoom={setZoom} />
+      <ZoomControl zoom={zoom} resetZoom={fitZoom} onZoom={onZoom} />
     </div>
   );
 }
 
-const ZOOM_MIN = 0.5;
+const ZOOM_MIN = 0.4;
 const ZOOM_MAX = 2;
 const ZOOM_STEP = 0.1;
 
-function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => void }) {
+function ZoomControl({ zoom, resetZoom, onZoom }: { zoom: number; resetZoom: number; onZoom: (z: number) => void }) {
   const { t } = useTranslation("documents");
   const clamp = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
   return (
@@ -210,7 +254,7 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
       <button
         type="button"
         title={t("editor.zoomReset")}
-        onClick={() => onZoom(1)}
+        onClick={() => onZoom(resetZoom)}
         className="min-w-11 rounded-lg px-1 py-1 text-center text-xs font-medium tabular-nums text-txt-2 hover:bg-ink-200"
       >
         {Math.round(zoom * 100)}%
@@ -331,6 +375,22 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, formatPage 
             className="tapiz-doc-flow"
             onContextMenu={openContextMenu}
           >
+            {pageCount > 1 ? (
+              <div className="tapiz-doc-page-guides" aria-hidden="true">
+                {Array.from({ length: pageCount - 1 }, (_, index) => {
+                  const pageNumber = index + 2;
+                  return (
+                    <div
+                      key={pageNumber}
+                      className="tapiz-doc-page-guide"
+                      style={{ top: `calc(14mm + ${contentPx * (index + 1)}px)` }}
+                    >
+                      <span>{t("editor.pageOfShort", { n: pageNumber, total: pageCount })}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
             <EditorContent editor={editor} />
           </div>
 
