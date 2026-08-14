@@ -8,7 +8,7 @@ import path from "node:path";
 const SRC = path.resolve(process.cwd(), "src");
 
 // Decorative display type that is intentionally fluid (clamp/vw) rather than
-// scaled, plus the rules that define the scale itself.
+// scaled, plus the selectors that define the root accessibility scale itself.
 const ALLOWED = [
   /html\[data-a11y-font/,
   /clamp\(/,
@@ -52,13 +52,22 @@ const violations = [];
 for (const file of walk(SRC)) {
   if (ALLOWED_FILES.some((suffix) => file.endsWith(suffix))) continue;
   const lines = stripComments(fs.readFileSync(file, "utf8")).split("\n");
+  let inRootFontScaleBlock = false;
   lines.forEach((line, i) => {
-    if (ALLOWED.some((re) => re.test(line))) return;
-    for (const { re, what } of PATTERNS) {
-      for (const m of line.matchAll(re)) {
-        violations.push(`${path.relative(process.cwd(), file)}:${i + 1}  ${what}: ${m[0]}`);
+    const trimmed = line.trim();
+    if (/^html\[data-a11y-font=/.test(trimmed)) inRootFontScaleBlock = true;
+
+    const allowedRootScaleDeclaration =
+      inRootFontScaleBlock && /font-size:\s*[0-9.]+px/.test(line);
+    if (!allowedRootScaleDeclaration && !ALLOWED.some((re) => re.test(line))) {
+      for (const { re, what } of PATTERNS) {
+        for (const m of line.matchAll(re)) {
+          violations.push(`${path.relative(process.cwd(), file)}:${i + 1}  ${what}: ${m[0]}`);
+        }
       }
     }
+
+    if (inRootFontScaleBlock && trimmed === "}") inRootFontScaleBlock = false;
   });
 }
 
