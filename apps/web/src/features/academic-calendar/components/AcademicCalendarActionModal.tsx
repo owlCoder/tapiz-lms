@@ -11,6 +11,11 @@ import {
   X,
 } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import {
+  useAssistantSubjects,
+  useContentSourceCatalog,
+  type ContentSourceKind,
+} from "../../../shared/hooks/useContentSourceCatalog";
 import type {
   AcademicCalendarBlackout,
   AcademicCalendarCategory,
@@ -91,6 +96,9 @@ function dayEnd(value: string) {
 function localDate(value: string | undefined) {
   return value ? value.slice(0, 10) : "";
 }
+function sourceKind(contentType: ReleaseCalendarEntry["contentType"]): ContentSourceKind {
+  return contentType === "practical" ? "practical_activity" : contentType;
+}
 
 export function AcademicCalendarActionModal({
   action,
@@ -138,6 +146,18 @@ export function AcademicCalendarActionModal({
   const [contentId, setContentId] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [releaseAt, setReleaseAt] = useState("");
+  const releaseSubjects = useAssistantSubjects(action === "release");
+  const releaseSubjectId = Number(subjectId) || null;
+  const releaseCatalog = useContentSourceCatalog(
+    action === "release" ? releaseSubjectId : null,
+  );
+  const releaseOptions = useMemo(
+    () =>
+      (releaseCatalog.data ?? []).filter(
+        (source) => source.kind === sourceKind(contentType),
+      ),
+    [contentType, releaseCatalog.data],
+  );
 
   const isEditing = Boolean(editing);
   const canSubmit = useMemo(
@@ -348,15 +368,34 @@ export function AcademicCalendarActionModal({
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-xs font-medium text-txt-2">
+                {copy.subjectId}
+                <Select
+                  className="mt-1"
+                  value={subjectId}
+                  onChange={(event) => {
+                    setSubjectId(event.target.value);
+                    setContentId("");
+                  }}
+                >
+                  <option value="">—</option>
+                  {(releaseSubjects.data ?? []).map((subject) => (
+                    <option key={subject.id} value={subject.id}>
+                      {subject.code} · {subject.name}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <label className="block text-xs font-medium text-txt-2">
                 {copy.contentType}
                 <Select
                   className="mt-1"
                   value={contentType}
-                  onChange={(event) =>
+                  onChange={(event) => {
                     setContentType(
                       event.target.value as ReleaseCalendarEntry["contentType"],
-                    )
-                  }
+                    );
+                    setContentId("");
+                  }}
                 >
                   {Object.entries(copy.contentTypes).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -365,38 +404,39 @@ export function AcademicCalendarActionModal({
                   ))}
                 </Select>
               </label>
-              <label className="block text-xs font-medium text-txt-2">
-                {copy.releaseAt}
-                <Input
-                  className="mt-1"
-                  type="datetime-local"
-                  value={releaseAt}
-                  onChange={(event) => setReleaseAt(event.target.value)}
-                />
-              </label>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-txt-2">
-                {copy.contentId}
-                <Input
-                  className="mt-1"
-                  type="number"
-                  min={1}
-                  value={contentId}
-                  onChange={(event) => setContentId(event.target.value)}
-                />
-              </label>
-              <label className="block text-xs font-medium text-txt-2">
-                {copy.subjectId}
-                <Input
-                  className="mt-1"
-                  type="number"
-                  min={1}
-                  value={subjectId}
-                  onChange={(event) => setSubjectId(event.target.value)}
-                />
-              </label>
-            </div>
+            <label className="block text-xs font-medium text-txt-2">
+              {copy.contentId}
+              <Select
+                className="mt-1"
+                value={contentId}
+                disabled={!releaseSubjectId || releaseCatalog.isLoading}
+                onChange={(event) => {
+                  const nextId = event.target.value;
+                  setContentId(nextId);
+                  const selected = releaseOptions.find(
+                    (source) => source.id === Number(nextId),
+                  );
+                  if (selected) setName(selected.title);
+                }}
+              >
+                <option value="">—</option>
+                {releaseOptions.map((source) => (
+                  <option key={`${source.kind}:${source.id}`} value={source.id}>
+                    {source.title}
+                  </option>
+                ))}
+              </Select>
+            </label>
+            <label className="block text-xs font-medium text-txt-2">
+              {copy.releaseAt}
+              <Input
+                className="mt-1"
+                type="datetime-local"
+                value={releaseAt}
+                onChange={(event) => setReleaseAt(event.target.value)}
+              />
+            </label>
           </>
         )}
         <FormError message={error} />
