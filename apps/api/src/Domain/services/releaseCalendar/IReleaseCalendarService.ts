@@ -1,5 +1,5 @@
 import type { Result } from "../../../shared/result";
-import type { ReleaseCalendarEntry, ReleaseContentType } from "../../models/ReleaseCalendar";
+import type { ReleaseCalendarEntry, ReleaseContentOption, ReleaseContentType } from "../../models/ReleaseCalendar";
 import type { CalendarTenant } from "../../repositories/academicCalendar/IAcademicCalendarRepository";
 import type { IReleaseCalendarRepository } from "../../repositories/releaseCalendar/IReleaseCalendarRepository";
 
@@ -24,6 +24,7 @@ export interface ScheduleReleaseInput {
 
 export interface IReleaseCalendarService {
   list(actor: ReleaseCalendarActor, query: ReleaseCalendarQuery): Promise<Result<ReleaseCalendarEntry[]>>;
+  listContent(actor: ReleaseCalendarActor, subjectId: number): Promise<Result<ReleaseContentOption[]>>;
   schedule(actor: ReleaseCalendarActor, input: ScheduleReleaseInput): Promise<Result<ReleaseCalendarEntry>>;
   unschedule(actor: ReleaseCalendarActor, id: number): Promise<Result<boolean>>;
 }
