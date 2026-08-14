@@ -12,8 +12,8 @@ import {
 } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import {
-  useAssistantSubjects,
   useContentSourceCatalog,
+  useManagedSubjects,
   type ContentSourceKind,
 } from "../../../shared/hooks/useContentSourceCatalog";
 import type {
@@ -146,7 +146,7 @@ export function AcademicCalendarActionModal({
   const [contentId, setContentId] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [releaseAt, setReleaseAt] = useState("");
-  const releaseSubjects = useAssistantSubjects(action === "release");
+  const releaseSubjects = useManagedSubjects(action === "release");
   const releaseSubjectId = Number(subjectId) || null;
   const releaseCatalog = useContentSourceCatalog(
     action === "release" ? releaseSubjectId : null,
