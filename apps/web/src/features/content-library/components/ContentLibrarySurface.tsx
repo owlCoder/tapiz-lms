@@ -1,26 +1,67 @@
-import { Badge, Button, DataTable, Edit, Folder, Surface } from "@tapizlabs/ui";
+import {
+  Archive,
+  Badge,
+  Button,
+  DataTable,
+  Edit,
+  Eye,
+  Folder,
+  Surface,
+} from "@tapizlabs/ui";
 import { ThemedSplitEmptyState } from "../../../shared/components/ui/ThemedSplitEmptyState";
-import type { ContentCollection } from "@tapizlabs/sdk/content-library";
+import type {
+  ContentCollection,
+  ContentType,
+} from "@tapizlabs/sdk/content-library";
 
 export interface ContentLibrarySurfaceProps {
   collections: ContentCollection[];
   labels: {
     title: string;
+    stateLabel: string;
+    scopeLabel: string;
     references: string;
     create: string;
     empty: string;
     emptyDescription: string;
     state: Record<ContentCollection["state"], string>;
+    scope: Record<ContentCollection["scope"], string>;
+    contentTypes: Record<ContentType, string>;
     edit: string;
+    publish: string;
+    archive: string;
     readOnly: string;
   };
   canEdit: boolean;
+  currentUserId?: number;
   onCreate?: () => void;
   onEdit?: (collection: ContentCollection) => void;
+  onPublish?: (collection: ContentCollection) => void;
+  onArchive?: (collection: ContentCollection) => void;
+}
+
+function referenceSummary(
+  collection: ContentCollection,
+  labels: Record<ContentType, string>,
+) {
+  const counts = new Map<ContentType, number>();
+  for (const reference of collection.references) {
+    counts.set(reference.contentType, (counts.get(reference.contentType) ?? 0) + 1);
+  }
+  return [...counts.entries()];
 }
 
 /** Shared collection surface for assistant editors and student readers. */
-export function ContentLibrarySurface({ collections, labels, canEdit, onCreate, onEdit }: ContentLibrarySurfaceProps) {
+export function ContentLibrarySurface({
+  collections,
+  labels,
+  canEdit,
+  currentUserId,
+  onCreate,
+  onEdit,
+  onPublish,
+  onArchive,
+}: ContentLibrarySurfaceProps) {
   return (
     <Surface className="p-4" radius="xl">
       {collections.length === 0 ? <ThemedSplitEmptyState
@@ -34,10 +75,33 @@ export function ContentLibrarySurface({ collections, labels, canEdit, onCreate, 
         data={collections}
         rowKey={(collection) => String(collection.id)}
         columns={[
-          { id: "title", header: labels.title, cell: (collection) => <div className="min-w-0"><p className="truncate font-medium text-txt-1">{collection.title}</p>{collection.description ? <p className="mt-0.5 truncate text-xs text-txt-3">{collection.description}</p> : null}</div> },
-          { id: "state", header: labels.state.draft, cell: (collection) => <Badge>{labels.state[collection.state]}</Badge> },
+          {
+            id: "title",
+            header: labels.title,
+            cell: (collection) => <div className="min-w-0">
+              <p className="truncate font-medium text-txt-1">{collection.title}</p>
+              {collection.description ? <p className="mt-0.5 truncate text-xs text-txt-3">{collection.description}</p> : null}
+              {collection.references.length > 0 ? <div className="mt-2 flex flex-wrap gap-1.5">
+                {referenceSummary(collection, labels.contentTypes).map(([type, count]) => <Badge key={type} variant="muted">{labels.contentTypes[type]} · {count}</Badge>)}
+              </div> : null}
+            </div>,
+          },
+          { id: "scope", header: labels.scopeLabel, cell: (collection) => <Badge variant="muted">{labels.scope[collection.scope]}</Badge> },
+          { id: "state", header: labels.stateLabel, cell: (collection) => <Badge>{labels.state[collection.state]}</Badge> },
           { id: "references", header: labels.references, cell: (collection) => collection.references.length },
-          ...(canEdit && onEdit ? [{ id: "actions", header: "", cell: (collection: ContentCollection) => collection.ownerRole === "assistant" && collection.state === "draft" ? <Button type="button" variant="secondary" size="sm" icon={<Edit size={14} />} onClick={(event) => { event.stopPropagation(); onEdit(collection); }}>{labels.edit}</Button> : null }] : []),
+          ...(canEdit ? [{
+            id: "actions",
+            header: "",
+            cell: (collection: ContentCollection) => {
+              const owned = currentUserId !== undefined && collection.ownerId === currentUserId;
+              if (!owned) return null;
+              return <div className="flex flex-wrap justify-end gap-1.5">
+                {collection.state === "draft" && onEdit ? <Button type="button" variant="secondary" size="sm" icon={<Edit size={14} />} onClick={(event) => { event.stopPropagation(); onEdit(collection); }}>{labels.edit}</Button> : null}
+                {collection.state === "draft" && collection.references.length > 0 && onPublish ? <Button type="button" variant="secondary" size="sm" icon={<Eye size={14} />} onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>{labels.publish}</Button> : null}
+                {collection.state !== "archived" && onArchive ? <Button type="button" variant="secondary" size="sm" icon={<Archive size={14} />} onClick={(event) => { event.stopPropagation(); onArchive(collection); }}>{labels.archive}</Button> : null}
+              </div>;
+            },
+          }] : []),
         ]}
       />}
       {collections.length > 0 && !canEdit ? <p className="mt-3 text-xs text-txt-3">{labels.readOnly}</p> : null}
