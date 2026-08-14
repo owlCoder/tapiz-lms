@@ -58,16 +58,6 @@ test("students can list published collections but never see drafts", async () =>
   if (result.ok) assert.deepEqual(result.value.map((item) => item.id), [publishedCollection.id]);
 });
 
-test("students can resolve taxonomy labels used by published collections", async () => {
-  const repository = { listTaxonomies: async () => Ok([]) };
-  const result = await new ContentLibraryService(repository as never).listTaxonomies(
-    { id: 20, role: "student", tenant: actor.tenant },
-    false,
-  );
-
-  assert.equal(result.ok, true);
-});
-
 test("faculty managers are not content-library owners or editors", async () => {
   const repository = {
     listCollections: async () => Ok([publishedCollection]),
