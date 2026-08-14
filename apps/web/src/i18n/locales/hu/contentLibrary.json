@@ -55,6 +55,7 @@
     "scopeSubject": "Tantárgy",
     "filterTaxonomy": "Címke vagy kategória",
     "allTaxonomies": "Minden címke és kategória",
+    "allContentTypes": "Minden tartalomtípus",
     "sourceSubject": "Tantárgy, amelyből tartalmat ad hozzá",
     "contentType": "Tartalomtípus",
     "searchContent": "Tartalom keresése...",
@@ -82,7 +83,8 @@
       "archiveConfirm": "Archiválja ezt a címkét vagy kategóriát?",
       "empty": "Még nincsenek címkék vagy kategóriák.",
       "tagsHeading": "Címkék",
-      "categoriesHeading": "Kategóriák"
+      "categoriesHeading": "Kategóriák",
+      "saveError": "A címkét vagy kategóriát nem sikerült menteni."
     }
   }
 }
