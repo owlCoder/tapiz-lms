@@ -35,15 +35,24 @@ function unique(items: ContentSourceCatalogItem[]) {
 
 export function useAssistantSubjects(enabled = true) {
   return useQuery({
-    queryKey: ["content-source-catalog", "subjects"],
+    queryKey: ["content-source-catalog", "subjects", "mine"],
     queryFn: () => subjectService.getMy().then((response) => response.data),
     enabled,
     staleTime: 60_000,
   });
 }
 
+export function useManagedSubjects(enabled = true) {
+  return useQuery({
+    queryKey: ["content-source-catalog", "subjects", "managed"],
+    queryFn: () => subjectService.getAll().then((response) => response.data),
+    enabled,
+    staleTime: 60_000,
+  });
+}
+
 /**
- * Reads the assistant-owned/browsable content that can be referenced by cross-product features.
+ * Reads subject content that can be referenced by cross-product features.
  * A failing product endpoint does not make the whole catalog unusable; the remaining products
  * still render and the failed family simply contributes no rows.
  */
