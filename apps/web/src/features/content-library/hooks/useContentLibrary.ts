@@ -53,6 +53,7 @@ export function useContentLibrary(
   const taxonomies = useQuery({
     queryKey: ["content-library", "taxonomies"],
     queryFn: () => contentLibraryService.listTaxonomies(false),
+    enabled: canEdit,
   });
   const references = useQuery({
     queryKey: ["content-library", "references"],
