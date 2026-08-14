@@ -38,14 +38,21 @@ export function useContentLibrary(
 ) {
   const queryClient = useQueryClient();
   const collectionsQueryKey = ["content-library", "collections", filters] as const;
+  const hasCollectionFilters = Object.values(filters).some(
+    (value) => value !== undefined && value !== "",
+  );
   const collections = useQuery({
     queryKey: collectionsQueryKey,
     queryFn: () => contentLibraryService.listCollections(filters),
   });
+  const overview = useQuery({
+    queryKey: ["content-library", "collections", "overview"],
+    queryFn: () => contentLibraryService.listCollections(),
+    enabled: hasCollectionFilters,
+  });
   const taxonomies = useQuery({
     queryKey: ["content-library", "taxonomies"],
     queryFn: () => contentLibraryService.listTaxonomies(false),
-    enabled: canEdit,
   });
   const references = useQuery({
     queryKey: ["content-library", "references"],
@@ -137,6 +144,7 @@ export function useContentLibrary(
 
   return {
     ...collections,
+    overview,
     taxonomies,
     references,
     saveCollection,
