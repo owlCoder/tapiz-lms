@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Button,
   CalendarMonth,
+  Clock,
   ColorSwatchPicker,
   Edit,
   FormError,
@@ -227,6 +228,12 @@ export default function AcademicCalendarPage() {
     setActionError(null);
     setAction("period");
   };
+  const openRelease = () => {
+    setEditing(null);
+    setInitialDate("");
+    setActionError(null);
+    setAction("release");
+  };
   const openEdit = (
     item: AcademicCalendarPeriod | AcademicCalendarBlackout,
   ) => {
@@ -344,6 +351,13 @@ export default function AcademicCalendarPage() {
           action={
             canManage ? (
               <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  variant="secondary"
+                  icon={<Clock size={14} />}
+                  onClick={openRelease}
+                >
+                  {copy.scheduleLabel}
+                </Button>
                 <Button
                   variant="secondary"
                   icon={<CalendarMonth size={14} />}
