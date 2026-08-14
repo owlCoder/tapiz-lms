@@ -323,7 +323,7 @@ export function CollectionSidePanel({
               return <div key={`${source.kind}:${source.id}`} className="flex items-center gap-3 rounded-lg border border-border-1 px-3 py-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-txt-1">{source.title}</p>
-                  <p className="text-[11px] text-txt-3">{labels.contentTypes[source.kind as ContentType]}</p>
+                  <p className="text-2xs text-txt-3">{labels.contentTypes[source.kind as ContentType]}</p>
                 </div>
                 <Button type="button" size="sm" variant="secondary" icon={selected ? <Icon.Check size={13} /> : <Icon.Plus size={13} />} disabled={selected} onClick={() => addSource(source)}>
                   {selected ? labels.added : labels.add}
@@ -342,7 +342,7 @@ export function CollectionSidePanel({
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-txt-1">{reference.title}</p>
-                <div className="mt-1 flex flex-wrap gap-1.5"><Badge variant="muted">{labels.contentTypes[reference.contentType]}</Badge><span className="text-[11px] text-txt-3">#{reference.contentId}</span></div>
+                <div className="mt-1 flex flex-wrap gap-1.5"><Badge variant="muted">{labels.contentTypes[reference.contentType]}</Badge><span className="text-2xs text-txt-3">#{reference.contentId}</span></div>
               </div>
               <div className="flex gap-1">
                 <Button type="button" size="sm" variant="secondary" icon={<Icon.ChevronUp size={13} />} disabled={index === 0} aria-label={labels.moveUp} onClick={() => moveReference(index, -1)} />
@@ -351,7 +351,7 @@ export function CollectionSidePanel({
               </div>
             </div>
             <div className="mt-3">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-txt-3">{labels.taxonomy}</p>
+              <p className="mb-2 text-2xs font-semibold uppercase tracking-wide text-txt-3">{labels.taxonomy}</p>
               {taxonomies.length === 0 ? <p className="text-xs text-txt-3">{labels.noTaxonomies}</p> : <div className="flex flex-wrap gap-2">{taxonomies.map((taxonomy) => <label key={taxonomy.id} className="flex cursor-pointer items-center gap-1.5 rounded-md border border-border-1 px-2 py-1 text-xs text-txt-2">
                 <input type="checkbox" checked={reference.taxonomyIds.includes(taxonomy.id)} onChange={() => toggleTaxonomy(index, taxonomy.id)} />
                 <span>{taxonomy.name}</span>
