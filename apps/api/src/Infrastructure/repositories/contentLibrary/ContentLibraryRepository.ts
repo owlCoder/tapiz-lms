@@ -59,7 +59,13 @@ export class ContentLibraryRepository implements IContentLibraryRepository {
   async listReferences(tenant: TenantContext, filters: ContentReferenceFilters): Promise<Result<ContentReference[]>> {
     try {
       const db = this.dbResolver(tenant);
-      const rows = (await db.execute(sql`SELECT r.id, r.faculty_id, r.content_type, r.content_id, r.subject_id, COALESCE(array_agg(rt.taxonomy_id) FILTER (WHERE rt.taxonomy_id IS NOT NULL), ARRAY[]::integer[]) AS taxonomy_ids FROM faculty_content_references r LEFT JOIN faculty_content_reference_taxonomies rt ON rt.reference_id = r.id WHERE r.faculty_id = ${tenant.facultyId} AND (${filters.contentType ?? null} IS NULL OR r.content_type = ${filters.contentType ?? null}) AND (${filters.contentId ?? null} IS NULL OR r.content_id = ${filters.contentId ?? null}) AND (${filters.subjectId ?? null} IS NULL OR r.subject_id = ${filters.subjectId ?? null}) AND (${filters.taxonomyId ?? null} IS NULL OR EXISTS (SELECT 1 FROM faculty_content_reference_taxonomies fcrt WHERE fcrt.reference_id = r.id AND fcrt.taxonomy_id = ${filters.taxonomyId ?? null})) GROUP BY r.id ORDER BY r.content_type, r.content_id`)).rows as ReferenceRow[];
+      const contentTypeFilter = filters.contentType === undefined ? sql`` : sql`AND r.content_type = ${filters.contentType}`;
+      const contentIdFilter = filters.contentId === undefined ? sql`` : sql`AND r.content_id = ${filters.contentId}`;
+      const subjectIdFilter = filters.subjectId === undefined ? sql`` : sql`AND r.subject_id = ${filters.subjectId}`;
+      const taxonomyIdFilter = filters.taxonomyId === undefined
+        ? sql``
+        : sql`AND EXISTS (SELECT 1 FROM faculty_content_reference_taxonomies fcrt WHERE fcrt.reference_id = r.id AND fcrt.taxonomy_id = ${filters.taxonomyId})`;
+      const rows = (await db.execute(sql`SELECT r.id, r.faculty_id, r.content_type, r.content_id, r.subject_id, COALESCE(array_agg(rt.taxonomy_id) FILTER (WHERE rt.taxonomy_id IS NOT NULL), ARRAY[]::integer[]) AS taxonomy_ids FROM faculty_content_references r LEFT JOIN faculty_content_reference_taxonomies rt ON rt.reference_id = r.id WHERE r.faculty_id = ${tenant.facultyId} ${contentTypeFilter} ${contentIdFilter} ${subjectIdFilter} ${taxonomyIdFilter} GROUP BY r.id ORDER BY r.content_type, r.content_id`)).rows as ReferenceRow[];
       const hydrated = await this.hydrateReferences(tenant, rows);
       if (!hydrated.ok || !filters.search) return hydrated;
       const needle = filters.search.trim().toLocaleLowerCase();
@@ -122,7 +128,17 @@ export class ContentLibraryRepository implements IContentLibraryRepository {
 
   async listCollections(tenant: TenantContext, filters: CollectionFilters): Promise<Result<ContentCollection[]>> {
     try {
-      const rows = (await this.dbResolver(tenant).execute(sql`SELECT c.id, c.faculty_id, c.owner_id, c.owner_role, c.scope, c.subject_id, c.title, c.description, c.state, c.created_at, c.updated_at, c.published_at, c.archived_at FROM faculty_content_collections c WHERE c.faculty_id = ${tenant.facultyId} AND (${filters.state ?? null} IS NULL OR c.state = ${filters.state ?? null}) AND (${filters.scope ?? null} IS NULL OR c.scope = ${filters.scope ?? null}) AND (${filters.subjectId ?? null} IS NULL OR c.subject_id = ${filters.subjectId ?? null}) AND (${filters.search ?? null} IS NULL OR c.title ILIKE ${filters.search ? `%${filters.search}%` : null}) AND (${filters.contentType ?? null} IS NULL OR EXISTS (SELECT 1 FROM faculty_content_collection_items ci JOIN faculty_content_references r ON r.id = ci.reference_id WHERE ci.collection_id = c.id AND r.content_type = ${filters.contentType ?? null})) AND (${filters.taxonomyId ?? null} IS NULL OR EXISTS (SELECT 1 FROM faculty_content_collection_items ci JOIN faculty_content_reference_taxonomies rt ON rt.reference_id = ci.reference_id WHERE ci.collection_id = c.id AND rt.taxonomy_id = ${filters.taxonomyId ?? null})) ORDER BY c.updated_at DESC, c.id DESC`)).rows as CollectionRow[];
+      const stateFilter = filters.state === undefined ? sql`` : sql`AND c.state = ${filters.state}`;
+      const scopeFilter = filters.scope === undefined ? sql`` : sql`AND c.scope = ${filters.scope}`;
+      const subjectIdFilter = filters.subjectId === undefined ? sql`` : sql`AND c.subject_id = ${filters.subjectId}`;
+      const searchFilter = !filters.search ? sql`` : sql`AND c.title ILIKE ${`%${filters.search}%`}`;
+      const contentTypeFilter = filters.contentType === undefined
+        ? sql``
+        : sql`AND EXISTS (SELECT 1 FROM faculty_content_collection_items ci JOIN faculty_content_references r ON r.id = ci.reference_id WHERE ci.collection_id = c.id AND r.content_type = ${filters.contentType})`;
+      const taxonomyIdFilter = filters.taxonomyId === undefined
+        ? sql``
+        : sql`AND EXISTS (SELECT 1 FROM faculty_content_collection_items ci JOIN faculty_content_reference_taxonomies rt ON rt.reference_id = ci.reference_id WHERE ci.collection_id = c.id AND rt.taxonomy_id = ${filters.taxonomyId})`;
+      const rows = (await this.dbResolver(tenant).execute(sql`SELECT c.id, c.faculty_id, c.owner_id, c.owner_role, c.scope, c.subject_id, c.title, c.description, c.state, c.created_at, c.updated_at, c.published_at, c.archived_at FROM faculty_content_collections c WHERE c.faculty_id = ${tenant.facultyId} ${stateFilter} ${scopeFilter} ${subjectIdFilter} ${searchFilter} ${contentTypeFilter} ${taxonomyIdFilter} ORDER BY c.updated_at DESC, c.id DESC`)).rows as CollectionRow[];
       return this.hydrateCollections(tenant, rows);
     } catch (cause) { return ErrCodeFrom("INTERNAL_ERROR", cause); }
   }
