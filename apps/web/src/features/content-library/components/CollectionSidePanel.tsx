@@ -360,7 +360,7 @@ export function CollectionSidePanel({
           </div>)}
         </Surface>
 
-        {isEdit && collection?.state === "draft" && onArchive ? <Button type="button" variant="secondary" icon={<Icon.Archive size={14} />} disabled={isPending} onClick={() => onArchive(collection.id)}>
+        {isEdit && collection?.state === "draft" && onArchive ? <Button type="button" variant="secondary" icon={<Icon.Folder size={14} />} disabled={isPending} onClick={() => onArchive(collection.id)}>
           {labels.archive}
         </Button> : null}
         <FormError message={error} />
