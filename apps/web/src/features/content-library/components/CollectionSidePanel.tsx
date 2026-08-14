@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Badge,
   Button,
@@ -78,7 +78,6 @@ export interface CollectionSidePanelProps {
     submitEdit: string;
     savePublish: string;
     archive: string;
-    archiveConfirm: string;
     cancel: string;
     contentTypes: Record<ContentType, string>;
   };
@@ -132,15 +131,9 @@ export function CollectionSidePanel({
     })) ?? [],
   );
 
-  useEffect(() => {
-    if (scope === "subject" && subjectId !== null) {
-      setSourceSubjectId(subjectId);
-      return;
-    }
-    if (sourceSubjectId === null && subjects[0]) setSourceSubjectId(subjects[0].id);
-  }, [scope, sourceSubjectId, subjectId, subjects]);
-
-  const sourceCatalog = useContentSourceCatalog(sourceSubjectId);
+  const effectiveSourceSubjectId =
+    scope === "subject" ? subjectId : (sourceSubjectId ?? subjects[0]?.id ?? null);
+  const sourceCatalog = useContentSourceCatalog(effectiveSourceSubjectId);
   const selectedKeys = useMemo(
     () => new Set(references.map(referenceKey)),
     [references],
@@ -227,9 +220,8 @@ export function CollectionSidePanel({
     if (isEdit) return;
     setScope(nextScope);
     if (nextScope === "subject") {
-      const nextSubjectId = subjectId ?? subjects[0]?.id ?? null;
+      const nextSubjectId = subjectId ?? effectiveSourceSubjectId;
       setSubjectId(nextSubjectId);
-      setSourceSubjectId(nextSubjectId);
       if (nextSubjectId !== null) {
         setReferences((current) =>
           current.filter((reference) => reference.subjectId === nextSubjectId),
@@ -290,7 +282,6 @@ export function CollectionSidePanel({
                 onChange={(event) => {
                   const next = Number(event.target.value) || null;
                   setSubjectId(next);
-                  setSourceSubjectId(next);
                   if (!isEdit && next !== null) setReferences((current) => current.filter((reference) => reference.subjectId === next));
                 }}
               >
@@ -312,7 +303,7 @@ export function CollectionSidePanel({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-semibold text-txt-3">
               {labels.sourceSubject}
-              <Select className="mt-1.5" value={sourceSubjectId ?? ""} disabled={scope === "subject"} onChange={(event) => setSourceSubjectId(Number(event.target.value) || null)}>
+              <Select className="mt-1.5" value={effectiveSourceSubjectId ?? ""} disabled={scope === "subject"} onChange={(event) => setSourceSubjectId(Number(event.target.value) || null)}>
                 <option value="">—</option>
                 {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.code} · {subject.name}</option>)}
               </Select>
@@ -369,7 +360,7 @@ export function CollectionSidePanel({
           </div>)}
         </Surface>
 
-        {isEdit && collection?.state === "draft" && onArchive ? <Button type="button" variant="secondary" icon={<Icon.Archive size={14} />} disabled={isPending} onClick={() => { if (window.confirm(labels.archiveConfirm)) onArchive(collection.id); }}>
+        {isEdit && collection?.state === "draft" && onArchive ? <Button type="button" variant="secondary" icon={<Icon.Archive size={14} />} disabled={isPending} onClick={() => onArchive(collection.id)}>
           {labels.archive}
         </Button> : null}
         <FormError message={error} />
