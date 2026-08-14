@@ -15,6 +15,7 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
 import {
   CollectionSidePanel,
+  CollectionViewerSidePanel,
   ContentLibrarySurface,
   ContentLibraryTaxonomySurface,
   useContentLibrary,
@@ -40,6 +41,7 @@ export default function ContentLibraryPage() {
   const [scopeFilter, setScopeFilter] = useState<CollectionScope | "">("");
   const [taxonomyFilter, setTaxonomyFilter] = useState<number | null>(null);
   const [panelCollection, setPanelCollection] = useState<ContentCollection | null>(null);
+  const [viewerCollection, setViewerCollection] = useState<ContentCollection | null>(null);
   const [isPanelOpen, setPanelOpen] = useState(false);
   const [panelError, setPanelError] = useState<string | null>(null);
   const collections = useContentLibrary(
@@ -160,6 +162,7 @@ export default function ContentLibraryPage() {
     collections.archiveCollection.mutate(collection.id, {
       onSuccess: () => {
         closePanel();
+        setViewerCollection(null);
         showToast(
           t("contentLibrary.archiveSuccess", {
             defaultValue: "Колекција је архивирана.",
@@ -326,6 +329,7 @@ export default function ContentLibraryPage() {
         canEdit={canEdit}
         currentUserId={user?.sub}
         onCreate={canEdit ? openCreate : undefined}
+        onView={setViewerCollection}
         onEdit={canEdit ? openEdit : undefined}
         onPublish={canEdit ? publish : undefined}
         onArchive={canEdit ? archive : undefined}
@@ -351,10 +355,39 @@ export default function ContentLibraryPage() {
             subject: t("contentLibrary.scopeSubject", { defaultValue: "Предмет" }),
           },
           contentTypes: contentTypeLabels,
+          view: t("contentLibrary.view", { defaultValue: "Отвори" }),
           edit: t("contentLibrary.edit"),
           publish: t("contentLibrary.publish", { defaultValue: "Објави" }),
           archive: t("contentLibrary.archive", { defaultValue: "Архивирај" }),
           readOnly: t("contentLibrary.readOnly"),
+        }}
+      />
+
+      <CollectionViewerSidePanel
+        isOpen={viewerCollection !== null}
+        collection={viewerCollection}
+        taxonomies={taxonomies}
+        onClose={() => setViewerCollection(null)}
+        labels={{
+          references: t("contentLibrary.references"),
+          empty: t("contentLibrary.noContent", {
+            defaultValue: "Колекција још нема садржај.",
+          }),
+          scope: {
+            faculty: t("contentLibrary.scopeFaculty", { defaultValue: "Факултет" }),
+            subject: t("contentLibrary.scopeSubject", { defaultValue: "Предмет" }),
+          },
+          state: {
+            draft: t("contentLibrary.states.draft"),
+            published: t("contentLibrary.states.published"),
+            archived: t("contentLibrary.states.archived"),
+          },
+          contentTypes: contentTypeLabels,
+          taxonomy: t("contentLibrary.taxonomy.title", {
+            defaultValue: "Ознаке и категорије",
+          }),
+          subject: t("nav.subject"),
+          close: t("common.close"),
         }}
       />
 
