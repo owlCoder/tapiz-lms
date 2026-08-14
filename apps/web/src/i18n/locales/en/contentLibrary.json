@@ -55,6 +55,7 @@
     "scopeSubject": "Subject",
     "filterTaxonomy": "Tag or category",
     "allTaxonomies": "All tags and categories",
+    "allContentTypes": "All content types",
     "sourceSubject": "Subject to add content from",
     "contentType": "Content type",
     "searchContent": "Search content...",
@@ -82,7 +83,8 @@
       "archiveConfirm": "Archive this tag or category?",
       "empty": "No tags or categories yet.",
       "tagsHeading": "Tags",
-      "categoriesHeading": "Categories"
+      "categoriesHeading": "Categories",
+      "saveError": "The tag or category could not be saved."
     }
   }
 }
