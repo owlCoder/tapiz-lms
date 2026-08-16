@@ -16,3 +16,12 @@ export interface InlineImageDto {
 export interface InlineImageUrlDto {
   url: string;
 }
+
+/** Reusable image shown in the subject-scoped Docs/Decks content library. */
+export interface InlineImageLibraryItemDto {
+  fileId: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}
