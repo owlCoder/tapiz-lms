@@ -9,6 +9,9 @@ export const mediaLibraryListContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId/images",
   security: { type: "bearer", roles: ["assistant"] },
+  // Shared by Docs and Decks, so requiring either feature here would incorrectly block the other.
+  // The owning editor page remains feature-gated; this service still enforces subject membership.
+  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: mediaLibrarySubjectParamSchema },
   responses: withErrors({
@@ -22,6 +25,7 @@ export const mediaLibraryDeleteContract = defineContract({
   method: "delete",
   path: "/subjects/:subjectId/images/:fileId",
   security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: mediaLibraryFileParamSchema },
   responses: withErrors({
