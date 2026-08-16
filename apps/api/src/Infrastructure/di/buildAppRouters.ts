@@ -74,6 +74,8 @@ import { createCourseDesignRouter } from "../../presentation/routes/courseDesign
 import { createAcademicCalendarRouter } from "../../presentation/routes/academicCalendar/academicCalendarRoutes";
 import { createContentLibraryRouter } from "../../presentation/routes/contentLibrary/contentLibraryRoutes";
 import { createReleaseCalendarRouter } from "../../presentation/routes/releaseCalendar/releaseCalendarRoutes";
+import { createMediaLibraryRouter } from "../../presentation/routes/media/mediaLibraryRoutes";
+import { MediaLibraryService } from "../../Application/services/media/MediaLibraryService";
 
 export interface AppRouters {
   [key: string]: Hono;
@@ -194,6 +196,9 @@ export function buildAppRouters(
       services.realtimeTokenService,
     ),
     deckFolders: createDeckFolderRouter(services.deckFolderService),
+    mediaLibrary: createMediaLibraryRouter(
+      new MediaLibraryService(services.subjectService, services.inlineImageService),
+    ),
     plans: createPlanRouter(services.planDefinitionService),
     adminLicenses: createAdminLicenseRouter(services.licenseService),
     adminPlans: createAdminPlanRouter(services.planDefinitionService),
