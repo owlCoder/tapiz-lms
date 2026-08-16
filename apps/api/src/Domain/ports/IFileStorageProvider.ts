@@ -11,6 +11,7 @@ export interface StoredFileListItem {
   name: string;
   mimeType: string;
   sizeBytes: number;
+  createdBy: string;
   createdAt: string;
 }
 
