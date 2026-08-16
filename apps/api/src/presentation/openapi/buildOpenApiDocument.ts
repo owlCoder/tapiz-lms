@@ -78,7 +78,6 @@ import { integrationCatalogContractManifest } from "../contracts/integration/int
 import { academicCalendarContractManifest } from "../contracts/academicCalendar/academicCalendarContracts";
 import { contentLibraryContractManifest } from "../contracts/contentLibrary/contentLibraryContracts";
 import { releaseCalendarContractManifest } from "../contracts/releaseCalendar/releaseCalendarContracts";
-import { mediaLibraryContractManifest } from "../contracts/media/mediaLibraryContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -168,7 +167,6 @@ const MANIFESTS: readonly ContractManifest[] = [
   academicCalendarContractManifest,
   contentLibraryContractManifest,
   releaseCalendarContractManifest,
-  mediaLibraryContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */
