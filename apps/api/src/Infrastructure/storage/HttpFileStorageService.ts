@@ -121,6 +121,27 @@ export class HttpFileStorageService implements IFileStorageProvider {
     };
   }
 
+  async updateFolderPath(fileId: string, scope: string, folderPath: string, actor: string): Promise<void> {
+    const res = await fetch(
+      `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}?scope=${encodeURIComponent(scope)}`,
+      {
+        method: "PATCH",
+        headers: {
+          ...this.headers,
+          "x-actor": actor,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ folderPath }),
+      },
+    );
+
+    if (res.status === 404) throw new StorageFileNotFoundError(fileId);
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Storage patch failed (${res.status}): ${body}`);
+    }
+  }
+
   async delete(fileId: string, scope: string, actor?: string): Promise<void> {
     const headers: Record<string, string> = { ...this.headers };
     if (actor) headers["x-actor"] = actor;
