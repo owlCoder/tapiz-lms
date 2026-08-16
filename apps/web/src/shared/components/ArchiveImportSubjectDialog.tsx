@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { BaseModal, Button, Select } from "@tapizlabs/ui";
+import { Button, Select, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface ArchiveImportSubjectDialogProps {
   open: boolean;
-  subjects: { id: number; name: string }[];
+  subjects: { id: number; name: string; academicYear?: string }[];
   title: string;
   subjectLabel: string;
   confirmLabel: string;
@@ -32,39 +32,35 @@ export function ArchiveImportSubjectDialog({
 }: ArchiveImportSubjectDialogProps) {
   const [subjectId, setSubjectId] = useState<number | null>(subjects[0]?.id ?? null);
 
-  /* eslint-disable react-hooks/set-state-in-effect -- opening the modal resets the one local picker value. */
+  /* eslint-disable react-hooks/set-state-in-effect -- opening the panel resets the one local picker value. */
   useEffect(() => {
     if (open) setSubjectId(subjects[0]?.id ?? null);
   }, [open, subjects]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  if (!open) return null;
-
   return (
-    <BaseModal
-      isOpen
+    <SidePanel
+      isOpen={open}
       onClose={onClose}
       title={title}
-      icon={<Icon.Upload size={18} />}
-      size="sm"
-      xShown
+      icon={<Icon.Upload size={18} className="text-primary-300" />}
       closeLabel={cancelLabel}
       footer={(
-        <>
-          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+        <div className="flex w-full gap-2">
+          <Button type="button" variant="secondary" fullWidth onClick={onClose}>
             {cancelLabel}
           </Button>
           <Button
             type="button"
             variant="primary"
-            size="sm"
+            fullWidth
             icon={<Icon.Upload size={14} />}
             disabled={subjectId == null}
             onClick={() => { if (subjectId != null) onConfirm(subjectId); }}
           >
             {confirmLabel}
           </Button>
-        </>
+        </div>
       )}
     >
       <label className="block">
@@ -73,14 +69,15 @@ export function ArchiveImportSubjectDialog({
           value={subjectId ?? ""}
           onChange={(event) => setSubjectId(Number(event.target.value))}
           aria-label={subjectLabel}
+          className="w-full"
         >
           {subjects.map((subject) => (
             <option key={subject.id} value={subject.id}>
-              {subject.name}
+              {subject.name}{subject.academicYear ? ` · ${subject.academicYear}` : ""}
             </option>
           ))}
         </Select>
       </label>
-    </BaseModal>
+    </SidePanel>
   );
 }
