@@ -1,4 +1,7 @@
 // Locks the app for privileged roles after a period of inactivity, requiring a password re-entry.
+// Also locks proactively when the access token itself has expired (or is about to), so a staff
+// member who leaves a tab open for hours sees the same re-auth prompt on refocus instead of acting
+// on a stale dashboard and only discovering the dead token when a real request 401s.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import { authService } from "@tapizlabs/sdk/auth";
@@ -18,6 +21,23 @@ function readLastActivity(): number | null {
   return Number.isFinite(stored) && stored > 0 ? stored : null;
 }
 
+/**
+ * Staff roles get no silent token refresh (see `refreshableRoles` in the SDK's `sdkConfig` — a
+ * deliberate security boundary, not an oversight), so their token simply goes stale in the
+ * background. Reusing `Date.now()` against `exp` here has the same "device clock could be wrong"
+ * caveat noted in `AuthContext`'s `initAuthState`, but the consequence of a false positive is only
+ * an extra password prompt (not a wrongly-rejected valid session), which is an acceptable trade-off
+ * for catching the common case proactively instead of via a failed request.
+ */
+function isTokenExpiredOrStale(token: string): boolean {
+  try {
+    const { exp } = jwtDecode<{ exp: number }>(token);
+    return exp - Date.now() / 1000 <= 0;
+  } catch {
+    return true;
+  }
+}
+
 export function useIdleLock() {
   const { user } = useAuth();
   const enabled = !!user && LOCKED_ROLES.includes(user.role);
@@ -26,7 +46,7 @@ export function useIdleLock() {
   const [locked, setLocked] = useState(() => {
     if (!enabled) return false;
     const last = readLastActivity();
-    return last !== null && Date.now() - last > IDLE_LIMIT_MS;
+    return (last !== null && Date.now() - last > IDLE_LIMIT_MS) || isTokenExpiredOrStale(user!.token);
   });
   const lastWriteRef = useRef(0);
 
@@ -45,11 +65,16 @@ export function useIdleLock() {
 
     const check = () => {
       const last = readLastActivity();
-      if (last !== null && Date.now() - last > IDLE_LIMIT_MS) setLocked(true);
+      if (last !== null && Date.now() - last > IDLE_LIMIT_MS) { setLocked(true); return; }
+      if (user && isTokenExpiredOrStale(user.token)) setLocked(true);
     };
 
     ACTIVITY_EVENTS.forEach((ev) => window.addEventListener(ev, markActivity, { passive: true }));
     const intervalId = setInterval(check, CHECK_INTERVAL_MS);
+    // Tab-refocus is the actual failure mode being fixed: a background tab's `setInterval` is
+    // throttled, so a 12h-idle tab would otherwise not notice its token died until the user
+    // acted on the stale dashboard and a real request 401'd. Checking again on visibility restores
+    // catches it the moment the user comes back, before they click anything.
     const onVisible = () => { if (document.visibilityState === "visible") check(); };
     document.addEventListener("visibilitychange", onVisible);
 
@@ -58,7 +83,7 @@ export function useIdleLock() {
       clearInterval(intervalId);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [enabled, locked]);
+  }, [enabled, locked, user]);
 
   // Re-verifies the password against the login endpoint; a resolved call
   // (token or a 2FA challenge) proves the password is correct. Throws on 401.

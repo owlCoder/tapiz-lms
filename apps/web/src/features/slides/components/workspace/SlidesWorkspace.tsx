@@ -19,6 +19,7 @@ import { DeckFindPanel } from "../editor/DeckFindPanel";
 import type { DeckMatch } from "../editor/deckFind";
 import { PresentationMode } from "../presentation/PresentationMode";
 import { SlideCanvas } from "../canvas/SlideCanvas";
+import { DeckPrintLayer } from "../canvas/DeckPrintLayer";
 import { useDeckEditorManager } from "../editor/useDeckEditorManager";
 import { useSlidesWorkspaceShortcuts } from "../editor/useSlidesWorkspaceShortcuts";
 import { TemplateGallery } from "../toolbar/TemplateGallery";
@@ -388,6 +389,7 @@ export function SlidesWorkspace({
         </div>
       ) : (
         <div className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
+          <DeckPrintLayer slides={slides} />
           <SlideToolbar
             deckTitle={deck.title}
             slide={editor.activeSlide}

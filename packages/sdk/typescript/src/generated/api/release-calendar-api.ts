@@ -27,6 +27,8 @@ import type { AuthRegister400Response } from '../model';
 import type { ReleaseCalendarList200ResponseInner } from '../model';
 // @ts-ignore
 import type { ReleaseCalendarScheduleRequest } from '../model';
+// @ts-ignore
+import type { ReleaseContentCatalog200ResponseInner } from '../model';
 /**
  * ReleaseCalendarApi - axios parameter creator
  */
@@ -163,6 +165,46 @@ export const ReleaseCalendarApiAxiosParamCreator = function (configuration?: Con
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        releaseContentCatalog: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('releaseContentCatalog', 'subjectId', subjectId)
+            const localVarPath = `/release-calendar/catalog`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subjectId !== undefined) {
+                localVarQueryParameter['subjectId'] = subjectId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -210,6 +252,18 @@ export const ReleaseCalendarApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ReleaseCalendarApi.releaseCalendarUnschedule']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async releaseContentCatalog(subjectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ReleaseContentCatalog200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.releaseContentCatalog(subjectId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ReleaseCalendarApi.releaseContentCatalog']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -248,6 +302,15 @@ export const ReleaseCalendarApiFactory = function (configuration?: Configuration
         releaseCalendarUnschedule(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.releaseCalendarUnschedule(id, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        releaseContentCatalog(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ReleaseContentCatalog200ResponseInner>> {
+            return localVarFp.releaseContentCatalog(subjectId, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -280,6 +343,14 @@ export interface ReleaseCalendarApiInterface {
      * @throws {RequiredError}
      */
     releaseCalendarUnschedule(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    releaseContentCatalog(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ReleaseContentCatalog200ResponseInner>>;
 
 }
 
@@ -317,6 +388,16 @@ export class ReleaseCalendarApi extends BaseAPI implements ReleaseCalendarApiInt
      */
     public releaseCalendarUnschedule(id: number, options?: RawAxiosRequestConfig) {
         return ReleaseCalendarApiFp(this.configuration).releaseCalendarUnschedule(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public releaseContentCatalog(subjectId: number, options?: RawAxiosRequestConfig) {
+        return ReleaseCalendarApiFp(this.configuration).releaseContentCatalog(subjectId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

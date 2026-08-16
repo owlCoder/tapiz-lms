@@ -10,7 +10,6 @@ import type {
   AcquireDeckLeaseDto, RefreshDeckLeaseDto, ReleaseDeckLeaseDto, DeckLeaseDto,
 } from "../../../Domain/dto/decks/DeckLeaseDto";
 import type { ShareDeckDto, DeckShareListItem } from "../../../Domain/dto/decks/DeckShareDto";
-import type { DeckExportDto } from "../../../Domain/dto/decks/DeckExportDto";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeDeckContent } from "./deckSanitizer";
@@ -49,26 +48,9 @@ export class DeckService implements IDeckService {
   }
 
   /**
-   * Export uses exactly the same gate as `getById` — owner, or a direct/folder-inherited share of
-   * any strength. Anyone allowed to open a deck may take a PDF of it; a viewer who can already
-   * read every slide on screen gains nothing new from a printable copy, so requiring `edit` here
-   * would be a stricter rule than the deck model has anywhere else.
-   */
-  async getForExport(id: number, assistantId: number): Promise<Result<DeckExportDto>> {
-    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
-    if (isErr(found)) return found as Result<DeckExportDto>;
-    const { deck } = found.value;
-    return Ok({
-      title: deck.title,
-      content: deck.slides,
-      defaultBackground: deck.deck_config?.background,
-    });
-  }
-
-  /**
    * Everything a `.tapizdeck` archive carries, in one authorized read (view-or-better, matching
-   * `getById`). Distinct from `getForExport`, which serves the PDF renderer: this one also returns
-   * `subjectId`, because bundling the deck's images means resolving their storage scope.
+   * `getById`). This one also returns `subjectId`, because bundling the deck's images means
+   * resolving their storage scope.
    */
   async loadForArchive(id: number, assistantId: number): Promise<Result<{
     title: string;

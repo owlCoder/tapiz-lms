@@ -189,7 +189,6 @@ export function buildAppRouters(
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
     decks: createDeckRouter(
       services.deckService,
-      services.deckPdfClient,
       services.inlineImageService,
       services.tapizTransferService,
       services.realtimeTokenService,

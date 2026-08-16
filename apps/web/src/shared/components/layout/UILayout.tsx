@@ -6,6 +6,7 @@ import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { IdleLockGuard } from "../../../features/auth";
+import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
 import { useApplySkin } from "../../hooks/useApplySkin";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
@@ -101,6 +102,18 @@ export default function Layout({
     window.addEventListener("tapiz:open-guide", openGuide);
     return () => window.removeEventListener("tapiz:open-guide", openGuide);
   }, []);
+
+  /*
+   * Proactively keeps the access token fresh for `assistant`/`student` (the SDK's `refreshableRoles`
+   * — staff get no silent refresh, only the idle-lock re-auth prompt in `useIdleLock`). Previously
+   * this only ran inside 3 opt-in autosave hooks, so a tab with no unsaved-work page open (e.g. just
+   * browsing) never refreshed until an actual request 401'd. Mounted once here in the authenticated
+   * shell so every route benefits, not just the pages that happened to wire it in already.
+   */
+  useEffect(() => {
+    if (!user) return;
+    return keepTokenFreshForUnload();
+  }, [user]);
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });

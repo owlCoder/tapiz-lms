@@ -73,7 +73,7 @@ per-request runtime dependencies.
 - [`apps/web/MAP.md`](apps/web/MAP.md) — frontend features and routes.
 - [`apps/android/MAP.md`](apps/android/MAP.md) — Android structure and SDK use.
 - [`apps/api/README.md`](apps/api/README.md) — API setup and environment.
-- [`apps/api/sql/migrations/README.md`](apps/api/sql/migrations/README.md) — schema state.
+- [`apps/api/CLAUDE.md`](apps/api/CLAUDE.md) — "Migrations / prod schema state" section for schema state (Drizzle-first, `npm run db:push`).
 - [`CHANGELOG.md`](CHANGELOG.md) — user-facing release history.
 - [`../_local/reference/lms/tapiz-lms-features.md`](../_local/reference/lms/tapiz-lms-features.md) — canonical implemented-feature inventory across API, web and Android.
 - [`../_local/reference/lms/lms-feature-proposals-backlog.md`](../_local/reference/lms/lms-feature-proposals-backlog.md) — deduplicated proposals that are not implemented.

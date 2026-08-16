@@ -32,45 +32,21 @@ Popuni bar ove obavezne varijable pre prvog pokretanja:
 
 Sve ostalo (`MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, itd.) može ostati prazno dok se ti servisi ne povežu — API radi bez njih, samo te funkcionalnosti (email, file upload) neće raditi dok se ne popune.
 
-### 2.2 Kreiranje šeme — SQL fajlovi u `sql/`, tim redosledom
+### 2.2 Kreiranje šeme — Drizzle push
 
 ```bash
-# Iz apps/api/, koristeći bilo koji Postgres klijent (psql, ili Node skripta kao ispod)
-# Redosled je OBAVEZAN — svaki fajl zavisi od prethodnog:
-
-psql "$CONNSTRING" -f sql/01_create.sql       # sve tabele + kolone (uključuje BYOS kolone već ugrađene)
-psql "$CONNSTRING" -f sql/02_indexes.sql      # svi indeksi
-psql "$CONNSTRING" -f sql/03_pg_cron.sql      # cleanup cron poslovi (zahteva pg_cron ekstenziju na Aiven — Services → Extensions → pg_cron)
+npm run db:push   # drizzle-kit push — čita src/Infrastructure/db/schema/index.ts, kreira sve tabele odjednom
 ```
 
-Jednokratne migracije (`04`–`06`: session-type typo fix, BYOS kolone, exam/team/syllabus tabele) su primenjene na prod i dev i obrisane — `01_create.sql` je jedini izvor šeme za svežu bazu.
+Jedna komanda kreira kompletnu šemu (sve tabele, kolone, indekse, constraint-e) iz `src/Infrastructure/db/schema/*.ts`. `drizzle.config.ts` čita `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`/`DB_SSL` iz `.env` (isti fajl iz koraka 2.1).
 
-Ako nemaš `psql` instaliran (Windows bez Postgres client tools), koristi Node umesto toga — repo već ima `pg` kao zavisnost:
+Opciono, samo za produkciju (cleanup cron poslovi):
 
-```js
-// run-sql.mjs — pokreni sa: node run-sql.mjs sql/01_create.sql
-import 'dotenv/config';
-import { Pool } from 'pg';
-import { readFileSync } from 'node:fs';
-
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT ?? 5432),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
-});
-
-const file = process.argv[2];
-await pool.query(readFileSync(file, 'utf8'));
-console.log(`Applied ${file}`);
-await pool.end();
+```bash
+psql "$CONNSTRING" -f sql/cron/03_pg_cron.sql
 ```
 
-Pokreni redom za `01`, `02`, `03`, `04` (preskoči `05`).
-
-> `03_pg_cron.sql` zahteva `pg_cron` ekstenziju uključenu na Aiven-u pre pokretanja (Aiven konzola → Services → tvoj Postgres servis → Extensions → uključi `pg_cron`). Ako koristiš lokalni Docker Postgres bez `pg_cron`, preskoči ovaj fajl — cleanup cron poslovi nisu neophodni za razvoj, samo za produkciju.
+> Zahteva `pg_cron` ekstenziju uključenu na Aiven-u pre pokretanja (Aiven konzola → Services → tvoj Postgres servis → Extensions → uključi `pg_cron`). Za lokalni razvoj preskoči ovaj fajl — cleanup cron poslovi nisu neophodni za razvoj, samo za produkciju.
 
 ### 2.3 Seed super admin naloga
 

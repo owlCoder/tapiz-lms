@@ -216,9 +216,8 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "apiKeyList",
   "apiKeyRevoke",
 
-  // decks (3)
+  // decks (2)
   "deckExportArchive",
-  "deckExportPdf",
   "deckSetLock",
 
   // integration (3)

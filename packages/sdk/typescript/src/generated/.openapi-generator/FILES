@@ -624,6 +624,7 @@ docs/PublishedFlashcardSetPublishRequest.md
 docs/ReleaseCalendarApi.md
 docs/ReleaseCalendarList200ResponseInner.md
 docs/ReleaseCalendarScheduleRequest.md
+docs/ReleaseContentCatalog200ResponseInner.md
 docs/ReportMonthly200Response.md
 docs/ReportWeekly200Response.md
 docs/ReportWeekly200ResponseReportsInner.md
@@ -1331,6 +1332,7 @@ model/published-flashcard-set-list200-response-inner.ts
 model/published-flashcard-set-publish-request.ts
 model/release-calendar-list200-response-inner.ts
 model/release-calendar-schedule-request.ts
+model/release-content-catalog200-response-inner.ts
 model/report-monthly200-response.ts
 model/report-weekly200-response-reports-inner-lowest-sessions-inner.ts
 model/report-weekly200-response-reports-inner-session-attendance-inner.ts

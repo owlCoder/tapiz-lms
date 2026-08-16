@@ -140,7 +140,6 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       const canEdit = owned || doc.permission === "edit" || doc.permission === "subject";
       return (
         <>
-          {iconButton(t("pdf.download"), () => actions.onDownloadDocumentPdf?.(doc), <Icon.Download size={13} />)}
           {canEdit && iconButton(t("actions.rename"), () => actions.onRenameDocument?.(doc), <Icon.Edit size={13} />)}
           {canEdit && iconButton(t("actions.duplicate"), () => actions.onDuplicateDocument?.(doc), <Icon.Copy size={13} />)}
           {/* Any reader may save a copy as a faculty template; the API re-checks read access. */}

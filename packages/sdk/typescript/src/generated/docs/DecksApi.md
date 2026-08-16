@@ -10,7 +10,6 @@ All URIs are relative to */api*
 |[**deckDuplicate**](#deckduplicate) | **POST** /decks/{id}/duplicate | |
 |[**deckExportArchive**](#deckexportarchive) | **GET** /decks/{id}/archive | |
 |[**deckExportArchiveBulk**](#deckexportarchivebulk) | **POST** /decks/archive/bulk | |
-|[**deckExportPdf**](#deckexportpdf) | **GET** /decks/{id}/pdf | |
 |[**deckFolderCreate**](#deckfoldercreate) | **POST** /deck-folders | |
 |[**deckFolderDelete**](#deckfolderdelete) | **DELETE** /deck-folders/{id} | |
 |[**deckFolderMove**](#deckfoldermove) | **POST** /deck-folders/{id}/move | |
@@ -358,61 +357,6 @@ const { status, data } = await apiInstance.deckExportArchiveBulk(
 
  - **Content-Type**: application/json
  - **Accept**: application/zip, application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Binary content |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **deckExportPdf**
-> File deckExportPdf()
-
-
-### Example
-
-```typescript
-import {
-    DecksApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DecksApi(configuration);
-
-let id: number; // (default to undefined)
-
-const { status, data } = await apiInstance.deckExportPdf(
-    id
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-**File**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/pdf, application/json
 
 
 ### HTTP response details

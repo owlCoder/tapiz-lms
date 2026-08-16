@@ -118,26 +118,6 @@ export const deckDuplicateContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
-/**
- * Binary PDF download, same shape as `timetableGetVersionPdf`/`billingPdf`: the browser gets the
- * bytes through the authenticated API, which renders via `tapiz-services/pdf` server-to-server.
- * `typescript`-only for the whole domain's reason plus the binary one — Android downloads PDFs
- * with a hand-written OkHttp call, not the generated Retrofit client.
- */
-export const deckExportPdfContract = defineContract({
-  operationId: "deckExportPdf",
-  tags: ["decks"],
-  method: "get",
-  path: "/:id/pdf",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
-  clientTargets: clients(),
-  request: { params: deckIdParamSchema },
-  responses: withErrors({
-    200: { binary: true, contentType: "application/pdf" },
-  }, [400, 401, 403, 404, 500]),
-});
-
 export const deckMoveContract = defineContract({
   operationId: "deckMove",
   tags: ["decks"],
@@ -327,7 +307,6 @@ export const decksContractManifest = defineContractRouter({
     deckUpdateContract,
     deckDeleteContract,
     deckDuplicateContract,
-    deckExportPdfContract,
     deckMoveContract,
     deckSetLockContract,
     deckRealtimeTokenContract,

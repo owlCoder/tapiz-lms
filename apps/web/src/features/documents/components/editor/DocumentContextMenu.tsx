@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import type { Editor } from "@tiptap/react";
+import { NodeSelection } from "@tiptap/pm/state";
 import * as Icon from "@tapizlabs/ui";
 import { ScissorsIcon } from "./ribbonPrimitives";
 import { useClipboardActions } from "./useClipboardActions";
@@ -68,6 +69,36 @@ export function DocumentContextMenu({ editor, state, editable, onClose }: Props)
   const hasSelection = !editor.state.selection.empty;
   const left = Math.max(8, Math.min(state.x, window.innerWidth - MENU_WIDTH - 8));
   const top = Math.max(8, Math.min(state.y, window.innerHeight - MENU_HEIGHT - 8));
+
+  const selection = editor.state.selection;
+  const imageSelection = selection instanceof NodeSelection && selection.node.type.name === "image"
+    ? { pos: selection.from, node: selection.node }
+    : null;
+  const isFloating = !!imageSelection?.node.attrs.floating;
+
+  const toggleImageFloating = () => {
+    if (!imageSelection) return;
+    if (isFloating) {
+      editor.chain().focus().setImageFloating(imageSelection.pos, { floating: false }).run();
+      return;
+    }
+    // Read the node's live on-screen position to seed its initial floating anchor — an inline
+    // image has no stored offset of its own, only wherever ProseMirror happened to lay it out.
+    const dom = editor.view.nodeDOM(imageSelection.pos) as HTMLElement | null;
+    const flowEl = dom?.closest(".tapiz-doc-flow") as HTMLElement | null;
+    let flowY = 0;
+    let x = 0;
+    if (dom && flowEl) {
+      const domRect = dom.getBoundingClientRect();
+      const flowRect = flowEl.getBoundingClientRect();
+      // `.tapiz-doc-flow` has 14mm top padding baked into the page-guide/floating-layer offset
+      // convention elsewhere, so subtract the DOM-measured flow origin only (no separate constant
+      // needed here since both rects already include real padding).
+      flowY = domRect.top - flowRect.top + flowEl.scrollTop;
+      x = domRect.left - flowRect.left;
+    }
+    editor.chain().focus().setImageFloating(imageSelection.pos, { floating: true, flowY, x }).run();
+  };
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
@@ -148,6 +179,14 @@ export function DocumentContextMenu({ editor, state, editable, onClose }: Props)
         disabled={!editable}
         onClick={() => runAsync(pasteSelection)}
       />
+      {imageSelection ? (
+        <MenuItem
+          label={isFloating ? t("editor.attachImage") : t("editor.detachImage")}
+          icon={isFloating ? <Icon.AlignLeft size={14} /> : <Icon.Layers size={14} />}
+          disabled={!editable}
+          onClick={() => run(toggleImageFloating)}
+        />
+      ) : null}
       <MenuItem
         label={t("actions.delete")}
         shortcut="Del"

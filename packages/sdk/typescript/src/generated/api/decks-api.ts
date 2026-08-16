@@ -300,43 +300,6 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckExportPdf: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('deckExportPdf', 'id', id)
-            const localVarPath = `/decks/{id}/pdf`
-                .replace('{id}', encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/pdf,application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @param {DocumentFolderCreateRequest} documentFolderCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1103,18 +1066,6 @@ export const DecksApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deckExportPdf(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deckExportPdf(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckExportPdf']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @param {DocumentFolderCreateRequest} documentFolderCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1395,15 +1346,6 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckExportPdf(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.deckExportPdf(id, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @param {DocumentFolderCreateRequest} documentFolderCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1625,14 +1567,6 @@ export interface DecksApiInterface {
 
     /**
      * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    deckExportPdf(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
-
-    /**
-     * 
      * @param {DocumentFolderCreateRequest} documentFolderCreateRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1844,16 +1778,6 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
      */
     public deckExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig) {
         return DecksApiFp(this.configuration).deckExportArchiveBulk(documentExportArchiveBulkRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deckExportPdf(id: number, options?: RawAxiosRequestConfig) {
-        return DecksApiFp(this.configuration).deckExportPdf(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

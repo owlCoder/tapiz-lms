@@ -5,7 +5,6 @@ export interface DocumentTreeActions {
   onSelect: (documentId: number) => void;
   onCreateDocumentInFolder?: (folder: FolderNodeDto) => void;
   onShareDocument?: (doc: DocumentNodeDto) => void;
-  onDownloadDocumentPdf?: (doc: DocumentNodeDto) => void;
   onRenameDocument?: (doc: DocumentNodeDto) => void;
   onDuplicateDocument?: (doc: DocumentNodeDto) => void;
   /** Saves the document as a reusable template for the caller's faculty. */

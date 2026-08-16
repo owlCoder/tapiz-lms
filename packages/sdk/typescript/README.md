@@ -118,7 +118,7 @@ Prefer public SDK entrypoints instead of deep file paths:
 import { authService } from "@tapizlabs/sdk/auth";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 import { scoreSheetService, excelService } from "@tapizlabs/sdk/score-sheets";
-import { documentService, downloadDocumentPdf } from "@tapizlabs/sdk/documents";
+import { documentService } from "@tapizlabs/sdk/documents";
 import apiClient from "@tapizlabs/sdk/client";
 import type { TapizSdkConfig } from "@tapizlabs/sdk/config";
 ```

@@ -11,7 +11,6 @@ import type { TiptapDoc } from "../models/DocumentContent";
 import { mergeDocumentTreeBuckets, type DocumentTreeDto } from "../models/DocumentTreeDto";
 import type { FolderNodeDto } from "../models/DocumentFolderDto";
 import { documentService } from "@tapizlabs/sdk/documents";
-import { downloadDocumentPdf } from "@tapizlabs/sdk/documents";
 import { folderService } from "@tapizlabs/sdk/documents";
 import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
@@ -236,18 +235,6 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
           await invalidate(subjectId);
         },
       ),
-    onDownloadDocumentPdf: (doc: DocumentNodeDto) =>
-      run(async () => {
-        const response = await documentService.get(doc.id);
-        const fullDoc = response.data;
-        await downloadDocumentPdf({
-          title: fullDoc.title,
-          content: fullDoc.content,
-          header: fullDoc.headerConfig,
-          footer: fullDoc.footerConfig,
-          pageConfig: fullDoc.pageConfig,
-        });
-      }),
     onDuplicateDocument: (doc: DocumentNodeDto) =>
       run(async () => {
         const copy = await documentService.duplicate(doc.id);

@@ -234,7 +234,6 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckDuplicate**](docs/DecksApi.md#deckduplicate) | **POST** /decks/{id}/duplicate |
 *DecksApi* | [**deckExportArchive**](docs/DecksApi.md#deckexportarchive) | **GET** /decks/{id}/archive |
 *DecksApi* | [**deckExportArchiveBulk**](docs/DecksApi.md#deckexportarchivebulk) | **POST** /decks/archive/bulk |
-*DecksApi* | [**deckExportPdf**](docs/DecksApi.md#deckexportpdf) | **GET** /decks/{id}/pdf |
 *DecksApi* | [**deckFolderCreate**](docs/DecksApi.md#deckfoldercreate) | **POST** /deck-folders |
 *DecksApi* | [**deckFolderDelete**](docs/DecksApi.md#deckfolderdelete) | **DELETE** /deck-folders/{id} |
 *DecksApi* | [**deckFolderMove**](docs/DecksApi.md#deckfoldermove) | **POST** /deck-folders/{id}/move |
@@ -540,6 +539,7 @@ Class | Method | HTTP request | Description
 *ReleaseCalendarApi* | [**releaseCalendarList**](docs/ReleaseCalendarApi.md#releasecalendarlist) | **GET** /release-calendar |
 *ReleaseCalendarApi* | [**releaseCalendarSchedule**](docs/ReleaseCalendarApi.md#releasecalendarschedule) | **POST** /release-calendar |
 *ReleaseCalendarApi* | [**releaseCalendarUnschedule**](docs/ReleaseCalendarApi.md#releasecalendarunschedule) | **DELETE** /release-calendar/{id} |
+*ReleaseCalendarApi* | [**releaseContentCatalog**](docs/ReleaseCalendarApi.md#releasecontentcatalog) | **GET** /release-calendar/catalog |
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly |
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly |
 *ResourceBookingApi* | [**resourceBookingAddRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingaddroomequipment) | **POST** /resource-booking/rooms/{roomId}/equipment |
@@ -1244,6 +1244,7 @@ Class | Method | HTTP request | Description
  - [PublishedFlashcardSetPublishRequest](docs/PublishedFlashcardSetPublishRequest.md)
  - [ReleaseCalendarList200ResponseInner](docs/ReleaseCalendarList200ResponseInner.md)
  - [ReleaseCalendarScheduleRequest](docs/ReleaseCalendarScheduleRequest.md)
+ - [ReleaseContentCatalog200ResponseInner](docs/ReleaseContentCatalog200ResponseInner.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)
  - [ReportWeekly200Response](docs/ReportWeekly200Response.md)
  - [ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)

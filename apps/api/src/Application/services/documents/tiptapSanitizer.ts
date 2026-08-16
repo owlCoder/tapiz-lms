@@ -99,6 +99,21 @@ function safeImageWidth(value: unknown): number | undefined {
   return Math.min(100, Math.round(n));
 }
 
+/**
+ * Ceiling for a floating image's `flowY`/`x`, in px. Generous on purpose: these are the editor's
+ * own CSS-pixel coordinate space (`.tapiz-doc-flow`'s `offsetTop`), which can legitimately run into
+ * the tens of thousands for a very long multi-page document — the bound here exists only to reject
+ * abusive/malformed payloads, not to constrain a real document's layout.
+ */
+const MAX_FLOATING_OFFSET_PX = 100_000;
+
+/** 0 <= value <= MAX_FLOATING_OFFSET_PX. Used for both `flowY` and `x`. */
+function safeFloatingOffset(value: unknown): number | undefined {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0 || n > MAX_FLOATING_OFFSET_PX) return undefined;
+  return Math.round(n);
+}
+
 /** Parses a CSS font-size like "12px"/"12pt"/"12" and clamps to the allowed range. */
 export interface TiptapSanitizeOptions {
   /** Documents default to 128px; fixed-canvas consumers such as Decks may override this. */
@@ -180,12 +195,25 @@ function sanitizeNodeAttrs(node: TiptapNode): Record<string, unknown> | undefine
     }
   }
   if (node.type === "image") {
-    // `src` is deliberately NOT copied — see safeFileId. Only these three attrs survive.
+    // `src` is deliberately NOT copied — see safeFileId. Only these attrs survive.
     const fileId = safeFileId(src.fileId);
     if (fileId) out.fileId = fileId;
     const width = safeImageWidth(src.width);
     if (width !== undefined) out.width = width;
     if (typeof src.alt === "string" && src.alt.trim()) out.alt = src.alt.trim().slice(0, 300);
+    // Floating position (see `imageExtension.ts` on the client for the coordinate-space rationale:
+    // `flowY` is an absolute offset from the top of the document flow, not a page index). `floating`
+    // only survives as `true` alongside a valid `flowY`/`x` pair — a malformed pair falls back to
+    // inline rather than floating with an undefined position.
+    if (src.floating === true) {
+      const flowY = safeFloatingOffset(src.flowY);
+      const x = safeFloatingOffset(src.x);
+      if (flowY !== undefined && x !== undefined) {
+        out.floating = true;
+        out.flowY = flowY;
+        out.x = x;
+      }
+    }
   }
   // Other node attrs (table colwidth, etc.) are not part of the PDF mapping and are intentionally dropped.
   return Object.keys(out).length ? out : undefined;

@@ -5,6 +5,13 @@ declare module "@tiptap/core" {
     storageImage: {
       /** Inserts an image that lives in the storage service, addressed by its file id. */
       setStorageImage: (attrs: { fileId: string; width?: number; alt?: string }) => ReturnType;
+      /**
+       * Toggles an existing image node (targeted by its document position) between inline flow and
+       * floating. `flowY`/`x` are required going floating (the caller computes them from the node's
+       * current DOM position — see `DocumentContextMenu`'s detach action) and ignored going back to
+       * inline, since an inline image has no free position of its own.
+       */
+      setImageFloating: (pos: number, attrs: { floating: boolean; flowY?: number; x?: number }) => ReturnType;
     };
   }
 }
@@ -55,6 +62,19 @@ export const StorageImage = Node.create<StorageImageOptions, StorageImageStorage
       fileId: { default: null },
       width: { default: null },
       alt: { default: null },
+      /*
+       * Floating position, v1 scope: always renders above text (no z-index attr — a deliberate
+       * simplification, not an oversight; true text-wrap/behind-text layering is out of scope).
+       * `flowY` is an absolute pixel offset from the top of `.tapiz-doc-flow`, in the same
+       * coordinate space `applyPageBreaks` already measures via `offsetTop` — NOT a page index.
+       * Storing a page index would go stale the moment earlier content reflows (pages are
+       * simulated, not real DOM containers); storing a flow-relative offset instead lets the
+       * overlay in `DocumentEditorTiptap.tsx` derive "which page it's currently on" live against
+       * `pageGuideTops`, self-correcting the same way hard page breaks already do.
+       */
+      floating: { default: false },
+      flowY: { default: null },
+      x: { default: null },
     };
   },
 
@@ -66,6 +86,33 @@ export const StorageImage = Node.create<StorageImageOptions, StorageImageStorage
     const fileId = node.attrs.fileId as string | null;
     const url = fileId ? this.storage.resolveUrl?.(fileId) : undefined;
     const width = Number(node.attrs.width) || null;
+    const floating = !!node.attrs.floating;
+    const flowY = Number(node.attrs.flowY);
+    const x = Number(node.attrs.x);
+
+    if (floating) {
+      // The React overlay (`.tapiz-doc-floating-images-layer`) is the sole visible renderer for a
+      // floating image — it needs live `pageGuideTops` from component state, which this static
+      // `renderHTML` cannot access. This node still occupies its ProseMirror document position (so
+      // selection/undo/copy-paste keep working), but must render invisibly here or the same image
+      // paints twice: once inline via this node, once in the overlay. `display: none` (not just
+      // `position: absolute`) is what actually removes it from paint, not just from layout flow.
+      return [
+        "img",
+        mergeAttributes(HTMLAttributes, {
+          src: url ?? "",
+          alt: (node.attrs.alt as string | null) ?? "",
+          "data-file-id": fileId ?? "",
+          class: "tapiz-doc-image tapiz-doc-floating-image-source",
+          "data-floating": "",
+          "data-flow-y": Number.isFinite(flowY) ? String(flowY) : "",
+          style: `display: none;${Number.isFinite(x) ? ` left: ${x}px;` : ""}`,
+        }),
+      ];
+    }
+
+    const styleParts: string[] = [];
+    if (width) styleParts.push(`width: ${width}%`);
     return [
       "img",
       mergeAttributes(HTMLAttributes, {
@@ -73,7 +120,7 @@ export const StorageImage = Node.create<StorageImageOptions, StorageImageStorage
         alt: (node.attrs.alt as string | null) ?? "",
         "data-file-id": fileId ?? "",
         class: "tapiz-doc-image",
-        ...(width ? { style: `width: ${width}%` } : {}),
+        ...(styleParts.length ? { style: styleParts.join("; ") } : {}),
       }),
     ];
   },
@@ -84,8 +131,19 @@ export const StorageImage = Node.create<StorageImageOptions, StorageImageStorage
     return [{
       tag: "img[data-file-id]",
       getAttrs: (element) => {
-        const fileId = (element as HTMLElement).getAttribute("data-file-id");
-        return fileId ? { fileId } : false;
+        const el = element as HTMLElement;
+        const fileId = el.getAttribute("data-file-id");
+        if (!fileId) return false;
+        const floating = el.hasAttribute("data-floating");
+        if (!floating) return { fileId };
+        const flowY = Number(el.getAttribute("data-flow-y"));
+        const left = Number.parseFloat(el.style.left || "");
+        return {
+          fileId,
+          floating: true,
+          flowY: Number.isFinite(flowY) ? flowY : null,
+          x: Number.isFinite(left) ? left : null,
+        };
       },
     }];
   },
@@ -94,6 +152,17 @@ export const StorageImage = Node.create<StorageImageOptions, StorageImageStorage
     return {
       setStorageImage: (attrs) => ({ commands }) =>
         commands.insertContent({ type: this.name, attrs }),
+      setImageFloating: (pos, attrs) => ({ tr, dispatch }) => {
+        const node = tr.doc.nodeAt(pos);
+        if (!node || node.type.name !== "image") return false;
+        if (dispatch) {
+          const nextAttrs = attrs.floating
+            ? { ...node.attrs, floating: true, flowY: attrs.flowY ?? 0, x: attrs.x ?? 0 }
+            : { ...node.attrs, floating: false, flowY: null, x: null };
+          tr.setNodeMarkup(pos, undefined, nextAttrs);
+        }
+        return true;
+      },
     };
   },
 });

@@ -18,9 +18,10 @@ import { useDocumentTitleEdit } from "../hooks/useDocumentTitleEdit";
 import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortcuts";
 import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
 import { collectImageFileIds } from "../models/DocumentContent";
-import { documentService, downloadDocumentPdf } from "@tapizlabs/sdk/documents";
+import { documentService } from "@tapizlabs/sdk/documents";
 import { useToast } from "../../../shared/hooks/useToast";
-import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
+import { DocumentEditorTiptap, type DocumentExportHandle } from "./DocumentEditorTiptap";
+import { exportDocumentPdf } from "./editor/exportDocumentPdf";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
 import { LinkDialog } from "./editor/LinkDialog";
@@ -354,24 +355,49 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     }
   }, [doc, flush, showToast, t]);
 
+/*
+   * Client-side raster export, not a server round-trip and not `window.print()`. The print-dialog
+   * approach was rejected: the dialog itself (destination picker, "More settings" margin/header-
+   * footer controls, the browser's own page-URL/date footer) is owned entirely by the browser, with
+   * no CSS or JS hook to skip it or suppress its chrome — it cannot produce a one-click download.
+   * `html2canvas-pro` (the actively-maintained fork; plain `html2canvas` does not resolve modern CSS
+   * color functions like `color-mix()`, which the design system's tokens use throughout) rasterizes
+   * the real `.tapiz-doc-sheet` DOM, and `exportDocumentPdf` slices that bitmap into jsPDF pages at
+   * the same `pageGuideTops` the on-screen page-guide bands already use. Trade-off, accepted
+   * deliberately: exported text is an image, not selectable — see `exportDocumentPdf.ts`.
+   */
+  const exportHandleRef = useRef<DocumentExportHandle | null>(null);
+  const onExportHandleChange = useCallback((handle: DocumentExportHandle | null) => {
+    exportHandleRef.current = handle;
+  }, []);
+
   const onDownloadPdf = useCallback(async () => {
     if (!doc) return;
+    const handle = exportHandleRef.current;
+    if (!handle) return;
+    // Guards the same race the disabled button prop below prevents in the normal click path: an
+    // image whose signed URL hasn't resolved yet renders as a broken placeholder, and that broken
+    // bitmap is exactly what `exportDocumentPdf`'s html2canvas capture would freeze into the file.
+    if (imagesLoading) {
+      showToast(t("editor.imagesStillLoading"), false);
+      return;
+    }
     setExportingPdf(true);
     try {
       await flush();
-      await downloadDocumentPdf({
-        title: doc.title,
-        content: draftRef.current.content,
-        header: draftRef.current.headerConfig,
-        footer: draftRef.current.footerConfig,
-        pageConfig: draftRef.current.pageConfig,
+      await exportDocumentPdf({
+        sheetEl: handle.sheetEl,
+        pageGuideTops: handle.pageGuideTops,
+        pageWidthMm: handle.pageWidthMm,
+        pageHeightMm: handle.pageHeightMm,
+        fileName: `${doc.title || t("templates.defaultTitle")}.pdf`,
       });
     } catch {
       showToast(t("errors.generic"), false);
     } finally {
       setExportingPdf(false);
     }
-  }, [doc, flush, showToast, t]);
+  }, [doc, flush, showToast, t, imagesLoading]);
 
   /*
    * Ctrl/Cmd+S is intercepted in the editor whether or not the document is currently writable. The
@@ -511,8 +537,14 @@ export function DocumentEditor({ documentId, onBack }: Props) {
             <PresenceBar members={presenceMembers} namespace="documents" />
             <ToolButton
               onClick={onDownloadPdf}
-              title={exportingPdf ? t("actions.exportPdfBusy") : t("actions.exportPdf")}
-              disabled={exportingPdf}
+              title={
+                exportingPdf
+                  ? t("actions.exportPdfBusy")
+                  : imagesLoading
+                    ? t("editor.imagesStillLoading")
+                    : t("actions.exportPdf")
+              }
+              disabled={exportingPdf || imagesLoading}
             >
               {exportingPdf
                 ? <RefreshCw size={15} className="animate-spin" />
@@ -603,6 +635,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
           onReady={onEditorReady}
           resolveImageUrl={urlFor}
           imagesLoading={imagesLoading}
+          onExportHandleChange={onExportHandleChange}
         />
         {/* Hidden picker driven by the ribbon's image button. */}
         <input

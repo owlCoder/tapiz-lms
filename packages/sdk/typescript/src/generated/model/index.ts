@@ -519,6 +519,7 @@ export * from './published-flashcard-set-list200-response-inner';
 export * from './published-flashcard-set-publish-request';
 export * from './release-calendar-list200-response-inner';
 export * from './release-calendar-schedule-request';
+export * from './release-content-catalog200-response-inner';
 export * from './report-monthly200-response';
 export * from './report-weekly200-response';
 export * from './report-weekly200-response-reports-inner';

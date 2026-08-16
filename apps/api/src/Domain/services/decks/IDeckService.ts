@@ -7,7 +7,6 @@ import type {
   AcquireDeckLeaseDto, RefreshDeckLeaseDto, ReleaseDeckLeaseDto, DeckLeaseDto,
 } from "../../dto/decks/DeckLeaseDto";
 import type { ShareDeckDto, DeckShareListItem } from "../../dto/decks/DeckShareDto";
-import type { DeckExportDto } from "../../dto/decks/DeckExportDto";
 
 export interface IDeckService {
   getTree(subjectId: number, assistantId: number): Promise<Result<DeckTreeDto>>;
@@ -39,8 +38,6 @@ export interface IDeckService {
   move(id: number, assistantId: number, dto: MoveDeckDto): Promise<Result<DeckDto>>;
   /** Owner-only durable content freeze; unrelated to the short-lived edit lease below. */
   setLock(id: number, assistantId: number, dto: SetDeckLockDto): Promise<Result<DeckDto>>;
-  /** Slides + title for PDF export, gated by the same view-or-better permission as `getById`. */
-  getForExport(id: number, assistantId: number): Promise<Result<DeckExportDto>>;
 
   /**
    * Authorizes an inline-image upload and resolves the deck's subject.

@@ -1,6 +1,5 @@
 import { Hono } from "hono";
 import type { IDeckService } from "../../../Domain/services/decks/IDeckService";
-import type { DeckPdfClient } from "../../../Application/services/decks/DeckPdfClient";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import type { RealtimeTokenService } from "../../../Application/services/realtime/RealtimeTokenService";
 import { sendError } from "../../middleware/errorHandler";
@@ -19,7 +18,6 @@ import {
   deckDuplicateContract,
   deckExportArchiveContract,
   deckExportArchiveBulkContract,
-  deckExportPdfContract,
   deckGetByIdContract,
   deckGetSharesContract,
   deckMoveContract,
@@ -38,7 +36,6 @@ import { archiveFileName } from "../../../Application/services/transfer/tapizArc
 
 export function createDeckRouter(
   deckService: IDeckService,
-  pdfClient: DeckPdfClient,
   imageService: InlineImageService,
   transferService: TapizTransferService,
   realtimeTokenService: RealtimeTokenService,
@@ -86,26 +83,6 @@ export function createDeckRouter(
       const result = await deckService.move(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, deckMoveContract, 200, result.value);
-    },
-
-    deckExportPdf: async (c, { params }) => {
-      const result = await deckService.getForExport(params.id, c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-
-      try {
-        const pdfBytes = await pdfClient.renderDeck(result.value.content, {
-          title: result.value.title,
-          defaultBackground: result.value.defaultBackground,
-        });
-        // Deck titles are free text (often Cyrillic), which `Content-Disposition` cannot carry
-        // reliably, so the filename stays id-based like the timetable/billing PDF routes; the
-        // client renames the download using the title it already has.
-        c.header("Content-Disposition", `attachment; filename="prezentacija-${params.id}.pdf"`);
-        c.header("Cache-Control", "private, no-store");
-        return respond(c, deckExportPdfContract, 200, pdfBytes as unknown as BodyInit);
-      } catch {
-        return sendError(c, structuredError(MessageCode.DECK_PDF_RENDER_FAILED), 500);
-      }
     },
 
     /*

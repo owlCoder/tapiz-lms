@@ -3,6 +3,7 @@ import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { InlineImageService } from "../media/InlineImageService";
+import { sniffImageMime, type SniffedImage } from "../media/imageSniff";
 import {
   TAPIZ_ARCHIVE_FORMAT,
   TAPIZ_ARCHIVE_VERSION,
@@ -155,6 +156,15 @@ export class TapizTransferService {
      * Re-upload each bundled image and build the old->new id map. `InlineImageService.upload` still
      * sniffs the real MIME from the bytes, so a crafted archive cannot smuggle a non-image through
      * by naming its entry `media/<uuid>`.
+     *
+     * The re-upload filename needs a real extension, not the bare `media/<uuid>` entry name: the
+     * storage service's file-type gate (`extensionOf`/`checkDeclaredType` in
+     * `tapiz-services/storage`) decides allow/reject from the FILENAME's extension, not the
+     * multipart part's declared Content-Type — an extension-less filename was silently rejected
+     * (415 FILE_TYPE_NOT_ALLOWED) on every archive import, dropping every image without surfacing an
+     * error to the user (the "skipped media entry" path below is designed to tolerate a genuinely
+     * corrupt/oversized entry, so it swallowed this too). Sniffing here, before the upload call, is
+     * what lets the filename carry the extension the gate needs.
      */
     const idMap = new Map<string, string>();
     let mediaCount = 0;
@@ -164,15 +174,22 @@ export class TapizTransferService {
       if (++mediaCount > MAX_MEDIA_FILES) break;
       if (bytes.byteLength > MAX_MEDIA_BYTES) continue;
 
+      const buffer = Buffer.from(bytes);
+      const sniffed = sniffImageMime(buffer);
+      if (!sniffed) {
+        this.logger.warn("[TapizTransferService.import] skipped media entry (not a recognized image)", { entryName });
+        continue;
+      }
+
       const uploaded = await this.images.upload({
         subjectId: params.subjectId,
         actorId: params.actorId,
         folderPath: params.folderPath,
-        fileName: originalId,
-        mimeType: "application/octet-stream",
-        buffer: Buffer.from(bytes),
+        fileName: `${originalId}.${extensionForMime(sniffed.mimeType)}`,
+        mimeType: sniffed.mimeType,
+        buffer,
       });
-      // A rejected image (not a real image, too large) must not abort the whole import; the
+      // A rejected image (too large, storage error) must not abort the whole import; the
       // reference is simply left unmapped and drops out below.
       if (uploaded.ok) idMap.set(originalId, uploaded.value.fileId);
       else this.logger.warn("[TapizTransferService.import] skipped media entry", { entryName });
@@ -187,6 +204,15 @@ export class TapizTransferService {
 
 function safeJson(text: string): unknown {
   try { return JSON.parse(text); } catch { return null; }
+}
+
+/** Matches `sniffImageMime`'s `SniffedImage["mimeType"]` union — the only MIME types it ever returns. */
+function extensionForMime(mimeType: SniffedImage["mimeType"]): string {
+  switch (mimeType) {
+    case "image/png": return "png";
+    case "image/jpeg": return "jpg";
+    case "image/webp": return "webp";
+  }
 }
 
 /**

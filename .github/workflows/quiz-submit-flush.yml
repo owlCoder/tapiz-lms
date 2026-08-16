@@ -1,8 +1,13 @@
 name: Quiz Submit Flush
 
+# Cold-start backstop only, not the primary flush path: the in-process QuizSubmitFlushWorker already
+# flushes every 60s (QUIZ_SUBMIT_FLUSH_INTERVAL_MS) on any warm Vercel instance — this cron only
+# matters when no instance has been warm for a while. Hourly keeps GitHub Actions minute usage sane
+# (a 5-minute cadence alone burned ~8640 min/month, more than the entire Pro quota) while still
+# guaranteeing a flush at least once an hour even in a fully cold-start scenario.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 jobs:

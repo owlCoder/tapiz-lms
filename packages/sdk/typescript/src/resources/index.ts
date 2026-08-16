@@ -4,7 +4,7 @@ import { analyticsService } from "./analytics";
 import { attendanceService, sessionService } from "./attendance";
 import { auditService } from "./audit";
 import { authService } from "./auth";
-import { documentService, downloadDocumentPdf, folderService } from "./documents";
+import { documentService, folderService } from "./documents";
 import { draftService } from "./drafts";
 import { facultyAnalyticsService, facultyManagerService } from "./faculty-manager";
 import { formService } from "./forms";
@@ -92,7 +92,6 @@ export const resources = {
   audit: auditService,
   auth: authService,
   documents: documentService,
-  documentPdf: { downloadDocumentPdf },
   folders: folderService,
   drafts: draftService,
   facultyAnalytics: facultyAnalyticsService,

@@ -111,13 +111,10 @@ remains queryable forever, only per-session detail is dropped.
 
 ## DDL for environments
 
-Dev uses `drizzle-kit push` / manual DDL.
-
-> **`attendance_summaries` now lives in `sql/migrations/2026-07-28_attendance_summaries.sql`**
-> and is applied to prod as of 2026-07-28. Run the migration file; the copy below
-> is kept as documentation of the retention design. The other statements in this
-> block (the `universities.*_retention_months` columns and
-> `idx_quiz_attempts_submitted_at`) are also already applied to prod.
+Schema (including `attendance_summaries`, `universities.*_retention_months` columns, and
+`idx_quiz_attempts_submitted_at`) is defined in `src/Infrastructure/db/schema/*.ts` and applied
+with `npm run db:push` (both dev and prod — see `CLAUDE.md` "Migrations / prod schema state").
+The copy below is kept as documentation of the retention design, not the thing you run.
 
 For reference, the additive statements are:
 

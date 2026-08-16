@@ -1,6 +1,5 @@
 import { DeckService } from "../../../Application/services/decks/DeckService";
 import { DeckFolderService } from "../../../Application/services/decks/DeckFolderService";
-import { DeckPdfClient } from "../../../Application/services/decks/DeckPdfClient";
 import { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import { TapizTransferService } from "../../../Application/services/transfer/TapizTransferService";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
@@ -14,7 +13,7 @@ export function buildDeckServices(
   logger: ILogger,
   storage: IFileStorageProvider,
   scopeResolver: SubjectScopeResolver,
-): Pick<AppServices, "deckService" | "deckFolderService" | "deckPdfClient" | "inlineImageService" | "tapizTransferService"> {
+): Pick<AppServices, "deckService" | "deckFolderService" | "inlineImageService" | "tapizTransferService"> {
   // Domain-agnostic on purpose: Decks and Docs share one copy of the inline-image rules.
   const inlineImageService = new InlineImageService(storage, scopeResolver, logger);
   return {
@@ -26,11 +25,5 @@ export function buildDeckServices(
      * reason: one archive reader/writer serves `.tapizdoc` and `.tapizdeck`.
      */
     tapizTransferService: new TapizTransferService(inlineImageService, logger),
-    // Stateless HTTP client — built inline here for the same reason `timetablePdfClient` is:
-    // it holds only config, so it needs no DI lifecycle of its own.
-    deckPdfClient: new DeckPdfClient({
-      baseUrl: process.env.PDF_SERVICE_URL ?? "",
-      secret: process.env.PDF_SERVICE_SECRET ?? "",
-    }),
   };
 }
