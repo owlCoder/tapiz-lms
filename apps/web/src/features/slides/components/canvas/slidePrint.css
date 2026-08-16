@@ -1,11 +1,9 @@
 /*
- * `.tapiz-deck-print-layer` renders every slide at once (unlike the live editor, which only mounts
- * the active one) so PDF export has something to rasterize — see `DeckPrintLayer.tsx` and
- * `exportDeckPdf.ts`. Kept off-screen at all times rather than shown/hidden around the export call,
- * since export just queries the already-rendered `.tapiz-deck-print-page` nodes directly.
+ * PDF export descriptors only — no slide DOM is kept mounted here anymore.
+ * `DeckPrintLayer` stores the slide object + image resolver on each descriptor and `exportDeckPdf`
+ * renders one real slide at a time into its own temporary isolated root. `display: none` guarantees
+ * this registry contributes no layout, paint or accessibility work while the editor is open.
  */
 .tapiz-deck-print-layer {
-  position: fixed;
-  left: -99999px;
-  top: 0;
+  display: none;
 }
