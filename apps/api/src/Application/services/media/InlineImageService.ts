@@ -1,4 +1,4 @@
-import { Result, Ok, ErrCode } from "../../../shared/result";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { MAX_INLINE_IMAGE_SIZE, ALLOWED_INLINE_IMAGE_MIME_TYPES } from "../../../shared/fileUpload";
 import type { IFileStorageProvider, StoredFileListItem } from "../../../Domain/ports/IFileStorageProvider";
@@ -25,7 +25,7 @@ export interface InlineImageLibraryItem {
 }
 
 const LIBRARY_FOLDERS = ["documents/", "decks/"] as const;
-const LIBRARY_PAGE_SIZE = 200;
+const LIBRARY_PAGE_SIZE = 100;
 
 /**
  * Upload + URL resolution for images embedded inline in Tapiz Docs and Tapiz Decks.
@@ -148,8 +148,16 @@ export class InlineImageService {
     return Ok([...unique.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
   }
 
-  /** Permanently removes one subject-scoped asset from storage. */
+  /**
+   * Permanently removes one editor-library asset. The membership check is essential: storage scope
+   * also contains materials and other subject files, so a guessed UUID must never let this editor
+   * endpoint delete a non-editor attachment.
+   */
   async deleteLibraryImage(subjectId: number, actorId: number, fileId: string): Promise<Result<void>> {
+    const library = await this.listLibrary(subjectId);
+    if (!library.ok) return Err(library.error, library.statusCode);
+    if (!library.value.some((item) => item.fileId === fileId)) return ErrCode(MessageCode.FILE_NOT_FOUND);
+
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     try {
       await this.storage.delete(fileId, scope, `assistant:${actorId}`);
