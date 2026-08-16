@@ -52,8 +52,8 @@ export async function exportDocumentPdf(params: {
 
   // Export is independent from the user's editor zoom. Collapsing the visual inter-page gap keeps
   // the capture as N contiguous physical pages; the dark editor canvas is never part of the bitmap.
-  const previousInlineZoom = sheetEl.style.zoom;
-  sheetEl.style.zoom = "1";
+  const previousInlineZoom = sheetEl.style.getPropertyValue("zoom");
+  sheetEl.style.setProperty("zoom", "1");
   sheetEl.classList.add("tapiz-doc-exporting");
   await nextPaint();
 
@@ -78,7 +78,8 @@ export async function exportDocumentPdf(params: {
     });
   } finally {
     sheetEl.classList.remove("tapiz-doc-exporting");
-    sheetEl.style.zoom = previousInlineZoom;
+    if (previousInlineZoom) sheetEl.style.setProperty("zoom", previousInlineZoom);
+    else sheetEl.style.removeProperty("zoom");
   }
 
   const pxPerMm = canvas.width / pageWidthMm;
