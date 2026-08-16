@@ -1,7 +1,7 @@
 import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { MAX_INLINE_IMAGE_SIZE, ALLOWED_INLINE_IMAGE_MIME_TYPES } from "../../../shared/fileUpload";
-import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IFileStorageProvider, StoredFileListItem } from "../../../Domain/ports/IFileStorageProvider";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
@@ -14,6 +14,18 @@ export interface InlineImageUploadResult {
   width: number | null;
   height: number | null;
 }
+
+/** Metadata shown in the reusable, subject-scoped editor media library. */
+export interface InlineImageLibraryItem {
+  fileId: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+const LIBRARY_FOLDERS = ["documents/", "decks/"] as const;
+const LIBRARY_PAGE_SIZE = 200;
 
 /**
  * Upload + URL resolution for images embedded inline in Tapiz Docs and Tapiz Decks.
@@ -98,6 +110,56 @@ export class InlineImageService {
       width: sniffed.width,
       height: sniffed.height,
     });
+  }
+
+  /**
+   * Returns the newest editor-uploaded images in this subject, across both Docs and Decks. Storage
+   * keeps one subject scope for both domains, so the same `fileId` can be inserted into either
+   * editor without copying bytes or weakening tenant isolation.
+   */
+  async listLibrary(subjectId: number): Promise<Result<InlineImageLibraryItem[]>> {
+    const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
+    const found: StoredFileListItem[] = [];
+
+    try {
+      // Two bounded storage calls, one per editor folder root. Imported archive images live under
+      // `documents/imported` / `decks/imported`, so the prefix listing includes them too.
+      for (const folderPath of LIBRARY_FOLDERS) {
+        const page = await this.storage.list(scope, { folderPath, limit: LIBRARY_PAGE_SIZE });
+        found.push(...page.items);
+      }
+    } catch (e) {
+      this.logger.error("[InlineImageService.listLibrary] storage error", { subjectId, error: e });
+      return ErrCode(MessageCode.INTERNAL_ERROR);
+    }
+
+    const unique = new Map<string, InlineImageLibraryItem>();
+    for (const file of found) {
+      if (!ALLOWED_INLINE_IMAGE_MIME_TYPES.has(file.mimeType)) continue;
+      unique.set(file.fileId, {
+        fileId: file.fileId,
+        name: file.name,
+        mimeType: file.mimeType,
+        sizeBytes: file.sizeBytes,
+        createdAt: file.createdAt,
+      });
+    }
+
+    return Ok([...unique.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+  }
+
+  /** Permanently removes one subject-scoped asset from storage. */
+  async deleteLibraryImage(subjectId: number, actorId: number, fileId: string): Promise<Result<void>> {
+    const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
+    try {
+      await this.storage.delete(fileId, scope, `assistant:${actorId}`);
+      return Ok(undefined);
+    } catch (e) {
+      this.logger.error("[InlineImageService.deleteLibraryImage] storage error", {
+        subjectId, fileId, error: e,
+      });
+      return ErrCode(MessageCode.INTERNAL_ERROR);
+    }
   }
 
   /**
