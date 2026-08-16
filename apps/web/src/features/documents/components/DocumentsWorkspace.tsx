@@ -50,20 +50,6 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
   const importSubjectIdRef = useRef<number | null>(null);
   const [importSubjectOpen, setImportSubjectOpen] = useState(false);
 
-  /*
-   * The empty state has no destination context. Unlike the old `subjects[0]` fallback, import asks
-   * explicitly when several subjects are available, matching the create gallery beside it. With a
-   * single subject the extra dialog would add no information, so the file picker opens directly.
-   */
-  const requestImport = () => {
-    if (subjects.length === 1) {
-      importSubjectIdRef.current = subjects[0].id;
-      importer.pick();
-      return;
-    }
-    setImportSubjectOpen(true);
-  };
-
   const importer = useArchiveImport({
     upload: async (file) => {
       const subjectId = importSubjectIdRef.current;
@@ -83,6 +69,21 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
       showToast(t("actions.importFailed"), false);
     },
   });
+
+  /*
+   * The empty state has no destination context. Unlike the old `subjects[0]` fallback, import asks
+   * explicitly when several subjects are available, matching the create gallery beside it. With a
+   * single subject the extra dialog would add no information, so the file picker opens directly.
+   */
+  const requestImport = () => {
+    const onlySubject = subjects.length === 1 ? subjects[0] : undefined;
+    if (onlySubject) {
+      importSubjectIdRef.current = onlySubject.id;
+      importer.pick();
+      return;
+    }
+    setImportSubjectOpen(true);
+  };
 
   return (
     /*
