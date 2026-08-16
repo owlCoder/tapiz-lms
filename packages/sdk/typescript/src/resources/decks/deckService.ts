@@ -6,7 +6,9 @@ import type {
 } from "../../contracts/decks/models/DeckDto";
 import type { DeckTreeDto } from "../../contracts/decks/models/DeckTreeDto";
 import type { DeckLeaseDto, RealtimeTokenDto } from "../../contracts/decks/models/DeckLeaseDto";
-import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
+import type {
+  InlineImageDto, InlineImageLibraryItemDto, InlineImageUrlDto,
+} from "../../contracts/media/models/InlineImageDto";
 
 export const deckService = {
   tree: (subjectId: number) =>
@@ -87,6 +89,14 @@ export const deckService = {
   /** Re-signs an image URL; signed URLs expire, so call this when opening a deck. */
   getImageUrl: (id: number, fileId: string) =>
     apiClient.get<InlineImageUrlDto>(`/decks/${id}/images/${fileId}`),
+
+  /** Subject-scoped reusable image library shared by Docs and Decks. */
+  listImageLibrary: (subjectId: number) =>
+    apiClient.get<InlineImageLibraryItemDto[]>(`/media-library/subjects/${subjectId}/images`),
+
+  /** Permanently deletes one reusable subject asset. */
+  deleteLibraryImage: (subjectId: number, fileId: string) =>
+    apiClient.delete(`/media-library/subjects/${subjectId}/images/${fileId}`),
 
   // --- lease ---
   acquireLease: (id: number, sessionId: string) =>
