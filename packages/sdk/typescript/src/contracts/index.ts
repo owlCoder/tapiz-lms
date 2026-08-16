@@ -14,6 +14,7 @@ export * from "./decks/models/DeckDto";
 export * from "./decks/models/DeckFolderDto";
 export * from "./decks/models/DeckLeaseDto";
 export * from "./decks/models/DeckTreeDto";
+export * from "./media/models/InlineImageDto";
 export * from "./forms/models/Form";
 export * from "./forms/models/FormQuestion";
 export * from "./forms/models/FormResponse";
