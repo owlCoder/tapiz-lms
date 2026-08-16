@@ -1,44 +1,156 @@
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
+import { SlideCanvas } from "./SlideCanvas";
+import { DeckImageProvider } from "./DeckImageContext";
+import type { DeckPrintPageElement } from "./DeckPrintLayer";
 
 /** Standard 16:9 presentation page: 13.333 x 7.5 in. */
 const PAGE_WIDTH_MM = 338.6667;
 const PAGE_HEIGHT_MM = 190.5;
 /**
- * SlideCanvas is already 1920x1080 CSS px. At the standard 13.333-inch PDF width, scale=1 is
- * effectively 144 DPI, so a 1.5x capture only creates 2.25x more pixels without improving the
- * useful print density.
+ * 1280x720 is 96 DPI at the exported 13.333-inch page width. Slides are screen-first content, so
+ * 720p keeps text and vector-like shapes crisp at normal viewing/printing sizes while cutting the
+ * raster pixel count to 44% of the old 1920x1080 capture.
  */
-const RASTER_SCALE = 1;
-const JPEG_QUALITY = 0.82;
+const RASTER_SCALE = 2 / 3;
+const JPEG_QUALITY = 0.78;
+const JPEG_FALLBACK_QUALITY = 0.64;
+const JPEG_SOFT_LIMIT_BYTES = 900 * 1024;
 
-/**
- * Encodes through Blob rather than `toDataURL`: base64 duplicates the whole page bitmap in JS
- * memory, which is exactly the spike that hurts lower-memory clients during a long deck export.
- */
-async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array> {
-  const blob = await new Promise<Blob>((resolve, reject) => {
+const noopSelect = () => {};
+const noopChange = () => {};
+const noopCommit = () => {};
+
+function nextPaint(): Promise<void> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+}
+
+function yieldToBrowser(): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, 0));
+}
+
+async function canvasToJpegBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+  return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (value) => value ? resolve(value) : reject(new Error("Failed to encode slide image")),
       "image/jpeg",
-      JPEG_QUALITY,
+      quality,
     );
   });
-  return new Uint8Array(await blob.arrayBuffer());
 }
 
 /**
- * Rasterizes every `.tapiz-deck-print-page` (rendered by `DeckPrintLayer`, one per slide, already
- * portaled onto `document.body`) into its own jsPDF page. Each slide is processed and released before
- * the next one starts so the exporter never retains a stack of large RGBA canvases in Chrome.
+ * Most slides land far below the soft limit at 720p. Photo-heavy slides get one cheaper re-encode
+ * rather than forcing every page to use low JPEG quality; this keeps a pathological deck from
+ * creeping back toward hundreds of megabytes while preserving text-heavy slides at the higher
+ * default quality.
+ */
+async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array> {
+  let blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
+  if (blob.size > JPEG_SOFT_LIMIT_BYTES) {
+    blob = await canvasToJpegBlob(canvas, JPEG_FALLBACK_QUALITY);
+  }
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function waitForRenderedImages(root: HTMLElement): Promise<void> {
+  const images = Array.from(root.querySelectorAll<HTMLImageElement>("img"));
+  await Promise.all(images.map(async (image) => {
+    if (!image.src) return;
+    if (!image.complete) {
+      await new Promise<void>((resolve) => {
+        const done = () => resolve();
+        image.addEventListener("load", done, { once: true });
+        image.addEventListener("error", done, { once: true });
+      });
+    }
+    try {
+      await image.decode();
+    } catch {
+      // html2canvas will render the normal placeholder/broken state; one bad image must not abort
+      // an otherwise valid deck export.
+    }
+  }));
+}
+
+interface IgnoredBodyChild {
+  element: Element;
+  previous: string | null;
+}
+
+/**
+ * html2canvas clones the owner document before it paints the requested element. Marking the live
+ * application siblings as ignored keeps that clone from duplicating the entire editor, sorter,
+ * dialogs and descriptor registry for every slide. Stylesheets/fonts in <head> remain available.
+ */
+function isolateCanvasClone(host: HTMLElement): IgnoredBodyChild[] {
+  const changed: IgnoredBodyChild[] = [];
+  for (const element of Array.from(document.body.children)) {
+    if (element === host) continue;
+    const previous = element.getAttribute("data-html2canvas-ignore");
+    changed.push({ element, previous });
+    element.setAttribute("data-html2canvas-ignore", "true");
+  }
+  return changed;
+}
+
+function restoreCanvasClone(changed: IgnoredBodyChild[]): void {
+  for (const { element, previous } of changed) {
+    if (previous === null) element.removeAttribute("data-html2canvas-ignore");
+    else element.setAttribute("data-html2canvas-ignore", previous);
+  }
+}
+
+function downloadBlob(blob: Blob, fileName: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+/**
+ * Exports descriptors registered by `DeckPrintLayer` without ever mounting the whole deck at once.
  *
- * The PDF stores the browser-produced JPEG bytes directly. This is intentionally not PNG: a deck
- * dominated by text/shapes still produces a full 1920x1080 bitmap per page, and lossless PNG pages
- * made the 28-slide identity-check deck reach roughly 374 MB.
+ * Old flow: every slide permanently existed as a 1920x1080 off-screen `SlideCanvas`, then every
+ * html2canvas call cloned a document that contained all of those full slide trees. A 28-slide deck
+ * therefore created a large resident DOM before capture and repeatedly cloned it while also holding
+ * jsPDF's page images — exactly the shape that exhausted lower-memory Chrome clients.
+ *
+ * New flow: descriptors are tiny. One slide is rendered in an isolated temporary root, captured at
+ * 1280x720, encoded to an already-compressed JPEG, added to the PDF, and its canvas is released
+ * before the next slide mounts. Peak memory is therefore approximately one slide DOM + one 720p
+ * RGBA canvas + the compressed JPEGs already accumulated in jsPDF, not N complete slide canvases.
  */
 export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): Promise<void> {
-  if (pageEls.length === 0) return;
+  const descriptors = pageEls as DeckPrintPageElement[];
+  if (descriptors.length === 0) return;
 
+  const host = document.createElement("div");
+  host.className = "tapiz-deck-export-host";
+  Object.assign(host.style, {
+    position: "fixed",
+    left: "-100000px",
+    top: "0",
+    width: `${DECK_CANVAS_WIDTH}px`,
+    height: `${DECK_CANVAS_HEIGHT}px`,
+    overflow: "hidden",
+    pointerEvents: "none",
+    background: "#ffffff",
+  });
+  document.body.appendChild(host);
+
+  const root = createRoot(host);
+  const ignoredSiblings = isolateCanvasClone(host);
   const pdf = new jsPDF({
     orientation: "landscape",
     unit: "mm",
@@ -46,24 +158,76 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
     compress: true,
   });
 
-  for (let i = 0; i < pageEls.length; i++) {
-    const canvas = await html2canvas(pageEls[i], {
-      scale: RASTER_SCALE,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-      logging: false,
-    });
+  try {
+    // Fonts are shared by every slide; paying this once avoids capturing fallback glyph metrics on
+    // the first page and then reflowing to the real font on later pages.
+    if (document.fonts?.ready) await document.fonts.ready;
 
-    try {
-      const imageBytes = await canvasToJpegBytes(canvas);
-      if (i > 0) pdf.addPage([PAGE_WIDTH_MM, PAGE_HEIGHT_MM], "landscape");
-      pdf.addImage(imageBytes, "JPEG", 0, 0, PAGE_WIDTH_MM, PAGE_HEIGHT_MM);
-    } finally {
-      // Drop the backing store immediately. 1920x1080 RGBA is ~8 MB before encoder/browser copies.
-      canvas.width = 1;
-      canvas.height = 1;
+    for (let i = 0; i < descriptors.length; i++) {
+      const descriptor = descriptors[i];
+      const slide = descriptor.__tapizSlide;
+      const resolveImageUrl = descriptor.__tapizResolveImageUrl;
+      if (!slide || !resolveImageUrl) throw new Error("Deck export descriptor is incomplete");
+
+      root.render(createElement(
+        DeckImageProvider,
+        { value: resolveImageUrl },
+        createElement(SlideCanvas, {
+          slide,
+          selectedId: null,
+          editable: false,
+          zoom: 1,
+          presenting: true,
+          onSelect: noopSelect,
+          onChange: noopChange,
+          onCommit: noopCommit,
+        }),
+      ));
+
+      await nextPaint();
+      await waitForRenderedImages(host);
+
+      const canvas = await html2canvas(host, {
+        scale: RASTER_SCALE,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        logging: false,
+        width: DECK_CANVAS_WIDTH,
+        height: DECK_CANVAS_HEIGHT,
+        windowWidth: DECK_CANVAS_WIDTH,
+        windowHeight: DECK_CANVAS_HEIGHT,
+      });
+
+      try {
+        const imageBytes = await canvasToJpegBytes(canvas);
+        if (i > 0) pdf.addPage([PAGE_WIDTH_MM, PAGE_HEIGHT_MM], "landscape");
+        // The browser has already JPEG-compressed these bytes. A unique alias skips jsPDF's image
+        // hashing/dedup work and `NONE` avoids asking it to run another compression pass.
+        pdf.addImage(
+          imageBytes,
+          "JPEG",
+          0,
+          0,
+          PAGE_WIDTH_MM,
+          PAGE_HEIGHT_MM,
+          `tapiz-slide-${i}`,
+          "NONE",
+        );
+      } finally {
+        // 1280x720 RGBA is ~3.5 MB. Release it before React mounts the next slide.
+        canvas.width = 1;
+        canvas.height = 1;
+      }
+
+      // Give input/paint a turn between pages so a long export does not monopolise Chrome's main
+      // thread for tens of seconds and make the whole LMS appear frozen.
+      await yieldToBrowser();
     }
-  }
 
-  pdf.save(fileName);
+    downloadBlob(pdf.output("blob"), fileName);
+  } finally {
+    restoreCanvasClone(ignoredSiblings);
+    root.unmount();
+    host.remove();
+  }
 }
