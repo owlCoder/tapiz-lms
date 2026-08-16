@@ -132,11 +132,18 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
         subjectLabel={t("templates.subjectLabel")}
         confirmLabel={t("actions.importArchive")}
         cancelLabel={t("actions.cancel")}
+        accept={TAPIZ_DOC_ACCEPT}
+        importing={importer.importing}
         onClose={() => setImportSubjectOpen(false)}
         onConfirm={(subjectId) => {
           importSubjectIdRef.current = subjectId;
           setImportSubjectOpen(false);
           importer.pick();
+        }}
+        onFileSelected={(subjectId, file) => {
+          importSubjectIdRef.current = subjectId;
+          setImportSubjectOpen(false);
+          void importer.importFile(file);
         }}
       />
 
