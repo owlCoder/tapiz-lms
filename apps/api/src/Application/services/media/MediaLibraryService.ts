@@ -7,7 +7,8 @@ import type { InlineImageLibraryItem, InlineImageService } from "./InlineImageSe
  * Subject-level reusable media facade for Docs and Decks.
  *
  * Authorization lives here rather than in the route: a caller must be assigned to the subject
- * before any storage-backed library metadata or delete operation is exposed.
+ * before any storage-backed library metadata or delete operation is exposed. The library itself is
+ * uploader-owned inside that subject, so one assistant cannot remove another assistant's assets.
  */
 export class MediaLibraryService {
   constructor(
@@ -18,7 +19,7 @@ export class MediaLibraryService {
   async listImages(assistantId: number, subjectId: number): Promise<Result<InlineImageLibraryItem[]>> {
     const access = await this.authorize(assistantId, subjectId);
     if (!access.ok) return Err(access.error, access.statusCode);
-    return this.inlineImages.listLibrary(subjectId);
+    return this.inlineImages.listLibrary(subjectId, assistantId);
   }
 
   async deleteImage(assistantId: number, subjectId: number, fileId: string): Promise<Result<void>> {
