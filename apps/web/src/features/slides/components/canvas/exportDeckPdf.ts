@@ -1,11 +1,16 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
 
-/** 96 CSS px/inch, same conversion `slidePrint.css` already documents for the deck's @page size. */
-const PAGE_WIDTH_MM = 508;
-const PAGE_HEIGHT_MM = 285.75;
-const RASTER_SCALE = 1.5;
-const JPEG_QUALITY = 0.9;
+/** Standard 16:9 presentation page: 13.333 x 7.5 in. */
+const PAGE_WIDTH_MM = 338.6667;
+const PAGE_HEIGHT_MM = 190.5;
+/**
+ * SlideCanvas is already 1920x1080 CSS px. At the standard 13.333-inch PDF width, scale=1 is
+ * effectively 144 DPI, so a 1.5x capture only creates 2.25x more pixels without improving the
+ * useful print density.
+ */
+const RASTER_SCALE = 1;
+const JPEG_QUALITY = 0.82;
 
 /**
  * Encodes through Blob rather than `toDataURL`: base64 duplicates the whole page bitmap in JS
@@ -24,12 +29,12 @@ async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array>
 
 /**
  * Rasterizes every `.tapiz-deck-print-page` (rendered by `DeckPrintLayer`, one per slide, already
- * portaled onto `document.body`) into its own jsPDF page. No flow/pagination math needed here, unlike
- * Docs' `exportDocumentPdf` — each slide is already a fixed DECK_CANVAS_WIDTH x DECK_CANVAS_HEIGHT
- * box, so one slide is naturally one page.
+ * portaled onto `document.body`) into its own jsPDF page. Each slide is processed and released before
+ * the next one starts so the exporter never retains a stack of large RGBA canvases in Chrome.
  *
- * Same client-side-only, no-print-dialog rationale as Docs: `window.print()` cannot produce a
- * one-click download or suppress the browser's own header/footer/margin chrome.
+ * The PDF stores the browser-produced JPEG bytes directly. This is intentionally not PNG: a deck
+ * dominated by text/shapes still produces a full 1920x1080 bitmap per page, and lossless PNG pages
+ * made the 28-slide identity-check deck reach roughly 374 MB.
  */
 export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): Promise<void> {
   if (pageEls.length === 0) return;
@@ -42,23 +47,19 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
   });
 
   for (let i = 0; i < pageEls.length; i++) {
-    // Keep the 2880x1620 capture (144 DPI at the exported 20-inch-wide page) for sharp text, but
-    // store it as a high-quality JPEG. Passing PNG here made jsPDF keep an enormous page image: the
-    // 28-slide identity-check deck reached ~374 MB even though its `.tapizdeck` archive was ~41 KB.
     const canvas = await html2canvas(pageEls[i], {
       scale: RASTER_SCALE,
       useCORS: true,
       backgroundColor: "#ffffff",
+      logging: false,
     });
 
     try {
       const imageBytes = await canvasToJpegBytes(canvas);
       if (i > 0) pdf.addPage([PAGE_WIDTH_MM, PAGE_HEIGHT_MM], "landscape");
-      pdf.addImage(imageBytes, "JPEG", 0, 0, PAGE_WIDTH_MM, PAGE_HEIGHT_MM, undefined, "FAST");
+      pdf.addImage(imageBytes, "JPEG", 0, 0, PAGE_WIDTH_MM, PAGE_HEIGHT_MM);
     } finally {
-      // Release the backing RGBA bitmap before rendering the next slide. A 2880x1620 canvas alone
-      // is ~18 MB before browser/encoder copies, so retaining several at once quickly hurts 8 GB
-      // machines with Chrome already consuming a large working set.
+      // Drop the backing store immediately. 1920x1080 RGBA is ~8 MB before encoder/browser copies.
       canvas.width = 1;
       canvas.height = 1;
     }
