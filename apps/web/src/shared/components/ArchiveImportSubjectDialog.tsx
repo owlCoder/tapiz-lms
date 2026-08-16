@@ -4,7 +4,7 @@ import * as Icon from "@tapizlabs/ui";
 
 interface ArchiveImportSubjectDialogProps {
   open: boolean;
-  subjects: { id: number; name: string; academicYear?: string }[];
+  subjects: { id: number; name: string }[];
   title: string;
   subjectLabel: string;
   confirmLabel: string;
@@ -32,9 +32,11 @@ export function ArchiveImportSubjectDialog({
 }: ArchiveImportSubjectDialogProps) {
   const [subjectId, setSubjectId] = useState<number | null>(subjects[0]?.id ?? null);
 
+  /* eslint-disable react-hooks/set-state-in-effect -- opening the modal resets the one local picker value. */
   useEffect(() => {
     if (open) setSubjectId(subjects[0]?.id ?? null);
   }, [open, subjects]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!open) return null;
 
@@ -73,7 +75,7 @@ export function ArchiveImportSubjectDialog({
           aria-label={subjectLabel}
         >
           {subjects.map((subject) => (
-            <option key={subject.id} value={subject.id} data-meta={subject.academicYear}>
+            <option key={subject.id} value={subject.id}>
               {subject.name}
             </option>
           ))}
