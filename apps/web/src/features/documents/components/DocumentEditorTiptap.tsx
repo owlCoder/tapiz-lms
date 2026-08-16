@@ -30,8 +30,23 @@ import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentC
 import type { Editor } from "@tiptap/react";
 
 const MM = 3.779528;
-const PAGE_MARGIN_TOP_MM = 30;
-const PAGE_MARGIN_BOTTOM_MM = 22;
+/** Header/footer band heights, mirroring `--doc-header-h`/`--doc-footer-h` in documentSheet.css.
+ *  Only counted against a page's usable content height when a header/footer actually renders
+ *  (`headerLines.length > 0` / `hasFooterContent`) — an unconfigured band draws nothing on screen,
+ *  so charging its height against every page's budget regardless left far too little room for a
+ *  document with no header/footer and pushed blocks to the next page prematurely, which is what
+ *  produced the large blank gaps mid-page. */
+const HEADER_BAND_MM = 32;
+const FOOTER_BAND_MM = 24;
+/** Flow padding-top/bottom by `pageConfig.margin`, mirroring `--doc-margin-top`/`--doc-margin-bottom`
+ *  in documentSheet.css (and `--doc-margin-x` in `resolvePageCssVars` below) — the vertical half of
+ *  the same narrow/normal/wide choice. Previously hardcoded to 14mm/12mm regardless of this setting,
+ *  so picking "wide" only widened the side margins and left pagination math unchanged. */
+const VERTICAL_MARGIN_MM: Record<NonNullable<PageConfig["margin"]>, [number, number]> = {
+  narrow: [10, 8],
+  normal: [14, 12],
+  wide:   [20, 18],
+};
 /** On-screen-only visual gap between the stacked `.tapiz-doc-page-bg` boxes, so consecutive pages
  *  read as separate sheets with real space (and the outer canvas background) between them, Word/Docs
  *  style — not a band drawn across touching text. Never applied to PDF export slicing or floating-
@@ -53,18 +68,31 @@ function resolvePageCssVars(pageConfig: PageConfig): React.CSSProperties {
   const w = landscape ? ph : pw;
   const h = landscape ? pw : ph;
   const marginX = pageConfig.margin === "narrow" ? "12mm" : pageConfig.margin === "wide" ? "25mm" : "18mm";
+  const [marginTop, marginBottom] = VERTICAL_MARGIN_MM[pageConfig.margin ?? "normal"];
   return {
     "--doc-page-w": `${w}mm`,
     "--doc-page-h": `${h}mm`,
     "--doc-margin-x": marginX,
+    "--doc-margin-top": `${marginTop}mm`,
+    "--doc-margin-bottom": `${marginBottom}mm`,
   } as React.CSSProperties;
 }
 
-function pageContentPx(pageConfig: PageConfig): number {
+/**
+ * Usable content height (px) for one page, matching what actually renders: the flow's own
+ * padding-top/bottom (by `pageConfig.margin`) plus the header/footer band heights, but only for
+ * whichever bands are actually configured — an empty header/footer renders no band at all, so it
+ * must not be charged against the budget either. This is what `applyPageBreaks` measures blocks
+ * against, so it has to match the DOM pixel-for-pixel or content gets pushed to the next page too
+ * early (or too late), which is what produced the oversized blank gaps mid-document.
+ */
+function pageContentPx(pageConfig: PageConfig, hasHeader: boolean, hasFooter: boolean): number {
   const [, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
   const landscape = pageConfig.orientation === "landscape";
   const h = landscape ? (PAGE_DIMS[pageConfig.size ?? "A4"]?.[0] ?? 210) : ph;
-  return (h - PAGE_MARGIN_TOP_MM - PAGE_MARGIN_BOTTOM_MM) * MM;
+  const [marginTop, marginBottom] = VERTICAL_MARGIN_MM[pageConfig.margin ?? "normal"];
+  const chrome = marginTop + marginBottom + (hasHeader ? HEADER_BAND_MM : 0) + (hasFooter ? FOOTER_BAND_MM : 0);
+  return (h - chrome) * MM;
 }
 
 /** Usable content-box width in px, for clamping a floating image's horizontal drag range. */
@@ -371,7 +399,10 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
   const [flowOffsetTop, setFlowOffsetTop] = useState(0);
   const [contextMenu, setContextMenu] = useState<DocumentContextMenuState | null>(null);
   const [selectedFloatingPos, setSelectedFloatingPos] = useState<number | null>(null);
-  const contentPx = pageContentPx(pageConfig);
+  const headerLines = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
+    .filter((line): line is string => !!line && line.trim().length > 0);
+  const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
+  const contentPx = pageContentPx(pageConfig, headerLines.length > 0, hasFooterContent);
   const contentWidthPx = pageContentWidthPx(pageConfig);
   // Read from the scroll/resize handlers below without forcing them to re-attach on every zoom tick.
   const zoomRef = useRef(zoom);
@@ -581,10 +612,6 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
 
   if (!editor) return null;
 
-  const headerLines = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
-    .filter((line): line is string => !!line && line.trim().length > 0);
-  const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
-
   /*
    * One background box per REAL page break, positioned in `.tapiz-doc-sheet` local coordinates (the
    * ancestor `.tapiz-doc-page-backgrounds` layer is `inset: 0` against it). `pageGuideTops` stays the
@@ -686,7 +713,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
                       alt={img.alt ?? ""}
                       className={`tapiz-doc-floating-image${isDragging ? " dragging" : ""}${selectedFloatingPos === img.pos ? " selected" : ""}`}
                       style={{
-                        top: `calc(14mm + ${pageStartPx + topWithinPage}px)`,
+                        top: `calc(var(--doc-margin-top) + ${pageStartPx + topWithinPage}px)`,
                         left: `${x}px`,
                         width: img.widthPct ? `${img.widthPct}%` : undefined,
                       }}

@@ -2,6 +2,8 @@
   --doc-page-w: 210mm;
   --doc-page-h: 297mm;
   --doc-margin-x: 18mm;
+  --doc-margin-top: 14mm;
+  --doc-margin-bottom: 12mm;
   --doc-header-h: 32mm;
   --doc-footer-h: 24mm;
   --doc-body-h: calc(var(--doc-page-h) - var(--doc-header-h) - var(--doc-footer-h));
@@ -136,7 +138,7 @@
 
 .tapiz-doc-flow {
   position: relative;
-  padding: 14mm var(--doc-margin-x) 12mm;
+  padding: var(--doc-margin-top) var(--doc-margin-x) var(--doc-margin-bottom);
   color: #111827;
 }
 
