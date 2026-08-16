@@ -1,4 +1,9 @@
-import type { ConditionalDownloadResult, IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
+import type {
+  ConditionalDownloadResult,
+  IFileStorageProvider,
+  StoredFileListResult,
+  UploadResult,
+} from "../../Domain/ports/IFileStorageProvider";
 
 export interface FileStorageConfig {
   baseUrl: string;
@@ -24,6 +29,18 @@ interface V2UploadResponse {
   fileId: string;
   name: string;
   size: number;
+}
+
+interface V2ListResponse {
+  items: Array<{
+    id: string;
+    folderPath: string;
+    name: string;
+    mimeType: string;
+    sizeBytes: number;
+    createdAt: string;
+  }>;
+  nextCursor: string | null;
 }
 
 /**
@@ -73,10 +90,43 @@ export class HttpFileStorageService implements IFileStorageProvider {
     return { fileId: data.fileId, fileName: data.name, mimeType, size: data.size };
   }
 
-  async delete(fileId: string, scope: string): Promise<void> {
+  async list(
+    scope: string,
+    options: { folderPath?: string; cursor?: string; limit?: number } = {},
+  ): Promise<StoredFileListResult> {
+    const query = new URLSearchParams({ scope });
+    if (options.folderPath) query.set("folder", options.folderPath);
+    if (options.cursor) query.set("cursor", options.cursor);
+    if (options.limit != null) query.set("limit", String(options.limit));
+
+    const res = await fetch(`${this.config.baseUrl}/api/v2/files?${query.toString()}`, {
+      headers: this.headers,
+    });
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Storage list failed (${res.status}): ${body}`);
+    }
+
+    const data = await res.json() as V2ListResponse;
+    return {
+      items: data.items.map((item) => ({
+        fileId: item.id,
+        folderPath: item.folderPath,
+        name: item.name,
+        mimeType: item.mimeType,
+        sizeBytes: item.sizeBytes,
+        createdAt: item.createdAt,
+      })),
+      nextCursor: data.nextCursor,
+    };
+  }
+
+  async delete(fileId: string, scope: string, actor?: string): Promise<void> {
+    const headers: Record<string, string> = { ...this.headers };
+    if (actor) headers["x-actor"] = actor;
     const res = await fetch(
       `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}?scope=${encodeURIComponent(scope)}`,
-      { method: "DELETE", headers: this.headers },
+      { method: "DELETE", headers },
     );
 
     if (!res.ok && res.status !== 404) {
