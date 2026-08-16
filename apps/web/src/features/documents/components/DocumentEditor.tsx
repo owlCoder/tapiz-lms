@@ -10,6 +10,7 @@ import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentPresence } from "../hooks/useDocumentPresence";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
+import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
@@ -19,6 +20,7 @@ import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortc
 import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
 import { collectImageFileIds } from "../models/DocumentContent";
 import { documentService } from "@tapizlabs/sdk/documents";
+import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
 import { useToast } from "../../../shared/hooks/useToast";
 import { DocumentEditorTiptap, type DocumentExportHandle } from "./DocumentEditorTiptap";
 import { exportDocumentPdf } from "./editor/exportDocumentPdf";
@@ -113,6 +115,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   const [pageConfig, setPageConfig] = useState<PageConfig>({});
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
   const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [isImageLibraryOpen, setIsImageLibraryOpen] = useState(false);
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
   const [wordCount, setWordCount] = useState(0);
   const [, setEditorTick] = useState(0);
@@ -137,6 +140,15 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     upload: (file) => documentService.uploadImage(documentId, file).then((r) => r.data),
     resolveUrl: (fileId) => documentService.getImageUrl(documentId, fileId).then((r) => r.data.url),
   });
+
+  const loadImageLibrary = useCallback(
+    (subjectId: number) => documentService.listImageLibrary(subjectId).then((response) => response.data),
+    [],
+  );
+  const deleteImageLibraryItem = useCallback(
+    (subjectId: number, fileId: string) => documentService.deleteLibraryImage(subjectId, fileId).then(() => undefined),
+    [],
+  );
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
 
@@ -222,14 +234,11 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     return () => window.removeEventListener("beforeunload", handler);
   }, [status]);
 
-  /*
-   * Opens the OS picker, uploads, then inserts a node holding only the storage file id. The bytes
-   * go straight to the storage service; the document JSON never carries them.
-   */
+  /** Opens the reusable subject media library; its upload button drives the existing file input. */
   const onImageClick = useCallback(() => {
-    if (!editable) return;
-    fileInputRef.current?.click();
-  }, [editable]);
+    if (!editorEditable) return;
+    setIsImageLibraryOpen(true);
+  }, [editorEditable]);
 
   /*
    * Link dialog. The href is read when opening rather than on every render so the dialog keeps
@@ -286,12 +295,24 @@ export function DocumentEditor({ documentId, onBack }: Props) {
         width: isPortrait ? 60 : 100,
         alt: file.name,
       }).run();
+      setIsImageLibraryOpen(false);
     } catch {
       showToast(t("editor.imageUploadFailed"), false);
     } finally {
       setUploadingImage(false);
     }
   }, [validate, uploadImage, editorInstance, showToast, t]);
+
+  const onLibraryImageInsert = useCallback((item: InlineImageLibraryItemDto) => {
+    if (!editorInstance || !editorEditable) return;
+    ensureResolved([item.fileId]);
+    editorInstance.chain().focus().setStorageImage({
+      fileId: item.fileId,
+      width: 100,
+      alt: item.name,
+    }).run();
+    setIsImageLibraryOpen(false);
+  }, [editorEditable, editorInstance, ensureResolved]);
 
   // Resolve every image already in the loaded document, so they paint on first render rather than
   // appearing one by one as the user scrolls past them.
@@ -637,7 +658,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
           imagesLoading={imagesLoading}
           onExportHandleChange={onExportHandleChange}
         />
-        {/* Hidden picker driven by the ribbon's image button. */}
+        {/* Hidden picker driven by the media library's upload button. */}
         <input
           ref={fileInputRef}
           type="file"
@@ -646,6 +667,20 @@ export function DocumentEditor({ documentId, onBack }: Props) {
           onChange={(e) => { void onImageSelected(e); }}
         />
       </div>
+
+      <InlineImageLibraryPanel
+        isOpen={isImageLibraryOpen}
+        subjectId={doc.subjectId}
+        uploading={uploadingImage}
+        canEdit={editorEditable}
+        loadItems={loadImageLibrary}
+        deleteItem={deleteImageLibraryItem}
+        urlFor={urlFor}
+        ensureResolved={ensureResolved}
+        onUpload={() => fileInputRef.current?.click()}
+        onInsert={onLibraryImageInsert}
+        onClose={() => setIsImageLibraryOpen(false)}
+      />
 
       {/*
         The in-app counterpart to the browser's unload prompt, for the one exit we control.
