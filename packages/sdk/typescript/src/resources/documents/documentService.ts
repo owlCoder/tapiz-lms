@@ -6,7 +6,9 @@ import type {
 } from "../../contracts/documents/models/DocumentDto";
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
 import type { DocumentLeaseDto, RealtimeTokenDto } from "../../contracts/documents/models/DocumentLeaseDto";
-import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
+import type {
+  InlineImageDto, InlineImageLibraryItemDto, InlineImageUrlDto,
+} from "../../contracts/media/models/InlineImageDto";
 import type {
   CreateDocumentTemplateDto, DocumentTemplateDetail, DocumentTemplateListItem,
   UpdateDocumentTemplateDto,
@@ -73,6 +75,14 @@ export const documentService = {
   /** Re-signs an image URL; signed URLs expire, so call this when opening a document. */
   getImageUrl: (id: number, fileId: string) =>
     apiClient.get<InlineImageUrlDto>(`/documents/${id}/images/${fileId}`),
+
+  /** Subject-scoped reusable image library shared by Docs and Decks. */
+  listImageLibrary: (subjectId: number) =>
+    apiClient.get<InlineImageLibraryItemDto[]>(`/media-library/subjects/${subjectId}/images`),
+
+  /** Permanently deletes one reusable subject asset. */
+  deleteLibraryImage: (subjectId: number, fileId: string) =>
+    apiClient.delete(`/media-library/subjects/${subjectId}/images/${fileId}`),
 
   // --- portable archive (.tapizdoc) ---
 
