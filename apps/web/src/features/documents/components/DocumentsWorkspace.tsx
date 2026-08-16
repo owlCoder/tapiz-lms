@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
@@ -6,6 +6,7 @@ import { DocumentBrowser } from "./DocumentBrowser";
 import { DocumentEditor } from "./DocumentEditor";
 import { ShareDialog } from "./ShareDialog";
 import { useArchiveImport, TAPIZ_DOC_ACCEPT } from "../../../shared/hooks/useArchiveImport";
+import { ArchiveImportSubjectDialog } from "../../../shared/components/ArchiveImportSubjectDialog";
 import { documentService } from "@tapizlabs/sdk/documents";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useQueryClient } from "@tanstack/react-query";
@@ -46,24 +47,41 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
 
   const { showToast } = useToast();
   const qc = useQueryClient();
+  const importSubjectIdRef = useRef<number | null>(null);
+  const [importSubjectOpen, setImportSubjectOpen] = useState(false);
+
   /*
-   * Imports land in the first subject's root: the empty state names no destination, and that is the
-   * same fallback the create button beside it uses. The new document opens straight away, which is
-   * the whole point of importing one.
+   * The empty state has no destination context. Unlike the old `subjects[0]` fallback, import asks
+   * explicitly when several subjects are available, matching the create gallery beside it. With a
+   * single subject the extra dialog would add no information, so the file picker opens directly.
    */
+  const requestImport = () => {
+    if (subjects.length === 1) {
+      importSubjectIdRef.current = subjects[0].id;
+      importer.pick();
+      return;
+    }
+    setImportSubjectOpen(true);
+  };
+
   const importer = useArchiveImport({
     upload: async (file) => {
-      if (firstSubjectId == null) throw new Error("no subject");
-      return (await documentService.importArchive(file, firstSubjectId)).data;
+      const subjectId = importSubjectIdRef.current;
+      if (subjectId == null) throw new Error("no subject");
+      return (await documentService.importArchive(file, subjectId)).data;
     },
     onImported: (created) => {
+      importSubjectIdRef.current = null;
       // The tree is cached per subject, so it must be refetched or the new document stays invisible
       // in the browser behind the editor that just opened it.
       void qc.invalidateQueries({ queryKey: documentTreeKey(created.subjectId) });
       wm.setSelectedId(created.id);
       showToast(t("actions.importSucceeded"), true);
     },
-    onError: () => showToast(t("actions.importFailed"), false),
+    onError: () => {
+      importSubjectIdRef.current = null;
+      showToast(t("actions.importFailed"), false);
+    },
   });
 
   return (
@@ -99,12 +117,27 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
             <DocsEmptyState
               importing={importer.importing}
               onCreate={() => wm.createDocument(null, null)}
-              onImport={importer.pick}
+              onImport={requestImport}
             />
             <input {...importer.inputProps} accept={TAPIZ_DOC_ACCEPT} />
           </div>
         ) : null
       )}
+
+      <ArchiveImportSubjectDialog
+        open={importSubjectOpen}
+        subjects={subjects}
+        title={t("actions.importArchive")}
+        subjectLabel={t("templates.subjectLabel")}
+        confirmLabel={t("actions.importArchive")}
+        cancelLabel={t("actions.cancel")}
+        onClose={() => setImportSubjectOpen(false)}
+        onConfirm={(subjectId) => {
+          importSubjectIdRef.current = subjectId;
+          setImportSubjectOpen(false);
+          importer.pick();
+        }}
+      />
 
       {wm.shareTarget && (
         <ShareDialog
