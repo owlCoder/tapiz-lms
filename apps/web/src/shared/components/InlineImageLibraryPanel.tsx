@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ConfirmDialog, Input, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -11,12 +11,13 @@ interface InlineImageLibraryPanelProps {
   canEdit?: boolean;
   loadItems: (subjectId: number) => Promise<InlineImageLibraryItemDto[]>;
   deleteItem: (subjectId: number, fileId: string) => Promise<void>;
-  urlFor: (fileId: string) => string | undefined;
-  ensureResolved: (fileIds: string[]) => void;
+  resolveUrl: (fileId: string) => Promise<string>;
   onUpload: () => void;
   onInsert: (item: InlineImageLibraryItemDto) => void;
   onClose: () => void;
 }
+
+const PREVIEW_CONCURRENCY = 6;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -29,9 +30,11 @@ function formatBytes(bytes: number): string {
 /**
  * Canva-style reusable image picker shared by Tapiz Docs and Decks.
  *
- * The API returns metadata only; signed storage URLs stay ephemeral and are resolved through the
- * editor's existing inline-image cache. That keeps durable content limited to `fileId` while still
- * letting the same subject asset be inserted into either editor without re-uploading it.
+ * Preview URL resolution is intentionally local to this panel. Reusing the editor's inline-image
+ * cache made opening the library mark every thumbnail as an editor image "still loading", which in
+ * turn disabled PDF export and could launch hundreds of signed-URL requests at once. The small
+ * worker pool below keeps previews independent and caps concurrency while durable content still
+ * stores only `fileId`.
  */
 export function InlineImageLibraryPanel({
   isOpen,
@@ -40,39 +43,68 @@ export function InlineImageLibraryPanel({
   canEdit = true,
   loadItems,
   deleteItem,
-  urlFor,
-  ensureResolved,
+  resolveUrl,
   onUpload,
   onInsert,
   onClose,
 }: InlineImageLibraryPanelProps) {
   const { t } = useTranslation("common");
   const [items, setItems] = useState<InlineImageLibraryItemDto[]>([]);
+  const [urls, setUrls] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [actionFailed, setActionFailed] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<InlineImageLibraryItemDto | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const previewGeneration = useRef(0);
 
   const reload = useCallback(async () => {
     setLoading(true);
     setLoadFailed(false);
+    setActionFailed(false);
     try {
       const next = await loadItems(subjectId);
       setItems(next);
-      ensureResolved(next.map((item) => item.fileId));
+      setUrls({});
     } catch {
       setLoadFailed(true);
     } finally {
       setLoading(false);
     }
-  }, [ensureResolved, loadItems, subjectId]);
+  }, [loadItems, subjectId]);
 
+  /* eslint-disable react-hooks/set-state-in-effect -- opening the remote library starts one bounded load. */
   useEffect(() => {
     if (!isOpen) return;
     setSearch("");
     void reload();
   }, [isOpen, reload]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (!isOpen || items.length === 0) return;
+
+    const generation = ++previewGeneration.current;
+    let nextIndex = 0;
+
+    const worker = async () => {
+      while (generation === previewGeneration.current) {
+        const item = items[nextIndex++];
+        if (!item) return;
+        try {
+          const url = await resolveUrl(item.fileId);
+          if (generation !== previewGeneration.current) return;
+          setUrls((current) => current[item.fileId] ? current : { ...current, [item.fileId]: url });
+        } catch {
+          // A missing/expired asset stays as the normal image placeholder; other previews continue.
+        }
+      }
+    };
+
+    for (let i = 0; i < Math.min(PREVIEW_CONCURRENCY, items.length); i++) void worker();
+    return () => { previewGeneration.current += 1; };
+  }, [isOpen, items, resolveUrl]);
 
   const visibleItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -83,9 +115,18 @@ export function InlineImageLibraryPanel({
   const confirmDelete = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
+    setActionFailed(false);
     try {
       await deleteItem(subjectId, deleteTarget.fileId);
       setItems((current) => current.filter((item) => item.fileId !== deleteTarget.fileId));
+      setUrls((current) => {
+        const next = { ...current };
+        delete next[deleteTarget.fileId];
+        return next;
+      });
+      setDeleteTarget(null);
+    } catch {
+      setActionFailed(true);
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -123,13 +164,20 @@ export function InlineImageLibraryPanel({
             aria-label={t("common.search")}
           />
 
+          {actionFailed ? (
+            <div className="flex items-center gap-2 rounded-lg border border-danger-500/25 bg-danger-500/5 px-3 py-2 text-xs text-danger-300">
+              <Icon.Info size={15} className="shrink-0" />
+              <span>{t("common.error")}</span>
+            </div>
+          ) : null}
+
           {loading ? (
             <div className="flex min-h-48 items-center justify-center text-sm text-txt-3">
               {t("common.loading")}
             </div>
           ) : loadFailed ? (
             <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-center">
-              <Icon.AlertCircle size={24} className="text-danger-300" />
+              <Icon.Info size={24} className="text-danger-300" />
               <p className="text-sm text-txt-3">{t("common.error")}</p>
               <Button type="button" size="sm" variant="secondary" icon={<Icon.RefreshCw size={13} />} onClick={() => void reload()}>
                 {t("common.refresh")}
@@ -143,7 +191,7 @@ export function InlineImageLibraryPanel({
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {visibleItems.map((item) => {
-                const url = urlFor(item.fileId);
+                const url = urls[item.fileId];
                 return (
                   <div
                     key={item.fileId}
