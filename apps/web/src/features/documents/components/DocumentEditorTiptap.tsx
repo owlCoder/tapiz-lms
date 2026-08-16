@@ -30,40 +30,23 @@ import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentC
 import type { Editor } from "@tiptap/react";
 
 const MM = 3.779528;
-/** Header/footer band heights, mirroring `--doc-header-h`/`--doc-footer-h` in documentSheet.css.
- *  Only counted against a page's usable content height when a header/footer actually renders
- *  (`headerLines.length > 0` / `hasFooterContent`) — an unconfigured band draws nothing on screen,
- *  so charging its height against every page's budget regardless left far too little room for a
- *  document with no header/footer and pushed blocks to the next page prematurely, which is what
- *  produced the large blank gaps mid-page. */
 const HEADER_BAND_MM = 32;
 const FOOTER_BAND_MM = 24;
-/** Flow padding-top/bottom by `pageConfig.margin`, mirroring `--doc-margin-top`/`--doc-margin-bottom`
- *  in documentSheet.css (and `--doc-margin-x` in `resolvePageCssVars` below) — the vertical half of
- *  the same narrow/normal/wide choice. Previously hardcoded to 14mm/12mm regardless of this setting,
- *  so picking "wide" only widened the side margins and left pagination math unchanged. */
 const VERTICAL_MARGIN_MM: Record<NonNullable<PageConfig["margin"]>, [number, number]> = {
   narrow: [10, 8],
   normal: [14, 12],
-  wide:   [20, 18],
+  wide: [20, 18],
 };
-/** On-screen-only visual gap between the stacked `.tapiz-doc-page-bg` boxes, so consecutive pages
- *  read as separate sheets with real space (and the outer canvas background) between them, Word/Docs
- *  style — not a band drawn across touching text. Never applied to PDF export slicing or floating-
- *  image placement — see `applyPageBreaks`'s comment on keeping `pageGuideTops` at the true, gap-free
- *  boundary. Mirrored in CSS as `--tapiz-doc-page-gap` (documentSheet.css), which is what actually
- *  drives the flow's extra `margin-top` push so `.tapiz-doc-exporting` can collapse it without a JS
- *  re-run; this JS constant only positions the decorative page-background boxes to match. */
+/** Visual-only space between physical paper sheets. It collapses to zero while PDF capture runs. */
 const PAGE_GAP_PX = 32;
 
-// Page dimensions in mm by size (width × height in portrait).
 const PAGE_DIMS: Record<string, [number, number]> = {
-  A4:     [210, 297],
+  A4: [210, 297],
   Letter: [215.9, 279.4],
 };
 
 function resolvePageCssVars(pageConfig: PageConfig): React.CSSProperties {
-  const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
+  const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS.A4;
   const landscape = pageConfig.orientation === "landscape";
   const w = landscape ? ph : pw;
   const h = landscape ? pw : ph;
@@ -78,29 +61,29 @@ function resolvePageCssVars(pageConfig: PageConfig): React.CSSProperties {
   } as React.CSSProperties;
 }
 
+/** Full physical sheet height, not merely the text/content area. */
+function physicalPageHeightPx(pageConfig: PageConfig): number {
+  const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS.A4;
+  const h = pageConfig.orientation === "landscape" ? pw : ph;
+  return h * MM;
+}
+
 /**
- * Usable content height (px) for one page, matching what actually renders: the flow's own
- * padding-top/bottom (by `pageConfig.margin`) plus the header/footer band heights, but only for
- * whichever bands are actually configured — an empty header/footer renders no band at all, so it
- * must not be charged against the budget either. This is what `applyPageBreaks` measures blocks
- * against, so it has to match the DOM pixel-for-pixel or content gets pushed to the next page too
- * early (or too late), which is what produced the oversized blank gaps mid-document.
+ * Height available to text on one physical sheet. Header/footer reservations are repeated in the
+ * pagination geometry even though their current visual renderer is shared by the continuous editor
+ * surface. This prevents text from ever entering page chrome or the top/bottom margins.
  */
 function pageContentPx(pageConfig: PageConfig, hasHeader: boolean, hasFooter: boolean): number {
-  const [, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
-  const landscape = pageConfig.orientation === "landscape";
-  const h = landscape ? (PAGE_DIMS[pageConfig.size ?? "A4"]?.[0] ?? 210) : ph;
+  const pageHeight = physicalPageHeightPx(pageConfig) / MM;
   const [marginTop, marginBottom] = VERTICAL_MARGIN_MM[pageConfig.margin ?? "normal"];
   const chrome = marginTop + marginBottom + (hasHeader ? HEADER_BAND_MM : 0) + (hasFooter ? FOOTER_BAND_MM : 0);
-  return (h - chrome) * MM;
+  return (pageHeight - chrome) * MM;
 }
 
 /** Usable content-box width in px, for clamping a floating image's horizontal drag range. */
 function pageContentWidthPx(pageConfig: PageConfig): number {
-  const [pw] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
-  const landscape = pageConfig.orientation === "landscape";
-  const [, defaultH] = PAGE_DIMS["A4"];
-  const w = landscape ? (PAGE_DIMS[pageConfig.size ?? "A4"]?.[1] ?? defaultH) : pw;
+  const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS.A4;
+  const w = pageConfig.orientation === "landscape" ? ph : pw;
   const marginMm = pageConfig.margin === "narrow" ? 12 : pageConfig.margin === "wide" ? 25 : 18;
   return (w - marginMm * 2) * MM;
 }
@@ -114,7 +97,6 @@ interface FloatingImageNode {
   x: number;
 }
 
-/** Walks the doc for `image` nodes with `floating: true`, at any nesting depth. */
 function collectFloatingImages(doc: Editor["state"]["doc"]): FloatingImageNode[] {
   const found: FloatingImageNode[] = [];
   doc.descendants((node, pos) => {
@@ -138,6 +120,7 @@ const alignClass = (align: "left" | "center" | "right") =>
 /** Everything `exportDocumentPdf` needs, kept current by `SinglePageSheet` as layout changes. */
 export interface DocumentExportHandle {
   sheetEl: HTMLElement;
+  /** Start of each page after the first, relative to the ProseMirror content origin, gap-free. */
   pageGuideTops: number[];
   pageWidthMm: number;
   pageHeightMm: number;
@@ -151,27 +134,11 @@ interface Props {
   pageConfig?: PageConfig;
   onChange: (doc: TiptapDoc) => void;
   onReady?: (editor: Editor | null) => void;
-  /** Resolves a storage file id to a signed URL for inline images. */
   resolveImageUrl?: ImageUrlResolver;
-  /** Non-blocking status while imported image URLs are being signed by the API. */
   imagesLoading?: boolean;
-  /**
-   * Called whenever the data `exportDocumentPdf` needs changes (sheet mounts, page count/size
-   * changes). `DocumentEditor.tsx` stores the latest handle in a ref and reads it on export click,
-   * rather than this component owning the export trigger itself — export is a toolbar action that
-   * lives in the parent, not something the sheet initiates on its own.
-   */
   onExportHandleChange?: (handle: DocumentExportHandle | null) => void;
 }
 
-/**
- * Tiptap editor for the PDF-mapped scope: headings 1–3, bold/italic/underline, sub/superscript,
- * text color, highlight, font size/family, bullet/ordered lists, blockquote, horizontal rule,
- * table, text alignment, indentation, links (http/https/mailto only), hard page breaks, and inline
- * images (JPEG/PNG/WebP, stored by file id — see `imageExtension`). Strike/code are intentionally
- * excluded. Every styling option here is whitelisted by the server sanitizer and rendered by the PDF
- * generator so the export stays WYSIWYG.
- */
 export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl, imagesLoading = false, onExportHandleChange }: Props) {
   const { t } = useTranslation("documents");
   const [zoom, setZoom] = useState(1);
@@ -180,14 +147,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
   const zoomChangedByUserRef = useRef(false);
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({
-        // Out-of-scope v1 nodes/marks disabled so they cannot be produced by the editor.
-        strike: false,
-        code: false,
-        codeBlock: false,
-      }),
-      // Underline is not listed here: StarterKit 3.x already bundles it, and registering it again
-      // triggers tiptap's "Duplicate extension names" warning.
+      StarterKit.configure({ strike: false, code: false, codeBlock: false }),
       TextStyle,
       Color,
       FontSize,
@@ -195,15 +155,6 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
       Highlight.configure({ multicolor: true }),
       Subscript,
       Superscript,
-      /*
-       * `autolink` turns a typed URL into a link as you go; `linkOnPaste` does the same for a
-       * pasted one. `openOnClick` stays off so clicking inside the editor places the caret rather
-       * than navigating away mid-edit — the ribbon's "open link" action is how you follow one.
-       *
-       * `protocols` mirrors the server's `ALLOWED_LINK_SCHEMES` whitelist, so the editor cannot
-       * produce an href the sanitizer would silently strip on save. The server remains the real
-       * boundary; this only keeps the two from disagreeing in front of the user.
-       */
       Link.configure({
         openOnClick: false,
         autolink: true,
@@ -232,36 +183,24 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
     if (editor) editor.setEditable(editable);
   }, [editor, editable]);
 
-  // Sync external content (document switch / reload).
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const incoming = JSON.stringify(content);
     const current = JSON.stringify(editor.getJSON());
     if (incoming !== current) editor.commands.setContent(content as Content);
   }, [content, editor]);
-  
+
   useEffect(() => {
     onReady?.(editor ?? null);
     return () => onReady?.(null);
   }, [editor, onReady]);
 
-  /*
-   * Image URLs resolve asynchronously, after `renderHTML` has already run without them. Publishing
-   * the new resolver and re-dispatching an empty transaction repaints the resolved `src` without
-   * modifying the document, so it never marks the doc dirty, never enters the undo stack, and never
-   * triggers a spurious autosave.
-   */
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     setImageUrlResolver(editor, resolveImageUrl);
     editor.view.dispatch(editor.view.state.tr.setMeta("addToHistory", false));
   }, [editor, resolveImageUrl]);
 
-  /*
-   * A4 is wider than a phone even before the editor chrome is counted. On narrow screens the
-   * initial zoom follows the available viewport so the whole page is readable immediately, while
-   * an explicit user zoom remains authoritative across later resizes.
-   */
   useEffect(() => {
     const shell = scrollShellRef.current;
     if (!shell) return;
@@ -299,8 +238,6 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
       ) : null}
       <div
         ref={scrollShellRef}
-        /* Tight top padding: the sheet sits directly under the ribbon, and the generous py-8 here
-           was pure dead space that pushed the paper's bottom edge out of view. */
         className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 pb-6 pt-3"
         style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary-300) 5%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 94%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
       >
@@ -374,10 +311,6 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
   resolveImageUrl?: ImageUrlResolver;
   formatPage: (currentPage: number, pageCount: number) => string;
   onExportHandleChange?: (handle: DocumentExportHandle | null) => void;
-  /** The outer `.tapiz-doc-scroll-shell` (owned by `DocumentEditorTiptap`) now does all scrolling —
-   *  pages stack and flow continuously inside it, Word/Docs-style, instead of each page being clipped
-   *  to one page-height box with its own inner scroll. Current-page tracking below reads this
-   *  element's `scrollTop` instead of an inner viewport that no longer scrolls. */
   scrollShellRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const { t } = useTranslation("documents");
@@ -387,31 +320,17 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
   const [pageCount, setPageCount] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageGuideTops, setPageGuideTops] = useState<number[]>([]);
-  /** Parallel to `pageGuideTops` — see `applyPageBreaks`'s `boundaryIsRealBreak` comment. Drives
-   *  which page-background boxes merge across an oversized (unbreakable) block instead of drawing a
-   *  seam mid-block. Never fed to PDF export slicing or floating-image placement — those still use
-   *  every boundary in `pageGuideTops` unfiltered. */
-  const [pageBoundaryIsReal, setPageBoundaryIsReal] = useState<boolean[]>([]);
-  /** Top offset (px) of `.tapiz-doc-flow .ProseMirror` within `.tapiz-doc-sheet` — the same origin
-   *  `pageGuideTops` values (measured via `block.offsetTop` against `.ProseMirror`) are relative to.
-   *  Kept here so the on-screen page-background boxes can be positioned relative to `.tapiz-doc-sheet`
-   *  and still land exactly on the real content boundaries, including the header band on page 1. */
-  const [flowOffsetTop, setFlowOffsetTop] = useState(0);
   const [contextMenu, setContextMenu] = useState<DocumentContextMenuState | null>(null);
   const [selectedFloatingPos, setSelectedFloatingPos] = useState<number | null>(null);
   const headerLines = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
     .filter((line): line is string => !!line && line.trim().length > 0);
   const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
+  const pageHeightPx = physicalPageHeightPx(pageConfig);
   const contentPx = pageContentPx(pageConfig, headerLines.length > 0, hasFooterContent);
   const contentWidthPx = pageContentWidthPx(pageConfig);
-  // Read from the scroll/resize handlers below without forcing them to re-attach on every zoom tick.
   const zoomRef = useRef(zoom);
   useEffect(() => { zoomRef.current = zoom; }, [zoom]);
 
-  // `editor` itself stays referentially stable across transactions (Tiptap mutates it in place),
-  // so a version counter bumped from `onTransaction` is what actually makes the memo below react
-  // to doc changes — reading `editor.state.doc` in the body without a matching identity-changing
-  // dependency would silently go stale.
   const [editorVersion, setEditorVersion] = useState(0);
   useEffect(() => {
     if (!editor) return;
@@ -420,10 +339,6 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
     return () => { editor.off("transaction", bump); };
   }, [editor]);
 
-  // Recomputed on every doc change so a newly-detached image (or a moved one, before its drag
-  // commits) shows up immediately — cheap: a single tree walk over a document-sized node count.
-  // `editorVersion` isn't read in the body; it exists only to invalidate this memo, since `editor`
-  // itself doesn't change identity across transactions (see the effect above).
   const floatingImages = useMemo(
     () => (editor ? collectFloatingImages(editor.state.doc) : []),
     [editor, editorVersion], // eslint-disable-line react-hooks/exhaustive-deps
@@ -444,23 +359,22 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
     const hit = editor.view.posAtCoords({ left: event.clientX, top: event.clientY });
     if (hit) {
       const { from, to } = editor.state.selection;
-      if (hit.pos < from || hit.pos > to) {
-        editor.chain().focus().setTextSelection(hit.pos).run();
-      }
+      if (hit.pos < from || hit.pos > to) editor.chain().focus().setTextSelection(hit.pos).run();
     }
     setContextMenu({ x: event.clientX, y: event.clientY });
   }, [editor]);
 
   /*
-   * Pagination is simulated, not real CSS fragmentation: ProseMirror keeps one continuous flow, and
-   * the page-background boxes (`pageBoxes`, rendered further below) are drawn at each `contentPx`
-   * multiple to show where the PDF export will cut. Without the correction below, a block could
-   * straddle that boundary — invisible to a background layer sitting behind the text, since it does
-   * not push content out of its way, so it would visibly cut through a paragraph or heading.
-   * `applyPageBreaks` fixes that by measuring every top-level block, and where one would straddle a
-   * page boundary, pushing it down with `margin-top` so it starts clean on the next page — then
-   * recording the resulting (post-push) boundary Y so the background boxes line up with the real gap
-   * this creates instead of the original unadjusted math.
+   * The crucial invariant is that pageGuideTops marks PHYSICAL page starts, not text-area ends.
+   * The old code advanced by `contentPx`, so a paragraph moved to the next page started exactly at
+   * that next sheet's top edge. The bottom margin of page N and top margin of page N+1 simply ceased
+   * to exist; the PDF reused those same wrong cuts and reproduced the clipping.
+   *
+   * ProseMirror's origin is already at page 1's content top (after the first header/top margin), so
+   * the content window for physical page N is:
+   *   [N * pageHeightPx, N * pageHeightPx + contentPx]
+   * and the next page's content starts at (N + 1) * pageHeightPx. Moving a crossing block to that
+   * start therefore inserts the complete bottom chrome + next top chrome in one deterministic gap.
    */
   useEffect(() => {
     if (!editor) return;
@@ -471,96 +385,74 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
     const pageCountRef = { current: 1 };
 
     const applyPageBreaks = () => {
-      // Clear previous corrections before re-measuring, or accumulated margin-top would compound
-      // on every call (ResizeObserver fires again once these very style writes reflow the page).
       const blocks = Array.from(contentEl.children) as HTMLElement[];
       for (const block of blocks) block.style.marginTop = "";
 
-      const boundaries: number[] = [];
-      // Parallel to `boundaries`: false for a boundary that lands mid-block (an unbreakable block —
-      // image, table, long paragraph — taller than one page's content height; "no amount of pushing
-      // can fix" that, per the branch below). The on-screen page-background boxes must NOT draw a
-      // seam/gap at one of these — doing so is exactly what made an oversized block visibly bleed
-      // across a page-box edge into the next page's white box. `pageGuideTops` (fed to PDF export
-      // slicing and floating-image placement) still gets every boundary unfiltered — a PDF page cut
-      // through tall content is an existing, separately-accepted limitation, invisible in the same
-      // jarring way an on-screen box edge is, so only the visual page-box layer needs to skip these.
-      const boundaryIsRealBreak: boolean[] = [];
-      let nextBoundary = contentPx;
       let forceBreakBeforeNext = false;
+      let maxPageIndex = 0;
+
+      const pushTo = (block: HTMLElement, targetTop: number) => {
+        const top = block.offsetTop;
+        const delta = targetTop - top;
+        if (delta <= 0) return;
+        const existing = parseFloat(block.style.marginTop || "0") || 0;
+        block.style.marginTop = `${existing + delta}px`;
+      };
 
       for (const block of blocks) {
-        // A hard page-break node (Layout ribbon "Page break") always starts a fresh page in the PDF
-        // export, regardless of how much room is left — so the guide grid must restart at this block
-        // too, not just wherever the running content height next crosses a page multiple.
         if (forceBreakBeforeNext) {
-          const top = block.offsetTop;
-          if (top < nextBoundary) block.style.marginTop = `${nextBoundary - top}px`;
-          else nextBoundary = top;
-          boundaries.push(nextBoundary);
-          boundaryIsRealBreak.push(true);
-          nextBoundary += contentPx;
+          const pageIndex = Math.max(0, Math.floor(block.offsetTop / pageHeightPx));
+          pushTo(block, (pageIndex + 1) * pageHeightPx);
           forceBreakBeforeNext = false;
         }
 
-        const top = block.offsetTop;
-        const bottom = top + block.offsetHeight;
+        let top = block.offsetTop;
+        const height = block.offsetHeight;
+        let pageIndex = Math.max(0, Math.floor(top / pageHeightPx));
+        let pageStart = pageIndex * pageHeightPx;
+        let contentEnd = pageStart + contentPx;
+        let nextPageStart = pageStart + pageHeightPx;
+        let bottom = top + height;
 
-        // A block that starts before the next boundary but ends after it would be sliced in half by
-        // the guide band. Push it (and everything after it, via the reflow this margin causes) down
-        // to start exactly at that boundary — unless the block is itself taller than a page, which
-        // no amount of pushing can fix, so it is left to overflow onto the following page as-is.
-        // `boundaries` records the true cut line here, unaffected by the extra visual gap applied
-        // below — `pageGuideTops` feeds both `exportDocumentPdf`'s slicing and floating-image
-        // placement, so it must stay the real page-content boundary, not the gap-inflated one.
-        if (top < nextBoundary && bottom > nextBoundary && block.offsetHeight <= contentPx) {
-          block.style.marginTop = `${nextBoundary - top}px`;
-          boundaries.push(nextBoundary);
-          boundaryIsRealBreak.push(true);
-          nextBoundary += contentPx;
-        } else {
-          while (bottom > nextBoundary) {
-            // This boundary falls inside the current (oversized) block's own height range, not at a
-            // clean edge between two blocks — mark it so the page-background layer merges the two
-            // "pages" either side of it into one taller box instead of drawing a seam mid-block.
-            boundaries.push(nextBoundary);
-            boundaryIsRealBreak.push(nextBoundary >= bottom);
-            nextBoundary += contentPx;
-          }
+        // Normal blocks may never occupy a page's bottom chrome or straddle its content boundary.
+        // A block taller than the entire content region remains splittable only by the browser itself;
+        // pushing it forever would be impossible, so leave that existing edge case untouched.
+        const startsInBottomChrome = top >= contentEnd && top < nextPageStart;
+        const crossesContentEnd = top < contentEnd && bottom > contentEnd && height <= contentPx;
+        if (startsInBottomChrome || crossesContentEnd) {
+          pushTo(block, nextPageStart);
+          top = block.offsetTop;
+          pageIndex = Math.max(0, Math.floor(top / pageHeightPx));
+          pageStart = pageIndex * pageHeightPx;
+          contentEnd = pageStart + contentPx;
+          nextPageStart = pageStart + pageHeightPx;
+          bottom = top + height;
         }
+
+        maxPageIndex = Math.max(
+          maxPageIndex,
+          Math.max(0, Math.floor(Math.max(top, bottom - 1) / pageHeightPx)),
+        );
 
         if (block.hasAttribute("data-page-break")) forceBreakBeforeNext = true;
       }
 
-      // Second pass: add a purely visual gap on top of the exact-boundary push above, so
-      // consecutive pages read as separate sheets with real space between them instead of text
-      // touching the page background boundary. Kept separate from the boundary math above (which
-      // stays exact) rather than folding the gap into `marginTop` directly, so `pageGuideTops`
-      // never drifts from the true cut line. The gap amount reads from a CSS custom property
-      // (`--tapiz-doc-page-gap`) rather than a literal px string, so `.tapiz-doc-exporting` can
-      // collapse it back to 0 purely in CSS — no JS re-run needed before html2canvas captures.
+      // On screen only, add the visual inter-sheet gap to every block that starts a new physical
+      // page because of pagination. PDF export collapses this custom property to zero, leaving the
+      // physical page geometry and margins intact.
       for (const block of blocks) {
         const marginTop = parseFloat(block.style.marginTop || "0");
         if (marginTop > 0) block.style.marginTop = `calc(${marginTop}px + var(--tapiz-doc-page-gap, 0px))`;
       }
 
+      const total = Math.max(1, maxPageIndex + 1);
+      const boundaries = Array.from({ length: total - 1 }, (_, index) => (index + 1) * pageHeightPx);
       setPageGuideTops(boundaries);
-      setPageBoundaryIsReal(boundaryIsRealBreak);
-      // `contentEl` (`.ProseMirror`) is what `block.offsetTop` above is measured against, and
-      // `.tapiz-doc-sheet` (`sheetElRef`) is what the page-background boxes below are positioned
-      // against. `.tapiz-doc-flow` (`measureRef`) sits directly inside `.tapiz-doc-sheet-body-scroll`
-      // (itself a direct, unoffset child of `.tapiz-doc-sheet`), so summing the two local `offsetTop`
-      // reads gives the conversion without walking the ancestor chain or worrying about the `zoom`
-      // CSS property, since `offsetTop` is always reported in unscaled local layout units.
-      if (measureRef.current) setFlowOffsetTop(measureRef.current.offsetTop + contentEl.offsetTop);
-      const total = boundaries.length + 1;
       pageCountRef.current = total;
       setPageCount(total);
-      // The outer scroll shell is never itself scaled by `--doc-zoom` (only `.tapiz-doc-sheet` is),
-      // so its `scrollTop` is real screen pixels while `contentPx`/`pageGuideTops` are unzoomed
-      // content-local units — dividing by the current zoom converts scrollTop back to that space.
-      const currentZoom = zoomRef.current;
-      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / (contentPx * currentZoom)) + 1));
+
+      const stride = (pageHeightPx + PAGE_GAP_PX) * zoomRef.current;
+      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / stride) + 1));
       setCurrentPage(nextPage);
     };
 
@@ -568,14 +460,12 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
     const onScroll = () => {
       setCurrentPage((prev) => {
         const total = pageCountRef.current;
-        const currentZoom = zoomRef.current;
-        const next = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / (contentPx * currentZoom)) + 1));
+        const stride = (pageHeightPx + PAGE_GAP_PX) * zoomRef.current;
+        const next = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / stride) + 1));
         return prev === next ? prev : next;
       });
     };
 
-    // Debounced: applyPageBreaks itself writes margin-top, which triggers another resize — without
-    // coalescing, that self-triggered pass would run synchronously inside the observer callback.
     let raf = 0;
     const ro = new ResizeObserver(() => {
       cancelAnimationFrame(raf);
@@ -589,17 +479,12 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
       ro.disconnect();
       viewport.removeEventListener("scroll", onScroll);
     };
-    // `scrollShellRef` is a ref object passed down from `DocumentEditorTiptap` — stable across
-    // renders like any ref, so it deliberately isn't a dependency here (same convention as other
-    // refs in this component).
-  }, [editor, contentPx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [editor, contentPx, pageHeightPx]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Kept current for `DocumentEditor.tsx`'s export button, which reads the latest handle from a
-  // ref at click time rather than this component pushing an export itself (see the `Props` doc).
   useEffect(() => {
     const sheetEl = sheetElRef.current;
     if (!sheetEl || !onExportHandleChange) return;
-    const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
+    const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS.A4;
     const landscape = pageConfig.orientation === "landscape";
     onExportHandleChange({
       sheetEl,
@@ -612,35 +497,14 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
 
   if (!editor) return null;
 
-  /*
-   * One background box per REAL page break, positioned in `.tapiz-doc-sheet` local coordinates (the
-   * ancestor `.tapiz-doc-page-backgrounds` layer is `inset: 0` against it). `pageGuideTops` stays the
-   * true, gap-free content boundary (flow-local, matching `block.offsetTop`) for PDF export and
-   * floating images — the gap term added below only affects where these decorative boxes are drawn,
-   * not that shared value.
-   *
-   * `pageBoundaryIsReal[i]` is false where `pageGuideTops[i]` falls in the middle of a single block
-   * taller than one page's content height (an oversized image/table/paragraph that pagination cannot
-   * cleanly split — see `applyPageBreaks`). Drawing a box seam there would cut straight through that
-   * block, which is exactly what made oversized content visibly bleed across a page edge into the
-   * next page's white box. Skipping those boundaries merges the pages on either side into one taller
-   * box that fully contains the oversized block instead — pagination for THAT block stays imperfect
-   * (it still spans what would otherwise be two pages), but content never renders outside any box.
-   *
-   * Box 1 starts at the sheet's own top (`0`), not `flowOffsetTop`, so it also covers the header band
-   * above `.tapiz-doc-flow`. The last box's `bottom: 0` (rather than a computed height) lets it
-   * stretch to cover the footer for free, since the layer itself is sized to the sheet's full natural
-   * (auto) height.
-   */
-  const realBoundaries = pageGuideTops.filter((_, i) => pageBoundaryIsReal[i] !== false);
-  const pageBoxes = Array.from({ length: realBoundaries.length + 1 }, (_, index) => {
-    const page = index + 1;
-    const top = page === 1 ? 0 : flowOffsetTop + realBoundaries[page - 2] + PAGE_GAP_PX * (page - 1);
-    const isLast = page === realBoundaries.length + 1;
-    if (isLast) return { top, bottom: 0 };
-    const bottom = flowOffsetTop + realBoundaries[page - 1] + PAGE_GAP_PX * (page - 1);
-    return { top, height: bottom - top };
-  });
+  // Page backgrounds now represent full physical sheets. Previously their height ended at the text
+  // boundary, which visually turned the bottom margin into dark inter-page canvas and made the next
+  // page appear to begin before the previous A4/Letter sheet had actually ended.
+  const pageBoxes = Array.from({ length: pageCount }, (_, index) => ({
+    top: index * (pageHeightPx + PAGE_GAP_PX),
+    height: pageHeightPx,
+  }));
+  const sheetMinHeight = pageCount * pageHeightPx + Math.max(0, pageCount - 1) * PAGE_GAP_PX;
 
   return (
     <div
@@ -648,36 +512,22 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
       className="tapiz-doc-sheet-shell"
       style={{
         "--doc-zoom": zoom,
-        // Quoted because the value lands in a CSS `content:` property.
         "--doc-page-break-label": JSON.stringify(t("layout.pageBreak")),
         ...resolvePageCssVars(pageConfig),
       } as React.CSSProperties}
     >
-      <div ref={sheetElRef} className="tapiz-doc-sheet">
-        {/* Real, separate-looking page boxes behind the continuous content — see documentSheet.css.
-            Rendered before the content so it paints behind it (z-index 0 vs 1), not because of DOM
-            order semantics. */}
-        {pageBoxes.length > 0 ? (
-          <div className="tapiz-doc-page-backgrounds" aria-hidden="true">
-            {pageBoxes.map((box, index) => (
-              <div
-                key={index}
-                className="tapiz-doc-page-bg"
-                style={"height" in box ? { top: `${box.top}px`, height: `${box.height}px` } : { top: `${box.top}px`, bottom: `${box.bottom}px` }}
-              />
-            ))}
-          </div>
-        ) : null}
-        {/* Header, content and footer all live in normal document flow, stacked and scrolled by the
-            outer `.tapiz-doc-scroll-shell` (see `DocumentEditorTiptap.tsx`) instead of an inner
-            scroll container, so several pages are visible in sequence as the user scrolls, Word-style.
-            PDF export rasterizes this same DOM (see `exportDocumentPdf.ts`), so there is only ever one
-            header/footer renderer. Plain <div>s (not <header>/<footer>) so the global
-            `header { background: ink }` theme rule cannot tint these white paper bands. */}
+      <div ref={sheetElRef} className="tapiz-doc-sheet" style={{ minHeight: `${sheetMinHeight}px` }}>
+        <div className="tapiz-doc-page-backgrounds" aria-hidden="true">
+          {pageBoxes.map((box, index) => (
+            <div
+              key={index}
+              className="tapiz-doc-page-bg"
+              style={{ top: `${box.top}px`, height: `${box.height}px` }}
+            />
+          ))}
+        </div>
+
         <div className="tapiz-doc-sheet-body-scroll">
-          {/* The paper shows only what the author actually put on it: an unconfigured header/footer
-              renders nothing rather than a grey label, which would read as page content and print
-              as a surprise. Both bands are configured from their ribbon tabs, not from the sheet. */}
           {headerLines.length > 0 ? (
             <div className="tapiz-doc-sheet-header">
               <div className="tapiz-doc-sheet-header-lines">
@@ -690,11 +540,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
             </div>
           ) : null}
 
-          <div
-            ref={measureRef}
-            className="tapiz-doc-flow"
-            onContextMenu={openContextMenu}
-          >
+          <div ref={measureRef} className="tapiz-doc-flow" onContextMenu={openContextMenu}>
             {floatingImages.length > 0 ? (
               <div className="tapiz-doc-floating-images-layer" aria-hidden={!editor.isEditable}>
                 {floatingImages.map((img) => {
