@@ -38,6 +38,7 @@ interface V2ListResponse {
     name: string;
     mimeType: string;
     sizeBytes: number;
+    createdBy: string;
     createdAt: string;
   }>;
   nextCursor: string | null;
@@ -115,6 +116,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
         name: item.name,
         mimeType: item.mimeType,
         sizeBytes: item.sizeBytes,
+        createdBy: item.createdBy,
         createdAt: item.createdAt,
       })),
       nextCursor: data.nextCursor,
