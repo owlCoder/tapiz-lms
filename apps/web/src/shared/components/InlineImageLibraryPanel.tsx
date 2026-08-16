@@ -11,13 +11,18 @@ interface InlineImageLibraryPanelProps {
   canEdit?: boolean;
   loadItems: (subjectId: number) => Promise<InlineImageLibraryItemDto[]>;
   deleteItem: (subjectId: number, fileId: string) => Promise<void>;
-  resolveUrl: (fileId: string) => Promise<string>;
+  /** Preferred preview resolver: independent from the editor's own image-loading state. */
+  resolveUrl?: (fileId: string) => Promise<string>;
+  /** Compatibility path for callers already holding the editor image cache. */
+  urlFor?: (fileId: string) => string | undefined;
+  ensureResolved?: (fileIds: string[]) => void;
   onUpload: () => void;
   onInsert: (item: InlineImageLibraryItemDto) => void;
   onClose: () => void;
 }
 
 const PREVIEW_CONCURRENCY = 6;
+const EDITOR_CACHE_PREVIEW_LIMIT = 24;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -30,11 +35,10 @@ function formatBytes(bytes: number): string {
 /**
  * Canva-style reusable image picker shared by Tapiz Docs and Decks.
  *
- * Preview URL resolution is intentionally local to this panel. Reusing the editor's inline-image
- * cache made opening the library mark every thumbnail as an editor image "still loading", which in
- * turn disabled PDF export and could launch hundreds of signed-URL requests at once. The small
- * worker pool below keeps previews independent and caps concurrency while durable content still
- * stores only `fileId`.
+ * When a dedicated resolver is supplied, preview URL resolution is local to this panel and capped
+ * by a small worker pool. Older callers can still supply the editor cache; that fallback resolves
+ * only the first screenful so opening a large library cannot launch hundreds of requests or keep a
+ * PDF export blocked while unrelated thumbnails load. Durable content always stores only `fileId`.
  */
 export function InlineImageLibraryPanel({
   isOpen,
@@ -44,6 +48,8 @@ export function InlineImageLibraryPanel({
   loadItems,
   deleteItem,
   resolveUrl,
+  urlFor,
+  ensureResolved,
   onUpload,
   onInsert,
   onClose,
@@ -85,6 +91,11 @@ export function InlineImageLibraryPanel({
   useEffect(() => {
     if (!isOpen || items.length === 0) return;
 
+    if (!resolveUrl) {
+      ensureResolved?.(items.slice(0, EDITOR_CACHE_PREVIEW_LIMIT).map((item) => item.fileId));
+      return;
+    }
+
     const generation = ++previewGeneration.current;
     let nextIndex = 0;
 
@@ -104,7 +115,7 @@ export function InlineImageLibraryPanel({
 
     for (let i = 0; i < Math.min(PREVIEW_CONCURRENCY, items.length); i++) void worker();
     return () => { previewGeneration.current += 1; };
-  }, [isOpen, items, resolveUrl]);
+  }, [ensureResolved, isOpen, items, resolveUrl]);
 
   const visibleItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -191,7 +202,7 @@ export function InlineImageLibraryPanel({
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {visibleItems.map((item) => {
-                const url = urls[item.fileId];
+                const url = urls[item.fileId] ?? urlFor?.(item.fileId);
                 return (
                   <div
                     key={item.fileId}
