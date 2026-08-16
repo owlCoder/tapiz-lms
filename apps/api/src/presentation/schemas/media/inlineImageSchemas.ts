@@ -1,9 +1,7 @@
 import { z } from "zod";
 
-const containerId = z.coerce.number().int().positive();
+const subjectId = z.coerce.number().int().positive();
+const fileId = z.string().uuid();
 
-/** Shared params for Docs/Decks media-library item operations. */
-export const inlineImageFileParamSchema = z.object({
-  id: containerId,
-  fileId: z.string().uuid(),
-});
+export const mediaLibrarySubjectParamSchema = z.object({ subjectId });
+export const mediaLibraryFileParamSchema = z.object({ subjectId, fileId });
