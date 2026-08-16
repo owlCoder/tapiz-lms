@@ -34,25 +34,11 @@ export const deckService = {
   setLock: (id: number, locked: boolean) =>
     apiClient.post<DeckDto>(`/decks/${id}/lock`, { locked }),
 
-  /**
-   * Downloads the deck as a PDF, one slide per page. Same blob flow as
-   * `timetableService.downloadVersionPdf` and `billingService.downloadPdf`: the API renders via
-   * the PDF service and streams the bytes back over the authenticated request, so no deck
-   * content is ever posted from the browser to a second origin.
-   */
-  async downloadPdf(id: number, title?: string): Promise<void> {
-    const { downloads } = getTapizSdkConfig();
-    const response = await apiClient.get(`/decks/${id}/pdf`, { responseType: "blob" });
-    const blob = response.data as Blob;
-    await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.pdf`);
-  },
-
   // --- portable archive (.tapizdeck) ---
 
   /**
    * Downloads the deck as a `.tapizdeck` archive: a ZIP holding the slides plus every image they
-   * use, so the file opens correctly on another account or installation. Same authenticated blob
-   * flow as `downloadPdf`.
+   * use, so the file opens correctly on another account or installation.
    */
   async downloadArchive(id: number, title?: string): Promise<void> {
     const { downloads } = getTapizSdkConfig();
