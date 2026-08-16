@@ -8,3 +8,5 @@ export const inlineImageLibrarySchema = z.array(z.object({
   sizeBytes: z.number().int().nonnegative(),
   createdAt: z.string(),
 }));
+
+export const mediaLibraryDeleteResultSchema = z.object({ ok: z.literal(true) });
