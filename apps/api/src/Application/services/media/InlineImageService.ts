@@ -25,7 +25,14 @@ export interface InlineImageLibraryItem {
 }
 
 const LIBRARY_FOLDERS = ["documents/", "decks/"] as const;
-const LIBRARY_PAGE_SIZE = 100;
+const LIBRARY_PAGE_SIZE = 200;
+/**
+ * Storage's DELETE is a hard delete, but document/deck bodies intentionally keep only `fileId` and
+ * there is no reference-count table yet. Moving a removed library item outside these two prefixes
+ * makes it disappear from the picker without breaking an older document, deck, PDF or archive that
+ * still references the same bytes. A future reference-aware GC may hard-delete hidden files safely.
+ */
+const HIDDEN_LIBRARY_FOLDER = "editor-library-hidden";
 
 /**
  * Upload + URL resolution for images embedded inline in Tapiz Docs and Tapiz Decks.
@@ -149,9 +156,9 @@ export class InlineImageService {
   }
 
   /**
-   * Permanently removes one editor-library asset. The membership check is essential: storage scope
-   * also contains materials and other subject files, so a guessed UUID must never let this editor
-   * endpoint delete a non-editor attachment.
+   * Removes one editor asset from the reusable library without destroying its bytes. The membership
+   * check is essential: storage scope also contains materials and other subject files, so a guessed
+   * UUID must never let this editor endpoint mutate a non-editor attachment.
    */
   async deleteLibraryImage(subjectId: number, actorId: number, fileId: string): Promise<Result<void>> {
     const library = await this.listLibrary(subjectId);
@@ -160,9 +167,10 @@ export class InlineImageService {
 
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     try {
-      await this.storage.delete(fileId, scope, `assistant:${actorId}`);
+      await this.storage.updateFolderPath(fileId, scope, HIDDEN_LIBRARY_FOLDER, `assistant:${actorId}`);
       return Ok(undefined);
     } catch (e) {
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[InlineImageService.deleteLibraryImage] storage error", {
         subjectId, fileId, error: e,
       });
