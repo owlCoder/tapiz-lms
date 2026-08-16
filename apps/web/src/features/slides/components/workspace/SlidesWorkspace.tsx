@@ -5,6 +5,8 @@ import * as Icon from "@tapizlabs/ui";
 import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDeckPresence, useDecksWorkspaceManager } from "../../hooks";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { PresenceBar } from "../../../../shared/components/ui/PresenceBar";
+import { ArchiveImportSubjectDialog } from "../../../../shared/components/ArchiveImportSubjectDialog";
+import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
 import type { Subject } from "../../../../shared/models/Subject";
 import { DeckImageProvider } from "../canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../../shared/hooks/useInlineImages";
@@ -28,6 +30,7 @@ import { DecksHelpPanel } from "../browser/DecksHelpPanel";
 import { DecksEmptyState } from "../browser/DecksEmptyState";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../../shared/hooks/useArchiveImport";
 import { deckService } from "@tapizlabs/sdk/decks";
+import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
 import { deckTreeKey } from "../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTapizFullscreen } from "../../../../shared/hooks/useTapizFullscreen";
@@ -159,33 +162,62 @@ export function SlidesWorkspace({
 
   const { showToast } = useToast();
   const qcDecks = useQueryClient();
+  const importSubjectIdRef = useRef<number | null>(null);
+  const [importSubjectOpen, setImportSubjectOpen] = useState(false);
 
   /*
-   * Imports land in the first subject's root, matching the create button beside it, and the new deck
-   * opens straight away - which is the point of importing one.
+   * The empty presentation state has no subject context. Ask where the portable file belongs rather
+   * than silently filing every import into `subjects[0]`; with exactly one subject there is nothing
+   * useful to ask, so the OS picker opens directly.
    */
   const importer = useArchiveImport({
     upload: async (file) => {
-      const target = subjects[0];
-      if (!target) throw new Error("no subject");
-      return (await deckService.importArchive(file, target.id)).data;
+      const subjectId = importSubjectIdRef.current;
+      if (subjectId == null) throw new Error("no subject");
+      return (await deckService.importArchive(file, subjectId)).data;
     },
     onImported: (created) => {
+      importSubjectIdRef.current = null;
       // The tree is cached per subject, so it must be refetched or the new deck stays invisible.
       void qcDecks.invalidateQueries({ queryKey: deckTreeKey(created.subjectId) });
       setDeckId(created.id);
       showToast(t("actions.importSucceeded"), true);
     },
-    onError: () => showToast(t("actions.importFailed"), false),
+    onError: () => {
+      importSubjectIdRef.current = null;
+      showToast(t("actions.importFailed"), false);
+    },
   });
+
+  const requestImport = () => {
+    const onlySubject = subjects.length === 1 ? subjects[0] : undefined;
+    if (onlySubject) {
+      importSubjectIdRef.current = onlySubject.id;
+      importer.pick();
+      return;
+    }
+    setImportSubjectOpen(true);
+  };
+
   const deckImages = useDeckImages(deckId, deck?.slides);
   const resolveDeckImageUrl = useDeckImageResolver(deckImages);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [imageLibraryOpen, setImageLibraryOpen] = useState(false);
+
+  const loadImageLibrary = useCallback(
+    (subjectId: number) => deckService.listImageLibrary(subjectId).then((response) => response.data),
+    [],
+  );
+  const deleteImageLibraryItem = useCallback(
+    (subjectId: number, fileId: string) => deckService.deleteLibraryImage(subjectId, fileId).then(() => undefined),
+    [],
+  );
 
   const onAddImage = useCallback(() => {
-    imageInputRef.current?.click();
-  }, []);
+    if (!editor.canEdit) return;
+    setImageLibraryOpen(true);
+  }, [editor.canEdit]);
 
   const onImageSelected = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -203,12 +235,21 @@ export function SlidesWorkspace({
     try {
       const { fileId, width, height } = await deckImages.uploadImage(file);
       editor.addImage(fileId, { width, height });
+      setImageLibraryOpen(false);
     } catch {
       showToast(t("image.uploadFailed"), false);
     } finally {
       setUploadingImage(false);
     }
   }, [deckImages, editor, showToast, t]);
+
+  const onLibraryImageInsert = useCallback((item: InlineImageLibraryItemDto) => {
+    if (!editor.canEdit) return;
+    deckImages.ensureResolved([item.fileId]);
+    editor.addImage(item.fileId);
+    setImageLibraryOpen(false);
+  }, [deckImages, editor]);
+
   const {
     activeIndex,
     canEdit,
@@ -383,7 +424,7 @@ export function SlidesWorkspace({
             templates={DECK_TEMPLATES}
             importing={importer.importing}
             onCreate={startCreate}
-            onImport={importer.pick}
+            onImport={requestImport}
           />
           <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
         </div>
@@ -572,6 +613,37 @@ export function SlidesWorkspace({
         </div>
       )}
 
+      <ArchiveImportSubjectDialog
+        open={importSubjectOpen}
+        subjects={subjects}
+        title={t("actions.importArchive")}
+        subjectLabel={t("gallery.deckSubject")}
+        confirmLabel={t("actions.importArchive")}
+        cancelLabel={t("folders.cancel")}
+        onClose={() => setImportSubjectOpen(false)}
+        onConfirm={(subjectId) => {
+          importSubjectIdRef.current = subjectId;
+          setImportSubjectOpen(false);
+          importer.pick();
+        }}
+      />
+
+      {deck ? (
+        <InlineImageLibraryPanel
+          isOpen={imageLibraryOpen}
+          subjectId={deck.subjectId}
+          uploading={uploadingImage}
+          canEdit={editor.canEdit}
+          loadItems={loadImageLibrary}
+          deleteItem={deleteImageLibraryItem}
+          urlFor={deckImages.urlFor}
+          ensureResolved={deckImages.ensureResolved}
+          onUpload={() => imageInputRef.current?.click()}
+          onInsert={onLibraryImageInsert}
+          onClose={() => setImageLibraryOpen(false)}
+        />
+      ) : null}
+
       {presenting ? (
         <PresentationMode
           title={deck?.title ?? ""}
@@ -693,7 +765,7 @@ export function SlidesWorkspace({
         onSubmit={(value) => { void wm.submitNameDialog(value); }}
       />
 
-      {/* Hidden picker driven by the ribbon Insert > Image action. */}
+      {/* Hidden picker driven by the media library's upload button. */}
       <input
         ref={imageInputRef}
         type="file"
