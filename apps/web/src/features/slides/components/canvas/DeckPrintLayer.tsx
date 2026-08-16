@@ -8,10 +8,10 @@ interface DeckPrintLayerProps {
 }
 
 /**
- * Renders every slide at once, off-screen, purely so `window.print()` has something to paginate.
- * The live editor only ever mounts the currently-active slide (`SlidesWorkspace` passes just
- * `editor.activeSlide` to its single `SlideCanvas`) — this is the "render all slides" pass Decks
- * needs that Docs never did, since Docs is one continuous flow rather than a slide deck.
+ * Renders every slide at once, off-screen, purely so the one-click PDF exporter has stable DOM
+ * pages to rasterize. The live editor only ever mounts the currently-active slide
+ * (`SlidesWorkspace` passes just `editor.activeSlide` to its single `SlideCanvas`) — this is the
+ * "render all slides" pass Decks needs that Docs never did, since Docs is one continuous flow.
  *
  * Each `SlideCanvas` renders `editable={false}` (no selection/drag chrome) at `zoom={1}` (native
  * DECK_CANVAS_WIDTH x DECK_CANVAS_HEIGHT — the same 1:1 mapping the component's own comment already
