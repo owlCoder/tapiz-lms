@@ -1,22 +1,44 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
 
+const JPEG_QUALITY = 0.88;
+
+function nextPaint(): Promise<void> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+}
+
+async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array> {
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (value) => value ? resolve(value) : reject(new Error("Failed to encode document page")),
+      "image/jpeg",
+      JPEG_QUALITY,
+    );
+  });
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+function downloadBlob(blob: Blob, fileName: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
 /**
- * Renders `.tapiz-doc-sheet-shell` to a downloadable PDF file entirely in the browser: no server
- * round-trip, no print dialog. `window.print()` (the earlier approach — see `documentPrint.css`)
- * cannot produce a one-click download, because the browser owns that dialog and its header/footer/
- * margin chrome; there is no CSS or JS hook to suppress it. Rasterizing the real DOM with
- * `html2canvas-pro` (not the unmaintained `html2canvas` — this fork actually resolves modern CSS
- * color functions/`color-mix()`, which the design system's tokens use throughout) and slicing the
- * result into jsPDF pages reproduces exactly what is on screen, at the cost of the exported text no
- * longer being selectable (a deliberate trade-off, not an oversight).
+ * Captures the editor's WYSIWYG sheet and writes one fixed-size PDF page per physical editor sheet.
  *
- * `pageGuideTops` (already computed by `DocumentEditorTiptap`'s pagination-simulation pass, which
- * accounts for blocks pushed down so they don't straddle a page boundary) is reused as the slice
- * points, so this does not re-derive pagination math independently and risk disagreeing with what
- * the on-screen page-guide bands show. The guide bands themselves are painted into the captured
- * bitmap like any other on-screen element — callers must hide them before capture if they should not
- * appear in the exported pages.
+ * `pageGuideTops` now represents physical page starts (pageHeight, 2*pageHeight, ...), not the end
+ * of each page's text area. That distinction matters: slicing at the old content boundary removed
+ * page N's bottom margin and page N+1's top margin from the bitmap, exactly reproducing the clipped
+ * page starts that were visible in the editor.
  */
 export async function exportDocumentPdf(params: {
   sheetEl: HTMLElement;
@@ -26,67 +48,97 @@ export async function exportDocumentPdf(params: {
   fileName: string;
 }): Promise<void> {
   const { sheetEl, pageGuideTops, pageWidthMm, pageHeightMm, fileName } = params;
+  const pageCount = Math.max(1, pageGuideTops.length + 1);
 
-  // `pageGuideTops` is measured relative to `.tapiz-doc-flow`, not the captured `.tapiz-doc-sheet`
-  // (which also includes the header band above the flow) — offset every boundary by the flow's own
-  // position within the sheet so the slice points still land on the real page breaks.
-  const flowEl = sheetEl.querySelector<HTMLElement>(".tapiz-doc-flow");
-  const flowOffsetTop = flowEl ? flowEl.offsetTop : 0;
-
+  // Export is independent from the user's editor zoom. Collapsing the visual inter-page gap keeps
+  // the capture as N contiguous physical pages; the dark editor canvas is never part of the bitmap.
+  const previousInlineZoom = sheetEl.style.zoom;
+  sheetEl.style.zoom = "1";
   sheetEl.classList.add("tapiz-doc-exporting");
-  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await nextPaint();
+
+  const cssPxPerMm = sheetEl.clientWidth / pageWidthMm;
+  const physicalPageHeightCssPx = pageHeightMm * cssPxPerMm;
+  const captureHeightCssPx = Math.ceil(physicalPageHeightCssPx * pageCount);
 
   let canvas: HTMLCanvasElement;
   try {
     canvas = await html2canvas(sheetEl, {
-      // ~144 CSS-px/inch equivalent: crisp enough for on-screen reading and printing at normal
-      // sizes without the runaway file size `scale: 2` (≈400 DPI-equivalent) produced — a 7-page
-      // document came out at 54MB, unusable to download/email/attach.
-      scale: 1.5,
+      // A4 at scale 1.25 is already comfortably above screen resolution while avoiding the large
+      // full-document RGBA allocation of the former 1.5x capture.
+      scale: 1.25,
       useCORS: true,
       backgroundColor: "#ffffff",
-      height: sheetEl.scrollHeight,
-      windowHeight: sheetEl.scrollHeight,
+      height: captureHeightCssPx,
+      windowHeight: captureHeightCssPx,
+      logging: false,
+      // Page backgrounds are editor chrome. The capture's own white background is the paper; hiding
+      // these absolute boxes also avoids baking their on-screen 32px positions into a gap-free PDF.
+      ignoreElements: (element) => element.classList?.contains("tapiz-doc-page-backgrounds") ?? false,
     });
   } finally {
     sheetEl.classList.remove("tapiz-doc-exporting");
+    sheetEl.style.zoom = previousInlineZoom;
   }
 
   const pxPerMm = canvas.width / pageWidthMm;
   const pageHeightPx = Math.round(pageHeightMm * pxPerMm);
-  const scaleRatio = canvas.width / sheetEl.clientWidth;
-  const boundariesPx = pageGuideTops.map((top) => Math.round((top + flowOffsetTop) * scaleRatio));
-  const sliceStarts = [0, ...boundariesPx];
-
   const pdf = new jsPDF({
     orientation: pageWidthMm > pageHeightMm ? "landscape" : "portrait",
     unit: "mm",
     format: [pageWidthMm, pageHeightMm],
+    compress: true,
   });
 
   const sliceCanvas = document.createElement("canvas");
   const sliceCtx = sliceCanvas.getContext("2d");
-  if (!sliceCtx) throw new Error("2d context unavailable");
+  if (!sliceCtx) {
+    canvas.width = 1;
+    canvas.height = 1;
+    throw new Error("2d context unavailable");
+  }
   sliceCanvas.width = canvas.width;
 
-  for (let i = 0; i < sliceStarts.length; i++) {
-    const sliceStart = sliceStarts[i];
-    const sliceEnd = i + 1 < sliceStarts.length ? sliceStarts[i + 1] : canvas.height;
-    const sliceHeight = Math.min(pageHeightPx, sliceEnd - sliceStart, canvas.height - sliceStart);
-    if (sliceHeight <= 0) continue;
+  try {
+    for (let i = 0; i < pageCount; i++) {
+      const sliceStart = i * pageHeightPx;
+      const sliceHeight = Math.min(pageHeightPx, canvas.height - sliceStart);
+      if (sliceHeight <= 0) break;
 
-    sliceCanvas.height = sliceHeight;
-    sliceCtx.clearRect(0, 0, sliceCanvas.width, sliceHeight);
-    sliceCtx.drawImage(canvas, 0, sliceStart, canvas.width, sliceHeight, 0, 0, canvas.width, sliceHeight);
+      sliceCanvas.height = pageHeightPx;
+      sliceCtx.fillStyle = "#ffffff";
+      sliceCtx.fillRect(0, 0, sliceCanvas.width, pageHeightPx);
+      sliceCtx.drawImage(
+        canvas,
+        0,
+        sliceStart,
+        canvas.width,
+        sliceHeight,
+        0,
+        0,
+        canvas.width,
+        sliceHeight,
+      );
 
-    if (i > 0) pdf.addPage([pageWidthMm, pageHeightMm], pageWidthMm > pageHeightMm ? "landscape" : "portrait");
-    // JPEG, not PNG: a mostly-white text document compresses far better as JPEG (a few hundred KB
-    // per page) than as lossless PNG (which was the actual cause of the 54MB file, not the scale
-    // factor alone) — the 0.92 quality is visually indistinguishable from source for this content.
-    const imgData = sliceCanvas.toDataURL("image/jpeg", 0.92);
-    const renderedHeightMm = sliceHeight / pxPerMm;
-    pdf.addImage(imgData, "JPEG", 0, 0, pageWidthMm, renderedHeightMm);
+      const imageBytes = await canvasToJpegBytes(sliceCanvas);
+      if (i > 0) pdf.addPage([pageWidthMm, pageHeightMm], pageWidthMm > pageHeightMm ? "landscape" : "portrait");
+      pdf.addImage(
+        imageBytes,
+        "JPEG",
+        0,
+        0,
+        pageWidthMm,
+        pageHeightMm,
+        `tapiz-doc-page-${i}`,
+        "NONE",
+      );
+    }
+
+    downloadBlob(pdf.output("blob"), fileName);
+  } finally {
+    sliceCanvas.width = 1;
+    sliceCanvas.height = 1;
+    canvas.width = 1;
+    canvas.height = 1;
   }
-
-  pdf.save(fileName);
 }
