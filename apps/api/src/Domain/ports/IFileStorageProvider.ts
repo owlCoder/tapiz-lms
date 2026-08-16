@@ -5,6 +5,20 @@ export interface UploadResult {
   size: number;
 }
 
+export interface StoredFileListItem {
+  fileId: string;
+  folderPath: string;
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+export interface StoredFileListResult {
+  items: StoredFileListItem[];
+  nextCursor: string | null;
+}
+
 export interface DownloadResult {
   notModified?: false;
   body: Uint8Array;
@@ -32,7 +46,8 @@ export type ConditionalDownloadResult = DownloadResult | { notModified: true; et
  */
 export interface IFileStorageProvider {
   upload(fileName: string, mimeType: string, buffer: Buffer, scope: string, actor: string, folderPath?: string, isPublic?: boolean): Promise<UploadResult>;
-  delete(fileId: string, scope: string): Promise<void>;
+  list(scope: string, options?: { folderPath?: string; cursor?: string; limit?: number }): Promise<StoredFileListResult>;
+  delete(fileId: string, scope: string, actor?: string): Promise<void>;
   getDownloadUrl(fileId: string, scope: string): Promise<string>;
   download(fileId: string, scope: string, ifNoneMatch?: string): Promise<ConditionalDownloadResult>;
 }
