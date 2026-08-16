@@ -80,7 +80,7 @@ export const documentService = {
   listImageLibrary: (subjectId: number) =>
     apiClient.get<InlineImageLibraryItemDto[]>(`/media-library/subjects/${subjectId}/images`),
 
-  /** Permanently deletes one reusable subject asset. */
+  /** Removes one reusable asset from the picker while preserving bytes still referenced by content. */
   deleteLibraryImage: (subjectId: number, fileId: string) =>
     apiClient.delete(`/media-library/subjects/${subjectId}/images/${fileId}`),
 
