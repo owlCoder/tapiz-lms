@@ -120,13 +120,14 @@ export class InlineImageService {
   }
 
   /**
-   * Returns the newest editor-uploaded images in this subject, across both Docs and Decks. Storage
-   * keeps one subject scope for both domains, so the same `fileId` can be inserted into either
-   * editor without copying bytes or weakening tenant isolation.
+   * Returns the caller's newest editor-uploaded images in this subject, across both Docs and Decks.
+   * Storage keeps one subject scope for both domains, while `createdBy` keeps one assistant from
+   * removing another assistant's personal reusable assets in a shared course.
    */
-  async listLibrary(subjectId: number): Promise<Result<InlineImageLibraryItem[]>> {
+  async listLibrary(subjectId: number, actorId?: number): Promise<Result<InlineImageLibraryItem[]>> {
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     const found: StoredFileListItem[] = [];
+    const expectedActor = actorId == null ? null : `assistant:${actorId}`;
 
     try {
       // Two bounded storage calls, one per editor folder root. Imported archive images live under
@@ -142,6 +143,7 @@ export class InlineImageService {
 
     const unique = new Map<string, InlineImageLibraryItem>();
     for (const file of found) {
+      if (expectedActor !== null && file.createdBy !== expectedActor) continue;
       if (!ALLOWED_INLINE_IMAGE_MIME_TYPES.has(file.mimeType)) continue;
       unique.set(file.fileId, {
         fileId: file.fileId,
@@ -156,12 +158,12 @@ export class InlineImageService {
   }
 
   /**
-   * Removes one editor asset from the reusable library without destroying its bytes. The membership
-   * check is essential: storage scope also contains materials and other subject files, so a guessed
-   * UUID must never let this editor endpoint mutate a non-editor attachment.
+   * Removes one of the caller's editor assets from the reusable library without destroying its
+   * bytes. The membership/owner check is essential: storage scope also contains materials and other
+   * assistants' subject files, so a guessed UUID must never let this endpoint mutate those.
    */
   async deleteLibraryImage(subjectId: number, actorId: number, fileId: string): Promise<Result<void>> {
-    const library = await this.listLibrary(subjectId);
+    const library = await this.listLibrary(subjectId, actorId);
     if (!library.ok) return Err(library.error, library.statusCode);
     if (!library.value.some((item) => item.fileId === fileId)) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
