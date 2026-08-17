@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { releasesSchema } from "./schema";
+import { releaseSchema } from "./schema";
 import type { Release } from "./types";
 
 export function useChangelogReleases() {
@@ -10,10 +10,25 @@ export function useChangelogReleases() {
     let active = true;
 
     fetch("/changelog.json")
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load changelog: ${response.status}`);
+        return response.json();
+      })
       .then((data: unknown) => {
-        const parsed = releasesSchema.safeParse(data);
-        if (active) setReleases(parsed.success ? parsed.data : []);
+        if (!active) return;
+        if (!Array.isArray(data)) {
+          setReleases([]);
+          return;
+        }
+
+        // Validate releases independently. Previously the whole array went through one safeParse,
+        // so a single typo in one release (for example `type: "fixed"`) erased every otherwise
+        // valid historical entry and made the public changelog look as though it did not exist.
+        const valid = data.flatMap((entry) => {
+          const parsed = releaseSchema.safeParse(entry);
+          return parsed.success ? [parsed.data] : [];
+        });
+        setReleases(valid);
       })
       .catch(() => {
         if (active) setReleases([]);
