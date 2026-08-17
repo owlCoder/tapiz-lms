@@ -385,68 +385,184 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
     const pageCountRef = { current: 1 };
 
     const applyPageBreaks = () => {
-      const blocks = Array.from(contentEl.children) as HTMLElement[];
-      for (const block of blocks) block.style.marginTop = "";
+      const topBlocks = Array.from(contentEl.children) as HTMLElement[];
+      for (const block of topBlocks) block.style.marginTop = "";
+
+      /*
+       * Pagination originally only ever measured top-level ProseMirror children (paragraphs,
+       * headings, whole lists, whole tables). A list or table that is itself shorter than one
+       * page's content area was pushed as a unit, which is correct — but the `height <= contentPx`
+       * escape hatch on line ~421 (now below) intentionally lets a block *taller* than the content
+       * area fall through unprotected, and even a short list/table sitting exactly across a page
+       * boundary was still moved wholesale rather than at the row/item level. Either way, nothing
+       * ever looked *inside* a list or table, so a `<li>` or `<tr>` could straddle the exact pixel
+       * line the PDF raster slicer later crops at, with none of the reserved page-bottom margin to
+       * hide the cut. Expanding each list/table into its own items/rows here — while keeping every
+       * other block type as a single top-level unit — lets the same "never straddle contentEnd"
+       * rule apply at the actual visual-line granularity for the two element types long enough to
+       * cross a page on their own.
+       */
+      type Unit = { el: HTMLElement; marginEl: HTMLElement; isTableRow: boolean };
+      const units: Unit[] = [];
+      for (const block of topBlocks) {
+        if (block.tagName === "UL" || block.tagName === "OL") {
+          const items = Array.from(block.children) as HTMLElement[];
+          for (const item of items) {
+            item.style.marginTop = "";
+            units.push({ el: item, marginEl: item, isTableRow: false });
+          }
+          if (items.length > 0) continue;
+        }
+        if (block.tagName === "TABLE") {
+          const rows = Array.from(block.querySelectorAll(":scope > tbody > tr, :scope > tr")) as HTMLElement[];
+          for (const row of rows) {
+            const firstCell = row.firstElementChild as HTMLElement | null;
+            if (firstCell) firstCell.style.paddingTop = "";
+            units.push({ el: row, marginEl: firstCell ?? row, isTableRow: true });
+          }
+          if (rows.length > 0) continue;
+        }
+        units.push({ el: block, marginEl: block, isTableRow: false });
+      }
 
       let forceBreakBeforeNext = false;
       let maxPageIndex = 0;
 
-      const pushTo = (block: HTMLElement, targetTop: number) => {
-        const top = block.offsetTop;
-        const delta = targetTop - top;
-        if (delta <= 0) return;
-        const existing = parseFloat(block.style.marginTop || "0") || 0;
-        block.style.marginTop = `${existing + delta}px`;
+      /*
+       * Flow coordinates must advance by the same stride the physical `.tapiz-doc-page-bg` boxes do.
+       * Those boxes are laid out at `index * (pageHeightPx + PAGE_GAP_PX)`, so a pagination pass that
+       * advanced by a bare `pageHeightPx` fell one whole `PAGE_GAP_PX` behind the paper on every
+       * boundary it crossed: page 2 started 32px too high, page 3 64px too high, and so on until the
+       * accumulated drift ate the entire `--doc-margin-top` and text printed above the sheet edge.
+       * Including the gap in the stride keeps flow position and paper position locked together, so the
+       * reserved top/bottom margin that page 1 always had is now identical on every page.
+       *
+       * The gap is a screen-only affordance, so each unit's push is stored as
+       * `Npages * var(--tapiz-doc-page-gap)` on top of its gap-free pixel offset. `.tapiz-doc-exporting`
+       * collapses that custom property to 0, which restores the pure `pageHeightPx` stride the PDF
+       * slicer assumes — without needing this JS to re-run for capture.
+       */
+      /*
+       * Read live rather than hardcoded to `PAGE_GAP_PX`: `.tapiz-doc-exporting` collapses
+       * `--tapiz-doc-page-gap` to 0 for PDF capture, and `exportDocumentPdf` re-runs this pass
+       * afterwards, so the same code produces gapped on-screen geometry and gap-free paper geometry.
+       */
+      const gapPx = parseFloat(
+        getComputedStyle(contentEl).getPropertyValue("--tapiz-doc-page-gap"),
+      ) || 0;
+      const pageStride = pageHeightPx + gapPx;
+
+      /*
+       * `offsetTop` here is relative to `.ProseMirror`, whose own origin already sits one
+       * `--doc-margin-top` below the paper edge (that padding lives on `.tapiz-doc-flow`). Page 1
+       * therefore gets its top margin for free from the box model, while every later page has to have
+       * the same band re-reserved explicitly — otherwise a block pushed to a page start lands flush
+       * against the sheet edge. Measuring the real padding instead of recomputing it from
+       * `VERTICAL_MARGIN_MM` keeps this correct if the CSS ever changes the value.
+       */
+      const flowEl = contentEl.closest(".tapiz-doc-flow") ?? contentEl;
+      const marginTopPx = parseFloat(getComputedStyle(flowEl).paddingTop) || 0;
+
+      /*
+       * Flow coordinates are relative to `.ProseMirror`, but the `.tapiz-doc-page-bg` boxes are
+       * positioned relative to `.tapiz-doc-sheet` (their layer is `inset: 0` on it). Those two
+       * origins are only the same when the document has no header band: with a header configured,
+       * `.tapiz-doc-flow` starts one whole `--doc-header-h` further down the sheet, so every
+       * `index * pageStride` computed below pointed that much *above* the paper edge it was meant
+       * to name. `contentPx` already reserves the header/footer bands, so the budget was right and
+       * only the origin was wrong — which is why the symptom was purely vertical: text sat flush
+       * against each sheet's top edge and overran the bottom margin, while the left/right margins
+       * (pure box-model padding, no JS geometry) stayed correct.
+       *
+       * Subtracting the flow's own offset within the sheet re-expresses paper positions in flow
+       * coordinates, so both layers advance from the same zero.
+       */
+      /*
+       * Walked via `offsetTop` rather than `getBoundingClientRect`: the sheet carries a `zoom`, which
+       * scales client rects but leaves `offsetTop` in the same unzoomed space the rest of this pass
+       * (and the page boxes' inline `top`) uses.
+       */
+      const sheetEl = contentEl.closest(".tapiz-doc-sheet") as HTMLElement | null;
+      let flowOriginPx = 0;
+      for (let node = flowEl as HTMLElement | null; node && node !== sheetEl; node = node.offsetParent as HTMLElement | null) {
+        flowOriginPx += node.offsetTop;
+      }
+
+      /**
+       * `offsetTop` at which page `index`'s text should begin: the paper edge for that page, plus the
+       * reserved top margin, expressed in flow coordinates. Page 1's top margin comes for free from
+       * `.tapiz-doc-flow`'s own padding, so only pages 2..N re-reserve the band explicitly.
+       */
+      const pageStartAt = (index: number) =>
+        index === 0 ? 0 : index * pageStride - flowOriginPx + marginTopPx;
+      /**
+       * Last `offsetTop` page `index`'s text may reach: its own start plus the one-page text budget.
+       * Because `pageStartAt` now re-reserves the top margin on pages 2..N, the matching bottom band
+       * is protected on every page too, instead of only on the last page where `.tapiz-doc-flow`'s
+       * single `padding-bottom` physically sits.
+       */
+      const contentEndAt = (index: number) => pageStartAt(index) + contentPx;
+      /**
+       * Page index a flow `offsetTop` falls on. Converts back to sheet coordinates first, since the
+       * flow origin is `flowOriginPx` below the sheet's own zero whenever a header band is present.
+       */
+      const pageIndexAt = (offset: number) =>
+        Math.max(0, Math.floor((offset + flowOriginPx) / pageStride));
+
+      const basePadding = (marginEl: HTMLElement, isTableRow: boolean) => {
+        const raw = isTableRow ? marginEl.style.paddingTop : marginEl.style.marginTop;
+        return parseFloat(raw || "0") || 0;
       };
 
-      for (const block of blocks) {
+      /** Pushes a unit down so its top lands exactly on `targetTop`. */
+      const pushTo = (unit: Unit, targetTop: number) => {
+        const delta = targetTop - unit.el.offsetTop;
+        if (delta <= 0) return;
+        const next = basePadding(unit.marginEl, unit.isTableRow) + delta;
+        if (unit.isTableRow) unit.marginEl.style.paddingTop = `${next}px`;
+        else unit.marginEl.style.marginTop = `${next}px`;
+      };
+
+      for (const unit of units) {
         if (forceBreakBeforeNext) {
-          const pageIndex = Math.max(0, Math.floor(block.offsetTop / pageHeightPx));
-          pushTo(block, (pageIndex + 1) * pageHeightPx);
+          const pageIndex = pageIndexAt(unit.el.offsetTop);
+          pushTo(unit, pageStartAt(pageIndex + 1));
           forceBreakBeforeNext = false;
         }
 
-        let top = block.offsetTop;
-        const height = block.offsetHeight;
-        let pageIndex = Math.max(0, Math.floor(top / pageHeightPx));
-        let pageStart = pageIndex * pageHeightPx;
-        let contentEnd = pageStart + contentPx;
-        let nextPageStart = pageStart + pageHeightPx;
+        let top = unit.el.offsetTop;
+        const height = unit.el.offsetHeight;
+        let pageIndex = pageIndexAt(top);
+        let contentEnd = contentEndAt(pageIndex);
+        let nextPageStart = pageStartAt(pageIndex + 1);
         let bottom = top + height;
 
-        // Normal blocks may never occupy a page's bottom chrome or straddle its content boundary.
-        // A block taller than the entire content region remains splittable only by the browser itself;
+        // Normal units may never occupy a page's bottom chrome or straddle its content boundary.
+        // A unit taller than the entire content region remains splittable only by the browser itself;
         // pushing it forever would be impossible, so leave that existing edge case untouched.
         const startsInBottomChrome = top >= contentEnd && top < nextPageStart;
         const crossesContentEnd = top < contentEnd && bottom > contentEnd && height <= contentPx;
         if (startsInBottomChrome || crossesContentEnd) {
-          pushTo(block, nextPageStart);
-          top = block.offsetTop;
-          pageIndex = Math.max(0, Math.floor(top / pageHeightPx));
-          pageStart = pageIndex * pageHeightPx;
-          contentEnd = pageStart + contentPx;
-          nextPageStart = pageStart + pageHeightPx;
+          pushTo(unit, nextPageStart);
+          top = unit.el.offsetTop;
+          pageIndex = pageIndexAt(top);
+          contentEnd = contentEndAt(pageIndex);
+          nextPageStart = pageStartAt(pageIndex + 1);
           bottom = top + height;
         }
 
-        maxPageIndex = Math.max(
-          maxPageIndex,
-          Math.max(0, Math.floor(Math.max(top, bottom - 1) / pageHeightPx)),
-        );
+        maxPageIndex = Math.max(maxPageIndex, pageIndexAt(Math.max(top, bottom - 1)));
 
-        if (block.hasAttribute("data-page-break")) forceBreakBeforeNext = true;
-      }
-
-      // On screen only, add the visual inter-sheet gap to every block that starts a new physical
-      // page because of pagination. PDF export collapses this custom property to zero, leaving the
-      // physical page geometry and margins intact.
-      for (const block of blocks) {
-        const marginTop = parseFloat(block.style.marginTop || "0");
-        if (marginTop > 0) block.style.marginTop = `calc(${marginTop}px + var(--tapiz-doc-page-gap, 0px))`;
+        if (unit.el.hasAttribute("data-page-break")) forceBreakBeforeNext = true;
       }
 
       const total = Math.max(1, maxPageIndex + 1);
-      const boundaries = Array.from({ length: total - 1 }, (_, index) => (index + 1) * pageHeightPx);
+      // On-screen flow coordinates, so these match the same gap-inclusive stride the units above were
+      // positioned with. `exportDocumentPdf` only reads this array's *length* for its page count and
+      // derives its own gap-free slice offsets from `pageHeightMm`, so the visual gap never reaches
+      // the PDF; the floating-image layer, which does read the values, needs them gap-inclusive to
+      // line up with the rendered page boxes.
+      const boundaries = Array.from({ length: total - 1 }, (_, index) => pageStartAt(index + 1));
       setPageGuideTops(boundaries);
       pageCountRef.current = total;
       setPageCount(total);

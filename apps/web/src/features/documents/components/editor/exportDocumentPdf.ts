@@ -84,11 +84,17 @@ export async function exportDocumentPdf(params: {
 
   const pxPerMm = canvas.width / pageWidthMm;
   const pageHeightPx = Math.round(pageHeightMm * pxPerMm);
+  /*
+   * Off for the same reason as the deck export (`exportDeckPdf.ts`): every page is added as
+   * already-JPEG bytes, and jsPDF's `compress` runs a pure-JS zlib Deflate over those streams.
+   * Entropy-coded data does not deflate, so the pass costs main-thread seconds and a full extra
+   * copy of each image while saving essentially nothing.
+   */
   const pdf = new jsPDF({
     orientation: pageWidthMm > pageHeightMm ? "landscape" : "portrait",
     unit: "mm",
     format: [pageWidthMm, pageHeightMm],
-    compress: true,
+    compress: false,
   });
 
   const sliceCanvas = document.createElement("canvas");

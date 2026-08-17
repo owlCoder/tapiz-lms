@@ -49,6 +49,10 @@ async function canvasToJpegBlob(canvas: HTMLCanvasElement, quality: number): Pro
  * rather than forcing every page to use low JPEG quality; this keeps a pathological deck from
  * creeping back toward hundreds of megabytes while preserving text-heavy slides at the higher
  * default quality.
+ *
+ * The `Blob` is handed to jsPDF as bytes rather than a data URL on purpose: `canvas.toDataURL`
+ * would base64 the image, inflating it by a third and producing a large JS string per slide that
+ * has to be parsed straight back into bytes.
  */
 async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array> {
   let blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
@@ -151,11 +155,20 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
 
   const root = createRoot(host);
   const ignoredSiblings = isolateCanvasClone(host);
+  /*
+   * `compress: true` is deliberately off. It makes jsPDF run its pure-JS zlib Deflate over every
+   * object it writes, including each page's image stream — but those streams are already JPEG
+   * (DCTDecode), so deflating them burns seconds of main-thread CPU per slide and allocates a full
+   * extra copy of every image, for essentially no size win (entropy-coded data does not deflate).
+   * That pass was the bulk of both the multi-minute export and its peak memory. Text/structure
+   * objects in a raster deck are a negligible fraction of the file, so losing their compression
+   * costs a few KB against the whole PDF.
+   */
   const pdf = new jsPDF({
     orientation: "landscape",
     unit: "mm",
     format: [PAGE_WIDTH_MM, PAGE_HEIGHT_MM],
-    compress: true,
+    compress: false,
   });
 
   try {
@@ -187,6 +200,14 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
       await nextPaint();
       await waitForRenderedImages(host);
 
+      /*
+       * Re-marked per slide rather than once before the loop: React portals that mount mid-export
+       * (a toast, an autosave indicator, a dialog) are new `document.body` children which the
+       * pre-loop pass never saw, so without this they would be cloned into the capture iframe for
+       * every remaining slide — and could even paint into the exported image.
+       */
+      const perSlideIgnored = isolateCanvasClone(host);
+
       const canvas = await html2canvas(host, {
         scale: RASTER_SCALE,
         useCORS: true,
@@ -196,6 +217,13 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
         height: DECK_CANVAS_HEIGHT,
         windowWidth: DECK_CANVAS_WIDTH,
         windowHeight: DECK_CANVAS_HEIGHT,
+        /*
+         * Each capture clones the target into a hidden iframe. Without this the iframe is left
+         * attached after rendering, so an N-slide deck accumulates N hidden iframes — each holding
+         * a full cloned document with its own resolved styles — for the whole export. Removing the
+         * container per slide is what keeps that from growing linearly.
+         */
+        removeContainer: true,
       });
 
       try {
@@ -217,6 +245,7 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
         // 1280x720 RGBA is ~3.5 MB. Release it before React mounts the next slide.
         canvas.width = 1;
         canvas.height = 1;
+        restoreCanvasClone(perSlideIgnored);
       }
 
       // Give input/paint a turn between pages so a long export does not monopolise Chrome's main

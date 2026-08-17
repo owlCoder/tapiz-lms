@@ -18,19 +18,19 @@ function TextContent({ element }: { element: TextElement }) {
   const isCode = usesMonospacedFont(element.content);
   const contentRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
-  const effectiveScale = isCode ? fitScale : 1;
+  const effectiveScale = fitScale;
 
   /*
-   * Existing decks can contain code boxes authored before the template gained
-   * its content-aware height calculation.  Text elements deliberately clip
-   * overflow, which used to hide the last command in those decks.  Code is
-   * always more useful complete than a few pixels larger, so measure its
-   * natural height and scale it just enough to keep every line inside the
-   * authored box.  New templates retain their intended size (scale = 1).
+   * A text box is user-placed and user-sized, so its content can outgrow it —
+   * either because the box was resized smaller or because more text was typed
+   * than the box was drawn for. Text deliberately clips (`overflow: hidden`
+   * below) rather than reflowing the box itself, since a box growing on its
+   * own would fight the layout the user just arranged. Instead, measure the
+   * content's natural height and scale it down just enough to keep every line
+   * visible, in editor and PDF export alike (both render this component).
+   * Boxes sized generously enough already keep scale = 1.
    */
   useLayoutEffect(() => {
-    if (!isCode) return;
-
     const content = contentRef.current;
     const viewport = content?.parentElement;
     if (!content || !viewport) return;
@@ -48,7 +48,7 @@ function TextContent({ element }: { element: TextElement }) {
     const observer = new ResizeObserver(fit);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [element.content, element.h, element.lineHeight, isCode]);
+  }, [element.content, element.h, element.w, element.lineHeight]);
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden" style={{ justifyContent: justify }}>
