@@ -11,8 +11,6 @@ import { useApplySkin } from "../../hooks/useApplySkin";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
-import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { PageSearchBar } from "./PageSearchBar";
 import { MobileSearchButton } from "./MobileSearchButton";
@@ -126,9 +124,6 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-ink-100 flex flex-col">
-      <SpeedInsights />
-      <Analytics />
-
       {/* Mobile header */}
       <header className="app-mobile-header sticky top-0 z-30 border-b border-border/60 bg-ink-100 animate-fade-in-down sm:hidden">
         <div className="mx-auto px-4">
