@@ -150,16 +150,34 @@ section for the full three-run comparison and exact numbers.
 **Per-lane pool sizing** (`AUTH_API_DB_POOL_MAX`, `SCAN_API_DB_POOL_MAX`,
 `GENERAL_API_DB_POOL_MAX`, `WORKER_DB_POOL_MAX` in `env.example`, default 5
 each): 4 API lanes + 1 worker × 5 = 25 client-side connections into PgBouncer.
-This is over PgBouncer's own `DEFAULT_POOL_SIZE=12` + `RESERVE_POOL_SIZE=3` =
-15 real PostgreSQL connection budget on paper, but PgBouncer's transaction
-pool multiplexes client-side connections onto that smaller real pool rather
-than requiring a 1:1 mapping — client connections queue briefly for a real
-connection under simultaneous peak rather than failing outright. Re-tune
-these four env vars and PgBouncer's own pool size together if the lane count
-or per-lane traffic changes — see `loadtest/README.md` for how to observe
-actual PgBouncer pool/waiter counts before changing the defaults, and treat
-the 25-vs-15 headroom as unverified until a run captures real `SHOW POOLS`/
-`SHOW STATS` output under the isolated-lane topology specifically.
+
+**Measured 2026-09-06 (see `GENERAL-API-AUDIT.md`'s "Third pass" section) — the
+former 12/3 PgBouncer budget was too small and was not actually reachable via
+env var** (`docker-compose.yml` had `DEFAULT_POOL_SIZE: "12"` hardcoded, not
+`${VAR:-12}`, so `.env`/shell overrides silently had no effect). Reproduced
+directly: a 300-concurrent-login burst against the isolated auth lane failed
+100%, every request dying on the client-side `connectionTimeoutMillis: 8000`
+waiting for a PgBouncer server slot, while `postgres` itself measured
+near-0% CPU throughout — the queue, not the database engine, was the
+bottleneck. Fixed two ways: the compose file now reads
+`PGBOUNCER_DEFAULT_POOL_SIZE`/`PGBOUNCER_RESERVE_POOL_SIZE` (real env vars,
+defaulting to 40/10 = 50 real Postgres connections) instead of a hardcoded
+12/3. 50 is still comfortably under this stack's disposable Postgres's
+`max_connections=60`, leaving headroom for `worker`+`scheduler` — re-verify
+against the target VPS Postgres's actual `max_connections` before cutover,
+since that number is a Postgres server setting, not something PgBouncer or
+this repo controls. Re-tune all six pool-size env vars together if the lane
+count or per-lane traffic changes — see `loadtest/README.md` for how to
+observe actual PgBouncer pool/waiter counts (`SHOW POOLS`/`SHOW STATS`, note
+the `admin_users = postgres` in the auto-generated `pgbouncer.ini` currently
+has no matching credential in `userlist.txt`, so those admin commands are
+presently unreachable in this stack — a separate, lower-priority gap, since
+app traffic authenticates as `tapiz` and does not go through the admin
+console at all).
+
+Fixing the pool size alone did not make the full 500-login target scenario
+pass — see the "Third pass" section for the CPU-bound ceiling that surfaced
+once the connection queue was no longer the limiting factor.
 
 **PgBouncer transaction-pool-mode limitations**: no reliance on session state,
 temp tables, or session-level `SET`/GUCs between statements — a connection can

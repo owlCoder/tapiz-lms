@@ -114,6 +114,43 @@ scheduler container ran and stayed healthy in both the shared-lane and isolated-
 but not re-captured with fresh numbers in this file — re-run steps 4-6 if those specific numbers
 are needed for a future report.
 
+## Update: bcryptjs → native bcrypt migration re-test (2026-09-06, same day, later pass)
+
+`bcryptjs` was replaced with native `bcrypt` (event-loop-blocking pure-JS implementation → a
+libuv-threadpool-backed C++/N-API addon), motivated directly by Run 2/3's finding above. The
+same 500-login + 50-scan burst was re-run against the isolated-lane topology from Run 3, with a
+fresh disposable seed. Full writeup with all numbers: `../GENERAL-API-AUDIT.md`'s "Third pass —
+bcryptjs → native bcrypt migration, re-measured" section. Summary:
+
+- **The Run 2 shared-fate outage (health-checker eviction, total 503s) did not recur.** Zero
+  Caddy health-check failures, zero `no upstreams available` 503s, across every run in this
+  pass — native bcrypt keeps the event loop responsive under CPU load, confirming the fix
+  actually works, not just in theory.
+- **A real, separate bug was found and fixed**: `docker-compose.yml`'s `pgbouncer` service had
+  `DEFAULT_POOL_SIZE`/`RESERVE_POOL_SIZE` hardcoded to `12`/`3` with no env-var override path,
+  despite `env.example` documenting them as tunable. Reproduced directly: 50 concurrent logins
+  passed, 150 dropped to 96% with median latency 24.2s, 300+ was 100% failure — all failures
+  were the app's own 8s `connectionTimeoutMillis` expiring while queued for a PgBouncer slot,
+  with Postgres itself idle. Fixed to real env vars (`PGBOUNCER_DEFAULT_POOL_SIZE`/
+  `PGBOUNCER_RESERVE_POOL_SIZE`, defaulting to 40/10 = 50 real connections).
+- **Even with that fixed, 500 simultaneous fresh logins in a 30s window still fails** — not
+  from a bug, but a real CPU ceiling: `docker stats` showed `auth-api-1`/`auth-api-2` pinned at
+  ~194-200% CPU (their full 2-vCPU limit) for the whole run, while `pgbouncer`/`postgres` sat
+  near-idle. 100 logins + 50 scans passed at 90%/94% respectively (login median 21.35s — slow
+  but expected bcrypt-CPU cost; scan median 11.78ms once a scan VU got past its own login step
+  — fast, confirming the scan lane itself stayes healthy).
+- **The scan metric reading as "100% failed" at N=500 is a test-harness artifact, not an
+  infra bug**: `k6-burst.js`'s `scanScenario` itself calls `/api/auth/login` to mint a token
+  before every scan attempt, and that call is routed to the same saturated auth lane — so scan
+  VUs were queued behind the 500 pure-login VUs for their own login step. `scan-api` logged
+  zero requests during that run because the scan scenario never got past its login call within
+  the 30s window, not because scan-api was unreachable or slow.
+- **Real next step, not implemented here**: more auth-api replicas (each is stateless behind
+  PgBouncer, scales linearly with real VPS cores) or confirming the actual arrival pattern for
+  a login burst is less concentrated than "500 in 30 seconds" before assuming more replicas are
+  required. Do not lower the bcrypt cost factor as a shortcut — that trades real security
+  margin for throughput.
+
 ## 1. Start the disposable stack
 
 Run compose from `apps/api/ops/vps/` (not from this `loadtest/` directory) — `../docker-compose.yml`'s

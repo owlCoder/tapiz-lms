@@ -106,8 +106,15 @@ services:
       DB_NAME: ${POSTGRES_DB:?set POSTGRES_DB}
       POOL_MODE: transaction
       MAX_CLIENT_CONN: "200"
-      DEFAULT_POOL_SIZE: "12"
-      RESERVE_POOL_SIZE: "3"
+      # Measured 2026-09-06 (GENERAL-API-AUDIT.md "Third pass"): the previous hardcoded 12/3
+      # (no ${VAR:-default} — env.example's documentation of these as tunable had no actual
+      # effect) queued out under real load: 100% of a 300-login burst failed on
+      # connectionTimeoutMillis waiting for a pool slot, despite Postgres itself being idle.
+      # Now real env vars, defaulting to the values that measurement validated (50 total real
+      # Postgres connections, still under this stack's max_connections=60 with headroom for
+      # worker+scheduler).
+      DEFAULT_POOL_SIZE: "${PGBOUNCER_DEFAULT_POOL_SIZE:-40}"
+      RESERVE_POOL_SIZE: "${PGBOUNCER_RESERVE_POOL_SIZE:-10}"
       AUTH_TYPE: scram-sha-256
     depends_on:
       postgres:
