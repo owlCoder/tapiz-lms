@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, isNotNull, lt, or, sql } from "drizzle-orm";
+import { and, eq, gte, isNotNull, lt, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   activitySubmissions,
@@ -12,17 +12,11 @@ import {
   quizAttempts,
   quizzes,
   sessions,
-  students,
   studentSubjects,
   subjects,
-  studyPrograms,
-  studentGroups,
-  timetableEntries,
-  timetableVersions,
 } from "../../db/schema";
 import type { AgendaItemDto } from "../../../Domain/dto/agenda/AgendaDto";
-import type { AgendaTimetableEntry, IAgendaRepository } from "../../../Domain/repositories/agenda/IAgendaRepository";
-import { groupNumber } from "../../../Application/services/timetable/pdfGroupLabel";
+import type { IAgendaRepository } from "../../../Domain/repositories/agenda/IAgendaRepository";
 
 /**
  * Reads every agenda category in a bounded number of indexed queries. Every subject-backed
@@ -114,37 +108,4 @@ export class AgendaRepository implements IAgendaRepository {
       })),
     ];
   }
-
-  async findStudentTimetable(studentId: number): Promise<AgendaTimetableEntry[]> {
-    const rows = await this.db.select({
-      id: timetableEntries.id, subjectId: timetableEntries.subjectId, subjectName: subjects.name,
-      dayOfWeek: timetableEntries.dayOfWeek, startTime: timetableEntries.startTime, endTime: timetableEntries.endTime,
-      sessionType: timetableEntries.sessionType, groupLabel: timetableEntries.groupLabel, parityWeek: timetableEntries.parityWeek,
-      studentGroupName: studentGroups.name, studentGroupNumber: students.grupa,
-    })
-      .from(timetableEntries)
-      .innerJoin(timetableVersions, and(eq(timetableEntries.versionId, timetableVersions.id), eq(timetableVersions.status, "published")))
-      .innerJoin(subjects, eq(timetableEntries.subjectId, subjects.id))
-      .innerJoin(students, eq(students.id, studentId))
-      .innerJoin(studyPrograms, and(eq(studyPrograms.id, timetableVersions.studyProgramId), eq(studyPrograms.facultyId, students.facultyId)))
-      .leftJoin(studentGroups, eq(studentGroups.id, timetableEntries.studentGroupId))
-      .innerJoin(studentSubjects, and(eq(studentSubjects.subject_id, timetableEntries.subjectId), eq(studentSubjects.student_id, studentId)))
-      .where(and(
-        eq(timetableVersions.facultyId, students.facultyId),
-        eq(timetableVersions.academicYear, subjects.academicYear),
-        eq(studyPrograms.shortName, students.smer),
-        eq(subjects.smer, students.smer),
-      ))
-      .orderBy(asc(timetableEntries.dayOfWeek), asc(timetableEntries.startTime));
-    return rows.filter((entry) => timetableEntryVisibleToStudent(entry.sessionType, entry.groupLabel, entry.studentGroupName, entry.studentGroupNumber));
-  }
-}
-
-/** Conservative legacy-group compatibility: unparseable exercise labels are never shown. */
-function timetableEntryVisibleToStudent(sessionType: string, groupLabel: string, structuredGroupName: string | null, grupa: number | null): boolean {
-  if (sessionType === "lecture" || (groupLabel.trim() === "" && (structuredGroupName?.trim() ?? "") === "")) return true;
-  if (grupa == null) return false;
-  const expected = String(grupa);
-  const tokens = (groupLabel.includes(",") ? groupLabel.split(",") : [structuredGroupName ?? groupLabel]).map(groupNumber);
-  return tokens.every((token) => /^\d+[\p{L}]?$/u.test(token)) && tokens.includes(expected);
 }

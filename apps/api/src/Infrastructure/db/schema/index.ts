@@ -34,7 +34,6 @@ export * from "./oauth.schema";
 export * from "./departmentQuota.schema";
 export * from "./usageSnapshot.schema";
 export * from "./resourceBooking.schema";
-export * from "./timetable.schema";
 export * from "./sisSync.schema";
 export * from "./webhook.schema";
 export * from "./courseDesign.schema";

@@ -1,4 +1,4 @@
-export const agendaItemKinds = ["lecture", "timetable", "quiz", "practical", "form", "exam", "office_hours"] as const;
+export const agendaItemKinds = ["lecture", "quiz", "practical", "form", "exam", "office_hours"] as const;
 export type AgendaItemKind = typeof agendaItemKinds[number];
 
 /** A discriminated internal entity reference, deliberately never a user-provided URL. */

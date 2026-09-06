@@ -87,9 +87,6 @@ import type { IDataQualityService } from "../../Domain/services/dataQuality/IDat
 import type { IDataQualityRemediationService } from "../../Domain/services/dataQuality/IDataQualityRemediationService";
 import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
 import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
-import type { ITimetableService } from "../../Domain/services/timetable/ITimetableService";
-import type { TimetablePdfClient } from "../../Application/services/timetable/TimetablePdfClient";
-import { buildTimetableServices } from "./services/buildTimetableServices";
 import { WebhookService } from "../../Application/services/webhook/WebhookService";
 import type { IWebhookService } from "../../Domain/services/webhook/IWebhookService";
 import { SisSyncService } from "../../Application/services/sisSync/SisSyncService";
@@ -156,8 +153,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   resourceBookingService:  IResourceBookingService;
-  timetableService:        ITimetableService;
-  timetablePdfClient:      TimetablePdfClient;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
   dataQualityRemediationService: IDataQualityRemediationService;
@@ -217,7 +212,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildCourseDesignServices(r),
     ...buildApiKeyServices(r, infra.integrationHealthService),
     ...buildResourceBookingServices(r, logger),
-    ...buildTimetableServices(r, logger),
     agendaService: new AgendaService(r.agendaRepo),
     apiContractService: new ApiContractService(r.apiContractRepo, content.auditService),
     dataQualityService: new DataQualityService(r.dataQualityRepo, content.auditService),

@@ -64,7 +64,6 @@ import { departmentQuotaContractManifest } from "../contracts/admin/departmentQu
 import { studentImportContractManifest } from "../contracts/admin/studentImportContracts";
 import { departmentUsageContractManifest } from "../contracts/admin/departmentUsageContracts";
 import { resourceBookingContractManifest } from "../contracts/resourceBooking/resourceBookingContracts";
-import { timetableContractManifest } from "../contracts/timetable/timetableContracts";
 import { agendaContractManifest } from "../contracts/agenda/agendaContracts";
 import { apiContractVersionContractManifest, apiSubscriptionContractManifest } from "../contracts/apiContract/apiContractContracts";
 import { dataQualityContractManifest } from "../contracts/dataQuality/dataQualityContracts";
@@ -152,7 +151,6 @@ const MANIFESTS: readonly ContractManifest[] = [
   studentImportContractManifest,
   departmentUsageContractManifest,
   resourceBookingContractManifest,
-  timetableContractManifest,
   agendaContractManifest,
   apiContractVersionContractManifest,
   apiSubscriptionContractManifest,
@@ -312,9 +310,9 @@ function buildResponses(contract: RouteContract): Record<string, unknown> {
     }
   }
 
-  // These routers are runtime-gated as a unit while their database migration is unavailable.
+  // This router is runtime-gated while its database migration is unavailable.
   // Keep the generated contract honest without changing the enabled-route response baseline.
-  if ((contract.tags.includes("timetable") || contract.tags.includes("resourceBooking")) && !responses["503"]) {
+  if (contract.tags.includes("resourceBooking") && !responses["503"]) {
     responses["503"] = {
       description: "Feature temporarily unavailable",
       headers: correlationResponseHeaders,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const agendaKindSchema = z.enum(["lecture", "timetable", "quiz", "practical", "form", "exam", "office_hours"]);
+export const agendaKindSchema = z.enum(["lecture", "quiz", "practical", "form", "exam", "office_hours"]);
 export const agendaStatusSchema = z.enum(["upcoming", "open", "closed", "completed", "registered", "submitted", "responded"]);
 /** Deliberately an entity reference, never a user-provided URL. */
 export const agendaTargetSchema = z.object({ type: agendaKindSchema, entityId: z.int(), subjectId: z.int().nullable() });

@@ -9,20 +9,20 @@ import { correlationId } from "../src/presentation/middleware/correlationId";
 import { errorHandler, sendError } from "../src/presentation/middleware/errorHandler";
 import { structuredError } from "../src/shared/result";
 
-test("contract freeze: auth, subject and timetable operations are documented with correlation headers", () => {
+test("contract freeze: auth, subject and resourceBooking operations are documented with correlation headers", () => {
   const document = buildOpenApiDocument("test", "/api") as {
     paths: Record<string, Record<string, { operationId?: string; responses?: Record<string, { headers?: Record<string, unknown> }> }>>;
   };
   const operations = Object.values(document.paths).flatMap((path) => Object.values(path));
   const operationIds = new Set(operations.map((operation) => operation.operationId));
 
-  for (const operationId of ["authLogin", "subjectGetMy", "timetableMyTimetable", "timetableMyTimetableForYear"]) {
+  for (const operationId of ["authLogin", "subjectGetMy", "resourceBookingListRooms"]) {
     assert.ok(operationIds.has(operationId), `${operationId} is present in the frozen OpenAPI document`);
   }
 
-  const timetableOperation = operations.find((operation) => operation.operationId === "timetableMyTimetable");
-  assert.ok(timetableOperation?.responses?.["503"], "runtime-gated timetable documents 503");
-  assert.ok(timetableOperation.responses["503"].headers?.["X-Request-ID"]);
+  const resourceBookingOperation = operations.find((operation) => operation.operationId === "resourceBookingListRooms");
+  assert.ok(resourceBookingOperation?.responses?.["503"], "runtime-gated resourceBooking documents 503");
+  assert.ok(resourceBookingOperation.responses["503"].headers?.["X-Request-ID"]);
 });
 
 test("error envelope: structured and generic errors preserve compatibility and include requestId", async () => {

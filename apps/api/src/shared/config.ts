@@ -64,20 +64,6 @@ export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NOD
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
 export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
 export const QUIZ_SUBMIT_FLUSH_INTERVAL_MS = getIntEnv("QUIZ_SUBMIT_FLUSH_INTERVAL_MS", 60000, 1000);
-// Bounds the HiGHS MILP solve inside timetableGenerateVersion's single request/response cycle
-// (no worker/job-queue — see apps/api/CLAUDE.md's Vercel Serverless Constraints). A smoke test
-// with 7000 binary variables solved in ~150ms; this default leaves generous headroom while still
-// returning well within a Vercel function's time budget for realistic faculty-sized inputs.
-/**
- * Solver budget for one generate request. 20s leaves ample headroom under `vercel.json`'s
- * `maxDuration: 60` (the pre-Fluid-compute Hobby ceiling) while giving HiGHS room on a full
- * semester — measured ~2s for 72 activities / 18k candidates, so this only binds on the largest
- * inputs, where a slightly-suboptimal-but-complete schedule beats a timeout.
- *
- * Raising `maxDuration` beyond 60 requires Fluid compute enabled on the Vercel project (Hobby then
- * allows 300s); this default deliberately does not assume it.
- */
-export const TIMETABLE_SOLVER_TIME_LIMIT_MS = getIntEnv("TIMETABLE_SOLVER_TIME_LIMIT_MS", 20000, 500);
 
 /**
  * WebAuthn / passkeys (#155).

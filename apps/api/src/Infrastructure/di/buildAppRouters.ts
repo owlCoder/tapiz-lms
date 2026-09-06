@@ -39,7 +39,6 @@ import { createAuditRouter } from "../../presentation/routes/audit/auditRoutes";
 import { createDraftRouter } from "../../presentation/routes/draft/draftRoutes";
 import { createOfficeHoursRouter } from "../../presentation/routes/officeHours/officeHoursRoutes";
 import { createResourceBookingRouter } from "../../presentation/routes/resourceBooking/resourceBookingRoutes";
-import { createTimetableRouter } from "../../presentation/routes/timetable/timetableRoutes";
 import { createActivityLogRouter } from "../../presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter } from "../../presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../presentation/routes/documents/documentFolderRoutes";
@@ -175,10 +174,6 @@ export function buildAppRouters(
     officeHours: createOfficeHoursRouter(services.officeHoursService),
     resourceBooking: createResourceBookingRouter(
       services.resourceBookingService,
-    ),
-    timetable: createTimetableRouter(
-      services.timetableService,
-      services.timetablePdfClient,
     ),
     activityLog: createActivityLogRouter(services.activityLogService),
     documents: createDocumentRouter(

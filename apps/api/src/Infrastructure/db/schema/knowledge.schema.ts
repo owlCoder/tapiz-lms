@@ -232,11 +232,9 @@ export const questionTagAssignments = pgTable("question_tag_assignments", {
 /**
  * Per-team availability window override for a quiz (proposal #52).
  *
- * WHY `project_teams` AND NOT `student_groups`: `student_groups` (timetable.schema.ts) is one of
- * the 13 timetable tables deliberately NOT applied to production while that feature is disabled
- * (see apps/api/CLAUDE.md). Building on it would ship a feature that is dead on prod.
- * `project_teams` / `project_team_members` are live, subject-scoped, and already the group concept
- * assistants use for lab groups.
+ * WHY `project_teams` AND NOT a generic student-group table: the timetable module (and its
+ * `student_groups` concept) has been fully retired. `project_teams` / `project_team_members`
+ * are live, subject-scoped, and already the group concept assistants use for lab groups.
  *
  * PRECEDENCE (see QuizAvailabilityService for the full rationale):
  * an explicit team override fully REPLACES the quiz's global `opensAt`/`closesAt` for that team's

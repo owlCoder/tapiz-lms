@@ -12,7 +12,6 @@ test("AgendaService: applies the seven-day default and sorts agenda items", asyn
         { id: "exam:1", kind: "exam", title: "Exam", subjectId: 1, subjectName: "Math", startsAt: new Date("2026-08-12T10:00:00Z"), endsAt: null, status: "upcoming", location: null, target: { type: "exam", entityId: 1, subjectId: 1 } },
       ];
     },
-    findStudentTimetable: async () => [],
   };
   const result = await new AgendaService(repo).getMyAgenda(4, { start: new Date("2026-08-08T09:00:00Z") });
   assert.equal(result.ok, true);
@@ -23,7 +22,7 @@ test("AgendaService: applies the seven-day default and sorts agenda items", asyn
 
 test("AgendaService: rejects ranges beyond 31 days without querying the repository", async () => {
   let queried = false;
-  const repo: IAgendaRepository = { findStudentItems: async () => { queried = true; return []; }, findStudentTimetable: async () => [] };
+  const repo: IAgendaRepository = { findStudentItems: async () => { queried = true; return []; } };
   const result = await new AgendaService(repo).getMyAgenda(4, { start: new Date("2026-08-01T00:00:00Z"), end: new Date("2026-09-02T00:00:00Z") });
   assert.equal(result.ok, false);
   assert.equal(queried, false);

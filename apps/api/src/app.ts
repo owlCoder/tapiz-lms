@@ -20,19 +20,18 @@ import { structuredError } from "./shared/result";
 const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 
 /**
- * Timetable + resource booking are switched off for this release. Their 15 tables are deliberately
- * NOT in production (see sql/migrations/2026-07-26_pre_deploy_prod.sql, PART C), so every query
- * these routers issue would fail with `relation "..." does not exist` — a 500 leaking a Postgres
- * error, on endpoints reachable by any authenticated user (e.g. GET /timetable/my-timetable).
+ * Resource booking is switched off for this release. Its tables are deliberately NOT in
+ * production yet, so every query this router issues would fail with `relation "..." does not
+ * exist` — a 500 leaking a Postgres error, on endpoints reachable by any authenticated user.
  *
- * The web UI already hides them (`disabled: true` in navConfig + DisabledFeatureRoute), but UI
+ * The web UI already hides it (`disabled: true` in navConfig + DisabledFeatureRoute), but UI
  * gating does not stop a direct HTTP call, and the Android SDK ships the same generated operations.
  * So the switch has to exist server-side too: 503 SERVICE_UNAVAILABLE is the honest answer — the
  * feature exists and is coming back, it just is not deployed yet.
  *
- * Set TIMETABLE_ENABLED=true once PART C (2026-07-26_timetable_deferred.sql) has been applied.
+ * Set RESOURCE_BOOKING_ENABLED=true once its production migration has been applied.
  */
-const TIMETABLE_ENABLED = process.env.TIMETABLE_ENABLED === "true";
+const RESOURCE_BOOKING_ENABLED = process.env.RESOURCE_BOOKING_ENABLED === "true";
 let quizSubmitFlushForWorkers: QuizSubmitFlushService | null = null;
 
 function featureUnavailable(): Hono {
@@ -119,9 +118,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/audit", routers.audit);
   app.route("/drafts", routers.draft);
   app.route("/office-hours", routers.officeHours);
-  // Gated together: resource booking shares PART C's tables (rooms/resources/resource_bookings).
-  app.route("/resource-booking", TIMETABLE_ENABLED ? routers.resourceBooking : featureUnavailable());
-  app.route("/timetable", TIMETABLE_ENABLED ? routers.timetable : featureUnavailable());
+  app.route("/resource-booking", RESOURCE_BOOKING_ENABLED ? routers.resourceBooking : featureUnavailable());
   app.route("/activity-log", routers.activityLog);
   app.route("/documents", routers.documents);
   app.route("/document-folders", routers.documentFolders);
