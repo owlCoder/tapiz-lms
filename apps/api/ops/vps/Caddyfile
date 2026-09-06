@@ -9,10 +9,32 @@
     Strict-Transport-Security "max-age=31536000; includeSubDomains"
   }
 
-  reverse_proxy api:3001 {
+  reverse_proxy api1:3001 api2:3001 {
+    lb_policy round_robin
+    health_uri /api/health/live
+    health_interval 10s
+    health_timeout 5s
     header_up X-Real-IP {http.request.remote.host}
     header_up X-Forwarded-Proto {http.request.scheme}
     header_up X-Forwarded-Host {http.request.host}
+    transport http {
+      dial_timeout 5s
+      response_header_timeout 30s
+      read_timeout 120s
+    }
+  }
+}
+
+# Private-network-only plaintext listener for the scheduler's cron calls (never published to
+# a host port — only reachable from other containers on the `private` Compose network). Load
+# balances across the same two replicas as the public site block, so the scheduler never
+# depends on either replica individually.
+:8080 {
+  reverse_proxy api1:3001 api2:3001 {
+    lb_policy round_robin
+    health_uri /api/health/live
+    health_interval 10s
+    health_timeout 5s
     transport http {
       dial_timeout 5s
       response_header_timeout 30s

@@ -6,6 +6,21 @@ x-logging: &logging
     max-size: "10m"
     max-file: "3"
 
+x-api-base: &api-base
+  image: ${TAPIZ_API_IMAGE:-tapiz-lms-api:local}
+  build:
+    context: ../../..
+    dockerfile: apps/api/ops/vps/Dockerfile
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=256m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  restart: unless-stopped
+  logging: *logging
+
 services:
   postgres:
     image: postgres:18.4
@@ -71,25 +86,60 @@ services:
     pids_limit: 64
     logging: *logging
 
-  api:
-    image: ${TAPIZ_API_IMAGE:-tapiz-lms-api:local}
-    build:
-      context: ../../..
-      dockerfile: apps/api/ops/vps/Dockerfile
+  # Transaction-pool front for Postgres. Only relevant in burst mode (2 API replicas +
+  # 1 worker + 1 scheduler); the single-process baseline in README.md's "Initial" capacity
+  # mode connects straight to `postgres`. Never exposes a host port — private network only,
+  # same as postgres/valkey. See ARCHITECTURE.md "Burst" row and README.md's PgBouncer section
+  # for the pool-size math and transaction-mode limitations (no session state, no temp tables,
+  # no session-level SET between statements).
+  pgbouncer:
+    image: edoburu/pgbouncer:1.24.1
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:
-      NODE_ENV: production
-      PORT: 3001
       DB_HOST: postgres
       DB_PORT: 5432
       DB_USER: ${POSTGRES_USER:?set POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       DB_NAME: ${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
-      DB_POOL_MAX: ${DB_POOL_MAX:-10}
-      VALKEY_URL: redis://valkey:6379
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: "200"
+      DEFAULT_POOL_SIZE: "12"
+      RESERVE_POOL_SIZE: "3"
+      AUTH_TYPE: scram-sha-256
     depends_on:
       postgres:
+        condition: service_healthy
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -p 5432 -U $$DB_USER -d pgbouncer -c 'SHOW POOLS;' > /dev/null 2>&1 || pg_isready -h 127.0.0.1 -p 5432 -U $$DB_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    cpus: "0.50"
+    mem_limit: 256m
+    pids_limit: 64
+    logging: *logging
+
+  # Burst-mode API replicas. DISABLE_BACKGROUND_WORKERS keeps flush timers out of both
+  # replicas — the dedicated `worker` service below is the only process that runs them, so a
+  # replica restart never doubles a flush or drops it. Both replicas connect through PgBouncer
+  # (DATABASE_URL), not directly to postgres — see the `pgbouncer` service above.
+  api1:
+    <<: *api-base
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
+      DB_SSL: "false"
+      DB_POOL_MAX: ${API_REPLICA_DB_POOL_MAX:-5}
+      VALKEY_URL: redis://valkey:6379
+      DISABLE_BACKGROUND_WORKERS: "true"
+    depends_on:
+      pgbouncer:
         condition: service_healthy
       valkey:
         condition: service_healthy
@@ -101,20 +151,110 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
-    init: true
-    read_only: true
-    tmpfs:
-      - /tmp:rw,noexec,nosuid,size=256m
-    security_opt:
-      - no-new-privileges:true
-    cap_drop: [ALL]
-    restart: unless-stopped
     stop_grace_period: 45s
     cpus: "2.00"
     mem_limit: 1536m
     pids_limit: 128
+
+  api2:
+    <<: *api-base
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
+      DB_SSL: "false"
+      DB_POOL_MAX: ${API_REPLICA_DB_POOL_MAX:-5}
+      VALKEY_URL: redis://valkey:6379
+      DISABLE_BACKGROUND_WORKERS: "true"
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    expose: ["3001"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 45s
+    cpus: "2.00"
+    mem_limit: 1536m
+    pids_limit: 128
+
+  # The only process running attendance/quiz flush timers (DISABLE_BACKGROUND_WORKERS unset).
+  # Never exposed on the network — no `ports`/`expose` — so it takes zero public HTTP traffic;
+  # api1/api2 handle all inbound requests. It still binds its own local port 3001 internally
+  # (index.ts always calls `serve()`), which is harmless since nothing on the private network
+  # is told to route to it and Caddy only ever load-balances across api1/api2.
+  worker:
+    <<: *api-base
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
+      DB_SSL: "false"
+      DB_POOL_MAX: ${WORKER_DB_POOL_MAX:-5}
+      VALKEY_URL: redis://valkey:6379
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 45s
+    cpus: "1.00"
+    mem_limit: 1024m
+    pids_limit: 128
+
+  # Private cron caller: replays the cadences currently owned by .github/workflows/*.yml over
+  # the Docker network, authenticated with the same CRON_SECRET. Does not replace those GitHub
+  # workflows yet — see README.md's "Scheduler" section for the exact condition under which
+  # they may be turned off. Calls through Caddy's internal load-balanced upstream (both
+  # api1/api2), never a single hardcoded replica, so one replica restarting does not stall a
+  # cadence. Persists last-run/failure state on a named volume so a container restart does not
+  # forget what already ran today.
+  scheduler:
+    build:
+      context: ../../..
+      dockerfile: apps/api/ops/vps/scheduler/Dockerfile
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      API_BASE_URL: http://caddy:8080
+    depends_on:
+      caddy:
+        condition: service_healthy
+    volumes:
+      - scheduler_state:/var/lib/tapiz-scheduler
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f scheduler.mjs > /dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    cpus: "0.25"
+    mem_limit: 256m
+    pids_limit: 64
     logging: *logging
 
+  # Sole public ingress (80/443). On a host shared with Aura Beats, no other Caddy instance
+  # may bind 80/443 — see README.md's "Shared host" note. Also serves an internal-only
+  # plaintext listener on :8080 (private network only, not published) that load-balances
+  # api1/api2 for the scheduler's private cron calls, so the scheduler never depends on a
+  # single hardcoded replica.
   caddy:
     image: caddy:2.10-alpine
     env_file: ${TAPIZ_ENV_FILE:-.env}
@@ -126,9 +266,17 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      api:
+      api1:
+        condition: service_healthy
+      api2:
         condition: service_healthy
     networks: [private]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/api/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -145,6 +293,7 @@ volumes:
   valkey_data:
   caddy_data:
   caddy_config:
+  scheduler_state:
 
 networks:
   private:
