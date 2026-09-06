@@ -1,0 +1,57 @@
+[
+  {
+    "name": "attendance-flush",
+    "cron": ["0 8-20 * * 1-5", "0 */12 * * 0,6"],
+    "method": "POST",
+    "path": "/api/attendance/flush"
+  },
+  {
+    "name": "quiz-submit-flush",
+    "cron": ["0 * * * *"],
+    "method": "POST",
+    "path": "/api/knowledge/flush"
+  },
+  {
+    "name": "digest-daily",
+    "cron": ["0 6 * * *"],
+    "method": "POST",
+    "path": "/api/reports/digest/run?cadence=daily"
+  },
+  {
+    "name": "digest-weekly",
+    "cron": ["0 7 * * 1"],
+    "method": "POST",
+    "path": "/api/reports/digest/run?cadence=weekly"
+  },
+  {
+    "name": "invoice-dunning",
+    "cron": ["0 9 * * *"],
+    "method": "POST",
+    "path": "/api/billing/dunning/run"
+  },
+  {
+    "name": "license-expiry-reminders",
+    "cron": ["0 8 * * *"],
+    "method": "POST",
+    "path": "/api/admin/licenses/send-expiry-reminders"
+  },
+  {
+    "name": "storage-quota-alerts",
+    "cron": ["0 8 * * *"],
+    "method": "POST",
+    "path": "/api/storage/quota-alerts/run"
+  },
+  {
+    "name": "billing-usage-snapshots",
+    "cron": ["0 6 1 * *"],
+    "method": "POST",
+    "path": "/api/billing/usage-snapshots/run"
+  },
+  {
+    "name": "retention",
+    "cron": ["0 3 * * 0"],
+    "method": "POST",
+    "path": "/api/retention/run",
+    "drainLoop": true
+  }
+]
