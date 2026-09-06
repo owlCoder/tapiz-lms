@@ -18,7 +18,7 @@ export class FacultyManagerDepartmentService {
     private readonly subjectRepo?: ISubjectBaseRepository,
   ) {}
 
-  /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). Optional `studyProgramId` scopes to one program (for the timetable generate-version form's auto-populate). */
+  /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). Optional `studyProgramId` scopes to one program. */
   async getSubjects(facultyId: number, studyProgramId?: number): Promise<Result<SubjectListItem[]>> {
     if (!this.subjectRepo) return ErrCode(MessageCode.INTERNAL_ERROR);
     return this.subjectRepo.findByFaculty(facultyId, studyProgramId);

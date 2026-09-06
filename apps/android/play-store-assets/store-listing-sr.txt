@@ -9,7 +9,6 @@ Tapiz LMS je mobilna aplikacija za pristup ključnim funkcijama Tapiz obrazovne 
 
 Za studente:
 • pregled upisanih predmeta i nastavnih materijala
-• raspored i pregled termina
 • prijava prisustva skeniranjem QR koda
 • pregled prisustva, poena i rezultata
 • pristup kvizovima i obaveštenjima

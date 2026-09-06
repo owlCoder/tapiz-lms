@@ -27,9 +27,9 @@ export class Subject {
   assistant!: Assistant;
   /** Optional department link (nullable) for cross-department analytics comparison. */
   departmentId!: number | null;
-  /** Weekly teaching-load fond (hours/week), keyed by TimetableSessionType — e.g. { lecture: 2, exercise_auditory: 2 }. */
+  /** Weekly teaching-load fond (hours/week), keyed by session type — e.g. { lecture: 2, exercise_auditory: 2 }. */
   weeklyHours!: Record<string, number>;
-  /** Optional study-program link (nullable) — drives "auto-include all subjects of this program" in the timetable generate-version form. */
+  /** Optional study-program link (nullable) — scopes a subject to one study program. */
   studyProgramId!: number | null;
   sessions?: Session[];
   studentSubjects?: StudentSubject[];

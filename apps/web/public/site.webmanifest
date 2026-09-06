@@ -1,7 +1,7 @@
 {
   "name": "Tapiz LMS",
   "short_name": "Tapiz",
-  "description": "Platforma za nastavu, prisustvo, ocene, rasporede i komunikaciju.",
+  "description": "Platforma za nastavu, prisustvo, ocene i komunikaciju.",
   "lang": "sr-Latn",
   "start_url": "/",
   "scope": "/",

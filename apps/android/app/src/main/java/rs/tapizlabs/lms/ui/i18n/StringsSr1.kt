@@ -131,7 +131,7 @@ internal fun applySr1(s: Strings) {
         navBackDescription = "Nazad"
         aboutTopBarTitle = "O aplikaciji"
         aboutAppName = "Tapiz LMS"
-        aboutAppDescription = "Aplikacija Tapiz LMS ekosistema za studente i asistente, raspored, prisustvo, materijali, bodovi i upravljanje predmetima na jednom mestu."
+        aboutAppDescription = "Aplikacija Tapiz LMS ekosistema za studente i asistente, kalendar, prisustvo, materijali, bodovi i upravljanje predmetima na jednom mestu."
         aboutCopyrightFormat = { year -> "© $year Tapiz Labs. Sva prava zadržana." }
         aboutVersionLabel = "Verzija"
         aboutEnvironmentLabel = "Okruženje"

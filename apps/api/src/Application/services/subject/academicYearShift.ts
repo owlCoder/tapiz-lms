@@ -1,4 +1,4 @@
-/** Academic years start on October 1, matching retention and timetable conventions. */
+/** Academic years start on October 1, matching retention conventions. */
 function academicYearStart(label: string): Date | null {
   const match = /^(\d{4})\/(\d{4})$/.exec(label);
   if (!match || Number(match[2]) !== Number(match[1]) + 1) return null;

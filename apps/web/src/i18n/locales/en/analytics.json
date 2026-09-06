@@ -20,7 +20,7 @@
     "compare": "Compare",
     "studentTrend": "Student trends",
     "weeklyTrend": "Weekly trend",
-    "heatmap": "Timetable slots"
+    "heatmap": "Time slots"
   },
   "kpi": {
     "enrolledStudents": "Enrolled students",
@@ -96,10 +96,10 @@
       "tooltip": "{{label}}: {{count}} students"
     },
     "heatmap": {
-      "title": "Attendance by timetable slot",
+      "title": "Attendance by time slot",
       "subtitle": "Attendance rate by day of the week and hour, in {{timezone}} time",
       "retentionNotice": "Covers this subject's academic year. Earlier years are kept as totals only, without the time of day.",
-      "noData": "Not enough sessions yet to show timetable slots",
+      "noData": "Not enough sessions yet to show time slots",
       "allSuppressed": "{{count}} slots are hidden because they have fewer than {{min}} sessions each",
       "legendLow": "Lower attendance",
       "legendHigh": "Higher attendance",

@@ -85,7 +85,7 @@ export const departmentIdParamSchema = z.object({
   deptId: id,
 });
 
-/** Optional study-program scope for `fmGetDepartmentSubjects` — used by the timetable generate-version form's auto-populate. */
+/** Optional study-program scope for `fmGetDepartmentSubjects`. */
 export const getDepartmentSubjectsQuerySchema = z.object({
   studyProgramId: z.coerce.number().int().positive().optional(),
 });

@@ -30,14 +30,12 @@ export const subjects = pgTable("subjects", {
   // Optional department (katedra-parent) link for cross-department analytics comparison.
   // Nullable — most subjects predate departments; NULL rolls up as "Unassigned" in reports.
   departmentId:         integer("department_id").references(() => departments.id, { onDelete: "set null" }),
-  // Optional study-program link — drives "auto-include all subjects of this program" in the
-  // timetable generate-version form. Nullable: subjects predating this field, or ones shared
-  // across programs (e.g. a common first-year math course), simply won't auto-populate and stay
-  // reachable only via the form's manual add. Distinct from the free-text `smer` field below,
-  // which is not a validated FK and predates study_programs as a real table.
+  // Optional study-program link. Nullable: subjects predating this field, or ones shared across
+  // programs (e.g. a common first-year math course), simply have no program scope. Distinct from
+  // the free-text `smer` field below, which is not a validated FK and predates study_programs as
+  // a real table.
   studyProgramId:       integer("study_program_id").references(() => studyPrograms.id, { onDelete: "set null" }),
-  // Weekly teaching-load fond ("fond časova", e.g. 2+2+0 hours/week), keyed by TimetableSessionType.
-  // Drives MILP activity auto-generation instead of the FM manually declaring each occurrence.
+  // Weekly teaching-load fond ("fond časova", e.g. 2+2+0 hours/week), keyed by session type.
   weeklyHours:          jsonb("weekly_hours").notNull().default({}),
 }, (t) => [
   index("idx_subjects_assistant_active").on(t.assistant_id, t.isActive),

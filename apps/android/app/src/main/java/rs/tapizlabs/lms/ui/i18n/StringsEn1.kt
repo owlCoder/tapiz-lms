@@ -131,7 +131,7 @@ internal fun applyEn1(s: Strings) {
         navBackDescription = "Back"
         aboutTopBarTitle = "About the app"
         aboutAppName = "Tapiz LMS"
-        aboutAppDescription = "The Tapiz LMS ecosystem app for students and assistants, schedule, attendance, materials, grades and subject management in one place."
+        aboutAppDescription = "The Tapiz LMS ecosystem app for students and assistants, calendar, attendance, materials, grades and subject management in one place."
         aboutCopyrightFormat = { year -> "© $year Tapiz Labs. All rights reserved." }
         aboutVersionLabel = "Version"
         aboutEnvironmentLabel = "Environment"

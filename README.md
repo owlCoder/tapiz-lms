@@ -15,8 +15,8 @@ Tapiz is broader than a traditional gradebook. The current product surface inclu
 - **Assessment** — quizzes, exams, question workflows, practice/review flows, grading, and results.
 - **Content authoring** — Tapiz Documents and Tapiz Decks/Slides, reusable subject media libraries,
   portable `.tapizdoc` / `.tapizdeck` archives, sharing, collaboration, and PDF export.
-- **Planning & operations** — timetables, agenda/work calendar, resource booking, workload/course
-  planning, and academic administration workflows.
+- **Planning & operations** — agenda/work calendar, resource booking, workload/course planning,
+  and academic administration workflows.
 - **Platform** — SSO/OAuth, licensing and entitlements, operational status, localization, audit-safe
   API contracts, and role-aware web/Android clients.
 

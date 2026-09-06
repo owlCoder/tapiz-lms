@@ -20,7 +20,7 @@
     "compare": "Поређење",
     "studentTrend": "Тренд студената",
     "weeklyTrend": "Недељни тренд",
-    "heatmap": "Термини у распореду"
+    "heatmap": "Термини по сату"
   },
   "kpi": {
     "enrolledStudents": "Уписаних студената",

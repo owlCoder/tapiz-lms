@@ -16,7 +16,7 @@ const QR_ROTATE_INTERVAL_MAX_SEC = 300;
 
 const sessionTypeLimitsSchema = z.record(z.string(), z.number().int().min(0)).optional();
 
-/** Weekly teaching-load fond ("fond časova"), keyed by TimetableSessionType — hours/week. */
+/** Weekly teaching-load fond ("fond časova"), keyed by session type — hours/week. */
 const weeklyHoursSchema = z.record(z.string(), z.number().int().min(0).max(20)).optional();
 
 const minAttendancePctSchema = z.number().int().min(0).max(100).nullable().optional();
