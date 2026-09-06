@@ -49,9 +49,9 @@ distinction in mind:
   here**: this round only isolated the two traffic classes the original
   500-login + 50-QR-scan scenario named. `general-api` still carries every
   other route undifferentiated, including ones that are plausibly just as
-  CPU/DB-heavy as login (bulk student import, timetable/schedule generation,
-  PDF/Excel report generation, bulk edits/exports, password reset — also
-  bcrypt) — none of these have been profiled or load-tested, and any of them
+  CPU/DB-heavy as login (bulk student import, PDF/Excel report generation,
+  bulk edits/exports, password reset — also bcrypt) — none of these have
+  been profiled or load-tested, and any of them
   could recreate the same shared-fate risk on whichever lane they land on.
   Before splitting `general-api` further, audit every endpoint by CPU/DB cost
   and expected request duration, then load-test the riskiest categories the

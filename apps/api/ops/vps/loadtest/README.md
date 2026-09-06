@@ -97,8 +97,8 @@ event loop, or a health check.
 **This first pass covers exactly two traffic classes (login, QR scan) because those are the two
 the original 500+50 scenario named and this harness actually measured.** The same shared-process
 risk applies to any other CPU-heavy or long-running route on `general-api` today — bulk student
-import, timetable/schedule generation, PDF/Excel report generation, bulk edits/exports, password
-reset (also bcrypt), or a poorly-bounded DB query or large JSON payload. `general-api` is not yet
+import, PDF/Excel report generation, bulk edits/exports, password reset (also bcrypt), or a
+poorly-bounded DB query or large JSON payload. `general-api` is not yet
 isolated internally by risk class, and none of those routes have been profiled or load-tested. A
 follow-up audit should classify every endpoint by CPU/DB cost and request duration, then load-test
 the riskiest categories the same way this file did for login/scan, before deciding whether
