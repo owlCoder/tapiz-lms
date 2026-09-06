@@ -1,0 +1,52 @@
+# Disposable local burst-mode load test stack. Overlays ../docker-compose.yml with:
+#   - fresh, uniquely-named volumes (never the production postgres_data/valkey_data)
+#   - a host-mapped Postgres port so the seed script can run from the host with NODE_ENV
+#     unset (checkSeedTarget requires a "local"/"dev" hostname — localhost qualifies)
+#   - host-mapped API replica ports so k6 can hit them directly, with NO Caddy host-port
+#     bind at all (safe to run alongside another local Caddy/Aura Beats instance)
+#
+# Usage (from apps/api/ops/vps/loadtest/):
+#   cp ../env.example .env
+#   # fill required values with disposable local-only secrets, NEVER copy real prod/dev secrets
+#   docker compose --env-file .env -f ../docker-compose.yml -f docker-compose.loadtest.yml up -d --build
+#
+# Teardown (removes the disposable volumes too):
+#   docker compose --env-file .env -f ../docker-compose.yml -f docker-compose.loadtest.yml down -v
+
+name: tapiz-lms-loadtest
+
+services:
+  postgres:
+    volumes:
+      - loadtest_postgres_data:/var/lib/postgresql
+    ports:
+      - "${LOADTEST_POSTGRES_PORT:-55432}:5432"
+
+  valkey:
+    volumes:
+      - loadtest_valkey_data:/data
+
+  pgbouncer:
+    ports:
+      - "${LOADTEST_PGBOUNCER_PORT:-56432}:5432"
+
+  api1:
+    ports:
+      - "${LOADTEST_API1_PORT:-58081}:3001"
+
+  api2:
+    ports:
+      - "${LOADTEST_API2_PORT:-58082}:3001"
+
+  worker:
+    ports:
+      - "${LOADTEST_WORKER_PORT:-58083}:3001"
+
+  # No public Caddy host-port bind for the load test — k6 hits api1/api2 directly, and the
+  # scheduler's internal :8080 listener is still reachable over the private network only.
+  caddy:
+    ports: !reset []
+
+volumes:
+  loadtest_postgres_data:
+  loadtest_valkey_data:

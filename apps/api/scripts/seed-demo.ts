@@ -67,7 +67,9 @@ const DEMO_CODE_PREFIX = "DEMO-";
 const demoCredential = process.env.E2E_DEMO_PASSWORD ?? "DemoLozinka123!";
 
 const ACADEMIC_YEAR = "2026/27";
-const STUDENT_COUNT = 24;
+// Configurable so the VPS burst load test (ops/vps/loadtest/) can seed 500+ students without
+// changing the default used by local dev and the E2E suite.
+const STUDENT_COUNT = parseInt(process.env.SEED_STUDENT_COUNT ?? "24", 10);
 
 /** Hashing 24 students at cost 12 is slow and pointless here, and 10 is still a real bcrypt cost. */
 const BCRYPT_ROUNDS = 10;
