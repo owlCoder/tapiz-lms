@@ -7,11 +7,11 @@ Compose network.
 
 ## Capacity baseline
 
-Use a dedicated VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for the
-database, temporary logical dumps and growth. The existing Aura Beats host was
-measured on 2026-09-06 at 2 vCPU/4 GB and already runs the Aura API, PostgreSQL,
-media delivery and eight workers. It is suitable for a short Tapiz staging smoke
-test only, not for co-locating both production systems.
+Use a VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for the database,
+temporary logical dumps and growth. A properly sized host may run both Tapiz and
+Aura Beats, but they need separate Compose projects, explicit container resource
+limits and one shared Caddy ingress. The existing Aura Beats host was measured
+on 2026-09-06 at 2 vCPU/4 GB and is too small for both production systems.
 
 The API runs as one Node process with `DB_POOL_MAX=10`. Do not enable PM2/Docker
 replicas without dividing that connection budget per process and measuring pool
@@ -75,3 +75,7 @@ encrypted artifact off-host.
 Mail, storage, PDF/Excel, mailbox, telemetry and Ably are independent service
 boundaries. Moving them is not required to remove the LMS API from Vercel and
 should be handled one service at a time after the core cutover is stable.
+
+The target topology, scheduler ownership and capacity modes are recorded in
+[ARCHITECTURE.md](ARCHITECTURE.md). The serverless return plan is intentionally
+kept in [SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md).
