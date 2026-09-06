@@ -26,7 +26,6 @@
     "ext": "ts,json"
   },
   "dependencies": {
-    "@bubblyworld/highs-ts": "^1.3.0",
     "@hono/node-server": "^2.1.1",
     "@hono/swagger-ui": "^0.6.1",
     "@simplewebauthn/server": "^13.3.2",
