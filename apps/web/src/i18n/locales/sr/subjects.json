@@ -51,10 +51,10 @@
     "absencePlaceholder": "npr. 5",
     "limitsHint": "0 ili prazno = neograničeno",
     "weeklyHoursLabel": "Nedeljni fond časova",
-    "weeklyHoursHint": "Časova nedeljno, npr. 2+2+0. Generator rasporeda ih koristi za automatsko kreiranje termina.",
+    "weeklyHoursHint": "Časova nedeljno, npr. 2+2+0.",
     "studyProgramLabel": "Studijski program",
     "studyProgramNone": "Bez studijskog programa",
-    "studyProgramHint": "Kada generišete predlog rasporeda za ovaj program, predmet se automatski uključuje.",
+    "studyProgramHint": "Koristi se za grupisanje ovog predmeta sa ostalima u istom studijskom programu.",
     "weeklyHoursType": {
       "lecture": "Predavanja",
       "exercise_auditory": "Auditorne vežbe",

@@ -174,11 +174,9 @@
       "institution": {
         "name": "Campus",
         "price": "Custom pricing",
-        "description": "For faculties and universities that run teaching centrally, with automatic timetabling and analytics across every department.",
+        "description": "For faculties and universities that run teaching centrally, with analytics across every department.",
         "features": [
           "Everything in Pro, with unlimited subjects",
-          "Automatic timetable generation with no double bookings",
-          "Publish, version and revise schedules without redoing them",
           "Institution-wide analytics on attendance and results",
           "Tapiz Forms for surveys, applications and feedback across departments",
           "Tapiz Docs and Tapiz Decks for shared teaching materials and lectures",

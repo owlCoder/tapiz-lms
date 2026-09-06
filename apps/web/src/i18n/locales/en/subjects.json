@@ -51,10 +51,10 @@
     "absencePlaceholder": "e.g. 5",
     "limitsHint": "0 or empty = unlimited",
     "weeklyHoursLabel": "Weekly teaching load (fond)",
-    "weeklyHoursHint": "Hours per week, e.g. 2+2+0. The timetable generator uses this to create sessions automatically.",
+    "weeklyHoursHint": "Hours per week, e.g. 2+2+0.",
     "studyProgramLabel": "Study program",
     "studyProgramNone": "No study program",
-    "studyProgramHint": "When you generate a timetable proposal for this program, the subject is included automatically.",
+    "studyProgramHint": "Used to group this subject with others in the same study program.",
     "weeklyHoursType": {
       "lecture": "Lecture",
       "exercise_auditory": "Auditory exercises",

@@ -52,12 +52,10 @@ import {
   FMDashboardPage,
   FMStudentsPage,
   FMStudyProgramsPage,
-  FMTimetablePage,
   ForbiddenPage,
   ServerErrorPage,
   ForgotPasswordPage,
   FormsPage,
-  MyTimetablePage,
   GradesPage,
   TranscriptPage,
   FlashcardsPage,
@@ -218,10 +216,6 @@ export function AppRoutes() {
           assistant: <PostsPage />,
           super_admin: <AdminNewsPage />,
         }} />} />
-        <Route path="timetable" element={<RoleAwarePage views={{
-          assistant: <MyTimetablePage />,
-          faculty_manager: <FMTimetablePage />,
-        }} />} />
         <Route path="audit" element={<RoleAwarePage views={{
           super_admin: <AdminAuditPage />,
           faculty_manager: <FMAuditPage />,
@@ -346,7 +340,6 @@ export function AppRoutes() {
         <Route path="study-programs" element={<LegacyRouteRedirect to={facultyManagerRoutes.studyPrograms} />} />
         <Route path="resources" element={<LegacyRouteRedirect to={facultyManagerRoutes.resources} />} />
         <Route path="resource-booking" element={<LegacyRouteRedirect to={facultyManagerRoutes.resourceBooking} />} />
-        <Route path="timetable" element={<LegacyRouteRedirect to={facultyManagerRoutes.timetable} />} />
         <Route path="audit" element={<LegacyRouteRedirect to={facultyManagerRoutes.audit} />} />
         <Route path="license" element={<LegacyRouteRedirect to={facultyManagerRoutes.license} />} />
         <Route path="api-keys" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiKeys} />} />

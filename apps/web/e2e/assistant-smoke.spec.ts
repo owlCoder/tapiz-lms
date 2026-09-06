@@ -38,7 +38,7 @@ test.describe("public and protected route smoke", () => {
   });
 
   test("protected assistant pages redirect unauthenticated users to login", async ({ page }) => {
-    await page.goto("/assistant/my-timetable");
+    await page.goto("/assistant/attendance");
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.locator("input[type=email]")).toBeVisible();
   });
@@ -51,17 +51,6 @@ test.describe("authenticated assistant smoke", () => {
     !process.env.TAPIZ_E2E_EMAIL || !process.env.TAPIZ_E2E_PASSWORD,
     "Set TAPIZ_E2E_EMAIL and TAPIZ_E2E_PASSWORD to run the authenticated smoke.",
   );
-
-  test("timetable filter opens and keeps one coherent panel", async ({ page }) => {
-    await signIn(page);
-    await page.goto("/assistant/my-timetable");
-
-    await expect(page.getByRole("heading", { name: /moj raspored|my timetable/i })).toBeVisible();
-    await page.getByRole("button", { name: /drugi semestar|other semester|filter/i }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByRole("button", { name: "1", exact: true })).toHaveAttribute("aria-pressed", "true");
-    await expectAccessible(page);
-  });
 
   test("principal assistant workspaces load without an error boundary", async ({ page }) => {
     await signIn(page);

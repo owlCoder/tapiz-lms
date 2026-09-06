@@ -29,7 +29,6 @@ export type Namespace =
   | 'transcript'
   | 'flashcards'
   | 'resourceBooking'
-  | 'timetable'
   | 'productTour'
   | 'agenda'
   | 'coursePreview'
@@ -66,7 +65,6 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/sr/transcript.json'),
     flashcards:    () => import('./locales/sr/flashcards.json'),
     resourceBooking: () => import('./locales/sr/resourceBooking.json'),
-    timetable:     () => import('./locales/sr/timetable.json'),
     productTour:   () => import('./locales/sr/productTour.json'),
     agenda:        () => import('./locales/sr/agenda.json'),
     coursePreview: () => import('./locales/sr/coursePreview.json'),
@@ -100,7 +98,6 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
     flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
     resourceBooking: () => import('./locales/sr-Cyrl/resourceBooking.json'),
-    timetable:     () => import('./locales/sr-Cyrl/timetable.json'),
     productTour:   () => import('./locales/sr-Cyrl/productTour.json'),
     agenda:        () => import('./locales/sr-Cyrl/agenda.json'),
     coursePreview: () => import('./locales/sr-Cyrl/coursePreview.json'),
@@ -134,7 +131,6 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/en/transcript.json'),
     flashcards:    () => import('./locales/en/flashcards.json'),
     resourceBooking: () => import('./locales/en/resourceBooking.json'),
-    timetable:     () => import('./locales/en/timetable.json'),
     productTour:   () => import('./locales/en/productTour.json'),
     agenda:        () => import('./locales/en/agenda.json'),
     coursePreview: () => import('./locales/en/coursePreview.json'),
@@ -168,7 +164,6 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/hu/transcript.json'),
     flashcards:    () => import('./locales/hu/flashcards.json'),
     resourceBooking: () => import('./locales/hu/resourceBooking.json'),
-    timetable:     () => import('./locales/hu/timetable.json'),
     productTour:   () => import('./locales/hu/productTour.json'),
     agenda:        () => import('./locales/hu/agenda.json'),
     coursePreview: () => import('./locales/hu/coursePreview.json'),
@@ -202,7 +197,6 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/fr/transcript.json'),
     flashcards:    () => import('./locales/fr/flashcards.json'),
     resourceBooking: () => import('./locales/fr/resourceBooking.json'),
-    timetable:     () => import('./locales/fr/timetable.json'),
     productTour:   () => import('./locales/fr/productTour.json'),
     agenda:        () => import('./locales/fr/agenda.json'),
     coursePreview: () => import('./locales/fr/coursePreview.json'),
@@ -255,7 +249,7 @@ const ALL_NAMESPACES: Namespace[] = [
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
   'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'slides', 'mail',
   'storageAdmin', 'integration', 'transcript', 'flashcards', 'resourceBooking',
-  'timetable', 'productTour', 'agenda', 'coursePreview', 'courseDesign', 'contentLibrary',
+  'productTour', 'agenda', 'coursePreview', 'courseDesign', 'contentLibrary',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

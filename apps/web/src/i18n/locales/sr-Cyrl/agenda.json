@@ -6,6 +6,6 @@
   "retry": "Покушај поново",
   "empty": { "title": "Нема заказаних ставки", "description": "Наредних седам дана је слободно." },
   "openItem": "Отвори: {{title}}",
-  "kind": { "lecture": "Предавање", "timetable": "Термин наставе", "quiz": "Квиз", "practical": "Практични задатак", "form": "Форма", "exam": "Испит", "office_hours": "Консултације" },
+  "kind": { "lecture": "Предавање", "quiz": "Квиз", "practical": "Практични задатак", "form": "Форма", "exam": "Испит", "office_hours": "Консултације" },
   "status": { "upcoming": "Предстоји", "open": "Отворено", "closed": "Затворено", "completed": "Завршено", "registered": "Пријављено", "submitted": "Предато", "responded": "Попуњено" }
 }

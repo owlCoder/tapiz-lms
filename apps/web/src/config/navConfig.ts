@@ -108,7 +108,6 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.departments"),   to: facultyManagerRoutes.departments,     icon: Icons.grid },
           { label: t("nav.studyPrograms"), to: facultyManagerRoutes.studyPrograms,  icon: Icons.book },
-          { label: t("nav.timetable"),     to: facultyManagerRoutes.timetable,       icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.academicCalendar"), to: facultyManagerRoutes.academicCalendar, icon: createElement(CalendarMonth, { size: 16 }) },
         ],
       },
@@ -183,7 +182,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "terminiProstor", label: t("nav.scheduleAndSpace"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.sessions"),    to: assistantRoutes.sessions, icon: Icons.calendar },
-          { label: t("nav.myTimetable"), to: assistantRoutes.timetable, icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.resourceBooking"), to: assistantRoutes.resourceBookings, icon: createElement(Server, { size: 16 }) },
           { label: t("nav.officeHours"), to: assistantRoutes.officeHours, icon: Icons.officeHours },
           { label: t("nav.exams"),       to: assistantRoutes.exams, icon: Icons.calendarAlt },

@@ -174,11 +174,9 @@
       "institution": {
         "name": "Campus",
         "price": "Sur devis",
-        "description": "Pour les facultés et universités qui pilotent l'enseignement de façon centralisée, avec génération automatique des emplois du temps et analyses sur tous les départements.",
+        "description": "Pour les facultés et universités qui pilotent l'enseignement de façon centralisée, avec des analyses sur tous les départements.",
         "features": [
           "Tout le plan Pro, avec un nombre de matières illimité",
-          "Emplois du temps générés automatiquement, sans conflit de créneaux",
-          "Publiez, versionnez et modifiez sans tout refaire",
           "Analyses de l'assiduité et des résultats à l'échelle de l'établissement",
           "Tapiz Forms pour les sondages, candidatures et retours dans tous les départements",
           "Tapiz Docs et Tapiz Decks pour les supports et cours partagés",

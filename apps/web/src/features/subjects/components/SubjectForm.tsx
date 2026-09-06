@@ -215,7 +215,6 @@ export function SubjectForm({
           </div>
           <p className="text-2xs text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
         </div>
-        {/* Nedeljni fond časova (npr. 2+2+0) — koristi generator rasporeda za automatsko kreiranje termina. */}
         <div>
           <label className="label mb-1.5 block">{t("form.weeklyHoursLabel")}</label>
           <div className="grid grid-cols-3 gap-2">

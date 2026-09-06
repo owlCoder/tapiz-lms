@@ -174,11 +174,9 @@
       "institution": {
         "name": "Campus",
         "price": "Po dogovoru",
-        "description": "Za fakultete i univerzitete koji vode nastavu centralno, uz automatsko pravljenje rasporeda i analitiku na nivou svih departmana.",
+        "description": "Za fakultete i univerzitete koji vode nastavu centralno, uz analitiku na nivou svih departmana.",
         "features": [
           "Sve iz Pro plana, uz neograničen broj predmeta",
-          "Automatsko pravljenje rasporeda bez preklapanja termina",
-          "Objavljivanje i nove verzije rasporeda bez ponovnog ručnog rada",
           "Analitika prisustva i rezultata na nivou ustanove",
           "Tapiz Forms za ankete, prijave i utiske kroz sve departmane",
           "Tapiz Docs i Tapiz Decks za zajedničke materijale i predavanja",

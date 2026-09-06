@@ -8,7 +8,7 @@ export function agendaTargetPath(item: AgendaItemDto): string {
   const subjectId = positiveId(item.target.subjectId);
   if (!entityId) return "/dashboard/agenda";
   if (item.target.type === "quiz") return `/dashboard/quiz/${entityId}`;
-  if (item.target.type === "lecture" || item.target.type === "timetable") return `/dashboard/agenda?item=${encodeURIComponent(item.id)}`;
+  if (item.target.type === "lecture") return `/dashboard/agenda?item=${encodeURIComponent(item.id)}`;
   const targetByType = {
     practical: ["practical", "activityId"], form: ["forms", "formId"], exam: ["exams", "examId"], office_hours: ["officeHours", "officeHoursSlotId"],
   } as const;

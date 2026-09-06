@@ -51,10 +51,10 @@
     "absencePlaceholder": "pl. 5",
     "limitsHint": "0 vagy üres = korlátlan",
     "weeklyHoursLabel": "Heti óraszám (fond)",
-    "weeklyHoursHint": "Óra per hét, pl. 2+2+0. Az órarend-generátor ez alapján hozza létre automatikusan az órákat.",
+    "weeklyHoursHint": "Óra per hét, pl. 2+2+0.",
     "studyProgramLabel": "Szak",
     "studyProgramNone": "Nincs szak",
-    "studyProgramHint": "Amikor órarend-javaslatot generál ehhez a szakhoz, a tantárgy automatikusan bekerül.",
+    "studyProgramHint": "Segít csoportosítani ezt a tantárgyat ugyanazon szak többi tantárgyával.",
     "weeklyHoursType": {
       "lecture": "Előadás",
       "exercise_auditory": "Elméleti gyakorlat",

@@ -51,10 +51,10 @@
     "absencePlaceholder": "ex. 5",
     "limitsHint": "0 ou vide = illimité",
     "weeklyHoursLabel": "Charge hebdomadaire (fond)",
-    "weeklyHoursHint": "Heures par semaine, ex. 2+2+0. Le générateur d'emploi du temps s'en sert pour créer automatiquement les créneaux.",
+    "weeklyHoursHint": "Heures par semaine, ex. 2+2+0.",
     "studyProgramLabel": "Filière",
     "studyProgramNone": "Aucune filière",
-    "studyProgramHint": "Lorsque vous générez une proposition d'emploi du temps pour cette filière, la matière est incluse automatiquement.",
+    "studyProgramHint": "Sert à regrouper cette matière avec les autres de la même filière.",
     "weeklyHoursType": {
       "lecture": "Cours magistral",
       "exercise_auditory": "TD",

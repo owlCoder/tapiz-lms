@@ -174,11 +174,9 @@
       "institution": {
         "name": "Campus",
         "price": "Egyedi árazás",
-        "description": "Karoknak és egyetemeknek, amelyek központilag szervezik az oktatást, automatikus órarendkészítéssel és minden tanszékre kiterjedő elemzésekkel.",
+        "description": "Karoknak és egyetemeknek, amelyek központilag szervezik az oktatást, minden tanszékre kiterjedő elemzésekkel.",
         "features": [
           "Minden a Pro csomagból, korlátlan számú tantárggyal",
-          "Automatikus órarendkészítés ütközések nélkül",
-          "Órarendek közzététele, verziózása és módosítása újratervezés nélkül",
           "Intézményi szintű elemzések a részvételről és az eredményekről",
           "Tapiz Forms kérdőívekhez, jelentkezésekhez és visszajelzésekhez minden tanszéken",
           "Tapiz Docs és Tapiz Decks a közös oktatási anyagokhoz és előadásokhoz",
