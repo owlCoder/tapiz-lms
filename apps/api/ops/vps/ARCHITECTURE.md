@@ -110,7 +110,7 @@ throwaway cache.
 | Mode | API | DB path | Use for |
 |---|---|---|---|
 | Initial | 1 API process (`api` service, not present when running burst mode), `DB_POOL_MAX=10` | direct private PostgreSQL | normal traffic and a 150-scan burst |
-| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | PgBouncer transaction pool, `DEFAULT_POOL_SIZE=12` + `RESERVE_POOL_SIZE=3` real PostgreSQL connections | 500 password logins mixed with 50 QR scans — measured passing (0 failures) at this topology on 2026-09-06, see `loadtest/README.md` |
+| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | PgBouncer transaction pool, `DEFAULT_POOL_SIZE=40` + `RESERVE_POOL_SIZE=10` real PostgreSQL connections | traffic-isolation itself measured passing 500 logins + 50 scans with 0 Caddy shared-fate failures on 2026-09-06 (see `loadtest/README.md` Run 3); native-bcrypt CPU ceiling at 500 simultaneous fresh logins is a separate, still-open capacity question — see "Connection budget" below and `GENERAL-API-AUDIT.md`'s "Third pass" |
 
 An earlier, undifferentiated `api1`/`api2` burst design (both replicas serving
 every route) was tried first and measured *not* passing this scenario — see
@@ -188,6 +188,165 @@ parameter). No other session-state-dependent pattern was found in a repo-wide
 grep during this work, but re-check before relying on any new multi-statement
 transaction under burst mode.
 
+### Connection budget for the full combined scenario (2026-09-06)
+
+This is the complete accounting for burst mode: every process that can open a
+PostgreSQL connection, the two distinct connection counts that matter (client
+connections **into PgBouncer** vs. real backend connections **out of
+PgBouncer into PostgreSQL**), and where backpressure actually shows up when
+the budget is exceeded. **No pool parameter below was changed as part of
+writing this section — the only actual change made from measurement was the
+PgBouncer 12/3 → 40/10 fix already described above and in
+`GENERAL-API-AUDIT.md`'s "Third pass."** Everything else here is arithmetic
+over already-committed values, or an explicit "not yet measured."
+
+**Two different connection counts — do not conflate them:**
+
+- **HTTP/application concurrency** (k6 VUs, real concurrent logins/scans/API
+  calls) has no fixed ceiling by itself — Node accepts as many in-flight HTTP
+  requests as memory/event-loop time allow. This is *not* the same number as
+  DB connections in flight, because most request time is spent on bcrypt CPU,
+  JSON work, or waiting in a queue for a pool slot — not holding an open
+  PostgreSQL transaction the whole time. A single PgBouncer transaction-mode
+  slot serves many sequential HTTP requests over the life of a burst; it is
+  not one slot per concurrent HTTP request.
+- **Client-side `pg.Pool` connections** (`DB_POOL_MAX` per process, i.e.
+  `AUTH_API_DB_POOL_MAX`/`SCAN_API_DB_POOL_MAX`/`GENERAL_API_DB_POOL_MAX`/
+  `WORKER_DB_POOL_MAX`, default 5 each) are each process's own cap on how many
+  TCP connections it opens *to PgBouncer*. These are cheap for PgBouncer to
+  accept (`MAX_CLIENT_CONN=200` budgeted for exactly this) and do not
+  correspond 1:1 to real PostgreSQL connections.
+- **Real PostgreSQL backend connections** are what `DEFAULT_POOL_SIZE` +
+  `RESERVE_POOL_SIZE` bounds, *per (user, database) pool*, in transaction pool
+  mode — PgBouncer hands one real connection to one client only for the
+  duration of a single transaction, then returns it to the pool for the next
+  waiting client. This is the actually scarce resource, because PostgreSQL
+  itself has one `max_connections` ceiling shared across every consumer on
+  that instance, not just this app (any coexisting Aura Beats database is a
+  separate PostgreSQL instance/container per `docker stats`' `aura-beats-postgres-1`
+  seen during this session's tests, so it does not compete for the same
+  `max_connections` — confirm this stays true on the real VPS, since two
+  co-hosted apps sharing one Postgres server would change this section's math
+  entirely).
+
+**Per-process client-side budget (`MAX_CLIENT_CONN=200` ceiling, currently
+far from binding):**
+
+| Process | Instances | `DB_POOL_MAX` each | Client connections into PgBouncer |
+|---|---|---|---|
+| `auth-api-*` | 2 | 5 (`AUTH_API_DB_POOL_MAX`) | 10 |
+| `scan-api` | 1 | 5 (`SCAN_API_DB_POOL_MAX`) | 5 |
+| `general-api` | 1 | 5 (`GENERAL_API_DB_POOL_MAX`) | 5 |
+| `worker` | 1 | 5 (`WORKER_DB_POOL_MAX`) | 5 |
+| `scheduler` | 1 | N/A — calls HTTP routes over the private network, not a direct DB client; see below | 0 direct |
+| **Total** | | | **25 / 200 client-slot budget — 8x headroom** |
+
+Backup/restore work (Phase 6) is a manual `pg_dump`/`psql` invocation run
+directly against `postgres`'s own exposed-on-private-network port, or via
+`docker compose exec postgres`, not through PgBouncer at all in this stack's
+current design — it does not consume any of the 25/200 client-side budget or
+the PgBouncer-side pool below, but it **does** consume one of PostgreSQL's own
+`max_connections` slots directly against the same instance, for the duration
+of the dump. This matters for the real-backend-slot math below, and is why
+the backup runbook (Phase 6, `BACKUP-RESTORE-RUNBOOK.md`) explicitly calls for
+a maintenance/write-freeze window for the *final* dump rather than assuming it
+is free to run at arbitrary concurrency with live traffic.
+
+**Real PostgreSQL backend budget** (this is the scarce one):
+
+- PgBouncer: `DEFAULT_POOL_SIZE=40` + `RESERVE_POOL_SIZE=10` = **50 real
+  connections**, per `(user, database)` — here that is a single `(tapiz,
+  tapiz)` pool, since every lane authenticates as the same app user against
+  the same database. This is shared across all 25 client-side connections
+  above; transaction pool mode means the 25 never need their own dedicated
+  real connection simultaneously, only while an actual transaction is
+  in-flight.
+- This disposable test stack's PostgreSQL measured `max_connections=60`
+  (`SHOW max_connections;`, captured live during this session's tests). 50 of
+  60 leaves **10 connections of headroom** for: `scheduler`'s own
+  authenticated HTTP calls (which themselves flow through `general-api`'s pool,
+  not a separate direct connection — see below), a manual `psql`/`pg_dump`
+  session during backup, and PostgreSQL's own reserved superuser connections
+  (`superuser_reserved_connections`, Postgres default 3, already counted
+  inside that 60 by Postgres itself, not on top of it).
+- **`scheduler` does not open its own PostgreSQL connections.** It calls
+  authenticated HTTP routes (`CRON_SECRET`-protected) on `general-api` over
+  the private Docker network (`ops/vps/scheduler/scheduler.mjs`), so its DB
+  load is already accounted for inside `general-api`'s 5-connection
+  client-side budget above, not an additional consumer of the 50-connection
+  PgBouncer pool.
+- **The real VPS's actual `max_connections` has not been measured** — this
+  disposable test's `60` is whatever `edoburu/pgbouncer`'s paired Postgres
+  image (or this stack's own `postgres` service defaults) happened to ship,
+  not a deliberately-tuned production value. Before cutover, run `SHOW
+  max_connections;` against the actual target Postgres and re-derive this
+  section's headroom from the real number — do not assume 60 carries over.
+
+**Failure/backpressure behavior when the budget is exceeded** (all directly
+observed in this session's testing, not theoretical):
+
+- **Client-side (`pg.Pool`) exhaustion**: a request whose process has already
+  used all `DB_POOL_MAX` connections queues in `pg.Pool`'s own internal
+  waiter list. If a real connection is not freed within
+  `connectionTimeoutMillis` (8000 ms, `src/Infrastructure/db/index.ts`), the
+  waiting query rejects with `Connection terminated due to connection
+  timeout` — this is exactly the error this session's 300-login test
+  produced before the PgBouncer pool size was corrected, and it is a
+  clean, catchable application-level error (surfaces as the route's normal
+  500 error path), not a crash or hang.
+- **PgBouncer-side exhaustion**: if all `DEFAULT_POOL_SIZE + RESERVE_POOL_SIZE`
+  real connections are checked out, PgBouncer queues the client connection
+  request rather than rejecting it outright (this is the whole point of
+  transaction pool mode) — from the application's point of view this looks
+  identical to client-side exhaustion (the same 8 s `connectionTimeoutMillis`
+  eventually fires client-side if PgBouncer's queue does not drain in time).
+  `SHOW POOLS`'s `cl_waiting`/`sv_active` columns are the only way to tell the
+  two apart from the PgBouncer side — **not currently observable in this
+  stack**: the auto-generated `pgbouncer.ini` sets `admin_users = postgres`
+  but `userlist.txt` only has a credential for `tapiz`, so the admin console
+  itself refuses SASL auth for every user tried during this session
+  (`postgres`, `tapiz`) — a real, still-open gap, not yet fixed, low priority
+  since it does not block application traffic (which never touches the admin
+  console), but it must be fixed before relying on `SHOW POOLS`/`SHOW STATS`
+  as a real monitoring signal on the VPS.
+- **PostgreSQL-side exhaustion** (`max_connections` itself hit): did not occur
+  in any test this session — PgBouncer's pool ceiling (50, or 12 before the
+  fix) was always reached first, well under Postgres's 60. If PgBouncer's pool
+  were ever sized at or above `max_connections`, Postgres would reject new
+  backend connections with `FATAL: sorry, too many clients already`, which
+  PgBouncer would surface to the application as a connection error — this
+  path was never actually exercised and should not be assumed identical to
+  the two behaviors above without a dedicated test.
+- **What was actually the true bottleneck at 500 concurrent logins**, once
+  the connection-budget was no longer the limiting factor: `auth-api-1`/
+  `auth-api-2` process CPU (native bcrypt at cost factor 10, pinned at each
+  replica's full `cpus: "2.00"` container limit) — a compute ceiling, not a
+  connection-budget one. See `GENERAL-API-AUDIT.md`'s "Third pass" for the
+  full writeup; this connection-budget section stops at "the DB layer was not
+  the bottleneck once its own pool was sized correctly," it does not resolve
+  the CPU ceiling, which is a separate, still-open capacity question.
+
+**What must be monitored on the real VPS** (not yet wired to any alerting
+channel — see the existing "Backup, restore-test and observability" section
+below for that gap):
+
+- PostgreSQL `pg_stat_activity` connection count and state breakdown
+  (`active`/`idle`/`idle in transaction`), watched against the real
+  `max_connections`.
+- PgBouncer `SHOW POOLS` (`cl_active`, `cl_waiting`, `sv_active`, `sv_idle`) —
+  once the admin-console auth gap above is fixed, since `cl_waiting > 0`
+  sustained over time is the earliest real signal of the pool being
+  undersized, well before client-side timeouts start firing.
+- Per-lane container CPU (`docker stats` or the VPS's real equivalent) for
+  `auth-api-1`/`auth-api-2` specifically — this session's evidence is that
+  CPU saturation on the login lane, not the database, is what actually caused
+  request failures at high concurrency.
+- Client-side `Connection terminated due to connection timeout` error-rate in
+  application logs (`LoginCandidateRepository.findCandidatesByEmail` and
+  equivalents) as the concrete, already-logged signal of connection-budget
+  pressure specifically, distinguishable from a CPU-bound 504 at the Caddy
+  layer by which component logs the failure.
+
 ## Schedulers and GitHub Actions
 
 Keep `.github/workflows/ci.yml`: it is a code-quality gate, not a Vercel
@@ -257,8 +416,12 @@ would need — writing them down now is not authorization to run them.
   as PostgreSQL: documented requirement, not yet automated.
 - **Restore-test procedure**: every backup must be restored into a disposable
   environment and verified (schema/table/row counts, sequences, constraints)
-  before it is trusted — this is currently a manual runbook step for the real
-  cutover (see README.md's migration order), not an automated job.
+  before it is trusted. The full two-pass procedure (a disposable
+  staging/compatibility restore first, fully side-effect-blocked, then a
+  separate final maintenance-window dump/restore that actually becomes
+  production) is now written out in
+  [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md) — this is currently a
+  manual runbook for the real cutover, not an automated job.
 - **What already exists locally**: per-service `healthcheck` blocks for every
   Compose service, observed actually passing in a real running stack on
   2026-09-06 (see "Status" above), and `json-file` log rotation (`max-size:
@@ -284,9 +447,11 @@ would need — writing them down now is not authorization to run them.
   the entire rollback window; nothing in this repository automates
   decommissioning it.
 
-See [README.md](README.md) for the concrete migration order and
-[SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md) if a future deployment must
-return to serverless.
+See [README.md](README.md) for the short migration-order pointer,
+[BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md) for the full two-pass
+backup/restore/cutover procedure, and
+[SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md) for both the existing
+return-to-serverless plan and the post-cutover Vercel-cleanup plan.
 
 The remaining non-auth/non-scan workload classification and test order live in
 [GENERAL-API-AUDIT.md](GENERAL-API-AUDIT.md). Do not treat the scan isolation

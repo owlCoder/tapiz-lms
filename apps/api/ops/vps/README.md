@@ -77,34 +77,39 @@ production database or the Aiven dev database automatically.** Do not run any
 step below against either database without Danijel's explicit approval at
 cutover time.
 
+The short version: provision the host, validate the VPS stack against a
+disposable copy of real production data first (no write-freeze needed for
+this), then run the actual cutover as a second, final pass taken after a
+write-freeze. **The full step-by-step procedure — including why this is two
+separate dump passes, not one, and the explicit list of what must be
+hard-blocked (mail/billing/storage side-effects) during the first,
+non-authoritative pass — lives in
+[BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).** This section is
+kept only as a short pointer so it doesn't drift out of sync with that file;
+edit the runbook, not this list, when the procedure changes.
+
 1. Provision the dedicated host, firewall it to SSH and HTTP/HTTPS, and install
    Docker. Keep database/cache ports private.
-2. Populate `.env` from the current production settings. Preserve JWT and OAuth
-   secrets for the first cutover so existing sessions and SSO clients continue
-   to work.
-3. Build the API and start only PostgreSQL and Valkey. Verify their health.
-4. Announce a maintenance window. Stop writes to the old API, then flush both
-   `/api/attendance/flush` and `/api/knowledge/flush` with `CRON_SECRET`.
-5. Create a logical PostgreSQL dump containing the `public` and `billing`
-   schemas. The `cron` schema is provider-specific and is intentionally replaced
-   by the existing authenticated scheduled endpoints.
-6. Export and restore the AD Sistem production Valkey RDB. This is required even after flushing:
-   long-lived attendance assistant-lock keys encode first-scan ownership and
-   must not silently disappear during migration.
-7. Restore into the private PostgreSQL container and verify schema/table counts,
-   row counts for critical identity/attendance/quiz tables, constraints and
-   sequences before starting the API.
-8. Start the API, exercise health, login/refresh, WebAuthn, QR attendance,
-   quiz submit/flush, file access and every SSO callback through a temporary host.
-9. Lower DNS TTL, move `api.tapiz.site` to the new host, verify public TLS/CORS,
-   and monitor errors, pool waiters, memory, disk and flush heartbeats.
-10. Keep the AD Sistem production database intact and blocked from new writes
-    for the rollback window. Take an encrypted off-host backup of the new
-    PostgreSQL and Valkey data before decommissioning anything.
+2. Run `BACKUP-RESTORE-RUNBOOK.md`'s Pass 1 (staging/compatibility test): dump
+   production without a write-freeze, restore into an isolated, side-effect-
+   blocked VPS staging environment, and validate schema/data/burst-test
+   behavior at real production scale. Throw the staging copy away after.
+3. Run the runbook's Pass 2 (final maintenance-window dump): announce the
+   window, stop writes to the old API, flush `/api/attendance/flush` and
+   `/api/knowledge/flush`, then take the dump and Valkey export that actually
+   become the new production data.
+4. Restore Pass 2's dump into the real production VPS, verify schema/row
+   counts/sequences, populate `.env` with production secrets preserved
+   verbatim (JWT, OAuth, WebAuthn), and smoke-test every critical flow on a
+   temporary hostname before DNS moves.
+5. Lower DNS TTL, cut over `api.tapiz.site`, and monitor through the rollback
+   window exactly as the runbook describes — keep the AD Sistem production
+   database intact and write-blocked until the new VPS is observed stable
+   through at least one full scheduler cadence cycle.
 
 Do not perform the dump/restore while the old API can still accept writes. Do
-not treat a same-disk Docker volume or dump as a backup; copy and restore-test an
-encrypted artifact off-host.
+not treat a same-disk Docker volume or dump as a backup; copy and restore-test
+an encrypted artifact off-host.
 
 ## What remains external initially
 
