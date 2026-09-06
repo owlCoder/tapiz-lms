@@ -3,19 +3,3 @@ export interface DocumentLeaseDto {
   byAssistantId: number;
   expiresAt: string;
 }
-
-/**
- * Ably token request, forwarded to the Ably browser SDK unchanged.
- *
- * These are Ably's own signed fields; nothing in Tapiz reads them, so the shape mirrors Ably's
- * `TokenRequest` rather than being remodelled.
- */
-export interface RealtimeTokenDto {
-  keyName: string;
-  timestamp: number;
-  nonce: string;
-  mac: string;
-  clientId?: string;
-  capability?: string;
-  ttl?: number;
-}

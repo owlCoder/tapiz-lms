@@ -243,7 +243,6 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckGetById**](docs/DecksApi.md#deckgetbyid) | **GET** /decks/{id} |
 *DecksApi* | [**deckGetShares**](docs/DecksApi.md#deckgetshares) | **GET** /decks/{id}/shares |
 *DecksApi* | [**deckMove**](docs/DecksApi.md#deckmove) | **POST** /decks/{id}/move |
-*DecksApi* | [**deckRealtimeToken**](docs/DecksApi.md#deckrealtimetoken) | **POST** /decks/{id}/realtime-token |
 *DecksApi* | [**deckRefreshLease**](docs/DecksApi.md#deckrefreshlease) | **PATCH** /decks/{id}/lease |
 *DecksApi* | [**deckReleaseLease**](docs/DecksApi.md#deckreleaselease) | **DELETE** /decks/{id}/lease |
 *DecksApi* | [**deckSetLock**](docs/DecksApi.md#decksetlock) | **POST** /decks/{id}/lock |
@@ -269,7 +268,6 @@ Class | Method | HTTP request | Description
 *DocumentsApi* | [**documentGetById**](docs/DocumentsApi.md#documentgetbyid) | **GET** /documents/{id} |
 *DocumentsApi* | [**documentGetShares**](docs/DocumentsApi.md#documentgetshares) | **GET** /documents/{id}/shares |
 *DocumentsApi* | [**documentMove**](docs/DocumentsApi.md#documentmove) | **POST** /documents/{id}/move |
-*DocumentsApi* | [**documentRealtimeToken**](docs/DocumentsApi.md#documentrealtimetoken) | **POST** /documents/{id}/realtime-token |
 *DocumentsApi* | [**documentRefreshLease**](docs/DocumentsApi.md#documentrefreshlease) | **PATCH** /documents/{id}/lease |
 *DocumentsApi* | [**documentReleaseLease**](docs/DocumentsApi.md#documentreleaselease) | **DELETE** /documents/{id}/lease |
 *DocumentsApi* | [**documentShare**](docs/DocumentsApi.md#documentshare) | **POST** /documents/{id}/shares |
@@ -966,7 +964,6 @@ Class | Method | HTTP request | Description
  - [DocumentFolderMoveRequest](docs/DocumentFolderMoveRequest.md)
  - [DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
  - [DocumentMoveRequest](docs/DocumentMoveRequest.md)
- - [DocumentRealtimeToken200Response](docs/DocumentRealtimeToken200Response.md)
  - [DocumentTemplateCreateRequest](docs/DocumentTemplateCreateRequest.md)
  - [DocumentTemplateGet200Response](docs/DocumentTemplateGet200Response.md)
  - [DocumentTemplateGet200ResponseContent](docs/DocumentTemplateGet200ResponseContent.md)

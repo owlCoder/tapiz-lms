@@ -52,8 +52,6 @@ import type { DocumentFolderUpdateRequest } from '../model';
 // @ts-ignore
 import type { DocumentMoveRequest } from '../model';
 // @ts-ignore
-import type { DocumentRealtimeToken200Response } from '../model';
-// @ts-ignore
 import type { FormListShares200ResponseInner } from '../model';
 // @ts-ignore
 import type { FormShareRequest } from '../model';
@@ -659,43 +657,6 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckRealtimeToken: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('deckRealtimeToken', 'id', id)
-            const localVarPath = `/decks/{id}/realtime-token`
-                .replace('{id}', encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {DocumentAcquireLeaseRequest} documentAcquireLeaseRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1180,18 +1141,6 @@ export const DecksApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DocumentRealtimeToken200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deckRealtimeToken(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckRealtimeToken']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {DocumentAcquireLeaseRequest} documentAcquireLeaseRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1433,15 +1382,6 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentRealtimeToken200Response> {
-            return localVarFp.deckRealtimeToken(id, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {DocumentAcquireLeaseRequest} documentAcquireLeaseRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1641,14 +1581,6 @@ export interface DecksApiInterface {
      * @throws {RequiredError}
      */
     deckMove(id: number, documentMoveRequest: DocumentMoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response>;
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentRealtimeToken200Response>;
 
     /**
      * 
@@ -1873,16 +1805,6 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
      */
     public deckMove(id: number, documentMoveRequest: DocumentMoveRequest, options?: RawAxiosRequestConfig) {
         return DecksApiFp(this.configuration).deckMove(id, documentMoveRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deckRealtimeToken(id: number, options?: RawAxiosRequestConfig) {
-        return DecksApiFp(this.configuration).deckRealtimeToken(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

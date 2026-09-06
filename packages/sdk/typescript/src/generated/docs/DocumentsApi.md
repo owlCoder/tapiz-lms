@@ -19,7 +19,6 @@ All URIs are relative to */api*
 |[**documentGetById**](#documentgetbyid) | **GET** /documents/{id} | |
 |[**documentGetShares**](#documentgetshares) | **GET** /documents/{id}/shares | |
 |[**documentMove**](#documentmove) | **POST** /documents/{id}/move | |
-|[**documentRealtimeToken**](#documentrealtimetoken) | **POST** /documents/{id}/realtime-token | |
 |[**documentRefreshLease**](#documentrefreshlease) | **PATCH** /documents/{id}/lease | |
 |[**documentReleaseLease**](#documentreleaselease) | **DELETE** /documents/{id}/lease | |
 |[**documentShare**](#documentshare) | **POST** /documents/{id}/shares | |
@@ -878,60 +877,6 @@ const { status, data } = await apiInstance.documentMove(
 |-------------|-------------|------------------|
 |**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **documentRealtimeToken**
-> DocumentRealtimeToken200Response documentRealtimeToken()
-
-
-### Example
-
-```typescript
-import {
-    DocumentsApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DocumentsApi(configuration);
-
-let id: number; // (default to undefined)
-
-const { status, data } = await apiInstance.documentRealtimeToken(
-    id
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-**DocumentRealtimeToken200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |

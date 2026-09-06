@@ -5,7 +5,7 @@ import type {
   DeckShareListItem, DeckSharePermission,
 } from "../../contracts/decks/models/DeckDto";
 import type { DeckTreeDto } from "../../contracts/decks/models/DeckTreeDto";
-import type { DeckLeaseDto, RealtimeTokenDto } from "../../contracts/decks/models/DeckLeaseDto";
+import type { DeckLeaseDto } from "../../contracts/decks/models/DeckLeaseDto";
 import type {
   InlineImageDto, InlineImageLibraryItemDto, InlineImageUrlDto,
 } from "../../contracts/media/models/InlineImageDto";
@@ -107,15 +107,6 @@ export const deckService = {
 
   releaseLease: (id: number, sessionId: string) =>
     apiClient.delete(`/decks/${id}/lease`, { data: { sessionId } }),
-
-  /**
-   * Short-lived Ably token scoped to this deck's presence channel.
-   *
-   * Returned verbatim from Ably and handed straight to its SDK; the API key never reaches the
-   * browser. Callers re-request on expiry rather than caching.
-   */
-  realtimeToken: (id: number) =>
-    apiClient.post<RealtimeTokenDto>(`/decks/${id}/realtime-token`),
 
   // --- shares ---
   getShares: (id: number) =>

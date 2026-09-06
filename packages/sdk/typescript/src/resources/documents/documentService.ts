@@ -5,7 +5,7 @@ import type {
   DocumentShareListItem,
 } from "../../contracts/documents/models/DocumentDto";
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
-import type { DocumentLeaseDto, RealtimeTokenDto } from "../../contracts/documents/models/DocumentLeaseDto";
+import type { DocumentLeaseDto } from "../../contracts/documents/models/DocumentLeaseDto";
 import type {
   InlineImageDto, InlineImageLibraryItemDto, InlineImageUrlDto,
 } from "../../contracts/media/models/InlineImageDto";
@@ -133,15 +133,6 @@ export const documentService = {
 
   releaseLease: (id: number, sessionId: string) =>
     apiClient.delete(`/documents/${id}/lease`, { data: { sessionId } }),
-
-  /**
-   * Short-lived Ably token scoped to this document's presence channel.
-   *
-   * Returned verbatim from Ably and handed straight to its SDK; the API key never reaches the
-   * browser. Callers re-request on expiry rather than caching.
-   */
-  realtimeToken: (id: number) =>
-    apiClient.post<RealtimeTokenDto>(`/documents/${id}/realtime-token`),
 
   // --- shares ---
   getShares: (id: number) =>

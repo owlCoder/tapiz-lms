@@ -19,7 +19,6 @@ All URIs are relative to */api*
 |[**deckGetById**](#deckgetbyid) | **GET** /decks/{id} | |
 |[**deckGetShares**](#deckgetshares) | **GET** /decks/{id}/shares | |
 |[**deckMove**](#deckmove) | **POST** /decks/{id}/move | |
-|[**deckRealtimeToken**](#deckrealtimetoken) | **POST** /decks/{id}/realtime-token | |
 |[**deckRefreshLease**](#deckrefreshlease) | **PATCH** /decks/{id}/lease | |
 |[**deckReleaseLease**](#deckreleaselease) | **DELETE** /decks/{id}/lease | |
 |[**deckSetLock**](#decksetlock) | **POST** /decks/{id}/lock | |
@@ -883,60 +882,6 @@ const { status, data } = await apiInstance.deckMove(
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**423** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **deckRealtimeToken**
-> DocumentRealtimeToken200Response deckRealtimeToken()
-
-
-### Example
-
-```typescript
-import {
-    DecksApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DecksApi(configuration);
-
-let id: number; // (default to undefined)
-
-const { status, data } = await apiInstance.deckRealtimeToken(
-    id
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-**DocumentRealtimeToken200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
