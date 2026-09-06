@@ -6,6 +6,9 @@ const id = z.coerce.number().int().positive();
 export const MAX_FORMULA_LENGTH = 1000;
 const formula = z.string().max(MAX_FORMULA_LENGTH);
 
+/** Largest realistic single-subject enrollment, matching `MAX_IMPORT_ROWS` in `StudentImportService`. */
+export const MAX_BULK_GRADE_ROWS = 300;
+
 export const createSheetSchema = z.object({
   subjectId: z.number().int().positive(),
   name: z.string().min(1).max(100),
@@ -110,5 +113,5 @@ export const bulkGradeCommitSchema = z.object({
   rows: z.array(z.object({
     studentIdentifier: z.string().min(1),
     value: z.string(),
-  })).min(1, "Nema redova za upis"),
+  })).min(1, "Nema redova za upis").max(MAX_BULK_GRADE_ROWS),
 });

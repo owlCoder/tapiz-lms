@@ -1,12 +1,13 @@
 import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
 import { sql } from "drizzle-orm";
 import { db } from "./Infrastructure/db/index";
 import { buildContainer, startWorkers as startContainerWorkers } from "./Infrastructure/di/container";
 import type { QuizSubmitFlushService } from "./Infrastructure/cache/quizSubmitFlush";
-import { errorHandler } from "./presentation/middleware/errorHandler";
+import { errorHandler, sendError } from "./presentation/middleware/errorHandler";
 import { correlationId } from "./presentation/middleware/correlationId";
 import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
@@ -186,6 +187,23 @@ void initTelemetry();
 const app = new Hono().basePath("/api");
 app.use("*", correlationId);
 app.use("*", secureHeaders());
+
+/*
+ * No route legitimately needs more than 60 MB: the largest declared body is a 50 MB multipart
+ * file upload (`MAX_UPLOAD_BYTES` in `presentation/middleware/validate.ts`), and multipart framing
+ * overhead is a few KB, not megabytes. This exists because several `z.array(...)` request schemas
+ * (bulk grade commit, bulk id lists) have no `.max()` — a client can send an arbitrarily large JSON
+ * array and the domain-layer row count is the only thing that would ever reject it, after the full
+ * body has already been parsed into memory. Measured locally: a 98 MB / 2,000,000-row JSON body
+ * alone took one Node process from 57 MB to 617 MB RSS; five concurrent copies reached 1052 MB —
+ * within reach of `general-api`'s own 1536 MB container memory limit from a handful of requests.
+ * This is a blunt, cheap floor for that whole class of endpoint, not a substitute for adding
+ * `.max()` where a request legitimately has a small natural bound.
+ */
+app.use("*", bodyLimit({
+  maxSize: 60 * 1024 * 1024,
+  onError: (c) => sendError(c, structuredError(MessageCode.REQUEST_TOO_LARGE), 413),
+}));
 
 const effectiveOrigins = resolveAllowedOrigins();
 app.use("*", cors({

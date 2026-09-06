@@ -57,8 +57,11 @@ export const manualAttendanceBodySchema = z.object({
   sessionId: id,
 });
 
+/** Largest realistic single-subject enrollment, matching `MAX_IMPORT_ROWS` in `StudentImportService`. */
+const MAX_BULK_STUDENT_IDS = 300;
+
 export const manualBulkAttendanceBodySchema = z.object({
   subjectId: id,
   sessionId: id,
-  studentIds: z.array(id).min(1),
+  studentIds: z.array(id).min(1).max(MAX_BULK_STUDENT_IDS),
 });

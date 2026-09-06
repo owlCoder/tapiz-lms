@@ -87,15 +87,18 @@ export const updateSubjectSchema = z.object({
 });
 
 export const reorderSchema = z.object({
-  orderedIds: z.array(z.number().int()).min(1),
+  orderedIds: z.array(z.number().int()).min(1).max(500),
 });
 
 export const enrollStudentSchema = z.object({
   studentId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
 });
 
+/** Largest realistic single-subject enrollment, matching `MAX_IMPORT_ROWS` in `StudentImportService`. */
+const MAX_BULK_ENROLL_STUDENT_IDS = 300;
+
 export const enrollStudentsBulkSchema = z.object({
-  studentIds: z.array(z.union([z.number().int().positive(), z.string().regex(/^\d+$/)])).min(1),
+  studentIds: z.array(z.union([z.number().int().positive(), z.string().regex(/^\d+$/)])).min(1).max(MAX_BULK_ENROLL_STUDENT_IDS),
 });
 
 export const addAssistantSchema = z.object({

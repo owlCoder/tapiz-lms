@@ -65,14 +65,17 @@ export const updateTagBodySchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });
 
+/** Tags on a single question stay in the tens at most; this is a generous ceiling, not a real limit. */
+const MAX_TAGS_PER_QUESTION = 50;
+
 export const setQuestionTagsBodySchema = z.object({
-  tagIds: z.array(id),
+  tagIds: z.array(id).max(MAX_TAGS_PER_QUESTION),
 });
 
 export const bulkSetQuestionTagsBodySchema = z.object({
   assignments: z.array(z.object({
     questionId: id,
-    tagIds: z.array(id),
+    tagIds: z.array(id).max(MAX_TAGS_PER_QUESTION),
   })).min(1).max(500),
 });
 

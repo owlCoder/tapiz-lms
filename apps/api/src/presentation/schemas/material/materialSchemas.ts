@@ -43,7 +43,7 @@ export const scheduleMaterialBodySchema = z.object({
 });
 
 export const reorderMaterialsBodySchema = z.object({
-  orderedIds: z.array(id).min(1),
+  orderedIds: z.array(id).min(1).max(1000),
 });
 
 export const createMaterialPublicTokenBodySchema = z.object({

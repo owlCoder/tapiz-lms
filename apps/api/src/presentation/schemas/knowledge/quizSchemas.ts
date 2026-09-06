@@ -3,12 +3,17 @@ import { z } from "zod";
 const id = z.coerce.number().int().positive();
 const nonEmptyString = z.string().trim().min(1);
 
+/** A large accumulated question bank stays in the low thousands; this is a generous ceiling. */
+const MAX_QUIZ_QUESTION_IDS = 2000;
+/** Tags drawn from stay in the tens/low hundreds; this is a generous ceiling, not a real limit. */
+const MAX_QUIZ_DRAW_TAG_IDS = 200;
+
 export const quizIdParamSchema   = z.object({ quizId: id });
 export const attemptIdParamSchema = z.object({ attemptId: id });
 
 export const createQuizBodySchema = z.object({
   title:            nonEmptyString.max(300),
-  questionIds:      z.array(id).min(1).optional(),
+  questionIds:      z.array(id).min(1).max(MAX_QUIZ_QUESTION_IDS).optional(),
   opensAt:          nonEmptyString,
   closesAt:         nonEmptyString,
   durationMinutes:  z.number().int().positive().optional(),
@@ -22,14 +27,14 @@ export const createQuizBodySchema = z.object({
   drawCount:        z.number().int().positive().nullable().optional(),
   drawMode:         z.enum(["fixed", "bank"]).optional(),
   drawBankId:       id.nullable().optional(),
-  drawTagIds:       z.array(id).nullable().optional(),
+  drawTagIds:       z.array(id).max(MAX_QUIZ_DRAW_TAG_IDS).nullable().optional(),
   isPractice:       z.boolean().optional(),
   lockdownMode:     z.boolean().optional(),
 });
 
 export const updateQuizBodySchema = z.object({
   title:            nonEmptyString.max(300).optional(),
-  questionIds:      z.array(id).min(1).optional(),
+  questionIds:      z.array(id).min(1).max(MAX_QUIZ_QUESTION_IDS).optional(),
   opensAt:          z.string().nullable().optional(),
   closesAt:         z.string().nullable().optional(),
   durationMinutes:  z.number().int().positive().nullable().optional(),
@@ -43,7 +48,7 @@ export const updateQuizBodySchema = z.object({
   drawCount:        z.number().int().positive().nullable().optional(),
   drawMode:         z.enum(["fixed", "bank"]).optional(),
   drawBankId:       id.nullable().optional(),
-  drawTagIds:       z.array(id).nullable().optional(),
+  drawTagIds:       z.array(id).max(MAX_QUIZ_DRAW_TAG_IDS).nullable().optional(),
   isPractice:       z.boolean().optional(),
   lockdownMode:     z.boolean().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });

@@ -168,6 +168,7 @@ export const MessageCode = {
   FORM_CONDITION_INVALID: "FORM_CONDITION_INVALID",
 
   // — Files / uploads ——————————————————————————————————————————————————
+  REQUEST_TOO_LARGE: "REQUEST_TOO_LARGE",
   FILE_TOO_LARGE: "FILE_TOO_LARGE",
   FILE_WRONG_SUBMISSION: "FILE_WRONG_SUBMISSION",
   FILE_WRONG_MATERIAL: "FILE_WRONG_MATERIAL",
@@ -534,6 +535,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   FORM_REQUIRED_QUESTION_MISSING: 400,
   FORM_CONDITION_INVALID: 400,
   // Files / uploads
+  REQUEST_TOO_LARGE: 413,
   FILE_TOO_LARGE: 400,
   FILE_WRONG_SUBMISSION: 400,
   FILE_WRONG_MATERIAL: 400,
@@ -858,6 +860,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   FORM_REQUIRED_QUESTION_MISSING: "A required, currently-visible question is missing an answer",
   FORM_CONDITION_INVALID: "A question's condition references a non-existent, self, or later question (creating a form does not allow conditions between not-yet-created questions)",
   // Files / uploads
+  REQUEST_TOO_LARGE: "Request body exceeds the maximum allowed size",
   FILE_TOO_LARGE: "File exceeds maximum allowed size",
   FILE_WRONG_SUBMISSION: "File does not belong to your submission",
   FILE_WRONG_MATERIAL: "File does not belong to this material",
