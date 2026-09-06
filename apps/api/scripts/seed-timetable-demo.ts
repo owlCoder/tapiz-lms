@@ -7,10 +7,18 @@ import { studentGroups, teacherAvailability } from "../src/Infrastructure/db/sch
 import { studyPrograms } from "../src/Infrastructure/db/schema/institution.schema";
 import { eq } from "drizzle-orm";
 import { createLogger } from "../src/Infrastructure/logging/logger";
+import { checkSeedTarget } from "../src/shared/seedTarget";
 
 const logger = createLogger();
 
 async function main() {
+  const target = checkSeedTarget({
+    databaseUrl: process.env.DATABASE_URL,
+    dbHost: process.env.DB_HOST,
+    nodeEnv: process.env.NODE_ENV,
+  });
+  if (!target.allowed) throw new Error(target.reason);
+
   const [program] = await db.select().from(studyPrograms).where(eq(studyPrograms.id, 1));
   if (!program) throw new Error("study_program id=1 not found — seed expects existing FTN PSI program");
   const facultyId = program.facultyId;
