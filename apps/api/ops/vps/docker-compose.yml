@@ -9,7 +9,7 @@ x-logging: &logging
 x-api-base: &api-base
   image: ${TAPIZ_API_IMAGE:-tapiz-lms-api:local}
   build:
-    context: ../../..
+    context: ../../../..
     dockerfile: apps/api/ops/vps/Dockerfile
   init: true
   read_only: true
@@ -93,7 +93,10 @@ services:
   # for the pool-size math and transaction-mode limitations (no session state, no temp tables,
   # no session-level SET between statements).
   pgbouncer:
-    image: edoburu/pgbouncer:1.24.1
+    # edoburu/pgbouncer only publishes a floating `latest` tag on Docker Hub (no matching
+    # numbered tag for the pgbouncer version it actually ships, confirmed 2026-09-06); pinned
+    # by digest instead so this doesn't silently drift. Currently resolves to PgBouncer 1.25.2.
+    image: edoburu/pgbouncer@sha256:4c1ca296ef525f108f5d3552cc337c0c09587cf8dae7f0067fd93349e47dc1cd
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:
       DB_HOST: postgres
@@ -226,7 +229,7 @@ services:
   # forget what already ran today.
   scheduler:
     build:
-      context: ../../..
+      context: ../../../..
       dockerfile: apps/api/ops/vps/scheduler/Dockerfile
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:

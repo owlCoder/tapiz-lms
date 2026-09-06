@@ -54,8 +54,11 @@ another Caddy instance. For a smoke test on the Aura host, omit this stack's
 For the full burst-mode load test (2 API replicas + PgBouncer + worker +
 scheduler against fresh, disposable local Postgres/Valkey volumes — never Aiven,
 never the named production volumes), see [`loadtest/README.md`](loadtest/README.md).
-That harness does not require a Caddy host-port bind at all and is safe to run
-alongside another local Caddy/Aura Beats instance.
+That harness never binds 80/443 (its Caddy listener uses a separate plain-HTTP
+`:8090` port instead) and is safe to run alongside another local Caddy/Aura
+Beats instance. It has already been run once (2026-09-06) — see that file's
+Status section for the result: the target burst scenario does not pass as
+architected today.
 
 ## Production migration order
 

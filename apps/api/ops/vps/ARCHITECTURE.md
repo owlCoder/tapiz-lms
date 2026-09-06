@@ -7,30 +7,34 @@ inspection.
 
 ## Status
 
-This document mixes what is implemented, what is implemented but not yet
-verified by an actual run, and what remains a plan blocked on a real VPS.
-Read every section with that distinction in mind:
+This document mixes what is implemented and verified by an actual local run,
+and what remains a plan blocked on a real VPS. Read every section with that
+distinction in mind:
 
-- **Implemented and written to disk**: the burst-mode Compose topology below
-  (`api1`/`api2`/`worker`/`pgbouncer`/`scheduler`/`caddy`), the scheduler
-  (`scheduler/scheduler.mjs`, cadence table in `scheduler/jobs.json`), and the
-  load-test harness under `loadtest/` (Compose overlay, k6 script, seed-count
-  override). `docker compose config` was used to confirm the merged Compose
-  file is structurally valid.
-- **Not yet verified by an actual run**: the environment this was authored in
-  could not pull `node:24.19.0-alpine3.23` or `edoburu/pgbouncer` from Docker
-  Hub (registry/proxy restriction, not a slow connection — even a trivial
-  `hello-world` pull hung indefinitely). This means the scheduler and
-  PgBouncer images were never actually built/started here, `docker compose up`
-  for the full burst stack was never run, and the k6 load test in
-  `loadtest/README.md` produced no numbers. Every file was written and
-  reviewed carefully, but "written correctly" and "verified by running it" are
-  different claims — treat the burst-mode topology as implemented-but-untested
-  until someone runs `loadtest/README.md` end-to-end with working registry
-  access and records the actual output.
+- **Implemented and verified by an actual local run (2026-09-06)**: the
+  burst-mode Compose topology below (`api1`/`api2`/`worker`/`pgbouncer`/
+  `scheduler`/`caddy`) was actually built and brought up healthy against
+  disposable local volumes, the scheduler container ran and stayed healthy,
+  and the k6 load test in `loadtest/README.md` was actually executed twice
+  (once bypassing Caddy, once through it) with real recorded numbers.
+  **The result: the 500-login + 50-QR-scan target scenario does not pass as
+  architected today** — see `loadtest/README.md`'s Status section for the
+  full numbers and root cause (a login burst starves both replicas' health
+  endpoints at once, causing Caddy to evict them and return `503` to
+  unrelated traffic for several seconds — a brief total outage, not just
+  degraded latency). Getting this far also surfaced and fixed two real,
+  previously-latent bugs in `docker-compose.yml` (a build-context path one
+  directory short of the repo root, and a PgBouncer image tag that never
+  existed on Docker Hub) — neither was caught by `docker compose config`
+  alone, which validates YAML structure but not that paths/tags actually
+  resolve.
 - **Plan only, blocked on a real VPS/DNS/production approval**: the actual
   production cutover, off-host encrypted backups, real GitHub Actions cadence
-  retirement, and anything in "Cutover safety rules" below.
+  retirement, real multi-host network behavior, and anything in "Cutover
+  safety rules" below. A mitigation for the burst-scenario finding above
+  (more replicas, different health-check tuning, or a non-bcryptjs hashing
+  implementation) is also not yet decided or implemented — see
+  `loadtest/README.md`'s Status section for the candidate options.
 
 ## Runtime boundary
 
@@ -80,11 +84,15 @@ not make password verification faster and it is not a replacement for Node's
 `pg.Pool`. `bcryptjs` (this codebase's password hashing library) is a CPU-bound
 pure-JS bcrypt implementation — its async API can cooperatively yield the event
 loop, but a large login burst can still saturate a single Node process's CPU.
-Multiple API processes are what spread that CPU cost across cores; PgBouncer
-does not help with it. This is stated from reading the code
-(`bcryptjs`'s compare implementation), **not from a measured run** — see the
-"Status" section above and `loadtest/README.md` for why no burst-mode load
-test has actually been executed yet, and run it before treating this as proven.
+Multiple API processes spread that CPU cost across cores (measured: median
+login latency roughly halved, ~30.0s to ~16.6s, going from 1 to 2 replicas
+actually receiving traffic), but do not eliminate the problem: a login burst
+still saturates each replica badly enough to starve its own health-check
+endpoint, which caused Caddy to evict both replicas simultaneously and return
+`503` to unrelated concurrent traffic (40 of 50 QR scans in the same burst)
+for several seconds. PgBouncer plays no role in this bottleneck either way —
+it only bounds the real Postgres connection count. See `loadtest/README.md`'s
+Status section for the full run, exact numbers, and candidate mitigations.
 
 **Per-process pool sizing** (`API_REPLICA_DB_POOL_MAX`, `WORKER_DB_POOL_MAX` in
 `env.example`, default 5 each): 2 replicas + 1 worker × 5 = 15 client-side
@@ -167,11 +175,10 @@ without substituting one of these two documented equivalents.
   before it is trusted — this is currently a manual runbook step for the real
   cutover (see README.md's migration order), not an automated job.
 - **What already exists locally**: per-service `healthcheck` blocks for every
-  Compose service (written and structurally validated via `docker compose
-  config`, but not yet observed passing in a real running stack — see
-  "Status" above), and `json-file` log rotation (`max-size: 10m`, `max-file:
-  3`) via the shared `x-logging` anchor (already implemented, unchanged by
-  this work).
+  Compose service, observed actually passing in a real running stack on
+  2026-09-06 (see "Status" above), and `json-file` log rotation (`max-size:
+  10m`, `max-file: 3`) via the shared `x-logging` anchor (already implemented,
+  unchanged by this work).
 - **What is still a gap even for the local stack**: no alerting exists for
   backup failure, scheduler job failure beyond its own structured log line, or
   host-level disk/memory pressure. Wiring these to a real alerting channel

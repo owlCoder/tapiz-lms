@@ -2,8 +2,9 @@
 #   - fresh, uniquely-named volumes (never the production postgres_data/valkey_data)
 #   - a host-mapped Postgres port so the seed script can run from the host with NODE_ENV
 #     unset (checkSeedTarget requires a "local"/"dev" hostname — localhost qualifies)
-#   - host-mapped API replica ports so k6 can hit them directly, with NO Caddy host-port
-#     bind at all (safe to run alongside another local Caddy/Aura Beats instance)
+#   - host-mapped API replica ports so k6 can hit one replica directly if needed
+#   - a plain-HTTP-only Caddy listener on :8090 (never 80/443, safe to run alongside another
+#     local Caddy/Aura Beats instance) so k6 can also exercise the real load-balanced path
 #
 # Usage (from apps/api/ops/vps/loadtest/):
 #   cp ../env.example .env
@@ -42,10 +43,18 @@ services:
     ports:
       - "${LOADTEST_WORKER_PORT:-58083}:3001"
 
-  # No public Caddy host-port bind for the load test — k6 hits api1/api2 directly, and the
-  # scheduler's internal :8080 listener is still reachable over the private network only.
+  # Caddy's HTTP block only listens on 80/443 in the base compose file, both of which this
+  # overlay must not claim (a real production Caddy may already hold them on a shared host —
+  # see README.md's shared-host note). Caddyfile has no separate load-test-only port, so this
+  # overlay adds one here: a plaintext, plain-HTTP-only listener on :8090 (path-identical to the
+  # production block, same round_robin api1/api2 upstream) purely so the load test can exercise
+  # the actual load-balanced path instead of hitting one replica's mapped port directly. Override
+  # LOADTEST_CADDY_PORT if 8090 collides with something else already running locally.
   caddy:
-    ports: !reset []
+    ports: !override
+      - "${LOADTEST_CADDY_PORT:-8090}:8090"
+    volumes:
+      - ./loadtest/Caddyfile.loadtest:/etc/caddy/Caddyfile:ro
 
 volumes:
   loadtest_postgres_data:
