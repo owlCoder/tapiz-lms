@@ -170,7 +170,10 @@ services:
       valkey:
         condition: service_healthy
     expose: ["3001"]
-    networks: [private]
+    networks:
+      private:
+      tapiz_edge:
+        aliases: [tapiz-auth-api-1]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -199,7 +202,10 @@ services:
       valkey:
         condition: service_healthy
     expose: ["3001"]
-    networks: [private]
+    networks:
+      private:
+      tapiz_edge:
+        aliases: [tapiz-auth-api-2]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -234,7 +240,10 @@ services:
       valkey:
         condition: service_healthy
     expose: ["3001"]
-    networks: [private]
+    networks:
+      private:
+      tapiz_edge:
+        aliases: [tapiz-scan-api]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -268,7 +277,10 @@ services:
       valkey:
         condition: service_healthy
     expose: ["3001"]
-    networks: [private]
+    networks:
+      private:
+      tapiz_edge:
+        aliases: [tapiz-general-api]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -325,10 +337,8 @@ services:
       dockerfile: apps/api/ops/vps/scheduler/Dockerfile
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:
-      API_BASE_URL: http://caddy:8080
-    depends_on:
-      caddy:
-        condition: service_healthy
+      # Scheduler is product-private and must not depend on the public ingress.
+      API_BASE_URL: http://general-api:3001
     volumes:
       - scheduler_state:/var/lib/tapiz-scheduler
     networks: [private]
@@ -353,6 +363,7 @@ services:
   # scheduler's private cron calls, routed to general-api.
   caddy:
     image: caddy:2.10-alpine
+    profiles: ["standalone-ingress"]
     env_file: ${TAPIZ_ENV_FILE:-.env}
     ports:
       - "80:80"
@@ -398,3 +409,6 @@ volumes:
 networks:
   private:
     driver: bridge
+  tapiz_edge:
+    name: ${TAPIZ_EDGE_NETWORK:-tapiz-edge}
+    external: true

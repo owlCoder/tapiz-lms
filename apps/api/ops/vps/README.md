@@ -16,9 +16,11 @@ systems.
 
 **Shared host, single ingress (binding constraint):** on any host that also runs
 Aura Beats, no second Caddy instance may bind ports 80/443 — there is one shared
-ingress for the whole host, not one per product. If Aura Beats already owns
-80/443, attach Tapiz's routes to that existing Caddy instance's config instead of
-starting this stack's own `caddy` service.
+ingress for the whole host, not one per product. The shared configuration lives
+in the separate `vps-gateway` project. Tapiz's four HTTP lanes join its dedicated
+external `tapiz-edge` network under product-prefixed aliases; PostgreSQL, Valkey,
+PgBouncer, worker and scheduler remain private. The product `caddy` service is
+an optional `standalone-ingress` profile for isolated rollback/local use only.
 
 `docker-compose.yml` implements two capacity modes:
 
@@ -53,9 +55,10 @@ docker compose --env-file apps/api/ops/vps/.env \
   -f apps/api/ops/vps/docker-compose.yml build auth-api-1 auth-api-2 scan-api general-api worker scheduler
 ```
 
-Do not start this production-shaped stack against a port already owned by
-another Caddy instance. For a smoke test on the Aura host, omit this stack's
-`caddy` service and attach the route deliberately to the existing ingress.
+For standalone ingress only, add `--profile standalone-ingress`; never use that
+profile on a host where the platform gateway owns 80/443. Before a real gateway
+activation, create `tapiz-edge` and follow the integration contract in the
+gateway repository; do not attach private data services to it.
 
 For the full burst-mode load test (traffic-isolated auth-api-1/auth-api-2/
 scan-api/general-api lanes + PgBouncer + worker + scheduler against fresh,
