@@ -26,7 +26,6 @@ import {
   documentTemplateListItemSchema,
   documentTemplateListSchema,
   okResultSchema,
-  realtimeTokenSchema,
 } from "./documentsResponses";
 
 export const documentTreeContract = defineContract({
@@ -177,26 +176,6 @@ export const documentReleaseLeaseContract = defineContract({
   responses: withErrors({
     200: { json: okResultSchema },
   }, [400, 401, 403, 404, 500]),
-});
-
-/**
- * Issues an Ably token scoped to this document's presence channel.
- *
- * Read access is enough: everyone who may open the document may see who else is in it, including
- * view-only collaborators. Editing is still gated by the lease.
- */
-export const documentRealtimeTokenContract = defineContract({
-  operationId: "documentRealtimeToken",
-  tags: ["documents"],
-  method: "post",
-  path: "/:id/realtime-token",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
-  clientTargets: ["typescript"],
-  request: { params: documentIdParamSchema },
-  responses: withErrors({
-    200: { json: realtimeTokenSchema },
-  }, [401, 403, 404, 500]),
 });
 
 // --- shares ---
@@ -389,7 +368,6 @@ export const documentsContractManifest = defineContractRouter({
     documentAcquireLeaseContract,
     documentRefreshLeaseContract,
     documentReleaseLeaseContract,
-    documentRealtimeTokenContract,
     documentGetSharesContract,
     documentShareContract,
     documentUnshareContract,

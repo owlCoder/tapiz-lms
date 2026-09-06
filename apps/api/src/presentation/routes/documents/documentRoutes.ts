@@ -2,7 +2,6 @@ import { Hono } from "hono";
 import type { IDocumentService } from "../../../Domain/services/documents/IDocumentService";
 import type { IDocumentTemplateService } from "../../../Domain/services/documents/IDocumentTemplateService";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
-import type { RealtimeTokenService } from "../../../Application/services/realtime/RealtimeTokenService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -24,7 +23,6 @@ import {
   documentGetByIdContract,
   documentGetSharesContract,
   documentMoveContract,
-  documentRealtimeTokenContract,
   documentRefreshLeaseContract,
   documentReleaseLeaseContract,
   documentShareContract,
@@ -42,7 +40,6 @@ import {
 export function createDocumentRouter(
   documentService: IDocumentService,
   imageService: InlineImageService,
-  realtimeTokenService: RealtimeTokenService,
   transferService: TapizTransferService,
   templateService: IDocumentTemplateService,
 ): Hono {
@@ -228,23 +225,6 @@ export function createDocumentRouter(
       const result = await documentService.releaseLease(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, documentReleaseLeaseContract, 200, { ok: true });
-    },
-
-    /*
-     * Presence token. The document is loaded first so the token is only ever issued for a document
-     * the caller may actually open - the Ably capability is scoped to that one channel, so this
-     * check is what keeps an assistant out of other documents' presence.
-     */
-    documentRealtimeToken: async (c, { params }) => {
-      const found = await documentService.getById(params.id, c.get("user").sub);
-      if (!found.ok) return sendError(c, found.error, found.statusCode);
-
-      const token = await realtimeTokenService.issueToken(
-        `doc:${params.id}`,
-        c.get("user").sub,
-      );
-      if (!token.ok) return sendError(c, token.error, token.statusCode);
-      return respond(c, documentRealtimeTokenContract, 200, token.value);
     },
 
     // --- shares ---

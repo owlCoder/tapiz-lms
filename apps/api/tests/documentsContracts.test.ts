@@ -6,7 +6,6 @@ import type { IDocumentService } from "../src/Domain/services/documents/IDocumen
 import type { IDocumentFolderService } from "../src/Domain/services/documents/IDocumentFolderService";
 import type { IDocumentTemplateService } from "../src/Domain/services/documents/IDocumentTemplateService";
 import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
-import type { RealtimeTokenService } from "../src/Application/services/realtime/RealtimeTokenService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -24,23 +23,9 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
   };
 }
 
-/**
- * Stands in for the Ably-backed token service so tests never need a key or network. Overridable per
- * test, to cover the unconfigured-realtime path as well.
- */
-function fakeRealtimeTokenService(
-  issue: RealtimeTokenService["issueToken"] = async () => ({
-    ok: true,
-    value: { keyName: "test.key", timestamp: 1, nonce: "n", mac: "m" },
-  }),
-): RealtimeTokenService {
-  return { issueToken: issue } as RealtimeTokenService;
-}
-
 async function buildDocumentApp(
   documentService: Partial<IDocumentService>,
   planFeatures: string[] = ["documents"],
-  realtimeTokenService: RealtimeTokenService = fakeRealtimeTokenService(),
   templateService: Partial<IDocumentTemplateService> = {},
   transferService: unknown = undefined,
 ) {
@@ -57,7 +42,6 @@ async function buildDocumentApp(
     createDocumentRouter(
       documentService as IDocumentService,
       undefined as never,
-      realtimeTokenService,
       transferService as never,
       templateService as IDocumentTemplateService,
     ),
@@ -317,55 +301,6 @@ test("documentReleaseLease: returns the legacy { ok: true } body", async () => {
   assert.deepEqual(await res.json(), { ok: true });
 });
 
-// --- realtime presence token ---
-
-test("documentRealtimeToken: an assistant with document access gets a token as 200", async () => {
-  const app = await buildDocumentApp({ getById: async () => ({ ok: true, value: sampleDocument }) });
-  const res = await app.request("/documents/1/realtime-token", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 200);
-  const body = await res.json() as { keyName: string };
-  assert.equal(body.keyName, "test.key");
-});
-
-test("documentRealtimeToken: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({ getById: async () => ({ ok: true, value: sampleDocument }) });
-  const res = await app.request("/documents/1/realtime-token", { method: "POST" });
-  assert.equal(res.status, 401);
-});
-
-/*
- * The token must never be issued for a document the caller cannot open: the Ably capability is
- * scoped to that one channel, so this check is the only thing keeping presence private.
- */
-test("documentRealtimeToken: no access to the document means no token", async () => {
-  const app = await buildDocumentApp({
-    getById: async () => ({ ok: false, error: "Nemate pristup ovom dokumentu", statusCode: 403 }),
-  });
-  const res = await app.request("/documents/1/realtime-token", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("documentRealtimeToken: an unconfigured realtime service surfaces as 500, not a crash", async () => {
-  const app = await buildDocumentApp(
-    { getById: async () => ({ ok: true, value: sampleDocument }) },
-    ["documents"],
-    fakeRealtimeTokenService(async () => ({
-      ok: false, error: "Realtime nije konfigurisan", statusCode: 500,
-    })),
-  );
-  const res = await app.request("/documents/1/realtime-token", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 500);
-});
-
 // --- shares ---
 
 test("documentGetShares: returns the schema-valid share list as 200", async () => {
@@ -502,7 +437,7 @@ const sampleTemplate = {
 
 test("documentTemplateList: returns the caller's faculty templates as 200", async () => {
   let seenFacultyId: number | null = null;
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     list: async (facultyId) => {
       seenFacultyId = facultyId;
       return { ok: true, value: [sampleTemplate] };
@@ -521,7 +456,7 @@ test("documentTemplateList: returns the caller's faculty templates as 200", asyn
 
 test("documentTemplateList: an assistant with no faculty is rejected with 400", async () => {
   let called = false;
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     list: async () => { called = true; return { ok: true, value: [] }; },
   });
 
@@ -534,7 +469,7 @@ test("documentTemplateList: an assistant with no faculty is rejected with 400", 
 });
 
 test("documentTemplateList: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     list: async () => ({ ok: true, value: [] }),
   });
   const res = await app.request("/documents/templates");
@@ -542,7 +477,7 @@ test("documentTemplateList: without a bearer token is rejected with 401", async 
 });
 
 test("documentTemplateList: a student role is rejected with 403", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     list: async () => ({ ok: true, value: [] }),
   });
   const res = await app.request("/documents/templates", {
@@ -559,7 +494,7 @@ test("documentTemplateGet: returns the template body as 200", async () => {
     footerConfig: {},
     pageConfig: {},
   };
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     getById: async () => ({ ok: true, value: detail }),
   });
 
@@ -572,7 +507,7 @@ test("documentTemplateGet: returns the template body as 200", async () => {
 });
 
 test("documentTemplateGet: a template from another faculty surfaces as 404", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     // The repository scopes by faculty in the query, so a foreign template is simply absent.
     getById: async () => ({ ok: false, error: "Šablon nije pronađen", statusCode: 404 }),
   });
@@ -586,7 +521,7 @@ test("documentTemplateGet: a template from another faculty surfaces as 404", asy
 
 test("documentTemplateCreate: a schema-valid body is created as 201", async () => {
   let seen: { assistantId: number; facultyId: number } | null = null;
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     createFromDocument: async (_dto, assistantId, facultyId) => {
       seen = { assistantId, facultyId };
       return { ok: true, value: sampleTemplate };
@@ -608,7 +543,7 @@ test("documentTemplateCreate: a schema-valid body is created as 201", async () =
 
 test("documentTemplateCreate: an invalid body (empty name) is rejected with 400 before the service", async () => {
   let called = false;
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     createFromDocument: async () => { called = true; return { ok: true, value: sampleTemplate }; },
   });
 
@@ -626,7 +561,7 @@ test("documentTemplateCreate: an invalid body (empty name) is rejected with 400 
 });
 
 test("documentTemplateCreate: a duplicate name surfaces as 409", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     createFromDocument: async () => ({
       ok: false, error: "Šablon sa tim nazivom već postoji", statusCode: 409,
     }),
@@ -645,7 +580,7 @@ test("documentTemplateCreate: a duplicate name surfaces as 409", async () => {
 });
 
 test("documentTemplateCreate: a document the caller cannot read surfaces as 403", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     // The service gates on read access to the source document, so a private colleague's document
     // cannot be turned into a faculty-wide template.
     createFromDocument: async () => ({
@@ -667,7 +602,7 @@ test("documentTemplateCreate: a document the caller cannot read surfaces as 403"
 
 test("documentTemplateUpdate: a schema-valid rename returns the updated template as 200", async () => {
   const renamed = { ...sampleTemplate, name: "Novi naziv" };
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     update: async () => ({ ok: true, value: renamed }),
   });
 
@@ -685,7 +620,7 @@ test("documentTemplateUpdate: a schema-valid rename returns the updated template
 });
 
 test("documentTemplateUpdate: an empty body is rejected with 400", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     update: async () => ({ ok: true, value: sampleTemplate }),
   });
 
@@ -702,7 +637,7 @@ test("documentTemplateUpdate: an empty body is rejected with 400", async () => {
 });
 
 test("documentTemplateDelete: a scoped delete returns the preserved `{ ok: true }` body", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     remove: async () => ({ ok: true, value: undefined }),
   });
 
@@ -716,7 +651,7 @@ test("documentTemplateDelete: a scoped delete returns the preserved `{ ok: true 
 });
 
 test("documentTemplateDelete: an unknown template surfaces as 404", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {
+  const app = await buildDocumentApp({}, ["documents"], {
     remove: async () => ({ ok: false, error: "Šablon nije pronađen", statusCode: 404 }),
   });
 
@@ -738,7 +673,6 @@ test("documentTemplate routes: /templates is matched before /:id", async () => {
   const app = await buildDocumentApp(
     { getById: async () => ({ ok: true, value: sampleDocument }) },
     ["documents"],
-    fakeRealtimeTokenService(),
     { list: async () => { templateServiceCalled = true; return { ok: true, value: [] }; } },
   );
 
@@ -772,7 +706,6 @@ test("documentExportArchiveBulk: returns a ZIP containing one archive per reques
       },
     },
     ["documents"],
-    fakeRealtimeTokenService(),
     {},
     await realTransferService(),
   );
@@ -800,7 +733,6 @@ test("documentExportArchiveBulk: duplicate titles are suffixed, not overwritten"
     // Same title for every id: without de-duplication these would collapse to one ZIP entry.
     { loadForExport: async () => ({ ok: true, value: exportable }) },
     ["documents"],
-    fakeRealtimeTokenService(),
     {},
     await realTransferService(),
   );
@@ -825,7 +757,6 @@ test("documentExportArchiveBulk: one inaccessible id fails the whole export", as
         : { ok: true, value: exportable }),
     },
     ["documents"],
-    fakeRealtimeTokenService(),
     {},
     await realTransferService(),
   );
@@ -841,7 +772,7 @@ test("documentExportArchiveBulk: one inaccessible id fails the whole export", as
 });
 
 test("documentExportArchiveBulk: an empty id list is rejected with 400", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {}, await realTransferService());
+  const app = await buildDocumentApp({}, ["documents"], {}, await realTransferService());
   const res = await app.request("/documents/archive/bulk", {
     method: "POST",
     headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
@@ -851,7 +782,7 @@ test("documentExportArchiveBulk: an empty id list is rejected with 400", async (
 });
 
 test("documentExportArchiveBulk: duplicate ids are rejected with 400", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {}, await realTransferService());
+  const app = await buildDocumentApp({}, ["documents"], {}, await realTransferService());
   const res = await app.request("/documents/archive/bulk", {
     method: "POST",
     headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
@@ -862,7 +793,7 @@ test("documentExportArchiveBulk: duplicate ids are rejected with 400", async () 
 
 test("documentExportArchiveBulk: more than the cap is rejected with 400", async () => {
   const { MAX_BULK_EXPORT_ITEMS } = await import("../src/Application/services/transfer/tapizArchive");
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {}, await realTransferService());
+  const app = await buildDocumentApp({}, ["documents"], {}, await realTransferService());
   const res = await app.request("/documents/archive/bulk", {
     method: "POST",
     headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
@@ -872,7 +803,7 @@ test("documentExportArchiveBulk: more than the cap is rejected with 400", async 
 });
 
 test("documentExportArchiveBulk: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({}, ["documents"], fakeRealtimeTokenService(), {}, await realTransferService());
+  const app = await buildDocumentApp({}, ["documents"], {}, await realTransferService());
   const res = await app.request("/documents/archive/bulk", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -883,10 +814,10 @@ test("documentExportArchiveBulk: without a bearer token is rejected with 401", a
 
 // --- manifest sanity ---
 
-test("documentsContractManifest: 21 routes, assistant-only, 'documents' feature-gated", async () => {
+test("documentsContractManifest: 20 routes, assistant-only, 'documents' feature-gated", async () => {
   const { documentsContractManifest } = await import("../src/presentation/contracts/documents/documentsContracts");
   // 15 document routes + 5 faculty-template routes (#171) + bulk archive export (#181).
-  assert.equal(documentsContractManifest.routes.length, 21);
+  assert.equal(documentsContractManifest.routes.length, 20);
   for (const route of documentsContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["documents"]);

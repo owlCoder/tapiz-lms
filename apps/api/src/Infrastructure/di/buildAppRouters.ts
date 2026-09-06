@@ -184,7 +184,6 @@ export function buildAppRouters(
     documents: createDocumentRouter(
       services.documentService,
       services.inlineImageService,
-      services.realtimeTokenService,
       services.tapizTransferService,
       services.documentTemplateService,
     ),
@@ -193,7 +192,6 @@ export function buildAppRouters(
       services.deckService,
       services.inlineImageService,
       services.tapizTransferService,
-      services.realtimeTokenService,
     ),
     deckFolders: createDeckFolderRouter(services.deckFolderService),
     mediaLibrary: createMediaLibraryRouter(

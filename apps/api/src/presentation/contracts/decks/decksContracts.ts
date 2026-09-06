@@ -22,7 +22,6 @@ import {
   deckTreeSchema,
   okResultSchema,
 } from "./decksResponses";
-import { realtimeTokenSchema } from "../documents/documentsResponses";
 
 /**
  * Every deck contract is `typescript`-only by design. The deck body is a `passthrough()`
@@ -149,27 +148,6 @@ export const deckSetLockContract = defineContract({
   responses: withErrors({
     200: { json: deckSchema },
   }, [400, 401, 403, 404, 500]),
-});
-
-/**
- * Presence token for the deck's Ably channel.
- *
- * Read access is enough: everyone who may open the deck may see who else is in it, including
- * view-only collaborators. Editing is still gated by the lease. Mirrors
- * `documentRealtimeTokenContract`, and reuses its response schema — the payload is Ably's, not ours.
- */
-export const deckRealtimeTokenContract = defineContract({
-  operationId: "deckRealtimeToken",
-  tags: ["decks"],
-  method: "post",
-  path: "/:id/realtime-token",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
-  clientTargets: clients(),
-  request: { params: deckIdParamSchema },
-  responses: withErrors({
-    200: { json: realtimeTokenSchema },
-  }, [401, 403, 404, 500]),
 });
 
 // --- lease ---
@@ -309,7 +287,6 @@ export const decksContractManifest = defineContractRouter({
     deckDuplicateContract,
     deckMoveContract,
     deckSetLockContract,
-    deckRealtimeTokenContract,
     deckAcquireLeaseContract,
     deckRefreshLeaseContract,
     deckReleaseLeaseContract,

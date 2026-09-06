@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import type { IDeckService } from "../../../Domain/services/decks/IDeckService";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
-import type { RealtimeTokenService } from "../../../Application/services/realtime/RealtimeTokenService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -21,7 +20,6 @@ import {
   deckGetByIdContract,
   deckGetSharesContract,
   deckMoveContract,
-  deckRealtimeTokenContract,
   deckRefreshLeaseContract,
   deckReleaseLeaseContract,
   deckSetLockContract,
@@ -38,7 +36,6 @@ export function createDeckRouter(
   deckService: IDeckService,
   imageService: InlineImageService,
   transferService: TapizTransferService,
-  realtimeTokenService: RealtimeTokenService,
 ): Hono {
   const r = new Hono();
 
@@ -165,20 +162,6 @@ export function createDeckRouter(
       const result = await deckService.setLock(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, deckSetLockContract, 200, result.value);
-    },
-
-    /*
-     * Presence token. The deck is loaded first so the token is only ever issued for a deck the
-     * caller may actually open - the Ably capability is scoped to that one channel, so this check
-     * is what keeps an assistant out of other decks' presence.
-     */
-    deckRealtimeToken: async (c, { params }) => {
-      const found = await deckService.getById(params.id, c.get("user").sub);
-      if (!found.ok) return sendError(c, found.error, found.statusCode);
-
-      const token = await realtimeTokenService.issueToken(`deck:${params.id}`, c.get("user").sub);
-      if (!token.ok) return sendError(c, token.error, token.statusCode);
-      return respond(c, deckRealtimeTokenContract, 200, token.value);
     },
 
     // --- lease ---

@@ -133,23 +133,6 @@ export const documentFolderSchema = z.object({
   updatedAt: z.string(),
 });
 
-/**
- * Ably token request, forwarded verbatim to the browser SDK.
- *
- * Deliberately opaque: these are Ably's own signed fields and the client only hands them straight
- * back to Ably. Typed loosely on purpose so an Ably SDK change does not fail response validation on
- * a payload this API never interprets.
- */
-export const realtimeTokenSchema = z.object({
-  keyName: z.string(),
-  timestamp: z.number(),
-  nonce: z.string(),
-  mac: z.string(),
-  clientId: z.string().optional(),
-  capability: z.string().optional(),
-  ttl: z.number().optional(),
-});
-
 /** Mirrors `Domain/dto/documents/DocumentTemplateDto.ts`'s `DocumentTemplateListItem`. */
 export const documentTemplateListItemSchema = z.object({
   id: z.int(),

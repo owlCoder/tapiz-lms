@@ -372,8 +372,6 @@ export const MessageCode = {
   TEMPLATE_NOT_FOUND: "TEMPLATE_NOT_FOUND",
   /** Uploaded CSV parsed, but carried no data rows below the header. */
   CSV_NO_DATA_ROWS: "CSV_NO_DATA_ROWS",
-  /** Realtime (Ably) is not configured; collaborative editing is unavailable but the editor works. */
-  REALTIME_NOT_CONFIGURED: "REALTIME_NOT_CONFIGURED",
   /** The caller may read the document/deck but holds only a `view` share, not `edit`. */
   EDIT_NOT_ALLOWED: "EDIT_NOT_ALLOWED",
   /** The department exists but belongs to a different faculty than the caller's. */
@@ -724,7 +722,6 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   INTERNAL_ERROR: 500,
   TEMPLATE_NOT_FOUND: 404,
   CSV_NO_DATA_ROWS: 400,
-  REALTIME_NOT_CONFIGURED: 503,
   EDIT_NOT_ALLOWED: 403,
   DEPARTMENT_DOES_NOT_BELONG: 403,
   CSV_EMPTY: 400,
@@ -1062,7 +1059,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   INTERNAL_ERROR: "Unexpected server error — see logs for the failing operation and cause",
   TEMPLATE_NOT_FOUND: "Template not found in this faculty",
   CSV_NO_DATA_ROWS: "The CSV has a valid header but no data rows",
-  REALTIME_NOT_CONFIGURED: "Realtime collaboration is not configured on this deployment",
   EDIT_NOT_ALLOWED: "You have view access to this item, but not edit",
   DEPARTMENT_DOES_NOT_BELONG: "This department belongs to another faculty",
   CSV_EMPTY: "The uploaded CSV has no rows",

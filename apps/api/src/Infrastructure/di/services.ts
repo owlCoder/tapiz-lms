@@ -62,7 +62,6 @@ import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
 import type { IDocumentTemplateService } from "../../Domain/services/documents/IDocumentTemplateService";
-import type { RealtimeTokenService } from "../../Application/services/realtime/RealtimeTokenService";
 import { buildDeckServices } from "./services/buildDeckServices";
 import type { IDeckService } from "../../Domain/services/decks/IDeckService";
 import type { InlineImageService } from "../../Application/services/media/InlineImageService";
@@ -149,7 +148,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
   documentTemplateService: IDocumentTemplateService;
-  realtimeTokenService:    RealtimeTokenService;
   deckService:             IDeckService;
   deckFolderService:       IDeckFolderService;
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
