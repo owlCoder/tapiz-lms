@@ -426,11 +426,5 @@
     "replace": "Replace",
     "replaceAll": "Replace all",
     "close": "Close search"
-  },
-  "presence": {
-    "label_one": "{{count}} person in this presentation",
-    "label_other": "{{count}} people in this presentation",
-    "editingBy": "{{name}} is editing",
-    "viewingBy": "{{name}} is viewing"
   }
 }

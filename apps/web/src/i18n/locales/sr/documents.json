@@ -316,13 +316,6 @@
     "editedAt": "izmenjeno {{when}}",
     "downloadAllHere": "Preuzmi sve kao ZIP"
   },
-  "presence": {
-    "label_one": "{{count}} osoba u dokumentu",
-    "label_few": "{{count}} osobe u dokumentu",
-    "label_other": "{{count}} osoba u dokumentu",
-    "editingBy": "{{name}} uređuje",
-    "viewingBy": "{{name}} pregleda"
-  },
   "templates": {
     "title": "Novi dokument",
     "subtitle": "Izaberite polaznu tačku, naziv i predmet.",

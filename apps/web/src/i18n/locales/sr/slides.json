@@ -433,12 +433,5 @@
     "replace": "Zameni",
     "replaceAll": "Zameni sve",
     "close": "Zatvori pretragu"
-  },
-  "presence": {
-    "label_one": "{{count}} osoba u ovoj prezentaciji",
-    "label_few": "{{count}} osobe u ovoj prezentaciji",
-    "label_other": "{{count}} osoba u ovoj prezentaciji",
-    "editingBy": "{{name}} uređuje",
-    "viewingBy": "{{name}} pregleda"
   }
 }

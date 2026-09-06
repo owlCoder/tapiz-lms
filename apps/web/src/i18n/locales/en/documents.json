@@ -313,12 +313,6 @@
     "editedAt": "edited {{when}}",
     "downloadAllHere": "Download all as ZIP"
   },
-  "presence": {
-    "label_one": "{{count}} person in this document",
-    "label_other": "{{count}} people in this document",
-    "editingBy": "{{name}} is editing",
-    "viewingBy": "{{name}} is viewing"
-  },
   "templates": {
     "title": "New document",
     "subtitle": "Choose a starting point, name it and pick its subject.",

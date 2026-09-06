@@ -426,11 +426,5 @@
     "replace": "Csere",
     "replaceAll": "Összes cseréje",
     "close": "Keresés bezárása"
-  },
-  "presence": {
-    "label_one": "{{count}} személy ebben a bemutatóban",
-    "label_other": "{{count}} személy ebben a bemutatóban",
-    "editingBy": "{{name}} szerkeszti",
-    "viewingBy": "{{name}} megtekinti"
   }
 }

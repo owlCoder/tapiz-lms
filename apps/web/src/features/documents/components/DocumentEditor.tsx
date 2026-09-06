@@ -7,9 +7,6 @@ import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
 import { useSubjectAssistants } from "../../subjects";
 import { useDocumentLease } from "../hooks/useDocumentLease";
-import { useDocumentPresence } from "../hooks/useDocumentPresence";
-import { useAuth } from "../../auth/hooks/useAuth";
-import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
 import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
@@ -99,12 +96,6 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     doc?.permission === "owner" || doc?.permission === "edit" || doc?.permission === "subject";
   const { state: leaseState, sessionId, canEdit } = useDocumentLease(documentId, !!canEditPermission);
 
-  const { user } = useAuth();
-  const presenceMembers = useDocumentPresence(documentId, {
-    name: [user?.firstName, user?.lastName].filter(Boolean).join(" "),
-    assistantId: user?.sub ?? null,
-    editing: canEdit && leaseState === "held",
-  });
   const editable = canEdit;
 
   const draftRef = useRef<DocumentDraft>({
@@ -476,9 +467,9 @@ export function DocumentEditor({ documentId, onBack }: Props) {
       }`}
     >
       <div className="relative z-30 shrink-0 border-b border-border/60 bg-ink-100/95 backdrop-blur">
-        {/* Fixed height (not min-h), mirroring the Decks toolbar: the presence bar, word count and
-            save indicator all appear and disappear with state, and a content-driven header nudged
-            the whole document down every time one of them showed up. */}
+        {/* Fixed height (not min-h), mirroring the Decks toolbar: the word count and save indicator
+            appear and disappear with state, and a content-driven header nudged the whole document
+            down every time one of them showed up. */}
         <div className="tapiz-doc-editor-topbar flex h-14 items-center gap-3 px-3 py-2 text-txt-1">
           <button
             type="button"
@@ -555,7 +546,6 @@ export function DocumentEditor({ documentId, onBack }: Props) {
                 {wordCount} {t("review.words").toLowerCase()}
               </span>
             )}
-            <PresenceBar members={presenceMembers} namespace="documents" />
             <ToolButton
               onClick={onDownloadPdf}
               title={

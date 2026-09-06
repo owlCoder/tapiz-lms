@@ -8,5 +8,3 @@ export { useDeckPdfExport } from "./useDeckPdfExport";
 export { useDeckAutosave } from "./useDeckAutosave";
 export type { DeckSaveStatus, DeckDraft } from "./useDeckAutosave";
 export { useDeckImages, useDeckImageResolver, collectDeckImageFileIds } from "./useDeckImages";
-export { useDeckPresence } from "./useDeckPresence";
-export type { PresenceMember } from "./useDeckPresence";

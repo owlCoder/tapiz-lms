@@ -313,12 +313,6 @@
     "editedAt": "modifié {{when}}",
     "downloadAllHere": "Tout télécharger en ZIP"
   },
-  "presence": {
-    "label_one": "{{count}} personne dans ce document",
-    "label_other": "{{count}} personnes dans ce document",
-    "editingBy": "{{name}} modifie",
-    "viewingBy": "{{name}} consulte"
-  },
   "templates": {
     "title": "Nouveau document",
     "subtitle": "Choisissez un point de départ, un nom et une matière.",

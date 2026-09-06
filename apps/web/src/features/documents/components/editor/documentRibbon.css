@@ -107,6 +107,3 @@
     animation: none;
   }
 }
-
-/* `.tapiz-presence-editing` moved to `shared/styles/presence.css` when the presence bar
-   became shared between Docs and Decks. */

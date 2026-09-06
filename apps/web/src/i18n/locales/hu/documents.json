@@ -311,12 +311,6 @@
     "editedAt": "módosítva {{when}}",
     "downloadAllHere": "Összes letöltése ZIP-ként"
   },
-  "presence": {
-    "label_one": "{{count}} személy a dokumentumban",
-    "label_other": "{{count}} személy a dokumentumban",
-    "editingBy": "{{name}} szerkeszti",
-    "viewingBy": "{{name}} megtekinti"
-  },
   "templates": {
     "title": "Új dokumentum",
     "subtitle": "Válasszon kiindulópontot, nevet és tantárgyat.",

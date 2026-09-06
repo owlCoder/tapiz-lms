@@ -2,9 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDeckPresence, useDecksWorkspaceManager } from "../../hooks";
-import { useAuth } from "../../../auth/hooks/useAuth";
-import { PresenceBar } from "../../../../shared/components/ui/PresenceBar";
+import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
 import { ArchiveImportSubjectDialog } from "../../../../shared/components/ArchiveImportSubjectDialog";
 import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
 import type { Subject } from "../../../../shared/models/Subject";
@@ -152,13 +150,6 @@ export function SlidesWorkspace({
   }, [onCreateOpenChange, setCreateTarget]);
 
   const editor = useDeckEditorManager(deck ?? null);
-
-  const { user } = useAuth();
-  const presenceMembers = useDeckPresence(deckId, {
-    name: [user?.firstName, user?.lastName].filter(Boolean).join(" "),
-    assistantId: user?.sub ?? null,
-    editing: editor.canEdit && editor.leaseState === "held",
-  });
 
   const { showToast } = useToast();
   const qcDecks = useQueryClient();
@@ -439,7 +430,6 @@ export function SlidesWorkspace({
             saveStatus={editor.saveStatus}
             selected={editor.selectedElement}
             selectedElements={editor.selectedElements}
-            presence={<PresenceBar members={presenceMembers} namespace="slides" />}
             onBack={() => {
               void editor.flush();
               setLeavingEditor(true);

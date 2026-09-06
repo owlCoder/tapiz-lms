@@ -88,7 +88,6 @@ export default defineConfig(({ mode }) => ({
           if (id.includes("@hookform") || id.includes("react-hook-form")) return "vendor-forms";
           if (id.includes("react-helmet")) return "vendor-seo";
           if (id.includes("@vercel")) return "vendor-vercel";
-          if (id.includes("/ably/")) return "vendor-realtime";
           if (id.includes("/katex/")) return "vendor-katex";
 
           return "vendor-other";
