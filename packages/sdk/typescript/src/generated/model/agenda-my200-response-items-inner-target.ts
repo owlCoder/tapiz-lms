@@ -22,7 +22,6 @@ export interface AgendaMy200ResponseItemsInnerTarget {
 
 export const AgendaMy200ResponseItemsInnerTargetTypeEnum = {
     lecture: 'lecture',
-    timetable: 'timetable',
     quiz: 'quiz',
     practical: 'practical',
     form: 'form',

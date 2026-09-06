@@ -67,7 +67,6 @@ export * from './api/subjects-api';
 export * from './api/syllabus-api';
 export * from './api/system-api';
 export * from './api/teams-api';
-export * from './api/timetable-api';
 export * from './api/todos-api';
 export * from './api/webhooks-api';
 

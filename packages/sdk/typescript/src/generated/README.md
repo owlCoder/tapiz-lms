@@ -671,38 +671,6 @@ Class | Method | HTTP request | Description
 *TeamsApi* | [**teamRandomize**](docs/TeamsApi.md#teamrandomize) | **POST** /teams/subjects/{subjectId}/randomize |
 *TeamsApi* | [**teamRemoveMember**](docs/TeamsApi.md#teamremovemember) | **DELETE** /teams/{teamId}/members/{studentId} |
 *TeamsApi* | [**teamRename**](docs/TeamsApi.md#teamrename) | **PATCH** /teams/{teamId} |
-*TimetableApi* | [**timetableApproveChangeRequest**](docs/TimetableApi.md#timetableapprovechangerequest) | **POST** /timetable/change-requests/{requestId}/approve |
-*TimetableApi* | [**timetableCheckEntryConflicts**](docs/TimetableApi.md#timetablecheckentryconflicts) | **GET** /timetable/entries/{entryId}/conflicts |
-*TimetableApi* | [**timetableCreateEntry**](docs/TimetableApi.md#timetablecreateentry) | **POST** /timetable/versions/{versionId}/entries |
-*TimetableApi* | [**timetableCreateRoomAvailability**](docs/TimetableApi.md#timetablecreateroomavailability) | **POST** /timetable/room-availability |
-*TimetableApi* | [**timetableCreateStudentGroup**](docs/TimetableApi.md#timetablecreatestudentgroup) | **POST** /timetable/student-groups |
-*TimetableApi* | [**timetableCreateTeacherAvailability**](docs/TimetableApi.md#timetablecreateteacheravailability) | **POST** /timetable/teacher-availability |
-*TimetableApi* | [**timetableDeleteEntry**](docs/TimetableApi.md#timetabledeleteentry) | **DELETE** /timetable/entries/{entryId} |
-*TimetableApi* | [**timetableDeleteRoomAvailability**](docs/TimetableApi.md#timetabledeleteroomavailability) | **DELETE** /timetable/room-availability/{roomId}/{availabilityId} |
-*TimetableApi* | [**timetableDeleteStudentGroup**](docs/TimetableApi.md#timetabledeletestudentgroup) | **DELETE** /timetable/student-groups/{groupId} |
-*TimetableApi* | [**timetableDeleteTeacherAvailability**](docs/TimetableApi.md#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} |
-*TimetableApi* | [**timetableDeleteVersion**](docs/TimetableApi.md#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} |
-*TimetableApi* | [**timetableGenerateFacultySchedule**](docs/TimetableApi.md#timetablegeneratefacultyschedule) | **POST** /timetable/faculty-schedules/generate |
-*TimetableApi* | [**timetableGenerateVersion**](docs/TimetableApi.md#timetablegenerateversion) | **POST** /timetable/versions/generate |
-*TimetableApi* | [**timetableGetRoomOccupancyPdf**](docs/TimetableApi.md#timetablegetroomoccupancypdf) | **GET** /timetable/versions/{versionId}/room-occupancy/pdf |
-*TimetableApi* | [**timetableGetVersionHistory**](docs/TimetableApi.md#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history |
-*TimetableApi* | [**timetableGetVersionPdf**](docs/TimetableApi.md#timetablegetversionpdf) | **GET** /timetable/versions/{versionId}/pdf |
-*TimetableApi* | [**timetableListEntries**](docs/TimetableApi.md#timetablelistentries) | **GET** /timetable/versions/{versionId}/entries |
-*TimetableApi* | [**timetableListPendingChangeRequests**](docs/TimetableApi.md#timetablelistpendingchangerequests) | **GET** /timetable/pending-change-requests |
-*TimetableApi* | [**timetableListRoomAvailability**](docs/TimetableApi.md#timetablelistroomavailability) | **GET** /timetable/room-availability/{roomId} |
-*TimetableApi* | [**timetableListStudentGroups**](docs/TimetableApi.md#timetableliststudentgroups) | **GET** /timetable/student-groups |
-*TimetableApi* | [**timetableListTeacherAvailability**](docs/TimetableApi.md#timetablelistteacheravailability) | **GET** /timetable/teacher-availability/{assistantId} |
-*TimetableApi* | [**timetableListVersions**](docs/TimetableApi.md#timetablelistversions) | **GET** /timetable/versions |
-*TimetableApi* | [**timetableLockEntry**](docs/TimetableApi.md#timetablelockentry) | **POST** /timetable/entries/{entryId}/lock |
-*TimetableApi* | [**timetableMyChangeRequests**](docs/TimetableApi.md#timetablemychangerequests) | **GET** /timetable/my-change-requests |
-*TimetableApi* | [**timetableMyTimetable**](docs/TimetableApi.md#timetablemytimetable) | **GET** /timetable/my-timetable |
-*TimetableApi* | [**timetableMyTimetableForYear**](docs/TimetableApi.md#timetablemytimetableforyear) | **GET** /timetable/my-timetable/current |
-*TimetableApi* | [**timetablePublishVersion**](docs/TimetableApi.md#timetablepublishversion) | **POST** /timetable/versions/{versionId}/publish |
-*TimetableApi* | [**timetableRejectChangeRequest**](docs/TimetableApi.md#timetablerejectchangerequest) | **POST** /timetable/change-requests/{requestId}/reject |
-*TimetableApi* | [**timetableSubmitChangeRequest**](docs/TimetableApi.md#timetablesubmitchangerequest) | **POST** /timetable/change-requests |
-*TimetableApi* | [**timetableUnlockEntry**](docs/TimetableApi.md#timetableunlockentry) | **DELETE** /timetable/entries/{entryId}/lock |
-*TimetableApi* | [**timetableUpdateEntry**](docs/TimetableApi.md#timetableupdateentry) | **PATCH** /timetable/entries/{entryId} |
-*TimetableApi* | [**timetableUpdateStudentGroup**](docs/TimetableApi.md#timetableupdatestudentgroup) | **PATCH** /timetable/student-groups/{groupId} |
 *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos |
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} |
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos |
@@ -1365,36 +1333,6 @@ Class | Method | HTTP request | Description
  - [TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
  - [TeamRandomizeRequest](docs/TeamRandomizeRequest.md)
  - [TeamRenameRequest](docs/TeamRenameRequest.md)
- - [TimetableApproveChangeRequestRequest](docs/TimetableApproveChangeRequestRequest.md)
- - [TimetableCreateEntryRequest](docs/TimetableCreateEntryRequest.md)
- - [TimetableCreateRoomAvailabilityRequest](docs/TimetableCreateRoomAvailabilityRequest.md)
- - [TimetableCreateStudentGroupRequest](docs/TimetableCreateStudentGroupRequest.md)
- - [TimetableCreateTeacherAvailabilityRequest](docs/TimetableCreateTeacherAvailabilityRequest.md)
- - [TimetableGenerateFacultySchedule200Response](docs/TimetableGenerateFacultySchedule200Response.md)
- - [TimetableGenerateFacultySchedule200ResponseOneOf](docs/TimetableGenerateFacultySchedule200ResponseOneOf.md)
- - [TimetableGenerateFacultySchedule200ResponseOneOfUnscheduledInner](docs/TimetableGenerateFacultySchedule200ResponseOneOfUnscheduledInner.md)
- - [TimetableGenerateFacultyScheduleRequest](docs/TimetableGenerateFacultyScheduleRequest.md)
- - [TimetableGenerateFacultyScheduleRequestPlansInner](docs/TimetableGenerateFacultyScheduleRequestPlansInner.md)
- - [TimetableGenerateVersion200Response](docs/TimetableGenerateVersion200Response.md)
- - [TimetableGenerateVersion200ResponseOneOf](docs/TimetableGenerateVersion200ResponseOneOf.md)
- - [TimetableGenerateVersion200ResponseOneOf1](docs/TimetableGenerateVersion200ResponseOneOf1.md)
- - [TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner](docs/TimetableGenerateVersion200ResponseOneOf1DiagnosticsInner.md)
- - [TimetableGenerateVersion200ResponseOneOfUnscheduledInner](docs/TimetableGenerateVersion200ResponseOneOfUnscheduledInner.md)
- - [TimetableGenerateVersionRequest](docs/TimetableGenerateVersionRequest.md)
- - [TimetableGenerateVersionRequestRequirementsInner](docs/TimetableGenerateVersionRequestRequirementsInner.md)
- - [TimetableGenerateVersionRequestWorkloadsInner](docs/TimetableGenerateVersionRequestWorkloadsInner.md)
- - [TimetableGenerateVersionRequestWorkloadsInnerGroupSizes](docs/TimetableGenerateVersionRequestWorkloadsInnerGroupSizes.md)
- - [TimetableGetVersionHistory200ResponseInner](docs/TimetableGetVersionHistory200ResponseInner.md)
- - [TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner](docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md)
- - [TimetableListRoomAvailability200ResponseInner](docs/TimetableListRoomAvailability200ResponseInner.md)
- - [TimetableListStudentGroups200ResponseInner](docs/TimetableListStudentGroups200ResponseInner.md)
- - [TimetableListTeacherAvailability200ResponseInner](docs/TimetableListTeacherAvailability200ResponseInner.md)
- - [TimetableListVersions200ResponseInner](docs/TimetableListVersions200ResponseInner.md)
- - [TimetableMyTimetable200ResponseInner](docs/TimetableMyTimetable200ResponseInner.md)
- - [TimetableSubmitChangeRequest201Response](docs/TimetableSubmitChangeRequest201Response.md)
- - [TimetableSubmitChangeRequestRequest](docs/TimetableSubmitChangeRequestRequest.md)
- - [TimetableUpdateEntryRequest](docs/TimetableUpdateEntryRequest.md)
- - [TimetableUpdateStudentGroupRequest](docs/TimetableUpdateStudentGroupRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

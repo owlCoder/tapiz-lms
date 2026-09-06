@@ -32,7 +32,6 @@ export interface AgendaMy200ResponseItemsInner {
 
 export const AgendaMy200ResponseItemsInnerKindEnum = {
     lecture: 'lecture',
-    timetable: 'timetable',
     quiz: 'quiz',
     practical: 'practical',
     form: 'form',

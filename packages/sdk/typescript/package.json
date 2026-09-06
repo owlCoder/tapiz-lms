@@ -179,10 +179,6 @@
       "types": "./dist/resources/resource-booking/index.d.ts",
       "import": "./dist/resources/resource-booking/index.js"
     },
-    "./timetable": {
-      "types": "./dist/resources/timetable/index.d.ts",
-      "import": "./dist/resources/timetable/index.js"
-    },
     "./plan": {
       "types": "./dist/resources/plan/index.d.ts",
       "import": "./dist/resources/plan/index.js"

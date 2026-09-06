@@ -1,4 +1,4 @@
-export type AgendaItemKind = "lecture" | "timetable" | "quiz" | "practical" | "form" | "exam" | "office_hours";
+export type AgendaItemKind = "lecture" | "quiz" | "practical" | "form" | "exam" | "office_hours";
 export type AgendaItemStatus = "upcoming" | "open" | "closed" | "completed" | "registered" | "submitted" | "responded";
 
 /** Safe entity reference returned by the API. Consumers must map it to their own known routes. */

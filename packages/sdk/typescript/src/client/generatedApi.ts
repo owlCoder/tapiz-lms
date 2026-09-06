@@ -29,7 +29,6 @@ import { FacultyManagerApi } from "../generated/api/faculty-manager-api";
 import { TeamsApi } from "../generated/api/teams-api";
 import { SyllabusApi } from "../generated/api/syllabus-api";
 import { ApiKeyApi } from "../generated/api/api-key-api";
-import { TimetableApi } from "../generated/api/timetable-api";
 import apiClient from "./apiClient";
 
 /**
@@ -73,4 +72,3 @@ export const apiKeyApi = /* @__PURE__ */ new ApiKeyApi(undefined, "", apiClient)
 export const facultyManagerApi = /* @__PURE__ */ new FacultyManagerApi(undefined, "", apiClient);
 export const departmentsApi = /* @__PURE__ */ new DepartmentsApi(undefined, "", apiClient);
 export const resourceBookingApi = /* @__PURE__ */ new ResourceBookingApi(undefined, "", apiClient);
-export const timetableApi = /* @__PURE__ */ new TimetableApi(undefined, "", apiClient);
