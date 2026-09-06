@@ -35,7 +35,6 @@ import rs.tapizlms.sdk.generated.apis.ScoresheetApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.StudentsApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
-import rs.tapizlms.sdk.generated.apis.TimetableApi
 import rs.tapizlms.sdk.generated.apis.TodosApi
 import rs.tapizlms.sdk.generated.infrastructure.BigDecimalAdapter
 import rs.tapizlms.sdk.generated.infrastructure.OffsetDateTimeAdapter
@@ -228,13 +227,6 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAttendanceApi(retrofit: Retrofit): AttendanceApi = retrofit.create(AttendanceApi::class.java)
-
-    // Generated `:sdk-android` client (timetable domain — assistant/faculty personal
-    // timetable reads). The API exposes both the explicit program/semester lookup and
-    // the current academic-year lookup; both share the generated response model.
-    @Provides
-    @Singleton
-    fun provideTimetableApi(retrofit: Retrofit): TimetableApi = retrofit.create(TimetableApi::class.java)
 
     // Generated `:sdk-android` client (RouteContract forms domain — formListOpenForSubject only;
     // formGetStudentView/formGetMyResponse/formSubmitAuth are excluded from Android codegen, see

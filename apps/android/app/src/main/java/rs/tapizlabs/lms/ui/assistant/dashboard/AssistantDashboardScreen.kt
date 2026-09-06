@@ -101,7 +101,6 @@ fun AssistantDashboardScreen(
     onFormsLocked: () -> Unit,
     onOpenTodos: () -> Unit,
     onOpenOfficeHours: () -> Unit,
-    onOpenTimetable: () -> Unit,
     onOpenReports: () -> Unit,
     onReportsLocked: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -249,7 +248,6 @@ fun AssistantDashboardScreen(
                             locked = !analyticsUnlocked,
                         ) { if (analyticsUnlocked) onOpenReports() else onReportsLocked() }
                     }
-                    CompactQuickAction(strings.assistantQuickActionTimetable, Icons.Outlined.CalendarMonth, Modifier.fillMaxWidth(), onClick = onOpenTimetable)
                 }
             }
 

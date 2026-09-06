@@ -36,8 +36,3 @@ surfaces, shared role-aware components, visible-but-locked gated features and
 the existing `StateFlow`/`collectAsStateWithLifecycle` pattern. See
 [`../CLAUDE.md`](../CLAUDE.md) and [`../MAP.md`](../MAP.md) for authoritative
 rules and navigation.
-
-The assistant client includes `Moj raspored`: academic-year timetable reading,
-entry details, change-request submission and request status tracking. It uses
-`AssistantTimetableRepository` and the generated `TimetableApi`; unknown server
-enum values remain tolerant strings in the app model.

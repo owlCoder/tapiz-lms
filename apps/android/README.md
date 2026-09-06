@@ -24,8 +24,6 @@ Debug builds use the dev API by default; release configuration uses
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Notifications** — bottom-sheet overlay with unread badge + mark-read.
-- **Assistant timetable** — teaching schedule by academic year, session details,
-  change-request form and request status list.
 - **Profile & settings** — inline profile edit, 2FA/TOTP/deactivate, theme,
   "O aplikaciji" (about + what's new).
 
