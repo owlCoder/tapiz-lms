@@ -10,17 +10,29 @@ Compose network.
 Use a VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for the database,
 temporary logical dumps and growth. A properly sized host may run both Tapiz and
 Aura Beats, but they need separate Compose projects, explicit container resource
-limits and one shared Caddy ingress. The existing Aura Beats host was measured
-on 2026-09-06 at 2 vCPU/4 GB and is too small for both production systems.
+limits and **exactly one shared Caddy ingress**. The existing Aura Beats host was
+measured on 2026-09-06 at 2 vCPU/4 GB and is too small for both production
+systems.
 
-The API runs as one Node process with `DB_POOL_MAX=10`. Do not enable PM2/Docker
-replicas without dividing that connection budget per process and measuring pool
-wait time. PgBouncer is not required for this single-process baseline.
+**Shared host, single ingress (binding constraint):** on any host that also runs
+Aura Beats, no second Caddy instance may bind ports 80/443 — there is one shared
+ingress for the whole host, not one per product. If Aura Beats already owns
+80/443, attach Tapiz's routes to that existing Caddy instance's config instead of
+starting this stack's own `caddy` service.
 
-Valkey stays in the architecture. Attendance and quiz submissions are buffered
-there before PostgreSQL flush, and several security/coordination flows require
-atomic commands. The container uses AOF persistence and `noeviction`; it is not
-an expendable cache.
+`docker-compose.yml` implements two capacity modes:
+
+- **Initial** (single API process, `DB_POOL_MAX=10`, direct private PostgreSQL,
+  no PgBouncer) — described in ARCHITECTURE.md's capacity table, not the
+  topology currently checked into `docker-compose.yml`.
+- **Burst** (`api1` + `api2` replicas, one `worker`, PgBouncer, one `scheduler`)
+  — what `docker-compose.yml` actually defines today. See ARCHITECTURE.md for
+  the full topology diagram and PgBouncer pool-sizing math.
+
+Valkey stays in the architecture regardless of mode. Attendance and quiz
+submissions are buffered there before PostgreSQL flush, and several
+security/coordination flows require atomic commands. The container uses AOF
+persistence and `noeviction`; it is not an expendable cache.
 
 ## Local validation
 
@@ -32,12 +44,18 @@ cp apps/api/ops/vps/env.example apps/api/ops/vps/.env
 docker compose --env-file apps/api/ops/vps/.env \
   -f apps/api/ops/vps/docker-compose.yml config
 docker compose --env-file apps/api/ops/vps/.env \
-  -f apps/api/ops/vps/docker-compose.yml build api
+  -f apps/api/ops/vps/docker-compose.yml build api1 api2 worker scheduler
 ```
 
 Do not start this production-shaped stack against a port already owned by
 another Caddy instance. For a smoke test on the Aura host, omit this stack's
 `caddy` service and attach the route deliberately to the existing ingress.
+
+For the full burst-mode load test (2 API replicas + PgBouncer + worker +
+scheduler against fresh, disposable local Postgres/Valkey volumes — never Aiven,
+never the named production volumes), see [`loadtest/README.md`](loadtest/README.md).
+That harness does not require a Caddy host-port bind at all and is safe to run
+alongside another local Caddy/Aura Beats instance.
 
 ## Production migration order
 
@@ -72,9 +90,11 @@ encrypted artifact off-host.
 
 ## What remains external initially
 
-Mail, storage, PDF/Excel, mailbox, telemetry and Ably are independent service
+Mail, storage, PDF/Excel, mailbox and telemetry are independent service
 boundaries. Moving them is not required to remove the LMS API from Vercel and
-should be handled one service at a time after the core cutover is stable.
+should be handled one service at a time after the core cutover is stable. Ably
+has been fully removed from this codebase (not just made optional) — there is
+nothing left to migrate for it.
 
 The target topology, scheduler ownership and capacity modes are recorded in
 [ARCHITECTURE.md](ARCHITECTURE.md). The serverless return plan is intentionally
