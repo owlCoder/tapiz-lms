@@ -22,7 +22,7 @@
  * what this script added and nothing a developer created by hand alongside it.
  */
 import "dotenv/config";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { and, eq, inArray, like } from "drizzle-orm";
 import { db, pool } from "../src/Infrastructure/db";
 import {

@@ -1,4 +1,4 @@
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { SALT_ROUNDS } from "../../../shared/config";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";

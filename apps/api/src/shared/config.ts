@@ -28,9 +28,10 @@ export const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET ?? (() => {
   return JWT_SECRET;
 })();
 export const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY ?? "7d";
-// 10 rounds (OWASP minimum) keeps bcryptjs ~4x faster than 12. bcryptjs is synchronous and
-// blocks the event loop, so under a login burst (e.g. exam start) lower cost avoids stalling
-// all other requests. Existing $2a$12$ hashes stay valid — the cost is encoded per-hash.
+// 10 rounds (OWASP minimum) keeps hashing ~4x faster than 12, so lower cost still helps request
+// latency under a login burst (e.g. exam start) even though native bcrypt's compare/hash run off
+// the main thread (libuv threadpool), not on it. Existing $2a$12$ hashes stay valid — the cost is
+// encoded per-hash.
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);

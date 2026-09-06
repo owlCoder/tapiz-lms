@@ -1,6 +1,6 @@
 import { test, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import type Redis from "ioredis";
 
 import type { IStudentBaseRepository } from "../src/Domain/repositories/student/IStudentBaseRepository";
@@ -26,9 +26,9 @@ async function load() {
 
 /*
  * These tests pin the roster import's cost profile, not just its output. The regression they guard
- * against is a per-row `bcrypt.hash` reappearing in the commit path: bcryptjs is pure JS on the
- * main thread, so N hashes serialise and block the event loop, blowing the 60s `maxDuration`
- * *after* the students have been committed.
+ * against is a per-row `bcrypt.hash` reappearing in the commit path: bcrypt (native or otherwise)
+ * is CPU-bound work, so N hashes at import time would either serialise on the main thread or
+ * saturate the threadpool, blowing the 60s `maxDuration` *after* the students have been committed.
  */
 
 // ── fakes ────────────────────────────────────────────────────────────────────

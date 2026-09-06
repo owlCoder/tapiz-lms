@@ -1,5 +1,5 @@
 import "dotenv/config";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { superAdmins } from "../src/Infrastructure/db/schema";

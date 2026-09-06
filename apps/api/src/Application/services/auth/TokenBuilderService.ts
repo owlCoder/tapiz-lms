@@ -1,4 +1,4 @@
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
 import type { PlanService } from "../plan/PlanService";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";

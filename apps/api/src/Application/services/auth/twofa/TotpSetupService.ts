@@ -1,4 +1,4 @@
-import * as bcrypt from "bcryptjs";
+import * as bcrypt from "bcrypt";
 import * as crypto from "crypto";
 import { Result, Ok, ErrCode } from "../../../../shared/result";
 import { MessageCode } from "../../../../shared/errorCode";
