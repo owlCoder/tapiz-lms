@@ -1,0 +1,77 @@
+# Tapiz LMS API — VPS deployment
+
+This stack is the migration target for the LMS API, PostgreSQL and Valkey. The
+web application can remain on Vercel and continue calling `https://api.tapiz.site/api`.
+PostgreSQL and Valkey have no host ports and are reachable only on the private
+Compose network.
+
+## Capacity baseline
+
+Use a dedicated VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for the
+database, temporary logical dumps and growth. The existing Aura Beats host was
+measured on 2026-09-06 at 2 vCPU/4 GB and already runs the Aura API, PostgreSQL,
+media delivery and eight workers. It is suitable for a short Tapiz staging smoke
+test only, not for co-locating both production systems.
+
+The API runs as one Node process with `DB_POOL_MAX=10`. Do not enable PM2/Docker
+replicas without dividing that connection budget per process and measuring pool
+wait time. PgBouncer is not required for this single-process baseline.
+
+Valkey stays in the architecture. Attendance and quiz submissions are buffered
+there before PostgreSQL flush, and several security/coordination flows require
+atomic commands. The container uses AOF persistence and `noeviction`; it is not
+an expendable cache.
+
+## Local validation
+
+From the repository root:
+
+```bash
+cp apps/api/ops/vps/env.example apps/api/ops/vps/.env
+# Fill every required value without copying dev secrets into production.
+docker compose --env-file apps/api/ops/vps/.env \
+  -f apps/api/ops/vps/docker-compose.yml config
+docker compose --env-file apps/api/ops/vps/.env \
+  -f apps/api/ops/vps/docker-compose.yml build api
+```
+
+Do not start this production-shaped stack against a port already owned by
+another Caddy instance. For a smoke test on the Aura host, omit this stack's
+`caddy` service and attach the route deliberately to the existing ingress.
+
+## Production migration order
+
+1. Provision the dedicated host, firewall it to SSH and HTTP/HTTPS, and install
+   Docker. Keep database/cache ports private.
+2. Populate `.env` from the current production settings. Preserve JWT and OAuth
+   secrets for the first cutover so existing sessions and SSO clients continue
+   to work.
+3. Build the API and start only PostgreSQL and Valkey. Verify their health.
+4. Announce a maintenance window. Stop writes to the old API, then flush both
+   `/api/attendance/flush` and `/api/knowledge/flush` with `CRON_SECRET`.
+5. Create a logical PostgreSQL dump containing the `public` and `billing`
+   schemas. The `cron` schema is provider-specific and is intentionally replaced
+   by the existing authenticated scheduled endpoints.
+6. Export and restore the Aiven Valkey RDB. This is required even after flushing:
+   long-lived attendance assistant-lock keys encode first-scan ownership and
+   must not silently disappear during migration.
+7. Restore into the private PostgreSQL container and verify schema/table counts,
+   row counts for critical identity/attendance/quiz tables, constraints and
+   sequences before starting the API.
+8. Start the API, exercise health, login/refresh, WebAuthn, QR attendance,
+   quiz submit/flush, file access and every SSO callback through a temporary host.
+9. Lower DNS TTL, move `api.tapiz.site` to the new host, verify public TLS/CORS,
+   and monitor errors, pool waiters, memory, disk and flush heartbeats.
+10. Keep Aiven intact and blocked from new writes for the rollback window. Take
+    an encrypted off-host backup of the new PostgreSQL and Valkey data before
+    decommissioning anything.
+
+Do not perform the dump/restore while the old API can still accept writes. Do
+not treat a same-disk Docker volume or dump as a backup; copy and restore-test an
+encrypted artifact off-host.
+
+## What remains external initially
+
+Mail, storage, PDF/Excel, mailbox, telemetry and Ably are independent service
+boundaries. Moving them is not required to remove the LMS API from Vercel and
+should be handled one service at a time after the core cutover is stable.

@@ -1,6 +1,8 @@
 # Tapiz REST API
 
-Hono REST API running on Vercel Serverless. PostgreSQL via Aiven, Valkey (Redis) via Aiven.
+Hono REST API with a standalone Node entrypoint and a temporary Vercel-compatible
+bridge. The production migration target is the VPS stack in [ops/vps](ops/vps/README.md):
+one API process plus private PostgreSQL and persistent Valkey.
 
 ## Development
 
@@ -28,6 +30,7 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL` / `DB_*` | PostgreSQL connection |
+| `DB_POOL_MAX` | Shared process pool size. VPS baseline: `10`; Vercel compatibility: `1` |
 | `VALKEY_URL` | Valkey/Redis connection |
 | `JWT_SECRET` | Auth token signing |
 | `CRON_SECRET` | Protects scheduled endpoints |
@@ -35,9 +38,16 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage service |
 | `ABLY_API_KEY` | Optional. Ably key used to sign short-lived presence tokens ("who is in this document"). Never sent to the browser. Without it the editor works unchanged, minus the presence avatars. |
 
-## Vercel
+## VPS
 
-This API is designed to run on Vercel Node.js serverless functions through [api/index.ts](api/index.ts).
+The production-shaped Compose stack, capacity baseline and database/cache
+migration order are documented in [ops/vps/README.md](ops/vps/README.md).
+Keep PostgreSQL and Valkey private; only Caddy exposes ports 80/443.
+
+## Vercel compatibility
+
+Until DNS cutover is complete, the existing production deployment can still run
+as a Vercel Node.js serverless function through [api/index.ts](api/index.ts).
 
 Required production env vars on Vercel:
 

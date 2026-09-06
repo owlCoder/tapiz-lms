@@ -47,8 +47,11 @@ export function getValkeyClient(): Redis {
   }
 
   if (!client) {
-    client = new Redis(process.env.VALKEY_URL!, {
-      tls: { rejectUnauthorized: true },
+    const url = process.env.VALKEY_URL;
+    client = new Redis(url!, {
+      // Managed Aiven uses rediss://. A private Valkey container on the VPS uses
+      // redis:// inside the Docker network and must not be forced through TLS.
+      ...(url?.startsWith("rediss://") ? { tls: { rejectUnauthorized: true } } : {}),
       lazyConnect: true,
       enableReadyCheck: false,
       // Fail fast on burst instead of queuing commands indefinitely.

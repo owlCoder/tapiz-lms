@@ -66,7 +66,7 @@
   "overrides": {
     "esbuild": "^0.25.0"
   },
-  "description": "Hono REST API running on Vercel Serverless. PostgreSQL via Aiven, Valkey (Redis) via Aiven.",
+  "description": "Hono REST API for Tapiz LMS, runnable as a standalone Node service or a Vercel-compatible function.",
   "directories": {
     "test": "tests"
   },

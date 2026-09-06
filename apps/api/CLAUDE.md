@@ -1,6 +1,10 @@
 # tapiz-lms / apps/api — Rules
 
-TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**. Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md) for navigation.
+TypeScript Hono REST API with Clean Architecture. The standalone Node server is
+the VPS migration target; the Vercel bridge remains until production DNS cutover.
+Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see
+workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md)
+for navigation.
 
 ## Structure
 
@@ -43,9 +47,12 @@ The remaining non-contract registrations are deliberate: `authTotpRoutes.ts`, CR
 - **A subject is identified by `(code, academic_year, smer)`, never by its name.** The code repeats every academic year (a new row per year is correct) and one subject can run on several smer values. Enforced by `uq_subjects_code_year_smer` and `findByCodeYearSmer`. Renaming a subject is always allowed.
 - **Documents and decks are subject-wide.** Every assistant on a subject gets `edit` on all of its documents and decks; an explicit share row is what *narrows* that (a deliberate `view` share wins). See `documentAccessPolicy`/`deckAccessPolicy` — the listing side must agree with the access check, or items become invisible yet reachable.
 
-## Vercel Serverless Constraints
+## Runtime constraints
 
-This API runs as Vercel Serverless Functions. Every decision about async work, state, and resources must account for the following:
+Production still runs as Vercel Serverless until the VPS cutover is explicitly
+completed. Code must remain valid in both entrypoints during that transition.
+
+### Vercel compatibility
 
 **Lifecycle**
 - Each request runs in an isolated function invocation. There is no persistent in-memory state between requests — module-level variables may survive within a warm instance but must never be relied on.
@@ -73,6 +80,27 @@ This API runs as Vercel Serverless Functions. Every decision about async work, s
 - There is no persistent background worker. Interval-based workers (`setInterval`) may run on warm instances but will not run on cold starts or after the instance is recycled.
 - Scheduled/periodic work (flush, cleanup) must be driven by an external cron (GitHub Actions or pg_cron), not `setInterval` alone.
 - The attendance flush worker (`startAttendanceFlushWorker`) is a best-effort optimization on warm instances; the external cron is the authoritative flush trigger.
+
+### Standalone VPS target
+
+- Deployment assets and the cutover runbook live in `ops/vps/`. The baseline is
+  one Node process with `DB_POOL_MAX=10`; do not add replicas or PM2 cluster mode
+  without dividing the connection budget per process and measuring pool waiters.
+- PostgreSQL and Valkey stay private on the Docker network. Valkey uses AOF and
+  `noeviction`: attendance/quiz pending data and assistant-lock keys make it more
+  than an expendable cache.
+- On SIGTERM/SIGINT the server stops accepting requests, lets in-flight requests
+  finish, stops/flushes workers, drains accepted background tasks, then closes
+  PostgreSQL and Valkey. Preserve this order.
+- In-process attendance and quiz flush timers are reliable while the process is
+  healthy. Keep authenticated external cron endpoints as a recovery path and for
+  jobs that do not have an in-process scheduler.
+- Serverless-motivated batching, bounded concurrency, atomic SQL and Lua scripts
+  remain valid performance and correctness properties on a VPS. Do not expand
+  fan-out or turn bounded requests into unbounded work merely because the hard
+  60-second function ceiling is gone.
+- PgBouncer is not part of the single-process baseline. Add it only after measured
+  pool saturation or before introducing multiple API replicas.
 
 ## Data retention
 
