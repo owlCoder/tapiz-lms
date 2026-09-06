@@ -20,6 +20,7 @@ test("new LMS feature contracts expose every declared operation", () => {
     "contentLibraryCollectionReferencesReplace", "contentLibraryReferenceList", "contentLibraryReferenceTaxonomyReplace",
     "contentLibraryTaxonomyArchive", "contentLibraryTaxonomyCreate", "contentLibraryTaxonomyList", "contentLibraryTaxonomyRename",
     "integrationCatalogList", "releaseCalendarList", "releaseCalendarSchedule", "releaseCalendarUnschedule",
+    "releaseContentCatalog",
   ];
   assert.deepEqual([...operations].sort(), [...expected].sort());
 });

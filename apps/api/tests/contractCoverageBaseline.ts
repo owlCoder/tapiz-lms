@@ -33,7 +33,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "resourceBookingListPending",
   "resourceBookingListResources",
   "resourceBookingListRoomEquipment",
-  "resourceBookingListRooms",
   "resourceBookingMyBookings",
   "resourceBookingReject",
   "resourceBookingRemoveRoomEquipment",
