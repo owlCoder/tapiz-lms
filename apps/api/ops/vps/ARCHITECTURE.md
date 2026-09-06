@@ -269,3 +269,8 @@ would need — writing them down now is not authorization to run them.
 See [README.md](README.md) for the concrete migration order and
 [SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md) if a future deployment must
 return to serverless.
+
+The remaining non-auth/non-scan workload classification and test order live in
+[GENERAL-API-AUDIT.md](GENERAL-API-AUDIT.md). Do not treat the scan isolation
+result as proof that bulk imports, solvers, archives or reports are safe on the
+general lane.
