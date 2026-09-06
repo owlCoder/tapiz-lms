@@ -25,9 +25,15 @@ starting this stack's own `caddy` service.
 - **Initial** (single API process, `DB_POOL_MAX=10`, direct private PostgreSQL,
   no PgBouncer) — described in ARCHITECTURE.md's capacity table, not the
   topology currently checked into `docker-compose.yml`.
-- **Burst** (`api1` + `api2` replicas, one `worker`, PgBouncer, one `scheduler`)
-  — what `docker-compose.yml` actually defines today. See ARCHITECTURE.md for
-  the full topology diagram and PgBouncer pool-sizing math.
+- **Burst, traffic-isolated by path** (`auth-api-1` + `auth-api-2` for
+  `/api/auth/login` only, `scan-api` for `/api/attendance/scan(-student)` only,
+  `general-api` for everything else, one `worker`, PgBouncer, one `scheduler`)
+  — what `docker-compose.yml` actually defines today, and what an actual k6
+  burst test measured passing (0 failures) on 2026-09-06. An earlier
+  undifferentiated `api1`/`api2` design was tried first and measured causing a
+  brief total outage under the same load — see ARCHITECTURE.md's Status
+  section and `loadtest/README.md` for the full topology diagram, PgBouncer
+  pool-sizing math, and why the split exists.
 
 Valkey stays in the architecture regardless of mode. Attendance and quiz
 submissions are buffered there before PostgreSQL flush, and several
@@ -44,23 +50,32 @@ cp apps/api/ops/vps/env.example apps/api/ops/vps/.env
 docker compose --env-file apps/api/ops/vps/.env \
   -f apps/api/ops/vps/docker-compose.yml config
 docker compose --env-file apps/api/ops/vps/.env \
-  -f apps/api/ops/vps/docker-compose.yml build api1 api2 worker scheduler
+  -f apps/api/ops/vps/docker-compose.yml build auth-api-1 auth-api-2 scan-api general-api worker scheduler
 ```
 
 Do not start this production-shaped stack against a port already owned by
 another Caddy instance. For a smoke test on the Aura host, omit this stack's
 `caddy` service and attach the route deliberately to the existing ingress.
 
-For the full burst-mode load test (2 API replicas + PgBouncer + worker +
-scheduler against fresh, disposable local Postgres/Valkey volumes — never Aiven,
-never the named production volumes), see [`loadtest/README.md`](loadtest/README.md).
-That harness never binds 80/443 (its Caddy listener uses a separate plain-HTTP
-`:8090` port instead) and is safe to run alongside another local Caddy/Aura
-Beats instance. It has already been run once (2026-09-06) — see that file's
-Status section for the result: the target burst scenario does not pass as
-architected today.
+For the full burst-mode load test (traffic-isolated auth-api-1/auth-api-2/
+scan-api/general-api lanes + PgBouncer + worker + scheduler against fresh,
+disposable local Postgres/Valkey volumes — never the AD Sistem production
+database, never the Aiven dev database, never the named production volumes),
+see [`loadtest/README.md`](loadtest/README.md). That harness never binds
+80/443 (its Caddy listener uses a separate plain-HTTP `:8090` port instead)
+and is safe to run alongside another local Caddy/Aura Beats instance. It has
+already been run three times (2026-09-06) — see that file's Status section:
+an undifferentiated two-replica design measured causing a brief total outage
+under the target 500-login + 50-QR-scan scenario, and the traffic-isolated
+topology currently checked in measured passing it with 0 failures.
 
 ## Production migration order
+
+**This section describes a future, separately-approved cutover. None of it has
+been executed, and nothing in this repository connects to the AD Sistem
+production database or the Aiven dev database automatically.** Do not run any
+step below against either database without Danijel's explicit approval at
+cutover time.
 
 1. Provision the dedicated host, firewall it to SSH and HTTP/HTTPS, and install
    Docker. Keep database/cache ports private.
@@ -73,7 +88,7 @@ architected today.
 5. Create a logical PostgreSQL dump containing the `public` and `billing`
    schemas. The `cron` schema is provider-specific and is intentionally replaced
    by the existing authenticated scheduled endpoints.
-6. Export and restore the Aiven Valkey RDB. This is required even after flushing:
+6. Export and restore the AD Sistem production Valkey RDB. This is required even after flushing:
    long-lived attendance assistant-lock keys encode first-scan ownership and
    must not silently disappear during migration.
 7. Restore into the private PostgreSQL container and verify schema/table counts,
@@ -83,9 +98,9 @@ architected today.
    quiz submit/flush, file access and every SSO callback through a temporary host.
 9. Lower DNS TTL, move `api.tapiz.site` to the new host, verify public TLS/CORS,
    and monitor errors, pool waiters, memory, disk and flush heartbeats.
-10. Keep Aiven intact and blocked from new writes for the rollback window. Take
-    an encrypted off-host backup of the new PostgreSQL and Valkey data before
-    decommissioning anything.
+10. Keep the AD Sistem production database intact and blocked from new writes
+    for the rollback window. Take an encrypted off-host backup of the new
+    PostgreSQL and Valkey data before decommissioning anything.
 
 Do not perform the dump/restore while the old API can still accept writes. Do
 not treat a same-disk Docker volume or dump as a backup; copy and restore-test an

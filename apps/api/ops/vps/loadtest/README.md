@@ -2,12 +2,13 @@
 
 Simulates the target scenario from `../ARCHITECTURE.md`'s "Burst" capacity mode — 2 API
 replicas, PgBouncer, one dedicated worker — against a **completely disposable local Docker
-stack**: fresh Postgres/Valkey volumes (never the production `postgres_data`/`valkey_data`
-volumes, never Aiven, never any dev/prod database). Safe to run alongside another local Caddy
-or Aura Beats instance — this stack does not bind port 80/443 at all (the load-balanced Caddy
-listener used by this harness runs on `:8090` instead — see step 3).
+stack**: fresh Postgres/Valkey volumes only. This never connects to the AD Sistem production
+PostgreSQL, never the Aiven-hosted dev PostgreSQL, and never the named production
+`postgres_data`/`valkey_data` volumes. Safe to run alongside another local Caddy or Aura Beats
+instance — this stack never binds port 80/443 (the load-balanced Caddy listener used by this
+harness runs on `:8090` instead — see step 3).
 
-## Status: run on 2026-09-06 — the burst causes a real, brief total outage
+## Status: run on 2026-09-06 — shared-lane outage found, then fixed by traffic isolation
 
 This harness was actually executed end-to-end on a MacBook (Docker Desktop, 2 vCPU/4 GB assigned
 to the daemon — see the container CPU limits in `../docker-compose.yml`, unrelated to the host's
@@ -49,24 +50,69 @@ succeeded against the disposable Postgres. Two burst runs were executed:
   including unrelated QR scans, got `503 no upstreams available` — not degraded latency, a total
   (if brief) outage. Both replicas recovered together once the login burst finished.
 
-**This means the target scenario (~500 parallel logins + 50 parallel QR scans) does NOT pass as
-architected today.** The bottleneck is exactly what `../ARCHITECTURE.md` predicted in principle
-(`bcryptjs` is CPU-bound and a large login burst saturates a Node process), but the actual failure
-mode is worse than "QR scans get slower": it is a **shared-fate outage**, because the health
-checker itself starves alongside real traffic and evicts every replica at once. Two replicas
-reduce the blast radius (halved latency) but do not prevent it, because bcrypt work on each
-replica is still enough to starve that replica's own event loop, including its own health
-endpoint. Candidate next steps for the user to decide on (not implemented here): more replicas
-(reduces per-replica share further but doesn't remove the shared-fate mechanism), a longer
-`health_timeout`/looser health check tuned specifically to survive a login burst (trades outage
-risk for slower detection of an actually-dead replica), or revisiting `bcryptjs` for a
-thread-pool-based bcrypt implementation compatible with the existing `$2a$`/`$2b$` hash format
-(requires a hash-compatibility test first, not a silent swap).
+**This meant the target scenario (~500 parallel logins + 50 parallel QR scans) did NOT pass as
+architected in Runs 1-2.** The bottleneck was exactly what `../ARCHITECTURE.md` predicted in
+principle (`bcryptjs` is CPU-bound and a large login burst saturates a Node process), but the
+actual failure mode was worse than "QR scans get slower": it was a **shared-fate outage**,
+because the health checker itself starved alongside real traffic and evicted every replica at
+once. More replicas on a single shared lane would only have reduced the blast radius, not removed
+the shared-fate mechanism — the login lane and the scan lane were the same containers.
+
+### Run 3 — traffic isolation by path (the fix)
+
+Rather than add more replicas to the same shared lane or loosen the health-check timeout (both of
+which only reduce the symptom without protecting the scan lane specifically), the architecture was
+changed to isolate traffic onto separate containers, all running the same image:
+
+- `auth-api-1` / `auth-api-2` — serve **only** `POST /api/auth/login`.
+- `scan-api` — serves **only** `POST /api/attendance/scan` and `/api/attendance/scan-student`.
+- `general-api` — everything else, plus the scheduler's private `:8080` cron calls.
+- `worker` stays exactly one instance, unchanged.
+- PgBouncer and Valkey stay shared across all lanes, unchanged — this was never where the
+  bottleneck was.
+
+Caddy routes by exact path match (see `../Caddyfile`) — narrowest routes first, catch-all last.
+The same 500-login + 50-QR-scan k6 burst was re-run against this topology, through Caddy's
+`:8090` load-test listener exactly as in Run 2, with a fresh disposable seed:
+
+- **Login latency was essentially unchanged** (median ~16.6s, p95 ~16.7s) — expected, since
+  `auth-api-1`/`auth-api-2` still do the same total bcryptjs CPU work as before. Isolating traffic
+  does not make bcrypt faster.
+- **All 550 checks passed, 0 failures** (`login: 200`: 500/500, `scan: not 5xx`: 50/50) — no 503s
+  anywhere, and Caddy's logs recorded zero health-checker eviction events during the entire run
+  (compare to Run 2's `"HTTP request failed"` pair and `"no upstreams available"` 503s).
+- **QR scan latency**: median ~2.7ms, p95 ~5.4ms — not just "not degraded", actually faster than
+  the very first single-container smoke test, because `scan-api` was never touched by the login
+  burst's CPU cost at all. `docker stats` during the run confirmed this directly: `auth-api-1`/
+  `auth-api-2` pegged at ~100-108% CPU for the login burst's duration while `scan-api` and
+  `general-api` stayed at 0-11% throughout.
+
+**Traffic isolation fixes the shared-fate outage.** It does not make logins fast — that remains a
+`bcryptjs` CPU cost, unresolved, and out of scope to fix here without a separate hash-compatibility
+test (see `../CLAUDE.md`'s "no bcrypt implementation change without a hash-format compatibility
+test" rule). What it does is guarantee that however slow or saturated the login lane gets, it can
+never take unrelated QR scan traffic down with it, because they no longer share a process, an
+event loop, or a health check.
+
+**This first pass covers exactly two traffic classes (login, QR scan) because those are the two
+the original 500+50 scenario named and this harness actually measured.** The same shared-process
+risk applies to any other CPU-heavy or long-running route on `general-api` today — bulk student
+import, timetable/schedule generation, PDF/Excel report generation, bulk edits/exports, password
+reset (also bcrypt), or a poorly-bounded DB query or large JSON payload. `general-api` is not yet
+isolated internally by risk class, and none of those routes have been profiled or load-tested. A
+follow-up audit should classify every endpoint by CPU/DB cost and request duration, then load-test
+the riskiest categories the same way this file did for login/scan, before deciding whether
+`general-api` itself needs to split into an interactive lane and a separate heavy-compute/admin
+lane (with those long-running operations eventually moved to a job/worker model with a status
+endpoint instead of holding an HTTP request and event loop for their full duration). Not
+implemented here — this file only proves the login/scan split works for the two routes actually
+tested.
 
 Everything below (PgBouncer pool/waiter stats, Valkey restart persistence, scheduler retry
-behavior) was exercised structurally during this same session (stack came up healthy, schema
-pushed, scheduler container ran and stayed healthy) but not re-captured with fresh numbers in
-this file — re-run steps 4-6 if those specific numbers are needed for a future report.
+behavior) was exercised structurally during this session (stack came up healthy, schema pushed,
+scheduler container ran and stayed healthy in both the shared-lane and isolated-lane topologies)
+but not re-captured with fresh numbers in this file — re-run steps 4-6 if those specific numbers
+are needed for a future report.
 
 ## 1. Start the disposable stack
 
@@ -83,7 +129,7 @@ cp env.example .env
 
 docker compose --env-file .env \
   -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
-  up -d --build postgres valkey pgbouncer api1 api2 worker scheduler caddy
+  up -d --build postgres valkey pgbouncer auth-api-1 auth-api-2 scan-api general-api worker scheduler caddy
 
 # Wait for every service to report healthy:
 docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml ps
@@ -91,8 +137,10 @@ docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.
 
 Host ports (override via `.env` if any collide with something else already running):
 `LOADTEST_POSTGRES_PORT` (default 55432), `LOADTEST_PGBOUNCER_PORT` (56432),
-`LOADTEST_API1_PORT` (58081), `LOADTEST_API2_PORT` (58082), `LOADTEST_WORKER_PORT` (58083),
-`LOADTEST_CADDY_PORT` (8090 — plain HTTP, load-balanced across api1/api2, never 80/443).
+`LOADTEST_AUTH_API1_PORT` (58081), `LOADTEST_AUTH_API2_PORT` (58082),
+`LOADTEST_SCAN_API_PORT` (58084), `LOADTEST_GENERAL_API_PORT` (58085),
+`LOADTEST_WORKER_PORT` (58083), `LOADTEST_CADDY_PORT` (8090 — plain HTTP, path-routed across
+the isolated lanes exactly like production, never 80/443).
 
 ## 2. Push schema and seed fixture data
 
@@ -123,10 +171,9 @@ DATABASE_URL="postgres://tapiz:<password>@localhost:55432/tapiz" \
 
 ## 3. Run the burst: 500 logins + 50 QR scans, overlapping
 
-Point k6 at Caddy's load-balanced `:8090` endpoint, not at one replica's mapped port directly —
-hitting a single replica (e.g. `:58081`) only exercises that one process and understates how much
-the burst actually degrades the service, since it never triggers Caddy's health-check eviction
-behavior described in the Status section above:
+Point k6 at Caddy's path-routed `:8090` endpoint, not at one lane's mapped port directly — hitting
+a single container (e.g. `:58081`) only exercises that one lane and doesn't exercise the actual
+routing this test is meant to validate:
 
 ```bash
 cd apps/api/ops/vps/loadtest
@@ -146,8 +193,8 @@ k6's summary reports `http_req_duration` p50/p95/p99 directly, plus this script'
 `login_success`/`login_failure`/`scan_success`/`scan_failure` counters and
 `login_duration_ms`/`scan_duration_ms` trends. Copy the actual printed numbers into whatever
 report references this run — do not paraphrase them as "passed"/"failed" without the numbers
-attached. To reproduce Run 1's api1-only comparison instead, use
-`LOADTEST_API_BASE_URL=http://host.docker.internal:58081`.
+attached. To reproduce Run 1's single-lane comparison instead, use
+`LOADTEST_API_BASE_URL=http://host.docker.internal:58081` (hits `auth-api-1` directly).
 
 ## 4. Observe infrastructure state during/after the burst
 
@@ -214,15 +261,25 @@ docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.
   real weekly/monthly cycle.
 - Anything about DNS/TLS cutover, which never happens in this harness.
 
-## What this harness DID prove (2026-09-06 run)
+## What this harness DID prove (2026-09-06 runs)
 
 - The burst-mode Compose stack actually builds and starts healthy end-to-end, including
   PgBouncer and the scheduler — this was previously unverified only because of a sandbox Docker
   Hub restriction, not a code problem (see git history for that earlier state).
 - Two real bugs in `../docker-compose.yml`, both now fixed (see Status above): a build-context
   path that was one directory short, and a PgBouncer image tag that never existed.
-- The 500-login + 50-QR-scan target scenario does not pass as architected: it causes a real,
-  reproducible ~5-second total outage (`503 no upstreams available` from Caddy, both replicas
-  simultaneously) for any traffic in flight during the login burst, because bcryptjs CPU work
-  starves the health-check endpoint alongside real requests. This is a stronger claim than
-  "QR scan latency degrades" — re-verify it is still true after any mitigation is attempted.
+- A shared login+scan lane (Runs 1-2) does not pass the 500-login + 50-QR-scan target scenario:
+  it causes a real, reproducible ~5-second total outage (`503 no upstreams available` from Caddy,
+  both replicas simultaneously) for any traffic in flight during the login burst, because
+  bcryptjs CPU work starves the health-check endpoint alongside real requests.
+- Isolating login (`auth-api-1`/`auth-api-2`) onto separate containers from QR scan (`scan-api`)
+  and everything else (`general-api`) — same image, different Caddy path routing — fixes this
+  (Run 3): 550/550 checks passed, 0 failures, 0 Caddy health-checker events, and QR scan latency
+  actually improved (median ~2.7ms) because the scan lane's event loop is now structurally
+  unreachable by the login burst's CPU cost. Login latency itself is unchanged (bcryptjs is still
+  bcryptjs) — this fixes the outage, not the underlying hashing cost.
+- This only covers the two traffic classes the original scenario named. Other CPU-heavy or
+  long-running `general-api` routes (bulk import, schedule generation, report/PDF/Excel
+  generation, bulk edits/exports, password reset) have not been profiled or load-tested and could
+  cause the same kind of shared-fate problem on whichever lane they land on — see the note above
+  this section for the recommended next audit.

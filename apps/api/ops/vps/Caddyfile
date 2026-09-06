@@ -9,29 +9,88 @@
     Strict-Transport-Security "max-age=31536000; includeSubDomains"
   }
 
-  reverse_proxy api1:3001 api2:3001 {
-    lb_policy round_robin
-    health_uri /api/health/live
-    health_interval 10s
-    health_timeout 5s
-    header_up X-Real-IP {http.request.remote.host}
-    header_up X-Forwarded-Proto {http.request.scheme}
-    header_up X-Forwarded-Host {http.request.host}
-    transport http {
-      dial_timeout 5s
-      response_header_timeout 30s
-      read_timeout 120s
+  # Traffic isolation by path (2026-09-06, see ARCHITECTURE.md's Status section): a real k6
+  # burst test proved a single shared lane is not safe — 500 overlapping /auth/login calls
+  # saturate bcryptjs badly enough to starve BOTH replicas' health endpoints at once, so Caddy
+  # evicted every upstream and returned 503 to unrelated /attendance/scan traffic for several
+  # seconds. Routing login and scan onto physically separate containers makes that shared-fate
+  # failure structurally impossible: a login burst can only ever exhaust auth-api-1/auth-api-2's
+  # own CPU and its own health check, never scan-api's.
+  #
+  # Order matters: Caddy matches the first satisfied route block, so the narrowest paths
+  # (login, scan) must come before the catch-all.
+
+  # Login lane: ONLY this one route. Two containers so the burst's CPU cost still spreads
+  # across cores the way the old api1/api2 pair did, but isolated from everything else.
+  @authLogin {
+    path /api/auth/login
+    method POST
+  }
+  handle @authLogin {
+    reverse_proxy auth-api-1:3001 auth-api-2:3001 {
+      lb_policy round_robin
+      health_uri /api/health/live
+      health_interval 10s
+      health_timeout 5s
+      header_up X-Real-IP {http.request.remote.host}
+      header_up X-Forwarded-Proto {http.request.scheme}
+      header_up X-Forwarded-Host {http.request.host}
+      transport http {
+        dial_timeout 5s
+        response_header_timeout 30s
+        read_timeout 120s
+      }
+    }
+  }
+
+  # Scan lane: the QR/manual attendance hot path this whole split exists to protect. Never
+  # shares a container with the login lane.
+  @attendanceScan {
+    path /api/attendance/scan /api/attendance/scan-student
+    method POST
+  }
+  handle @attendanceScan {
+    reverse_proxy scan-api:3001 {
+      health_uri /api/health/live
+      health_interval 10s
+      health_timeout 5s
+      header_up X-Real-IP {http.request.remote.host}
+      header_up X-Forwarded-Proto {http.request.scheme}
+      header_up X-Forwarded-Host {http.request.host}
+      transport http {
+        dial_timeout 5s
+        response_header_timeout 30s
+        read_timeout 120s
+      }
+    }
+  }
+
+  # Everything else (subjects, materials, grades, forms, knowledge, admin, other /auth/* and
+  # /attendance/* routes, etc.) — not measured as a bottleneck by the burst test, but must stay
+  # off the login and scan lanes so it can never recreate the shared-fate failure either.
+  handle {
+    reverse_proxy general-api:3001 {
+      health_uri /api/health/live
+      health_interval 10s
+      health_timeout 5s
+      header_up X-Real-IP {http.request.remote.host}
+      header_up X-Forwarded-Proto {http.request.scheme}
+      header_up X-Forwarded-Host {http.request.host}
+      transport http {
+        dial_timeout 5s
+        response_header_timeout 30s
+        read_timeout 120s
+      }
     }
   }
 }
 
-# Private-network-only plaintext listener for the scheduler's cron calls (never published to
-# a host port — only reachable from other containers on the `private` Compose network). Load
-# balances across the same two replicas as the public site block, so the scheduler never
-# depends on either replica individually.
+# Private-network-only plaintext listener for the scheduler's cron calls (never published to a
+# host port — only reachable from other containers on the `private` Compose network). Cron jobs
+# are general-purpose application calls, not login/scan traffic, so this routes to general-api —
+# the scheduler must never depend on the login or scan lanes either.
 :8080 {
-  reverse_proxy api1:3001 api2:3001 {
-    lb_policy round_robin
+  reverse_proxy general-api:3001 {
     health_uri /api/health/live
     health_interval 10s
     health_timeout 5s

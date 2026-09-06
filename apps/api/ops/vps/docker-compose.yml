@@ -126,11 +126,27 @@ services:
     pids_limit: 64
     logging: *logging
 
-  # Burst-mode API replicas. DISABLE_BACKGROUND_WORKERS keeps flush timers out of both
-  # replicas — the dedicated `worker` service below is the only process that runs them, so a
-  # replica restart never doubles a flush or drops it. Both replicas connect through PgBouncer
-  # (DATABASE_URL), not directly to postgres — see the `pgbouncer` service above.
-  api1:
+  # Traffic-isolated API lanes (2026-09-06, replacing an undifferentiated api1/api2 pair after
+  # a real k6 burst test proved it insufficient — see ARCHITECTURE.md's Status section). All
+  # three lanes run the exact same image; only the container identity and Caddy's path-based
+  # routing differ. The point is to make it structurally impossible for a login burst's bcryptjs
+  # CPU cost to starve the event loop that a concurrent QR scan depends on — the measured failure
+  # was Caddy's health checker itself timing out on BOTH old api1/api2 during a login burst,
+  # which evicted every upstream and 503'd unrelated scan traffic. Separate containers for
+  # separate lanes means a login-lane container being CPU-saturated cannot make the scan-lane
+  # container's own health check time out, because it is a different process on a different core
+  # budget entirely.
+  #
+  # DISABLE_BACKGROUND_WORKERS keeps flush timers out of every lane — `worker` below is the only
+  # process that runs them. All lanes connect through PgBouncer (DATABASE_URL), not directly to
+  # postgres — see the `pgbouncer` service above.
+
+  # Login lane: serves ONLY POST /api/auth/login (see Caddyfile). This is deliberately the
+  # narrowest possible surface — the one route the burst test actually measured saturating a
+  # process's CPU with bcryptjs compares. Two containers so a login burst's CPU cost has 2 cores
+  # to spread across before it can saturate either one, same as the previous api1/api2 pair, but
+  # now walled off from scan-api and general-api instead of sharing a lane with them.
+  auth-api-1:
     <<: *api-base
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:
@@ -138,7 +154,7 @@ services:
       PORT: 3001
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
-      DB_POOL_MAX: ${API_REPLICA_DB_POOL_MAX:-5}
+      DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
       VALKEY_URL: redis://valkey:6379
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
@@ -159,7 +175,7 @@ services:
     mem_limit: 1536m
     pids_limit: 128
 
-  api2:
+  auth-api-2:
     <<: *api-base
     env_file: ${TAPIZ_ENV_FILE:-.env}
     environment:
@@ -167,7 +183,76 @@ services:
       PORT: 3001
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
-      DB_POOL_MAX: ${API_REPLICA_DB_POOL_MAX:-5}
+      DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
+      VALKEY_URL: redis://valkey:6379
+      DISABLE_BACKGROUND_WORKERS: "true"
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    expose: ["3001"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 45s
+    cpus: "2.00"
+    mem_limit: 1536m
+    pids_limit: 128
+
+  # Scan lane: serves ONLY POST /api/attendance/scan and /api/attendance/scan-student (see
+  # Caddyfile) — the QR/manual attendance hot path this whole isolation exists to protect. A
+  # login burst on auth-api-1/auth-api-2 cannot touch this container's event loop or its own
+  # health endpoint, so Caddy can never evict it for a reason that has nothing to do with its
+  # own load. One container: this lane's own request cost (a Valkey Lua dedup script, no
+  # bcrypt) is cheap, so it does not need the same replica count as the login lane.
+  scan-api:
+    <<: *api-base
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
+      DB_SSL: "false"
+      DB_POOL_MAX: ${SCAN_API_DB_POOL_MAX:-5}
+      VALKEY_URL: redis://valkey:6379
+      DISABLE_BACKGROUND_WORKERS: "true"
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    expose: ["3001"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 45s
+    cpus: "1.00"
+    mem_limit: 1024m
+    pids_limit: 128
+
+  # General lane: every other API route (subjects, materials, grades, forms, knowledge, admin,
+  # etc.). Not measured as a bottleneck by the burst test, but must not be collapsed back into
+  # the login lane — that would silently recreate the shared-fate failure this split exists to
+  # remove. One container for now; add a second the same way as auth-api-2 if this lane's own
+  # traffic ever needs it.
+  general-api:
+    <<: *api-base
+    env_file: ${TAPIZ_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
+      DB_SSL: "false"
+      DB_POOL_MAX: ${GENERAL_API_DB_POOL_MAX:-5}
       VALKEY_URL: redis://valkey:6379
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
@@ -190,9 +275,9 @@ services:
 
   # The only process running attendance/quiz flush timers (DISABLE_BACKGROUND_WORKERS unset).
   # Never exposed on the network — no `ports`/`expose` — so it takes zero public HTTP traffic;
-  # api1/api2 handle all inbound requests. It still binds its own local port 3001 internally
-  # (index.ts always calls `serve()`), which is harmless since nothing on the private network
-  # is told to route to it and Caddy only ever load-balances across api1/api2.
+  # the auth-api/scan-api/general-api lanes handle all inbound requests. It still binds its own
+  # local port 3001 internally (index.ts always calls `serve()`), which is harmless since nothing
+  # on the private network is told to route to it and Caddy only ever routes to the three lanes.
   worker:
     <<: *api-base
     env_file: ${TAPIZ_ENV_FILE:-.env}
@@ -223,10 +308,10 @@ services:
   # Private cron caller: replays the cadences currently owned by .github/workflows/*.yml over
   # the Docker network, authenticated with the same CRON_SECRET. Does not replace those GitHub
   # workflows yet — see README.md's "Scheduler" section for the exact condition under which
-  # they may be turned off. Calls through Caddy's internal load-balanced upstream (both
-  # api1/api2), never a single hardcoded replica, so one replica restarting does not stall a
-  # cadence. Persists last-run/failure state on a named volume so a container restart does not
-  # forget what already ran today.
+  # they may be turned off. Calls through Caddy's internal :8080 listener, which routes into
+  # general-api (see Caddyfile) — cron jobs are not login/scan traffic — so a login burst on the
+  # auth lane never stalls a cadence. Persists last-run/failure state on a named volume so a
+  # container restart does not forget what already ran today.
   scheduler:
     build:
       context: ../../../..
@@ -254,10 +339,11 @@ services:
     logging: *logging
 
   # Sole public ingress (80/443). On a host shared with Aura Beats, no other Caddy instance
-  # may bind 80/443 — see README.md's "Shared host" note. Also serves an internal-only
-  # plaintext listener on :8080 (private network only, not published) that load-balances
-  # api1/api2 for the scheduler's private cron calls, so the scheduler never depends on a
-  # single hardcoded replica.
+  # may bind 80/443 — see README.md's "Shared host" note. Routes by path to the three isolated
+  # lanes below (see Caddyfile) — this is the mechanism that keeps a login burst's bcryptjs CPU
+  # cost from ever starving the scan lane's event loop or health endpoint. Also serves an
+  # internal-only plaintext listener on :8080 (private network only, not published) for the
+  # scheduler's private cron calls, routed to general-api.
   caddy:
     image: caddy:2.10-alpine
     env_file: ${TAPIZ_ENV_FILE:-.env}
@@ -269,9 +355,13 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      api1:
+      auth-api-1:
         condition: service_healthy
-      api2:
+      auth-api-2:
+        condition: service_healthy
+      scan-api:
+        condition: service_healthy
+      general-api:
         condition: service_healthy
     networks: [private]
     healthcheck:

@@ -32,15 +32,16 @@ constraints.
   required on a VPS.
 - `DISABLE_BACKGROUND_WORKERS` (already read in `index.ts`) must stay a plain
   env-gated boolean check, not something that assumes a particular number of
-  running replicas — burst mode's `api1`/`api2`/`worker` split and the
-  single-process serverless target both rely on the same flag meaning the
-  same thing.
+  running replicas or lanes — burst mode's `auth-api-1`/`auth-api-2`/
+  `scan-api`/`general-api`/`worker` split and the single-process serverless
+  target both rely on the same flag meaning the same thing.
 
 ## If reverting FROM burst mode specifically
 
-Burst mode (`api1` + `api2` + `worker` + `pgbouncer` + `scheduler`, see
-ARCHITECTURE.md) is itself a VPS-only capacity mode, not a separate deployment
-target from the single-process VPS baseline. Reverting from burst mode to
+Burst mode (`auth-api-1` + `auth-api-2` + `scan-api` + `general-api` +
+`worker` + `pgbouncer` + `scheduler`, see ARCHITECTURE.md) is itself a
+VPS-only capacity mode, not a separate deployment target from the
+single-process VPS baseline. Reverting from burst mode to
 serverless follows the same steps below as reverting from the single-process
 baseline — there is no separate "burst → serverless" path. The one thing worth
 re-checking: PgBouncer's transaction-pool-mode constraints (no session state,
