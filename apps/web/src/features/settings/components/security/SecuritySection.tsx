@@ -13,12 +13,14 @@ import { SignInHistorySection } from "./SignInHistorySection";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { SettingsDisclosure } from "../shared/SettingsDisclosure";
 import { SettingsPageSection } from "../shared/SettingsPageSection";
+import { useToast } from "../../../../shared/hooks/useToast";
 
 type SecurityItem = "password" | "passkeys" | "sessions" | "sign-ins" | "connected-apps" | null;
 
 export function SecuritySection() {
   const { t } = useNamespace("settings");
   const { t: tDashboard } = useNamespace("dashboard");
+  const { showToast } = useToast();
   const { user } = useAuth();
   const [expanded, setExpanded] = useState<SecurityItem>(null);
   const [showQrScanner, setShowQrScanner] = useState(false);
@@ -84,9 +86,9 @@ export function SecuritySection() {
             id="security-passkeys"
             icon={<Key size={17} />}
             title={tDashboard("passkeys.title")}
-            description={tDashboard("passkeys.explainer")}
+            description={tDashboard("passkeys.adminDisabled")}
             open={expanded === "passkeys"}
-            onToggle={() => toggle("passkeys")}
+            onToggle={() => showToast(tDashboard("passkeys.adminDisabled"), false)}
           >
             <PasskeysSection />
           </SettingsDisclosure>

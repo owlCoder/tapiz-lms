@@ -12,7 +12,8 @@ import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard, useSessionEn
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
-import { signInWithPasskey, passkeySupported } from "../../features/settings";
+import { passkeySupported } from "../../features/settings";
+import { useToast } from "../../shared/hooks/useToast";
 import type { UserRole } from "../../types/UserRole";
 import "../../css/auth-page.css";
 
@@ -37,6 +38,7 @@ export default function LoginPage() {
   useApplySkin();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
 
   const sessionEndedReason = useSessionEndedNotice();
 
@@ -84,27 +86,7 @@ export default function LoginPage() {
     return true;
   };
 
-  /**
-   * Passkey sign-in (#155). Deliberately does not route through 2FA: a passkey is already two
-   * factors by construction (possession of the authenticator plus the user verification it
-   * performs), so the server returns a full session and there is no second step to run here.
-   */
-  const handlePasskeyLogin = async () => {
-    setLoading(true);
-    setError("");
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    localStorage.removeItem("facultyLogoUrl");
-    storeRefreshToken(null);
-    const result = await signInWithPasskey();
-    if (!result.ok) {
-      // A dismissed system prompt is a normal choice, not a failure worth shouting about.
-      if (!result.cancelled) triggerShake(t("passkeys.signInFailed"));
-      setLoading(false);
-      return;
-    }
-    if (!applyLogin(result.data)) setLoading(false);
-  };
+  const handlePasskeyLogin = () => showToast(t("passkeys.adminDisabled"), false);
 
   const handleLogin = async (email: string, password: string) => {
     setLoading(true);

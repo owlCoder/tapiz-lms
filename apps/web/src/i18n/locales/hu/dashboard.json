@@ -320,6 +320,7 @@
   },
   "passkeys": {
     "title": "Belépési kulcsok",
+    "adminDisabled": "A belépési kulcsokat az adminisztrátor jelenleg letiltotta.",
     "loading": "Betöltés...",
     "descEmpty": "Jelentkezzen be ujjlenyomattal, arcfelismeréssel vagy biztonsági kulccsal jelszó helyett.",
     "descCount": "{{count}} mentett kulcs",

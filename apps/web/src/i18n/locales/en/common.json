@@ -340,6 +340,7 @@
     "FORM_NOT_AVAILABLE": "Form is not available.",
     "FORM_NOT_LINKED": "Form is not linked to a subject and cannot be shared.",
     "FORM_ALREADY_RESPONDED": "You have already responded to this form.",
+    "REQUEST_TOO_LARGE": "The request is too large.",
     "FILE_TOO_LARGE": "File must not be larger than {{maxMb}} MB.",
     "FILE_WRONG_SUBMISSION": "File does not belong to your submission.",
     "FILE_WRONG_MATERIAL": "File does not belong to this material.",

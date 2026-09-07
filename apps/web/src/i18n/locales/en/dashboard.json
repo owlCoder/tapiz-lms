@@ -321,6 +321,7 @@
   },
   "passkeys": {
     "title": "Passkeys",
+    "adminDisabled": "Passkeys are currently disabled by the administrator.",
     "loading": "Loading...",
     "descEmpty": "Sign in with your fingerprint, face, or a security key instead of a password.",
     "descCount": "{{count}} passkey saved",

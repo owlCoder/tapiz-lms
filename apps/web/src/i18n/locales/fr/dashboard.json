@@ -320,6 +320,7 @@
   },
   "passkeys": {
     "title": "Clés d'accès",
+    "adminDisabled": "Les clés d'accès sont actuellement désactivées par l'administrateur.",
     "loading": "Chargement...",
     "descEmpty": "Connectez-vous avec votre empreinte, votre visage ou une clé de sécurité au lieu d'un mot de passe.",
     "descCount": "{{count}} clé enregistrée",

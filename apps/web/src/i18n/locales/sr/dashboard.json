@@ -320,6 +320,7 @@
   },
   "passkeys": {
     "title": "Pristupni ključevi",
+    "adminDisabled": "Pristupni ključevi su trenutno onemogućeni od strane administratora.",
     "loading": "Učitavanje...",
     "descEmpty": "Prijavite se otiskom prsta, licem ili sigurnosnim ključem umesto lozinkom.",
     "descCount": "{{count}} sačuvan ključ",
