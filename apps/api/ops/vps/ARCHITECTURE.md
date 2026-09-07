@@ -114,13 +114,48 @@ distinction in mind:
   test first — not implemented or decided here. Native `bcrypt` (libuv
   threadpool) has since replaced `bcryptjs` — see `GENERAL-API-AUDIT.md`'s
   "Third pass" — so this line is historical; do not read it as still-open.
+- **Implemented and verified by an actual local run under a real 2 vCPU / 4 GB
+  constraint (2026-09-07)** — this is a *separate, smaller* profile than the
+  "at least 4 vCPU / 8 GB" unconstrained topology measured on 2026-09-06 above,
+  added specifically to size a real small VPS rather than assume the
+  unconstrained Docker Desktop default. Do not conflate the two: the
+  2026-09-06 "500 logins + 50 scans, 0 failures" result was measured with no
+  CPU/memory limits beyond the per-service `cpus`/`mem_limit` values already in
+  `docker-compose.yml` (summing to ~10.25 vCPU / ~9.6 GB); it does **not**
+  establish that 500 concurrent logins works on a 2 vCPU / 4 GB VPS. Under
+  `docker-compose.constrained-override.yml`'s 2 vCPU / 4 GB budget:
+  - **50-login burst: PASS** (50/50 logins succeeded, 5/5 QR scans succeeded)
+    once CPU was reallocated toward the two login lanes (`auth-api-1`/
+    `auth-api-2` at 0.7 vCPU each) after an initial proportional-split
+    allocation failed completely.
+  - **100-login burst: FAIL** (0/100 succeeded, every request timed out at
+    k6's 30s ceiling) at the same allocation, run in the same k6 invocation
+    immediately after the passing 50-login burst.
+  - The bottleneck is CPU starvation on `bcryptjs`/native-`bcrypt` password
+    verification, not PgBouncer or PostgreSQL: `docker stats` showed both
+    login lanes pinned at their exact CPU cap for the full 30s duration, while
+    `SHOW POOLS` (see PgBouncer note below) showed `cl_waiting=0` throughout —
+    the connection pool was never queuing.
+  - **Do not describe a 2 vCPU / 4 GB VPS as "500-login capable."** It is only
+    measured, locally, as handling a ~50-concurrent-login burst; the ceiling
+    between 50 and 100 concurrent logins on this profile is real and
+    unresolved without either more real CPU or a confirmed less-concentrated
+    arrival pattern. See `loadtest/README.md`'s "Status: constrained-profile
+    sizing run" section for the full numbers.
+  - The success that *is* established at this size: traffic isolation
+    continues to prevent the shared-fate outage pattern found in the
+    2026-09-06 unconstrained run — the CPU ceiling under constrained
+    resources is a clean, bounded timeout on the login lane specifically, not
+    a cross-lane 503 outage.
 - **REAL OVH VALIDATION: NOT RUN — MANUAL ACTIVATION STEP.** Every capacity/
   sizing number in this document (2vCPU/4GB constrained profile, PgBouncer pool
   sizes, `max_slot_wal_keep_size`, load-test results) comes from local Docker
   Desktop testing only. None of it has been validated against the real target
-  OVH host. Do not treat a clean local constrained run as production readiness
-  — see `loadtest/README.md`'s labeling convention for how each run must be
-  captioned.
+  OVH host — Docker Desktop's CPU throttling and a real host's scheduler are
+  not identical, so even the local pass/fail boundary above is directional,
+  not a production capacity guarantee. Do not treat a clean local constrained
+  run as production readiness — see `loadtest/README.md`'s labeling
+  convention for how each run must be captioned.
 
 ## Runtime boundary
 

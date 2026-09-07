@@ -132,11 +132,15 @@ in Pass 2 is preparation, not yet a point of no return.
    schemas, same scope as Pass 1) now that writes are frozen. This dump — not
    Pass 1's — is the one that gets restored into the real production VPS
    database.
-5. Export the Valkey RDB/AOF state (same freeze window, after the flush in
+5. Export the Aiven Valkey state (same freeze window, after the flush in
    step 3) — assistant locks and any remaining pending buffer state are
    long-lived and must not silently disappear during the cutover, per
    `ARCHITECTURE.md`'s existing "Backup, restore-test and observability"
-   section.
+   section. This is the same external Aiven Valkey instance the old Vercel
+   API already points at — there is no VPS-local Valkey to export from or
+   into (see ARCHITECTURE.md's "Seasonal dual-runtime model"); this step
+   exists to capture Valkey's own state at the freeze point, not to move it
+   between two Valkey instances.
 6. Both artifacts (PostgreSQL dump + Valkey export) must be encrypted and
    copied off-host immediately — never treat the working directory they were
    generated into as the backup itself.
@@ -151,7 +155,13 @@ in Pass 2 is preparation, not yet a point of no return.
    container (the one that will actually serve `api.tapiz.site` after DNS
    moves) — not the staging environment from Pass 1, which is separate
    infrastructure and is torn down by this point.
-2. Restore the Valkey export into the real production VPS's Valkey container.
+2. Confirm the real production VPS's `.env` points `VALKEY_URL` at the same
+   external Aiven Valkey instance the old Vercel API already used — there is
+   no separate VPS-local Valkey to restore the export into. The exported
+   Valkey state from step 5 above is a backup artifact of that shared
+   instance's state at freeze time, kept for disaster recovery, not
+   something normally replayed back into a live Aiven Valkey during a
+   routine cutover.
 3. Verify: schema/table counts, row counts for identity/attendance/grades/
    knowledge/billing tables, constraints, and **sequence values specifically**
    (a sequence pointing below the max existing ID is the single most common
@@ -213,10 +223,10 @@ in Pass 2 is preparation, not yet a point of no return.
    before the next attempt — this reconciliation step has no automation in
    this repository and must be planned for explicitly if rollback is ever
    actually invoked, not assumed to be a clean revert.
-6. Take an encrypted, off-host backup of the new VPS's PostgreSQL and Valkey
-   data before decommissioning anything from the old environment — the
-   rollback window's safety depends on the old environment still existing,
-   not on the new backup alone.
+6. Take an encrypted, off-host backup of the new VPS's PostgreSQL data and
+   the shared Aiven Valkey state before decommissioning anything from the
+   old environment — the rollback window's safety depends on the old
+   environment still existing, not on the new backup alone.
 
 ## What this runbook explicitly does not cover
 

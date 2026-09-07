@@ -27,8 +27,8 @@ pairing works, and must never be described as if it does.
 | [replication-status.mjs](replication-status.mjs) | Reports publisher/subscriber replication state and lag. |
 | [schema-parity.mjs](schema-parity.mjs) | Diffs schema between publisher and subscriber; non-zero exit on drift. Logical replication does not replicate DDL — this is how drift is caught. |
 | [sync-sequences.mjs](sync-sequences.mjs) | Copies real sequence state (not an arbitrary MAX+increment) from source to target after a promotion, with dual source/target sanity checks against `MAX(id)`. |
-| [wait-for-barrier.mjs](wait-for-barrier.mjs) | Captures a WAL barrier and waits until the subscriber has **applied** it (not merely received it) before a cutover is allowed to proceed. |
-| `local-test/` | Disposable two-container local integration test proving the toolkit's mechanics end to end (INSERT/UPDATE/DELETE replication, DDL-drift detection, sequence sync, barrier wait, clean subscription teardown). |
+| [wait-for-barrier.mjs](wait-for-barrier.mjs) | Captures a WAL barrier and waits until **both** hold on the subscriber: the apply worker has reached that LSN (`pg_stat_subscription.latest_end_lsn`, proving **applied**, not merely received), **and** every table in `pg_subscription_rel` reports `srsubstate` `r`/`s` (proving each table's initial tablesync has actually finished). Checking only the LSN is not sufficient — a table with pre-existing rows can still be mid-initial-copy while the subscription's overall WAL position has already passed the barrier; this exact gap was found and fixed via the local Docker proof (see the seasonal-cutover task's final report). |
+| `local-test/` | Disposable two-container local integration test proving the toolkit's mechanics end to end (INSERT/UPDATE/DELETE replication, DDL-drift detection, sequence sync, barrier + tablesync-completion wait, clean subscription teardown). |
 | [INBOUND-CALLBACK-AUDIT.md](INBOUND-CALLBACK-AUDIT.md) | What OAuth/SSO/webhook configuration (spoke-side, not this repo) needs updating during a real cutover so it points at the currently-authoritative runtime. |
 
 ## Version note

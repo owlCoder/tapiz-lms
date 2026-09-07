@@ -1,9 +1,18 @@
 # Tapiz LMS API — VPS deployment
 
-This stack is the migration target for the LMS API, PostgreSQL and Valkey. The
-web application can remain on Vercel and continue calling `https://api.tapiz.site/api`.
-PostgreSQL and Valkey have no host ports and are reachable only on the private
-Compose network.
+This stack is one of two **permanent, seasonal** production runtimes for the
+LMS API and PostgreSQL — see [ARCHITECTURE.md](ARCHITECTURE.md)'s "Seasonal
+dual-runtime model" and [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md)
+for the full model. It is authoritative during the active semester; Vercel
+Functions + Aiven PostgreSQL are authoritative during the low-traffic period,
+with the VPS fully shut down. Neither is a temporary bridge to the other. The
+web application always calls whichever runtime is currently authoritative via
+the `LMS_API_BASE_URL`/`VITE_TAPIZ_REST_API_URL` values set for that season —
+never a hardcoded `api.tapiz.site` assumption in new code (see `CRONS.md`).
+PostgreSQL has no host port and is reachable only on the private Compose
+network; Valkey is **not** run locally by this stack at all in production —
+VPS and Vercel share one external Aiven Valkey instance (see
+ARCHITECTURE.md).
 
 ## Capacity baseline
 
@@ -72,7 +81,13 @@ an undifferentiated two-replica design measured causing a brief total outage
 under the target 500-login + 50-QR-scan scenario, and the traffic-isolated
 topology currently checked in measured passing it with 0 failures.
 
-## Production migration order
+## Initial migration off AD Sistem (one-time, not the seasonal switch)
+
+This section describes the one-time move of production off the legacy AD
+Sistem host onto this VPS stack — a different, one-way event from the
+recurring seasonal VPS ⇄ Vercel/Aiven switching described above and in
+`SEASONAL-RUNTIME-SWITCHING.md`. It happens once; seasonal switching then
+happens every semester after.
 
 **This section describes a future, separately-approved cutover. None of it has
 been executed, and nothing in this repository connects to the AD Sistem

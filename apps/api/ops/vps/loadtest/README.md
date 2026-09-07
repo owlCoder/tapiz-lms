@@ -311,9 +311,12 @@ Run these **while the k6 run from step 3 is in flight** (open a second terminal,
 # Container CPU/RAM
 docker stats --no-stream
 
-# PgBouncer pool/waiter state
+# PgBouncer pool/waiter state (working, non-interactively, since the ADMIN_USERS fix in
+# ../docker-compose.yml — PGPASSWORD is required or psql prompts and blocks; use the same
+# POSTGRES_PASSWORD value that's in .env.loadtest):
 docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
-  exec pgbouncer psql -h 127.0.0.1 -p 5432 -U tapiz -d pgbouncer -c "SHOW POOLS;" -c "SHOW STATS;"
+  exec -e PGPASSWORD=<POSTGRES_PASSWORD from .env.loadtest> pgbouncer \
+  psql -h 127.0.0.1 -p 5432 -U tapiz -d pgbouncer -c "SHOW POOLS;" -c "SHOW STATS;"
 
 # PostgreSQL active connections
 docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
