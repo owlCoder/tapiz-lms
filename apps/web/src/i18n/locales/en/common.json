@@ -395,6 +395,8 @@
     "FILE_FIELD_REQUIRED": "Please choose a file.",
     "SERVICE_UNAVAILABLE": "This service is currently unavailable.",
     "SERVICE_NOT_CONFIGURED": "This service is not configured.",
+    "RUNTIME_STANDBY": "This action is temporarily unavailable. Please try again shortly.",
+    "CUTOVER_FREEZE": "This action is temporarily paused for scheduled maintenance. Please try again shortly.",
     "TOKEN_REQUIRED": "An authorization token is required.",
     "REFRESH_TOKEN_REQUIRED": "Your session has expired. Please sign in again.",
     "INVALID_REQUEST": "Invalid request.",

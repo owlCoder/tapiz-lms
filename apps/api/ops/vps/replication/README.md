@@ -43,22 +43,34 @@ see [subscriber-aiven.md](subscriber-aiven.md)'s preflight section.
 
 No TRUNCATE usage and no unlogged tables were found anywhere in this
 codebase's repositories/services as of this writing (grepped across
-`src/Infrastructure/repositories` and `src/Infrastructure/db/schema`) — this
-simplifies the publication to a straightforward `FOR ALL TABLES` in the
-`public` schema. Before a real activation, re-audit:
+`src/Infrastructure/repositories` and `src/Infrastructure/db/schema`).
+
+**`FOR ALL TABLES` is NOT scoped to the `public` schema.** PostgreSQL's
+`FOR ALL TABLES` publishes every table in every schema visible to the
+publication's owner (except system catalogs) — it does not stop at `public`.
+`publisher-setup.sql`'s current `CREATE PUBLICATION ... FOR ALL TABLES`
+therefore already includes the `billing` schema (see `apps/api/CLAUDE.md`'s
+migrations section — prod has three schemas, not just `public`) and would
+include `cron`'s legacy provider-specific tables too if that schema exists on
+the real publisher. This is a deliberate, currently-accepted scope — not an
+oversight — because no reason has yet emerged to exclude `billing` from the
+warm replica; re-confirm with `pg_publication_tables` (see
+`publisher-setup.sql`'s verification query) before trusting this at real
+activation, and revisit if `cron`'s legacy content turns out to need
+exclusion the same way it is excluded from restores elsewhere in this repo.
+
+Before a real activation, re-audit:
 
 - Every table has a primary key or otherwise usable `REPLICA IDENTITY` — a
   table receiving UPDATE/DELETE without one will fail to replicate those
   operations and readiness checks must fail loudly, not silently skip it.
 - No partitioned tables have been introduced since this audit (none exist
   today).
-- The `billing` and `cron` schemas (see `apps/api/CLAUDE.md`'s migrations
-  section — prod has three schemas, not just `public`) are considered
-  separately: `billing` carries real application state (`invoices`,
-  `invoice_lines`, `invoice_number_seq`) and likely needs its own publication
-  scope; `cron`'s legacy provider-specific content is explicitly excluded from
-  restores elsewhere in this repo and should be excluded here too unless a
-  specific reason emerges to include it.
+- Confirm which schemas actually exist and have tables on the real publisher
+  (`SELECT schemaname, count(*) FROM pg_publication_tables WHERE pubname =
+  'tapiz_vps_publication' GROUP BY schemaname;`) and decide explicitly whether
+  each one belongs in the warm replica — do not assume `FOR ALL TABLES`
+  silently respects a schema boundary it does not have.
 - Re-run the "no TRUNCATE, no unlogged tables" grep before trusting this
   section — it reflects the codebase at the time this toolkit was written, not
   a standing guarantee.

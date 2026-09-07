@@ -394,6 +394,8 @@
     "FILE_FIELD_REQUIRED": "Veuillez choisir un fichier.",
     "SERVICE_UNAVAILABLE": "Ce service est actuellement indisponible.",
     "SERVICE_NOT_CONFIGURED": "Ce service n'est pas configuré.",
+    "RUNTIME_STANDBY": "Cette action est temporairement indisponible. Veuillez réessayer sous peu.",
+    "CUTOVER_FREEZE": "Cette action est temporairement suspendue pour une maintenance planifiée. Veuillez réessayer sous peu.",
     "TOKEN_REQUIRED": "Un jeton d'autorisation est requis.",
     "REFRESH_TOKEN_REQUIRED": "Votre session a expiré. Veuillez vous reconnecter.",
     "INVALID_REQUEST": "Requête invalide.",

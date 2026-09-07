@@ -36,22 +36,44 @@ trap cleanup EXIT
 echo "--- bringing up pg-a / pg-b ---"
 docker compose -f docker-compose.yml up -d --wait
 
-echo "--- seeding identical schema on both ---"
+echo "--- seeding identical schema AND identical pre-existing rows on both ---"
+# Mirrors the real seasonal scenario: RUNBOOK-SEASON-START.md's pg_dump/restore has already
+# put identical data on both sides BEFORE the subscription is ever created. A test that starts
+# both tables empty never actually exercises copy_data — with nothing to copy, copy_data=true
+# and copy_data=false behave identically, silently passing regardless of which one is used.
 SEED_SQL="CREATE TABLE test_items (id serial PRIMARY KEY, label text NOT NULL);"
 psql_a -c "$SEED_SQL"
 psql_b -c "$SEED_SQL"
+psql_a -c "INSERT INTO test_items (id, label) VALUES (1, 'pre-existing-a'), (2, 'pre-existing-b');"
+psql_a -c "SELECT setval('test_items_id_seq', 2, true);"
+# Same consistent snapshot restored on both sides, exactly like a real pg_dump/restore would
+# produce — not INSERTed independently on pg-b, so there is no risk of the two rows drifting.
+psql_b -c "INSERT INTO test_items (id, label) VALUES (1, 'pre-existing-a'), (2, 'pre-existing-b');"
+psql_b -c "SELECT setval('test_items_id_seq', 2, true);"
 
 echo "--- creating publication on pg-a ---"
 psql_a -c "CREATE PUBLICATION tapiz_test_publication FOR ALL TABLES;"
 
-echo "--- creating LOCAL subscription on pg-b (stand-in only, NOT the Aiven procedure) ---"
+echo "--- creating LOCAL subscription on pg-b with copy_data=false (stand-in only, NOT the Aiven procedure) ---"
+# copy_data=false is mandatory here: pg-b already holds the publisher's pre-existing rows from
+# the simulated pg_dump/restore above. copy_data=true (the default) would attempt a redundant
+# initial table copy on top of those rows and collide on the primary key (id=1, id=2) — this is
+# the exact "already-seeded target" bug RUNBOOK-SEASON-START.md step 8 and subscriber-aiven.md
+# both warn about. Only a target seeded from the SAME consistent snapshot as the publisher may
+# use copy_data=false; an unseeded/empty target must use copy_data=true (or a separate initial
+# sync) instead.
 PG_A_DOCKER_URL="postgres://tapiz_repl_test:tapiz_repl_test@pg-a:5432/tapiz_repl_test"
 psql_b -c "
   CREATE SUBSCRIPTION tapiz_test_subscription
   CONNECTION '$PG_A_DOCKER_URL'
-  PUBLICATION tapiz_test_publication;
+  PUBLICATION tapiz_test_publication
+  WITH (copy_data = false);
 "
 sleep 3
+
+echo "--- verify copy_data=false did not duplicate or touch the pre-existing rows ---"
+PRE_EXISTING_COUNT=$(psql_b -t -A -c "SELECT count(*) FROM test_items WHERE id IN (1, 2);")
+[ "$PRE_EXISTING_COUNT" = "2" ] && pass "pre-existing rows intact, no duplicate-copy collision" || fail "pre-existing row count wrong after subscribe (got $PRE_EXISTING_COUNT, expected 2)"
 
 echo "--- INSERT replication ---"
 psql_a -c "INSERT INTO test_items (label) VALUES ('first');"
@@ -68,8 +90,10 @@ COUNT=$(psql_b -t -A -c "SELECT count(*) FROM test_items WHERE label = 'updated'
 echo "--- DELETE replication ---"
 psql_a -c "DELETE FROM test_items WHERE label = 'updated';"
 sleep 2
-COUNT=$(psql_b -t -A -c "SELECT count(*) FROM test_items;")
+COUNT=$(psql_b -t -A -c "SELECT count(*) FROM test_items WHERE label = 'updated';")
 [ "$COUNT" = "0" ] && pass "DELETE replication" || fail "DELETE replication (got count=$COUNT)"
+PRE_EXISTING_STILL_INTACT=$(psql_b -t -A -c "SELECT count(*) FROM test_items WHERE id IN (1, 2);")
+[ "$PRE_EXISTING_STILL_INTACT" = "2" ] && pass "pre-existing rows untouched by unrelated DELETE" || fail "pre-existing rows affected by unrelated DELETE (got $PRE_EXISTING_STILL_INTACT)"
 
 echo "--- schema-parity: expect PASS before drift ---"
 if node "$REPL_DIR/schema-parity.mjs" --source="$PG_A_URL" --target="$PG_B_URL" >/dev/null 2>&1; then

@@ -394,6 +394,8 @@
     "FILE_FIELD_REQUIRED": "Válasszon ki egy fájlt.",
     "SERVICE_UNAVAILABLE": "Ez a szolgáltatás jelenleg nem érhető el.",
     "SERVICE_NOT_CONFIGURED": "Ez a szolgáltatás nincs beállítva.",
+    "RUNTIME_STANDBY": "Ez a művelet átmenetileg nem érhető el. Kérjük, próbálja újra röviddel később.",
+    "CUTOVER_FREEZE": "Ez a művelet átmenetileg szünetel a tervezett karbantartás miatt. Kérjük, próbálja újra röviddel később.",
     "TOKEN_REQUIRED": "Engedélyezési token szükséges.",
     "REFRESH_TOKEN_REQUIRED": "A munkamenet lejárt. Jelentkezzen be újra.",
     "INVALID_REQUEST": "Érvénytelen kérés.",

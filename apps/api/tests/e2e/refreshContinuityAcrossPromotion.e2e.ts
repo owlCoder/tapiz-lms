@@ -199,13 +199,18 @@ test("refresh token issued before promotion is honored after promotion to the re
     const deadline = Date.now() + 30_000;
     let applied = false;
     while (Date.now() < deadline) {
+      // pg_lsn is hex-segmented text ("16/B000000") — comparing it as a JS string is unsafe
+      // (lexicographic order does not match numeric LSN order). pg_wal_lsn_diff compares in
+      // Postgres instead; see the same fix in ops/vps/replication/wait-for-barrier.mjs.
       const { rows } = await subClient.query<{ latest_end_lsn: string | null }>(
-        "SELECT latest_end_lsn FROM pg_stat_subscription WHERE latest_end_lsn IS NOT NULL",
+        `SELECT latest_end_lsn FROM pg_stat_subscription
+         WHERE latest_end_lsn IS NOT NULL AND pg_wal_lsn_diff(latest_end_lsn, $1::pg_lsn) >= 0`,
+        [barrier],
       );
       const { rows: relRows } = await subClient.query<{ srsubstate: string }>(
         "SELECT srsubstate FROM pg_subscription_rel",
       );
-      const lsnApplied = rows.some((r) => r.latest_end_lsn !== null && r.latest_end_lsn >= barrier);
+      const lsnApplied = rows.length > 0;
       const allTablesSynced = relRows.length > 0 && relRows.every((r) => r.srsubstate === "r" || r.srsubstate === "s");
       if (lsnApplied && allTablesSynced) {
         applied = true;

@@ -394,6 +394,8 @@
     "FILE_FIELD_REQUIRED": "Izaberite fajl.",
     "SERVICE_UNAVAILABLE": "Servis trenutno nije dostupan.",
     "SERVICE_NOT_CONFIGURED": "Servis nije konfigurisan.",
+    "RUNTIME_STANDBY": "Ova radnja je privremeno nedostupna. Pokušajte ponovo za kratko vreme.",
+    "CUTOVER_FREEZE": "Ova radnja je privremeno pauzirana zbog planiranog održavanja. Pokušajte ponovo za kratko vreme.",
     "TOKEN_REQUIRED": "Token je obavezan.",
     "REFRESH_TOKEN_REQUIRED": "Sesija je istekla. Prijavite se ponovo.",
     "INVALID_REQUEST": "Nevažeći zahtev.",

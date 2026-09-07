@@ -20,11 +20,22 @@
 -- this script cannot perform.)
 -- SHOW wal_level;
 
--- Dedicated publication for the seasonal VPS -> Aiven subscription. FOR ALL
--- TABLES covers the public schema; billing/cron schemas are handled
--- separately per README.md's "Publication scope" note — do not assume this
--- single publication covers everything without re-checking that section.
-DROP PUBLICATION IF EXISTS tapiz_vps_publication;
+-- Dedicated publication for the seasonal VPS -> Aiven subscription.
+--
+-- WARNING: FOR ALL TABLES is NOT scoped to the public schema — PostgreSQL's FOR ALL TABLES
+-- publishes every table in every schema the publication's owner can see (except system
+-- catalogs), including `billing` and any future schema, regardless of what any comment here
+-- says. If billing/cron must actually be excluded (see README.md's "Publication scope" note),
+-- this must be rewritten as an explicit table list or per-schema FOR TABLES IN SCHEMA before
+-- real activation — do not rely on FOR ALL TABLES to stop at public. Re-verify against
+-- pg_publication_tables (see the verification query below) before trusting the scope.
+--
+-- Do not blindly DROP PUBLICATION IF EXISTS before CREATE: on a real Aiven cutover this
+-- publication may already exist and already have a live subscriber attached, and dropping it
+-- out from under an active subscription breaks that subscriber's replication. Check first:
+--   SELECT * FROM pg_publication WHERE pubname = 'tapiz_vps_publication';
+-- Only drop and recreate if the preflight in subscriber-aiven.md confirms no subscriber is
+-- currently attached to this specific publication.
 CREATE PUBLICATION tapiz_vps_publication FOR ALL TABLES;
 
 -- Dedicated replication role. Real password/credential must be generated at

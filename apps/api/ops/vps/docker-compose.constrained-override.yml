@@ -17,9 +17,9 @@
 #
 # Allocation approach, iteration 2 (iteration 1 measured, then corrected — see below):
 # distribute a 2 vCPU / 4096 MB budget with priority weighted toward the two login lanes,
-# since bcryptjs is the actual measured CPU-heavy path (GENERAL-API-AUDIT.md), not toward
-# postgres/scan-api/general-api/worker, which iteration 1 showed running at near-zero CPU
-# throughout a 50-login burst.
+# since password hashing is the actual measured CPU-heavy path (GENERAL-API-AUDIT.md), not
+# toward postgres/scan-api/general-api/worker, which iteration 1 showed running at near-zero
+# CPU throughout a 50-login burst.
 #
 # Iteration 1 (0.40/0.40 auth-api-1/2, 0.50 postgres, 0.20 scan-api, 0.30 general-api, 0.10
 # worker, 0.10 pgbouncer, 0.05 caddy — summing to ~2.05 vCPU) was actually run against a
@@ -28,8 +28,10 @@
 # a sustained ~40% CPU (exactly their 0.4 cap) for the full 30s, while postgres stayed under 1%
 # CPU and PgBouncer's `SHOW POOLS` showed `cl_waiting=0` throughout (confirmed via the
 # ADMIN_USERS fix in ../docker-compose.yml) — i.e. the DB connection pool was never the
-# bottleneck; this was pure CPU starvation on the login lanes. 0.4 vCPU is not enough to run
-# bcryptjs at any real login rate.
+# bottleneck; this was pure CPU starvation on the login lanes. This run predated the
+# bcryptjs -> native bcrypt migration (see GENERAL-API-AUDIT.md); 0.4 vCPU was not enough
+# to run bcryptjs at any real login rate, and password hashing remains the CPU-heavy path
+# under native bcrypt too, so the same budget-shifting rationale still applies.
 #
 # Iteration 2 moves budget from the near-idle services onto the two login lanes. This is still
 # a LOCAL DOCKER DESKTOP SIMULATION, not the real OVH VPS — see the top-of-file note. Numbers

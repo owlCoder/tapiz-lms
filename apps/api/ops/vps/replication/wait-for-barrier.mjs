@@ -62,20 +62,26 @@ try {
     // had already advanced past the barrier while most tables, including one holding
     // a row written before the subscription was created, were still srsubstate 'i'.
     // Both conditions must hold before a promotion is safe.
-    const { rows } = await subscriberClient.query(`
-      SELECT subname, latest_end_lsn
-      FROM pg_stat_subscription
-      WHERE latest_end_lsn IS NOT NULL
-    `);
+    // pg_lsn values are hex-segmented text (e.g. "16/B000000") and must never be compared
+    // as JavaScript strings — lexicographic string comparison does not match numeric LSN
+    // ordering (e.g. "9/A0000000" > "16/B0000000" as strings, despite being numerically
+    // smaller). pg_wal_lsn_diff does the comparison in Postgres instead.
+    const { rows } = await subscriberClient.query(
+      `SELECT subname, latest_end_lsn
+       FROM pg_stat_subscription
+       WHERE latest_end_lsn IS NOT NULL
+         AND pg_wal_lsn_diff(latest_end_lsn, $1::pg_lsn) >= 0`,
+      [barrier],
+    );
     const { rows: relRows } = await subscriberClient.query(`
       SELECT srsubstate
       FROM pg_subscription_rel
     `);
 
-    const lsnApplied = rows.some((row) => row.latest_end_lsn >= barrier);
+    const lsnApplied = rows.length > 0;
     const allTablesSynced = relRows.length > 0 && relRows.every((r) => r.srsubstate === "r" || r.srsubstate === "s");
     if (lsnApplied && allTablesSynced) {
-      console.log(JSON.stringify({ status: "applied", barrier, confirmedBy: rows.find((r) => r.latest_end_lsn >= barrier) }, null, 2));
+      console.log(JSON.stringify({ status: "applied", barrier, confirmedBy: rows[0] }, null, 2));
       process.exit(0);
     }
 
