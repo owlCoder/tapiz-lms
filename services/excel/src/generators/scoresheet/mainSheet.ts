@@ -3,6 +3,41 @@ import { C, argb } from "../../core/colors";
 import type { ColumnDef, RowDef } from "../../schemas/scoresheet.schema";
 import type { ColStats } from "../../services/scoresheet.service";
 
+const NUMERIC_VALUE = /^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/;
+const TEXT_COLUMN_MIN_WIDTH = 18;
+const TEXT_COLUMN_MAX_WIDTH = 42;
+
+function getCellValue(row: RowDef, column: ColumnDef): unknown {
+  const value = row.computedCells?.[column.id] ?? "";
+  if (column.type === "text" || typeof value !== "string") return value;
+
+  const trimmed = value.trim();
+  return NUMERIC_VALUE.test(trimmed) ? Number(trimmed) : value;
+}
+
+function getTextColumnWidth(column: ColumnDef, rows: RowDef[]): number {
+  const longestValue = rows.reduce((longest, row) => {
+    const value = String(row.computedCells?.[column.id] ?? "");
+    return Math.max(longest, ...value.split(/\r?\n/).map((line) => line.length));
+  }, column.name.length);
+
+  return Math.min(TEXT_COLUMN_MAX_WIDTH, Math.max(TEXT_COLUMN_MIN_WIDTH, longestValue + 2));
+}
+
+function getTextRowHeight(row: RowDef, visibleCols: ColumnDef[], columnWidths: number[]): number {
+  const lines = visibleCols.reduce((maximum, column, index) => {
+    if (column.type !== "text") return maximum;
+
+    const width = Math.max(1, columnWidths[index]! - 2);
+    const wrappedLines = String(row.computedCells?.[column.id] ?? "")
+      .split(/\r?\n/)
+      .reduce((total, line) => total + Math.max(1, Math.ceil(line.length / width)), 0);
+    return Math.max(maximum, wrappedLines);
+  }, 1);
+
+  return Math.min(120, Math.max(18, lines * 15 + 3));
+}
+
 export function buildMainSheet(
   ws: ExcelJS.Worksheet,
   visibleCols: ColumnDef[],
@@ -11,6 +46,10 @@ export function buildMainSheet(
   subjectName?: string,
   academicYear?: string,
 ): void {
+  const columnWidths = visibleCols.map((column) => column.type === "text"
+    ? getTextColumnWidth(column, rows)
+    : Math.min(20, Math.max(10, (column.name?.length ?? 10) + 4)));
+
   const titleRow = ws.addRow([`${subjectName ?? "Tabela poena"} — ${academicYear ?? ""}`]);
   titleRow.height = 28;
   const titleCell = titleRow.getCell(1);
@@ -82,20 +121,22 @@ export function buildMainSheet(
       idx + 1,
       row.studentName ?? "",
       row.indexNumber ?? "",
-      ...visibleCols.map((c) => {
-        const val = row.computedCells?.[c.id] ?? "";
-        const num = parseFloat(String(val));
-        return !isNaN(num) && val !== "" ? num : val;
-      }),
+      ...visibleCols.map((column) => getCellValue(row, column)),
     ];
 
     const dataRow = ws.addRow(rowData);
-    dataRow.height = 18;
+    dataRow.height = getTextRowHeight(row, visibleCols, columnWidths);
 
     dataRow.eachCell((cell, colNumber) => {
+      const column = colNumber > 3 ? visibleCols[colNumber - 4] : undefined;
+      const isTextCell = column?.type === "text";
       cell.font = { name: "Calibri", size: 10 };
       cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: isEven ? argb(C.white!) : argb(C.gray50!) } };
-      cell.alignment = { vertical: "middle", horizontal: colNumber <= 2 ? "left" : "center" };
+      cell.alignment = {
+        vertical: isTextCell ? "top" : "middle",
+        horizontal: colNumber <= 2 || isTextCell ? "left" : "center",
+        wrapText: isTextCell,
+      };
       cell.border = {
         top: { style: "hair", color: { argb: argb(C.gray200!) } },
         bottom: { style: "hair", color: { argb: argb(C.gray200!) } },
@@ -104,7 +145,7 @@ export function buildMainSheet(
       };
 
       if (colNumber > 3 && typeof cell.value === "number") {
-        const colDef = visibleCols[colNumber - 4];
+        const colDef = column;
         if (colDef?.type === "formula") {
           cell.font = { name: "Calibri", size: 10, bold: true, color: { argb: argb(C.primary!) } };
         }
@@ -122,7 +163,7 @@ export function buildMainSheet(
   ws.getColumn(1).width = 6;
   ws.getColumn(2).width = 28;
   ws.getColumn(3).width = 18;
-  visibleCols.forEach((col, i) => {
-    ws.getColumn(i + 4).width = Math.min(20, Math.max(10, (col.name?.length ?? 10) + 4));
+  columnWidths.forEach((width, index) => {
+    ws.getColumn(index + 4).width = width;
   });
 }
