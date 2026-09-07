@@ -85,10 +85,12 @@
   }
 }
 
-# Private-network-only plaintext listener for the scheduler's cron calls (never published to a
-# host port — only reachable from other containers on the `private` Compose network). Cron jobs
-# are general-purpose application calls, not login/scan traffic, so this routes to general-api —
-# the scheduler must never depend on the login or scan lanes either.
+# Private-network-only plaintext listener (never published to a host port — only reachable from
+# other containers on the `private` Compose network). Used as the target of this same `caddy`
+# container's own Docker healthcheck (`docker-compose.yml`'s `wget --spider` against
+# `127.0.0.1:8080/api/health/live`), since Caddy has no built-in health endpoint of its own to
+# probe without hitting a real backend route. Routes to general-api like any other non-login/
+# non-scan traffic.
 :8080 {
   reverse_proxy general-api:3001 {
     health_uri /api/health/live

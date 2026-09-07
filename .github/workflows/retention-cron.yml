@@ -19,7 +19,7 @@ jobs:
       - name: Run retention
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          API_URL: https://api.tapiz.site/api
+          API_URL: ${{ vars.LMS_API_BASE_URL }}/api
           DRY_RUN: ${{ inputs.dryRun && '1' || '0' }}
         run: |
           set -euo pipefail

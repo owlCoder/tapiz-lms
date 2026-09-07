@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: POST /storage/quota-alerts/run
         run: |
-          curl -sf --retry 3 --retry-delay 5 -X POST https://api.tapiz.site/api/storage/quota-alerts/run \
+          curl -sf --retry 3 --retry-delay 5 -X POST ${{ vars.LMS_API_BASE_URL }}/api/storage/quota-alerts/run \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"

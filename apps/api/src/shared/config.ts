@@ -125,3 +125,69 @@ export function resolveAllowedOrigins(): string[] {
     : [];
   return [...configured, ...devOrigins];
 }
+
+// ── Seasonal dual-runtime ownership (VPS ⇄ Vercel/Aiven) ──────────────────────
+//
+// Exactly one runtime is ever allowed to accept mutations. RUNTIME_KIND says what
+// this process *is*; ACTIVE_WRITE_RUNTIME says which kind currently owns writes.
+// This process is write-authoritative only when both are set, valid, and equal.
+//
+// Deliberately fail-closed, with one carve-out: in non-production, if BOTH vars
+// are completely absent, treat the process as write-authoritative so existing
+// `npm run dev`/tests keep working unmodified (they were never gated before).
+// Every other combination — production with anything missing/invalid, or
+// non-production with only one var set or an invalid value — is standby. A
+// partially-set local env is treated as a misconfiguration to catch, not
+// silently defaulted to "safe" dev mode.
+export type RuntimeKind = "vps" | "serverless";
+
+const RUNTIME_KINDS = ["vps", "serverless"] as const;
+
+function getEnumEnv<T extends string>(env: NodeJS.ProcessEnv, name: string, allowed: readonly T[]): T | null {
+  const raw = env[name]?.trim();
+  if (!raw) return null;
+  return (allowed as readonly string[]).includes(raw) ? (raw as T) : null;
+}
+
+export interface RuntimeOwnership {
+  runtimeKind: RuntimeKind | null;
+  activeWriteRuntime: RuntimeKind | null;
+  isWriteAuthoritative: boolean;
+}
+
+export function resolveRuntimeOwnership(env: NodeJS.ProcessEnv = process.env): RuntimeOwnership {
+  const runtimeKind = getEnumEnv(env, "RUNTIME_KIND", RUNTIME_KINDS);
+  const activeWriteRuntime = getEnumEnv(env, "ACTIVE_WRITE_RUNTIME", RUNTIME_KINDS);
+  const isProd = env.NODE_ENV === "production";
+  const bothUnset = env.RUNTIME_KIND === undefined && env.ACTIVE_WRITE_RUNTIME === undefined;
+
+  const isWriteAuthoritative = !isProd && bothUnset
+    ? true
+    : runtimeKind !== null && activeWriteRuntime !== null && runtimeKind === activeWriteRuntime;
+
+  return { runtimeKind, activeWriteRuntime, isWriteAuthoritative };
+}
+
+export const RUNTIME_OWNERSHIP = resolveRuntimeOwnership();
+export const RUNTIME_KIND = RUNTIME_OWNERSHIP.runtimeKind;
+export const ACTIVE_WRITE_RUNTIME = RUNTIME_OWNERSHIP.activeWriteRuntime;
+export const IS_WRITE_AUTHORITATIVE = RUNTIME_OWNERSHIP.isWriteAuthoritative;
+
+export function shouldStartBackgroundWorkers(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.DISABLE_BACKGROUND_WORKERS !== "true" && resolveRuntimeOwnership(env).isWriteAuthoritative;
+}
+
+// ── Cutover write-freeze ───────────────────────────────────────────────────────
+//
+// Independent of runtime ownership. Used only during an active seasonal cutover
+// to pause new HTTP-originated mutations on the *currently authoritative*
+// runtime long enough to drain pending writes and reach a clean replication
+// barrier, before ownership is flipped. Never TTL-based, never mutable via an
+// API endpoint — flipped only by editing deploy env and redeploying/restarting,
+// same operational mechanism as RUNTIME_KIND/ACTIVE_WRITE_RUNTIME. Meaningless
+// on a standby runtime (the ownership gate already blocks everything there).
+export function resolveCutoverFreeze(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.CUTOVER_WRITE_FREEZE === "true";
+}
+
+export const CUTOVER_WRITE_FREEZE = resolveCutoverFreeze();

@@ -18,6 +18,16 @@ import {
 import { respond } from "../../contracts/respond";
 import { createIntegrationHealthService } from "../../../Infrastructure/health/createIntegrationHealthService";
 import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
+import { RUNTIME_KIND, ACTIVE_WRITE_RUNTIME } from "../../../shared/config";
+
+// A production process that doesn't know its own seasonal-runtime identity is running
+// fully standby (see shared/config.ts's resolveRuntimeOwnership) — readiness must
+// surface that as unhealthy rather than silently reporting healthy while the request-time
+// ownership gate rejects everything. Non-production is exempt: both vars unset there is
+// the normal dev shape, not a misconfiguration.
+function hasRuntimeIdentityMisconfig(): boolean {
+  return process.env.NODE_ENV === "production" && (RUNTIME_KIND === null || ACTIVE_WRITE_RUNTIME === null);
+}
 
 // Short TTL: a 30-min cache reported "healthy" long after an outage started.
 // The check is one SELECT 1 + one PING — cheap enough to refresh every 2 min.
@@ -118,8 +128,11 @@ export function createHealthRouter(
     healthReady: async (c) => {
       const core = await integrationHealthService.getCoreReadiness();
       // Readiness is DB-only: with Valkey down the app degrades to DB reads, so
-      // we report cache status without failing the probe.
-      const healthy = core.database.status === "connected";
+      // we report cache status without failing the probe. A production process with
+      // an unresolved runtime identity (see hasRuntimeIdentityMisconfig) is also
+      // reported unhealthy — the request-time ownership gate is already rejecting
+      // every unsafe route for it, and readiness should not contradict that.
+      const healthy = core.database.status === "connected" && !hasRuntimeIdentityMisconfig();
       const payload = {
         status: healthy ? ("healthy" as const) : ("unhealthy" as const),
         timestamp: new Date().toISOString(),

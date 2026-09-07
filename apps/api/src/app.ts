@@ -13,10 +13,12 @@ import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
 import { buildSwaggerDocsHtml } from "./presentation/docsSwagger";
 import { buildOpenApiDocument } from "./presentation/openapi/buildOpenApiDocument";
-import { resolveAllowedOrigins } from "./shared/config";
+import { resolveAllowedOrigins, IS_WRITE_AUTHORITATIVE, CUTOVER_WRITE_FREEZE } from "./shared/config";
 import { getReadyValkeyClient } from "./Infrastructure/cache/valkeyClient";
 import { MessageCode } from "./shared/errorCode";
 import { structuredError } from "./shared/result";
+import { createRuntimeOwnershipGate } from "./presentation/middleware/runtimeOwnershipGate";
+import { createCutoverFreezeGate } from "./presentation/middleware/cutoverFreezeGate";
 
 const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 
@@ -188,6 +190,23 @@ const app = new Hono().basePath("/api");
 app.use("*", correlationId);
 app.use("*", secureHeaders());
 
+const effectiveOrigins = resolveAllowedOrigins();
+app.use("*", cors({
+  origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
+  credentials: true,
+  // Chrome caps preflight caching at 2h regardless of a larger value; without this,
+  // hono/cors omits Access-Control-Max-Age and browsers default to ~5s, so nearly
+  // every authenticated request pays a second OPTIONS invocation.
+  maxAge: 7200,
+}));
+
+// Seasonal dual-runtime ownership (VPS ⇄ Vercel/Aiven). Registered after CORS so a
+// standby/frozen rejection still carries CORS headers (a browser would otherwise
+// surface an opaque CORS failure instead of the real RUNTIME_STANDBY/CUTOVER_FREEZE
+// JSON body) and before bodyLimit so a rejected request never pays body-parsing cost.
+app.use("*", createRuntimeOwnershipGate({ isWriteAuthoritative: IS_WRITE_AUTHORITATIVE }));
+app.use("*", createCutoverFreezeGate({ frozen: CUTOVER_WRITE_FREEZE }));
+
 /*
  * No route legitimately needs more than 60 MB: the largest declared body is a 50 MB multipart
  * file upload (`MAX_UPLOAD_BYTES` in `presentation/middleware/validate.ts`), and multipart framing
@@ -203,16 +222,6 @@ app.use("*", secureHeaders());
 app.use("*", bodyLimit({
   maxSize: 60 * 1024 * 1024,
   onError: (c) => sendError(c, structuredError(MessageCode.REQUEST_TOO_LARGE), 413),
-}));
-
-const effectiveOrigins = resolveAllowedOrigins();
-app.use("*", cors({
-  origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
-  credentials: true,
-  // Chrome caps preflight caching at 2h regardless of a larger value; without this,
-  // hono/cors omits Access-Control-Max-Age and browsers default to ~5s, so nearly
-  // every authenticated request pays a second OPTIONS invocation.
-  maxAge: 7200,
 }));
 
 registerRoutes(app, db);

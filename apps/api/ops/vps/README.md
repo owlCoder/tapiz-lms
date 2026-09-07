@@ -19,7 +19,7 @@ Aura Beats, no second Caddy instance may bind ports 80/443 — there is one shar
 ingress for the whole host, not one per product. The shared configuration lives
 in the separate `vps-gateway` project. Tapiz's four HTTP lanes join its dedicated
 external `tapiz-edge` network under product-prefixed aliases; PostgreSQL, Valkey,
-PgBouncer, worker and scheduler remain private. The product `caddy` service is
+PgBouncer and worker remain private. The product `caddy` service is
 an optional `standalone-ingress` profile for isolated rollback/local use only.
 
 `docker-compose.yml` implements two capacity modes:
@@ -29,7 +29,7 @@ an optional `standalone-ingress` profile for isolated rollback/local use only.
   topology currently checked into `docker-compose.yml`.
 - **Burst, traffic-isolated by path** (`auth-api-1` + `auth-api-2` for
   `/api/auth/login` only, `scan-api` for `/api/attendance/scan(-student)` only,
-  `general-api` for everything else, one `worker`, PgBouncer, one `scheduler`)
+  `general-api` for everything else, one `worker`, PgBouncer)
   — what `docker-compose.yml` actually defines today, and what an actual k6
   burst test measured passing (0 failures) on 2026-09-06. An earlier
   undifferentiated `api1`/`api2` design was tried first and measured causing a
@@ -52,7 +52,7 @@ cp apps/api/ops/vps/env.example apps/api/ops/vps/.env
 docker compose --env-file apps/api/ops/vps/.env \
   -f apps/api/ops/vps/docker-compose.yml config
 docker compose --env-file apps/api/ops/vps/.env \
-  -f apps/api/ops/vps/docker-compose.yml build auth-api-1 auth-api-2 scan-api general-api worker scheduler
+  -f apps/api/ops/vps/docker-compose.yml build auth-api-1 auth-api-2 scan-api general-api worker
 ```
 
 For standalone ingress only, add `--profile standalone-ingress`; never use that
@@ -61,7 +61,7 @@ activation, create `tapiz-edge` and follow the integration contract in the
 gateway repository; do not attach private data services to it.
 
 For the full burst-mode load test (traffic-isolated auth-api-1/auth-api-2/
-scan-api/general-api lanes + PgBouncer + worker + scheduler against fresh,
+scan-api/general-api lanes + PgBouncer + worker against fresh,
 disposable local Postgres/Valkey volumes — never the AD Sistem production
 database, never the Aiven dev database, never the named production volumes),
 see [`loadtest/README.md`](loadtest/README.md). That harness never binds
@@ -108,7 +108,7 @@ edit the runbook, not this list, when the procedure changes.
 5. Lower DNS TTL, cut over `api.tapiz.site`, and monitor through the rollback
    window exactly as the runbook describes — keep the AD Sistem production
    database intact and write-blocked until the new VPS is observed stable
-   through at least one full scheduler cadence cycle.
+   through at least one full GitHub Actions cadence cycle (see `CRONS.md`).
 
 Do not perform the dump/restore while the old API can still accept writes. Do
 not treat a same-disk Docker volume or dump as a backup; copy and restore-test
@@ -122,6 +122,8 @@ should be handled one service at a time after the core cutover is stable. Ably
 has been fully removed from this codebase (not just made optional) — there is
 nothing left to migrate for it.
 
-The target topology, scheduler ownership and capacity modes are recorded in
-[ARCHITECTURE.md](ARCHITECTURE.md). The serverless return plan is intentionally
-kept in [SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md).
+The target topology, cron ownership and capacity modes are recorded in
+[ARCHITECTURE.md](ARCHITECTURE.md). VPS and Vercel are both permanent, seasonal
+production runtimes — not a one-way cutover — see
+[SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md) and its two
+directional runbooks for the switching procedure.

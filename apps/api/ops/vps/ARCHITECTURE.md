@@ -10,6 +10,55 @@ Every local simulation in this repo (schema push, seed, load test) uses only
 brand-new disposable Docker Postgres/Valkey volumes, never either of the two
 databases above.
 
+## Seasonal dual-runtime model (permanent, not a one-way migration)
+
+**Correction to the historical framing of this document and of
+[SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md) (now
+[SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md)):** earlier
+material below describes the VPS as the eventual sole permanent production
+target, with the Vercel serverless path being retired once cutover completes.
+That assumption is retired. The actual target is a **permanent seasonal
+architecture** with two intentionally supported production runtimes:
+
+- **VPS mode** (this document's primary subject): authoritative during the
+  active academic semester. Cheaper at high, sustained request volume; the
+  traffic-isolated Compose topology below exists specifically for this mode.
+- **Serverless mode**: Vercel Functions + Aiven PostgreSQL, authoritative
+  during low-traffic periods. The VPS can be fully shut down while serverless
+  is authoritative.
+
+Aiven PostgreSQL stays a warm logical replica of the VPS database during VPS
+season (`apps/api/ops/vps/replication/`), so switching back to serverless is a
+controlled promotion with a verified WAL barrier, not a cold migration. See
+[SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md) and the two
+runbooks it links for the exact cutover procedures in both directions.
+
+**Exactly one runtime is ever authoritative for writes.** This is enforced in
+code, not just documented: `RUNTIME_KIND`/`ACTIVE_WRITE_RUNTIME` env vars
+(`apps/api/src/shared/config.ts`'s `resolveRuntimeOwnership`) determine whether
+a given process is write-authoritative; a mismatch (or a missing/invalid value
+in production) makes the process a **standby** that fail-closes on every route
+not explicitly allowlisted as health/docs (`runtimeOwnershipGate` middleware,
+`RUNTIME_STANDBY` 503). A second, independent flag, `CUTOVER_WRITE_FREEZE`,
+temporarily pauses new mutations on the *currently authoritative* runtime
+during an active cutover, without stopping the background flush workers that
+need to drain pending writes first (`cutoverFreezeGate` middleware,
+`CUTOVER_FREEZE` 503). See the runtime ownership gate's own code comments for
+the full fail-closed semantics, including the deliberate non-production
+carve-out that keeps `npm run dev`/tests unaffected.
+
+**Valkey is shared between both runtimes.** VPS no longer runs a local Valkey
+container in production (removed from `docker-compose.yml`) — every VPS API
+lane and the worker point at the same external Aiven Valkey instance
+(`VALKEY_URL=rediss://...`) that the serverless runtime already uses. This
+means there is no cross-runtime state-sharing problem to solve separately:
+whichever runtime is authoritative reads/writes the one shared Valkey, and the
+standby runtime's ownership gate prevents it from writing pending
+attendance/quiz state or session-security state into that shared store while
+it is not the writer. Local/disposable Valkey containers still exist, but only
+in test and load-test Compose files (`ops/vps/loadtest/docker-compose.loadtest.yml`,
+`ops/vps/replication/local-test/`), never in the production compose.
+
 ## Status
 
 This document mixes what is implemented and verified by an actual local run,
@@ -18,9 +67,9 @@ distinction in mind:
 
 - **Implemented and verified by an actual local run (2026-09-06)**: the
   traffic-isolated Compose topology below (`auth-api-1`/`auth-api-2`/
-  `scan-api`/`general-api`/`worker`/`pgbouncer`/`scheduler`/`caddy`) was
-  actually built and brought up healthy against disposable local volumes, the
-  scheduler container ran and stayed healthy, and the k6 load test in
+  `scan-api`/`general-api`/`worker`/`pgbouncer`/`caddy`) was
+  actually built and brought up healthy against disposable local volumes, and
+  the k6 load test in
   `loadtest/README.md` was actually executed three times against three
   successive topologies, with real recorded numbers each time:
   1. A single shared API container — severe login latency (median ~30.0s).
@@ -62,7 +111,16 @@ distinction in mind:
   safety rules" below. A `bcryptjs` replacement (thread-pool-based, compatible
   with the existing `$2a$`/`$2b$` hash format) remains a possible future step
   to address login latency itself, but requires a separate hash-compatibility
-  test first — not implemented or decided here.
+  test first — not implemented or decided here. Native `bcrypt` (libuv
+  threadpool) has since replaced `bcryptjs` — see `GENERAL-API-AUDIT.md`'s
+  "Third pass" — so this line is historical; do not read it as still-open.
+- **REAL OVH VALIDATION: NOT RUN — MANUAL ACTIVATION STEP.** Every capacity/
+  sizing number in this document (2vCPU/4GB constrained profile, PgBouncer pool
+  sizes, `max_slot_wal_keep_size`, load-test results) comes from local Docker
+  Desktop testing only. None of it has been validated against the real target
+  OVH host. Do not treat a clean local constrained run as production readiness
+  — see `loadtest/README.md`'s labeling convention for how each run must be
+  captioned.
 
 ## Runtime boundary
 
@@ -79,11 +137,17 @@ Internet
 Tapiz private Docker network
   auth-api-1, auth-api-2, scan-api, general-api, worker -> PgBouncer
     (burst mode only) -> PostgreSQL
-  auth-api-1, auth-api-2, scan-api, general-api, worker -> Valkey
-    (AOF + RDB, no public port)
-  scheduler -> Caddy's private :8080 listener -> general-api (cron calls are
-               general application traffic, never the login or scan lanes)
+  GitHub Actions -> public ingress -> general-api (cron calls are
+               general application traffic, never the login or scan lanes;
+               GitHub Actions calls the public API the same way any other
+               authenticated caller does, not through the private network)
   worker -> attendance/quiz flush timers (the only process running them)
+
+External (shared with the serverless runtime)
+  auth-api-1, auth-api-2, scan-api, general-api, worker -> Aiven Valkey (TLS,
+    rediss://) — the same instance the Vercel serverless runtime uses. VPS runs
+    no local Valkey container in production; see "Seasonal dual-runtime model"
+    above.
 ```
 
 The login/scan/general split (2026-09-06) exists specifically so a login
@@ -163,17 +227,22 @@ bottleneck. Fixed two ways: the compose file now reads
 `PGBOUNCER_DEFAULT_POOL_SIZE`/`PGBOUNCER_RESERVE_POOL_SIZE` (real env vars,
 defaulting to 40/10 = 50 real Postgres connections) instead of a hardcoded
 12/3. 50 is still comfortably under this stack's disposable Postgres's
-`max_connections=60`, leaving headroom for `worker`+`scheduler` — re-verify
-against the target VPS Postgres's actual `max_connections` before cutover,
+`max_connections=60`, leaving headroom for `worker` and a manual `psql`/
+`pg_dump` session — re-verify against the target VPS Postgres's actual
+`max_connections` before cutover,
 since that number is a Postgres server setting, not something PgBouncer or
 this repo controls. Re-tune all six pool-size env vars together if the lane
 count or per-lane traffic changes — see `loadtest/README.md` for how to
-observe actual PgBouncer pool/waiter counts (`SHOW POOLS`/`SHOW STATS`, note
-the `admin_users = postgres` in the auto-generated `pgbouncer.ini` currently
-has no matching credential in `userlist.txt`, so those admin commands are
-presently unreachable in this stack — a separate, lower-priority gap, since
-app traffic authenticates as `tapiz` and does not go through the admin
-console at all).
+observe actual PgBouncer pool/waiter counts (`SHOW POOLS`/`SHOW STATS`).
+**Fixed**: the auto-generated `pgbouncer.ini` previously hardcoded
+`admin_users = postgres`, but `userlist.txt` only ever contains a credential
+for the real `DB_USER` (`tapiz`), so those admin commands were unreachable —
+confirmed by actually running `SHOW POOLS` against the disposable stack and
+getting `FATAL: not allowed`. `docker-compose.yml` now sets
+`ADMIN_USERS: ${POSTGRES_USER:?set POSTGRES_USER}` so the already-configured
+`tapiz` user is also the admin user; re-verified working (`psql -U tapiz -d
+pgbouncer -c "SHOW POOLS;"` now returns real pool rows instead of an auth
+error).
 
 Fixing the pool size alone did not make the full 500-login target scenario
 pass — see the "Third pass" section for the CPU-bound ceiling that surfaced
@@ -238,7 +307,6 @@ far from binding):**
 | `scan-api` | 1 | 5 (`SCAN_API_DB_POOL_MAX`) | 5 |
 | `general-api` | 1 | 5 (`GENERAL_API_DB_POOL_MAX`) | 5 |
 | `worker` | 1 | 5 (`WORKER_DB_POOL_MAX`) | 5 |
-| `scheduler` | 1 | N/A — calls HTTP routes over the private network, not a direct DB client; see below | 0 direct |
 | **Total** | | | **25 / 200 client-slot budget — 8x headroom** |
 
 Backup/restore work (Phase 6) is a manual `pg_dump`/`psql` invocation run
@@ -263,18 +331,17 @@ is free to run at arbitrary concurrency with live traffic.
   in-flight.
 - This disposable test stack's PostgreSQL measured `max_connections=60`
   (`SHOW max_connections;`, captured live during this session's tests). 50 of
-  60 leaves **10 connections of headroom** for: `scheduler`'s own
+  60 leaves **10 connections of headroom** for: GitHub Actions' own
   authenticated HTTP calls (which themselves flow through `general-api`'s pool,
   not a separate direct connection — see below), a manual `psql`/`pg_dump`
   session during backup, and PostgreSQL's own reserved superuser connections
   (`superuser_reserved_connections`, Postgres default 3, already counted
   inside that 60 by Postgres itself, not on top of it).
-- **`scheduler` does not open its own PostgreSQL connections.** It calls
-  authenticated HTTP routes (`CRON_SECRET`-protected) on `general-api` over
-  the private Docker network (`ops/vps/scheduler/scheduler.mjs`), so its DB
-  load is already accounted for inside `general-api`'s 5-connection
-  client-side budget above, not an additional consumer of the 50-connection
-  PgBouncer pool.
+- **GitHub Actions cron calls do not open their own PostgreSQL connections.**
+  They call authenticated HTTP routes (`CRON_SECRET`-protected) on the public
+  API the same way any other client does, so their DB load is already
+  accounted for inside `general-api`'s 5-connection client-side budget above,
+  not an additional consumer of the 50-connection PgBouncer pool.
 - **The real VPS's actual `max_connections` has not been measured** — this
   disposable test's `60` is whatever `edoburu/pgbouncer`'s paired Postgres
   image (or this stack's own `postgres` service defaults) happened to ship,
@@ -301,14 +368,9 @@ observed in this session's testing, not theoretical):
   identical to client-side exhaustion (the same 8 s `connectionTimeoutMillis`
   eventually fires client-side if PgBouncer's queue does not drain in time).
   `SHOW POOLS`'s `cl_waiting`/`sv_active` columns are the only way to tell the
-  two apart from the PgBouncer side — **not currently observable in this
-  stack**: the auto-generated `pgbouncer.ini` sets `admin_users = postgres`
-  but `userlist.txt` only has a credential for `tapiz`, so the admin console
-  itself refuses SASL auth for every user tried during this session
-  (`postgres`, `tapiz`) — a real, still-open gap, not yet fixed, low priority
-  since it does not block application traffic (which never touches the admin
-  console), but it must be fixed before relying on `SHOW POOLS`/`SHOW STATS`
-  as a real monitoring signal on the VPS.
+  two apart from the PgBouncer side — **now observable**: `ADMIN_USERS` is set
+  to the real `DB_USER` (see above), so `SHOW POOLS`/`SHOW STATS` return real
+  data as `tapiz` instead of refusing SASL auth.
 - **PostgreSQL-side exhaustion** (`max_connections` itself hit): did not occur
   in any test this session — PgBouncer's pool ceiling (50, or 12 before the
   fix) was always reached first, well under Postgres's 60. If PgBouncer's pool
@@ -355,40 +417,44 @@ an immutable image or SSH to the VPS to build/restart Compose — see
 `.github/workflows/deploy-vps.yml` for a safely inert `workflow_dispatch`-only
 template of both options (neither is activated).
 
-**Implemented**: a private `scheduler` container
-(`apps/api/ops/vps/scheduler/`) that replays the same cadences as
-`.github/workflows/*.yml` — attendance/quiz flush recovery, daily/weekly
-digests, retention, license reminders, invoice dunning, billing usage
-snapshots, and storage quota alerts — by calling the same `CRON_SECRET`-
-protected routes over Caddy's private `:8080` listener, which routes into
-`general-api` (cron calls are general application traffic, never the login or
-scan lanes — see "Runtime boundary" above). It persists last-run/failure
-state on the named
-`scheduler_state` volume so a container restart does not lose today's history,
-retries a failing job up to 3 times with a 5s delay, and logs every outcome as
-structured JSON. See `scheduler/jobs.json` for the exact cadence table and
-`scheduler/scheduler.mjs` for the implementation.
+**GitHub Actions is the sole scheduler, on both runtimes.** Every cadence —
+attendance/quiz flush recovery, daily/weekly digests, retention, license
+reminders, invoice dunning, billing usage snapshots, and storage quota alerts
+— is driven by `.github/workflows/*.yml` calling the same `CRON_SECRET`-
+protected routes against whichever runtime is currently authoritative
+(`vars.LMS_API_BASE_URL`; see `CRONS.md` for the exact cadence table and
+per-job details). This was already true operationally; a private local
+`scheduler` container that replayed these same cadences against the VPS
+independently existed at one point but was removed on `dev` as redundant —
+GitHub Actions already covers every cadence it replayed, confirmed by a
+byte-for-byte comparison of the two cadence tables, so the local replay added
+no coverage, only a second thing that could drift out of sync with `CRONS.md`.
 
 `pg_cron` is not used as the scheduler. These jobs execute application rules and
 external service calls, not just SQL. The legacy provider-specific `cron` schema
 is deliberately excluded from the PostgreSQL restore.
 
-**Do not remove or disable the current scheduled GitHub workflows based on this
-local implementation alone.** They may only be turned off after the VPS
-scheduler has been observed successfully running every cadence in a real,
-long-running environment — something a local-only Compose run cannot prove,
-since it never stays up for a real monthly/weekly/daily cycle unattended. Keep
-each workflow's `workflow_dispatch` trigger as a documented manual-fallback
-equivalent even after that point: run `docker compose exec scheduler node -e
-"..."` to trigger one job's `runJob()` directly, or call the same authenticated
-route with `curl` from inside the VPS — never delete the GitHub fallback
-without substituting one of these two documented equivalents.
+**Do not build a replacement local scheduler without a specific, measured gap
+in GitHub Actions coverage.** Each workflow's `workflow_dispatch` trigger is
+already a manual-fallback equivalent for ad hoc runs — trigger it from the
+GitHub UI/CLI, or call the same authenticated route with `curl` directly
+against the current runtime's base URL. No production observation of GitHub
+Actions cadence reliability exists from this repository (it has no production
+access) — this note describes the intended design, not a validated claim.
 
 ## Cutover safety rules (plan only — none of this has been executed)
 
 **None of this touches the AD Sistem production database or the Aiven dev
 database today.** These are the steps a real, separately-approved cutover
 would need — writing them down now is not authorization to run them.
+
+**Never a dual-writer window.** Both directional runbooks
+([RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md),
+[RUNBOOK-SEASON-END.md](RUNBOOK-SEASON-END.md)) structure the ownership handoff
+so the old runtime is demoted to standby (`ACTIVE_WRITE_RUNTIME` flipped,
+confirmed via a real `RUNTIME_STANDBY` 503) *before* the new runtime is
+promoted. A brief window with zero writers is expected and safe; a window with
+two writers is not and must never happen.
 
 1. Back up and restore-test the AD Sistem production PostgreSQL `public` and
    `billing` schemas at cutover time; never run schema tools or writes against
@@ -410,10 +476,13 @@ would need — writing them down now is not authorization to run them.
   Docker volume snapshot is not a backup. No backup automation exists in this
   Compose stack yet; this is a documented requirement for the real VPS, not
   something implemented here.
-- **Valkey backup**: the RDB/AOF files under the `valkey_data` volume must also
-  be backed up off-host and encrypted — assistant locks and pending
-  attendance/quiz buffers are long-lived state, not disposable cache. Same gap
-  as PostgreSQL: documented requirement, not yet automated.
+- **Valkey backup**: no longer a VPS-local concern — Valkey is the shared
+  external Aiven instance (see "Seasonal dual-runtime model" above), so its
+  backup/durability is Aiven's managed responsibility, not a VPS Compose
+  volume. Assistant locks and pending attendance/quiz buffers are still
+  long-lived state, not disposable cache; confirm Aiven's own backup/durability
+  guarantees for Valkey meet this before relying on it as authoritative during
+  an extended VPS-authoritative season.
 - **Restore-test procedure**: every backup must be restored into a disposable
   environment and verified (schema/table/row counts, sequences, constraints)
   before it is trusted. The full two-pass procedure (a disposable
@@ -428,8 +497,9 @@ would need — writing them down now is not authorization to run them.
   10m`, `max-file: 3`) via the shared `x-logging` anchor (already implemented,
   unchanged by this work).
 - **What is still a gap even for the local stack**: no alerting exists for
-  backup failure, scheduler job failure beyond its own structured log line, or
-  host-level disk/memory pressure. Wiring these to a real alerting channel
+  backup failure, GitHub Actions cron job failure beyond the workflow run's
+  own log/status, or host-level disk/memory pressure. Wiring these to a real
+  alerting channel
   (email/Slack/pager) is out of scope for a Compose-only local setup and is a
   VPS-level operational task.
 - **Cutover secret preservation**: JWT, refresh, OAuth, WebAuthn and
@@ -450,8 +520,9 @@ would need — writing them down now is not authorization to run them.
 See [README.md](README.md) for the short migration-order pointer,
 [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md) for the full two-pass
 backup/restore/cutover procedure, and
-[SERVERLESS-REVERSION.md](SERVERLESS-REVERSION.md) for both the existing
-return-to-serverless plan and the post-cutover Vercel-cleanup plan.
+[SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md) for the
+seasonal-runtime background plus links to `RUNBOOK-SEASON-START.md` and
+`RUNBOOK-SEASON-END.md`, the two directional cutover runbooks.
 
 The remaining non-auth/non-scan workload classification and test order live in
 [GENERAL-API-AUDIT.md](GENERAL-API-AUDIT.md). Do not treat the scan isolation

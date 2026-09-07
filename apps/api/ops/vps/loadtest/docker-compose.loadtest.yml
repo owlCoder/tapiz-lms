@@ -1,7 +1,12 @@
 # Disposable local burst-mode load test stack. Overlays ../docker-compose.yml with:
-#   - fresh, uniquely-named volumes (never the production postgres_data/valkey_data)
+#   - fresh, uniquely-named volumes (never the production postgres_data; never a real
+#     Aiven Valkey)
 #   - a host-mapped Postgres port so the seed script can run from the host with NODE_ENV
 #     unset (checkSeedTarget requires a "local"/"dev" hostname — localhost qualifies)
+#   - a disposable, load-test-only Valkey container — the base compose file no longer runs
+#     its own Valkey in production (VPS and Vercel share one Aiven Valkey instance, see
+#     ARCHITECTURE.md), so this overlay is the ONLY place a local Valkey container exists;
+#     it is never reused as any kind of production stand-in
 #   - host-mapped ports for each API lane (auth-api-1/2, scan-api, general-api, worker) so k6
 #     can hit any one of them directly if needed
 #   - a plain-HTTP-only Caddy listener on :8090 (never 80/443, safe to run alongside another
@@ -10,6 +15,9 @@
 # Usage (from apps/api/ops/vps/loadtest/):
 #   cp ../env.example .env
 #   # fill required values with disposable local-only secrets, NEVER copy real prod/dev secrets
+#   # VALKEY_URL in .env must point at THIS overlay's disposable valkey service, e.g.
+#   #   VALKEY_URL=redis://valkey:6379
+#   # never a real Aiven rediss:// URL — this stack is local-only and disposable.
 #   docker compose --env-file .env -f ../docker-compose.yml -f docker-compose.loadtest.yml up -d --build
 #
 # Teardown (removes the disposable volumes too):
@@ -24,9 +32,21 @@ services:
     ports:
       - "${LOADTEST_POSTGRES_PORT:-55432}:5432"
 
+  # Disposable load-test-only Valkey. Not part of the base ../docker-compose.yml (which has
+  # no Valkey service in production — see Part 3 of the seasonal dual-runtime plan). This
+  # container exists solely so the load test can run without any dependency on real Aiven
+  # Valkey; api lanes are pointed at it via VALKEY_URL=redis://valkey:6379 in the loadtest .env.
   valkey:
+    image: valkey/valkey:8.1.10-alpine
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     volumes:
       - loadtest_valkey_data:/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
   pgbouncer:
     ports:

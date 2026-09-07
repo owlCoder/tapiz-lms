@@ -1,0 +1,62 @@
+name: tapiz-replication-local-test
+
+# Disposable, throwaway test stack — never reused volumes, never the same
+# network as production/dev compose files. Proves standard PostgreSQL logical
+# replication mechanics (CREATE SUBSCRIPTION) only; does NOT validate Aiven's
+# aiven_extras-based procedure — see ../subscriber-aiven.md.
+#
+# pg-a is the local stand-in for VPS PostgreSQL (publisher).
+# pg-b is the local stand-in for Aiven PostgreSQL (subscriber).
+#
+# postgres:18.4 here is a TEST-ONLY version choice, parameterizable via
+# PG_TEST_IMAGE — it is not a claim that real Aiven production runs the same
+# major version. See ../README.md's "Version note".
+
+services:
+  pg-a:
+    image: ${PG_TEST_IMAGE:-postgres:18.4}
+    environment:
+      POSTGRES_DB: tapiz_repl_test
+      POSTGRES_USER: tapiz_repl_test
+      POSTGRES_PASSWORD: tapiz_repl_test
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+    ports:
+      - "15500:5432"
+    networks: [repl-test]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tapiz_repl_test -d tapiz_repl_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # postgres:18+ images expect a single mount at /var/lib/postgresql (not
+    # .../data) — see https://github.com/docker-library/postgres/pull/1259.
+    tmpfs:
+      - /var/lib/postgresql
+
+  pg-b:
+    image: ${PG_TEST_IMAGE:-postgres:18.4}
+    environment:
+      POSTGRES_DB: tapiz_repl_test
+      POSTGRES_USER: tapiz_repl_test
+      POSTGRES_PASSWORD: tapiz_repl_test
+    ports:
+      - "15501:5432"
+    networks: [repl-test]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tapiz_repl_test -d tapiz_repl_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql
+
+networks:
+  repl-test:
+    driver: bridge

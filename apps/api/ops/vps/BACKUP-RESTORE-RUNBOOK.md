@@ -76,12 +76,13 @@ DNS change.
      environment's `.env` — leave them unset or pointed at sandbox/test-mode
      credentials only, so any billing code path fails closed or hits a
      sandbox, never a real provider.
-   - Set `CRON_SECRET` to a value only this staging scheduler knows, and do
-     not point this staging environment's scheduler at anything with side
-     effects beyond its own isolated database — digest/reminder/dunning jobs
-     must not be allowed to actually deliver mail (covered by the
-     `MAIL_SERVICE_URL` block above, but verify the specific job's code path
-     doesn't have a second delivery mechanism).
+   - Set `CRON_SECRET` to a value only this staging environment's cron caller
+     (GitHub Actions, pointed at this staging host for the duration of the
+     test) knows, and do not let anything trigger this staging environment's
+     cron routes with side effects beyond its own isolated database —
+     digest/reminder/dunning jobs must not be allowed to actually deliver mail
+     (covered by the `MAIL_SERVICE_URL` block above, but verify the specific
+     job's code path doesn't have a second delivery mechanism).
    - Leave `STORAGE_SERVICE_URL`/`PDF_SERVICE_URL`/`EXCEL_SERVICE_URL` either
      unset or pointed at throwaway/local stubs — a restored production
      dataset's document/material rows may reference real storage object
@@ -177,9 +178,11 @@ in Pass 2 is preparation, not yet a point of no return.
    WebAuthn registration + assertion, QR attendance scan, quiz submit +
    flush, file/document access, every SSO/OAuth callback, and the specific
    digest/reminder/billing cron routes — verify each fires correctly exactly
-   once when manually triggered, not zero times and not duplicated (compare
-   against the "no duplicate trigger" requirement already established for
-   the GitHub Actions → VPS scheduler transition, see `SERVERLESS-REVERSION.md`).
+   once when manually triggered via the same `CRON_SECRET`-protected routes
+   GitHub Actions calls (see `CRONS.md`), not zero times and not duplicated;
+   GitHub Actions remains the sole cadence source across this cutover, so
+   this step only confirms the new VPS host answers those routes correctly
+   once GitHub Actions is repointed at it (see `SEASONAL-RUNTIME-SWITCHING.md`).
 
 ## DNS cutover and rollback window
 
@@ -193,15 +196,15 @@ in Pass 2 is preparation, not yet a point of no return.
    just new registrations).
 3. Monitor error rates, PgBouncer pool/waiter state (see ARCHITECTURE.md's
    "Connection budget" section for what to watch and why), per-lane CPU,
-   memory, disk, and scheduler job success/failure heartbeats continuously
+   memory, disk, and GitHub Actions cron job success/failure continuously
    through the rollback window, not just once dust settles.
 4. **Keep the AD Sistem production database intact and write-blocked for the
    full rollback window** — do not decommission, drop, or reuse it until the
    new VPS has been observed stable through at least one full cadence cycle
    of every scheduled job (attendance flush, quiz flush, both digests,
    invoice dunning, license-expiry reminders, retention, billing usage
-   snapshots, storage-quota alerts — see `ARCHITECTURE.md`'s "Schedulers and
-   GitHub Actions" section for the full cadence list).
+   snapshots, storage-quota alerts — see `CRONS.md` for the full cadence
+   list).
 5. **Rollback procedure** if a critical problem surfaces during the window:
    point DNS back at the old Vercel deployment (which was never decommissioned
    or write-enabled-disabled beyond the maintenance-window pause), re-enable
@@ -225,6 +228,6 @@ in Pass 2 is preparation, not yet a point of no return.
 - The exact choice of encryption tool/off-host storage target for backup
   artifacts — a deployment decision for whoever provisions the real VPS, not
   fixed here.
-- Any Vercel/serverless code removal — see `SERVERLESS-REVERSION.md`'s
-  post-cutover cleanup plan, which is explicitly gated on this runbook's
-  final cutover having already succeeded and been observed stable.
+- Vercel/serverless code removal — out of scope entirely. Vercel is a
+  permanent seasonal runtime, not a one-time cutover path with an eventual
+  cleanup — see `SEASONAL-RUNTIME-SWITCHING.md`.

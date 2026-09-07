@@ -41,8 +41,34 @@ services:
       - work_mem=8MB
       - -c
       - maintenance_work_mem=128MB
+      # Logical replication publisher config for the seasonal VPS->Aiven warm-replica setup
+      # (apps/api/ops/vps/replication/). Small slot/sender counts on purpose: this is a single
+      # seasonal subscriber (Aiven), not a fan-out design — 4 leaves headroom for one manual
+      # debugging connection alongside the real subscription. max_slot_wal_keep_size starts
+      # conservative (1GB) rather than defaulting to something large: on this host's 40GB disk
+      # with a database of a few hundred MB, an oversized keep-size is an unnecessary failure
+      # budget. Too small means the subscriber falls behind and needs a full reseed sooner if
+      # Aiven disconnects for an extended period; too large risks filling the VPS disk during
+      # that same outage. This value is a starting point — Part 4's constrained-load-test
+      # iteration should replace it with a number derived from measured WAL generation rate,
+      # not this placeholder. If the slot is ever invalidated by exceeding this limit, the
+      # documented recovery is STOP -> reseed the subscriber from a fresh consistent snapshot
+      # -> recreate replication. Never "resume from the old LSN".
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+      - -c
+      - max_slot_wal_keep_size=1GB
     volumes:
       - postgres_data:/var/lib/postgresql
+    # Replication (same port 5432 as normal Postgres traffic — logical replication needs no
+    # separate port) stays on this private Docker network only, never published to a host port
+    # or the tapiz_edge network. Any real Aiven subscriber connection requires an explicit,
+    # narrowly-scoped, separately-reviewed exposure — never a default 0.0.0.0:5432 open-to-world.
+    # See ops/vps/replication/subscriber-aiven.md's preflight section.
     networks: [private]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -56,38 +82,8 @@ services:
     pids_limit: 128
     logging: *logging
 
-  valkey:
-    image: valkey/valkey:8.1.10-alpine
-    command:
-      - valkey-server
-      - --appendonly
-      - "yes"
-      - --appendfsync
-      - everysec
-      - --save
-      - "60"
-      - "1000"
-      - --maxmemory
-      - 384mb
-      - --maxmemory-policy
-      - noeviction
-    volumes:
-      - valkey_data:/data
-    networks: [private]
-    healthcheck:
-      test: ["CMD", "valkey-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-    restart: unless-stopped
-    stop_grace_period: 30s
-    cpus: "0.50"
-    mem_limit: 512m
-    pids_limit: 64
-    logging: *logging
-
   # Transaction-pool front for Postgres. Only relevant in burst mode (2 API replicas +
-  # 1 worker + 1 scheduler); the single-process baseline in README.md's "Initial" capacity
+  # 1 worker); the single-process baseline in README.md's "Initial" capacity
   # mode connects straight to `postgres`. Never exposes a host port — private network only,
   # same as postgres/valkey. See ARCHITECTURE.md "Burst" row and README.md's PgBouncer section
   # for the pool-size math and transaction-mode limitations (no session state, no temp tables,
@@ -112,10 +108,16 @@ services:
       # connectionTimeoutMillis waiting for a pool slot, despite Postgres itself being idle.
       # Now real env vars, defaulting to the values that measurement validated (50 total real
       # Postgres connections, still under this stack's max_connections=60 with headroom for
-      # worker+scheduler).
+      # the worker).
       DEFAULT_POOL_SIZE: "${PGBOUNCER_DEFAULT_POOL_SIZE:-40}"
       RESERVE_POOL_SIZE: "${PGBOUNCER_RESERVE_POOL_SIZE:-10}"
       AUTH_TYPE: scram-sha-256
+      # This image (edoburu/pgbouncer) hardcodes admin_users=postgres unless ADMIN_USERS is set
+      # explicitly — but userlist.txt only ever contains DB_USER (tapiz), never a "postgres"
+      # entry, so `SHOW POOLS`/`SHOW STATS` always failed with "not allowed" (confirmed by
+      # running the actual load test — see GENERAL-API-AUDIT.md). Grant admin on the real
+      # configured user instead so pool/waiter observability during a burst actually works.
+      ADMIN_USERS: ${POSTGRES_USER:?set POSTGRES_USER}
     depends_on:
       postgres:
         condition: service_healthy
@@ -162,12 +164,10 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
       DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
-      VALKEY_URL: redis://valkey:6379
+      VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
       pgbouncer:
-        condition: service_healthy
-      valkey:
         condition: service_healthy
     expose: ["3001"]
     networks:
@@ -194,12 +194,10 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
       DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
-      VALKEY_URL: redis://valkey:6379
+      VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
       pgbouncer:
-        condition: service_healthy
-      valkey:
         condition: service_healthy
     expose: ["3001"]
     networks:
@@ -232,12 +230,10 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
       DB_POOL_MAX: ${SCAN_API_DB_POOL_MAX:-5}
-      VALKEY_URL: redis://valkey:6379
+      VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
       pgbouncer:
-        condition: service_healthy
-      valkey:
         condition: service_healthy
     expose: ["3001"]
     networks:
@@ -269,12 +265,10 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
       DB_POOL_MAX: ${GENERAL_API_DB_POOL_MAX:-5}
-      VALKEY_URL: redis://valkey:6379
+      VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
     depends_on:
       pgbouncer:
-        condition: service_healthy
-      valkey:
         condition: service_healthy
     expose: ["3001"]
     networks:
@@ -306,11 +300,9 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
       DB_SSL: "false"
       DB_POOL_MAX: ${WORKER_DB_POOL_MAX:-5}
-      VALKEY_URL: redis://valkey:6379
+      VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
     depends_on:
       pgbouncer:
-        condition: service_healthy
-      valkey:
         condition: service_healthy
     networks: [private]
     healthcheck:
@@ -324,43 +316,11 @@ services:
     mem_limit: 1024m
     pids_limit: 128
 
-  # Private cron caller: replays the cadences currently owned by .github/workflows/*.yml over
-  # the Docker network, authenticated with the same CRON_SECRET. Does not replace those GitHub
-  # workflows yet — see README.md's "Scheduler" section for the exact condition under which
-  # they may be turned off. Calls through Caddy's internal :8080 listener, which routes into
-  # general-api (see Caddyfile) — cron jobs are not login/scan traffic — so a login burst on the
-  # auth lane never stalls a cadence. Persists last-run/failure state on a named volume so a
-  # container restart does not forget what already ran today.
-  scheduler:
-    build:
-      context: ../../../..
-      dockerfile: apps/api/ops/vps/scheduler/Dockerfile
-    env_file: ${TAPIZ_ENV_FILE:-.env}
-    environment:
-      # Scheduler is product-private and must not depend on the public ingress.
-      API_BASE_URL: http://general-api:3001
-    volumes:
-      - scheduler_state:/var/lib/tapiz-scheduler
-    networks: [private]
-    healthcheck:
-      test: ["CMD-SHELL", "pgrep -f scheduler.mjs > /dev/null"]
-      interval: 30s
-      timeout: 5s
-      retries: 6
-      start_period: 10s
-    restart: unless-stopped
-    stop_grace_period: 15s
-    cpus: "0.25"
-    mem_limit: 256m
-    pids_limit: 64
-    logging: *logging
-
   # Sole public ingress (80/443). On a host shared with Aura Beats, no other Caddy instance
   # may bind 80/443 — see README.md's "Shared host" note. Routes by path to the three isolated
   # lanes below (see Caddyfile) — this is the mechanism that keeps a login burst's bcryptjs CPU
   # cost from ever starving the scan lane's event loop or health endpoint. Also serves an
-  # internal-only plaintext listener on :8080 (private network only, not published) for the
-  # scheduler's private cron calls, routed to general-api.
+  # internal-only plaintext listener on :8080 (private network only, not published).
   caddy:
     image: caddy:2.10-alpine
     profiles: ["standalone-ingress"]
@@ -401,10 +361,8 @@ services:
 
 volumes:
   postgres_data:
-  valkey_data:
   caddy_data:
   caddy_config:
-  scheduler_state:
 
 networks:
   private:

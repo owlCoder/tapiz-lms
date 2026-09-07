@@ -38,7 +38,7 @@ jobs:
           echo "  secrets.VPS_SSH_HOST, secrets.VPS_SSH_USER, secrets.VPS_SSH_KEY"
           echo "  vars.VPS_COMPOSE_DIR (path to apps/api/ops/vps on the VPS)"
           echo "and would run, over SSH on the VPS:"
-          echo "  cd \$VPS_COMPOSE_DIR && git pull && docker compose build api1 api2 worker scheduler && docker compose up -d"
+          echo "  cd \$VPS_COMPOSE_DIR && git pull && docker compose build auth-api-1 auth-api-2 scan-api general-api worker && docker compose up -d"
           exit 1
 
   # Option B: GitHub Actions -> build + push an immutable image to GHCR -> VPS pulls and restarts.
@@ -57,5 +57,5 @@ jobs:
           echo "then a second step would need:"
           echo "  secrets.VPS_SSH_HOST, secrets.VPS_SSH_USER, secrets.VPS_SSH_KEY"
           echo "and would run, over SSH on the VPS:"
-          echo "  TAPIZ_API_IMAGE=\$GHCR_IMAGE:\${{ github.sha }} docker compose pull api1 api2 worker && docker compose up -d api1 api2 worker"
+          echo "  TAPIZ_API_IMAGE=\$GHCR_IMAGE:\${{ github.sha }} docker compose pull auth-api-1 auth-api-2 scan-api general-api worker && docker compose up -d auth-api-1 auth-api-2 scan-api general-api worker"
           exit 1

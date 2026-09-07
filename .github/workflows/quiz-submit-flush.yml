@@ -17,5 +17,5 @@ jobs:
     steps:
       - name: POST /knowledge/flush
         run: |
-          curl -sf --retry 3 --retry-delay 5 -X POST https://api.tapiz.site/api/knowledge/flush \
+          curl -sf --retry 3 --retry-delay 5 -X POST ${{ vars.LMS_API_BASE_URL }}/api/knowledge/flush \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"

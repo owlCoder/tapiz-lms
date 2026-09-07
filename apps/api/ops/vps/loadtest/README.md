@@ -108,11 +108,11 @@ endpoint instead of holding an HTTP request and event loop for their full durati
 implemented here — this file only proves the login/scan split works for the two routes actually
 tested.
 
-Everything below (PgBouncer pool/waiter stats, Valkey restart persistence, scheduler retry
-behavior) was exercised structurally during this session (stack came up healthy, schema pushed,
-scheduler container ran and stayed healthy in both the shared-lane and isolated-lane topologies)
-but not re-captured with fresh numbers in this file — re-run steps 4-6 if those specific numbers
-are needed for a future report.
+Everything below (PgBouncer pool/waiter stats, Valkey restart persistence, and — at the time,
+before the local scheduler was removed as redundant with GitHub Actions, see `../ARCHITECTURE.md`
+— scheduler retry behavior) was exercised structurally during this session (stack came up
+healthy, schema pushed) but not re-captured with fresh numbers in this file — re-run steps 4-5
+if those specific numbers are needed for a future report.
 
 ## Update: bcryptjs → native bcrypt migration re-test (2026-09-06, same day, later pass)
 
@@ -151,6 +151,52 @@ bcryptjs → native bcrypt migration, re-measured" section. Summary:
   required. Do not lower the bcrypt cost factor as a shortcut — that trades real security
   margin for throughput.
 
+## Status: constrained-profile sizing run (2026-09-07)
+
+**LOCAL DOCKER DESKTOP CONSTRAINED SIMULATION ONLY — not the real OVH host; absolute latency
+and capacity numbers below are directional, not validated production sizing.
+REAL OVH VALIDATION: NOT RUN / MANUAL ACTIVATION STEP** — see `../ARCHITECTURE.md`'s
+Status section.
+
+Ran this harness a second time, now under `../docker-compose.constrained-override.yml`
+(a real 2 vCPU / 4 GB envelope — the base `docker-compose.yml`'s per-service limits sum to
+~10.25 vCPU / ~9.6 GB, far larger than the target small-VPS profile this task is sizing for),
+using the parameterized `K6_BURST_SIZES` support added to `k6-burst.js`.
+
+**Iteration 1** (proportional split of the 2 vCPU budget across all 8 services, weighted
+toward postgres/login lanes but still giving scan-api/general-api/worker real allocations):
+a 50-login burst **failed completely — 100% of logins timed out at k6's 30s ceiling**.
+`docker stats` showed both auth-api lanes pinned at a sustained ~40% CPU (exactly their 0.4
+vCPU cap) for the full 30 seconds. PgBouncer's `SHOW POOLS` (see below — this run is also what
+fixed that admin-console gap) showed `cl_waiting=0` throughout: the connection pool was never
+the bottleneck, this was pure CPU starvation on bcryptjs.
+
+**Fixed a real, separate bug found in the process**: `SHOW POOLS`/`SHOW STATS` were
+unreachable (`FATAL: not allowed`) because the auto-generated `pgbouncer.ini` hardcodes
+`admin_users = postgres` while `userlist.txt` only ever has a credential for the real `DB_USER`
+(`tapiz`). Fixed by setting `ADMIN_USERS: ${POSTGRES_USER:?set POSTGRES_USER}` in
+`../docker-compose.yml`; re-verified `SHOW POOLS` now returns real pool rows.
+
+**Iteration 2** (reallocated the same 2 vCPU budget away from the near-idle services observed
+in iteration 1 — postgres stayed under 1% CPU, scan-api/general-api/worker saw negligible load
+— toward the two login lanes: `auth-api-1`/`auth-api-2` raised from 0.4 to 0.7 vCPU each):
+a 50-login burst **passed — 50/50 logins succeeded, 5/5 QR scans succeeded**. A 100-login burst
+run in the same k6 invocation (sequential, not overlapping — see `k6-burst.js`'s scenario
+scheduling) **still failed completely — 0/100 succeeded, all timed out at 30s**, confirming a
+real capacity ceiling somewhere between 50 and 100 concurrent logins at this 2 vCPU / 4 GB
+envelope with only 0.7 vCPU per login lane.
+
+**Conclusion carried into `../docker-compose.constrained-override.yml`**: iteration 2's
+allocation (`postgres` 0.3, `pgbouncer` 0.05, `auth-api-1`/`auth-api-2` 0.7 each, `scan-api`
+0.1, `general-api` 0.1, `worker` 0.03, `caddy` 0.02) is committed as the current starting
+profile for a 2 vCPU / 4 GB target VPS, but it is only proven to handle a ~50-concurrent-login
+burst, not 100 — either more real CPU is needed on the target VPS beyond 2 vCPU, or the actual
+arrival pattern must be confirmed to be less concentrated than "100 in a few seconds" before
+trusting this size VPS for the full target scenario. This local ceiling does not by itself
+prove what the real OVH host can do (Docker Desktop CPU throttling behavior and a real host's
+scheduler are not identical) — re-run this exact `K6_BURST_SIZES=50,100,200,500` sweep against
+the real OVH VPS before relying on any of these numbers operationally.
+
 ## 1. Start the disposable stack
 
 Run compose from `apps/api/ops/vps/` (not from this `loadtest/` directory) — `../docker-compose.yml`'s
@@ -160,17 +206,40 @@ written to match:
 
 ```bash
 cd apps/api/ops/vps
-cp env.example .env
+cp env.example .env.loadtest
 # Fill POSTGRES_PASSWORD, JWT_SECRET, JWT_REFRESH_SECRET, CRON_SECRET with disposable
-# local-only values — never copy real dev/production secrets into this file.
+# local-only values — never copy real dev/production secrets into this file, and never reuse
+# an .env you already use against a real environment.
+# Set VALKEY_URL=redis://valkey:6379 — this overlay's own disposable Valkey container
+# (../docker-compose.yml no longer runs Valkey in production; see ARCHITECTURE.md). Never
+# point this at a real Aiven rediss:// URL.
+# RUNTIME_KIND=vps / ACTIVE_WRITE_RUNTIME=vps must both be set and matching, or every mutating
+# route (including /api/auth/login) 503s with RUNTIME_STANDBY — see
+# ../../../src/presentation/middleware/runtimeOwnershipGate.ts. env.example already sets both.
 
-docker compose --env-file .env \
-  -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
-  up -d --build postgres valkey pgbouncer auth-api-1 auth-api-2 scan-api general-api worker scheduler caddy
+# IMPORTANT: docker-compose.yml reads each container's actual env from
+# TAPIZ_ENV_FILE (default plain ".env"), NOT from whatever --env-file you pass to `docker
+# compose` (that only affects variable substitution inside the compose YAML itself, e.g.
+# ${POSTGRES_USER}). Both must point at the same file or the containers silently boot with an
+# empty/wrong env (this bit an earlier run of this harness: RUNTIME_KIND/ACTIVE_WRITE_RUNTIME
+# never reached the containers and every login 503'd until TAPIZ_ENV_FILE was set to match).
+export TAPIZ_ENV_FILE=.env.loadtest
+
+# Add ../docker-compose.constrained-override.yml to every command below to reproduce the
+# 2 vCPU / 4 GB sizing runs from the Status section above; omit it to test against the full,
+# unconstrained per-service limits in docker-compose.yml instead.
+docker compose --env-file .env.loadtest \
+  -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
+  up -d --build postgres valkey pgbouncer auth-api-1 auth-api-2 scan-api general-api worker caddy
 
 # Wait for every service to report healthy:
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml ps
+docker compose --env-file .env.loadtest \
+  -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml ps
 ```
+
+The `caddy` service depends on an external network, `tapiz-edge` (shared with the platform
+gateway in real deployments) — create a throwaway one locally first if it does not already
+exist: `docker network create tapiz-edge`.
 
 Host ports (override via `.env` if any collide with something else already running):
 `LOADTEST_POSTGRES_PORT` (default 55432), `LOADTEST_PGBOUNCER_PORT` (56432),
@@ -243,49 +312,32 @@ Run these **while the k6 run from step 3 is in flight** (open a second terminal,
 docker stats --no-stream
 
 # PgBouncer pool/waiter state
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
   exec pgbouncer psql -h 127.0.0.1 -p 5432 -U tapiz -d pgbouncer -c "SHOW POOLS;" -c "SHOW STATS;"
 
 # PostgreSQL active connections
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
   exec postgres psql -U tapiz -d tapiz -c "SELECT count(*), state FROM pg_stat_activity GROUP BY state;"
 
 # Valkey memory/stats
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
   exec valkey valkey-cli INFO memory
 ```
 
 ## 5. Verify Valkey AOF/RDB survives a restart
 
 ```bash
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
   restart valkey
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
   exec valkey valkey-cli DBSIZE
 # Compare against DBSIZE noted before the restart — it must match (AOF replay on startup).
 ```
 
-## 6. Verify scheduler retry/failure behavior
-
-The scheduler only fires jobs whose cron expression matches the current UTC minute (see
-`../scheduler/scheduler.mjs`), so waiting for a real cadence match is impractical for a manual
-test. Instead, trigger one job's route directly and inspect the scheduler's persisted state and
-logs:
+## 6. Teardown (removes the disposable volumes)
 
 ```bash
-# Force a failure by temporarily using the wrong CRON_SECRET for one manual call, then compare
-# against a correct call, and inspect state:
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
-  exec scheduler cat /var/lib/tapiz-scheduler/last-run.json
-
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml \
-  logs scheduler --tail 50
-```
-
-## 7. Teardown (removes the disposable volumes)
-
-```bash
-docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml down -v
+docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml down -v
 ```
 
 ## What this harness does NOT prove
@@ -294,8 +346,9 @@ docker compose --env-file .env -f docker-compose.yml -f loadtest/docker-compose.
   measured numbers above would change with the VPS's actual CPU allocation — this run used
   Docker Desktop on a MacBook, not a real VPS.
 - Off-host encrypted backup/restore (no backup automation exists yet — see ARCHITECTURE.md).
-- Real GitHub Actions cadence retirement — the scheduler here has not run unattended through a
-  real weekly/monthly cycle.
+- Real GitHub Actions cron execution against a live `LMS_API_BASE_URL` — that is a separate,
+  documented production-activation precondition (see `SEASONAL-RUNTIME-SWITCHING.md`), not
+  something this local harness runs or can observe.
 - Anything about DNS/TLS cutover, which never happens in this harness.
 
 ## What this harness DID prove (2026-09-06 runs)
