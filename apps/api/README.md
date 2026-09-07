@@ -1,8 +1,12 @@
 # Tapiz REST API
 
-Hono REST API with a standalone Node entrypoint and a temporary Vercel-compatible
-bridge. The production migration target is the VPS stack in [ops/vps](ops/vps/README.md):
-one API process plus private PostgreSQL and persistent Valkey.
+Hono REST API with a standalone Node entrypoint and a Vercel-compatible serverless
+entrypoint. Both are permanent, seasonal production runtimes — see
+[ops/vps](ops/vps/README.md) for the VPS stack (authoritative during the active
+semester: traffic-isolated API lanes, private PostgreSQL, PgBouncer) and
+[ops/vps/ARCHITECTURE.md](ops/vps/ARCHITECTURE.md)'s "Seasonal dual-runtime model"
+for how it and the Vercel+Aiven runtime (authoritative during the low-traffic
+period) hand off to each other. Neither is a migration target for the other.
 
 ## Development
 
