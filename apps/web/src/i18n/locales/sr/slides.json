@@ -224,6 +224,7 @@
   "export": {
     "success": "Prezentacija je spremna kao PDF.",
     "error": "Nismo uspeli da napravimo PDF. Pokušajte ponovo.",
+    "blockedByBrowser": "Podešavanja privatnosti u vašem pregledaču sprečavaju izradu PDF-a. Pokušajte sa drugim pregledačem ili privremeno isključite zaštitu od praćenja za ovaj sajt.",
     "archiveSuccess": "Fajl je spreman za ponovni uvoz.",
     "archiveError": "Nismo uspeli da napravimo fajl. Pokušajte ponovo."
   },

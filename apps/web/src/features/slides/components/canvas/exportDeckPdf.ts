@@ -7,6 +7,14 @@ import { SlideCanvas } from "./SlideCanvas";
 import { DeckImageProvider } from "./DeckImageContext";
 import type { DeckPrintPageElement } from "./DeckPrintLayer";
 
+/** Thrown when a slide with elements rasterizes to nothing but its background — see `looksBlockedByFingerprinting`. */
+export class DeckExportBlockedError extends Error {
+  constructor() {
+    super("Deck export blocked by browser privacy protections");
+    this.name = "DeckExportBlockedError";
+  }
+}
+
 /** Standard 16:9 presentation page: 13.333 x 7.5 in. */
 const PAGE_WIDTH_MM = 338.6667;
 const PAGE_HEIGHT_MM = 190.5;
@@ -60,6 +68,76 @@ async function canvasToJpegBytes(canvas: HTMLCanvasElement): Promise<Uint8Array>
     blob = await canvasToJpegBlob(canvas, JPEG_FALLBACK_QUALITY);
   }
   return new Uint8Array(await blob.arrayBuffer());
+}
+
+/**
+ * Some privacy-hardened browsers (Brave's "fingerprinting" shield, certain extensions) intercept
+ * `getImageData`/`toBlob` and return randomized or blank pixels to stop canvas fingerprinting.
+ * `html2canvas` reads the DOM through exactly that API, so on those browsers every slide silently
+ * rasterizes to nothing but its CSS background — the JPEG encodes fine, jsPDF writes a valid file,
+ * and no exception is ever thrown. The export "succeeds" while producing an unusable PDF.
+ *
+ * Detected by sampling pixels inside a real element's box (skipping tiny/rotated ones, which are
+ * unreliable to sample) and checking whether every sample exactly matches the slide's flat
+ * background color. A slide with at least one element should never be visually indistinguishable
+ * from its bare background; if it is, that's the fingerprinting-block signature rather than a
+ * legitimately empty capture.
+ */
+function looksBlockedByFingerprinting(
+  canvas: HTMLCanvasElement,
+  host: HTMLElement,
+  scale: number,
+  backgroundColor: string,
+): boolean {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return false;
+
+  const bg = parseCssColor(backgroundColor);
+  if (!bg) return false;
+
+  const boxes = Array.from(host.querySelectorAll<HTMLElement>("[data-element-box]"));
+  let sampled = 0;
+
+  for (const box of boxes) {
+    const rect = box.getBoundingClientRect();
+    const hostRect = host.getBoundingClientRect();
+    if (rect.width < 12 || rect.height < 12) continue;
+
+    const cx = Math.round((rect.left - hostRect.left + rect.width / 2) * scale);
+    const cy = Math.round((rect.top - hostRect.top + rect.height / 2) * scale);
+    if (cx < 0 || cy < 0 || cx >= canvas.width || cy >= canvas.height) continue;
+
+    let pixel: Uint8ClampedArray;
+    try {
+      pixel = ctx.getImageData(cx, cy, 1, 1).data;
+    } catch {
+      // A SecurityError here (tainted canvas) is a different, already-surfaced failure mode —
+      // not this function's concern.
+      return false;
+    }
+
+    sampled += 1;
+    const matchesBackground =
+      Math.abs(pixel[0] - bg[0]) <= 2 &&
+      Math.abs(pixel[1] - bg[1]) <= 2 &&
+      Math.abs(pixel[2] - bg[2]) <= 2;
+    if (!matchesBackground) return false;
+    if (sampled >= 5) break;
+  }
+
+  return sampled > 0;
+}
+
+function parseCssColor(color: string): [number, number, number] | null {
+  const probe = document.createElement("canvas");
+  probe.width = 1;
+  probe.height = 1;
+  const ctx = probe.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return [r, g, b];
 }
 
 async function waitForRenderedImages(root: HTMLElement): Promise<void> {
@@ -227,6 +305,18 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
       });
 
       try {
+        if (
+          slide.elements.length > 0 &&
+          looksBlockedByFingerprinting(
+            canvas,
+            host,
+            RASTER_SCALE,
+            slide.background?.type === "color" ? slide.background.color : "#ffffff",
+          )
+        ) {
+          throw new DeckExportBlockedError();
+        }
+
         const imageBytes = await canvasToJpegBytes(canvas);
         if (i > 0) pdf.addPage([PAGE_WIDTH_MM, PAGE_HEIGHT_MM], "landscape");
         // The browser has already JPEG-compressed these bytes. A unique alias skips jsPDF's image

@@ -222,6 +222,7 @@
   "export": {
     "success": "A bemutató elkészült PDF-ben.",
     "error": "Nem sikerült elkészíteni a PDF-et. Próbálja újra.",
+    "blockedByBrowser": "A böngésző adatvédelmi beállításai megakadályozzák a PDF létrehozását. Próbáljon másik böngészőt, vagy kapcsolja ki ideiglenesen a nyomkövetés elleni védelmet ehhez az oldalhoz.",
     "archiveSuccess": "A fájl készen áll az újbóli importálásra.",
     "archiveError": "Nem sikerült elkészíteni a fájlt. Próbálja újra."
   },

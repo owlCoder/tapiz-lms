@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deckService } from "@tapizlabs/sdk/decks";
 import { useToast } from "../../../shared/hooks/useToast";
-import { exportDeckPdf } from "../components/canvas/exportDeckPdf";
+import { DeckExportBlockedError, exportDeckPdf } from "../components/canvas/exportDeckPdf";
 
 interface UseDeckPdfExportResult {
   exportPdf: () => Promise<void>;
@@ -36,8 +36,11 @@ export function useDeckPdfExport(deckId: number | null, title: string): UseDeckP
     try {
       const pageEls = Array.from(document.querySelectorAll<HTMLElement>(".tapiz-deck-print-page"));
       await exportDeckPdf(pageEls, `${title || t("untitled")}.pdf`);
-    } catch {
-      showToast(t("export.error"), false);
+    } catch (error) {
+      showToast(
+        error instanceof DeckExportBlockedError ? t("export.blockedByBrowser") : t("export.error"),
+        false,
+      );
     } finally {
       setIsExporting(false);
     }

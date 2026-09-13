@@ -222,6 +222,7 @@
   "export": {
     "success": "Votre présentation est prête en PDF.",
     "error": "Nous n'avons pas pu créer le PDF. Veuillez réessayer.",
+    "blockedByBrowser": "Les paramètres de confidentialité de votre navigateur empêchent la création du PDF. Essayez un autre navigateur ou désactivez temporairement la protection contre le suivi pour ce site.",
     "archiveSuccess": "Votre fichier est prêt à être réimporté.",
     "archiveError": "Nous n'avons pas pu créer le fichier. Veuillez réessayer."
   },

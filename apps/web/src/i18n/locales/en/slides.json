@@ -222,6 +222,7 @@
   "export": {
     "success": "Your presentation is ready as a PDF.",
     "error": "We could not create the PDF. Please try again.",
+    "blockedByBrowser": "Your browser's privacy settings are blocking PDF creation. Try a different browser, or temporarily turn off tracking protection for this site.",
     "archiveSuccess": "Your file is ready to import again.",
     "archiveError": "We could not create the file. Please try again."
   },
