@@ -103,7 +103,6 @@ export * from './auth-register201-response';
 export * from './auth-register201-response-params-value';
 export * from './auth-register400-response';
 export * from './auth-register-request';
-export * from './auth-register-request-enrollment-year';
 export * from './auth-register-request-index-number';
 export * from './auth-request-password-reset-request';
 export * from './auth-reset-student-password200-response';

@@ -117,6 +117,33 @@ test("authLogin: invalid request body is rejected before reaching the service (4
   assert.equal(typeof body.message, "string");
 });
 
+test("authRegister: normalizes the enrollment year sent by browser selects before calling the service", async () => {
+  let receivedEnrollmentYear: number | undefined;
+  const app = await buildApp({
+    registerStudent: async (dto) => {
+      receivedEnrollmentYear = dto.enrollmentYear;
+      return { ok: true, value: undefined };
+    },
+  });
+
+  const res = await app.request("/auth/register", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      studyProgramId: 1,
+      indexNumber: 51,
+      enrollmentYear: " 2026 ",
+      lastName: "Jovanović",
+      firstName: "Danijel",
+      email: "danijel.pr51.2026@uns.ac.rs",
+      password: "password123",
+    }),
+  });
+
+  assert.equal(res.status, 201);
+  assert.equal(receivedEnrollmentYear, 2026);
+});
+
 test("authTwoFAStatus: requires bearer auth (401 without token)", async () => {
   const app = await buildApp({});
 

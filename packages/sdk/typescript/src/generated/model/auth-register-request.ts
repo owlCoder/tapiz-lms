@@ -15,16 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AuthRegisterRequestEnrollmentYear } from './auth-register-request-enrollment-year';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { AuthRegisterRequestIndexNumber } from './auth-register-request-index-number';
 
 export interface AuthRegisterRequest {
     'studyProgramId'?: number;
     'smer'?: string;
     'indexNumber': AuthRegisterRequestIndexNumber;
-    'enrollmentYear': AuthRegisterRequestEnrollmentYear;
+    'enrollmentYear': number;
     'lastName': string;
     'firstName': string;
     'email': string;

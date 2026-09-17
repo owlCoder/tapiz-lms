@@ -314,7 +314,6 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AuthRegister201ResponseParamsValue](docs/AuthRegister201ResponseParamsValue.md)
  - [rs.tapizlms.sdk.generated.models.AuthRegister400Response](docs/AuthRegister400Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthRegisterRequest](docs/AuthRegisterRequest.md)
- - [rs.tapizlms.sdk.generated.models.AuthRegisterRequestEnrollmentYear](docs/AuthRegisterRequestEnrollmentYear.md)
  - [rs.tapizlms.sdk.generated.models.AuthRegisterRequestIndexNumber](docs/AuthRegisterRequestIndexNumber.md)
  - [rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest](docs/AuthRequestPasswordResetRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthToggle2faRequest](docs/AuthToggle2faRequest.md)

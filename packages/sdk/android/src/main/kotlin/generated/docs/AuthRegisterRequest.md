@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **indexNumber** | [**AuthRegisterRequestIndexNumber**](AuthRegisterRequestIndexNumber.md) |  |  |
-| **enrollmentYear** | [**AuthRegisterRequestEnrollmentYear**](AuthRegisterRequestEnrollmentYear.md) |  |  |
+| **enrollmentYear** | **kotlin.Int** |  |  |
 | **lastName** | **kotlin.String** |  |  |
 | **firstName** | **kotlin.String** |  |  |
 | **email** | **kotlin.String** |  |  |

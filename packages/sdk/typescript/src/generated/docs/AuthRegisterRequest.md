@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **studyProgramId** | **number** |  | [optional] [default to undefined]
 **smer** | **string** |  | [optional] [default to undefined]
 **indexNumber** | [**AuthRegisterRequestIndexNumber**](AuthRegisterRequestIndexNumber.md) |  | [default to undefined]
-**enrollmentYear** | [**AuthRegisterRequestEnrollmentYear**](AuthRegisterRequestEnrollmentYear.md) |  | [default to undefined]
+**enrollmentYear** | **number** |  | [default to undefined]
 **lastName** | **string** |  | [default to undefined]
 **firstName** | **string** |  | [default to undefined]
 **email** | **string** |  | [default to undefined]

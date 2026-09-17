@@ -794,7 +794,6 @@ Class | Method | HTTP request | Description
  - [AuthRegister201ResponseParamsValue](docs/AuthRegister201ResponseParamsValue.md)
  - [AuthRegister400Response](docs/AuthRegister400Response.md)
  - [AuthRegisterRequest](docs/AuthRegisterRequest.md)
- - [AuthRegisterRequestEnrollmentYear](docs/AuthRegisterRequestEnrollmentYear.md)
  - [AuthRegisterRequestIndexNumber](docs/AuthRegisterRequestIndexNumber.md)
  - [AuthRequestPasswordResetRequest](docs/AuthRequestPasswordResetRequest.md)
  - [AuthResetStudentPassword200Response](docs/AuthResetStudentPassword200Response.md)

@@ -65,7 +65,6 @@ docs/AuthRegister201Response.md
 docs/AuthRegister201ResponseParamsValue.md
 docs/AuthRegister400Response.md
 docs/AuthRegisterRequest.md
-docs/AuthRegisterRequestEnrollmentYear.md
 docs/AuthRegisterRequestIndexNumber.md
 docs/AuthRequestPasswordResetRequest.md
 docs/AuthToggle2faRequest.md
@@ -340,7 +339,6 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister201Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister201ResponseParamsValue.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister400Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequest.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestEnrollmentYear.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestIndexNumber.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRequestPasswordResetRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthToggle2faRequest.kt
@@ -570,7 +568,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRefreshRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister201ResponseParamsValueTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister201ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister400ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestEnrollmentYearTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestIndexNumberTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRequestPasswordResetRequestTest.kt

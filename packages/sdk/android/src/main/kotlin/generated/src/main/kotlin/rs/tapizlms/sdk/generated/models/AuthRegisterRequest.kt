@@ -23,7 +23,6 @@
 
 package rs.tapizlms.sdk.generated.models
 
-import rs.tapizlms.sdk.generated.models.AuthRegisterRequestEnrollmentYear
 import rs.tapizlms.sdk.generated.models.AuthRegisterRequestIndexNumber
 
 import kotlinx.serialization.Serializable
@@ -54,7 +53,7 @@ data class AuthRegisterRequest (
     val indexNumber: AuthRegisterRequestIndexNumber,
 
     @SerialName(value = "enrollmentYear")
-    val enrollmentYear: AuthRegisterRequestEnrollmentYear,
+    val enrollmentYear: kotlin.Int,
 
     @SerialName(value = "lastName")
     val lastName: kotlin.String,

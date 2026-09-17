@@ -23,7 +23,9 @@ export const registerStudentSchema = z.object({
   studyProgramId: z.number().int().positive().optional(),
   smer: z.string().min(1).max(10).optional(),
   indexNumber: z.union([z.string().regex(/^\d+$/), z.number().int().positive()]),
-  enrollmentYear: z.union([z.string().regex(/^\d{4}$/), z.number().int().min(2000).max(2100)]),
+  // Browser selects submit their value as text. Coerce it here so a valid enrollment
+  // year reaches the account service as a number regardless of the client transport.
+  enrollmentYear: z.coerce.number().int().min(2012).max(2100),
   lastName: z.string().min(1).max(50),
   firstName: z.string().min(1).max(50),
   email: z.string().email().refine((email) => /@(.*\.)?(ac\.rs|edu\.rs)$/i.test(email), {

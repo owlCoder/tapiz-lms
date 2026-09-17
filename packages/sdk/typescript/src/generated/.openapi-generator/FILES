@@ -177,7 +177,6 @@ docs/AuthRegister201Response.md
 docs/AuthRegister201ResponseParamsValue.md
 docs/AuthRegister400Response.md
 docs/AuthRegisterRequest.md
-docs/AuthRegisterRequestEnrollmentYear.md
 docs/AuthRegisterRequestIndexNumber.md
 docs/AuthRequestPasswordResetRequest.md
 docs/AuthResetStudentPassword200Response.md
@@ -878,7 +877,6 @@ model/auth-login200-response-one-of1.ts
 model/auth-login200-response-one-of2.ts
 model/auth-login200-response.ts
 model/auth-refresh-request.ts
-model/auth-register-request-enrollment-year.ts
 model/auth-register-request-index-number.ts
 model/auth-register-request.ts
 model/auth-register201-response-params-value.ts
