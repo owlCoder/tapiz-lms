@@ -18,7 +18,7 @@ export function Step0StudyDetails({ form, set }: { form: RegisterForm; set: (k: 
           <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.enrollmentYear", "Enrollment year")}</label>
           <SelectWrapper icon={<Calendar />}>
             <Select className="input-field pl-10 pr-8 appearance-none" value={form.enrollmentYear} onChange={e => set("enrollmentYear", e.target.value)}>
-              {YEARS.map(y => <option key={y}>{y}</option>)}
+              {YEARS.map((year) => <option key={year} value={String(year)}>{year}</option>)}
             </Select>
           </SelectWrapper>
         </div>
@@ -44,4 +44,3 @@ export function Step0StudyDetails({ form, set }: { form: RegisterForm; set: (k: 
     </div>
   );
 }
-
