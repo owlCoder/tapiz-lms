@@ -1,4 +1,5 @@
 import type { AppRepositories } from "../repositories";
+import { PUBLIC_CLIENT_URL } from "../../../shared/config";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
@@ -93,11 +94,7 @@ export function buildInfraServices(
   // app resolves the signed-in user's own landing screen, so the link works for both audiences and
   // cannot rot if the role prefixes change. `CLIENT_URL`'s first origin is the same source the
   // password-reset link already uses.
-  const digestPreferencesUrl = (() => {
-    const origin = (process.env.CLIENT_URL ?? "").split(",").map((s) => s.trim()).find(Boolean);
-    return origin ?? null;
-  })();
-  const digestService = new DigestService(
+  const digestPreferencesUrl = PUBLIC_CLIENT_URL || null;  const digestService = new DigestService(
     r.digestRepo,
     reportService,
     emailService,

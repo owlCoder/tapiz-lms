@@ -14,7 +14,7 @@ import type { IFacultyRepository } from "../../../../Domain/repositories/institu
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { randomBytes } from "crypto";
-import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
+import { SALT_ROUNDS, PUBLIC_CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
 import { StudentEmailPreferencesService } from "./StudentEmailPreferencesService";
 
 function generateTemporaryPassword(): string {
@@ -177,7 +177,7 @@ export class StudentAccountService implements IStudentAccountService {
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
     // Reset always goes through the web client; the app just triggers the email.
-    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
+    const resetLink = `${PUBLIC_CLIENT_URL}/reset-password?token=${token}`;
     const facultyId = emailResult.value.facultyId;
     const logoUrl = facultyId != null && this.facultyRepo
       ? await this.facultyRepo.findById(facultyId).then((r) => (r.ok ? r.value?.logoUrl ?? null : null)).catch(() => null)

@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { StatusByMessageCode, MessageCode } from "../../../../shared/errorCode";
 import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
 
-import { CLIENT_URL } from "../../../../shared/config";
+import { PUBLIC_CLIENT_URL } from "../../../../shared/config";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { getAppLogger } from "../../../../Infrastructure/logging/appLogger";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
@@ -156,7 +156,7 @@ export class StudentImportService implements IStudentImportService {
         firstName: p.values.firstName,
         // Field name kept for wire compatibility with the running mail service; it now carries a
         // one-time set-password URL, not a password. See `StudentCredentialsRecipient`.
-        temporaryPassword: setPasswordLinks.get(p.values.email) ?? `${CLIENT_URL}/forgot-password`,
+        temporaryPassword: setPasswordLinks.get(p.values.email) ?? `${PUBLIC_CLIENT_URL}/forgot-password`,
       })),
       branding.name,
       branding.logoUrl,
@@ -255,7 +255,7 @@ export class StudentImportService implements IStudentImportService {
         // arrive as [err, result] pairs. Only a command that actually succeeded gets a link.
         const error = replies?.[i]?.[0];
         if (replies && !error) {
-          links.set(email, `${CLIENT_URL}/reset-password?token=${token}`);
+          links.set(email, `${PUBLIC_CLIENT_URL}/reset-password?token=${token}`);
         }
       });
     } catch (error) {
@@ -277,7 +277,7 @@ export class StudentImportService implements IStudentImportService {
     facultyName: string | null,
     logoUrl: string | null,
   ): Promise<{ sent: number; failed: number }> {
-    const loginUrl = `${CLIENT_URL}/login`;
+    const loginUrl = `${PUBLIC_CLIENT_URL}/login`;
     let sent = 0;
     let failed = 0;
 
