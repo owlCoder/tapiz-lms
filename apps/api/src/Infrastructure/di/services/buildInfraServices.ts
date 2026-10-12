@@ -94,7 +94,8 @@ export function buildInfraServices(
   // app resolves the signed-in user's own landing screen, so the link works for both audiences and
   // cannot rot if the role prefixes change. `CLIENT_URL`'s first origin is the same source the
   // password-reset link already uses.
-  const digestPreferencesUrl = PUBLIC_CLIENT_URL || null;  const digestService = new DigestService(
+  const digestPreferencesUrl = PUBLIC_CLIENT_URL || null;
+  const digestService = new DigestService(
     r.digestRepo,
     reportService,
     emailService,
