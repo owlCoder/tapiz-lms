@@ -49,7 +49,8 @@ an optional `standalone-ingress` profile for isolated rollback/local use only.
 Valkey stays in the architecture regardless of mode. Attendance and quiz
 submissions are buffered there before PostgreSQL flush, and several
 security/coordination flows require atomic commands. The container uses AOF
-persistence and `noeviction`; it is not an expendable cache.
+persistence and `noeviction`; it is not an expendable cache. Required server
+settings, the current Aiven state and how to verify them: [VALKEY-CONFIG.md](VALKEY-CONFIG.md).
 
 ## Local validation
 

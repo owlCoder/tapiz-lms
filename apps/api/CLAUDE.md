@@ -61,6 +61,7 @@ completed. Code must remain valid in both entrypoints during that transition.
 
 **Database connections**
 - Aiven free tier: max 20 connections. Each warm Vercel instance holds one `pg` Pool with `max: 1`. Under concurrent load, instances compete for connections.
+- `api/index.ts` closes idle pooled connections before writing every response (`releaseIdleDbConnections`). A frozen Vercel instance otherwise keeps its connection for minutes, and a 100-scan burst exhausted the 20 slots this way. Do not remove it; `attachDatabasePool` does not work with this legacy `builds` entrypoint.
 - Do not add extra DB queries to hot paths (scan, quiz start, login). Prefer Valkey cache reads.
 - Use `connectionTimeoutMillis` and `query_timeout` — already configured. Do not remove them.
 - Do not use transactions spanning multiple round-trips on hot paths; they hold connections longer.
@@ -90,7 +91,8 @@ completed. Code must remain valid in both entrypoints during that transition.
   without dividing the connection budget per process and measuring pool waiters.
 - PostgreSQL and Valkey stay private on the Docker network. Valkey uses AOF and
   `noeviction`: attendance/quiz pending data and assistant-lock keys make it more
-  than an expendable cache.
+  than an expendable cache (required settings and how to verify
+  them on Aiven or a VPS: `ops/vps/VALKEY-CONFIG.md`).
 - On SIGTERM/SIGINT the server stops accepting requests, lets in-flight requests
   finish, stops/flushes workers, drains accepted background tasks, then closes
   PostgreSQL and Valkey. Preserve this order.

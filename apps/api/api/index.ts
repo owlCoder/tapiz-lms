@@ -85,6 +85,12 @@ async function bridge(app: Hono, req: IncomingMessage, res: ServerResponse): Pro
   });
 
   const webRes = await app.fetch(webReq);
+  // Must run before the response is written: Vercel freezes the instance once it is sent, and a
+  // frozen instance would otherwise keep its Postgres connection (see releaseIdleDbConnections).
+  // Imported lazily like the app itself (same module instance, already loaded by app.fetch), so a
+  // boot-time throw stays catchable in the handler above.
+  const { releaseIdleDbConnections } = await import("../src/Infrastructure/db/index.js");
+  await releaseIdleDbConnections();
   res.writeHead(webRes.status, Object.fromEntries(webRes.headers.entries()));
 
   if (!webRes.body) {

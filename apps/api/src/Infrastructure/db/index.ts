@@ -1,4 +1,3 @@
-import { attachDatabasePool } from "@vercel/functions";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
@@ -38,11 +37,35 @@ export const pool = new Pool({
   allowExitOnIdle: true,
 });
 
-// On Vercel, an instance is frozen as soon as its response is sent, so the idle timer above never
-// fires and the connection stays open on Aiven until the instance is reaped. Those idle-but-held
-// connections count against the 20-connection limit. This keeps the instance alive just past
-// idleTimeoutMillis after the last query so the pool closes the connection first. No-op off Vercel.
-attachDatabasePool(pool);
+/**
+ * Vercel only (called by api/index.ts before each response is written): close every idle pooled
+ * connection now.
+ *
+ * Vercel freezes an instance as soon as its response is sent, so the idle timer above never fires
+ * and a warm-but-idle instance keeps its Postgres connection open until Vercel reaps it, minutes
+ * later. A 100-scan load test on the dev preview left the 20-slot Aiven database refusing every new
+ * connection for minutes afterwards. `attachDatabasePool` (@vercel/functions) is meant to solve
+ * this, but it relies on the platform request context, which this legacy `builds` entrypoint does
+ * not get. Closing idle clients ourselves costs one reconnect per DB-using request and guarantees
+ * a frozen instance holds nothing.
+ *
+ * Checked-out clients (a concurrent request mid-query) are untouched. `_idle`/`_remove` are
+ * pg-pool internals (stable through 3.x); if they ever disappear this degrades to a no-op.
+ */
+export async function releaseIdleDbConnections(timeoutMs = 300): Promise<void> {
+  const internals = pool as unknown as {
+    _idle?: Array<{ client: unknown }>;
+    _remove?: (client: unknown, callback?: () => void) => void;
+  };
+  if (!Array.isArray(internals._idle) || typeof internals._remove !== "function") return;
+  const remove = internals._remove;
+  // Snapshot first: _remove() mutates _idle synchronously, so no concurrent request can be handed
+  // a client that is being closed.
+  const idle = internals._idle.map((item) => item.client);
+  if (idle.length === 0) return;
+  const closed = Promise.all(idle.map((client) => new Promise<void>((resolve) => remove.call(pool, client, resolve))));
+  await Promise.race([closed, new Promise<void>((resolve) => setTimeout(resolve, timeoutMs).unref())]);
+}
 
 export const db = drizzle(pool, { schema });
 export type Db = typeof db;
