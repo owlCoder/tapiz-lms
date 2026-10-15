@@ -46,7 +46,6 @@ export function Navbar() {
       dropdown: (panelId: string) => <MegaMenu id={panelId} variant={variant} />,
       dropdownMobile: <MegaMenu id={`${id}-mobile`} variant={variant} context="mobile" />,
     })),
-    { href: `${anchorPrefix}#pricing`, label: t("navbar.pricing") },
     { href: `${anchorPrefix}#faq`, label: t("navbar.faq") },
     { href: "/product-tour", label: t("navbar.productTour") },
   ];

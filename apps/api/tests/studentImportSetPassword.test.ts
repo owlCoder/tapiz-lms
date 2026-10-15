@@ -14,7 +14,7 @@ import type { Student } from "../src/Domain/models/Student";
 // through `load()` below rather than a top-level import — the same deferral the other
 // service/route tests use.
 process.env.JWT_SECRET = "test-secret";
-process.env.CLIENT_URL = "https://lms.test";
+process.env.CLIENT_URL = " https://lms.test/, https://preview.lms.test";
 
 async function load() {
   const mod = await import(
@@ -192,7 +192,7 @@ test("a set-password token is minted per created student with a 7-day TTL", asyn
   // Each student is mailed their own link, not a password.
   assert.equal(mails.length, 5);
   for (const mail of mails) {
-    assert.match(mail.temporaryPassword, /\/reset-password\?token=/);
+    assert.match(mail.temporaryPassword, /^https:\/\/lms\.test\/reset-password\?token=/);
     const token = mail.temporaryPassword.split("token=")[1] as string;
     assert.ok(tokens.has(`pwd-reset:${token}`), "the mailed token must be one that was stored");
   }
@@ -262,6 +262,6 @@ test("a Valkey outage still creates the students and mails a recovery link", asy
   assert.equal(result.ok, true);
   assert.equal(mails.length, 2);
   for (const mail of mails) {
-    assert.match(mail.temporaryPassword, /\/forgot-password$/);
+    assert.equal(mail.temporaryPassword, "https://lms.test/forgot-password");
   }
 });

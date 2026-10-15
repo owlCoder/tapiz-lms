@@ -46,7 +46,7 @@ export interface StudentCredentialsRecipient {
   to: string;
   firstName: string;
   /**
-   * A one-time set-password URL (`${CLIENT_URL}/reset-password?token=…`), NOT a password.
+   * A one-time set-password URL (`${PUBLIC_CLIENT_URL}/reset-password?token=…`), NOT a password.
    *
    * The roster import stopped generating temporary passwords: hashing one per row cost ~20s for a
    * 300-row import and regularly timed out the invocation after the students were already

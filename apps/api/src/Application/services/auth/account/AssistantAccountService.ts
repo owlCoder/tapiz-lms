@@ -15,7 +15,7 @@ import {
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
-import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
+import { SALT_ROUNDS, PUBLIC_CLIENT_URL } from "../../../../shared/config";
 import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
 
 export class AssistantAccountService implements IAssistantAccountService {
@@ -117,7 +117,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
-    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
+    const resetLink = `${PUBLIC_CLIENT_URL}/reset-password?token=${token}`;
     const facultyId = assistantResult.value.facultyId;
     const logoUrl = facultyId != null && this.facultyRepo
       ? await this.facultyRepo.findById(facultyId).then((r) => (r.ok ? r.value?.logoUrl ?? null : null)).catch(() => null)

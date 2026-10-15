@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Activity, CreditCard, HelpCircle, History, Lock, Mail, Presentation, Scale, University, UserCheck, UserPlus, Zap } from "@tapizlabs/ui";
+import { Activity, HelpCircle, History, Lock, Mail, Presentation, Scale, University, UserCheck, UserPlus, Zap } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { isExternalLink } from "../primitives/landingUtils";
@@ -49,7 +49,6 @@ export function Footer() {
               <nav className="lp-footer-link-col">
                 <FooterLink href="#features" icon={<Zap size={16} />}>{t("footer.links.features")}</FooterLink>
                 <FooterLink href="#suite" icon={<Presentation size={16} />}>{t("footer.links.suite")}</FooterLink>
-                <FooterLink href="#pricing" icon={<CreditCard size={16} />}>{t("footer.links.pricing")}</FooterLink>
                 <FooterLink href="#faq" icon={<HelpCircle size={16} />}>{t("footer.links.faq")}</FooterLink>
                 <FooterLink href="/integration" icon={<University size={16} />}>{t("footer.links.forFaculties")}</FooterLink>
               </nav>

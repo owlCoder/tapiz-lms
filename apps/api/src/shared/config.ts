@@ -34,6 +34,14 @@ export const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY ?? "7d";
 // encoded per-hash.
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
+/**
+ * Public origin for outbound email links. CLIENT_URL is a comma-separated
+ * allowlist for CORS/WebAuthn and cannot be used as a single navigable URL.
+ */
+export function resolvePublicClientUrl(clientUrl: string): string {
+  return clientUrl.split(",").map((origin) => origin.trim()).find(Boolean)?.replace(/\/+$/, "") ?? "";
+}
+export const PUBLIC_CLIENT_URL = resolvePublicClientUrl(CLIENT_URL);
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
 
 // ── Rotating-QR cadence ───────────────────────────────────────────────────────
