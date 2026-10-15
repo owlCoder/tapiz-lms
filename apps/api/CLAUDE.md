@@ -61,7 +61,7 @@ completed. Code must remain valid in both entrypoints during that transition.
 
 **Database connections**
 - Aiven free tier: max 20 connections. Each warm Vercel instance holds one `pg` Pool with `max: 1`. Under concurrent load, instances compete for connections.
-- `api/index.ts` closes idle pooled connections before writing every response (`releaseIdleDbConnections`). A frozen Vercel instance otherwise keeps its connection for minutes, and a 100-scan burst exhausted the 20 slots this way. Do not remove it; `attachDatabasePool` does not work with this legacy `builds` entrypoint.
+- `api/index.ts` closes idle pooled connections before writing every response (`releaseIdleDbConnections`). A frozen Vercel instance otherwise keeps its connection for minutes, and a 100-scan burst exhausted the 20 slots this way. Do not remove it or replace it with `attachDatabasePool` without re-running `ops/vps/loadtest/k6-scan-burst.js`: the explicit close is what was verified under load. `runInBackground` does the same after a background task settles.
 - Do not add extra DB queries to hot paths (scan, quiz start, login). Prefer Valkey cache reads.
 - Use `connectionTimeoutMillis` and `query_timeout` — already configured. Do not remove them.
 - Do not use transactions spanning multiple round-trips on hot paths; they hold connections longer.

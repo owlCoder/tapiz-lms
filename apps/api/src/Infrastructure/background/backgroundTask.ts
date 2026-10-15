@@ -17,8 +17,14 @@ export function runInBackground(label: string, task: Promise<unknown>): void {
     .catch((err) => {
       getAppLogger().error(`[Background] ${label} failed`, err);
     })
-    .finally(() => {
+    .finally(async () => {
       activeTasks.delete(guarded);
+      // The response (and its connection release in api/index.ts) is already gone, so a task that
+      // used Postgres would otherwise leave its connection idle in an instance about to freeze.
+      if (process.env.VERCEL) {
+        const { releaseIdleDbConnections } = await import("../db/index.js");
+        await releaseIdleDbConnections();
+      }
     });
   activeTasks.add(guarded);
   waitUntil(guarded);

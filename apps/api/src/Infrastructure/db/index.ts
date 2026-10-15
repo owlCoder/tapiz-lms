@@ -44,10 +44,10 @@ export const pool = new Pool({
  * Vercel freezes an instance as soon as its response is sent, so the idle timer above never fires
  * and a warm-but-idle instance keeps its Postgres connection open until Vercel reaps it, minutes
  * later. A 100-scan load test on the dev preview left the 20-slot Aiven database refusing every new
- * connection for minutes afterwards. `attachDatabasePool` (@vercel/functions) is meant to solve
- * this, but it relies on the platform request context, which this legacy `builds` entrypoint does
- * not get. Closing idle clients ourselves costs one reconnect per DB-using request and guarantees
- * a frozen instance holds nothing.
+ * connection for about ten minutes afterwards. `attachDatabasePool` (@vercel/functions) addresses
+ * the same problem but depends on the platform request context and `waitUntil`; closing idle
+ * clients ourselves does not, costs one reconnect per DB-using request, and was verified under
+ * load to leave zero connections behind.
  *
  * Checked-out clients (a concurrent request mid-query) are untouched. `_idle`/`_remove` are
  * pg-pool internals (stable through 3.x); if they ever disappear this degrades to a no-op.
