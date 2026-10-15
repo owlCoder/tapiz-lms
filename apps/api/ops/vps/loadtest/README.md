@@ -197,6 +197,38 @@ prove what the real OVH host can do (Docker Desktop CPU throttling behavior and 
 scheduler are not identical) — re-run this exact `K6_BURST_SIZES=50,100,200,500` sweep against
 the real OVH VPS before relying on any of these numbers operationally.
 
+## Serverless scan-burst run against the dev preview (2026-10-15)
+
+`k6-scan-burst.js` measures the scan path alone: N demo students sign in during `setup()` (not
+measured), then all scan the same live session at once. Unlike the rest of this document it ran
+against the **Vercel dev preview** (separate Aiven dev Postgres, 20 connections, and dev Valkey),
+never production:
+
+```bash
+docker run --rm -i -v "$PWD:/s" grafana/k6 run /s/k6-scan-burst.js \
+  -e LOADTEST_API_BASE_URL=https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app \
+  -e LOADTEST_SCAN_COUNT=100 -e LOADTEST_SUBJECT_CODE=DEMO-BP -e LOADTEST_QR_TOKEN=demo-bp-live
+```
+
+Needs `SEED_STUDENT_COUNT=100 npm run seed:demo` against the dev database first. Each demo
+subject has its own live session (`demo-p1-live`, `demo-bp-live`); a repeat run on the same
+session returns 409 duplicates, which still exercises the full hot path.
+
+| Code | Burst | Result | Postgres afterwards |
+|---|---|---|---|
+| Before fixes (`3384e5c78`, prod-like) | 50, then 100 | 0 errors | held idle by frozen instances for ~10 min |
+| Before fixes | 100, ~9 min later | **30% HTTP 500** (~6s) | full: "remaining connection slots are reserved" |
+| After fixes (`7418d07df`) | 100 first-time scans | 100/100 recorded, p50 1.1s, p95 3.9s (cold instances) | 0 connections held |
+| After fixes | 100 again after 90s idle | 100/100 duplicates detected, p95 1.3s | 0 connections held |
+
+The failures before the fixes were a chain: thawed instances still held Valkey sockets that Aiven
+had closed (`valkey_timeout` 300s), so Valkey calls failed and every request fell back to
+Postgres (session-revocation check plus the attendance DB path). Meanwhile frozen instances
+kept their idle Postgres connections, so the 20 slots were already gone. Fixes: Valkey-only auth
+revocation check, Valkey client replaced after 60s idle and queued during (re)connects,
+idle Postgres connections closed before every Vercel response
+(`releaseIdleDbConnections`). See `../VALKEY-CONFIG.md` for the Valkey side.
+
 ## 1. Start the disposable stack
 
 Run compose from `apps/api/ops/vps/` (not from this `loadtest/` directory) — `../docker-compose.yml`'s
