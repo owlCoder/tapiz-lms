@@ -1,3 +1,4 @@
+import type { StudentSessionView } from "../../dto/session/StudentSessionView";
 import { Result } from "../../../shared/result";
 import { Session } from "../../models/Session";
 import { SessionType } from "../../types";
@@ -13,5 +14,7 @@ export interface ISessionBaseRepository {
   save(session: Partial<Session>): Promise<Result<Session>>;
   update(session: Session): Promise<Result<Session>>;
   countBySubject(subjectId: number): Promise<Result<number>>;
+  /** Student-facing session list for a subject, served from a shared per-subject cache. */
+  findStudentViewBySubject(subjectId: number): Promise<Result<StudentSessionView[]>>;
   deleteById(id: number): Promise<Result<void>>;
 }

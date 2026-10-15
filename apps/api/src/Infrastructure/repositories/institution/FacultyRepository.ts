@@ -7,6 +7,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { repoTry } from "../repoTry";
+import { invalidateFacultyRow } from "../../cache/institutionRowCache";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {
@@ -80,6 +81,7 @@ export class FacultyRepository implements IFacultyRepository {
   async update(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
     try {
       const [row] = await this.db.update(faculties).set(data).where(eq(faculties.id, id)).returning();
+      await invalidateFacultyRow(id);
       if (!row) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
       return Ok(rowToFaculty(row));
     } catch (err) {
@@ -91,6 +93,7 @@ export class FacultyRepository implements IFacultyRepository {
   delete(id: number): Promise<Result<void>> {
     return repoTry("FacultyRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(faculties).where(eq(faculties.id, id));
+      await invalidateFacultyRow(id);
       return;
     });
   }

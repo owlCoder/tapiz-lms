@@ -6,6 +6,7 @@ import type { IUniversityRepository } from "../../../Domain/repositories/institu
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { invalidateUniversityRow } from "../../cache/institutionRowCache";
 
 function rowToUniversity(row: typeof universities.$inferSelect): University {
   return {
@@ -71,6 +72,7 @@ export class UniversityRepository implements IUniversityRepository {
   update(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
     return repoTry("UniversityRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(universities).set(data).where(eq(universities.id, id)).returning();
+      await invalidateUniversityRow(id);
       if (!row) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
       return rowToUniversity(row);
     });
@@ -79,6 +81,7 @@ export class UniversityRepository implements IUniversityRepository {
   delete(id: number): Promise<Result<void>> {
     return repoTry("UniversityRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(universities).where(eq(universities.id, id));
+      await invalidateUniversityRow(id);
       return;
     });
   }

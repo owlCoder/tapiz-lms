@@ -71,6 +71,8 @@ completed. Code must remain valid in both entrypoints during that transition.
 - Use `MGET`/`MSET`/pipelines instead of N individual `GET`/`SET` calls in loops.
 - `invalidatePattern` uses `SCAN` (O(N) over all keys) — use only on cold/admin paths, never on hot paths.
 - Lua scripts (`eval`) are used for atomic hot-path operations (scan dedup). Preserve atomicity; do not split Lua logic into multiple round-trips.
+- The Valkey client queues commands only during its FIRST connect, then fails fast (`valkeyClient.ts`). Do not set `enableOfflineQueue: false` up front again: every command sent during a cold instance's TLS handshake was rejected, pushing the first burst of QR scans on each new instance onto the multi-query DB fallback.
+- `authenticate` must stay DB-free: session revocation is a Valkey marker (`sessionRevocationCache.ts`) published by every `RefreshTokenService` revoke path; the DB lookup is only the fallback when Valkey is unreachable. A new revoke path must call `markSessionFamilyRevoked`.
 
 **Rate limiting**
 - Do NOT implement rate limiting anywhere — not on login, not on any endpoint, not by IP and not by user. On university WiFi hundreds of students share the same public IP, so IP-based limiting is meaningless and harmful (blocks legitimate users), and user-based limiting adds complexity without protecting the shared-IP scenario.

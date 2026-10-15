@@ -1,4 +1,5 @@
 import type { ISessionBaseService } from "../../../Domain/services/session/ISessionBaseService";
+import type { StudentSessionView } from "../../../Domain/dto/session/StudentSessionView";
 import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResult";
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
@@ -10,6 +11,7 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IEmailService } from "../../../Domain/ports/IEmailService";
 import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
+import { cacheAssistantAccess, isAssistantAccessCached } from "../../../Infrastructure/cache/scanCache";
 import { SessionType } from "../../../Domain/types";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { QR_EXPIRY_SEC } from "../../../shared/config";
@@ -129,8 +131,13 @@ export class SessionBaseService implements ISessionBaseService {
   }
 
   async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
-    const subjectResult = await this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId);
-    if (!subjectResult.ok) return subjectResult;
+    // Polled every 5s by every open projector screen, so the access check goes through the same
+    // Valkey grant the attendance scan path uses (revoked on unassign) instead of two DB reads.
+    if (!(await isAssistantAccessCached(assistantId, subjectId))) {
+      const subjectResult = await this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId);
+      if (!subjectResult.ok) return subjectResult;
+      cacheAssistantAccess(assistantId, subjectId).catch(() => {});
+    }
 
     const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
     if (!sessionsResult.ok) return sessionsResult;
@@ -152,10 +159,10 @@ export class SessionBaseService implements ISessionBaseService {
     return this.sessionRepo.findAllBySubject(subjectId);
   }
 
-  async getSessionsForStudent(studentId: number, subjectId: number): Promise<Result<Session[]>> {
+  async getSessionsForStudent(studentId: number, subjectId: number): Promise<Result<StudentSessionView[]>> {
     const enrolledResult = await this.accessService.ensureStudentSubjectAccess(studentId, subjectId);
     if (!enrolledResult.ok) return enrolledResult;
-    return this.sessionRepo.findAllBySubject(subjectId);
+    return this.sessionRepo.findStudentViewBySubject(subjectId);
   }
 
   async deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {

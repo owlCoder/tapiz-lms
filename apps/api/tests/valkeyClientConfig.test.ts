@@ -39,3 +39,20 @@ test("an unset URL preserves the existing localhost fallback used by isolated te
   assert.equal(client.options.tls, undefined);
   client.disconnect();
 });
+
+test("commands queue only until the first connection attempt settles, then fail fast", async () => {
+  process.env.VALKEY_URL = "redis://127.0.0.1:1";
+  setValkeyClient(null);
+
+  const client = getValkeyClient();
+  assert.equal(client.options.enableOfflineQueue, true);
+
+  const failed = new Promise<void>((resolve) => client.once("error", () => resolve()));
+  const queued = client.get("probe").catch(() => "rejected");
+  await failed;
+  // The first connection failed: from here on a command must be rejected immediately
+  // so the caller's DB fallback runs, instead of waiting on the queue.
+  assert.equal(client.options.enableOfflineQueue, false);
+  client.disconnect();
+  assert.equal(await queued, "rejected");
+});

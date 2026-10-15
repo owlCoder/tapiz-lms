@@ -7,6 +7,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 import { repoTry } from "../repoTry";
+import { invalidateAssistantAccess } from "../../cache/scanCache";
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   constructor(private readonly db: Db) {}
@@ -101,6 +102,8 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
   unassign(subjectId: number, assistantId: number): Promise<Result<void>> {
     return repoTry("SubjectAssistantBaseRepository.unassign", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(subjectAssistants).where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId)));
+      // The cached access grant (attendance scans, projector polling) must not outlive the removal.
+      await invalidateAssistantAccess(assistantId, subjectId);
       return;
     });
   }

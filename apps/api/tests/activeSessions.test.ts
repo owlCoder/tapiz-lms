@@ -50,3 +50,40 @@ test("revoked family access JWT is rejected immediately while the preserved curr
   assert.equal((await app.request("/protected", { headers: { authorization: `Bearer ${tokenFor(revoked)}` } })).status, 401);
   assert.equal((await app.request("/protected", { headers: { authorization: `Bearer ${tokenFor(current)}` } })).status, 200);
 });
+
+test("revocation store answers auth without touching the DB, and the DB is the fallback when the store is down", async () => {
+  process.env.JWT_SECRET = "access-test-secret";
+  const [{ configureSessionFamilyAccess }, { authenticate }] = await Promise.all([
+    import("../src/Application/services/auth/token/sessionFamilyAccess"), import("../src/presentation/middleware/auth"),
+  ]);
+  const revoked = "66666666-6666-4666-8666-666666666666";
+  const current = "77777777-7777-4777-8777-777777777777";
+  let dbLookups = 0;
+  let storeDown = false;
+  const dbLookup = async (_userId: number, _role: string, familyId: string) => { dbLookups++; return familyId === revoked; };
+  configureSessionFamilyAccess(dbLookup, {
+    async isRevoked(_userId, _role, familyId) { if (storeDown) throw new Error("valkey down"); return familyId === revoked; },
+    async markRevoked() {},
+  });
+  const app = new Hono(); app.get("/protected", authenticate, (context) => context.json({ ok: true }));
+  const call = (familyId: string) => app.request("/protected", { headers: { authorization: `Bearer ${jwt.sign({ sub: 8, role: "student", sessionFamilyId: familyId }, process.env.JWT_SECRET!)}` } });
+  assert.equal((await call(current)).status, 200);
+  assert.equal((await call(revoked)).status, 401);
+  assert.equal(dbLookups, 0);
+  storeDown = true;
+  assert.equal((await call(current)).status, 200);
+  assert.equal(dbLookups, 1);
+});
+
+test("sign-out publishes the family revocation to the shared store", async () => {
+  process.env.JWT_SECRET = "access-test-secret"; process.env.JWT_REFRESH_SECRET = "refresh-test-secret";
+  const [{ configureSessionFamilyAccess }, { RefreshTokenService }] = await Promise.all([
+    import("../src/Application/services/auth/token/sessionFamilyAccess"), import("../src/Application/services/auth/token/RefreshTokenService"),
+  ]);
+  const marked: string[] = [];
+  configureSessionFamilyAccess(async () => false, { async isRevoked() { return false; }, async markRevoked(_userId, _role, familyId) { marked.push(familyId); } });
+  const store = repo(); const service = new RefreshTokenService(store as unknown as IRefreshTokenRepository);
+  const session = await service.issueSession({ userId: 9, role: "student" });
+  await service.revoke(session.token);
+  assert.deepEqual(marked, [session.familyId]);
+});

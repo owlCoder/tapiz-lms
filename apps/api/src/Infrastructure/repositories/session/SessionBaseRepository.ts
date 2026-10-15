@@ -11,6 +11,8 @@ import { getAppLogger } from "../../logging/appLogger";
 import { SessionType } from "../../../Domain/types";
 import { rowToSubject, rowToAssistant } from "../shared/domainRowMappers";
 import { repoTry } from "../repoTry";
+import type { StudentSessionView } from "../../../Domain/dto/session/StudentSessionView";
+import { getSubjectSessionsCached, invalidateSubjectSessions } from "../../cache/subjectSessionsCache";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assistant?: Assistant): Session {
   const s = Object.assign(new Session(), row);
@@ -46,6 +48,27 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
       return rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined));
     });
+  }
+
+  findStudentViewBySubject(subjectId: number): Promise<Result<StudentSessionView[]>> {
+    return repoTry("SessionBaseRepository.findStudentViewBySubject", MessageCode.INTERNAL_ERROR, () =>
+      getSubjectSessionsCached(subjectId, async () => {
+        const rows = await this.db
+          .select({
+            id: sessions.id, sessionNumber: sessions.sessionNumber, sessionType: sessions.sessionType,
+            isActive: sessions.isActive, createdAt: sessions.createdAt,
+            assistantId: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName,
+          })
+          .from(sessions)
+          .innerJoin(assistants, eq(sessions.assistant_id, assistants.id))
+          .where(eq(sessions.subject_id, subjectId))
+          .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+        return rows.map((r) => ({
+          id: r.id, sessionNumber: r.sessionNumber, sessionType: r.sessionType as SessionType,
+          isActive: r.isActive, createdAt: new Date(r.createdAt).toISOString(),
+          assistant: { id: r.assistantId, firstName: r.firstName, lastName: r.lastName },
+        }));
+      }));
   }
 
   findById(id: number): Promise<Result<Session | null>> {
@@ -89,6 +112,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           eq(sessions.assistant_id, assistantId),
           eq(sessions.sessionType, sessionType),
         ));
+      await invalidateSubjectSessions(subjectId);
       return;
     });
   }
@@ -113,6 +137,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         assistant_id: assistantId,
       };
       const [row] = await this.db.insert(sessions).values(insert).returning();
+      await invalidateSubjectSessions(subjectId);
       const result = rowToSession(row);
       if (data.subject) result.subject = data.subject;
       if (data.assistant) result.assistant = data.assistant;
@@ -125,7 +150,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   update(session: Session): Promise<Result<Session>> {
     return repoTry("SessionBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(sessions).set({
+      const updated = await this.db.update(sessions).set({
         qrToken: session.qrToken, qrExpiresAt: session.qrExpiresAt,
         isActive: session.isActive, sessionType: session.sessionType,
         sessionNumber: session.sessionNumber,
@@ -133,7 +158,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         // deactivation, neither of which is a re-open, and spreading `undefined` here would let
         // drizzle leave the column untouched for those two while `generateQR` advances it.
         ...(session.lastOpenedAt ? { lastOpenedAt: session.lastOpenedAt } : {}),
-      }).where(eq(sessions.id, session.id));
+      }).where(eq(sessions.id, session.id)).returning({ subjectId: sessions.subject_id });
+      if (updated[0]) await invalidateSubjectSessions(updated[0].subjectId);
       return session;
     });
   }
@@ -147,7 +173,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   deleteById(id: number): Promise<Result<void>> {
     return repoTry("SessionBaseRepository.deleteById", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.delete(sessions).where(eq(sessions.id, id));
+      const deleted = await this.db.delete(sessions).where(eq(sessions.id, id)).returning({ subjectId: sessions.subject_id });
+      if (deleted[0]) await invalidateSubjectSessions(deleted[0].subjectId);
       return;
     });
   }

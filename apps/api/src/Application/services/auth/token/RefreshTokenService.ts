@@ -154,7 +154,11 @@ export class RefreshTokenService {
     const claimed = await this.repo.markUsed(jti, successor, new Date());
     if (!claimed) {
       // Lost the race, or presented a token that was already spent. Both are reuse.
+      const families = await this.repo.listActiveFamilies(identity.userId, identity.role, new Date());
       await this.repo.revokeAllForUser(identity.userId, identity.role, new Date());
+      await Promise.all([stored.familyId, ...families.map((f) => f.id)]
+        .filter((id, i, all) => all.indexOf(id) === i)
+        .map((id) => markSessionFamilyRevoked(identity.userId, identity.role, id)));
       return { ok: false, reason: "reused", identity };
     }
 
@@ -165,7 +169,12 @@ export class RefreshTokenService {
   async revoke(token: string): Promise<void> {
     if (!this.repo) return;
     const decoded = this.decode(token);
-    if (decoded) await this.repo.revoke(decoded.jti, new Date());
+    if (!decoded) return;
+    // A revoked row anywhere in the family revokes the family's access tokens too, so the
+    // marker has to be published here as well, not only on the explicit session-revoke paths.
+    const stored = await this.repo.findByJti(decoded.jti);
+    await this.repo.revoke(decoded.jti, new Date());
+    if (stored) await markSessionFamilyRevoked(decoded.identity.userId, decoded.identity.role, stored.familyId);
   }
 
   async listActiveSessions(identity: RefreshIdentity, currentFamilyId?: string): Promise<ActiveSessionDto[]> {
@@ -177,7 +186,7 @@ export class RefreshTokenService {
   async revokeSession(identity: RefreshIdentity, familyId: string): Promise<boolean> {
     if (!this.repo) return false;
     const revoked = await this.repo.revokeFamily(identity.userId, identity.role, familyId, new Date());
-    if (revoked) markSessionFamilyRevoked(identity.userId, identity.role, familyId);
+    if (revoked) await markSessionFamilyRevoked(identity.userId, identity.role, familyId);
     return revoked;
   }
 
@@ -185,7 +194,9 @@ export class RefreshTokenService {
     if (!this.repo) return 0;
     const sessions = await this.listActiveSessions(identity, currentFamilyId);
     const revoked = await this.repo.revokeOtherFamilies(identity.userId, identity.role, currentFamilyId, new Date());
-    for (const session of sessions) if (session.id !== currentFamilyId) markSessionFamilyRevoked(identity.userId, identity.role, session.id);
+    await Promise.all(sessions
+      .filter((session) => session.id !== currentFamilyId)
+      .map((session) => markSessionFamilyRevoked(identity.userId, identity.role, session.id)));
     return revoked;
   }
 

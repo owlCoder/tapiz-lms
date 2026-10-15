@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
@@ -36,6 +37,12 @@ export const pool = new Pool({
   query_timeout: 8000,
   allowExitOnIdle: true,
 });
+
+// On Vercel, an instance is frozen as soon as its response is sent, so the idle timer above never
+// fires and the connection stays open on Aiven until the instance is reaped. Those idle-but-held
+// connections count against the 20-connection limit. This keeps the instance alive just past
+// idleTimeoutMillis after the last query so the pool closes the connection first. No-op off Vercel.
+attachDatabasePool(pool);
 
 export const db = drizzle(pool, { schema });
 export type Db = typeof db;

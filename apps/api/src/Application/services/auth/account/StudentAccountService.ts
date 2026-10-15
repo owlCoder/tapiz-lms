@@ -57,18 +57,16 @@ export class StudentAccountService implements IStudentAccountService {
       smer = spResult.value.shortName;
     }
 
-    const [emailResult, indexResult] = await Promise.all([
-      this.studentRepo.findByEmail(email),
-      this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear),
-    ]);
-    if (!emailResult.ok) return emailResult;
-    if (emailResult.value) return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
-    if (!indexResult.ok) return indexResult;
+    // One query for both checks: the API holds a single pooled connection per instance, so two
+    // lookups would run back-to-back and keep it busy twice as long during registration bursts.
+    const conflictResult = await this.studentRepo.findRegistrationConflicts(email, smer, indexNumber, enrollmentYear);
+    if (!conflictResult.ok) return conflictResult;
+    if (conflictResult.value.emailTaken) return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
     // A matching index is normally a conflict. allowDuplicateIndex is an explicit
     // admin override for the rare but valid case of two students sharing the same
     // (smer, indexNumber, enrollmentYear) — it bypasses both this check and the
     // partial unique index (which excludes allowDuplicateIndex = TRUE rows).
-    if (indexResult.value && !allowDuplicateIndex)
+    if (conflictResult.value.indexTaken && !allowDuplicateIndex)
       return ErrCode(MessageCode.INDEX_ALREADY_REGISTERED);
 
     if (grupa !== undefined && grupa !== null && (grupa < 1 || grupa > 100))

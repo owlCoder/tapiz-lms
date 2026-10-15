@@ -9,6 +9,7 @@ import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { SuperAdmin } from "../../../Domain/models/SuperAdmin";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { University } from "../../../Domain/models/University";
+import { findFacultyCached, findUniversityCached } from "../../../Infrastructure/cache/institutionRowCache";
 
 // Same bcrypt delay for non-existing users to mitigate email timing leaks.
 const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
@@ -29,6 +30,15 @@ export class TokenBuilderService {
     return bcrypt.compare(password, hash);
   }
 
+  /** Faculty + university rows for a token, read through the short-lived institution cache. */
+  private async loadInstitution(ids: { facultyId?: number | null; universityId?: number | null }): Promise<{ faculty: Faculty | null; university: University | null }> {
+    const [faculty, university] = await Promise.all([
+      ids.facultyId ? findFacultyCached(this.facultyRepo, ids.facultyId) : Promise.resolve(null),
+      ids.universityId ? findUniversityCached(this.universityRepo, ids.universityId) : Promise.resolve(null),
+    ]);
+    return { faculty, university };
+  }
+
   resolvePlanExpiry(faculty: Faculty | null, university: University | null): string | null {
     const now = new Date();
     if (faculty?.licenseActive && (!faculty.licenseExpiresAt || faculty.licenseExpiresAt > now)) {
@@ -41,13 +51,9 @@ export class TokenBuilderService {
   }
 
   async buildAssistantToken(assistant: Assistant): Promise<{ token: string; facultyLogoUrl: string | null }> {
-    const [effectivePlan, univRes, facRes] = await Promise.all([
-      this.planService.resolveEffectivePlan(assistant),
-      assistant.universityId ? this.universityRepo.findById(assistant.universityId) : Promise.resolve(null),
-      assistant.facultyId ? this.facultyRepo.findById(assistant.facultyId) : Promise.resolve(null),
-    ]);
-    const university = univRes?.ok ? (univRes.value ?? null) : null;
-    const faculty = facRes?.ok ? (facRes.value ?? null) : null;
+    const institution = { facultyId: assistant.facultyId, universityId: assistant.universityId };
+    const { faculty, university } = await this.loadInstitution(institution);
+    const effectivePlan = await this.planService.resolveEffectivePlanByInstitution(institution, { faculty, university });
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     const token = this.tokenService.generateToken(
@@ -73,16 +79,9 @@ export class TokenBuilderService {
   }
 
   async buildStudentToken(student: Student): Promise<{ token: string; facultyLogoUrl: string | null }> {
-    const [effectivePlan, univRes, facRes] = await Promise.all([
-      this.planService.resolveEffectivePlanByInstitution({
-        facultyId: student.facultyId,
-        universityId: student.universityId,
-      }),
-      student.universityId ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
-      student.facultyId ? this.facultyRepo.findById(student.facultyId) : Promise.resolve(null),
-    ]);
-    const university = univRes?.ok ? (univRes.value ?? null) : null;
-    const faculty = facRes?.ok ? (facRes.value ?? null) : null;
+    const institution = { facultyId: student.facultyId, universityId: student.universityId };
+    const { faculty, university } = await this.loadInstitution(institution);
+    const effectivePlan = await this.planService.resolveEffectivePlanByInstitution(institution, { faculty, university });
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, effectivePlan, {
@@ -122,15 +121,10 @@ export class TokenBuilderService {
   }
 
   async buildFacultyManagerToken(manager: FacultyManager): Promise<{ token: string; facultyLogoUrl: string | null }> {
-    const facRes = await this.facultyRepo.findById(manager.facultyId);
-    const faculty = facRes?.ok ? facRes.value : null;
+    const faculty = await findFacultyCached(this.facultyRepo, manager.facultyId);
     const univId = faculty?.universityId ?? null;
-
-    const [univRes, fmPlan] = await Promise.all([
-      univId ? this.universityRepo.findById(univId) : Promise.resolve(null),
-      this.planService.resolveEffectivePlanByInstitution({ facultyId: manager.facultyId, universityId: univId }),
-    ]);
-    const university = univRes?.ok ? univRes.value : null;
+    const university = univId ? await findUniversityCached(this.universityRepo, univId) : null;
+    const fmPlan = await this.planService.resolveEffectivePlanByInstitution({ facultyId: manager.facultyId, universityId: univId }, { faculty, university });
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     const token = this.tokenService.generateToken(

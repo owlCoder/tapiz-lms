@@ -159,6 +159,23 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     });
   }
 
+  findRegistrationConflicts(email: string, smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<{ emailTaken: boolean; indexTaken: boolean }>> {
+    return repoTry("StudentBaseRepository.findRegistrationConflicts", MessageCode.INTERNAL_ERROR, async () => {
+      const rows = await this.db
+        .select({ email: students.email, smer: students.smer, indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear })
+        .from(students)
+        .where(or(
+          eq(students.email, email),
+          and(eq(students.smer, smer), eq(students.indexNumber, indexNumber), eq(students.enrollmentYear, enrollmentYear)),
+        ))
+        .limit(2);
+      return {
+        emailTaken: rows.some((r) => r.email === email),
+        indexTaken: rows.some((r) => r.smer === smer && r.indexNumber === indexNumber && r.enrollmentYear === enrollmentYear),
+      };
+    });
+  }
+
   save(data: Partial<Student>): Promise<Result<Student>> {
     return repoTry("StudentBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(students).values(data as typeof students.$inferInsert).returning();

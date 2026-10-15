@@ -25,6 +25,8 @@ export interface IStudentBaseRepository {
   findFacultyIdsByIds(ids: number[]): Promise<Result<Map<number, number | null>>>;
   findByEmail(email: string): Promise<Result<Student | null>>;
   findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>>;
+  /** Email and index-number conflicts for a new registration, answered in a single round-trip. */
+  findRegistrationConflicts(email: string, smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<{ emailTaken: boolean; indexTaken: boolean }>>;
   save(student: Partial<Student>): Promise<Result<Student>>;
   /**
    * Bulk existence check for a roster import: which of these emails and which of these

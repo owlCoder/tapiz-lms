@@ -96,6 +96,11 @@ export async function cacheAssistantAccess(assistantId: number, subjectId: numbe
   await getValkeyClient().setex(assistantAccessKey(assistantId, subjectId), ASSISTANT_ACCESS_TTL_S, "1");
 }
 
+/** Must run whenever an assistant loses access to a subject, or the 6h grant outlives the removal. */
+export async function invalidateAssistantAccess(assistantId: number, subjectId: number): Promise<void> {
+  await getValkeyClient().del(assistantAccessKey(assistantId, subjectId));
+}
+
 /** Throws on Valkey errors — callers use the failure to trigger their DB fallback. */
 export async function enrollmentCacheExists(subjectId: number): Promise<boolean> {
   return (await getValkeyClient().exists(enrollmentSetKey(subjectId))) === 1;
