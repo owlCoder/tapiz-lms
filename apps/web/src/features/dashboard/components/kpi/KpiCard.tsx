@@ -8,7 +8,8 @@ interface DashboardKpiCardProps {
   spark: number[];
   color: string;
   icon?: ReactNode;
-  trend?: { dir: "up" | "down" | "flat"; val: string };
+  /** `tone` overrides the direction color for metrics where growth is bad (e.g. students at risk). */
+  trend?: { dir: "up" | "down" | "flat"; val: string; tone?: "good" | "warn" };
 }
 
 export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend }: DashboardKpiCardProps) {
@@ -20,16 +21,16 @@ export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend 
   const latest = spark[spark.length - 1] ?? 0;
   const maximum = Math.max(...spark, 1);
   const progress = Math.max(8, Math.min(100, Math.round((latest / maximum) * 100)));
+  const trendTone = trend?.tone ?? (trend?.dir === "up" ? "good" : trend?.dir === "down" ? "warn" : undefined);
   const trendStyle =
-    trend?.dir === "up"
+    trendTone === "good"
       ? { color: "var(--color-good)", border: "1px solid color-mix(in srgb, var(--color-good) 40%, transparent)", background: "color-mix(in srgb, var(--color-good) 8%, transparent)" }
-      : trend?.dir === "down"
+      : trendTone === "warn"
       ? { color: "var(--color-warn)", border: "1px solid color-mix(in srgb, var(--color-warn) 40%, transparent)", background: "color-mix(in srgb, var(--color-warn) 8%, transparent)" }
       : {};
 
   return (
-    <article className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-300/30 hover:shadow-lg animate-fade-in-up">
-      <div aria-hidden className="absolute -right-8 -top-8 -z-10 size-24 rounded-full bg-primary-300/8 blur-2xl transition-transform duration-300 group-hover:scale-125" />
+    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition-colors duration-300 hover:border-primary-300/30 animate-fade-in-up">
       <div className="flex items-start justify-between gap-3">
         {icon ? (
           <span className="grid size-10 place-items-center rounded-xl bg-primary-300/10 text-primary-300">
@@ -37,7 +38,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend 
           </span>
         ) : <span />}
         {trend && (
-          <span className={`rounded-full text-3xs font-semibold inline-flex items-center gap-1 px-2 py-0.5 ${!trend?.dir || trend.dir === "flat" ? "text-txt-3" : ""}`} style={trendStyle}>
+          <span className={`rounded-full text-3xs font-semibold inline-flex items-center gap-1 px-2 py-0.5 ${!trendTone ? "text-txt-3" : ""}`} style={trendStyle}>
             {trend.val}
           </span>
         )}

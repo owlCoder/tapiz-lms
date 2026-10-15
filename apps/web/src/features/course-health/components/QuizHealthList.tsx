@@ -18,7 +18,7 @@ export function QuizHealthList({ quizzes }: { quizzes: CourseHealthResult["quizz
       <div className="border-b border-border/60 p-5">
         <div className="flex items-center gap-3"><Activity size={19} className="text-signal-400" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.quizzes.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.quizzes.subtitle")}</p></div><Badge variant="muted">{quizzes.length}</Badge></div>
       </div>
-      {quizzes.length === 0 ? <div className="p-5"><EmptyState size="compact" glyph="search" message={t("courseHealth.quizzes.empty")} /></div> : (
+      {quizzes.length === 0 ? <div className="p-5"><EmptyState size="compact" glyph="knowledge" surface={false} message={t("courseHealth.quizzes.empty")} /></div> : (
         <div className="grid gap-3 p-4">
           {visibleQuizzes.map((item) => (
             <div key={item.quizId} className="space-y-3 rounded-xl border border-border/50 bg-ink-100/45 p-4 transition hover:border-signal-400/25 hover:bg-ink-100/75">

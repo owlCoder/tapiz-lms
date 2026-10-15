@@ -165,7 +165,8 @@
     "pdfExportSuccess": "PDF je uspešno izvezen.",
     "pdfExportError": "Greška pri izvozu PDF-a.",
     "publishFlashcards": "Objavi kao kartice",
-    "publishFlashcardsSuccess": "Set kartica je napravljen. Objavite ga kada želite da ga studenti vide."
+    "publishFlashcardsSuccess": "Set kartica je napravljen. Objavite ga kada želite da ga studenti vide.",
+    "emptyBody": "Napravite novu banku, uvezite postojeću ili povežite banku sa drugog predmeta pomoću opcija iznad."
   },
   "quiz": {
     "noAttempts": "Niste rešavali ovaj kviz.",

@@ -3,8 +3,10 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { BackToTop, Footer, Navbar } from "../../features/landing";
 import { IntegrationHero, IntegrationSectionsSwitcher, IntegrationTabsNav, useIntegrationTabs } from "../../features/integration";
 import "../../features/landing/styles/effects.css";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function IntegrationPage() {
+  useApplySkin();
   const { t } = useNamespace("integration");
   const { activeId, setActiveSection } = useIntegrationTabs();
 

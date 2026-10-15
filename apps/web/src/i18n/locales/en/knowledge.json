@@ -164,7 +164,8 @@
     "pdfExportSuccess": "PDF exported successfully.",
     "pdfExportError": "Failed to export PDF.",
     "publishFlashcards": "Publish as flashcards",
-    "publishFlashcardsSuccess": "Flashcard set created. Release it when you are ready for students to see it."
+    "publishFlashcardsSuccess": "Flashcard set created. Release it when you are ready for students to see it.",
+    "emptyBody": "Create a new bank, import one, or link a bank from another course with the options above."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",

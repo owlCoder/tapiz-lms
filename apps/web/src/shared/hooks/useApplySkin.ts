@@ -4,9 +4,10 @@ import { useTheme } from "./useTheme";
 
 /**
  * Applies the chosen skin (`data-skin` on <html>) while the mounting page is
- * shown and clears it on unmount. Mounted by the app shell (UILayout) and by
- * the auth pages; the landing/public pages never mount this hook, so they
- * keep the default brand.
+ * shown and clears it on unmount. Mounted by the app shell (UILayout), the
+ * auth pages and the public marketing pages (landing, status, legal,
+ * changelog, integration, product tour), whose accent tokens read the
+ * skin's primary color while their large surfaces stay neutral.
  */
 export function useApplySkin() {
   const { skin } = useTheme();

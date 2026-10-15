@@ -24,7 +24,9 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
     return (
       <EmptyState glyph="attendance"
         icon={<CheckSquare size={24} />}
-        message={t("todos.empty")}
+        title={t("todos.emptyTitle")}
+        description={t("todos.emptyBody")}
+        size="large"
       />
     );
   }

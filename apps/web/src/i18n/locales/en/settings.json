@@ -17,7 +17,15 @@
       "language": "Choose the language used for navigation, messages, and controls.",
       "guide": "Revisit the most important capabilities available to your role.",
       "about": "Application version, system status, and important legal links."
-    }
+    },
+    "groups": {
+      "account": "Account",
+      "preferences": "Personalization",
+      "help": "Help and information"
+    },
+    "back": "All settings",
+    "search": "Search settings",
+    "searchEmpty": "No setting matches your search."
   },
   "nav": {
     "account": "Account",
@@ -88,17 +96,42 @@
       "loadError": "Notification categories could not be loaded.",
       "updateError": "That notification preference was not saved. The previous value has been restored.",
       "channels": {
-        "IN_APP": { "label": "In the app", "description": "Show it in the notification bell." },
-        "EMAIL": { "label": "Email", "description": "Send by email when available." }
+        "IN_APP": {
+          "label": "In the app",
+          "description": "Show it in the notification bell."
+        },
+        "EMAIL": {
+          "label": "Email",
+          "description": "Send by email when available."
+        }
       },
       "items": {
-        "GENERAL": { "label": "General updates", "description": "Course announcements and useful reminders." },
-        "GRADES": { "label": "Grades", "description": "Published grades and score updates." },
-        "ASSIGNMENTS": { "label": "Assignments", "description": "Practical work, submissions, and deadlines." },
-        "OFFICE_HOURS": { "label": "Office hours", "description": "Booked meetings and appointment changes." },
-        "EXAMS": { "label": "Exams", "description": "Exam registration, schedule, and result updates." }
+        "GENERAL": {
+          "label": "General updates",
+          "description": "Course announcements and useful reminders."
+        },
+        "GRADES": {
+          "label": "Grades",
+          "description": "Published grades and score updates."
+        },
+        "ASSIGNMENTS": {
+          "label": "Assignments",
+          "description": "Practical work, submissions, and deadlines."
+        },
+        "OFFICE_HOURS": {
+          "label": "Office hours",
+          "description": "Booked meetings and appointment changes."
+        },
+        "EXAMS": {
+          "label": "Exams",
+          "description": "Exam registration, schedule, and result updates."
+        }
       },
-      "target": { "label": "Related item", "placeholder": "Choose an item", "focused": "Showing: {{item}}" }
+      "target": {
+        "label": "Related item",
+        "placeholder": "Choose an item",
+        "focused": "Showing: {{item}}"
+      }
     }
   },
   "roles": {
@@ -115,7 +148,20 @@
     "connectionsTitle": "Sign-in and connections",
     "connectionsDesc": "Sign in on another device with a QR code and control connected app access."
   },
-  "sessions": { "current": "This device", "unknownClient": "Unknown device", "lastActive": "Last active: {{date}}", "signOut": "Sign out", "signOutOthers": "Sign out all other sessions", "confirm": "You will need to sign in again on this device.", "loadError": "Could not load active sessions.", "retry": "Retry", "emptyTitle": "No active sessions", "emptyDesc": "There are no sessions to manage.", "actionError": "Could not sign out the session.", "cancel": "Cancel" },
+  "sessions": {
+    "current": "This device",
+    "unknownClient": "Unknown device",
+    "lastActive": "Last active: {{date}}",
+    "signOut": "Sign out",
+    "signOutOthers": "Sign out all other sessions",
+    "confirm": "You will need to sign in again on this device.",
+    "loadError": "Could not load active sessions.",
+    "retry": "Retry",
+    "emptyTitle": "No active sessions",
+    "emptyDesc": "There are no sessions to manage.",
+    "actionError": "Could not sign out the session.",
+    "cancel": "Cancel"
+  },
   "language": {
     "displayTitle": "Interface language",
     "selectLabel": "Selected language",

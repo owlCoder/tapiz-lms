@@ -7,11 +7,20 @@ interface PostsEmptyStateProps {
 
 export function PostsEmptyState({ isAssistant }: PostsEmptyStateProps) {
   const { t } = useTranslation("subjects");
-  const emptyMessage = isAssistant ? t("posts.emptyAssistant") : t("posts.emptyStudent");
-
   return (
     <Surface padding="none" className="overflow-hidden">
-      <EmptyState glyph="messages" icon={<FileText size={22} />} message={emptyMessage} />
+      {isAssistant ? (
+        <EmptyState
+          glyph="messages"
+          icon={<FileText size={22} />}
+          title={t("posts.emptyAssistantTitle")}
+          description={t("posts.emptyAssistantBody")}
+          size="large"
+          surface={false}
+        />
+      ) : (
+        <EmptyState glyph="messages" icon={<FileText size={22} />} message={t("posts.emptyStudent")} surface={false} />
+      )}
     </Surface>
   );
 }

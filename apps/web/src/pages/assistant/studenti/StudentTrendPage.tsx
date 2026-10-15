@@ -94,7 +94,7 @@ export default function StudentTrendPage() {
   const displayPages = enrolledIds ? 1 : totalPages;
 
   return (
-      <PlanGate feature="analytics">
+      <PlanGate feature="analytics" header={{ icon: <User size={18} />, title: t("trendPage.title"), subtitle: t("trendPage.subtitle") }}>
         {loadingStudents ? <SkeletonStudentsTrendPage /> : (
           <div className="space-y-5 animate-fade-in-up">
             <PageHeader

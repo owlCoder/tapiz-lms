@@ -24,7 +24,7 @@ export default function MaterialsPage() {
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
-      <PlanGate feature="materials">
+      <PlanGate feature="materials" header={{ icon: <Icon.Layers size={20} />, title: t("materialsPage.title"), subtitle: t("materialsPage.subtitle") }}>
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
           <PageLoadingState />

@@ -73,7 +73,7 @@ export function Navbar() {
           {!isAuthenticated && (
             <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link>
           )}
-          <LandingButton href={authTarget.primaryHref} className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
+          <LandingButton href={authTarget.primaryHref} variant="secondary" className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
         </Fragment>
       )}
       mobileActions={(

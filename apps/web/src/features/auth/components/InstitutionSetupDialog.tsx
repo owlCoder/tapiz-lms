@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
-import { Check, ChevronDown, Layers, Select } from "@tapizlabs/ui";
+import { Check, Layers, Select } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -16,16 +16,12 @@ interface Props {
 
 function SelectWrap({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative">
-      {children}
-      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-4">
-        <ChevronDown size={14} />
-      </span>
-    </div>
+    <div className="relative">{children}</div>
   );
 }
 
-const sS = "w-full appearance-none border border-border bg-ink-300 px-3 py-2.5 text-sm text-txt-1 outline-none transition focus:border-primary-300 focus:ring-1 focus:ring-primary-300/30";
+// Geometry and focus styling come from the DS Select; only the width is set here.
+const sS = "w-full";
 
 export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   const { t } = useTranslation("common");

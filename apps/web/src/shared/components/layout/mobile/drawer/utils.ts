@@ -15,7 +15,12 @@ export function flattenNav(entries: NavEntry[]): NavItem[] {
 
 export function splitPrimaryAndExtraEntries(navItems: NavEntry[]) {
   const allFlat = flattenNav(navItems);
-  const primaryItems = allFlat.slice(0, 4);
+  // Roles can pin their most used actions to the bar (see NavItem.mobileSlot); otherwise the
+  // first four entries are used, as before.
+  const slotted = allFlat
+    .filter((item) => item.mobileSlot != null)
+    .sort((a, b) => (a.mobileSlot ?? 0) - (b.mobileSlot ?? 0));
+  const primaryItems = (slotted.length > 0 ? slotted : allFlat).slice(0, 4);
   const primaryPaths = new Set(primaryItems.map((item) => item.to));
 
   const extraEntries = navItems

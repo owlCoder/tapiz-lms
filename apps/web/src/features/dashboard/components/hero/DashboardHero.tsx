@@ -1,36 +1,26 @@
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { BookOpen, CalendarMonth } from "@tapizlabs/ui";
+import { BookOpen } from "@tapizlabs/ui";
 import { latinToCyrillic } from "../../../../utils/latinToCyrillic";
+import { DashboardHeroActions } from "./DashboardHeroActions";
+import type { DashboardHeroProps } from "./dashboardHero.types";
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-interface DashboardHeroMetric {
-  label: string;
-  value: ReactNode;
-  icon: ReactNode;
-  tone?: string;
-}
-
-interface DashboardHeroProps {
-  now: Date;
-  firstName: string;
-  roleLabel: string;
-  description?: string;
-  metrics: DashboardHeroMetric[];
-  facultyLogoUrl?: string | null;
-  facultyName?: string | null;
-  universityName?: string | null;
-}
-
+/**
+ * Role dashboard hero shared by teaching staff, faculty managers and admins. Soft layered
+ * surface, a dash caption with the live date, a large greeting, role and institution, and on the
+ * right either shortcuts (`actions`) or glanceable figures (`metrics`). Colors are semantic
+ * tokens only, so it follows light/dark and every skin.
+ */
 export function DashboardHero({
   now,
   firstName,
   roleLabel,
   description,
-  metrics,
+  metrics = [],
+  actions,
   facultyLogoUrl,
   facultyName,
   universityName,
@@ -49,72 +39,66 @@ export function DashboardHero({
   const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-sm">
-      <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-primary-300/12 blur-3xl" />
-      <div aria-hidden="true" className="absolute -bottom-28 left-1/3 -z-10 h-56 w-56 rounded-full bg-signal-400/10 blur-3xl" />
+    <section className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-linear-to-b from-ink-300 to-ink-200 shadow-sm">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 size-80 rounded-full bg-primary-300/10 blur-3xl" />
 
-      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-end lg:p-8">
+      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-center lg:p-9">
         <div className="min-w-0">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-ink-100/75 px-3 py-1.5 text-2xs font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
-            <CalendarMonth size={13} className="text-primary-300" />
+          <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-txt-3">
+            <span aria-hidden="true" className="h-px w-4 bg-current" />
             <span>{dayName} · {date} · {pad(hour)}:{pad(now.getMinutes())}</span>
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-good tz-pulse" />
           </div>
 
-          <h1 className="max-w-2xl font-display text-[clamp(2.125rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-tight text-txt-1">
-            {greeting},{" "}
-            <span className="relative isolate inline-block text-primary-300">
-              {firstName}
-              <span className="absolute -bottom-0.5 left-0 right-0 -z-10 h-2 rounded-full bg-signal-400/45" />
-            </span>
-            <span className="text-signal-400">.</span>
+          <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.02] tracking-tight text-txt-1">
+            <span className="font-medium text-txt-3">{greeting},</span> {firstName}.
           </h1>
+          {description ? <p className="mt-3 max-w-xl text-sm text-txt-2">{description}</p> : null}
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border/60 pt-5">
-            <span className="rounded-full border border-primary-300/20 bg-primary-300/8 px-3 py-1 text-2xs font-semibold capitalize text-primary-300">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border/60 pt-5">
+            <span className="rounded-full border border-border bg-ink-200 px-3 py-1 text-xs font-semibold capitalize text-txt-2">
               {roleLabel}
             </span>
-            {description ? <p className="text-xs text-txt-4">{description}</p> : null}
-          </div>
-
-          {(facultyName || universityName) ? (
-            <div className="mt-4 flex max-w-xl items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-ink-100/80">
-                {facultyLogoUrl ? (
-                  <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
-                ) : (
-                  <BookOpen size={17} className="text-primary-300" />
-                )}
-              </span>
-              <span className="min-w-0">
-                {universityName ? <span className="block truncate text-2xs text-txt-4">{localize(universityName)}</span> : null}
-                {facultyName ? <span className="block truncate text-xs font-semibold text-txt-2">{localize(facultyName)}</span> : null}
-              </span>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {metrics.map((metric, index) => (
-            <div
-              key={metric.label}
-              className={`rounded-xl border border-border/70 bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm ${
-                metrics.length === 3 && index === 2 ? "col-span-2" : ""
-              }`}
-            >
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <span className="text-2xs font-semibold text-txt-3">{metric.label}</span>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
-                  {metric.icon}
+            {(facultyName || universityName) ? (
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-ink-200">
+                  {facultyLogoUrl ? (
+                    <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
+                  ) : (
+                    <BookOpen size={17} className="text-primary-300" />
+                  )}
+                </span>
+                <span className="min-w-0">
+                  {universityName ? <span className="block truncate text-xs text-txt-3">{localize(universityName)}</span> : null}
+                  {facultyName ? <span className="block truncate text-sm font-semibold text-txt-1">{localize(facultyName)}</span> : null}
                 </span>
               </div>
-              <div className={`font-display text-3xl font-semibold leading-none ${metric.tone ?? "text-txt-1"}`}>
-                {metric.value}
-              </div>
-              <div className="mt-2 h-1 w-10 rounded-full bg-primary-300" />
-            </div>
-          ))}
+            ) : null}
+          </div>
         </div>
+
+        {actions && actions.length > 0 ? (
+          <DashboardHeroActions actions={actions} />
+        ) : metrics.length > 0 ? (
+          <div className="grid grid-cols-2 gap-2.5">
+            {metrics.map((metric, index) => (
+              <div
+                key={metric.label}
+                className={`rounded-xl border border-border/50 bg-ink-200/80 p-4 backdrop-blur-sm ${
+                  metrics.length === 3 && index === 2 ? "col-span-2" : ""
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold text-txt-3">{metric.label}</span>
+                  <span className="text-txt-4">{metric.icon}</span>
+                </div>
+                <div className={`mt-4 font-display text-3xl font-semibold leading-none tracking-tight ${metric.tone ?? "text-txt-1"}`}>
+                  {metric.value}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

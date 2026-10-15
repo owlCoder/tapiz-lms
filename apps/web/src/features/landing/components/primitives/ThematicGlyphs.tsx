@@ -1,6 +1,6 @@
 /*
  * Shared flat ink+rust glyph set (QR square, checklist, grade badge, bar
- * trend, pencil, check) — same technique as HeroIllustration, reused as
+ * trend, pencil, check), reused as
  * low-opacity background decoration across Hero/Trust/Features so the
  * whole page's decoration echoes what the product does, instead of each
  * section inventing its own generic circles/swooshes. Each section wraps

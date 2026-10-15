@@ -164,7 +164,8 @@
     "pdfExportSuccess": "PDF exporté avec succès.",
     "pdfExportError": "Échec de l'export PDF.",
     "publishFlashcards": "Publier en fiches",
-    "publishFlashcardsSuccess": "Jeu de fiches créé. Publiez-le lorsque vous souhaitez que les étudiants le voient."
+    "publishFlashcardsSuccess": "Jeu de fiches créé. Publiez-le lorsque vous souhaitez que les étudiants le voient.",
+    "emptyBody": "Créez une banque, importez-en une ou liez une banque d'un autre cours avec les options ci-dessus."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",

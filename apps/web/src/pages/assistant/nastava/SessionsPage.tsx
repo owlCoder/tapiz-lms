@@ -152,7 +152,7 @@ export default function SessionsPage() {
         ) : !resolvedId ? (
           <EmptyState glyph="schedule" icon={<Calendar size={24} />} message={t("sessions.page.selectSubject")} />
         ) : sessions.length === 0 ? (
-          <EmptyState glyph="schedule" icon={<Calendar size={24} />} message={t("sessions.page.empty")} />
+          <EmptyState glyph="timetable" icon={<Calendar size={24} />} title={t("sessions.page.emptyTitle")} description={t("sessions.page.emptyBody")} size="large" />
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">

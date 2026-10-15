@@ -89,7 +89,8 @@
     "financeAndLicense": "Pénzügy és licenc",
     "scheduleAndSpace": "Ütemezés és termek",
     "tools": "Eszközök",
-    "systemAdministration": "Adminisztráció"
+    "systemAdministration": "Adminisztráció",
+    "myWeekShort": "Hét"
   },
   "roles": {
     "student": "Hallgató",
@@ -621,7 +622,10 @@
       "semesters": "Félévek",
       "exams": "Vizsgaidőszakok"
     },
-    "views": { "overview": "Éves áttekintés", "exams": "Vizsgaidőszakok" },
+    "views": {
+      "overview": "Éves áttekintés",
+      "exams": "Vizsgaidőszakok"
+    },
     "defineSemester": "Félév meghatározása",
     "weekdays": {
       "monday": "Hétfő",

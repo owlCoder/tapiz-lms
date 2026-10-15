@@ -94,7 +94,11 @@ export function AssistantOfficeHoursPanel({ createOpen, onCreateOpenChange }: As
 
       {!isLoading && slots.length === 0 && !showForm && !editSlot && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
+          {tab === "upcoming" ? (
+            <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} title={t("officeHours.empty.upcomingTitle")} description={t("officeHours.empty.upcomingBody")} size="large" surface={false} />
+          ) : (
+            <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} message={t("officeHours.empty.past")} surface={false} />
+          )}
         </Surface>
       )}
 

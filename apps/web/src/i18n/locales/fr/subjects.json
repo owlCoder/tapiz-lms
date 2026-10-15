@@ -277,7 +277,9 @@
     "expiryBeforePublish": "La date d'expiration doit être postérieure à la date de publication.",
     "allowedFormats": "Formats pris en charge : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Supprimer ce fichier ?",
-    "deleteFileDesc": "Le fichier est supprimé immédiatement, même si vous fermez le formulaire sans enregistrer."
+    "deleteFileDesc": "Le fichier est supprimé immédiatement, même si vous fermez le formulaire sans enregistrer.",
+    "emptyTitle": "Aucun support pour l'instant",
+    "emptyBody": "Ajoutez des fichiers et des liens pour ce cours. Les étudiants les voient dès leur publication."
   },
   "posts": {
     "actions": "Actions",
@@ -382,7 +384,9 @@
       "deleteError": "Impossible de supprimer le modèle. Réessayez.",
       "deleteConfirmTitle": "Supprimer le modèle ?",
       "deleteConfirmDescription": "\"{{name}}\" sera supprimé. Les messages déjà créés à partir de ce modèle restent inchangés."
-    }
+    },
+    "emptyAssistantTitle": "Aucune annonce pour l'instant",
+    "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web et dans l'application Android."
   },
   "selfEnrollment": {
     "title": "Inscription aux cours",
@@ -487,7 +491,9 @@
     "loading": "Chargement des créneaux de consultation...",
     "empty": {
       "upcoming": "Aucun créneau à venir. Créez le premier.",
-      "past": "Aucun créneau passé."
+      "past": "Aucun créneau passé.",
+      "upcomingTitle": "Aucune permanence prévue",
+      "upcomingBody": "Créez un créneau et fixez sa capacité. Les étudiants réservent une place libre dans le cours."
     },
     "emptyStudent": "Aucun créneau de consultation disponible pour cette matière.",
     "tab": {
@@ -632,7 +638,10 @@
   },
   "exams": {
     "newTerm": "Nouvelle session",
-    "tabs": { "terms": "Sessions d'examen", "assembly": "Assemblage du sujet" },
+    "tabs": {
+      "terms": "Sessions d'examen",
+      "assembly": "Assemblage du sujet"
+    },
     "paper": {
       "title": "Assemblage du sujet d'examen",
       "subtitle": "Créez des variantes fixes et vérifiez la couverture avant la finalisation.",
@@ -648,7 +657,7 @@
         "multiple": "Choix multiple",
         "truefalse": "Vrai / faux"
       },
-      "points": "points",
+      "points": "Points",
       "noSearchResults": "Aucune question ne correspond à la recherche.",
       "previous": "Précédente",
       "next": "Suivante",
@@ -700,7 +709,6 @@
       "outcome": "Résultat",
       "topic": "Thème",
       "questionCount": "Questions",
-      "points": "Points",
       "unspecified": "Non précisé",
       "easy": "Facile",
       "medium": "Moyenne",
@@ -787,7 +795,9 @@
       "yourSlot": "Votre créneau",
       "conflictTitle": "Chevauchement d'horaires d'examen",
       "registerAnyway": "S'inscrire quand même"
-    }
+    },
+    "emptyTitle": "Aucune session d'examen",
+    "emptyBody": "Ajoutez une session avec sa date et sa salle, puis suivez les inscriptions au même endroit."
   },
   "teams": {
     "newTeam": "Ajouter une équipe",
@@ -865,7 +875,9 @@
       "prepareRowsHint": "Certains membres n'ont pas encore de ligne dans \"{{sheet}}\".",
       "prepareRowsError": "Échec de la préparation des lignes du carnet.",
       "saveError": "Échec de l'enregistrement des points."
-    }
+    },
+    "emptyTitle": "Aucune équipe pour l'instant",
+    "emptyBody": "Créez une équipe à la main, ou répartissez au hasard tous les étudiants en une fois."
   },
   "syllabus": {
     "newWeek": "Ajouter une semaine",
@@ -896,6 +908,8 @@
     },
     "student": {
       "empty": "Le plan de travail n'a pas encore été publié."
-    }
+    },
+    "emptyTitle": "Aucun plan de cours pour l'instant",
+    "emptyBody": "Ajoutez des semaines avec leurs thèmes et reliez-les aux supports pour que les étudiants sachent ce qui les attend."
   }
 }

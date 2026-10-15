@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Eyebrow } from "../primitives/Eyebrow";
-import { HandDrawnMark } from "../primitives/HandDrawnMark";
-import { ThematicBgGlyphs } from "../primitives/ThematicGlyphs";
-import { TrustCardQuoteMark, TrustCardStar } from "./TrustBgGraphics";
 
 type FeatureRow = { tag: string; title: string; body: string };
 
@@ -44,10 +41,8 @@ export function FeaturesSection() {
     <section id="features" className="lp-section lp-features-section">
       <div className="lp-container lp-features-layout">
         <div className="lp-features-intro">
-          <ThematicBgGlyphs sectionClass="lp-features" />
           <Eyebrow>{t("features.kicker").replace(/^\/\/\s*/, "")}</Eyebrow>
           <h2 key={activeIndex}>{active.title}</h2>
-          <HandDrawnMark variant="underline" className="lp-features-intro-mark" rotation={-1} />
           <p>{t("features.description")}</p>
         </div>
 
@@ -68,8 +63,6 @@ export function FeaturesSection() {
           </div>
 
           <div className="lp-features-card">
-            <TrustCardQuoteMark className="lp-features-card-glyph lp-features-card-glyph-top" />
-            <TrustCardStar className="lp-features-card-glyph lp-features-card-glyph-bottom" />
             <p className="lp-features-card-body" key={activeIndex}>
               <strong>{active.title}.</strong> {active.body}
             </p>

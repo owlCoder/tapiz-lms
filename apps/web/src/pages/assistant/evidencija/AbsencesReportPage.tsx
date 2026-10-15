@@ -18,7 +18,7 @@ export default function AbsencesReportPage() {
   const initialSubjectLoading = subjectsLoading || (subject === null && subjects.length > 0);
 
   return (
-      <PlanGate feature="absence_reports">
+      <PlanGate feature="absence_reports" header={{ icon: <UserMinus size={22} />, title: t("absences.title"), subtitle: t("absences.subtitle") }}>
         <div className="space-y-6">
           <PageHeader
             title={t("absences.title")}

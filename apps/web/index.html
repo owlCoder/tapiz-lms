@@ -58,48 +58,37 @@
 
     <style>
       html {
-        background: #ffffff;
-        color: #171321;
+        --boot-bg: #ffffff;
+        --boot-ink: #171321;
+        background: var(--boot-bg);
+        color: var(--boot-ink);
       }
 
       html.dark {
-        background: #171321;
-        color: #f1f4f9;
+        --boot-bg: #171321;
+        --boot-ink: #f1f4f9;
       }
 
       /* Skin-aware splash backgrounds — must mirror each skin's --color-ink-100
          app canvas from @tapizlabs/ui theme.css, otherwise the pre-React frames
          flash the default Ink brand before the bundle CSS (with the active
-         data-skin) loads. Keep in sync with theme.css when skins change. */
-      html.dark[data-skin="ocean"] { background: #0d111c; }
-      html.dark[data-skin="forest"] { background: #0d130e; }
-      html.dark[data-skin="rose"] { background: #180e14; }
-      html.dark[data-skin="graphite"] { background: #0e0e11; }
-      html.dark[data-skin="sand"] { background: #17120d; }
-      html.dark[data-skin="crimson"] { background: #190e0f; }
-      html.dark[data-skin="aurora"] { background: #0d1314; }
+         data-skin) loads. Keep in sync with theme.css when skins change.
+         Every route applies the skin now, public pages included. */
+      html.dark[data-skin="ocean"] { --boot-bg: #0d111c; }
+      html.dark[data-skin="forest"] { --boot-bg: #0d130e; }
+      html.dark[data-skin="rose"] { --boot-bg: #180e14; }
+      html.dark[data-skin="graphite"] { --boot-bg: #0e0e11; }
+      html.dark[data-skin="sand"] { --boot-bg: #17120d; }
+      html.dark[data-skin="crimson"] { --boot-bg: #190e0f; }
+      html.dark[data-skin="aurora"] { --boot-bg: #0d1314; }
 
-      html:not(.dark)[data-skin="ocean"] { background: #f5f7fa; }
-      html:not(.dark)[data-skin="forest"] { background: #f5f8f5; }
-      html:not(.dark)[data-skin="rose"] { background: #f9f6f8; }
-      html:not(.dark)[data-skin="graphite"] { background: #f6f6f7; }
-      html:not(.dark)[data-skin="sand"] { background: #faf7f3; }
-      html:not(.dark)[data-skin="crimson"] { background: #f9f6f6; }
-      html:not(.dark)[data-skin="aurora"] { background: #f4f8f8; }
-
-      /* "/" marketing landing: locked Ocean palette regardless of the user's
-         chosen app skin, but DOES support the light/dark toggle — must
-         mirror --lp-canvas (light) / html.dark --lp-canvas (dark) from
-         features/landing/styles/effects.css or the pre-React frame flashes
-         the wrong background before the landing's own CSS repaints it. */
-      html[data-landing] { background: #f5f7fa; }
-      html.dark[data-landing] { background: #0d111c; }
-
-      /* Public status uses the same Ocean canvas as the landing page. Keep
-         this inline so a hard refresh never exposes the generic Ink/Amber
-         app canvas before the React bundle and status CSS arrive. */
-      html[data-public-page="ocean"] { background: #f5f7fa; }
-      html.dark[data-public-page="ocean"] { background: #0d111c; }
+      html:not(.dark)[data-skin="ocean"] { --boot-bg: #f5f7fa; --boot-ink: #101725; }
+      html:not(.dark)[data-skin="forest"] { --boot-bg: #f5f8f5; }
+      html:not(.dark)[data-skin="rose"] { --boot-bg: #f9f6f8; }
+      html:not(.dark)[data-skin="graphite"] { --boot-bg: #f6f6f7; }
+      html:not(.dark)[data-skin="sand"] { --boot-bg: #faf7f3; }
+      html:not(.dark)[data-skin="crimson"] { --boot-bg: #f9f6f6; }
+      html:not(.dark)[data-skin="aurora"] { --boot-bg: #f4f8f8; }
 
       body,
       #root {
@@ -113,6 +102,10 @@
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
+      /* Boot splash, "editorial frame" language (see
+         features/landing/DESIGN.md). Runs before any bundle CSS, so every
+         color derives from currentColor and --boot-bg, which already follow
+         the light/dark theme and the skin. */
       .boot-splash {
         position: fixed;
         inset: 0;
@@ -120,80 +113,19 @@
         display: grid;
         place-items: center;
         overflow: hidden;
-        background: inherit;
+        background: var(--boot-bg);
         color: inherit;
       }
 
-      .boot-splash::before {
+      .boot-splash__panel {
         position: absolute;
-        inset: -18%;
-        background:
-          radial-gradient(circle at 24% 26%, color-mix(in srgb, currentColor 5%, transparent), transparent 26%),
-          radial-gradient(circle at 78% 72%, color-mix(in srgb, currentColor 4%, transparent), transparent 24%);
-        content: "";
-        animation: boot-ambient-drift 16s ease-in-out infinite alternate;
-      }
-
-      .boot-splash::after {
-        position: absolute;
-        inset: -3rem;
-        background-image:
-          linear-gradient(color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px),
-          linear-gradient(90deg, color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px);
-        background-position: center;
-        background-size: 52px 52px;
-        content: "";
-        opacity: .42;
-        -webkit-mask-image: radial-gradient(circle at center, #000 0, transparent 68%);
-        mask-image: radial-gradient(circle at center, #000 0, transparent 68%);
-        animation: boot-grid-drift 18s linear infinite;
-      }
-
-      .boot-splash__ambient {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-      }
-
-      .boot-splash__ambient span {
-        position: absolute;
-        display: block;
-        border: 1px solid color-mix(in srgb, currentColor 7%, transparent);
-        border-radius: 50%;
-      }
-
-      .boot-splash__ambient span::after {
-        position: absolute;
-        inset: 12%;
-        border: 1px dashed color-mix(in srgb, currentColor 6%, transparent);
-        border-radius: inherit;
-        content: "";
-      }
-
-      .boot-splash__ambient--one {
-        top: -13rem;
-        left: -10rem;
-        width: 31rem;
-        height: 31rem;
-        animation: boot-ambient-orbit 22s linear infinite;
-      }
-
-      .boot-splash__ambient--two {
-        right: -12rem;
-        bottom: -15rem;
-        width: 36rem;
-        height: 36rem;
-        animation: boot-ambient-orbit 28s linear infinite reverse;
-      }
-
-      .boot-splash__ambient--three {
-        top: 18%;
-        right: 13%;
-        width: 7rem;
-        height: 7rem;
-        opacity: .65;
-        animation: boot-ambient-float 8s ease-in-out infinite;
+        inset: clamp(8px, 1.1vw, 16px);
+        border-radius: clamp(20px, 2.4vw, 32px);
+        background: linear-gradient(180deg,
+          color-mix(in srgb, currentColor 15%, transparent) 0%,
+          color-mix(in srgb, currentColor 7%, transparent) 45%,
+          color-mix(in srgb, currentColor 2%, transparent) 100%);
+        animation: boot-fade .5s ease both;
       }
 
       .boot-splash__content {
@@ -201,126 +133,110 @@
         z-index: 1;
         display: grid;
         justify-items: center;
-        gap: 16px;
+        gap: 22px;
         padding: 32px;
-        animation: boot-enter .55s cubic-bezier(.2,.8,.2,1) both;
       }
 
-      .boot-splash__orbit {
-        position: relative;
-        display: grid;
-        width: 94px;
-        height: 94px;
-        place-items: center;
-        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-        border-radius: 50%;
-        background: color-mix(in srgb, currentColor 5%, transparent);
-        animation: boot-breathe 2.2s ease-in-out infinite;
-      }
-
-      .boot-splash__orbit::before {
-        content: "";
-        position: absolute;
-        inset: 9px;
-        border: 1px dashed color-mix(in srgb, currentColor 28%, transparent);
-        border-radius: inherit;
-        animation: boot-spin 5s linear infinite;
+      .boot-splash__brandrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        animation: boot-rise .6s cubic-bezier(.22, 1, .36, 1) both;
       }
 
       .boot-splash__mark {
         position: relative;
-        z-index: 1;
         display: grid;
-        width: 62px;
-        height: 62px;
+        width: 58px;
+        height: 58px;
         place-items: center;
-        filter: drop-shadow(0 10px 22px color-mix(in srgb, currentColor 12%, transparent));
-      }
-
-      .boot-splash__orb {
-        position: absolute;
-        z-index: 2;
-        width: 7px;
-        height: 7px;
         border-radius: 50%;
-        background: currentColor;
-        box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 10%, transparent);
+        color: var(--boot-bg);
+        background: var(--boot-ink);
       }
 
-      .boot-splash__orb--one { top: 9px; right: 16px; animation: boot-float 1.6s ease-in-out infinite; }
-      .boot-splash__orb--two { bottom: 12px; left: 11px; width: 5px; height: 5px; opacity: .55; animation: boot-float 1.6s .35s ease-in-out infinite; }
-      .boot-splash__copy { display: grid; justify-items: center; gap: 4px; }
-
-      .boot-splash__brand {
-        margin: 0;
-        color: currentColor;
-        font-size: 22px;
-        font-weight: 780;
-        letter-spacing: -.035em;
+      .boot-splash__mark::after {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border: 1.5px solid transparent;
+        border-top-color: var(--boot-ink);
+        border-right-color: color-mix(in srgb, var(--boot-ink) 35%, transparent);
+        border-radius: 50%;
+        animation: boot-spin 1.1s cubic-bezier(.55, .15, .45, .85) infinite;
       }
 
-      .boot-splash__brand span { color: currentColor; opacity: .68; }
+      .boot-splash__word {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -.04em;
+      }
+
+      .boot-splash__word span {
+        padding: 3px 9px;
+        border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+        border-radius: 999px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: .08em;
+      }
 
       .boot-splash__label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
         margin: 0;
-        color: currentColor;
-        font-size: 12px;
-        font-weight: 560;
-        letter-spacing: .015em;
-        opacity: .56;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        opacity: .72;
+        animation: boot-rise .6s .12s cubic-bezier(.22, 1, .36, 1) both;
+      }
+
+      .boot-splash__label::before {
+        content: "";
+        width: 16px;
+        height: 1px;
+        background: currentColor;
       }
 
       .boot-splash__bar {
         position: relative;
-        width: 210px;
-        height: 5px;
+        width: 200px;
+        height: 2px;
         overflow: hidden;
         border-radius: 999px;
-        background: color-mix(in srgb, currentColor 9%, transparent);
-        box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 5%, transparent);
+        background: color-mix(in srgb, currentColor 14%, transparent);
+        animation: boot-rise .6s .2s cubic-bezier(.22, 1, .36, 1) both;
       }
 
       .boot-splash__bar > span {
-        position: relative;
         display: block;
-        width: 42%;
+        width: 38%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, color-mix(in srgb, currentColor 30%, transparent), currentColor 48%, color-mix(in srgb, currentColor 58%, transparent));
-        box-shadow: 0 0 10px color-mix(in srgb, currentColor 16%, transparent);
-        animation: boot-progress 2.15s cubic-bezier(.45, 0, .25, 1) infinite;
-      }
-
-      .boot-splash__bar > span::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: linear-gradient(90deg, transparent 12%, rgba(255,255,255,.72) 52%, transparent 88%);
-        animation: boot-shimmer 1.25s ease-in-out infinite;
+        background: currentColor;
+        animation: boot-progress 1.6s cubic-bezier(.65, 0, .35, 1) infinite;
       }
 
       @keyframes boot-progress {
-        0% { transform: translateX(-112%) scaleX(.72); opacity: .45; }
-        18% { opacity: 1; }
-        55% { transform: translateX(118%) scaleX(1); opacity: 1; }
-        82% { opacity: .9; }
-        100% { transform: translateX(352%) scaleX(.78); opacity: .35; }
+        0% { transform: translateX(-105%); }
+        100% { transform: translateX(270%); }
       }
-      @keyframes boot-shimmer { 0%, 100% { transform: translateX(-35%); opacity: .25; } 50% { transform: translateX(35%); opacity: .8; } }
-      @keyframes boot-enter { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+      @keyframes boot-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
       @keyframes boot-spin { to { transform: rotate(360deg); } }
-      @keyframes boot-breathe { 50% { transform: scale(1.035); box-shadow: 0 0 0 12px color-mix(in srgb, currentColor 3%, transparent); } }
-      @keyframes boot-float { 50% { transform: translateY(-4px); } }
-      @keyframes boot-ambient-drift { 50% { transform: translate3d(2.5%, -1.5%, 0) scale(1.04); } }
-      @keyframes boot-grid-drift { to { transform: translate3d(52px, 52px, 0); } }
-      @keyframes boot-ambient-orbit { to { transform: rotate(360deg); } }
-      @keyframes boot-ambient-float { 50% { transform: translate3d(-1.2rem, 1.6rem, 0) scale(1.08); } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-splash__content, .boot-splash__orbit, .boot-splash__orbit::before,
-        .boot-splash__orb, .boot-splash__bar > span, .boot-splash__bar > span::after,
-        .boot-splash::before, .boot-splash::after, .boot-splash__ambient span { animation: none; }
-        .boot-splash__bar > span { transform: translateX(64%); }
+        .boot-splash__panel, .boot-splash__brandrow, .boot-splash__label,
+        .boot-splash__bar, .boot-splash__mark::after { animation: none; }
+        .boot-splash__bar > span { animation: none; transform: translateX(80%); }
       }
     </style>
     <script>
@@ -328,46 +244,20 @@
         var root = document.documentElement;
         // Apply the chosen skin synchronously, before React boots, so the app
         // never flashes the default brand for a frame and then swaps to the
-        // user's skin (see useApplySkin — that runs post-hydration). Skins only
-        // apply where useApplySkin is mounted (app shell + auth pages), NOT on
-        // landing/public routes which keep the fixed brand, so gate on path.
+        // user's skin (see useApplySkin, which runs post-hydration on every
+        // route, the public marketing pages included).
         try {
-          var p = location.pathname;
-          var publicRoute =
-            p === "/" ||
-            p === "/privacy-policy" ||
-            p === "/terms-of-service" ||
-            p === "/status";
           // Fallback must match ThemeContext's skinSchema.catch("ocean") — if they
           // disagree, the first paint uses one skin and React then swaps to the
           // other, which is exactly the flash this script exists to prevent.
           var skin = localStorage.getItem("ev-skin") || "ocean";
-          // "default" (or a public route) means no skin = brand.
-          if (!publicRoute && skin !== "default") {
+          if (skin !== "default") {
             root.setAttribute("data-skin", skin);
           } else {
             root.removeAttribute("data-skin");
           }
-
-          // The "/" marketing landing (LandingPage.tsx, .lp-page) locks its own
-          // Tapiz Ocean palette regardless of skin — mark it so the pre-paint
-          // background below matches --lp-bg/--lp-ink instead of falling
-          // through to the generic Ink brand background and flashing indigo.
-          if (p === "/") {
-            root.setAttribute("data-landing", "true");
-          } else {
-            root.removeAttribute("data-landing");
-          }
-
-          if (p === "/status" || p === "/privacy-policy" || p === "/terms-of-service") {
-            root.setAttribute("data-public-page", "ocean");
-          } else {
-            root.removeAttribute("data-public-page");
-          }
         } catch (_) {
           root.removeAttribute("data-skin");
-          root.removeAttribute("data-landing");
-          root.removeAttribute("data-public-page");
         }
       })();
     </script>
@@ -380,18 +270,13 @@
   </head>
   <body>
     <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-label="Tapiz LMS se učitava">
-      <div class="boot-splash__ambient" aria-hidden="true">
-        <span class="boot-splash__ambient--one"></span>
-        <span class="boot-splash__ambient--two"></span>
-        <span class="boot-splash__ambient--three"></span>
-      </div>
+      <div class="boot-splash__panel" aria-hidden="true"></div>
       <div class="boot-splash__content">
-        <div class="boot-splash__orbit" aria-hidden="true">
-          <span class="boot-splash__orb boot-splash__orb--one"></span>
-          <span class="boot-splash__orb boot-splash__orb--two"></span>
-          <span class="boot-splash__mark"><svg viewBox="0 0 48 48" width="54" height="54" xmlns="http://www.w3.org/2000/svg"><path d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></svg></span>
+        <div class="boot-splash__brandrow" aria-hidden="true">
+          <span class="boot-splash__mark"><svg viewBox="0 0 48 48" width="30" height="30" xmlns="http://www.w3.org/2000/svg"><path d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></svg></span>
+          <span class="boot-splash__word">Tapiz <span>LMS</span></span>
         </div>
-        <div class="boot-splash__copy"><p class="boot-splash__brand">Tapiz <span>LMS</span></p><p class="boot-splash__label">Pripremamo vaš radni prostor</p></div>
+        <p class="boot-splash__label">Pripremamo vaš radni prostor</p>
         <div class="boot-splash__bar" aria-hidden="true"><span></span></div>
       </div>
     </div>

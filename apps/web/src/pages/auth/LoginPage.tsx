@@ -180,7 +180,7 @@ export default function LoginPage() {
     <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
     <main className="auth-page lp-page">
       <LoginLeftPanel />
-      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12">
         {view === "login" && (
           <div className="lg:hidden mb-8 text-center animate-fade-in-down">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3 text-txt-1">

@@ -6,7 +6,11 @@
     "empty": "Nincs rögzített jelenlét.",
     "selectSubject": "Válasszon tárgyat",
     "tabPanel": "Foglalkozásonként",
-    "tabTable": "Összes jelenlét"
+    "tabTable": "Összes jelenlét",
+    "emptyTitle": "Még nincs rögzített jelenlét",
+    "emptyBody": "A jelenlét itt jelenik meg, amint a hallgatók beolvassák a QR-kódot az órán.",
+    "noFilterResultsTitle": "Nincs a szűrőknek megfelelő jelenlét",
+    "noFilterResultsBody": "Módosítsa a dátumot, az alkalmat vagy a keresést, vagy törölje a szűrőket az összes jelenlét megtekintéséhez."
   },
   "toasts": {
     "added": "Jelenlét hozzáadva",
@@ -113,7 +117,9 @@
     "kpiEnrolled": "Beiratkozott",
     "kpiRegular": "Rendszeres hallgatók",
     "kpiSessions": "Összes foglalkozás",
-    "kpiOfEnrolled": "% a beiratkozottakból"
+    "kpiOfEnrolled": "% a beiratkozottakból",
+    "noSessionsTitle": "Még nem volt megtartott alkalom",
+    "noSessionsBody": "A hiányzások a QR-jelenléttel rögzített alkalmakból számolódnak. Az első alkalom után itt látja, ki hiányzott."
   },
   "sessionCard": {
     "active": "Aktív",
@@ -164,7 +170,9 @@
       "selectSubject": "Válasszon tárgyat",
       "exportPdf": "Exportálás PDF-be",
       "refresh": "Lista frissítése",
-      "deleteConfirmLabel": "Törlés"
+      "deleteConfirmLabel": "Törlés",
+      "emptyTitle": "Még nincsenek alkalmak",
+      "emptyBody": "A tárgy előadásai, gyakorlatai és fogadóórái időponttal és jelenléttel itt jelennek meg, amint létrehozza őket."
     },
     "toasts": {
       "deleted": "Foglalkozás sikeresen törölve",

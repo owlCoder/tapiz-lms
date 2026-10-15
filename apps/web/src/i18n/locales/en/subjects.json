@@ -277,7 +277,9 @@
     "expiryBeforePublish": "The expiry date must come after the publish date.",
     "allowedFormats": "Supported formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Delete this file?",
-    "deleteFileDesc": "The file is removed right away, even if you close the form without saving."
+    "deleteFileDesc": "The file is removed right away, even if you close the form without saving.",
+    "emptyTitle": "No materials yet",
+    "emptyBody": "Add files and links for this course. Students see them as soon as you publish."
   },
   "posts": {
     "actions": "Actions",
@@ -382,7 +384,9 @@
       "deleteError": "Could not delete the template. Try again.",
       "deleteConfirmTitle": "Delete template?",
       "deleteConfirmDescription": "\"{{name}}\" will be removed. Posts already created from it stay unchanged."
-    }
+    },
+    "emptyAssistantTitle": "No announcements yet",
+    "emptyAssistantBody": "Announcements reach the students of this course on the web and in the Android app."
   },
   "selfEnrollment": {
     "title": "Course Enrollment",
@@ -487,7 +491,9 @@
     "loading": "Loading consultation slots...",
     "empty": {
       "upcoming": "No upcoming consultation slots. Create the first one.",
-      "past": "No past consultation slots."
+      "past": "No past consultation slots.",
+      "upcomingTitle": "No office hours scheduled",
+      "upcomingBody": "Create a slot and set its capacity. Students book a free place within the course."
     },
     "emptyStudent": "There are no available consultation slots for this subject.",
     "tab": {
@@ -632,7 +638,10 @@
   },
   "exams": {
     "newTerm": "New exam term",
-    "tabs": { "terms": "Exam terms", "assembly": "Paper assembly" },
+    "tabs": {
+      "terms": "Exam terms",
+      "assembly": "Paper assembly"
+    },
     "paper": {
       "title": "Exam paper assembly",
       "subtitle": "Create fixed variants and review assessment coverage before finalizing.",
@@ -648,7 +657,7 @@
         "multiple": "Multiple choice",
         "truefalse": "True / false"
       },
-      "points": "points",
+      "points": "Points",
       "noSearchResults": "No questions match your search.",
       "previous": "Previous",
       "next": "Next",
@@ -700,7 +709,6 @@
       "outcome": "Outcome",
       "topic": "Topic",
       "questionCount": "Questions",
-      "points": "Points",
       "unspecified": "Unspecified",
       "easy": "Easy",
       "medium": "Medium",
@@ -787,7 +795,9 @@
       "yourSlot": "Your slot",
       "conflictTitle": "Overlapping exam time",
       "registerAnyway": "Register anyway"
-    }
+    },
+    "emptyTitle": "No exam periods yet",
+    "emptyBody": "Add a period with its date and room, then follow student registrations in one place."
   },
   "teams": {
     "newTeam": "Add team",
@@ -865,7 +875,9 @@
       "prepareRowsHint": "Some members don't have a row on \"{{sheet}}\" yet.",
       "prepareRowsError": "Failed to prepare score sheet rows.",
       "saveError": "Failed to save the points."
-    }
+    },
+    "emptyTitle": "No teams yet",
+    "emptyBody": "Create a team by hand, or randomly split all students into teams at once."
   },
   "syllabus": {
     "newWeek": "Add week",
@@ -896,6 +908,8 @@
     },
     "student": {
       "empty": "The work plan has not been published yet."
-    }
+    },
+    "emptyTitle": "No course plan yet",
+    "emptyBody": "Add weeks with topics and link them to materials so students know what is coming."
   }
 }

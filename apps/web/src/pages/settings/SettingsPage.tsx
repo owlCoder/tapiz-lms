@@ -1,13 +1,7 @@
-import {
-  startTransition,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
+import { startTransition, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
+  ArrowLeft,
   Bell,
   Eye,
   Gear,
@@ -15,6 +9,7 @@ import {
   HelpCircle,
   Info,
   Palette,
+  Search,
   Shield,
   User,
 } from "@tapizlabs/ui";
@@ -32,248 +27,159 @@ import {
   SecuritySection,
 } from "../../features/settings";
 import { useNamespace } from "../../i18n/useNamespace";
-import { SettingsMobileNav } from "./SettingsMobileNav";
+import { useMediaQuery } from "../../shared/hooks/useMediaQuery";
+import { SettingsNav } from "./SettingsNav";
+import { SettingsProfileCard } from "./SettingsProfileCard";
+import {
+  isSettingsSection,
+  type SettingsSection,
+  type SettingsSectionDefinition,
+  type SettingsSectionGroup,
+} from "./settingsSections.types";
 
-type SettingsSection =
-  | "account"
-  | "security"
-  | "appearance"
-  | "notifications"
-  | "accessibility"
-  | "language"
-  | "guide"
-  | "about";
-
-interface SectionDefinition {
-  id: SettingsSection;
-  label: string;
-  description: string;
-  icon: ReactNode;
-  content: ReactNode;
-}
-
-const SECTION_IDS: SettingsSection[] = [
-  "account",
-  "security",
-  "appearance",
-  "notifications",
-  "accessibility",
-  "language",
-  "guide",
-  "about",
+const GROUP_LAYOUT: Array<{ key: string; ids: SettingsSection[] }> = [
+  { key: "account", ids: ["account", "security"] },
+  { key: "preferences", ids: ["appearance", "notifications", "accessibility", "language"] },
+  { key: "help", ids: ["guide", "about"] },
 ];
 
-function isSettingsSection(value: string | null): value is SettingsSection {
-  return value !== null && SECTION_IDS.includes(value as SettingsSection);
-}
-
+/**
+ * Settings: profile card and grouped navigation beside the selected section on large screens;
+ * on phones a home list of sections that opens one section at a time with a way back.
+ * The selected section lives in `?section=` so links and the back button keep working.
+ */
 export default function SettingsPage() {
   const { t } = useNamespace("settings");
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
-  const tabListRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const indicatorFrame = useRef<number | null>(null);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
-  const requestedSection = searchParams.get("section");
-  const activeId = isSettingsSection(requestedSection) ? requestedSection : "account";
+  const [query, setQuery] = useState("");
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  const openSection = (id: SettingsSection) => {
+  const requested = searchParams.get("section");
+  const requestedId = isSettingsSection(requested) ? requested : null;
+
+  const openSection = (id: SettingsSection | null) => {
     startTransition(() => {
       setSearchParams((current) => {
         const next = new URLSearchParams(current);
-        next.set("section", id);
+        if (id) next.set("section", id);
+        else next.delete("section");
         next.delete("detail");
         return next;
-      }, { replace: true });
+        // On phones opening a section is a real history step, so the system back gesture returns
+        // to the list; everything else replaces the entry.
+      }, { replace: isDesktop || id === null });
     });
+    if (!isDesktop) window.scrollTo({ top: 0 });
   };
 
   const startGuide = () => window.dispatchEvent(new CustomEvent("tapiz:open-guide"));
 
-  const entries: SectionDefinition[] = [
-      {
-        id: "account",
-        label: t("nav.account"),
-        description: t("page.descriptions.account"),
-        icon: <User size={16} />,
-        content: <AccountSection />,
-      },
-      {
-        id: "security",
-        label: t("page.security"),
-        description: t("page.descriptions.security"),
-        icon: <Shield size={16} />,
-        content: <SecuritySection />,
-      },
-      {
-        id: "appearance",
-        label: t("nav.appearance"),
-        description: t("page.descriptions.appearance"),
-        icon: <Palette size={16} />,
-        content: <AppearanceSection />,
-      },
-      {
-        id: "notifications",
-        label: t("nav.notifications"),
-        description: t("page.descriptions.notifications"),
-        icon: <Bell size={16} />,
-        content: <NotificationsSection />,
-      },
-      {
-        id: "accessibility",
-        label: t("nav.accessibility"),
-        description: t("page.descriptions.accessibility"),
-        icon: <Eye size={16} />,
-        content: <AccessibilitySection />,
-      },
-      {
-        id: "language",
-        label: t("nav.language"),
-        description: t("page.descriptions.language"),
-        icon: <Globe size={16} />,
-        content: <LanguageSection />,
-      },
-      {
-        id: "guide",
-        label: t("nav.guide"),
-        description: t("page.descriptions.guide"),
-        icon: <HelpCircle size={16} />,
-        content: <GuideSection onStartWizard={startGuide} />,
-      },
-      {
-        id: "about",
-        label: t("nav.about"),
-        description: t("page.descriptions.about"),
-        icon: <Info size={16} />,
-        content: <AboutSection />,
-      },
+  const all: SettingsSectionDefinition[] = [
+    { id: "account", label: t("nav.account"), description: t("page.descriptions.account"), icon: <User size={16} />, content: <AccountSection /> },
+    { id: "security", label: t("page.security"), description: t("page.descriptions.security"), icon: <Shield size={16} />, content: <SecuritySection /> },
+    { id: "appearance", label: t("nav.appearance"), description: t("page.descriptions.appearance"), icon: <Palette size={16} />, content: <AppearanceSection /> },
+    { id: "notifications", label: t("nav.notifications"), description: t("page.descriptions.notifications"), icon: <Bell size={16} />, content: <NotificationsSection /> },
+    { id: "accessibility", label: t("nav.accessibility"), description: t("page.descriptions.accessibility"), icon: <Eye size={16} />, content: <AccessibilitySection /> },
+    { id: "language", label: t("nav.language"), description: t("page.descriptions.language"), icon: <Globe size={16} />, content: <LanguageSection /> },
+    { id: "guide", label: t("nav.guide"), description: t("page.descriptions.guide"), icon: <HelpCircle size={16} />, content: <GuideSection onStartWizard={startGuide} /> },
+    { id: "about", label: t("nav.about"), description: t("page.descriptions.about"), icon: <Info size={16} />, content: <AboutSection /> },
   ];
-  const sections = canSetEmailPreferences(user?.role)
-    ? entries
-    : entries.filter((entry) => entry.id !== "notifications");
+  const sections = canSetEmailPreferences(user?.role) ? all : all.filter((s) => s.id !== "notifications");
 
-  const active = sections.find((section) => section.id === activeId) ?? sections[0];
-  const activeIndex = sections.findIndex((section) => section.id === active?.id);
+  const needle = query.trim().toLocaleLowerCase();
+  const matches = (s: SettingsSectionDefinition) =>
+    !needle || s.label.toLocaleLowerCase().includes(needle) || s.description.toLocaleLowerCase().includes(needle);
+  const groups: SettingsSectionGroup[] = GROUP_LAYOUT.map(({ key, ids }) => ({
+    key,
+    label: t(`page.groups.${key}`),
+    sections: sections.filter((s) => ids.includes(s.id) && matches(s)),
+  }));
 
-  useLayoutEffect(() => {
-    const list = tabListRef.current;
-    const tab = tabRefs.current[activeIndex];
-    if (!list || !tab || activeIndex < 0) return;
+  // Desktop always shows a section (defaulting to the first); phones show the home list until
+  // a section is picked.
+  const active = sections.find((s) => s.id === requestedId) ?? (isDesktop ? sections[0] : null);
 
-    const updateIndicator = () => {
-      if (indicatorFrame.current !== null) cancelAnimationFrame(indicatorFrame.current);
-      indicatorFrame.current = requestAnimationFrame(() => {
-        const next = { left: tab.offsetLeft, width: tab.offsetWidth, visible: true };
-        setIndicator((current) => (
-          current.left === next.left && current.width === next.width && current.visible
-            ? current
-            : next
-        ));
-        // Scroll only the tab strip horizontally. scrollIntoView also scrolled the window, so the
-        // page opened already scrolled past its header.
-        const listRect = list.getBoundingClientRect();
-        const tabRect = tab.getBoundingClientRect();
-        if (tabRect.left < listRect.left || tabRect.right > listRect.right) {
-          list.scrollTo({ left: Math.max(0, tab.offsetLeft - 16), behavior: "smooth" });
-        }
-      });
-    };
+  const searchField = (
+    <label className="relative block">
+      <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4" />
+      <input
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder={t("page.search")}
+        aria-label={t("page.search")}
+        className="h-10 w-full rounded-xl border border-border/60 bg-ink-200 pl-10 pr-3 text-sm text-txt-1 placeholder:text-txt-4 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-300/25"
+      />
+    </label>
+  );
 
-    updateIndicator();
-    const observer = new ResizeObserver(updateIndicator);
-    observer.observe(list);
-    observer.observe(tab);
-    return () => {
-      observer.disconnect();
-      if (indicatorFrame.current !== null) cancelAnimationFrame(indicatorFrame.current);
-    };
-  }, [activeIndex, sections.length]);
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    let nextIndex = index;
-    if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = sections.length - 1;
-    else if (event.key === "ArrowRight") nextIndex = (index + 1) % sections.length;
-    else nextIndex = (index - 1 + sections.length) % sections.length;
-    tabRefs.current[nextIndex]?.focus();
-    openSection(sections[nextIndex].id);
-  };
-
-  if (!active) return null;
+  const sectionBody = active ? (
+    <section
+      key={active.id}
+      id={`settings-panel-${active.id}`}
+      aria-labelledby={`settings-heading-${active.id}`}
+      className="settings-panel-enter min-w-0 outline-none motion-reduce:animate-none"
+    >
+      <header className="mb-6 flex items-start gap-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-300/10 text-primary-300 [&_svg]:size-5">
+          {active.icon}
+        </span>
+        <div className="min-w-0">
+          <h2 id={`settings-heading-${active.id}`} className="font-display text-xl font-semibold tracking-tight text-txt-1 sm:text-2xl">
+            {active.label}
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-txt-2">{active.description}</p>
+        </div>
+      </header>
+      {active.content}
+    </section>
+  ) : null;
 
   return (
-    <div className="settings-page-shell pb-16">
-      {/* The subtitle follows the selected tab, so each section is described once, at the top. */}
-      <PageHeader icon={<Gear size={18} />} title={t("sidebar.settings")} subtitle={active.description} />
+    <div className="pb-16">
+      <PageHeader icon={<Gear size={18} />} title={t("sidebar.settings")} subtitle={t("page.intro")} />
 
-      <div className="sticky top-14 mt-5 z-20 -mx-4 border-b border-border/45 bg-ink-100/92 px-4 py-3 backdrop-blur-xl sm:top-0 sm:mx-0 sm:border-b-0 sm:bg-ink-100/88 sm:px-0">
-        <div className="sm:hidden">
-          <SettingsMobileNav
-            activeId={active.id}
-            label={t("page.chooseSection")}
-            items={sections.map(({ id, label, icon }) => ({ id, label, icon }))}
-            onChange={openSection}
+      {isDesktop ? (
+        <div className="mt-6 grid grid-cols-[17rem_minmax(0,1fr)] items-start gap-8">
+          <aside className="sticky top-4 flex flex-col gap-4">
+            <SettingsProfileCard />
+            {searchField}
+            <SettingsNav
+              groups={groups}
+              activeId={active?.id ?? null}
+              onSelect={openSection}
+              variant="rail"
+              emptyLabel={t("page.searchEmpty")}
+            />
+          </aside>
+          {sectionBody}
+        </div>
+      ) : active ? (
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={() => openSection(null)}
+            className="mb-5 inline-flex min-h-10 items-center gap-2 rounded-xl px-1 text-sm font-semibold text-txt-2 transition-colors hover:text-txt-1"
+          >
+            <ArrowLeft size={16} />
+            {t("page.back")}
+          </button>
+          {sectionBody}
+        </div>
+      ) : (
+        <div className="mt-5 flex flex-col gap-5">
+          <SettingsProfileCard />
+          {searchField}
+          <SettingsNav
+            groups={groups}
+            activeId={null}
+            onSelect={openSection}
+            variant="list"
+            emptyLabel={t("page.searchEmpty")}
           />
         </div>
-
-        <div
-          ref={tabListRef}
-          role="tablist"
-          aria-label={t("sidebar.settings")}
-          className="settings-page-tabs relative hidden gap-1 overflow-x-auto rounded-2xl border border-border/45 bg-ink-200/38 p-1.5 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-txt-1)_2.5%,transparent)] sm:flex"
-        >
-          <span
-            aria-hidden="true"
-            className="settings-tab-indicator pointer-events-none absolute bottom-1.5 left-0 h-0.5 rounded-full bg-primary-300 transition-[transform,width,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={{
-              width: indicator.width,
-              opacity: indicator.visible ? 1 : 0,
-              transform: `translate3d(${indicator.left}px, 0, 0)`,
-            }}
-          />
-          {sections.map((section, index) => {
-            const selected = section.id === active.id;
-            return (
-              <button
-                key={section.id}
-                ref={(node) => { tabRefs.current[index] = node; }}
-                id={`settings-tab-${section.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`settings-panel-${section.id}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => openSection(section.id)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`group relative z-10 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-sm font-semibold outline-none transition-[color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-primary-300/55 active:scale-[0.98] ${
-                  selected
-                    ? "text-txt-1"
-                    : "text-txt-3 hover:text-txt-1"
-                }`}
-              >
-                <span className={`grid size-6 place-items-center transition-[color,transform] duration-250 motion-reduce:transition-none ${selected ? "text-primary-300" : "text-txt-4 group-hover:-translate-y-px group-hover:text-txt-2"}`}>
-                  {section.icon}
-                </span>
-                {section.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <main
-        key={active.id}
-        id={`settings-panel-${active.id}`}
-        role="tabpanel"
-        aria-labelledby={`settings-tab-${active.id}`}
-        tabIndex={-1}
-        className="settings-panel-enter outline-none motion-reduce:animate-none"
-      >
-        <div className="py-8 sm:py-10">{active.content}</div>
-      </main>
+      )}
     </div>
   );
 }

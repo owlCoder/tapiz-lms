@@ -6,7 +6,11 @@
     "empty": "Nema evidentiranih prisustva.",
     "selectSubject": "Odaberite predmet",
     "tabPanel": "Po terminu",
-    "tabTable": "Sva prisustva"
+    "tabTable": "Sva prisustva",
+    "emptyTitle": "Još nema evidentiranog prisustva",
+    "emptyBody": "Prisustvo se pojavljuje ovde kada studenti skeniraju QR kod na času.",
+    "noFilterResultsTitle": "Nema prisustva za izabrane filtere",
+    "noFilterResultsBody": "Promenite datum, termin ili pretragu, ili poništite filtere da vidite sva prisustva."
   },
   "toasts": {
     "added": "Prisustvo dodato",
@@ -113,7 +117,9 @@
     "kpiEnrolled": "Upisanih",
     "kpiRegular": "Redovni studenti",
     "kpiSessions": "Ukupno termina",
-    "kpiOfEnrolled": "% od upisanih"
+    "kpiOfEnrolled": "% od upisanih",
+    "noSessionsTitle": "Još nema održanih termina",
+    "noSessionsBody": "Izostanci se računaju iz termina sa QR evidencijom. Čim održite prvi termin, ovde vidite ko ga je propustio."
   },
   "sessionCard": {
     "active": "Aktivan",
@@ -164,7 +170,9 @@
       "selectSubject": "Odaberite predmet",
       "exportPdf": "Izvoz u PDF",
       "refresh": "Osveži listu",
-      "deleteConfirmLabel": "Brisanje"
+      "deleteConfirmLabel": "Brisanje",
+      "emptyTitle": "Još nema termina",
+      "emptyBody": "Predavanja, vežbe i konsultacije ovog predmeta, sa vremenom i prisustvom, pojavljuju se ovde čim ih napravite."
     },
     "toasts": {
       "deleted": "Termin je uspešno obrisan",

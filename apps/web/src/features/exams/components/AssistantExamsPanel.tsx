@@ -63,7 +63,7 @@ export function AssistantExamsPanel({ subjectId, subjectName, createOpen, onCrea
 
       {!isLoading && terms.length === 0 && (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState glyph="schedule" icon={<Icon.Calendar size={22} />} message={t("exams.empty")} />
+          <EmptyState glyph="timetable" icon={<Icon.Calendar size={22} />} title={t("exams.emptyTitle")} description={t("exams.emptyBody")} size="large" surface={false} />
         </Surface>
       )}
 

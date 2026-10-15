@@ -1,5 +1,14 @@
 {
-  "courseHealthUi": { "title": "Kurzusáttekintés", "subtitle": "Az aktivitás, a problémás pontok és a figyelmet igénylő határidők egy helyen.", "liveLabel": "Aktuális oktatási jelzések", "activeSubject": "Aktív tantárgy", "warningsHint": "A beállított küszöbértékeket meghaladó elemek", "enrolledHint": "A vizsgált csoport aktuális létszáma", "dueHint": "Megbízhatóan értékelhető tevékenységek", "upcomingHint": "Feladatok a következő hét napban" },
+  "courseHealthUi": {
+    "title": "Kurzusáttekintés",
+    "subtitle": "Az aktivitás, a problémás pontok és a figyelmet igénylő határidők egy helyen.",
+    "liveLabel": "Aktuális oktatási jelzések",
+    "activeSubject": "Aktív tantárgy",
+    "warningsHint": "A beállított küszöbértékeket meghaladó elemek",
+    "enrolledHint": "A vizsgált csoport aktuális létszáma",
+    "dueHint": "Megbízhatóan értékelhető tevékenységek",
+    "upcomingHint": "Feladatok a következő hét napban"
+  },
   "page": {
     "title": "Jelenlétanalitika",
     "subtitle": "Részletes jelenlételemzés és hallgatói statisztikák tárgyak szerint",
@@ -164,7 +173,9 @@
     "avgEqual": "Mindkét tárgynak egyenlő az átlagos jelenléte.",
     "riskFewerA": "{{name}}-nél kevesebb a veszélyeztetett hallgató ({{a}} / {{b}}).",
     "riskFewerB": "{{name}}-nél kevesebb a veszélyeztetett hallgató ({{b}} / {{a}}).",
-    "riskEqual": "Mindkét tárgynak ugyanannyi veszélyeztetett hallgatója van."
+    "riskEqual": "Mindkét tárgynak ugyanannyi veszélyeztetett hallgatója van.",
+    "emptyTitle": "Válasszon ki két tárgyat",
+    "emptyBody": "Válassza ki a fejlécben az A és a B tárgyat a jelenlét, a trend és a veszélyeztetett hallgatók összevetéséhez."
   },
   "reportsPage": {
     "title": "Időszakos jelentések",
@@ -265,7 +276,52 @@
     "allPresentNorm": "Minden hallgató a normán belül van (≤{{threshold}} hiányzás)",
     "allPresentNormDescription": "Jelenleg nincs megnövekedett hiányzással rendelkező hallgató."
   },
-  "courseHealth": { "title": "Kurzus állapota", "subtitle": "Jelzések lezárt munkákból, lejárt próbálkozásokból és közelgő határidőkből.", "chooseSubject": "Válasszon tantárgyat az áttekintéshez.", "loadError": "A kurzus állapota nem tölthető be.", "method": "A jelzéshez {{minimum}} hallgató vagy {{answers}} válasz szükséges. {{completion}}% alatti teljesítés, {{abandonment}}% feletti félbehagyás és {{wrong}}% feletti hibaarány kerül kiemelésre.", "materialCoverage": "A megnyitásokat a rendszer nem rögzíti, ezért a(z) {{count}} közzétett anyagnál nincs becsült aktivitás.", "summary": { "warnings": "Ellenőrzendő jelzések", "enrolled": "Beiratkozott hallgatók", "dueActivities": "Lezárt határidők", "upcoming": "Közelgő határidők" }, "status": { "healthy": "Rendben", "warning": "Ellenőrizendő", "insufficient_data": "Kevés adat", "not_due": "Még nem esedékes" }, "common": { "noSample": "Még nincs lezárt minta" }, "activities": { "title": "Feladatok teljesítése", "subtitle": "A beadási arány csak a határidő után értékelhető.", "empty": "Nincs gyakorlati feladat.", "notDue": "A határidő még nem járt le.", "completion": "{{submitted}} / {{eligible}} beadva ({{percent}}%)" }, "quizzes": { "title": "Kvízaktivitás", "subtitle": "Csak a lejárt próbálkozások és beadott válaszok számítanak.", "empty": "Nincs kvíz.", "abandonment": "Lejárt próbálkozások", "wrongAnswers": "Hibás válaszok", "attemptSample": "{{abandoned}} / {{started}} ({{percent}}%)", "answerSample": "{{wrong}} / {{answered}} ({{percent}}%)" }, "deadlines": { "title": "Határidőterhelés", "subtitle": "A következő hét nap szűk ablakai és 48 órás csoportjai.", "empty": "Nincs határidő a következő hét napban.", "tight": "{{hours}} órás ablak", "clustered": "{{count}} közeli határidő" } },
+  "courseHealth": {
+    "title": "Kurzus állapota",
+    "subtitle": "Jelzések lezárt munkákból, lejárt próbálkozásokból és közelgő határidőkből.",
+    "chooseSubject": "Válasszon tantárgyat az áttekintéshez.",
+    "loadError": "A kurzus állapota nem tölthető be.",
+    "method": "A jelzéshez {{minimum}} hallgató vagy {{answers}} válasz szükséges. {{completion}}% alatti teljesítés, {{abandonment}}% feletti félbehagyás és {{wrong}}% feletti hibaarány kerül kiemelésre.",
+    "materialCoverage": "A megnyitásokat a rendszer nem rögzíti, ezért a(z) {{count}} közzétett anyagnál nincs becsült aktivitás.",
+    "summary": {
+      "warnings": "Ellenőrzendő jelzések",
+      "enrolled": "Beiratkozott hallgatók",
+      "dueActivities": "Lezárt határidők",
+      "upcoming": "Közelgő határidők"
+    },
+    "status": {
+      "healthy": "Rendben",
+      "warning": "Ellenőrizendő",
+      "insufficient_data": "Kevés adat",
+      "not_due": "Még nem esedékes"
+    },
+    "common": {
+      "noSample": "Még nincs lezárt minta"
+    },
+    "activities": {
+      "title": "Feladatok teljesítése",
+      "subtitle": "A beadási arány csak a határidő után értékelhető.",
+      "empty": "Nincs gyakorlati feladat.",
+      "notDue": "A határidő még nem járt le.",
+      "completion": "{{submitted}} / {{eligible}} beadva ({{percent}}%)"
+    },
+    "quizzes": {
+      "title": "Kvízaktivitás",
+      "subtitle": "Csak a lejárt próbálkozások és beadott válaszok számítanak.",
+      "empty": "Nincs kvíz.",
+      "abandonment": "Lejárt próbálkozások",
+      "wrongAnswers": "Hibás válaszok",
+      "attemptSample": "{{abandoned}} / {{started}} ({{percent}}%)",
+      "answerSample": "{{wrong}} / {{answered}} ({{percent}}%)"
+    },
+    "deadlines": {
+      "title": "Határidőterhelés",
+      "subtitle": "A következő hét nap szűk ablakai és 48 órás csoportjai.",
+      "empty": "Nincs határidő a következő hét napban.",
+      "tight": "{{hours}} órás ablak",
+      "clustered": "{{count}} közeli határidő"
+    }
+  },
   "studentProgress": {
     "session": "{{number}}. ó.",
     "scopedTo": "Pálya: {{subject}}",

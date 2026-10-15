@@ -7,7 +7,7 @@ import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes 
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.overview"), to: "/dashboard", icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.overview"), to: "/dashboard", icon: Icons.home, mobileSlot: 1 } },
     {
       kind: "group",
       group: {
@@ -16,7 +16,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
           { label: t("nav.calendar"),  to: "/dashboard/calendar", icon: Icons.calendarAlt },
           { label: t("nav.academicCalendar"), to: "/dashboard/academic-calendar", icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.contentLibrary"), to: "/content-library", icon: createElement(Grid, { size: 16 }) },
-          { label: t("nav.myWeek"), to: "/dashboard/agenda", icon: Icons.calendar },
+          { label: t("nav.myWeek"), to: "/dashboard/agenda", icon: Icons.calendar, mobileSlot: 2, mobileLabel: t("nav.myWeekShort") },
           { label: t("nav.myPoints"), to: "/dashboard/grades",   icon: Icons.grades },
           { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText },
           { label: t("nav.flashcards"), to: "/dashboard/flashcards", icon: Icons.layers },
@@ -28,8 +28,8 @@ export function getStudentNav(t: TFunction): NavEntry[] {
       group: {
         key: "evidencija", label: t("nav.attendance"), icon: SectionIcons.evidencijaS,
         items: [
-          { label: t("nav.scanQr"), to: "/dashboard/scan", icon: Icons.scan },
-          { label: t("nav.myQr"),   to: "/dashboard/my-qr", icon: Icons.qrCode },
+          { label: t("nav.scanQr"), to: "/dashboard/scan", icon: Icons.scan, mobileSlot: 3, mobileFeatured: true },
+          { label: t("nav.myQr"),   to: "/dashboard/my-qr", icon: Icons.qrCode, mobileSlot: 4 },
         ],
       },
     },

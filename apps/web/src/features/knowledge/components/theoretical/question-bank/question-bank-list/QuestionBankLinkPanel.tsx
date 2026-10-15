@@ -61,6 +61,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
 
       <div className="mt-auto">
         <Button
+          variant="secondary"
           className="w-full justify-center"
           size="sm"
           icon={<Icon.Link2 size={14} />}

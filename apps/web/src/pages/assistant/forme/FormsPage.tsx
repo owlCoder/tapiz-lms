@@ -47,7 +47,7 @@ export default function FormsPage() {
   const closeResponses = () => setResponsesOpen(false);
 
   return (
-      <PlanGate feature="forms">
+      <PlanGate feature="forms" header={{ icon: <FormIcon size={19} />, title: t("page.title"), subtitle: t("page.subtitle", { count: forms.length }) }}>
         <div className="space-y-4">
           <PageHeader
             icon={<FormIcon size={19} />}

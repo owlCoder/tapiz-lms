@@ -7,7 +7,7 @@ export default function MailPage() {
   const { t } = useTranslation("mail");
 
   return (
-      <PlanGate feature="mail">
+      <PlanGate feature="mail" header={{ icon: <Mail size={21} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
         <div className="flex w-full flex-col gap-6 pb-6 pt-4">
           <PageHeader
             icon={<Mail size={21} />}

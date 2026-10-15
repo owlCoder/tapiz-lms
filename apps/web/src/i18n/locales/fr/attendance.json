@@ -6,7 +6,11 @@
     "empty": "Aucune présence enregistrée.",
     "selectSubject": "Sélectionnez une matière",
     "tabPanel": "Par séance",
-    "tabTable": "Toutes les présences"
+    "tabTable": "Toutes les présences",
+    "emptyTitle": "Aucune présence enregistrée",
+    "emptyBody": "Les présences apparaissent ici dès que les étudiants scannent le QR code en cours.",
+    "noFilterResultsTitle": "Aucune présence pour ces filtres",
+    "noFilterResultsBody": "Modifiez la date, la séance ou la recherche, ou effacez les filtres pour tout afficher."
   },
   "toasts": {
     "added": "Présence ajoutée",
@@ -113,7 +117,9 @@
     "kpiEnrolled": "Inscrits",
     "kpiRegular": "Étudiants réguliers",
     "kpiSessions": "Total des séances",
-    "kpiOfEnrolled": "% des inscrits"
+    "kpiOfEnrolled": "% des inscrits",
+    "noSessionsTitle": "Aucune séance tenue pour l'instant",
+    "noSessionsBody": "Les absences proviennent des séances avec appel par QR code. Dès la première séance, vous verrez ici qui l'a manquée."
   },
   "sessionCard": {
     "active": "Actif",
@@ -164,7 +170,9 @@
       "selectSubject": "Sélectionnez une matière",
       "exportPdf": "Exporter en PDF",
       "refresh": "Actualiser la liste",
-      "deleteConfirmLabel": "Supprimer"
+      "deleteConfirmLabel": "Supprimer",
+      "emptyTitle": "Aucune séance pour l'instant",
+      "emptyBody": "Les cours, TP et permanences de ce cours, avec horaires et présences, apparaissent ici dès leur création."
     },
     "toasts": {
       "deleted": "Séance supprimée avec succès",

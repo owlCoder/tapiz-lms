@@ -88,7 +88,7 @@ export default function RegisterPage() {
       <RegisterSidePanel step={step} stepsCount={STEPS.length} />
 
       {/* -- Right form panel ----------------------------------- */}
-      <div className="auth-page-content relative flex flex-col lg:border-l lg:border-border">
+      <div className="auth-page-content relative flex flex-col">
         {/* Progress bar */}
         <div className="h-1 shrink-0 rounded-full bg-ink-400 overflow-hidden">
           <div

@@ -48,17 +48,63 @@
     "checkedAtUnavailable": "A szerverellenőrzés ideje nem érhető el.",
     "apiUnavailableDescription": "Az LMS állapot API nem válaszolt. A többi összetevő ellenőrizetlenként jelenik meg.",
     "staleDescription": "Ez a pillanatkép túl régi. Új ellenőrzést végzünk.",
-    "overall": { "operational": "Minden rendszer működőképes.", "operationalDescription": "Az LMS és az ellenőrzött integrációk megfelelően válaszolnak.", "degraded": "Egyes szolgáltatások korlátozottan működnek.", "degradedDescription": "Az LMS elérhető, de egy támogató szolgáltatás figyelmet igényel.", "outage": "Az LMS nem érhető el.", "outageDescription": "Az alap LMS-szolgáltatás nem tudja megerősíteni a készenlétét.", "unknown": "Az állapot ellenőrzése folyamatban.", "unknownDescription": "Nincs elég friss információ a megbízható következtetéshez." },
-    "states": { "operational": "Működőképes", "degraded": "Korlátozott", "unavailable": "Nem érhető el", "unknown": "Ismeretlen" },
+    "overall": {
+      "operational": "Minden rendszer működőképes.",
+      "operationalDescription": "Az LMS és az ellenőrzött integrációk megfelelően válaszolnak.",
+      "degraded": "Egyes szolgáltatások korlátozottan működnek.",
+      "degradedDescription": "Az LMS elérhető, de egy támogató szolgáltatás figyelmet igényel.",
+      "outage": "Az LMS nem érhető el.",
+      "outageDescription": "Az alap LMS-szolgáltatás nem tudja megerősíteni a készenlétét.",
+      "unknown": "Az állapot ellenőrzése folyamatban.",
+      "unknownDescription": "Nincs elég friss információ a megbízható következtetéshez."
+    },
+    "states": {
+      "operational": "Működőképes",
+      "degraded": "Korlátozott",
+      "unavailable": "Nem érhető el",
+      "unknown": "Ismeretlen"
+    },
     "components": {
-      "api": { "name": "Alkalmazás", "description": "Webalkalmazás, bejelentkezés és alapvető oktatási folyamatok.", "impact": "Az alap LMS-kérések válaszolnak." },
-      "database": { "name": "Adatbázis", "description": "LMS-adatok, beállítások és működési adatok olvasása és tárolása.", "impact": "Az alapvető adathozzáférés működik." },
-      "cache": { "name": "Gyorsítótár", "description": "Kiegészítő gyorsítótár a gyorsabb LMS-válaszokhoz.", "impact": "Az LMS adatbázis-visszaesést használ, ha a gyorsítótár nem érhető el." },
-      "email": { "name": "E-mail", "description": "SMTP-kézbesítés bejelentkezési, visszaállítási és értesítési üzenetekhez.", "impact": "Az oktatási adatok elérhetők; az üzenetküldés késhet." },
-      "storage": { "name": "Tárhely", "description": "Tananyagok feltöltése, letöltése és mellékletei.", "impact": "A szöveges LMS-adatok elérhetők; a fájlműveletek érintettek lehetnek." },
-      "pdf": { "name": "PDF-export", "description": "PDF-dokumentumok és jelentések létrehozása.", "impact": "A szerkesztők és táblák elérhetők; a PDF-export érintett lehet." },
-      "excel": { "name": "Excel-export", "description": "Excel-munkafüzetek létrehozása LMS-adatokból.", "impact": "A táblázatos munka elérhető; az Excel-export érintett lehet." },
-      "calendar": { "name": "Naptár", "description": "Beépített helyi iCalendar-export a betöltött eseményekhez.", "impact": "A betöltött események külső naptárkapcsolat nélkül is exportálhatók." }
+      "api": {
+        "name": "Alkalmazás",
+        "description": "Webalkalmazás, bejelentkezés és alapvető oktatási folyamatok.",
+        "impact": "Az alap LMS-kérések válaszolnak."
+      },
+      "database": {
+        "name": "Adatbázis",
+        "description": "LMS-adatok, beállítások és működési adatok olvasása és tárolása.",
+        "impact": "Az alapvető adathozzáférés működik."
+      },
+      "cache": {
+        "name": "Gyorsítótár",
+        "description": "Kiegészítő gyorsítótár a gyorsabb LMS-válaszokhoz.",
+        "impact": "Az LMS adatbázis-visszaesést használ, ha a gyorsítótár nem érhető el."
+      },
+      "email": {
+        "name": "E-mail",
+        "description": "SMTP-kézbesítés bejelentkezési, visszaállítási és értesítési üzenetekhez.",
+        "impact": "Az oktatási adatok elérhetők; az üzenetküldés késhet."
+      },
+      "storage": {
+        "name": "Tárhely",
+        "description": "Tananyagok feltöltése, letöltése és mellékletei.",
+        "impact": "A szöveges LMS-adatok elérhetők; a fájlműveletek érintettek lehetnek."
+      },
+      "pdf": {
+        "name": "PDF-export",
+        "description": "PDF-dokumentumok és jelentések létrehozása.",
+        "impact": "A szerkesztők és táblák elérhetők; a PDF-export érintett lehet."
+      },
+      "excel": {
+        "name": "Excel-export",
+        "description": "Excel-munkafüzetek létrehozása LMS-adatokból.",
+        "impact": "A táblázatos munka elérhető; az Excel-export érintett lehet."
+      },
+      "calendar": {
+        "name": "Naptár",
+        "description": "Beépített helyi iCalendar-export a betöltött eseményekhez.",
+        "impact": "A betöltött események külső naptárkapcsolat nélkül is exportálhatók."
+      }
     },
     "path": "/status",
     "operational": "Működőképes",
@@ -110,7 +156,9 @@
       "searchPlaceholder": "Hallgatók keresése...",
       "emptySearch": "Nincs találat a keresési feltételre",
       "emptyGroup": "Nincs hallgató ebben a csoportban",
-      "selectBoth": "Válasszon tárgyat és két alkalmat az összehasonlításhoz"
+      "selectBoth": "Válasszon tárgyat és két alkalmat az összehasonlításhoz",
+      "emptyTitle": "Válasszon ki két alkalmat",
+      "emptyBody": "Válassza ki fent az A és a B alkalmat. A hallgatók ezután a két alkalmon mutatott jelenlétük szerint csoportosulnak."
     }
   },
   "todos": {
@@ -139,7 +187,9 @@
     "deleteTitle": "Feladat törlése",
     "deleteDesc": "Biztosan törölni szeretné a(z) \"{{content}}\" feladatot?",
     "save": "Mentés",
-    "cancel": "Mégse"
+    "cancel": "Mégse",
+    "emptyTitle": "Nincs nyitott teendő",
+    "emptyBody": "Írjon be egy teendőt a fenti mezőbe, és nyomja meg az Entert. Itt marad, amíg késznek nem jelöli."
   },
   "shared": {
     "closeTitle": "Bezárás",

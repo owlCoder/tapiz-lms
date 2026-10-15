@@ -48,17 +48,63 @@
     "checkedAtUnavailable": "L'heure de la vérification serveur n'est pas disponible.",
     "apiUnavailableDescription": "L'API de statut LMS n'a pas répondu. Les autres composants sont non vérifiés.",
     "staleDescription": "Cet instantané est trop ancien. Une nouvelle vérification est en cours.",
-    "overall": { "operational": "Tous les systèmes sont opérationnels.", "operationalDescription": "Le LMS et ses intégrations mesurées répondent normalement.", "degraded": "Certains services sont dégradés.", "degradedDescription": "Le LMS reste disponible, mais un service auxiliaire demande de l'attention.", "outage": "Le LMS est indisponible.", "outageDescription": "Le service LMS principal ne peut pas confirmer sa disponibilité.", "unknown": "Statut en cours de vérification.", "unknownDescription": "Les informations récentes sont insuffisantes pour conclure." },
-    "states": { "operational": "Opérationnel", "degraded": "Dégradé", "unavailable": "Indisponible", "unknown": "Inconnu" },
+    "overall": {
+      "operational": "Tous les systèmes sont opérationnels.",
+      "operationalDescription": "Le LMS et ses intégrations mesurées répondent normalement.",
+      "degraded": "Certains services sont dégradés.",
+      "degradedDescription": "Le LMS reste disponible, mais un service auxiliaire demande de l'attention.",
+      "outage": "Le LMS est indisponible.",
+      "outageDescription": "Le service LMS principal ne peut pas confirmer sa disponibilité.",
+      "unknown": "Statut en cours de vérification.",
+      "unknownDescription": "Les informations récentes sont insuffisantes pour conclure."
+    },
+    "states": {
+      "operational": "Opérationnel",
+      "degraded": "Dégradé",
+      "unavailable": "Indisponible",
+      "unknown": "Inconnu"
+    },
     "components": {
-      "api": { "name": "Application", "description": "Application web, connexion et fonctions pédagogiques essentielles.", "impact": "Les requêtes LMS principales répondent." },
-      "database": { "name": "Base de données", "description": "Lecture et stockage des données et réglages LMS.", "impact": "L'accès aux données principales répond." },
-      "cache": { "name": "Cache", "description": "Cache auxiliaire pour accélérer les réponses LMS.", "impact": "Le LMS utilise la base de données de secours si le cache est indisponible." },
-      "email": { "name": "E-mail", "description": "Envoi SMTP des connexions, réinitialisations et notifications.", "impact": "Les données pédagogiques restent disponibles ; certains envois peuvent être retardés." },
-      "storage": { "name": "Stockage", "description": "Envoi, téléchargement et pièces jointes des supports.", "impact": "Les données texte restent disponibles ; les fichiers peuvent être affectés." },
-      "pdf": { "name": "Export PDF", "description": "Génération de documents et rapports PDF.", "impact": "Les éditeurs restent disponibles ; l'export PDF peut être affecté." },
-      "excel": { "name": "Export Excel", "description": "Génération de classeurs Excel depuis les données LMS.", "impact": "Le travail dans les tableaux reste disponible ; l'export peut être affecté." },
-      "calendar": { "name": "Calendrier", "description": "Export iCalendar local intégré pour les événements chargés.", "impact": "Les événements chargés peuvent être exportés localement." }
+      "api": {
+        "name": "Application",
+        "description": "Application web, connexion et fonctions pédagogiques essentielles.",
+        "impact": "Les requêtes LMS principales répondent."
+      },
+      "database": {
+        "name": "Base de données",
+        "description": "Lecture et stockage des données et réglages LMS.",
+        "impact": "L'accès aux données principales répond."
+      },
+      "cache": {
+        "name": "Cache",
+        "description": "Cache auxiliaire pour accélérer les réponses LMS.",
+        "impact": "Le LMS utilise la base de données de secours si le cache est indisponible."
+      },
+      "email": {
+        "name": "E-mail",
+        "description": "Envoi SMTP des connexions, réinitialisations et notifications.",
+        "impact": "Les données pédagogiques restent disponibles ; certains envois peuvent être retardés."
+      },
+      "storage": {
+        "name": "Stockage",
+        "description": "Envoi, téléchargement et pièces jointes des supports.",
+        "impact": "Les données texte restent disponibles ; les fichiers peuvent être affectés."
+      },
+      "pdf": {
+        "name": "Export PDF",
+        "description": "Génération de documents et rapports PDF.",
+        "impact": "Les éditeurs restent disponibles ; l'export PDF peut être affecté."
+      },
+      "excel": {
+        "name": "Export Excel",
+        "description": "Génération de classeurs Excel depuis les données LMS.",
+        "impact": "Le travail dans les tableaux reste disponible ; l'export peut être affecté."
+      },
+      "calendar": {
+        "name": "Calendrier",
+        "description": "Export iCalendar local intégré pour les événements chargés.",
+        "impact": "Les événements chargés peuvent être exportés localement."
+      }
     },
     "path": "/status",
     "operational": "Opérationnel",
@@ -110,7 +156,9 @@
       "searchPlaceholder": "Rechercher des étudiants...",
       "emptySearch": "Aucun résultat pour cette recherche",
       "emptyGroup": "Aucun étudiant dans ce groupe",
-      "selectBoth": "Sélectionnez une matière et deux séances pour voir la comparaison"
+      "selectBoth": "Sélectionnez une matière et deux séances pour voir la comparaison",
+      "emptyTitle": "Choisissez deux séances",
+      "emptyBody": "Sélectionnez la séance A et la séance B ci-dessus. Les étudiants sont ensuite regroupés selon leur présence à ces deux séances."
     }
   },
   "todos": {
@@ -139,7 +187,9 @@
     "deleteTitle": "Supprimer la tâche",
     "deleteDesc": "Êtes-vous sûr de vouloir supprimer la tâche \"{{content}}\" ?",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "emptyTitle": "Aucune tâche en cours",
+    "emptyBody": "Saisissez une tâche dans le champ ci-dessus et appuyez sur Entrée. Elle reste ici jusqu'à ce que vous la terminiez."
   },
   "shared": {
     "closeTitle": "Fermer",

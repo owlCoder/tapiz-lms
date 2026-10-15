@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { BookOpen, CalendarMonth } from "@tapizlabs/ui";
+import { BookOpen, Icons } from "@tapizlabs/ui";
+import { DashboardHeroActions } from "../../../features/dashboard";
 import { latinToCyrillic, nameInitials } from "../../../utils/latinToCyrillic";
 
 interface StudentDashboardHeroProps {
@@ -15,6 +16,12 @@ interface StudentDashboardHeroProps {
   universityShortName?: string | null;
 }
 
+/**
+ * Student dashboard hero, same composition as the staff DashboardHero: soft layered surface, a
+ * dash caption with the live date, a large greeting and the institution. On tablets and desktop
+ * the right side holds the two attendance shortcuts; on phones the bottom bar already carries
+ * them (with QR scan as the raised action), so they are not repeated here.
+ */
 export function StudentDashboardHero({
   dayName,
   dateStr,
@@ -27,7 +34,7 @@ export function StudentDashboardHero({
   universityName,
   universityShortName,
 }: StudentDashboardHeroProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation(["dashboard", "common"]);
   const isCyrl = i18n.language === "sr-Cyrl";
   const label = (text: string | null | undefined) =>
     text ? (isCyrl ? latinToCyrillic(text) : text) : null;
@@ -35,59 +42,57 @@ export function StudentDashboardHero({
     const s = short ?? (full ? nameInitials(full) : null);
     return label(s);
   };
+  const hasInstitution = Boolean(facultyName || facultyShortName || universityName || universityShortName);
 
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-sm">
-      <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-primary-300/12 blur-3xl" />
-      <div aria-hidden="true" className="absolute -bottom-28 left-1/3 -z-10 h-56 w-56 rounded-full bg-signal-400/10 blur-3xl" />
-      <div aria-hidden="true" className="absolute right-8 top-8 -z-10 hidden h-24 w-24 rounded-full border border-primary-300/15 lg:block" />
+    <section className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-linear-to-b from-ink-300 to-ink-200 shadow-sm">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 size-80 rounded-full bg-primary-300/10 blur-3xl" />
 
-      <div className="p-5 sm:p-7 lg:p-8">
+      <div className="grid gap-7 p-5 sm:p-7 lg:p-9 xl:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] xl:items-center">
         <div className="min-w-0">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-ink-100/75 px-3 py-1.5 text-2xs font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
-            <CalendarMonth size={13} className="text-primary-300" />
+          <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-txt-3">
+            <span aria-hidden="true" className="h-px w-4 bg-current" />
             <span>{dayName} · {dateStr} · {timeStr}</span>
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-good tz-pulse" />
           </div>
 
-          <h1 className="max-w-2xl font-display text-[clamp(2.125rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-tight text-txt-1">
-            {greeting},{" "}
-            <span className="relative isolate inline-block text-primary-300">
-              {firstName}
-              <span className="absolute -bottom-0.5 left-0 right-0 -z-10 h-2 rounded-full bg-signal-400/45" />
-            </span>
-            <span className="text-signal-400">.</span>
+          <h1 className="mt-5 max-w-2xl font-display text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-tight text-txt-1">
+            <span className="font-medium text-txt-3">{greeting},</span> {firstName}.
           </h1>
 
-          {(facultyName || facultyShortName || universityName || universityShortName) ? (
-            <div className="mt-7 flex max-w-xl items-center gap-3 border-t border-border/70 pt-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-ink-100/80">
+          {hasInstitution ? (
+            <div className="mt-6 flex max-w-xl items-center gap-3 border-t border-border/60 pt-5">
+              <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-ink-200">
                 {facultyLogoUrl ? (
-                  <img
-                    src={facultyLogoUrl}
-                    alt={facultyName ?? "Faculty logo"}
-                    className="faculty-logo h-8 w-auto max-w-9 object-contain"
-                  />
+                  <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
                 ) : (
-                  <BookOpen size={18} className="text-primary-300" />
+                  <BookOpen size={17} className="text-primary-300" />
                 )}
-              </div>
-              <div className="min-w-0">
+              </span>
+              <span className="min-w-0">
                 {(universityName || universityShortName) ? (
-                  <p className="truncate text-xs text-txt-4">
+                  <span className="block truncate text-xs text-txt-3">
                     {label(universityName) ?? shortLabel(universityShortName, universityName)}
-                  </p>
+                  </span>
                 ) : null}
                 {(facultyName || facultyShortName) ? (
-                  <p className="truncate text-sm font-semibold text-txt-2">
+                  <span className="block truncate text-sm font-semibold text-txt-1">
                     {label(facultyName) ?? shortLabel(facultyShortName, facultyName)}
-                  </p>
+                  </span>
                 ) : null}
-              </div>
+              </span>
             </div>
           ) : null}
         </div>
 
+        <div className="hidden sm:block">
+          <DashboardHeroActions
+            actions={[
+              { label: t("common:nav.scanQr"), meta: t("student.heroScanMeta"), icon: Icons.scan, to: "/dashboard/scan" },
+              { label: t("common:nav.myQr"), meta: t("student.heroMyQrMeta"), icon: Icons.qrCode, to: "/dashboard/my-qr" },
+            ]}
+          />
+        </div>
       </div>
     </section>
   );

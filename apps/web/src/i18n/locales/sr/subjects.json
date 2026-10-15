@@ -278,7 +278,9 @@
     "expiryBeforePublish": "Datum isteka mora biti posle datuma objave.",
     "allowedFormats": "Podržani formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Obrisati ovaj fajl?",
-    "deleteFileDesc": "Fajl se briše odmah, i ako zatvorite formu bez čuvanja."
+    "deleteFileDesc": "Fajl se briše odmah, i ako zatvorite formu bez čuvanja.",
+    "emptyTitle": "Još nema materijala",
+    "emptyBody": "Dodajte fajlove i linkove za ovaj predmet. Studenti ih vide čim ih objavite."
   },
   "posts": {
     "actions": "Akcije",
@@ -386,7 +388,9 @@
       "deleteError": "Brisanje šablona nije uspelo. Pokušajte ponovo.",
       "deleteConfirmTitle": "Obrisati šablon?",
       "deleteConfirmDescription": "\"{{name}}\" će biti uklonjen. Objave koje ste već napravili od njega ostaju nepromenjene."
-    }
+    },
+    "emptyAssistantTitle": "Još nema objava",
+    "emptyAssistantBody": "Objave stižu studentima ovog predmeta na vebu i u Android aplikaciji."
   },
   "selfEnrollment": {
     "title": "Upis na predmete",
@@ -493,7 +497,9 @@
     "loading": "Učitavanje termina konsultacija...",
     "empty": {
       "upcoming": "Nema predstojećih termina konsultacija. Kreirajte prvi termin.",
-      "past": "Nema prošlih termina konsultacija."
+      "past": "Nema prošlih termina konsultacija.",
+      "upcomingTitle": "Nema zakazanih konsultacija",
+      "upcomingBody": "Napravite termin i odredite kapacitet. Studenti rezervišu slobodno mesto u okviru predmeta."
     },
     "emptyStudent": "Nema dostupnih termina konsultacija za ovaj predmet.",
     "tab": {
@@ -640,7 +646,10 @@
   },
   "exams": {
     "newTerm": "Novi rok",
-    "tabs": { "terms": "Ispitni rokovi", "assembly": "Sastavljanje ispita" },
+    "tabs": {
+      "terms": "Ispitni rokovi",
+      "assembly": "Sastavljanje ispita"
+    },
     "paper": {
       "title": "Sastavljanje ispitnog zadatka",
       "subtitle": "Napravite fiksne varijante i proverite pokrivenost pre zaključavanja.",
@@ -656,7 +665,7 @@
         "multiple": "Više odgovora",
         "truefalse": "Tačno / netačno"
       },
-      "points": "bodova",
+      "points": "Bodovi",
       "noSearchResults": "Nema pitanja koja odgovaraju pretrazi.",
       "previous": "Prethodna",
       "next": "Sledeća",
@@ -708,7 +717,6 @@
       "outcome": "Ishod",
       "topic": "Tema",
       "questionCount": "Pitanja",
-      "points": "Bodovi",
       "unspecified": "Nije navedeno",
       "easy": "Lako",
       "medium": "Srednje",
@@ -795,7 +803,9 @@
       "yourSlot": "Vaš termin",
       "conflictTitle": "Poklapanje termina ispita",
       "registerAnyway": "Ipak se prijavi"
-    }
+    },
+    "emptyTitle": "Još nema ispitnih rokova",
+    "emptyBody": "Dodajte rok sa datumom i salom, pa pratite prijave studenata na jednom mestu."
   },
   "teams": {
     "newTeam": "Dodaj tim",
@@ -873,7 +883,9 @@
       "prepareRowsHint": "Neki članovi još nemaju red u tabeli \"{{sheet}}\".",
       "prepareRowsError": "Greška pri pripremi redova u tabeli poena.",
       "saveError": "Greška pri čuvanju broja poena."
-    }
+    },
+    "emptyTitle": "Još nema timova",
+    "emptyBody": "Napravite tim ručno ili nasumično rasporedite sve studente u timove odjednom."
   },
   "syllabus": {
     "newWeek": "Dodaj nedelju",
@@ -904,6 +916,8 @@
     },
     "student": {
       "empty": "Plan rada još nije objavljen."
-    }
+    },
+    "emptyTitle": "Plan rada još nije unet",
+    "emptyBody": "Dodajte nedelje sa temama i povežite ih sa materijalima, da studenti znaju šta ih čeka."
   }
 }

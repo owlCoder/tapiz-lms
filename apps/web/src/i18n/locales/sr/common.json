@@ -89,7 +89,8 @@
     "financeAndLicense": "Finansije i licenca",
     "scheduleAndSpace": "Termini i prostor",
     "tools": "Alati",
-    "systemAdministration": "Administracija"
+    "systemAdministration": "Administracija",
+    "myWeekShort": "Nedelja"
   },
   "roles": {
     "student": "Student",
@@ -621,7 +622,10 @@
       "semesters": "Semestri",
       "exams": "Ispitni rokovi"
     },
-    "views": { "overview": "Pregled godine", "exams": "Ispitni rokovi" },
+    "views": {
+      "overview": "Pregled godine",
+      "exams": "Ispitni rokovi"
+    },
     "defineSemester": "Definiši semestar",
     "weekdays": {
       "monday": "Ponedeljak",

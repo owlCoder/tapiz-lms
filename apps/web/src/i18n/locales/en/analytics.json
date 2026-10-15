@@ -1,5 +1,14 @@
 {
-  "courseHealthUi": { "title": "Course insights", "subtitle": "One view of engagement, problem areas and deadlines that need your attention.", "liveLabel": "Current teaching signals", "activeSubject": "Active subject", "warningsHint": "Items exceeding the configured thresholds", "enrolledHint": "Current size of the observed cohort", "dueHint": "Activities ready for a reliable assessment", "upcomingHint": "Work due within the next seven days" },
+  "courseHealthUi": {
+    "title": "Course insights",
+    "subtitle": "One view of engagement, problem areas and deadlines that need your attention.",
+    "liveLabel": "Current teaching signals",
+    "activeSubject": "Active subject",
+    "warningsHint": "Items exceeding the configured thresholds",
+    "enrolledHint": "Current size of the observed cohort",
+    "dueHint": "Activities ready for a reliable assessment",
+    "upcomingHint": "Work due within the next seven days"
+  },
   "page": {
     "title": "Attendance analytics",
     "subtitle": "Detailed attendance analysis and student statistics by subject",
@@ -164,7 +173,9 @@
     "avgEqual": "Both subjects have equal average attendance.",
     "riskFewerA": "{{name}} has fewer at-risk students ({{a}} / {{b}}).",
     "riskFewerB": "{{name}} has fewer at-risk students ({{b}} / {{a}}).",
-    "riskEqual": "Both subjects have the same number of at-risk students."
+    "riskEqual": "Both subjects have the same number of at-risk students.",
+    "emptyTitle": "Choose two courses",
+    "emptyBody": "Pick Course A and Course B in the header to compare attendance, trend and students at risk."
   },
   "reportsPage": {
     "title": "Periodic Reports",
@@ -265,7 +276,52 @@
     "allPresentNorm": "All students are within the norm (≤{{threshold}} abs.)",
     "allPresentNormDescription": "There are currently no students with an increased number of absences."
   },
-  "courseHealth": { "title": "Course health", "subtitle": "Signals from completed work, expired attempts and upcoming deadlines.", "chooseSubject": "Choose a subject to review its teaching signals.", "loadError": "Course health could not be loaded.", "method": "Warnings require {{minimum}} learners or {{answers}} answers. Completion below {{completion}}%, abandonment above {{abandonment}}% and wrong answers above {{wrong}}% are highlighted.", "materialCoverage": "Material opens are not recorded. Engagement for {{count}} published materials is unavailable rather than estimated.", "summary": { "warnings": "Signals to review", "enrolled": "Enrolled students", "dueActivities": "Completed deadlines", "upcoming": "Upcoming deadlines" }, "status": { "healthy": "Within range", "warning": "Review", "insufficient_data": "Not enough data", "not_due": "Not due" }, "common": { "noSample": "No completed sample yet" }, "activities": { "title": "Activity completion", "subtitle": "Submission rates are evaluated only after the deadline.", "empty": "No practical activities for this subject.", "notDue": "The deadline has not passed.", "completion": "{{submitted}} of {{eligible}} submitted ({{percent}}%)" }, "quizzes": { "title": "Quiz engagement", "subtitle": "Only expired unfinished attempts and submitted answers are counted.", "empty": "No quizzes for this subject.", "abandonment": "Expired attempts", "wrongAnswers": "Wrong answers", "attemptSample": "{{abandoned}} of {{started}} attempts ({{percent}}%)", "answerSample": "{{wrong}} of {{answered}} answers ({{percent}}%)" }, "deadlines": { "title": "Deadline pressure", "subtitle": "Upcoming work within seven days, including tight windows and 48-hour clusters.", "empty": "No deadlines in the next seven days.", "tight": "{{hours}}h window", "clustered": "{{count}} nearby deadlines" } },
+  "courseHealth": {
+    "title": "Course health",
+    "subtitle": "Signals from completed work, expired attempts and upcoming deadlines.",
+    "chooseSubject": "Choose a subject to review its teaching signals.",
+    "loadError": "Course health could not be loaded.",
+    "method": "Warnings require {{minimum}} learners or {{answers}} answers. Completion below {{completion}}%, abandonment above {{abandonment}}% and wrong answers above {{wrong}}% are highlighted.",
+    "materialCoverage": "Material opens are not recorded. Engagement for {{count}} published materials is unavailable rather than estimated.",
+    "summary": {
+      "warnings": "Signals to review",
+      "enrolled": "Enrolled students",
+      "dueActivities": "Completed deadlines",
+      "upcoming": "Upcoming deadlines"
+    },
+    "status": {
+      "healthy": "Within range",
+      "warning": "Review",
+      "insufficient_data": "Not enough data",
+      "not_due": "Not due"
+    },
+    "common": {
+      "noSample": "No completed sample yet"
+    },
+    "activities": {
+      "title": "Activity completion",
+      "subtitle": "Submission rates are evaluated only after the deadline.",
+      "empty": "No practical activities for this subject.",
+      "notDue": "The deadline has not passed.",
+      "completion": "{{submitted}} of {{eligible}} submitted ({{percent}}%)"
+    },
+    "quizzes": {
+      "title": "Quiz engagement",
+      "subtitle": "Only expired unfinished attempts and submitted answers are counted.",
+      "empty": "No quizzes for this subject.",
+      "abandonment": "Expired attempts",
+      "wrongAnswers": "Wrong answers",
+      "attemptSample": "{{abandoned}} of {{started}} attempts ({{percent}}%)",
+      "answerSample": "{{wrong}} of {{answered}} answers ({{percent}}%)"
+    },
+    "deadlines": {
+      "title": "Deadline pressure",
+      "subtitle": "Upcoming work within seven days, including tight windows and 48-hour clusters.",
+      "empty": "No deadlines in the next seven days.",
+      "tight": "{{hours}}h window",
+      "clustered": "{{count}} nearby deadlines"
+    }
+  },
   "studentProgress": {
     "session": "T{{number}}",
     "scopedTo": "Trajectory for: {{subject}}",

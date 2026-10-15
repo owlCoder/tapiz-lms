@@ -81,7 +81,9 @@
       "threshold": "{{count}} abs. (threshold)",
       "noAttendance": "No recorded attendance for this session type.",
       "noSessions": "No sessions for this subject."
-    }
+    },
+    "heroScanMeta": "Check in to class",
+    "heroMyQrMeta": "Show your code to staff"
   },
   "atRiskCard": {
     "title": "At-risk students",
@@ -109,9 +111,7 @@
       "monthlyAvg": "{{pct}}% monthly average"
     },
     "sections": {
-      "licenseStatus": "License status",
-      "institutionContext": "Department & chair",
-      "shortcuts": "Quick shortcuts",
+      "accountContext": "License and institution",
       "kpi": "Key indicators",
       "attendanceSubjects": "Attendance & subjects",
       "monthly": "Monthly overview & at-risk students",
@@ -439,9 +439,62 @@
     "upgradePrompt": {
       "title": "Upgrade your plan",
       "subtitle": "This feature is not available in your current plan.",
-      "cta": "View plans"
+      "cta": "View plans",
+      "eyebrow": "Not included in your plan",
+      "featureTitle": "{{feature}} is part of the {{plan}} plan",
+      "railTitle": "Also included with {{plan}}"
     },
-    "allStandardFeatures": "This plan includes all standard platform features."
+    "allStandardFeatures": "This plan includes all standard platform features.",
+    "features": {
+      "analytics": {
+        "name": "Analytics",
+        "desc": "Attendance trends, course comparisons and early signals for students who need help, in one place."
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "desc": "Build presentations next to the course and run them full screen, without exporting to another app."
+      },
+      "documents": {
+        "name": "Tapiz Docs",
+        "desc": "An editor for syllabi, materials and guides, with folders per course and publishing to students."
+      },
+      "forms": {
+        "name": "Tapiz Forms",
+        "desc": "Surveys, sign-ups and feedback forms, with responses arriving live and CSV export."
+      },
+      "mail": {
+        "name": "University Mail",
+        "desc": "Institutional email right inside Tapiz, with the same account and access rights."
+      },
+      "materials": {
+        "name": "Materials",
+        "desc": "Files and links organized per course, visible to students once you publish them."
+      },
+      "posts": {
+        "name": "Announcements",
+        "desc": "Updates for students per course, on the web and in the Android app."
+      },
+      "quizzes": {
+        "name": "Quizzes and grading",
+        "desc": "Knowledge checks with a question bank, automatic scoring and result review."
+      },
+      "notifications": {
+        "name": "Notifications",
+        "desc": "Message students per course or group, without side emails or chat groups."
+      },
+      "practical_activities": {
+        "name": "Practical activities",
+        "desc": "Exercises and assignments next to the course, scored per student."
+      },
+      "absence_reports": {
+        "name": "Absence reports",
+        "desc": "Absences per student and course, ready to export."
+      },
+      "csv_export": {
+        "name": "CSV export",
+        "desc": "Export rosters, attendance and scores to a spreadsheet for further work."
+      }
+    }
   },
   "fm": {
     "label": "Faculty manager · tapiz LMS",

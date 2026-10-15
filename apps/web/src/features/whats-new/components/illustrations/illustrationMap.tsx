@@ -16,6 +16,9 @@ import { ScoresheetReleaseIllustration } from "./ScoresheetReleaseIllustration";
 import { DeckColorPickerIllustration } from "./DeckColorPickerIllustration";
 import { DeckFormatTabIllustration } from "./DeckFormatTabIllustration";
 import { DeckCornerRadiusIllustration } from "./DeckCornerRadiusIllustration";
+import { FreshLookIllustration } from "./FreshLookIllustration";
+import { MobileQrIllustration } from "./MobileQrIllustration";
+import { SettingsRedesignIllustration } from "./SettingsRedesignIllustration";
 
 export const illustrationMap: Record<string, ComponentType> = {
   intro: IntroIllustration,
@@ -35,4 +38,7 @@ export const illustrationMap: Record<string, ComponentType> = {
   deckColorPicker: DeckColorPickerIllustration,
   deckFormatTab: DeckFormatTabIllustration,
   deckCornerRadius: DeckCornerRadiusIllustration,
+  freshLook: FreshLookIllustration,
+  mobileQr: MobileQrIllustration,
+  settingsRedesign: SettingsRedesignIllustration,
 };

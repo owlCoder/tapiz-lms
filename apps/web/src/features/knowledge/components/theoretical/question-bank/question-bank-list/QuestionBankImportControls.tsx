@@ -33,7 +33,7 @@ export function QuestionBankImportControls({
           placeholder={t("banks.namePlaceholder")}
         />
         <Button
-          variant="primary"
+          variant="secondary"
           size="sm"
           icon={<FileUpload size={14} />}
           className="flex-1 justify-center whitespace-nowrap"

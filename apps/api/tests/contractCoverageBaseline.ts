@@ -52,7 +52,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "authGetAssistantProfile",
   "authGetStudentProfile",
   "authRefresh",
-  "authRegister",
   "authRequestPasswordReset",
   "authResetStudentPassword",
   "authToggle2fa",

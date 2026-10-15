@@ -81,7 +81,9 @@
       "threshold": "{{count}} abs. (seuil)",
       "noAttendance": "Aucune présence enregistrée pour ce type de séance.",
       "noSessions": "Aucune séance pour cette matière."
-    }
+    },
+    "heroScanMeta": "Pointez votre présence en cours",
+    "heroMyQrMeta": "Montrez votre code à l'enseignant"
   },
   "atRiskCard": {
     "title": "Étudiants à risque",
@@ -109,9 +111,7 @@
       "monthlyAvg": "{{pct}}% de moyenne mensuelle"
     },
     "sections": {
-      "licenseStatus": "Statut de la licence",
-      "institutionContext": "Département et chaire",
-      "shortcuts": "Raccourcis rapides",
+      "accountContext": "Licence et établissement",
       "kpi": "Indicateurs clés",
       "attendanceSubjects": "Présence et matières",
       "monthly": "Aperçu mensuel et étudiants à risque",
@@ -438,9 +438,62 @@
     "upgradePrompt": {
       "title": "Améliorez votre forfait",
       "subtitle": "Cette fonctionnalité n'est pas disponible dans votre forfait.",
-      "cta": "Voir les forfaits"
+      "cta": "Voir les forfaits",
+      "eyebrow": "Non inclus dans votre forfait",
+      "featureTitle": "{{feature}} fait partie du forfait {{plan}}",
+      "railTitle": "Également inclus avec {{plan}}"
     },
-    "allStandardFeatures": "Ce plan inclut toutes les fonctionnalités standard de la plateforme."
+    "allStandardFeatures": "Ce plan inclut toutes les fonctionnalités standard de la plateforme.",
+    "features": {
+      "analytics": {
+        "name": "Analytique",
+        "desc": "Tendances de présence, comparaison des cours et signaux précoces pour les étudiants qui ont besoin d'aide, au même endroit."
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "desc": "Créez des présentations à côté du cours et lancez-les en plein écran, sans export vers une autre application."
+      },
+      "documents": {
+        "name": "Tapiz Docs",
+        "desc": "Un éditeur pour les syllabus, supports et guides, avec des dossiers par cours et la publication aux étudiants."
+      },
+      "forms": {
+        "name": "Tapiz Forms",
+        "desc": "Sondages, inscriptions et formulaires de retour, avec des réponses en direct et un export CSV."
+      },
+      "mail": {
+        "name": "Messagerie universitaire",
+        "desc": "La messagerie institutionnelle directement dans Tapiz, avec le même compte et les mêmes droits d'accès."
+      },
+      "materials": {
+        "name": "Supports",
+        "desc": "Fichiers et liens organisés par cours, visibles par les étudiants dès leur publication."
+      },
+      "posts": {
+        "name": "Annonces",
+        "desc": "Informations pour les étudiants par cours, sur le web et dans l'application Android."
+      },
+      "quizzes": {
+        "name": "Quiz et évaluation",
+        "desc": "Contrôles de connaissances avec banque de questions, notation automatique et revue des résultats."
+      },
+      "notifications": {
+        "name": "Notifications",
+        "desc": "Envoyez des messages aux étudiants par cours ou par groupe, sans e-mails ni groupes à côté."
+      },
+      "practical_activities": {
+        "name": "Activités pratiques",
+        "desc": "Exercices et devoirs liés au cours, notés par étudiant."
+      },
+      "absence_reports": {
+        "name": "Rapports d'absences",
+        "desc": "Les absences par étudiant et par cours, prêtes à l'export."
+      },
+      "csv_export": {
+        "name": "Export CSV",
+        "desc": "Exportez listes, présences et notes vers un tableur pour la suite du travail."
+      }
+    }
   },
   "fm": {
     "label": "Gestionnaire de faculté · tapiz LMS",

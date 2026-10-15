@@ -48,7 +48,7 @@ export default function ResetPasswordPage() {
     <div className="auth-page lp-page">
       <LoginLeftPanel />
 
-      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12">
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
 
           {success ? (

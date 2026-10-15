@@ -63,7 +63,29 @@
         ],
         "ctaLabel": "Pogledajte rešenje za ustanove"
       }
-    ]
+    ],
+    "proofTitle": "Jedan nalog za ceo Tapiz",
+    "proofLink": "Pogledajte ekosistem",
+    "wordmark": "Nastava",
+    "lede": "Prisustvo QR kodom, bodovi sa kolokvijuma i materijali za svaki čas. Za nastavnike i studente, na vebu i na Androidu.",
+    "metaTitle": "Veb i Android aplikacija",
+    "metaSub": "Isti nalog na svakom uređaju",
+    "metaLanguages": "4 jezika",
+    "tour": "Pogledajte obilazak platforme",
+    "logosLabel": "Proizvodi Tapiz ekosistema",
+    "visual": {
+      "chipAttendance": "Prisustvo zabeleženo",
+      "chipMaterial": "Materijal objavljen",
+      "statKicker": "Prisustvo",
+      "statCaption": "na predavanjima ove nedelje",
+      "scoreTitle": "Kolokvijum I",
+      "scoreBadge": "Objavljeno",
+      "phoneTitle": "Danas",
+      "phoneLecture": "Predavanje",
+      "phoneLab": "Vežbe",
+      "phonePresent": "prisutno",
+      "phoneScan": "Skeniraj QR kod"
+    }
   },
   "trust": {
     "kicker": "poverenje nastavnih timova",
@@ -315,7 +337,7 @@
       },
       {
         "question": "Da li je ekosistem bezbedan?",
-          "answer": "Da. Prijava je zaštićena dodatnom potvrdom identiteta, šifrovanim sesijama i evidencijom aktivnosti u svakom proizvodu."
+        "answer": "Da. Prijava je zaštićena dodatnom potvrdom identiteta, šifrovanim sesijama i evidencijom aktivnosti u svakom proizvodu."
       }
     ]
   },
@@ -398,7 +420,7 @@
       },
       {
         "title": "6. Sigurnost i kontrola pristupa",
-      "text": "Tapiz primenjuje tehničke i organizacione mere zaštite, uključujući šifrovanje podataka u prenosu, kontrolu pristupa prema ulozi, dodatnu potvrdu identiteta, evidenciju bezbednosnih događaja, ograničavanje administratorskih ovlašćenja, sigurnosne kopije i nadzor ključnih delova sistema. Ove mere se dosledno primenjuju u celom Tapiz sistemu.\n\nNijedan sistem nije potpuno otporan na rizik. Zato redovno unapređujemo zaštitu, pratimo znake mogućih problema, ograničavamo pristup podacima i podstičemo upotrebu jakih lozinki, dodatne potvrde identiteta i jasnih pravila za dodelu i ukidanje pristupa."
+        "text": "Tapiz primenjuje tehničke i organizacione mere zaštite, uključujući šifrovanje podataka u prenosu, kontrolu pristupa prema ulozi, dodatnu potvrdu identiteta, evidenciju bezbednosnih događaja, ograničavanje administratorskih ovlašćenja, sigurnosne kopije i nadzor ključnih delova sistema. Ove mere se dosledno primenjuju u celom Tapiz sistemu.\n\nNijedan sistem nije potpuno otporan na rizik. Zato redovno unapređujemo zaštitu, pratimo znake mogućih problema, ograničavamo pristup podacima i podstičemo upotrebu jakih lozinki, dodatne potvrde identiteta i jasnih pravila za dodelu i ukidanje pristupa."
       },
       {
         "title": "7. Čuvanje, arhiviranje i brisanje",
@@ -609,6 +631,11 @@
     ],
     "legalIntro": "Detaljna pravila za Tapiz LMS: obrada i zaštita podataka, akademske evidencije, prava korisnika, bezbednost, sadržaj, dostupnost i odgovornosti institucija.",
     "backToLanding": "Nazad na landing",
-    "copyright": "© 2026 Tapiz Labs | Sva prava zadržana."
+    "copyright": "© 2026 Tapiz Labs | Sva prava zadržana.",
+    "ctaKicker": "Sledeći korak",
+    "ctaTitle": "Probajte Tapiz na jednom predmetu ovog semestra.",
+    "ctaBody": "Napravite nalog, dodajte predmet i pozovite studente. Prvo prisustvo QR kodom možete uzeti već na sledećem času.",
+    "ecoCardTitle": "Jedan nalog za ceo ekosistem",
+    "ecoCardBody": "Prijavite se jednom i otvorite bilo koji Tapiz proizvod."
   }
 }

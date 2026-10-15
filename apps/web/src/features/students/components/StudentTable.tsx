@@ -117,25 +117,25 @@ export const StudentTable = memo(function StudentTable({
       emptyState={<NoStudentsState message={t("students.table.empty")} />}
       serverSort={serverSort}
       rowActions={(s) => (
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+        <div className="flex items-center justify-end gap-1">
           <Button
-            variant="secondary"
-            size="xs"
-            icon={<Edit size={13} />}
+            variant="ghost"
+            size="sm"
+            iconOnly
+            icon={<Edit size={15} />}
+            title={t("students.table.editData")}
             onClick={() => onEditRequest(s)}
-          >
-            {t("students.table.editData")}
-          </Button>
+          />
           <Button
-            variant="secondary"
-            size="xs"
-            icon={<RefreshCw size={13} />}
+            variant="ghost"
+            size="sm"
+            iconOnly
+            icon={<RefreshCw size={15} />}
+            title={t("students.table.resetPassword")}
             onClick={() => onResetRequest(s)}
             disabled={resetting === s.id}
             loading={resetting === s.id}
-          >
-            {t("students.table.resetPassword")}
-          </Button>
+          />
         </div>
       )}
       mobileCard={(s) => (

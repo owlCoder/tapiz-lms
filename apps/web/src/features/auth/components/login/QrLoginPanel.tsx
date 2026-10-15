@@ -9,18 +9,29 @@ import type { UserRole } from "../../../../types/UserRole";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
 const POLL_INTERVAL = 2000;
+/** Waits before each retry when generating fails (cold API instance, cache reconnect). */
+const GENERATE_RETRY_DELAYS_MS = [600, 1500];
+const ALLOWED_ROLES = ["student", "assistant", "faculty_manager", "super_admin"];
+
+type QrStatus = "loading" | "ready" | "scanned" | "expired" | "error";
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const secondsUntil = (timestamp: number) => Math.max(0, Math.ceil((timestamp - Date.now()) / 1000));
 
 export default function QrLoginPanel() {
   const { t } = useNamespace("auth");
   const [qrDataUrl, setQrDataUrl] = useState("");
-  const [status, setStatus] = useState<"loading" | "ready" | "scanned" | "expired">("loading");
-  const [timeLeft, setTimeLeft] = useState(120);
+  const [status, setStatus] = useState<QrStatus>("loading");
+  const [timeLeft, setTimeLeft] = useState(0);
   const tokenRef = useRef<string>("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pollGenerationRef = useRef(0);
+  // Bumped by every stop/start/generate, so a response from a superseded request (a second
+  // mount in StrictMode, a double click on regenerate, an unmount) is ignored instead of
+  // starting a parallel countdown that nobody clears.
+  const generationRef = useRef(0);
   // Refs mirror state/expiry so the visibilitychange handler (registered once) never reads stale values.
-  const statusRef = useRef<typeof status>("loading");
+  const statusRef = useRef<QrStatus>("loading");
   const expiresAtRef = useRef(0);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -29,42 +40,49 @@ export default function QrLoginPanel() {
     statusRef.current = status;
   }, [status]);
 
-  const stopPolling = () => {
-    pollGenerationRef.current += 1;
+  const clearTimers = () => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
     if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; }
   };
 
-  const startPolling = (token: string, expiresIn: number) => {
-    const generation = ++pollGenerationRef.current;
-    setTimeLeft(expiresIn);
-    expiresAtRef.current = Date.now() + expiresIn * 1000;
+  const stopPolling = () => {
+    generationRef.current += 1;
+    clearTimers();
+  };
+
+  const expire = () => {
+    stopPolling();
+    setStatus("expired");
+  };
+
+  const startPolling = (token: string) => {
+    clearTimers();
+    const generation = ++generationRef.current;
+    setTimeLeft(secondsUntil(expiresAtRef.current));
+
+    // The countdown is derived from the expiry time, not decremented, so throttled background
+    // timers never drift and the display can't run out before the server-side TTL does.
     timerRef.current = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) { stopPolling(); setStatus("expired"); return 0; }
-        return t - 1;
-      });
+      if (generationRef.current !== generation) return;
+      const remaining = secondsUntil(expiresAtRef.current);
+      setTimeLeft(remaining);
+      if (remaining <= 0) expire();
     }, 1000);
 
     pollRef.current = setInterval(async () => {
-      if (pollGenerationRef.current !== generation) return;
+      if (generationRef.current !== generation) return;
       try {
         const res = await authService.qrPoll(token);
-        if (pollGenerationRef.current !== generation) return;
+        if (generationRef.current !== generation) return;
         const { status: s, token: jwt, role, firstName, lastName } = res.data;
         if (s === "confirmed" && jwt && role && firstName && lastName) {
-          if (!["student", "assistant", "faculty_manager", "super_admin"].includes(role)) {
-            stopPolling();
-            setStatus("expired");
-            return;
-          }
+          if (!ALLOWED_ROLES.includes(role)) { expire(); return; }
           stopPolling();
           setStatus("scanned");
           login(jwt, role as UserRole, firstName, lastName);
           navigate(roleHome(role), { replace: true });
         } else if (s === "expired") {
-          stopPolling();
-          setStatus("expired");
+          expire();
         }
       } catch {
         // ignoriši mrežne greške - nastavljamo polling
@@ -74,19 +92,30 @@ export default function QrLoginPanel() {
 
   const generate = async () => {
     stopPolling();
+    const generation = generationRef.current;
     setStatus("loading");
     setQrDataUrl("");
-    try {
-      const res = await authService.qrGenerate();
-      const { token, expiresIn } = res.data;
-      tokenRef.current = token;
-      // URL koji mobilni otvara - sadrži samo token, ne ceo JWT
-      const confirmUrl = `${window.location.origin}/qr-confirm?token=${token}`;
-      setQrDataUrl(buildQrDataUrl(confirmUrl));
-      setStatus("ready");
-      startPolling(token, expiresIn);
-    } catch {
-      setStatus("expired");
+
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const res = await authService.qrGenerate();
+        if (generationRef.current !== generation) return;
+        const { token, expiresIn } = res.data;
+        tokenRef.current = token;
+        expiresAtRef.current = Date.now() + expiresIn * 1000;
+        // URL koji mobilni otvara - sadrži samo token, ne ceo JWT
+        const confirmUrl = `${window.location.origin}/qr-confirm?token=${token}`;
+        setQrDataUrl(buildQrDataUrl(confirmUrl));
+        setStatus("ready");
+        startPolling(token);
+        return;
+      } catch {
+        const delay = GENERATE_RETRY_DELAYS_MS[attempt];
+        if (generationRef.current !== generation) return;
+        if (delay === undefined) { setStatus("error"); return; }
+        await wait(delay);
+        if (generationRef.current !== generation) return;
+      }
     }
   };
 
@@ -95,14 +124,14 @@ export default function QrLoginPanel() {
     generate();
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
-        stopPolling();
+        // Only pause an active code; an in-flight generate must finish or the panel stays loading.
+        if (statusRef.current === "ready") stopPolling();
         return;
       }
       // Resume polling for the same token when the tab becomes visible again;
       // without this the QR looks active but a confirmed scan never logs in.
       if (statusRef.current !== "ready" || pollRef.current) return;
-      const remaining = Math.floor((expiresAtRef.current - Date.now()) / 1000);
-      if (remaining > 0) startPolling(tokenRef.current, remaining);
+      if (secondsUntil(expiresAtRef.current) > 0) startPolling(tokenRef.current);
       else setStatus("expired");
     };
     document.addEventListener("visibilitychange", onVisibility);
@@ -134,12 +163,12 @@ export default function QrLoginPanel() {
             <span className="text-sm font-medium">{t("login.qr.success")}</span>
           </div>
         )}
-        {status === "expired" && (
+        {(status === "expired" || status === "error") && (
           <div className="w-48 h-48 flex flex-col items-center justify-center gap-2 text-txt-3">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" />
             </svg>
-            <span className="text-xs text-center">{t("login.qr.expired")}</span>
+            <span className="text-xs text-center">{t(status === "error" ? "login.qr.generateError" : "login.qr.expired")}</span>
           </div>
         )}
         {status === "ready" && (
@@ -149,7 +178,7 @@ export default function QrLoginPanel() {
         )}
       </div>
 
-      {status === "expired" && (
+      {(status === "expired" || status === "error") && (
         <button
           onClick={generate}
           className="text-sm font-medium text-primary-300 hover:text-primary-400 transition-colors"

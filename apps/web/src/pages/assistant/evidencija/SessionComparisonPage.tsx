@@ -110,7 +110,7 @@ export default function SessionComparisonPage() {
   };
 
   return (
-      <PlanGate feature="analytics">
+      <PlanGate feature="analytics" header={{ icon: <Compare size={18} />, title: t("session.comparisonPage.title"), subtitle: t("session.comparisonPage.subtitle") }}>
       <div className="space-y-4">
         <PageHeader
           icon={<Compare size={18} />}
@@ -186,7 +186,10 @@ export default function SessionComparisonPage() {
           <Surface padding="none" className="overflow-hidden">
             <EmptyState glyph="attendance"
               icon={<Compare size={38} className="text-primary-300" />}
-              message={t("session.comparisonPage.selectBoth")}
+              title={t("session.comparisonPage.emptyTitle")}
+              description={t("session.comparisonPage.emptyBody")}
+              size="large"
+              surface={false}
             />
           </Surface>
         )}

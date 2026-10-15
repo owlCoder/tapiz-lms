@@ -59,7 +59,9 @@ export function AbsencePanel({ subject }: Props) {
     return (
       <EmptyState glyph="attendance"
         icon={<UserMinus size={28} className="text-txt-3" />}
-        message={t("absences.noSessions")}
+        title={t("absences.noSessionsTitle")}
+        description={t("absences.noSessionsBody")}
+        size="large"
       />
     );
   }

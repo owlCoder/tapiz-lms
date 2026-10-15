@@ -277,7 +277,9 @@
     "expiryBeforePublish": "A lejárati dátumnak a közzétételi dátum után kell lennie.",
     "allowedFormats": "Támogatott formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Törli ezt a fájlt?",
-    "deleteFileDesc": "A fájl azonnal törlődik, akkor is, ha mentés nélkül zárja be az űrlapot."
+    "deleteFileDesc": "A fájl azonnal törlődik, akkor is, ha mentés nélkül zárja be az űrlapot.",
+    "emptyTitle": "Még nincsenek tananyagok",
+    "emptyBody": "Adjon hozzá fájlokat és linkeket a tárgyhoz. A hallgatók a közzététel után azonnal látják őket."
   },
   "posts": {
     "actions": "Műveletek",
@@ -382,7 +384,9 @@
       "deleteError": "A sablon törlése nem sikerült. Próbálja újra.",
       "deleteConfirmTitle": "Törli a sablont?",
       "deleteConfirmDescription": "A(z) \"{{name}}\" törlődik. A belőle már létrehozott bejegyzések változatlanok maradnak."
-    }
+    },
+    "emptyAssistantTitle": "Még nincsenek hirdetmények",
+    "emptyAssistantBody": "A hirdetmények weben és az Android alkalmazásban jutnak el a tárgy hallgatóihoz."
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
@@ -447,7 +451,9 @@
     "loading": "Konzultációs időpontok betöltése...",
     "empty": {
       "upcoming": "Nincsenek közelgő konzultációs időpontok. Hozza létre az elsőt.",
-      "past": "Nincsenek korábbi konzultációs időpontok."
+      "past": "Nincsenek korábbi konzultációs időpontok.",
+      "upcomingTitle": "Nincs ütemezett fogadóóra",
+      "upcomingBody": "Hozzon létre egy időpontot, és adja meg a férőhelyet. A hallgatók a tárgyon belül foglalnak szabad helyet."
     },
     "emptyStudent": "Ehhez a tantárgyhoz nincs elérhető konzultációs időpont.",
     "tab": {
@@ -651,7 +657,7 @@
         "multiple": "Több válasz",
         "truefalse": "Igaz / hamis"
       },
-      "points": "pont",
+      "points": "Pontok",
       "noSearchResults": "Nincs a keresésnek megfelelő kérdés.",
       "previous": "Előző",
       "next": "Következő",
@@ -703,7 +709,6 @@
       "outcome": "Eredmény",
       "topic": "Téma",
       "questionCount": "Kérdések",
-      "points": "Pontok",
       "unspecified": "Nincs megadva",
       "easy": "Könnyű",
       "medium": "Közepes",
@@ -790,7 +795,9 @@
       "yourSlot": "Az Ön időpontja",
       "conflictTitle": "Átfedő vizsgaidőpont",
       "registerAnyway": "Jelentkezés mindenképp"
-    }
+    },
+    "emptyTitle": "Még nincsenek vizsgaidőszakok",
+    "emptyBody": "Adjon meg egy vizsgaidőszakot dátummal és teremmel, és kövesse a jelentkezéseket egy helyen."
   },
   "teams": {
     "newTeam": "Csapat hozzáadása",
@@ -868,7 +875,9 @@
       "prepareRowsHint": "Néhány tagnak még nincs sora a(z) \"{{sheet}}\" táblázatban.",
       "prepareRowsError": "Nem sikerült előkészíteni a táblázatsorokat.",
       "saveError": "Nem sikerült menteni a pontszámot."
-    }
+    },
+    "emptyTitle": "Még nincsenek csapatok",
+    "emptyBody": "Hozzon létre csapatot kézzel, vagy ossza el véletlenszerűen az összes hallgatót egyszerre."
   },
   "syllabus": {
     "newWeek": "Hét hozzáadása",
@@ -899,6 +908,8 @@
     },
     "student": {
       "empty": "A munkaterv még nem lett közzétéve."
-    }
+    },
+    "emptyTitle": "Még nincs tanmenet",
+    "emptyBody": "Adjon hozzá heteket témákkal, és kapcsolja őket tananyagokhoz, hogy a hallgatók tudják, mi vár rájuk."
   }
 }

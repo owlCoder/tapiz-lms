@@ -66,14 +66,46 @@
       "unknown": "Unknown"
     },
     "components": {
-      "api": { "name": "Application", "description": "The web application, sign-in, and essential teaching workflows.", "impact": "Core LMS requests are responding." },
-      "database": { "name": "Database", "description": "Reading and storing LMS records, settings, and operational data.", "impact": "Core data access is responding." },
-      "cache": { "name": "Cache", "description": "Supporting cache for faster LMS responses.", "impact": "The LMS can use a database fallback when cache is unavailable." },
-      "email": { "name": "Email", "description": "SMTP delivery for sign-in, reset, and notification messages.", "impact": "Teaching data remains available; delivery-dependent actions may be delayed." },
-      "storage": { "name": "Storage", "description": "File uploads, downloads, and attached learning materials.", "impact": "Text and saved LMS data remain available; file operations may be affected." },
-      "pdf": { "name": "PDF export", "description": "Generation of PDF documents and reports.", "impact": "Editors and tables remain available; PDF generation may be affected." },
-      "excel": { "name": "Excel export", "description": "Generation of Excel workbooks from LMS data.", "impact": "Scoresheet work remains available; Excel export may be affected." },
-      "calendar": { "name": "Calendar", "description": "Built-in local iCalendar export for loaded events.", "impact": "Loaded events can still be exported locally without an external calendar connection." }
+      "api": {
+        "name": "Application",
+        "description": "The web application, sign-in, and essential teaching workflows.",
+        "impact": "Core LMS requests are responding."
+      },
+      "database": {
+        "name": "Database",
+        "description": "Reading and storing LMS records, settings, and operational data.",
+        "impact": "Core data access is responding."
+      },
+      "cache": {
+        "name": "Cache",
+        "description": "Supporting cache for faster LMS responses.",
+        "impact": "The LMS can use a database fallback when cache is unavailable."
+      },
+      "email": {
+        "name": "Email",
+        "description": "SMTP delivery for sign-in, reset, and notification messages.",
+        "impact": "Teaching data remains available; delivery-dependent actions may be delayed."
+      },
+      "storage": {
+        "name": "Storage",
+        "description": "File uploads, downloads, and attached learning materials.",
+        "impact": "Text and saved LMS data remain available; file operations may be affected."
+      },
+      "pdf": {
+        "name": "PDF export",
+        "description": "Generation of PDF documents and reports.",
+        "impact": "Editors and tables remain available; PDF generation may be affected."
+      },
+      "excel": {
+        "name": "Excel export",
+        "description": "Generation of Excel workbooks from LMS data.",
+        "impact": "Scoresheet work remains available; Excel export may be affected."
+      },
+      "calendar": {
+        "name": "Calendar",
+        "description": "Built-in local iCalendar export for loaded events.",
+        "impact": "Loaded events can still be exported locally without an external calendar connection."
+      }
     },
     "path": "/status",
     "operational": "Operational",
@@ -127,7 +159,9 @@
       "searchPlaceholder": "Search students...",
       "emptySearch": "No results for the entered search",
       "emptyGroup": "No students in this group",
-      "selectBoth": "Select a subject and two sessions to see the comparison"
+      "selectBoth": "Select a subject and two sessions to see the comparison",
+      "emptyTitle": "Choose two sessions",
+      "emptyBody": "Pick session A and session B above. Students are then grouped by their attendance in those two sessions."
     }
   },
   "shared": {
@@ -247,7 +281,9 @@
     "deleteTitle": "Delete task",
     "deleteDesc": "Are you sure you want to delete the task \"{{content}}\"?",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "emptyTitle": "No open tasks",
+    "emptyBody": "Type a task in the field above and press Enter. It stays here until you mark it done."
   },
   "news": {
     "metaTitle": "News",

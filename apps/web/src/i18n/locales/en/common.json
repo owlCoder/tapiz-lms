@@ -89,7 +89,8 @@
     "financeAndLicense": "Finance & License",
     "scheduleAndSpace": "Schedule & Spaces",
     "tools": "Tools",
-    "systemAdministration": "Administration"
+    "systemAdministration": "Administration",
+    "myWeekShort": "Week"
   },
   "roles": {
     "student": "Student",
@@ -622,7 +623,10 @@
       "semesters": "Semesters",
       "exams": "Exam periods"
     },
-    "views": { "overview": "Year overview", "exams": "Exam periods" },
+    "views": {
+      "overview": "Year overview",
+      "exams": "Exam periods"
+    },
     "defineSemester": "Define semester",
     "weekdays": {
       "monday": "Monday",

@@ -63,7 +63,29 @@
         ],
         "ctaLabel": "Intézményi megoldás felfedezése"
       }
-    ]
+    ],
+    "proofTitle": "Egy fiók a teljes Tapizhoz",
+    "proofLink": "Az ökoszisztéma megtekintése",
+    "wordmark": "Oktatás",
+    "lede": "QR-kódos jelenlét, zárthelyi pontszámok és anyagok minden órához. Oktatóknak és hallgatóknak, weben és Androidon.",
+    "metaTitle": "Webes és Android alkalmazás",
+    "metaSub": "Ugyanaz a fiók minden eszközön",
+    "metaLanguages": "4 nyelv",
+    "tour": "Platformbemutató megtekintése",
+    "logosLabel": "A Tapiz ökoszisztéma termékei",
+    "visual": {
+      "chipAttendance": "Jelenlét rögzítve",
+      "chipMaterial": "Anyag közzétéve",
+      "statKicker": "Jelenlét",
+      "statCaption": "az előadásokon ezen a héten",
+      "scoreTitle": "1. zárthelyi",
+      "scoreBadge": "Közzétéve",
+      "phoneTitle": "Ma",
+      "phoneLecture": "Előadás",
+      "phoneLab": "Gyakorlat",
+      "phonePresent": "jelen",
+      "phoneScan": "QR-kód beolvasása"
+    }
   },
   "trust": {
     "kicker": "oktatói csapatok bizalma",
@@ -473,6 +495,11 @@
     ],
     "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz ökoszisztéma az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra, csapatokra és intézményekre.",
     "backToLanding": "Vissza a főoldalra",
-    "copyright": "© 2026 Tapiz Labs | Minden jog fenntartva."
+    "copyright": "© 2026 Tapiz Labs | Minden jog fenntartva.",
+    "ctaKicker": "Következő lépés",
+    "ctaTitle": "Próbálja ki a Tapizt egy tárgyon ebben a félévben.",
+    "ctaBody": "Hozzon létre fiókot, adjon hozzá egy tárgyat, és hívja meg a hallgatókat. Az első QR-kódos jelenlétet már a következő órán rögzítheti.",
+    "ecoCardTitle": "Egy fiók a teljes ökoszisztémához",
+    "ecoCardBody": "Jelentkezzen be egyszer, és nyisson meg bármely Tapiz terméket."
   }
 }

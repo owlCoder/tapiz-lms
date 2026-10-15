@@ -4,8 +4,6 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LogoMarkTile } from "../primitives/LogoMarkTile";
-import { HandDrawnMark } from "../primitives/HandDrawnMark";
-import { ThematicBgGlyphs } from "../primitives/ThematicGlyphs";
 
 /*
  * Hub-and-spoke shape kept structurally; re-skinned onto the editorial
@@ -20,8 +18,6 @@ export function EcosystemSection() {
 
   return (
     <section id="ecosystem" className="lp-section lp-ecosystem-section">
-      <HandDrawnMark variant="circle" className="lp-section-mark lp-ecosystem-mark" rotation={-3} />
-      <ThematicBgGlyphs sectionClass="lp-ecosystem" />
       <div className="lp-container">
         <SectionHeader eyebrow={t("ecosystem.kicker")} title={t("ecosystem.headline")} description={t("ecosystem.description")} />
 

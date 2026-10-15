@@ -66,14 +66,46 @@
       "unknown": "Nepoznato"
     },
     "components": {
-      "api": { "name": "Aplikacija", "description": "Web aplikacija, prijava i osnovni nastavni tokovi.", "impact": "Osnovni LMS zahtevi odgovaraju." },
-      "database": { "name": "Baza podataka", "description": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.", "impact": "Pristup osnovnim podacima odgovara." },
-      "cache": { "name": "Keš", "description": "Pomoćni keš za brže odgovore LMS-a.", "impact": "LMS koristi rezervni pristup bazi kada keš nije dostupan." },
-      "email": { "name": "E-pošta", "description": "SMTP slanje prijava, resetovanja i obaveštenja.", "impact": "Nastavni podaci ostaju dostupni; slanje poruka može kasniti." },
-      "storage": { "name": "Storage", "description": "Otpremanje, preuzimanje i prilozi nastavnih materijala.", "impact": "Tekst i sačuvani LMS podaci ostaju dostupni; rad sa fajlovima može biti pogođen." },
-      "pdf": { "name": "PDF izvoz", "description": "Generisanje PDF dokumenata i izveštaja.", "impact": "Uređivači i tabele ostaju dostupni; PDF generisanje može biti pogođeno." },
-      "excel": { "name": "Excel izvoz", "description": "Generisanje Excel radnih svezaka iz LMS podataka.", "impact": "Rad u tabelama ostaje dostupan; Excel izvoz može biti pogođen." },
-      "calendar": { "name": "Kalendar", "description": "Ugrađeni lokalni iCalendar izvoz učitanih događaja.", "impact": "Učitani događaji mogu se izvesti lokalno, bez spoljne kalendarske veze." }
+      "api": {
+        "name": "Aplikacija",
+        "description": "Web aplikacija, prijava i osnovni nastavni tokovi.",
+        "impact": "Osnovni LMS zahtevi odgovaraju."
+      },
+      "database": {
+        "name": "Baza podataka",
+        "description": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.",
+        "impact": "Pristup osnovnim podacima odgovara."
+      },
+      "cache": {
+        "name": "Keš",
+        "description": "Pomoćni keš za brže odgovore LMS-a.",
+        "impact": "LMS koristi rezervni pristup bazi kada keš nije dostupan."
+      },
+      "email": {
+        "name": "E-pošta",
+        "description": "SMTP slanje prijava, resetovanja i obaveštenja.",
+        "impact": "Nastavni podaci ostaju dostupni; slanje poruka može kasniti."
+      },
+      "storage": {
+        "name": "Storage",
+        "description": "Otpremanje, preuzimanje i prilozi nastavnih materijala.",
+        "impact": "Tekst i sačuvani LMS podaci ostaju dostupni; rad sa fajlovima može biti pogođen."
+      },
+      "pdf": {
+        "name": "PDF izvoz",
+        "description": "Generisanje PDF dokumenata i izveštaja.",
+        "impact": "Uređivači i tabele ostaju dostupni; PDF generisanje može biti pogođeno."
+      },
+      "excel": {
+        "name": "Excel izvoz",
+        "description": "Generisanje Excel radnih svezaka iz LMS podataka.",
+        "impact": "Rad u tabelama ostaje dostupan; Excel izvoz može biti pogođen."
+      },
+      "calendar": {
+        "name": "Kalendar",
+        "description": "Ugrađeni lokalni iCalendar izvoz učitanih događaja.",
+        "impact": "Učitani događaji mogu se izvesti lokalno, bez spoljne kalendarske veze."
+      }
     },
     "path": "/status",
     "operational": "Radi normalno",
@@ -127,7 +159,9 @@
       "searchPlaceholder": "Pretraži studente...",
       "emptySearch": "Nema rezultata za unetu pretragu",
       "emptyGroup": "Nema studenata u ovoj grupi",
-      "selectBoth": "Odaberite predmet i dva termina da biste videli poređenje"
+      "selectBoth": "Odaberite predmet i dva termina da biste videli poređenje",
+      "emptyTitle": "Izaberite dva termina",
+      "emptyBody": "Odaberite termin A i termin B iznad. Studenti se zatim grupišu prema prisustvu u ta dva termina."
     }
   },
   "shared": {
@@ -247,7 +281,9 @@
     "deleteTitle": "Obriši zadatak",
     "deleteDesc": "Da li ste sigurni da želite da obrišete zadatak \"{{content}}\"?",
     "save": "Sačuvaj",
-    "cancel": "Odustani"
+    "cancel": "Odustani",
+    "emptyTitle": "Nema otvorenih obaveza",
+    "emptyBody": "Zapišite zadatak u polje iznad i pritisnite Enter. Ostaje ovde dok ga ne označite kao završen."
   },
   "news": {
     "metaTitle": "Vesti",

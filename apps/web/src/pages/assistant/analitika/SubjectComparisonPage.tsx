@@ -144,7 +144,7 @@ export default function SubjectComparisonPage() {
   };
 
   return (
-      <PlanGate feature="analytics">
+      <PlanGate feature="analytics" header={{ icon: <Compare size={18} />, title: t("comparePage.title"), subtitle: t("comparePage.subtitle") }}>
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
           icon={<Compare size={18} />}
@@ -206,7 +206,7 @@ export default function SubjectComparisonPage() {
           <PageLoadingState />
         ) : (!subjectA || !subjectB) ? (
           <Surface padding="none" className="overflow-hidden">
-            <EmptyState glyph="attendance" icon={<Compare size={24} />} message={t("comparePage.subtitle")} />
+            <EmptyState glyph="attendance" icon={<Compare size={24} />} title={t("comparePage.emptyTitle")} description={t("comparePage.emptyBody")} size="large" />
           </Surface>
         ) : null}
 

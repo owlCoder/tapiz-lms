@@ -782,15 +782,7 @@ html.a11y-underline-links a {
   text-decoration: underline;
 }
 
-/* Settings polish: quiet surfaces, tactile tabs and motion with a restrained depth cue. */
-.settings-page-tabs {
-  scrollbar-width: none;
-}
-
-.settings-page-tabs::-webkit-scrollbar {
-  display: none;
-}
-
+/* Settings polish: quiet surfaces and motion with a restrained depth cue. */
 .settings-surface {
   box-shadow:
     0 10px 32px color-mix(in srgb, var(--color-ink-000) 16%, transparent),

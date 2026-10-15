@@ -23,7 +23,7 @@ export default function DocumentsPage() {
   const hasSubjects = subjects.length > 0;
 
   return (
-    <PlanGate feature="documents">
+    <PlanGate feature="documents" header={{ icon: <Icon.FileText size={20} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
       <div className="documents-page flex h-full min-h-0 w-full flex-col gap-5 px-2 py-6">
           {isLoading ? (
             <PageLoadingState />

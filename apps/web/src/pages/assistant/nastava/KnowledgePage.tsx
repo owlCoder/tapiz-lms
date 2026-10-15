@@ -60,7 +60,7 @@ export default function KnowledgePage() {
   const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
 
   return (
-      <PlanGate feature="quizzes">
+      <PlanGate feature="quizzes" header={{ icon: <Icon.CheckSquare size={20} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
           <PageLoadingState />

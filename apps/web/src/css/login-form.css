@@ -226,9 +226,6 @@ html.dark .auth-aside-footer{background:color-mix(in srgb,var(--lp-ink-2) 76%,tr
 .auth-lms-workflow-step strong,.auth-lms-workflow-step small{display:block}.auth-lms-workflow-step strong{color:var(--lp-text);font-size:.72rem;font-weight:760}.auth-lms-workflow-step small{margin-top:.3rem;color:color-mix(in srgb,var(--lp-text) 58%,transparent);font-size:.58rem;line-height:1.35}
 .auth-lms-workflow-step:not(:last-child)::after{content:"→";position:absolute;z-index:2;top:50%;right:-.45rem;display:grid;width:.9rem;height:.9rem;place-items:center;border-radius:999px;background:var(--lp-hero-base);color:var(--lp-purple-soft);font-size:.58rem;transform:translateY(-50%)}
 html.dark .auth-lms-workflow-step:not(:last-child)::after{background:var(--lp-ink-2)}
-.auth-register-steps{border:1px solid color-mix(in srgb,var(--lp-border-hi) 72%,transparent);border-radius:14px;background:color-mix(in srgb,var(--lp-surface) 38%,transparent);backdrop-filter:blur(10px)}
-.auth-register-step.is-current{background:color-mix(in srgb,var(--lp-purple) 12%,transparent)}
-.auth-register-step.is-done{color:color-mix(in srgb,var(--lp-text) 72%,transparent)}
 .auth-register-login-link{position:absolute;top:1.5rem;right:1.75rem;align-items:center;gap:.45rem;border-radius:8px;padding:.5rem .65rem;color:var(--color-txt-3);font-size:.7rem;font-weight:700;text-decoration:none;transition:color .16s ease,background .16s ease}
 .auth-register-login-link:hover{background:var(--color-ink-200);color:var(--color-primary-300)}
 

@@ -17,7 +17,15 @@
       "language": "Izaberite jezik na kome se prikazuju navigacija, poruke i kontrole.",
       "guide": "Ponovo prođite kroz najvažnije mogućnosti koje su dostupne vašoj ulozi.",
       "about": "Verzija aplikacije, stanje sistema i važni pravni linkovi."
-    }
+    },
+    "groups": {
+      "account": "Nalog",
+      "preferences": "Prilagođavanje",
+      "help": "Pomoć i informacije"
+    },
+    "back": "Sva podešavanja",
+    "search": "Pretražite podešavanja",
+    "searchEmpty": "Nijedno podešavanje ne odgovara pretrazi."
   },
   "nav": {
     "account": "Nalog",
@@ -88,17 +96,42 @@
       "loadError": "Kategorije obaveštenja nisu mogle da se učitaju.",
       "updateError": "Podešavanje obaveštenja nije sačuvano. Vraćena je prethodna vrednost.",
       "channels": {
-        "IN_APP": { "label": "U aplikaciji", "description": "Prikaži na zvoncu za obaveštenja." },
-        "EMAIL": { "label": "E-poštom", "description": "Dozvoli slanje e-poštom kada je dostupno." }
+        "IN_APP": {
+          "label": "U aplikaciji",
+          "description": "Prikaži na zvoncu za obaveštenja."
+        },
+        "EMAIL": {
+          "label": "E-poštom",
+          "description": "Dozvoli slanje e-poštom kada je dostupno."
+        }
       },
       "items": {
-        "GENERAL": { "label": "Opšta obaveštenja", "description": "Objave sa predmeta i korisni podsetnici." },
-        "GRADES": { "label": "Ocene", "description": "Objavljene ocene i izmene bodova." },
-        "ASSIGNMENTS": { "label": "Zadaci", "description": "Praktični radovi, predaje i rokovi." },
-        "OFFICE_HOURS": { "label": "Konsultacije", "description": "Zakazani susreti i izmene termina." },
-        "EXAMS": { "label": "Ispiti", "description": "Prijava, raspored i rezultati ispita." }
+        "GENERAL": {
+          "label": "Opšta obaveštenja",
+          "description": "Objave sa predmeta i korisni podsetnici."
+        },
+        "GRADES": {
+          "label": "Ocene",
+          "description": "Objavljene ocene i izmene bodova."
+        },
+        "ASSIGNMENTS": {
+          "label": "Zadaci",
+          "description": "Praktični radovi, predaje i rokovi."
+        },
+        "OFFICE_HOURS": {
+          "label": "Konsultacije",
+          "description": "Zakazani susreti i izmene termina."
+        },
+        "EXAMS": {
+          "label": "Ispiti",
+          "description": "Prijava, raspored i rezultati ispita."
+        }
       },
-      "target": { "label": "Povezani sadržaj", "placeholder": "Izaberite sadržaj", "focused": "Prikazano: {{item}}" }
+      "target": {
+        "label": "Povezani sadržaj",
+        "placeholder": "Izaberite sadržaj",
+        "focused": "Prikazano: {{item}}"
+      }
     }
   },
   "roles": {
@@ -115,7 +148,20 @@
     "connectionsTitle": "Prijava i povezivanja",
     "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija."
   },
-  "sessions": { "current": "Ovaj uređaj", "unknownClient": "Nepoznat uređaj", "lastActive": "Poslednja aktivnost: {{date}}", "signOut": "Odjavi", "signOutOthers": "Odjavi sve ostale sesije", "confirm": "Na ovom uređaju biće potrebno da se ponovo prijavite.", "loadError": "Aktivne sesije nisu mogle da se učitaju.", "retry": "Pokušajte ponovo", "emptyTitle": "Nema aktivnih sesija", "emptyDesc": "Nema sesija za upravljanje.", "actionError": "Odjavljivanje nije uspelo.", "cancel": "Odustani" },
+  "sessions": {
+    "current": "Ovaj uređaj",
+    "unknownClient": "Nepoznat uređaj",
+    "lastActive": "Poslednja aktivnost: {{date}}",
+    "signOut": "Odjavi",
+    "signOutOthers": "Odjavi sve ostale sesije",
+    "confirm": "Na ovom uređaju biće potrebno da se ponovo prijavite.",
+    "loadError": "Aktivne sesije nisu mogle da se učitaju.",
+    "retry": "Pokušajte ponovo",
+    "emptyTitle": "Nema aktivnih sesija",
+    "emptyDesc": "Nema sesija za upravljanje.",
+    "actionError": "Odjavljivanje nije uspelo.",
+    "cancel": "Odustani"
+  },
   "language": {
     "displayTitle": "Jezik interfejsa",
     "selectLabel": "Izabrani jezik",

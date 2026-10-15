@@ -11,7 +11,7 @@ export default function GradingQueuePage() {
   const subjectCount = new Set(items.map((item) => item.subjectId)).size;
 
   return (
-    <PlanGate feature="quizzes">
+    <PlanGate feature="quizzes" header={{ icon: <ClipboardCheck size={20} />, title: t("gradingQueue.title"), subtitle: t("gradingQueue.subtitle", { count: items.length }) }}>
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         <PageHeader
           icon={<ClipboardCheck size={20} />}

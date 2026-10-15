@@ -1,15 +1,75 @@
 [
   {
+    "version": "2.161026-w",
+    "date": "2026-10-16",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v2_161026_fresh_look",
+        "type": "new"
+      },
+      {
+        "key": "v2_161026_mobile_qr",
+        "type": "new"
+      },
+      {
+        "key": "v2_161026_settings",
+        "type": "new"
+      },
+      {
+        "key": "v2_161026_empty_states",
+        "type": "improved"
+      },
+      {
+        "key": "v2_161026_qr_login",
+        "type": "fixed"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "freshLook",
+        "titleKey": "v2_161026_highlight_fresh_look_title",
+        "descriptionKey": "v2_161026_highlight_fresh_look_description"
+      },
+      {
+        "image": "mobileQr",
+        "titleKey": "v2_161026_highlight_mobile_qr_title",
+        "descriptionKey": "v2_161026_highlight_mobile_qr_description"
+      },
+      {
+        "image": "settingsRedesign",
+        "titleKey": "v2_161026_highlight_settings_title",
+        "descriptionKey": "v2_161026_highlight_settings_description"
+      }
+    ]
+  },
+  {
     "version": "2.140826-w",
     "date": "2026-08-14",
     "tag": "release",
     "expiryDays": 14,
     "changes": [
-      { "key": "v2_140826_work_calendar", "type": "new" },
-      { "key": "v2_140826_exam_assembly", "type": "new" },
-      { "key": "v2_140826_content_library", "type": "new" },
-      { "key": "v2_140826_docs_decks", "type": "improved" },
-      { "key": "v2_140826_reliability", "type": "fixed" }
+      {
+        "key": "v2_140826_work_calendar",
+        "type": "new"
+      },
+      {
+        "key": "v2_140826_exam_assembly",
+        "type": "new"
+      },
+      {
+        "key": "v2_140826_content_library",
+        "type": "new"
+      },
+      {
+        "key": "v2_140826_docs_decks",
+        "type": "improved"
+      },
+      {
+        "key": "v2_140826_reliability",
+        "type": "fixed"
+      }
     ]
   },
   {

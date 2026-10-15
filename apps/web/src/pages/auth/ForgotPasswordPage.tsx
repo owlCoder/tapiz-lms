@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
     <div className="auth-page lp-page">
       <LoginLeftPanel />
 
-      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12">
         <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
           {success ? (
             <div className="text-center animate-scale-in">

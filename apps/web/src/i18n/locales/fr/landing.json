@@ -63,7 +63,29 @@
         ],
         "ctaLabel": "Découvrir la solution institutionnelle"
       }
-    ]
+    ],
+    "proofTitle": "Un seul compte pour tout Tapiz",
+    "proofLink": "Découvrir l'écosystème",
+    "wordmark": "Cours",
+    "lede": "Présence par QR code, notes de partiels et supports pour chaque séance. Pour les enseignants et les étudiants, sur le web et sur Android.",
+    "metaTitle": "Application web et Android",
+    "metaSub": "Le même compte sur chaque appareil",
+    "metaLanguages": "4 langues",
+    "tour": "Faire la visite de la plateforme",
+    "logosLabel": "Produits de l'écosystème Tapiz",
+    "visual": {
+      "chipAttendance": "Présence enregistrée",
+      "chipMaterial": "Support publié",
+      "statKicker": "Présence",
+      "statCaption": "aux cours magistraux cette semaine",
+      "scoreTitle": "Partiel I",
+      "scoreBadge": "Publié",
+      "phoneTitle": "Aujourd'hui",
+      "phoneLecture": "Cours magistral",
+      "phoneLab": "Travaux pratiques",
+      "phonePresent": "présents",
+      "phoneScan": "Scanner le QR code"
+    }
   },
   "trust": {
     "kicker": "adopté par les équipes pédagogiques",
@@ -473,6 +495,11 @@
     ],
     "legalIntro": "Ces documents expliquent comment l'écosystème Tapiz traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs, aux équipes et aux établissements.",
     "backToLanding": "Retour à l'accueil",
-    "copyright": "© 2026 Tapiz Labs | Tous droits réservés."
+    "copyright": "© 2026 Tapiz Labs | Tous droits réservés.",
+    "ctaKicker": "Prochaine étape",
+    "ctaTitle": "Essayez Tapiz sur un cours ce semestre.",
+    "ctaBody": "Créez un compte, ajoutez un cours et invitez vos étudiants. Vous pouvez faire votre premier appel par QR code dès la séance suivante.",
+    "ecoCardTitle": "Un seul compte pour tout l'écosystème",
+    "ecoCardBody": "Connectez-vous une fois et ouvrez n'importe quel produit Tapiz."
   }
 }

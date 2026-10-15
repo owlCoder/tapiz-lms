@@ -328,7 +328,16 @@ export default function AttendancesPage() {
               </div>
 
               {filtered.length === 0 ? (
-                <EmptyState glyph="attendance" icon={<CheckSquare size={22} />} message={t("page.empty")} />
+                hasActiveFilters ? (
+                  <EmptyState
+                    glyph="search"
+                    icon={<CheckSquare size={22} />}
+                    title={t("page.noFilterResultsTitle")}
+                    description={t("page.noFilterResultsBody")}
+                  />
+                ) : (
+                  <EmptyState glyph="attendance" icon={<CheckSquare size={22} />} title={t("page.emptyTitle")} description={t("page.emptyBody")} size="large" />
+                )
               ) : (
                 <div key={serverPage} className="animate-fade-in-up">
                   <AttendanceTable

@@ -2,8 +2,6 @@ import { FileText, FormIcon, Presentation } from "@tapizlabs/ui";
 import type { ComponentType } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../primitives/SectionHeader";
-import { HandDrawnMark } from "../primitives/HandDrawnMark";
-import { ThematicBgGlyphs } from "../primitives/ThematicGlyphs";
 
 type SuiteKey = "forms" | "docs" | "decks";
 
@@ -33,8 +31,6 @@ export function SuiteSection() {
 
   return (
     <section id="suite" className="lp-section lp-suite-section">
-      <HandDrawnMark variant="underline" className="lp-section-mark lp-suite-mark" rotation={-2} />
-      <ThematicBgGlyphs sectionClass="lp-suite" />
       <div className="lp-container">
         <SectionHeader
           eyebrow={t("suite.kicker")}

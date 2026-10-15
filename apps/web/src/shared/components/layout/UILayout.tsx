@@ -197,7 +197,7 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 pb-24">
+      <main className="sm:hidden flex-1 pb-32">
         <div key={location.pathname} data-app-route-content="true" className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}
         </div>

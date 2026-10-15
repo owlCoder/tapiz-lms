@@ -12,7 +12,8 @@ import {
 import jwt from "jsonwebtoken";
 import { JWT_SECRET, JWT_EXPIRY } from "../../../shared/config";
 import { randomUUID } from "crypto";
-import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import type Redis from "ioredis";
+import { getReadyValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { cacheKey } from "../../../shared/cacheKey";
 import type { AuthPayload } from "../../../Domain/types";
 import { setTokenResponseNoStore } from "./tokenResponseHeaders";
@@ -27,6 +28,26 @@ if string.sub(val, 1, 10) == "confirmed:" then
 end
 return val
 `;
+
+const QR_STORE_RETRY_DELAYS_MS = [250, 750];
+
+/**
+ * QR state lives only in Valkey (no DB fallback), so a command rejected while a cold or recycled
+ * instance is still (re)connecting surfaced as a failed generate, which the desktop showed as an
+ * expired code until the user clicked regenerate two or three times. Wait for the connection and
+ * retry briefly instead. Only for commands that are safe to repeat.
+ */
+async function withQrStore<T>(run: (redis: Redis) => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await run(await getReadyValkeyClient());
+    } catch (err) {
+      const delay = QR_STORE_RETRY_DELAYS_MS[attempt];
+      if (delay === undefined) throw err;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
 
 function verifyAuthPayload(token: string): AuthPayload {
   const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
@@ -96,7 +117,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   // QR login — generate token (desktop)
   r.post("/qr/generate", async (c) => {
     const token = randomUUID();
-    await getValkeyClient().setex(qrKey(token), QR_TTL, "pending");
+    await withQrStore((redis) => redis.setex(qrKey(token), QR_TTL, "pending"));
     return c.json({ token, expiresIn: QR_TTL });
   });
 
@@ -104,8 +125,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   r.post("/qr/confirm", authenticate, async (c) => {
     if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, structuredError(MessageCode.INVALID_REQUEST), 403);
     const { token } = await parseBody(c, qrTokenSchema);
-    const redis = getValkeyClient();
-    const val = await redis.get(qrKey(token));
+    const val = await withQrStore((redis) => redis.get(qrKey(token)));
     if (!val) return sendError(c, structuredError(MessageCode.QR_CODE_NOT_FOUND), 404);
     if (val !== "pending") return sendError(c, structuredError(MessageCode.QR_CODE_ALREADY_USED), 409);
 
@@ -120,14 +140,17 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
       planExpiresAt: user.planExpiresAt ?? null,
     };
     const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
-    await getValkeyClient().setex(qrKey(token), 60, `confirmed:${desktopToken}`);
+    await withQrStore((redis) => redis.setex(qrKey(token), 60, `confirmed:${desktopToken}`));
     return c.json({ ok: true });
   });
 
   // QR login — polling (desktop)
   r.get("/qr/poll/:token", async (c) => {
     const { token } = parseParams(c, qrPollTokenParamSchema);
-    const val = await getValkeyClient().eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
+    // Not retried: the script deletes a confirmed entry, so repeating a call whose reply was lost
+    // would read "expired". The desktop polls again in two seconds anyway.
+    const redis = await getReadyValkeyClient();
+    const val = await redis.eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
     if (!val) return c.json({ status: "expired" });
     if (val === "pending") return c.json({ status: "pending" });
     const jwtToken = val.slice("confirmed:".length);

@@ -13,7 +13,7 @@ export default function CourseHealthPage() {
   const health = useCourseHealth(subjectId);
 
   return (
-    <PlanGate feature="analytics">
+    <PlanGate feature="analytics" header={{ icon: <BarChart size={20} />, title: t("courseHealthUi.title"), subtitle: t("courseHealthUi.subtitle") }}>
       <div className="space-y-5">
         <PageHeader
           icon={<BarChart size={20} />}

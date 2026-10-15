@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../primitives/SectionHeader";
-import { HandDrawnMark } from "../primitives/HandDrawnMark";
-import { ThematicBgGlyphs } from "../primitives/ThematicGlyphs";
 
 type FAQItem = { question: string; answer: string };
 
@@ -14,8 +12,6 @@ export function FAQSection() {
 
   return (
     <section id="faq" className="lp-section lp-faq-section">
-      <HandDrawnMark variant="swoosh" className="lp-section-mark lp-faq-mark" rotation={-12} />
-      <ThematicBgGlyphs sectionClass="lp-faq" />
       <div className="lp-container">
         <SectionHeader eyebrow={t("faq.badge")} title={t("faq.headline")} description={t("faq.description")} />
         <div className="lp-faq-reader">

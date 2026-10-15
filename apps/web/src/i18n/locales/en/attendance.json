@@ -6,7 +6,11 @@
     "empty": "No recorded attendances.",
     "selectSubject": "Select a subject",
     "tabPanel": "By session",
-    "tabTable": "All attendances"
+    "tabTable": "All attendances",
+    "emptyTitle": "No attendance recorded yet",
+    "emptyBody": "Attendance shows up here once students scan the QR code in class.",
+    "noFilterResultsTitle": "No attendance matches these filters",
+    "noFilterResultsBody": "Change the date, session or search, or clear the filters to see all attendance."
   },
   "toasts": {
     "added": "Attendance added",
@@ -113,7 +117,9 @@
     "kpiEnrolled": "Enrolled",
     "kpiRegular": "Regular students",
     "kpiSessions": "Total sessions",
-    "kpiOfEnrolled": "% of enrolled"
+    "kpiOfEnrolled": "% of enrolled",
+    "noSessionsTitle": "No sessions held yet",
+    "noSessionsBody": "Absences come from sessions with QR attendance. Once you hold the first one, you will see here who missed it."
   },
   "sessionCard": {
     "active": "Active",
@@ -164,7 +170,9 @@
       "selectSubject": "Select a subject",
       "exportPdf": "Export to PDF",
       "refresh": "Refresh list",
-      "deleteConfirmLabel": "Delete"
+      "deleteConfirmLabel": "Delete",
+      "emptyTitle": "No sessions yet",
+      "emptyBody": "Lectures, labs and office hours for this course, with time and attendance, appear here as soon as you create them."
     },
     "toasts": {
       "deleted": "Session successfully deleted",

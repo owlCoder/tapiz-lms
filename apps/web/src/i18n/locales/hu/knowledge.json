@@ -164,7 +164,8 @@
     "pdfExportSuccess": "PDF sikeresen exportálva.",
     "pdfExportError": "Hiba a PDF exportálása során.",
     "publishFlashcards": "Közzététel kártyaként",
-    "publishFlashcardsSuccess": "A kártyakészlet elkészült. Tegye közzé, amikor szeretné, hogy a hallgatók lássák."
+    "publishFlashcardsSuccess": "A kártyakészlet elkészült. Tegye közzé, amikor szeretné, hogy a hallgatók lássák.",
+    "emptyBody": "Hozzon létre új bankot, importáljon egyet, vagy kapcsoljon be egy másik tárgy bankját a fenti lehetőségekkel."
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",

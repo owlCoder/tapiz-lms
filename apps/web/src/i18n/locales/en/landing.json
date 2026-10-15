@@ -63,7 +63,29 @@
         ],
         "ctaLabel": "Explore the institutional solution"
       }
-    ]
+    ],
+    "proofTitle": "One account for all of Tapiz",
+    "proofLink": "Explore the ecosystem",
+    "wordmark": "Teaching",
+    "lede": "QR attendance, midterm scores and materials for every class. For teaching staff and students, on the web and on Android.",
+    "metaTitle": "Web and Android app",
+    "metaSub": "The same account on every device",
+    "metaLanguages": "4 languages",
+    "tour": "Take the platform tour",
+    "logosLabel": "Tapiz ecosystem products",
+    "visual": {
+      "chipAttendance": "Attendance recorded",
+      "chipMaterial": "Material published",
+      "statKicker": "Attendance",
+      "statCaption": "at lectures this week",
+      "scoreTitle": "Midterm I",
+      "scoreBadge": "Published",
+      "phoneTitle": "Today",
+      "phoneLecture": "Lecture",
+      "phoneLab": "Lab session",
+      "phonePresent": "present",
+      "phoneScan": "Scan QR code"
+    }
   },
   "trust": {
     "kicker": "trusted by teaching teams",
@@ -469,6 +491,11 @@
     ],
     "legalIntro": "Detailed rules for Tapiz LMS covering data processing, academic records, user rights, security, content, availability and institutional responsibilities.",
     "backToLanding": "Back to landing",
-    "copyright": "© 2026 Tapiz Labs | All rights reserved."
+    "copyright": "© 2026 Tapiz Labs | All rights reserved.",
+    "ctaKicker": "Next step",
+    "ctaTitle": "Try Tapiz on one course this semester.",
+    "ctaBody": "Create an account, add a course and invite your students. You can take your first QR attendance in the very next class.",
+    "ecoCardTitle": "One account for the whole ecosystem",
+    "ecoCardBody": "Sign in once and open any Tapiz product."
   }
 }

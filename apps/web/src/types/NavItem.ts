@@ -14,6 +14,15 @@ export interface NavItem {
    * being ready yet, regardless of plan.
    */
   disabled?: boolean;
+  /**
+   * 1-based position in the phone bottom bar. When any item of a role's nav has a slot, the bar
+   * shows exactly the slotted items (in slot order, max 4) instead of the first four entries.
+   */
+  mobileSlot?: number;
+  /** Rendered as the raised accent action in the phone bottom bar; use for the single most frequent action. */
+  mobileFeatured?: boolean;
+  /** Shorter label for the phone bottom bar, where columns are narrow. */
+  mobileLabel?: string;
 }
 
 export interface NavGroup {

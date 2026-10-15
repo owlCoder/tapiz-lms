@@ -49,7 +49,10 @@ export default function MyQrPage() {
           subtitle={t("myQr.page.subtitle")}
         />
 
-        <InfoBanner text={t("myQr.page.info")} />
+        {/* On phones the code itself comes first; the explanation is for larger screens. */}
+        <div className="hidden sm:block">
+          <InfoBanner text={t("myQr.page.info")} />
+        </div>
 
         <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
           <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
