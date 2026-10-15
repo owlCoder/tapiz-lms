@@ -73,3 +73,20 @@ test("a reconnect after a healthy connection (server idle timeout) queues again;
   assert.equal(client.options.enableOfflineQueue, false);
   client.disconnect();
 });
+
+test("a client left idle past the stale threshold is replaced before the next command", (t) => {
+  process.env.VALKEY_URL = "redis://127.0.0.1:1";
+  setValkeyClient(null);
+  t.mock.timers.enable({ apis: ["Date"], now: 1_000_000 });
+
+  const first = getValkeyClient();
+  t.mock.timers.tick(30_000);
+  assert.equal(getValkeyClient(), first, "recently used client is reused");
+
+  t.mock.timers.tick(61_000);
+  const second = getValkeyClient();
+  assert.notEqual(second, first, "idle client is replaced");
+  assert.equal(first.status, "end");
+  assert.equal(second.options.enableOfflineQueue, true, "fresh client queues across its handshake");
+  second.disconnect();
+});

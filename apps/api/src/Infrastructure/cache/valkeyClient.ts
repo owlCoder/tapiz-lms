@@ -4,6 +4,18 @@ import { getAppLogger } from "../logging/appLogger";
 
 let client: Redis | null = null;
 let valkeyLogger: ILogger | null = null;
+let injectedClient = false;
+let lastUsedAt = 0;
+
+/**
+ * A Vercel instance can sit frozen for minutes with its Valkey socket open. Aiven closes idle
+ * connections after 300s (`valkey_timeout`), and after a thaw ioredis still believes the socket is
+ * live, so the first commands fail or hang until `commandTimeout` and every hot path falls back to
+ * Postgres at once. A load test reproduced exactly that: the burst after a quiet spell turned into
+ * 500s. After this much inactivity the client is replaced, and commands queue across the fresh
+ * handshake instead. Well below the 300s server timeout on purpose: NAT/idle drops can be sooner.
+ */
+const STALE_AFTER_MS = 60_000;
 
 export function setValkeyLogger(logger: ILogger): void {
   valkeyLogger = logger;
@@ -15,6 +27,8 @@ export function setValkeyLogger(logger: ILogger): void {
  */
 export function setValkeyClient(instance: Redis | null): void {
   client = instance;
+  injectedClient = instance !== null;
+  lastUsedAt = 0;
 }
 
 /**
@@ -42,9 +56,15 @@ export async function getReadyValkeyClient(): Promise<Redis> {
 }
 
 export function getValkeyClient(): Redis {
+  const now = Date.now();
   if (client && client.status === "end") {
     client = null;
+  } else if (client && !injectedClient && lastUsedAt > 0 && now - lastUsedAt > STALE_AFTER_MS) {
+    // Nothing can be in flight on a client unused for this long, so dropping it is safe.
+    client.disconnect();
+    client = null;
   }
+  lastUsedAt = now;
 
   if (!client) {
     const url = process.env.VALKEY_URL;

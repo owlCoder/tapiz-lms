@@ -88,5 +88,8 @@ export default function (data) {
   if (res.status >= 200 && res.status < 300) scanOk.add(1);
   else if (res.status === 409) scanDuplicate.add(1);
   else if (res.status > 0 && res.status < 500) scanRejected.add(1);
-  else scanFailed.add(1);
+  else {
+    scanFailed.add(1);
+    console.warn(`scan failed: VU ${__VU} HTTP ${res.status} ${res.error || ""} ${String(res.body).slice(0, 160)}`);
+  }
 }
