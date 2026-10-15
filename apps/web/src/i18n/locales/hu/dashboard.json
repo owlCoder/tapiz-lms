@@ -59,8 +59,8 @@
     },
     "bento": {
       "status": "Állapot",
-      "atRisk": "típus veszélyben",
-      "allGood": "minden rendben"
+      "atRisk": "Jelenlét a követelmény alatt",
+      "allGood": "Jelenlét rendben"
     },
     "blocks": {
       "enrollment": "Tárgyfelvétel",

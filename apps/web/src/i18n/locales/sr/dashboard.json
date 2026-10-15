@@ -59,8 +59,8 @@
     },
     "bento": {
       "status": "Status",
-      "atRisk": "tip(ova) ugroženo",
-      "allGood": "sve u redu"
+      "atRisk": "Prisustvo ispod uslova",
+      "allGood": "Prisustvo u redu"
     },
     "blocks": {
       "enrollment": "Upis na predmete",

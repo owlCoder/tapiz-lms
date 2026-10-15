@@ -59,8 +59,8 @@
     },
     "bento": {
       "status": "Status",
-      "atRisk": "type(s) at risk",
-      "allGood": "all good"
+      "atRisk": "Attendance below requirement",
+      "allGood": "Attendance on track"
     },
     "blocks": {
       "enrollment": "Course enrollment",

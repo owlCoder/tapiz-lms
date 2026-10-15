@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Activity, BookOpen, CalendarMonth } from "@tapizlabs/ui";
+import { BookOpen, CalendarMonth } from "@tapizlabs/ui";
 import { latinToCyrillic, nameInitials } from "../../../utils/latinToCyrillic";
 
 interface StudentDashboardHeroProps {
@@ -8,12 +8,6 @@ interface StudentDashboardHeroProps {
   timeStr: string;
   greeting: string;
   firstName: string;
-  enrolledSubjectsCount: number;
-  overallAttendancePct: number | null;
-  hasSelectedSubject: boolean;
-  enrollmentLabel: string;
-  attendanceLabel: string;
-  forSubjectLabel: string;
   facultyLogoUrl?: string | null;
   facultyName?: string | null;
   facultyShortName?: string | null;
@@ -27,12 +21,6 @@ export function StudentDashboardHero({
   timeStr,
   greeting,
   firstName,
-  enrolledSubjectsCount,
-  overallAttendancePct,
-  hasSelectedSubject,
-  enrollmentLabel,
-  attendanceLabel,
-  forSubjectLabel,
   facultyLogoUrl,
   facultyName,
   facultyShortName,
@@ -54,7 +42,7 @@ export function StudentDashboardHero({
       <div aria-hidden="true" className="absolute -bottom-28 left-1/3 -z-10 h-56 w-56 rounded-full bg-signal-400/10 blur-3xl" />
       <div aria-hidden="true" className="absolute right-8 top-8 -z-10 hidden h-24 w-24 rounded-full border border-primary-300/15 lg:block" />
 
-      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)] lg:items-end lg:p-8">
+      <div className="p-5 sm:p-7 lg:p-8">
         <div className="min-w-0">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-ink-100/75 px-3 py-1.5 text-2xs font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
             <CalendarMonth size={13} className="text-primary-300" />
@@ -100,31 +88,6 @@ export function StudentDashboardHero({
           ) : null}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <span className="text-2xs font-semibold text-txt-3">{enrollmentLabel}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
-                <BookOpen size={15} />
-              </span>
-            </div>
-            <div className="text-3xl font-semibold leading-none text-txt-1">{enrolledSubjectsCount}</div>
-            <div className="mt-2 h-1 w-10 rounded-full bg-primary-300" />
-          </div>
-
-          <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <span className="text-2xs font-semibold text-txt-3">{attendanceLabel}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-signal-400/10 text-signal-400">
-                <Activity size={15} />
-              </span>
-            </div>
-            <div className="text-3xl font-semibold leading-none text-txt-1">
-              {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
-            </div>
-            <div className="mt-2 text-3xs text-txt-4">{hasSelectedSubject ? forSubjectLabel : "\u00a0"}</div>
-          </div>
-        </div>
       </div>
     </section>
   );

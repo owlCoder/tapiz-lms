@@ -1,7 +1,7 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
-import { NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
+import { Clipboard, NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
 import { ScoreBar } from "./ScoreBar";
 import { effectivePassThreshold } from "../../../utils/scoreSheet";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
@@ -25,13 +25,14 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
   if (!sheet) return null;
 
   const { row, columns } = sheet;
+  const summary = row ? summarizeSheet(columns, row.computedCells) : null;
 
   return (
     <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-2xl border bg-ink-200/75 p-4 shadow-sm outline-none animate-fade-in-up sm:p-5 ${focused ? "border-primary-300 ring-2 ring-primary-300/25" : "border-border/55"}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/9 text-primary-300">
-            <Table size={17} />
+            <Clipboard size={17} />
           </span>
           <div className="min-w-0">
             <p className="truncate text-base font-semibold text-txt-1">{sheet.sheetName}</p>
@@ -51,6 +52,26 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
 
       {!row && (
         <TableEmptyState size="compact" glyph="grades" message={t("grades.card.notEntered")} />
+      )}
+
+      {summary && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-border/50 bg-ink-100/65 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-medium text-txt-3">{t("grades.card.total")}</p>
+            <p className="text-2xl font-bold text-txt-1">
+              {formatPoints(summary.earned)}
+              <span className="ml-1 text-sm font-normal text-txt-2">/ {formatPoints(summary.max)}</span>
+            </p>
+            <ScoreBar value={summary.earned} max={summary.max} />
+          </div>
+          {summary.requirements > 0 && (
+            <span className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 text-xs font-semibold ${summary.failed === 0 ? "border-good/25 bg-good/10 text-good" : "border-warn/25 bg-warn/10 text-warn"}`}>
+              {summary.failed === 0
+                ? t("grades.card.requirementsMet")
+                : t("grades.card.requirementsMissing", { failed: summary.failed, total: summary.requirements })}
+            </span>
+          )}
+        </div>
       )}
 
       {row && columns.length > 0 && (
@@ -76,7 +97,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
               <div key={col.id} className={`min-h-25 rounded-2xl border border-border/50 p-3.5 transition-colors ${hasValue ? "bg-ink-100/65" : "bg-ink-300/20"}`}>
                 <div className="mb-2 flex items-center gap-2">
                   <ColIcon size={14} className="text-primary-300" />
-                  <p className="truncate text-xs font-medium text-txt-3">{col.name}</p>
+                  <p className="line-clamp-2 text-xs font-medium text-txt-3">{col.name}</p>
                 </div>
                 <p className={`text-xl font-bold ${valueColor}`}>
                   {isNumeric && raw !== "" && (
@@ -89,12 +110,12 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
                   {!isNumeric && raw === "" && "-"}
                 </p>
                 {passed !== null && (
-                  <span className={`mt-1 inline-block text-3xs font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
+                  <span className={`mt-1 inline-block text-xs font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
                     {passed ? t("grades.card.passed") : t("grades.card.failed")}
                   </span>
                 )}
                 {threshold != null && (
-                  <p className="mt-0.5 text-3xs text-txt-3">
+                  <p className="mt-0.5 text-xs text-txt-3">
                     {t("grades.card.passReq", { threshold: Number.isInteger(threshold) ? threshold : threshold.toFixed(2) })}
                   </p>
                 )}
@@ -134,4 +155,39 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
       )}
     </article>
   );
+}
+
+function formatPoints(value: number): string {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
+}
+
+/**
+ * Sum of the numeric columns that have a maximum, plus how many pass thresholds are unmet.
+ * Only shown when the teacher has no formula column of their own: a formula is the authoritative
+ * total, and adding it to its own inputs would double count. Nothing here is a final grade.
+ */
+type StudentSheetView = NonNullable<ReturnType<typeof useStudentSheetView>["data"]>;
+
+function summarizeSheet(
+  columns: StudentSheetView["columns"],
+  cells: Record<string, string>,
+): { earned: number; max: number; requirements: number; failed: number } | null {
+  if (columns.some((c) => c.type === "formula")) return null;
+  const scored = columns.filter((c) => c.type === "number" && c.maxPoints);
+  if (scored.length < 2) return null;
+  let earned = 0;
+  let max = 0;
+  let requirements = 0;
+  let failed = 0;
+  for (const col of scored) {
+    const value = parseFloat(cells[col.id] ?? "");
+    max += col.maxPoints ?? 0;
+    if (!isNaN(value)) earned += value;
+    const threshold = effectivePassThreshold(col);
+    if (threshold != null) {
+      requirements += 1;
+      if (isNaN(value) || value < threshold) failed += 1;
+    }
+  }
+  return { earned, max, requirements, failed };
 }

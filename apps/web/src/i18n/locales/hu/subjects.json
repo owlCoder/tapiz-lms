@@ -197,7 +197,10 @@
       "notEntered": "Az oktató még nem vitte be a pontjaidat ebbe a táblázatba.",
       "passed": "Teljesítve",
       "failed": "Nem teljesítve",
-      "passReq": "Átmenő: ≥{{threshold}}"
+      "passReq": "Átmenő: ≥{{threshold}}",
+      "total": "Összesen",
+      "requirementsMet": "Minden feltétel teljesítve",
+      "requirementsMissing": "Nem teljesített feltételek: {{failed}} / {{total}}"
     }
   },
   "materials": {

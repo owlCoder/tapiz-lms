@@ -202,12 +202,6 @@ export default function StudentDashboard() {
           timeStr={timeStr}
           greeting={greeting}
           firstName={profile?.firstName ?? "studente"}
-          enrolledSubjectsCount={enrolledSubjects.length}
-          overallAttendancePct={overallAttendancePct}
-          hasSelectedSubject={Boolean(effectiveSubjectId)}
-          enrollmentLabel={t("student.blocks.enrollment")}
-          attendanceLabel={t("student.blocks.attendance")}
-          forSubjectLabel={t("student.blocks.forSubject")}
           facultyLogoUrl={user?.facultyLogoUrl}
           facultyName={user?.facultyName}
           facultyShortName={user?.facultyShortName}
@@ -277,7 +271,6 @@ export default function StudentDashboard() {
               <SectionHeader id="student-overview-heading" title={t("student.sections.overview")} />
               <div className="flex flex-col gap-4">
                 <DashboardBento
-                  subject={selectedSubject}
                   attendancePct={overallAttendancePct}
                   perTypeDataList={perTypeDataList}
                 />

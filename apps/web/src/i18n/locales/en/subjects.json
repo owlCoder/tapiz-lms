@@ -197,7 +197,10 @@
       "notEntered": "The assistant hasn't entered your points in this sheet yet.",
       "passed": "Passed",
       "failed": "Not passed",
-      "passReq": "Pass: ≥{{threshold}}"
+      "passReq": "Pass: ≥{{threshold}}",
+      "total": "Total",
+      "requirementsMet": "All requirements met",
+      "requirementsMissing": "Requirements not met: {{failed}} of {{total}}"
     }
   },
   "materials": {

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
-import { Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
@@ -25,6 +24,8 @@ export function QrScannerModal({ onClose }: Props) {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [status, setStatus] = useState<ScanStatus>("scanning");
   const [message, setMessage] = useState("");
+  // Bumped by "try again": restarts the camera effect instead of reloading the whole app.
+  const [attempt, setAttempt] = useState(0);
 
   const stopAll = () => {
     if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
@@ -90,43 +91,26 @@ export function QrScannerModal({ onClose }: Props) {
       });
     return () => { cancelled = true; stopAll(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt]);
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") handleClose(); };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const retry = () => {
+    setMessage("");
+    setStatus("scanning");
+    setAttempt((value) => value + 1);
+  };
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-200 flex items-end justify-center p-0 sm:items-center sm:p-4"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 74%, transparent)", backdropFilter: "blur(8px)" }}
-      onClick={(e) => e.target === e.currentTarget && handleClose()}
+
+  return (
+    <BaseModal
+      isOpen
+      onClose={handleClose}
+      title={t("account.qrScanning")}
+      subtitle={t("account.qrScanInstruction")}
+      icon={<QrCode size={20} />}
+      size="sm"
+      closeLabel={t("account.qrScanClose")}
     >
-      <div role="dialog" aria-modal="true" aria-label={t("account.qrScanning")} className="w-full overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) animate-scale-in motion-reduce:animate-none sm:max-w-md sm:rounded-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 bg-ink-200/70 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><QrCode size={18} /></span>
-            <div>
-              <h2 className="font-display text-sm-plus font-bold text-txt-1">{t("account.qrScanning")}</h2>
-              <p className="mt-0.5 text-xs text-txt-2">{t("account.qrScanInstruction")}</p>
-            </div>
-          </div>
-          <button type="button" aria-label={t("account.qrScanClose")} onClick={handleClose} className="grid size-9 place-items-center rounded-xl border border-transparent text-txt-3 transition-colors motion-reduce:transition-none hover:border-border hover:bg-ink-300 hover:text-txt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/65">
-            <X size={16} />
-          </button>
-        </div>
-
-        {/* Body */}
-        <div className="flex flex-col items-center gap-4 p-5">
+        <div className="flex flex-col items-center gap-4">
           {(status === "scanning") && (
             <>
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-hi/70 bg-black shadow-inner">
@@ -153,6 +137,9 @@ export function QrScannerModal({ onClose }: Props) {
                 <X size={22} />
               </span>
               <p className="text-sm text-txt-2">{t("account.qrScanError")}</p>
+              <Button variant="secondary" icon={<RefreshCw size={14} />} onClick={retry}>
+                {t("account.qrScanning")}
+              </Button>
             </div>
           )}
 
@@ -174,15 +161,13 @@ export function QrScannerModal({ onClose }: Props) {
               <Button
                 variant="secondary"
                 icon={<RefreshCw size={14} />}
-                onClick={() => { setStatus("scanning"); window.location.reload(); }}
+                onClick={retry}
               >
                 {t("account.qrScanning")}
               </Button>
             </div>
           )}
         </div>
-      </div>
-    </div>,
-    document.body
+    </BaseModal>
   );
 }

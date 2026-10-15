@@ -59,8 +59,8 @@
     },
     "bento": {
       "status": "Statut",
-      "atRisk": "type(s) à risque",
-      "allGood": "tout va bien"
+      "atRisk": "Présence sous le seuil requis",
+      "allGood": "Présence conforme"
     },
     "blocks": {
       "enrollment": "Inscription aux cours",

@@ -197,7 +197,10 @@
       "notEntered": "Асистент још није унео ваше поене у ову табелу.",
       "passed": "Положено",
       "failed": "Није положено",
-      "passReq": "Пролаз: ≥{{threshold}}"
+      "passReq": "Пролаз: ≥{{threshold}}",
+      "total": "Укупно",
+      "requirementsMet": "Сви услови испуњени",
+      "requirementsMissing": "Неиспуњено услова: {{failed}} од {{total}}"
     }
   },
   "materials": {

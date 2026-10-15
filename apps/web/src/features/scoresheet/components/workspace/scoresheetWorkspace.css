@@ -312,6 +312,23 @@ tbody tr:hover .scoresheet-frozen-index {
 @media (max-width: 640px) {
   .scoresheet-workspace-header { padding-inline: 0.75rem; }
   .scoresheet-save-state { border-left: 0; padding-left: 0; }
+
+  /* On a phone two frozen columns took 16rem of ~24rem, leaving scores barely visible. Keep only
+     the student name frozen (narrower) and let the index scroll with the scores. */
+  .scoresheet-frozen-student {
+    width: 7.5rem;
+    min-width: 7.5rem;
+    max-width: 7.5rem;
+    box-shadow: 0.3rem 0 0.65rem color-mix(in srgb, var(--color-ink-400) 16%, transparent);
+  }
+
+  .scoresheet-frozen-index {
+    position: static;
+    width: 5rem;
+    min-width: 5rem;
+    max-width: 5rem;
+    box-shadow: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -197,7 +197,10 @@
       "notEntered": "L'assistant n'a pas encore saisi vos points dans cette feuille.",
       "passed": "Validé",
       "failed": "Non validé",
-      "passReq": "Réussite : ≥{{threshold}}"
+      "passReq": "Réussite : ≥{{threshold}}",
+      "total": "Total",
+      "requirementsMet": "Toutes les conditions sont remplies",
+      "requirementsMissing": "Conditions non remplies : {{failed}} sur {{total}}"
     }
   },
   "materials": {

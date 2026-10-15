@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { Tooltip } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ActionMenu, Button } from "@tapizlabs/ui";
 
 function formatDt(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
@@ -101,11 +101,6 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
       ) : null}
 
       <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border/50 pt-4">
-        <Tooltip text={t("card.tooltipLink")}>
-          <Button variant="muted-primary" size="sm" icon={<Icon.Copy size={14} />} onClick={() => copyLink(form.publicToken)}>
-            {t("card.btnLink")}
-          </Button>
-        </Tooltip>
         <Tooltip text={t("card.tooltipResponses")}>
           <Button variant="primary" size="sm" icon={<Icon.Table size={14} />} onClick={onResponses}>
             {t("card.btnResponses")}
@@ -116,31 +111,34 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
             {t("card.btnEdit")}
           </Button>
         </Tooltip>
-        <Tooltip text={canToggleActive ? (form.isActive ? t("card.tooltipDeactivate") : t("card.tooltipActivate")) : t("card.tooltipDeactivateDisabled")}>
-          <Button
-            variant={form.isActive ? "outline-secondary" : "success"}
-            size="sm"
-            icon={form.isActive ? <Icon.EyeOff size={14} /> : <Icon.Eye size={14} />}
-            onClick={onToggleActive}
-            disabled={!canToggleActive}
-          >
-            {form.isActive ? t("card.btnDeactivate") : t("card.btnActivate")}
-          </Button>
-        </Tooltip>
-        {isOwner && (
-          <Tooltip text={t("share.tooltip")}>
-            <Button variant="secondary" size="sm" icon={<Icon.Users size={14} />} onClick={onShare}>
-              {t("share.btn")}
-            </Button>
-          </Tooltip>
-        )}
-        {isOwner && (
-          <Tooltip text={t("card.tooltipDelete")}>
-            <Button variant="danger" size="sm" icon={<Icon.Trash size={14} />} onClick={onDelete}>
-              {t("card.btnDelete")}
-            </Button>
-          </Tooltip>
-        )}
+        {/* Less frequent actions live in one menu so the card keeps two clear entry points. */}
+        <ActionMenu
+          label={t("responses.actions")}
+          icon={<Icon.Gear size={13} />}
+          buttonVariant="secondary"
+          buttonSize="sm"
+          items={[
+            {
+              key: "link",
+              label: t("card.btnLink"),
+              icon: <Icon.Copy size={13} />,
+              onSelect: () => copyLink(form.publicToken),
+            },
+            {
+              key: "toggle",
+              label: form.isActive ? t("card.btnDeactivate") : t("card.btnActivate"),
+              icon: form.isActive ? <Icon.EyeOff size={13} /> : <Icon.Eye size={13} />,
+              disabled: !canToggleActive,
+              onSelect: onToggleActive,
+            },
+            ...(isOwner
+              ? [
+                  { key: "share", label: t("share.btn"), icon: <Icon.Users size={13} />, onSelect: onShare },
+                  { key: "delete", label: t("card.btnDelete"), icon: <Icon.Trash size={13} />, danger: true, onSelect: onDelete },
+                ]
+              : []),
+          ]}
+        />
       </div>
     </article>
   );
