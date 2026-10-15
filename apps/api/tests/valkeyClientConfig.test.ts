@@ -56,3 +56,20 @@ test("commands queue only until the first connection attempt settles, then fail 
   client.disconnect();
   assert.equal(await queued, "rejected");
 });
+
+test("a reconnect after a healthy connection (server idle timeout) queues again; one after a failure does not", () => {
+  process.env.VALKEY_URL = "redis://127.0.0.1:1";
+  setValkeyClient(null);
+  const client = getValkeyClient();
+
+  client.emit("ready");
+  assert.equal(client.options.enableOfflineQueue, false);
+  client.emit("reconnecting");
+  assert.equal(client.options.enableOfflineQueue, true);
+
+  client.emit("error", new Error("connect ECONNREFUSED"));
+  assert.equal(client.options.enableOfflineQueue, false);
+  client.emit("reconnecting");
+  assert.equal(client.options.enableOfflineQueue, false);
+  client.disconnect();
+});

@@ -54,8 +54,8 @@ export function getValkeyClient(): Redis {
       ...(url?.startsWith("rediss://") ? { tls: { rejectUnauthorized: true } } : {}),
       lazyConnect: true,
       enableReadyCheck: false,
-      // Queue only while the FIRST connection is being established (see the
-      // ready/error handlers below), then fail fast. With the queue off from the
+      // Queue only while (re)connecting from a healthy state (see the
+      // ready/reconnecting/error handlers below), then fail fast. With the queue off from the
       // start, every command sent during a cold instance's TLS handshake was
       // rejected instantly ("Stream isn't writeable"), pushing the first burst of
       // QR scans on each new instance onto the multi-query DB fallback — exactly
@@ -78,14 +78,19 @@ export function getValkeyClient(): Redis {
       reconnectOnError: (err) => err.message.includes("READONLY") || err.message.includes("NR_CLOSED"),
     });
 
-    // After the first successful connect (or the first failure), revert to fail-fast:
-    // during a later outage a queued command that resolves seconds later is worse than
-    // an immediate miss, because every hot path has its own DB fallback.
+    // Queue only while (re)connecting from a healthy state: the first connect, and the
+    // reconnect after the server drops an idle connection (Aiven `valkey_timeout`, 300s),
+    // which a warm instance hits on its next burst. Once a connection attempt fails,
+    // revert to fail-fast: during a real outage a queued command that resolves seconds
+    // later is worse than an immediate miss, because every hot path has a DB fallback.
     const instance = client;
-    const disableOfflineQueue = () => { instance.options.enableOfflineQueue = false; };
-    client.once("ready", disableOfflineQueue);
+    let healthy = true;
+    const setOfflineQueue = (enabled: boolean) => { instance.options.enableOfflineQueue = enabled; };
+    client.on("ready", () => { healthy = true; setOfflineQueue(false); });
+    client.on("reconnecting", () => { if (healthy) setOfflineQueue(true); });
     client.on("error", (err: Error) => {
-      disableOfflineQueue();
+      healthy = false;
+      setOfflineQueue(false);
       (valkeyLogger ?? getAppLogger()).error("[Valkey] connection error", err.message);
     });
   }
