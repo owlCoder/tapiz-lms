@@ -1,16 +1,18 @@
-import * as Icon from "@tapizlabs/ui";
+import { Button, Check, ChevronLeft, ChevronRight, Edit, X } from "@tapizlabs/ui";
 
 interface DetailModalFooterProps {
   editing: boolean;
   saving: boolean;
   hasPrev: boolean;
   hasNext: boolean;
+  showEditButton: boolean;
+  editLabel: string;
   saveLabel: string;
-  savingLabel: string;
   cancelLabel: string;
   prevLabel: string;
   nextLabel: string;
   keyboardHintLabel: string;
+  onStartEdit: () => void;
   onCancelEdit: () => void;
   onSave: () => void;
   onPrev: (() => void) | null;
@@ -22,54 +24,48 @@ export function DetailModalFooter({
   saving,
   hasPrev,
   hasNext,
+  showEditButton,
+  editLabel,
   saveLabel,
-  savingLabel,
   cancelLabel,
   prevLabel,
   nextLabel,
   keyboardHintLabel,
+  onStartEdit,
   onCancelEdit,
   onSave,
   onPrev,
   onNext,
 }: DetailModalFooterProps) {
+  if (editing) {
+    return (
+      <div className="flex w-full items-center justify-end gap-2">
+        <Button variant="ghost" size="sm" icon={<X size={14} />} onClick={onCancelEdit} disabled={saving}>
+          {cancelLabel}
+        </Button>
+        <Button variant="primary" size="sm" icon={<Check size={14} />} onClick={onSave} loading={saving}>
+          {saveLabel}
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex shrink-0 items-center justify-between border-t border-border/60 bg-ink-100/45 px-5 py-3.5">
-      {editing ? (
-        <>
-          <button
-            onClick={onCancelEdit}
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-border/65 px-3 text-xs font-semibold text-txt-3 transition-colors hover:bg-ink-300/55 hover:text-txt-1"
-          >
-            <Icon.X size={13} /> {cancelLabel}
-          </button>
-          <button
-            onClick={onSave}
-            disabled={saving}
-            className="flex h-9 items-center gap-1.5 rounded-xl bg-primary-500 px-4 text-xs font-semibold text-white transition-colors disabled:opacity-60"
-          >
-            {saving ? savingLabel : <><Icon.Check size={13} /> {saveLabel}</>}
-          </button>
-        </>
-      ) : (
-        <>
-          <button
-            onClick={onPrev ?? undefined}
-            disabled={!hasPrev}
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-border/55 px-3 text-sm font-medium text-txt-3 transition-colors disabled:cursor-not-allowed disabled:opacity-30 sm:text-xs"
-          >
-            <Icon.ChevronLeft size={14} /> {prevLabel}
-          </button>
-          <span className="hidden text-xs text-txt-4 sm:inline">{keyboardHintLabel}</span>
-          <button
-            onClick={onNext ?? undefined}
-            disabled={!hasNext}
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-border/55 px-3 text-sm font-medium text-txt-3 transition-colors disabled:cursor-not-allowed disabled:opacity-30 sm:text-xs"
-          >
-            {nextLabel} <Icon.ChevronRight size={14} />
-          </button>
-        </>
-      )}
+    <div className="flex w-full items-center justify-between gap-2">
+      <Button variant="secondary" size="sm" icon={<ChevronLeft size={14} />} onClick={onPrev ?? undefined} disabled={!hasPrev}>
+        {prevLabel}
+      </Button>
+      <div className="flex items-center gap-3">
+        <span className="hidden text-xs text-txt-4 md:inline">{keyboardHintLabel}</span>
+        {showEditButton && (
+          <Button variant="muted-primary" size="sm" icon={<Edit size={14} />} onClick={onStartEdit}>
+            {editLabel}
+          </Button>
+        )}
+      </div>
+      <Button variant="secondary" size="sm" iconRight={<ChevronRight size={14} />} onClick={onNext ?? undefined} disabled={!hasNext}>
+        {nextLabel}
+      </Button>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { useIntegrationCatalog } from "../../features/integrationCatalog";
 import { useNamespace } from "../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "../../shared/components/ui/ThemedPageHeader";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
-import { CalendarMonth, Database, EmptyState, FileText, HardDrive, Info, InfoBanner, Mail, MetricCard, Server, SectionCard, StatusBadge, Surface, CheckCircle, Clock, Shield } from "@tapizlabs/ui";
+import { CalendarMonth, Database, EmptyState, FileText, HardDrive, Info, InfoBanner, Mail, MetricCard, Server, SectionCard, StatusBadge, Surface, CheckCircle, Clock, Shield, FormError } from "@tapizlabs/ui";
 import type { IntegrationCatalogEntry, IntegrationCatalogProvider } from "@tapizlabs/sdk/integration-catalog";
 
 const icons = { email: Mail, storage: HardDrive, pdf: FileText, excel: Database, calendar: CalendarMonth } as const;
@@ -131,7 +131,7 @@ export default function IntegrationCatalogPage() {
       />
 
       {catalog.isLoading ? <PageLoadingState size="compact" /> : catalog.isError ? (
-        <Surface radius="xl" padding="md"><p className="text-sm text-danger-300">{t("integrationCatalog.error")}</p></Surface>
+        <Surface radius="xl" padding="md"><FormError message={t("integrationCatalog.error")} /></Surface>
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-3">

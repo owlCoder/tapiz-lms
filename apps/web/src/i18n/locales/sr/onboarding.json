@@ -2,6 +2,7 @@
   "step": "Korak {{index}} od {{total}}",
   "back": "Nazad",
   "skip": "Preskočite vodič",
+  "subjectFallback": "predmet",
   "welcome": {
     "description": "Tapiz je platforma za evidenciju i analitiku prisustva studenata. Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.",
     "features": {

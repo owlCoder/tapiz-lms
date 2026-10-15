@@ -1,8 +1,7 @@
-import { createPortal } from "react-dom";
+import { BaseModal, Eye } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import {
   DetailModalFooter,
-  DetailModalHeader,
   EditableQuestionField,
   ReadOnlyAnswerField,
   formatSubmittedAt,
@@ -31,59 +30,54 @@ export function DetailModal({
     onSave,
   });
 
-  return createPortal(
-    <div className="fixed inset-0 z-9999 flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={manager.editing ? undefined : onClose} />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("modal.responseTitle", { index: index + 1 })}
-        className="relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) animate-scale-in sm:max-h-[90vh] sm:rounded-2xl"
-      >
-        <DetailModalHeader
-          title={t("modal.responseTitle", { index: index + 1 })}
-          submittedAt={formatSubmittedAt(response.submittedAt, i18n.language)}
-          showEditButton={Boolean(isOwner && onSave && !manager.editing)}
-          showCloseButton={!manager.editing}
-          editLabel={t("modal.edit")}
-          onStartEdit={manager.startEditing}
-          onClose={onClose}
-        />
-
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
-          {questions.map((question) =>
-            manager.editing ? (
-              <EditableQuestionField
-                key={question.id}
-                question={question}
-                value={manager.draft[question.id]}
-                onSetField={manager.setField}
-                onToggleCheckbox={manager.toggleCheckbox}
-              />
-            ) : (
-              <ReadOnlyAnswerField key={question.id} question={question} answer={response.answers[question.id]} noAnswerLabel={t("modal.noAnswer")} />
-            ),
-          )}
-        </div>
-
+  return (
+    <BaseModal
+      isOpen
+      onClose={onClose}
+      title={t("modal.responseTitle", { index: index + 1 })}
+      subtitle={formatSubmittedAt(response.submittedAt, i18n.language)}
+      icon={<Eye size={20} />}
+      size="lg"
+      xShown={!manager.editing}
+      closeOnBackdrop={!manager.editing}
+      // Escape is owned by useDetailModalManager: it cancels an edit instead of closing.
+      closeOnEscape={false}
+      footer={
         <DetailModalFooter
           editing={manager.editing}
           saving={manager.saving}
           hasPrev={Boolean(onPrev)}
           hasNext={Boolean(onNext)}
+          showEditButton={Boolean(isOwner && onSave)}
+          editLabel={t("modal.edit")}
           saveLabel={t("modal.save")}
-          savingLabel={t("modal.saving")}
           cancelLabel={t("modal.cancel")}
           prevLabel={t("modal.prev")}
           nextLabel={t("modal.next")}
           keyboardHintLabel={t("modal.keyboardNav")}
+          onStartEdit={manager.startEditing}
           onCancelEdit={manager.cancelEditing}
           onSave={() => void manager.saveChanges()}
           onPrev={onPrev}
           onNext={onNext}
         />
+      }
+    >
+      <div className="space-y-4">
+        {questions.map((question) =>
+          manager.editing ? (
+            <EditableQuestionField
+              key={question.id}
+              question={question}
+              value={manager.draft[question.id]}
+              onSetField={manager.setField}
+              onToggleCheckbox={manager.toggleCheckbox}
+            />
+          ) : (
+            <ReadOnlyAnswerField key={question.id} question={question} answer={response.answers[question.id]} noAnswerLabel={t("modal.noAnswer")} />
+          ),
+        )}
       </div>
-    </div>,
-    document.body,
+    </BaseModal>
   );
 }

@@ -15,6 +15,7 @@ import {
   Pagination,
   SidePanel,
   X,
+  CheckSquare,
 } from "@tapizlabs/ui";
 import { MAX_PUBLISHED_FLASHCARD_QUESTIONS } from "@tapizlabs/sdk/flashcards";
 import { usePublishFromBank } from "../hooks/usePublishedFlashcards";
@@ -145,7 +146,7 @@ export function PublishFlashcardsPanel({
           <p className="text-sm text-txt-4">
             {t("publish.selectedCount", { count: selectedIds.length })}
           </p>
-          <Button size="sm" variant="secondary" onClick={selectPage} disabled={questions.length === 0 || atCap}>
+          <Button icon={<CheckSquare size={14} />} size="sm" variant="secondary" onClick={selectPage} disabled={questions.length === 0 || atCap}>
             {t("publish.selectPage")}
           </Button>
         </div>

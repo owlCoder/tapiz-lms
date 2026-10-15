@@ -26,7 +26,6 @@ export function LanguageSection() {
     <div>
       <SettingsPageSection
         title={tSettings("language.displayTitle")}
-        description={tSettings("page.descriptions.language")}
       >
         <div className="settings-surface rounded-2xl border border-border/55 bg-ink-000/42 p-4 shadow-sm sm:p-5">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] sm:items-center">

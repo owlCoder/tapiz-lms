@@ -1,7 +1,7 @@
 // Wrapper section that shows the formula input when a formula column is selected.
 import { Column } from "../../../../shared/models/Column";
 import { FormulaBuilder } from "./FormulaBuilder";
-import { Info, Check } from "@tapizlabs/ui";
+import { Check, FormError } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface FormulaSectionProps {
@@ -20,9 +20,7 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
 
       {formulaError && (
-        <p className="text-2xs text-warn flex items-center gap-1">
-          <Info size={10} /> {formulaError}
-        </p>
+        <FormError message={formulaError} />
       )}
       {formula && !formulaError && (
         <p className="text-2xs text-good flex items-center gap-1">

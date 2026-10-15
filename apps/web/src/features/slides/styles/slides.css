@@ -187,7 +187,7 @@
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--color-txt-3);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
 }
@@ -456,7 +456,7 @@
 }
 
 .slides-review-command strong {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 650;
 }
 
@@ -464,7 +464,7 @@
   margin-top: 2px;
   overflow: hidden;
   color: var(--color-txt-4);
-  font-size: 10px;
+  font-size: 0.625rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -547,7 +547,7 @@
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 6px;
   padding: 6px;
-  font-size: 9px;
+  font-size: 0.5625rem;
   line-height: 1;
 }
 
@@ -609,7 +609,7 @@
   padding: 0 8px;
   border-radius: 8px;
   color: var(--color-txt-2);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   text-align: left;
   transition: background 130ms ease, color 130ms ease;
@@ -646,12 +646,12 @@
 .slides-compact-slider > span {
   margin-bottom: 2px;
   gap: 8px;
-  font-size: 10px;
+  font-size: 0.625rem;
   line-height: 12px;
 }
 
 .slides-compact-slider > span > span:last-child {
-  font-size: 9px;
+  font-size: 0.5625rem;
 }
 
 .slides-compact-slider > input {
@@ -704,7 +704,7 @@
 
 .slides-theme-chip small {
   overflow: hidden;
-  font-size: 8px;
+  font-size: 0.5rem;
   font-weight: 650;
   line-height: 13px;
   text-overflow: ellipsis;
@@ -734,7 +734,7 @@
   align-self: end;
   overflow: hidden;
   color: var(--color-txt-4);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   line-height: 14px;
   text-align: center;
@@ -925,7 +925,7 @@ html.dark .slides-player {
   display: block;
   overflow: hidden;
   color: var(--slides-player-text);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -934,7 +934,7 @@ html.dark .slides-player {
 .slides-player-subtitle {
   display: block;
   color: var(--slides-player-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .slides-player-topbar {
@@ -1073,12 +1073,12 @@ html.dark .slides-player {
 
 .slides-player-counter strong {
   color: var(--slides-player-text);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .slides-player-counter span {
   color: var(--slides-player-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .slides-player-notes {
@@ -1103,7 +1103,7 @@ html.dark .slides-player {
   display: block;
   margin-bottom: 6px;
   color: var(--color-primary-300);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1111,7 +1111,7 @@ html.dark .slides-player {
 
 .slides-player-notes p {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 
@@ -1177,7 +1177,7 @@ html.dark .slides-player {
   border-radius: 8px;
   background: rgba(8, 10, 15, 0.78);
   color: #fff;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
   backdrop-filter: blur(8px);
 }
@@ -1185,7 +1185,7 @@ html.dark .slides-player {
 .slides-player-overview-title {
   margin-top: 4px;
   color: var(--slides-player-text);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 650;
   letter-spacing: -0.02em;
 }

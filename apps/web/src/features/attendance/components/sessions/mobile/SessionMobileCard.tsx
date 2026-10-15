@@ -3,7 +3,7 @@
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
-import { formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { formatTime, formatDateLong } from "../../../../../utils/date";
 import { Users, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { TypeBadge } from "../TypeBadge";
@@ -35,7 +35,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
                     <span>
                       {t("sessionTable.colExpires")}:{" "}
                       <span className="text-txt-2 font-medium">
-                        {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
+                        {formatDateLong(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
                       </span>
                     </span>
                     <span>{formatDateLong(s.createdAt)}</span>

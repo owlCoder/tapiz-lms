@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { Check, Eye, FileUpload, Info, Lock, Select, X } from "@tapizlabs/ui";
+import { Check, Eye, FileUpload, Info, Lock, Select, X, FormError } from "@tapizlabs/ui";
 import { Button, InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
@@ -144,9 +144,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
           </Button>
         </div>
 
-        {columns.length === 0 && (
-          <p className="text-xs text-warn">{t("bulkImport.noColumns")}</p>
-        )}
+        {columns.length === 0 && <FormError message={t("bulkImport.noColumns")} />}
 
         {/* Preview summary + table. */}
         {previewResult && (

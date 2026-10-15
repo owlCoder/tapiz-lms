@@ -9,6 +9,14 @@ import { RollingTokenStrip } from "./RollingTokenStrip";
 import { DEFAULT_ROLL_INTERVAL_MS, PREFETCH_MS } from "./constants";
 import type { RollingQRCardProps } from "./types";
 
+/** m:ss under an hour, h:mm:ss above it (minutes alone turned a long session into "413100:38"). */
+function formatCountdown(totalSeconds: number): string {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`;
+}
+
 export const RollingQRCard = memo(function RollingQRCard({
   initial,
   onRotated,
@@ -118,11 +126,11 @@ export const RollingQRCard = memo(function RollingQRCard({
       const expired = remaining <= 0;
 
       if (timerDisplayRef.current) {
-        timerDisplayRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        timerDisplayRef.current.textContent = formatCountdown(remaining);
         timerDisplayRef.current.className = `font-mono font-semibold`;
       }
       if (headerTimerRef.current) {
-        headerTimerRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        headerTimerRef.current.textContent = formatCountdown(remaining);
         headerTimerRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-signal-400" : "text-good"}`;
       }
       if (progressBarRef.current) {

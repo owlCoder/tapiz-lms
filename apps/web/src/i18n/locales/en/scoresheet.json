@@ -219,7 +219,9 @@
     "legendAdded": "Added",
     "legendRemoved": "Removed",
     "legendChanged": "Changed",
-    "legendUnchanged": "Unchanged"
+    "legendUnchanged": "Unchanged",
+    "currentSheet": "Current sheet",
+    "totalChanges": "Total changes: {{total}}"
   },
   "versionTable": {
     "colName": "Name",

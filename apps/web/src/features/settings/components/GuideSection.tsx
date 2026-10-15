@@ -118,7 +118,6 @@ export function GuideSection({ onStartWizard }: { onStartWizard: () => void }) {
     <div>
       <SettingsPageSection
         title={t("guide.overviewTitle", { defaultValue: t("nav.guide") })}
-        description={t("page.descriptions.guide")}
       >
         <GuideTimeline
           intro={intro}

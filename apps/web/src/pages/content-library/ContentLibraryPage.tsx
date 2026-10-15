@@ -9,6 +9,8 @@ import {
   SearchInput,
   Select,
   Surface,
+  RefreshCw,
+  X,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
@@ -319,7 +321,7 @@ export default function ContentLibraryPage() {
         </div>
         {hasActiveFilters ? (
           <div className="mt-3 flex justify-end">
-            <Button type="button" variant="secondary" size="sm" onClick={clearFilters}>
+            <Button icon={<X size={14} />} type="button" variant="secondary" size="sm" onClick={clearFilters}>
               {t("contentLibrary.filters.clear")}
             </Button>
           </div>
@@ -333,7 +335,7 @@ export default function ContentLibraryPage() {
       ) : collections.isError ? (
         <Surface className="space-y-3 p-8 text-center" radius="xl">
           <p className="text-sm text-txt-2">{t("contentLibrary.loadError")}</p>
-          <Button type="button" variant="secondary" size="sm" onClick={() => void collections.refetch()}>
+          <Button icon={<RefreshCw size={14} />} type="button" variant="secondary" size="sm" onClick={() => void collections.refetch()}>
             {t("common.refresh")}
           </Button>
         </Surface>

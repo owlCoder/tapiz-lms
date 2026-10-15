@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, InfoBanner } from "@tapizlabs/ui";
+import { Button, InfoBanner, X, Maximize } from "@tapizlabs/ui";
 
 interface AttemptLockdownBannerProps {
   isFullscreen: boolean;
@@ -41,7 +41,7 @@ export function AttemptLockdownBanner({
         <div className="min-w-0 flex-1">
           <InfoBanner variant="warn" text={t("attempt.lockdown.enterPrompt")} />
         </div>
-        <Button size="xs" variant="primary" onClick={() => void onEnterFullscreen()}>
+        <Button icon={<Maximize size={13} />} size="xs" variant="primary" onClick={() => void onEnterFullscreen()}>
           {t("attempt.lockdown.enterAction")}
         </Button>
       </div>
@@ -54,7 +54,7 @@ export function AttemptLockdownBanner({
         <div className="min-w-0 flex-1">
           <InfoBanner variant="warn" text={t("attempt.lockdown.recorded", { count: lossCount })} />
         </div>
-        <Button size="xs" variant="secondary" onClick={onDismissWarning}>
+        <Button icon={<X size={13} />} size="xs" variant="secondary" onClick={onDismissWarning}>
           {t("attempt.lockdown.dismiss")}
         </Button>
       </div>

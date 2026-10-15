@@ -7,5 +7,5 @@ export { FormResponseStatsView } from "./form-response-stats-view";
 export { ResponsesLoadingSkeleton } from "./LoadingSkeleton";
 export { ResponsesStats } from "./ResponsesStats";
 export { ResponsesTable } from "./ResponsesTable";
-export { DetailModalFooter, DetailModalHeader, EditableQuestionField, ReadOnlyAnswerField, useDetailModalManager, isUrl, formatSubmittedAt } from "./detail-modal";
+export { DetailModalFooter, EditableQuestionField, ReadOnlyAnswerField, useDetailModalManager, isUrl, formatSubmittedAt } from "./detail-modal";
 export type { Question, DetailModalProps } from "./detail-modal";

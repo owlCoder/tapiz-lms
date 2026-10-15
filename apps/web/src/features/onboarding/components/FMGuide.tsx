@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActivityMenu, BaseModal, Button, Fingerprint, Layers, Shield, Users } from "@tapizlabs/ui";
+import { ActivityMenu, BaseModal, Button, Fingerprint, Layers, Shield, Users, X } from "@tapizlabs/ui";
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -48,7 +48,7 @@ export function FMGuide({ open, onClose }: Props) {
         </div>
 
         <div className="flex justify-end border-t border-border/55 pt-4">
-          <Button variant="primary" size="sm" onClick={onClose}>{t("fmGuide.close")}</Button>
+          <Button icon={<X size={14} />} variant="primary" size="sm" onClick={onClose}>{t("fmGuide.close")}</Button>
         </div>
       </div>
     </BaseModal>

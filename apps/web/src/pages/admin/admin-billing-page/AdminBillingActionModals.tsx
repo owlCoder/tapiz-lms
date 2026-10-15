@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Ban, BaseModal, Button, CheckCircle, Input, Textarea, useToast } from "@tapizlabs/ui";
+import { Ban, BaseModal, Button, CheckCircle, Input, Textarea, useToast, X } from "@tapizlabs/ui";
 import { Field } from "../../../features/admin";
 import { useInvoices } from "../../../features/billing";
 import { extractError } from "./types";
@@ -41,7 +41,7 @@ export function AdminBillingActionModals({ invoices, payModal, setPayModal, void
             />
           </Field>
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setPayModal(null)}>{tc("common.cancel")}</Button>
+            <Button icon={<X size={16} />} variant="secondary" onClick={() => setPayModal(null)}>{tc("common.cancel")}</Button>
             <Button
               variant="primary"
               icon={<CheckCircle size={14} />}
@@ -92,7 +92,7 @@ export function AdminBillingActionModals({ invoices, payModal, setPayModal, void
             />
           </Field>
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setVoidModal(null)}>{tc("common.cancel")}</Button>
+            <Button icon={<X size={16} />} variant="secondary" onClick={() => setVoidModal(null)}>{tc("common.cancel")}</Button>
             <Button
               variant="danger"
               icon={<Ban size={14} />}

@@ -1,10 +1,8 @@
 // Desktop table showing saved sheet versions with diff-select and vs-current support.
-import React from "react";
 import { Trash, Compare, GitCompare } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { Spinner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
@@ -88,18 +86,13 @@ export function VersionTable({
           return (
             <div className="flex items-center justify-end gap-1">
               {onSelectCompareBase && (
-                <button
-                  type="button"
-                  onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelectCompareBase(v); }}
-                  disabled={isCompareLoading}
-                  className={[
-                    "p-1.5 rounded-md transition-colors disabled:opacity-40",
-                    compareBase && !isCompareBase
-                      ? "text-primary-300 hover:bg-primary-300/8 font-semibold"
-                      : isCompareBase
-                        ? "text-primary-300 bg-primary-300/15"
-                        : "text-primary-300/60 hover:bg-primary-300/8",
-                  ].join(" ")}
+                <Button
+                  size="xs"
+                  iconOnly
+                  variant={isCompareBase ? "muted-primary" : "ghost"}
+                  icon={<Compare size={13} />}
+                  loading={isCompareLoading}
+                  onClick={(e) => { e.stopPropagation(); onSelectCompareBase(v); }}
                   title={
                     isCompareBase
                       ? t("versionTable.cancelCompareBase")
@@ -107,37 +100,29 @@ export function VersionTable({
                         ? t("versionTable.compareWith")
                         : t("versionTable.compareBase")
                   }
-                >
-                  {isCompareLoading
-                    ? <Spinner color="border-primary-300" />
-                    : <Compare size={12} />}
-                </button>
+                />
               )}
               {onVsCurrent && (
-                <button
-                  type="button"
-                  onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
-                  disabled={isVsCurrentLoading}
-                  className="p-1.5 rounded-md text-signal-400 hover:bg-signal-400/10 transition-colors disabled:opacity-40"
+                <Button
+                  size="xs"
+                  iconOnly
+                  variant="ghost"
+                  icon={<GitCompare size={13} />}
+                  loading={isVsCurrentLoading}
+                  onClick={(e) => { e.stopPropagation(); onVsCurrent(v); }}
                   title={t("versionTable.vsCurrentTitle")}
-                >
-                  {isVsCurrentLoading
-                    ? <Spinner color="border-signal-400" />
-                    : <GitCompare size={12} />}
-                </button>
+                />
               )}
               {onDelete && (
                 <Button
+                  size="xs"
+                  iconOnly
                   variant="outline-danger"
+                  icon={<Trash size={13} />}
+                  loading={deleting === v.id}
                   onClick={() => onDelete(v)}
-                  disabled={deleting === v.id}
-                  className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
                   title={t("versionTable.deleteTitle")}
-                >
-                  {deleting === v.id
-                    ? <Spinner color="border-warn" />
-                    : <Trash size={13} />}
-                </Button>
+                />
               )}
             </div>
           );

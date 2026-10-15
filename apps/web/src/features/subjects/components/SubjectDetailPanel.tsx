@@ -96,8 +96,8 @@ export function SubjectDetailPanel({
           <span className="text-txt-3 text-xs sm:text-sm wrap-break-word">
             {tr("detailPanel.inactiveMsgBefore")} <strong>{selectedSubject.name}</strong> {tr("detailPanel.inactiveMsgAfter")}
           </span>
-          <Button variant="primary" onClick={() => onActivate(selectedSubject)} className="w-full sm:w-auto">
-            <CheckCircle /> {tr("detailPanel.activateBtn")}
+          <Button variant="primary" icon={<CheckCircle size={16} />} onClick={() => onActivate(selectedSubject)} className="w-full sm:w-auto">
+            {tr("detailPanel.activateBtn")}
           </Button>
         </div>
       </div>

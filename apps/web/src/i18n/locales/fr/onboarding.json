@@ -2,6 +2,7 @@
   "step": "Étape {{index}} sur {{total}}",
   "back": "Retour",
   "skip": "Passer le guide",
+  "subjectFallback": "votre matière",
   "welcome": {
     "description": "Tapiz est une plateforme de suivi des présences et d'analyse pour les étudiants. Ce guide vous accompagne dans la configuration de base pour votre première matière.",
     "features": {

@@ -6,7 +6,7 @@ import type { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { TypeBadge } from "../TypeBadge";
 import { Users, Trash, ActionMenu, Gear } from "@tapizlabs/ui";
-import { formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { formatTime, formatDateLong } from "../../../../../utils/date";
 import { groupSessionsByNumberAndType, type SessionGroup } from "../types";
 
 interface TableProps {
@@ -33,7 +33,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
         <div className="flex flex-col gap-0.5">
           {g.sessions.map((s) => (
             <span key={s.id} className="text-xs text-txt-2">
-              {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
+              {formatDateLong(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
             </span>
           ))}
         </div>

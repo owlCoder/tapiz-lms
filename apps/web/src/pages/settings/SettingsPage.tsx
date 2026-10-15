@@ -18,6 +18,7 @@ import {
   Shield,
   User,
 } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useAuth } from "../../features/auth";
 import {
   AboutSection,
@@ -169,7 +170,13 @@ export default function SettingsPage() {
             ? current
             : next
         ));
-        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+        // Scroll only the tab strip horizontally. scrollIntoView also scrolled the window, so the
+        // page opened already scrolled past its header.
+        const listRect = list.getBoundingClientRect();
+        const tabRect = tab.getBoundingClientRect();
+        if (tabRect.left < listRect.left || tabRect.right > listRect.right) {
+          list.scrollTo({ left: Math.max(0, tab.offsetLeft - 16), behavior: "smooth" });
+        }
       });
     };
 
@@ -199,27 +206,10 @@ export default function SettingsPage() {
 
   return (
     <div className="settings-page-shell pb-16">
-      <header className="flex min-h-20 items-center border-b border-border/45">
-        <div className="flex items-center gap-3">
-          <span className="settings-heading-icon grid size-10 shrink-0 place-items-center rounded-xl border border-primary-300/15 bg-primary-300/7 text-primary-300 shadow-sm">
-            <Gear size={19} />
-          </span>
-          <h1 className="font-display text-xl font-bold tracking-tight text-txt-1 sm:text-2xl">
-            {t("sidebar.settings")}
-          </h1>
-        </div>
-      </header>
+      {/* The subtitle follows the selected tab, so each section is described once, at the top. */}
+      <PageHeader icon={<Gear size={18} />} title={t("sidebar.settings")} subtitle={active.description} />
 
-      <div className="py-6 sm:py-8">
-        <h2 className="font-display text-lg font-bold text-txt-1 sm:text-xl">
-          {active.label}
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-txt-2">
-          {active.description}
-        </p>
-      </div>
-
-      <div className="sticky top-14 z-20 -mx-4 border-b border-border/45 bg-ink-100/92 px-4 py-3 backdrop-blur-xl sm:top-0 sm:mx-0 sm:border-b-0 sm:bg-ink-100/88 sm:px-0">
+      <div className="sticky top-14 mt-5 z-20 -mx-4 border-b border-border/45 bg-ink-100/92 px-4 py-3 backdrop-blur-xl sm:top-0 sm:mx-0 sm:border-b-0 sm:bg-ink-100/88 sm:px-0">
         <div className="sm:hidden">
           <SettingsMobileNav
             activeId={active.id}

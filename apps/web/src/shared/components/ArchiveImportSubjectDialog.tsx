@@ -59,7 +59,7 @@ export function ArchiveImportSubjectDialog({
       closeLabel={cancelLabel}
       footer={(
         <div className="flex w-full gap-2">
-          <Button type="button" variant="secondary" fullWidth onClick={onClose} disabled={importing}>
+          <Button icon={<Icon.X size={16} />} type="button" variant="secondary" fullWidth onClick={onClose} disabled={importing}>
             {cancelLabel}
           </Button>
           <Button

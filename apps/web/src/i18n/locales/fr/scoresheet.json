@@ -208,6 +208,8 @@
     "legendChanged": "Modifié",
     "legendRemoved": "Supprimé",
     "legendUnchanged": "Inchangé",
+    "currentSheet": "Feuille actuelle",
+    "totalChanges": "Total des modifications : {{total}}",
     "tableSummary": "Vue diff tabulaire • {{rows}} lignes, {{cols}} colonnes"
   },
   "versionTable": {

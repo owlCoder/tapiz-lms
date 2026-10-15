@@ -102,26 +102,25 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
 
       <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border/50 pt-4">
         <Tooltip text={t("card.tooltipLink")}>
-          <Button className="h-8 min-h-8" variant="muted-primary" size="xs" icon={<Icon.Copy size={12} />} onClick={() => copyLink(form.publicToken)}>
+          <Button variant="muted-primary" size="sm" icon={<Icon.Copy size={14} />} onClick={() => copyLink(form.publicToken)}>
             {t("card.btnLink")}
           </Button>
         </Tooltip>
         <Tooltip text={t("card.tooltipResponses")}>
-          <Button className="h-8 min-h-8" variant="primary" size="xs" icon={<Icon.Table size={12} />} onClick={onResponses}>
+          <Button variant="primary" size="sm" icon={<Icon.Table size={14} />} onClick={onResponses}>
             {t("card.btnResponses")}
           </Button>
         </Tooltip>
         <Tooltip text={canEdit ? t("card.tooltipEdit") : t("card.tooltipEditDisabled")}>
-          <Button className="h-8 min-h-8" variant="secondary" size="xs" icon={<Icon.Edit size={12} />} onClick={onEdit} disabled={!canEdit}>
+          <Button variant="secondary" size="sm" icon={<Icon.Edit size={14} />} onClick={onEdit} disabled={!canEdit}>
             {t("card.btnEdit")}
           </Button>
         </Tooltip>
         <Tooltip text={canToggleActive ? (form.isActive ? t("card.tooltipDeactivate") : t("card.tooltipActivate")) : t("card.tooltipDeactivateDisabled")}>
           <Button
             variant={form.isActive ? "outline-secondary" : "success"}
-            size="xs"
-            className="h-8 min-h-8"
-            icon={form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
+            size="sm"
+            icon={form.isActive ? <Icon.EyeOff size={14} /> : <Icon.Eye size={14} />}
             onClick={onToggleActive}
             disabled={!canToggleActive}
           >
@@ -130,14 +129,14 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
         </Tooltip>
         {isOwner && (
           <Tooltip text={t("share.tooltip")}>
-            <Button className="h-8 min-h-8" variant="secondary" size="xs" icon={<Icon.Users size={12} />} onClick={onShare}>
+            <Button variant="secondary" size="sm" icon={<Icon.Users size={14} />} onClick={onShare}>
               {t("share.btn")}
             </Button>
           </Tooltip>
         )}
         {isOwner && (
           <Tooltip text={t("card.tooltipDelete")}>
-            <Button className="h-8 min-h-8" variant="danger" size="xs" icon={<Icon.Trash size={12} />} onClick={onDelete}>
+            <Button variant="danger" size="sm" icon={<Icon.Trash size={14} />} onClick={onDelete}>
               {t("card.btnDelete")}
             </Button>
           </Tooltip>

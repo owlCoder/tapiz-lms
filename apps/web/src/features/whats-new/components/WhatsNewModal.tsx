@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { BaseModal, Button, ChevronLeft, ChevronRight, Megaphone } from "@tapizlabs/ui";
+import { BaseModal, Button, ChevronLeft, ChevronRight, Megaphone, Check } from "@tapizlabs/ui";
 import { ProgressBar } from "../../onboarding/components/ProgressBar";
 import { TypeBadge } from "../../../pages/public/changelog/TypeBadge";
 import { useChangelogReleases } from "../../../pages/public/changelog/useChangelogReleases";
@@ -74,7 +74,7 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
                 </Button>
               )}
               {isLastSlide ? (
-                <Button onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
+                <Button icon={<Check size={16} />} onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
               ) : (
                 <Button iconRight={<ChevronRight size={14} />} onClick={() => setSlideIndex((i) => i + 1)}>
                   {t("misc:whatsNew.next")}
@@ -103,7 +103,7 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
             <Link to="/changelog" onClick={handleDismiss} className="text-primary-300 hover:text-primary-400 text-sm">
               {t("misc:whatsNew.viewChangelogLink")}
             </Link>
-            <Button onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
+            <Button icon={<Check size={16} />} onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
           </div>
         </div>
       )}

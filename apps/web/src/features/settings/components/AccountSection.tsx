@@ -124,6 +124,7 @@ export function AccountSection() {
     : isFacultyManager
       ? fmProfile?.lastLoginAt ?? null
       : (activeProfile as AssistantProfile | null)?.lastLoginAt ?? null;
+  const hasLastLogin = isSuperAdmin || isFacultyManager || isAssistant;
   const universityName = user?.universityName ?? user?.universityShortName ?? "-";
   const facultyName = user?.facultyName ?? user?.facultyShortName ?? "-";
   const facultyInitials = (user?.facultyShortName ?? facultyName)
@@ -140,7 +141,8 @@ export function AccountSection() {
     <div>
       <SettingsPageSection
         title={t("account.personalData")}
-        description={isAssistant ? t("profile.descAssistant") : t("page.descriptions.account")}
+        // The page subtitle already shows the account description; students would see it twice.
+        description={isAssistant ? t("profile.descAssistant") : undefined}
       >
         <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
           <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
@@ -179,13 +181,16 @@ export function AccountSection() {
                 {emailCopied ? <Check size={14} className="text-good" /> : <Copy size={13} />}
               </button>
             </div>
-            <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
-              <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
-                <Clock size={14} className="text-primary-300" />
-                {tDashboard("profileCard.lastLogin")}
-              </dt>
-              <dd className="text-sm font-semibold text-txt-1">{formatDateTime(lastLoginAt)}</dd>
-            </div>
+            {/* Student sign-ins are not stored per account, so the row would always read "never". */}
+            {hasLastLogin ? (
+              <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+                <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
+                  <Clock size={14} className="text-primary-300" />
+                  {tDashboard("profileCard.lastLogin")}
+                </dt>
+                <dd className="text-sm font-semibold text-txt-1">{formatDateTime(lastLoginAt)}</dd>
+              </div>
+            ) : null}
             {activeProfile?.createdAt ? (
               <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
                 <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">

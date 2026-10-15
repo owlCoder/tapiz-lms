@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ExternalLink, FormError, Input } from "@tapizlabs/ui";
+import { BaseModal, Button, ExternalLink, FormError, Input, Check, X, Trash } from "@tapizlabs/ui";
 
 /**
  * Schemes the editor may produce, mirroring the server sanitizer's `ALLOWED_LINK_SCHEMES`.
@@ -93,12 +93,12 @@ function LinkDialogForm({
 
         <div className="flex items-center justify-end gap-2 pt-1">
           {initialHref ? (
-            <Button variant="ghost" onClick={onRemove} className="mr-auto">
+            <Button icon={<Trash size={16} />} variant="ghost" onClick={onRemove} className="mr-auto">
               {t("link.remove")}
             </Button>
           ) : null}
-          <Button variant="secondary" onClick={onClose}>{t("link.cancel")}</Button>
-          <Button onClick={submit}>{initialHref ? t("link.save") : t("link.add")}</Button>
+          <Button icon={<X size={16} />} variant="secondary" onClick={onClose}>{t("link.cancel")}</Button>
+          <Button icon={<Check size={16} />} onClick={submit}>{initialHref ? t("link.save") : t("link.add")}</Button>
         </div>
       </div>
     </BaseModal>

@@ -5,9 +5,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance";
 import { Button } from "@tapizlabs/ui";
-import { Check, X, Scan, ArrowLeft, QrCode } from "@tapizlabs/ui";
+import { Camera, Check, X, Scan, ArrowLeft, QrCode, Shield, Smartphone } from "@tapizlabs/ui";
 
-import { InfoBanner } from "@tapizlabs/ui";
 import { qrScanPayloadSchema } from "./scanSchema";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
@@ -81,8 +80,6 @@ export default function ScanPage() {
           subtitle={t("scan.page.subtitle")}
         />
 
-        <InfoBanner text={t("scan.page.info")} />
-
         <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
           <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
@@ -104,8 +101,8 @@ export default function ScanPage() {
                 <Button
                   variant="primary"
                   onClick={startScan}
-                  icon={<Scan size={15} />}
-                  className="mt-6 rounded-xl"
+                  icon={<Camera size={15} />}
+                  className="mt-6"
                 >
                   {t("scan.camera.start")}
                 </Button>
@@ -113,8 +110,8 @@ export default function ScanPage() {
 
               <div className="flex flex-col justify-center gap-3 border-t border-border/50 bg-ink-300/35 p-5 sm:p-6 lg:border-l lg:border-t-0">
                 {[
-                  { icon: <Scan size={17} />, label: t("scan.camera.steps.camera") },
-                  { icon: <QrCode size={17} />, label: t("scan.camera.steps.point") },
+                  { icon: <Shield size={17} />, label: t("scan.camera.steps.camera") },
+                  { icon: <Smartphone size={17} />, label: t("scan.camera.steps.point") },
                   { icon: <Check size={17} />, label: t("scan.camera.steps.confirmation") },
                 ].map((step, index) => (
                   <div key={index} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
@@ -130,7 +127,7 @@ export default function ScanPage() {
                   fullWidth
                   onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
                   icon={<ArrowLeft size={14} />}
-                  className="mt-1 rounded-xl"
+                  className="mt-1"
                 >
                   {t("notFound.back")}
                 </Button>
@@ -184,7 +181,7 @@ export default function ScanPage() {
                 {scanState === "scanning" ? t("scan.camera.starting") : message}
               </p>
               {scanState !== "scanning" ? (
-                <Button variant="primary" fullWidth onClick={startScan} icon={<Scan size={15} />} className="rounded-xl">
+                <Button variant="primary" fullWidth onClick={startScan} icon={<Camera size={15} />}>
                   {scanState === "error" ? t("scan.camera.retry") : t("scan.camera.starting")}
                 </Button>
               ) : (
@@ -193,7 +190,6 @@ export default function ScanPage() {
                   fullWidth
                   onClick={() => { stopCamera(); setScanState("idle"); }}
                   icon={<X size={14} />}
-                  className="rounded-xl"
                 >
                   {t("scan.camera.stop")}
                 </Button>
@@ -203,7 +199,6 @@ export default function ScanPage() {
                 fullWidth
                 onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
                 icon={<ArrowLeft size={14} />}
-                className="rounded-xl"
               >
                 {t("notFound.back")}
               </Button>

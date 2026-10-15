@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Check, Surface, Users, X } from "@tapizlabs/ui";
+import { Button, Check, Surface, Users, X, Square, CheckSquare } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockSessionRoster } from "../../models/mockSessionRoster";
 
@@ -26,10 +26,10 @@ export function SessionRosterDemo() {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="secondary" onClick={() => setRoster((prev) => prev.map((s) => ({ ...s, present: true })))}>
+          <Button icon={<CheckSquare size={14} />} size="sm" variant="secondary" onClick={() => setRoster((prev) => prev.map((s) => ({ ...s, present: true })))}>
             {t("demoLabels.markAllPresent")}
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => setRoster((prev) => prev.map((s) => ({ ...s, present: false })))}>
+          <Button icon={<Square size={14} />} size="sm" variant="secondary" onClick={() => setRoster((prev) => prev.map((s) => ({ ...s, present: false })))}>
             {t("demoLabels.clearAll")}
           </Button>
         </div>

@@ -219,7 +219,9 @@
     "legendAdded": "Dodato",
     "legendRemoved": "Uklonjeno",
     "legendChanged": "Izmenjeno",
-    "legendUnchanged": "Nepromenjeno"
+    "legendUnchanged": "Nepromenjeno",
+    "currentSheet": "Trenutna tabela",
+    "totalChanges": "Ukupno promena: {{total}}"
   },
   "versionTable": {
     "colName": "Naziv",

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActivityMenu, BaseModal, Book, Button, Clipboard, Layers, Users } from "@tapizlabs/ui";
+import { ActivityMenu, BaseModal, Book, Button, Clipboard, Layers, Users, X } from "@tapizlabs/ui";
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -48,7 +48,7 @@ export function AdminGuide({ open, onClose }: Props) {
         </div>
 
         <div className="flex justify-end border-t border-border/55 pt-4">
-          <Button variant="primary" size="sm" onClick={onClose}>{t("adminGuide.close")}</Button>
+          <Button icon={<X size={14} />} variant="primary" size="sm" onClick={onClose}>{t("adminGuide.close")}</Button>
         </div>
       </div>
     </BaseModal>

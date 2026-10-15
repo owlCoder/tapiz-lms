@@ -2,6 +2,7 @@
   "step": "{{index}}. lépés / {{total}}",
   "back": "Vissza",
   "skip": "Útmutató kihagyása",
+  "subjectFallback": "a tárgy",
   "welcome": {
     "description": "A Tapiz egy platform a hallgatói jelenlét nyilvántartásához és elemzéséhez. Ez az útmutató végigvezet az első tárgy alapbeállításain.",
     "features": {

@@ -219,6 +219,8 @@
     "legendChanged": "Измењено",
     "legendRemoved": "Уклоњено",
     "legendUnchanged": "Непромењено",
+    "currentSheet": "Тренутна табела",
+    "totalChanges": "Укупно промена: {{total}}",
     "tableSummary": "Табеларни приказ разлика • {{rows}} редова, {{cols}} колона"
   },
   "versionTable": {

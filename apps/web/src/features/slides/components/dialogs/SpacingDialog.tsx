@@ -85,10 +85,10 @@ export function SpacingDialog({
       </div>
 
       <div className="mt-6 flex justify-end gap-2">
-        <Button variant="secondary" onClick={onClose}>
+        <Button icon={<Icon.X size={16} />} variant="secondary" onClick={onClose}>
           {t("inspector.spacingCancel")}
         </Button>
-        <Button
+        <Button icon={<Icon.Check size={16} />}
           variant="primary"
           onClick={() => {
             onApply({ lineHeight: nextLineHeight, letterSpacing: nextLetterSpacing });

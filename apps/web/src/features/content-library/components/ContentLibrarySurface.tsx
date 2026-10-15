@@ -6,6 +6,7 @@ import {
   Eye,
   Folder,
   Surface,
+  Send,
 } from "@tapizlabs/ui";
 import { ThemedSplitEmptyState } from "../../../shared/components/ui/ThemedSplitEmptyState";
 import type {
@@ -172,7 +173,7 @@ export function ContentLibrarySurface({
                       </Button>
                     ) : null}
                     {canEdit && owned && collection.state === "draft" && collection.references.length > 0 && onPublish ? (
-                      <Button type="button" variant="secondary" size="sm" onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>
+                      <Button icon={<Send size={14} />} type="button" variant="secondary" size="sm" onClick={(event) => { event.stopPropagation(); onPublish(collection); }}>
                         {labels.publish}
                       </Button>
                     ) : null}

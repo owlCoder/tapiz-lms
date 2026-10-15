@@ -2,6 +2,7 @@
   "step": "Step {{index}} of {{total}}",
   "back": "Back",
   "skip": "Skip guide",
+  "subjectFallback": "your subject",
   "welcome": {
     "description": "Tapiz is a platform for student attendance tracking and analytics. This guide walks you through the basic setup for your first subject.",
     "features": {

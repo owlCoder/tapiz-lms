@@ -15,6 +15,8 @@ import {
   Hash,
   InfoBanner,
   Input,
+  Monitor,
+  Plus,
   QrCode,
   RefreshCw,
   Select,
@@ -29,7 +31,7 @@ import { useMySubjects } from "../../../features/subjects";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
-const QR_SETUP_STEP_ICONS = [BookOpen, Hash, QrCode] as const;
+const QR_SETUP_STEP_ICONS = [BookOpen, Hash, Monitor] as const;
 const QR_EMPTY_STEP_ICONS = [RefreshCw, Users, CheckCircle] as const;
 
 export default function QRPage() {
@@ -180,7 +182,7 @@ export default function QRPage() {
                       size="md"
                       onClick={() => void handleGenerate()}
                       loading={loading}
-                      icon={<QrCode size={15} />}
+                      icon={<Plus size={15} />}
                     >
                       {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
                     </Button>
@@ -242,7 +244,7 @@ export default function QRPage() {
               <Button
                 variant="primary"
                 size="md"
-                icon={<QrCode size={15} />}
+                icon={<Plus size={15} />}
                 onClick={() => {
                   setupCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   const input = document.getElementById("qr-session-number") as HTMLInputElement | null;

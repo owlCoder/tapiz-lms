@@ -2,7 +2,6 @@
 export { AbsentStudentRow } from "./AbsentStudentRow";
 export { AttendanceDonutChart } from "./AttendanceDonutChart";
 export { AttendanceModal } from "./AttendanceModal";
-export { AttendanceModalHeader } from "./AttendanceModalHeader";
 export { AttendanceTabContent } from "./AttendanceTabContent";
 export type { AttendanceStudent, AllRow } from "./AttendanceTabContent";
 export { groupSessionsByNumberAndType } from "./types";

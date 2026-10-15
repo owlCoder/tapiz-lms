@@ -144,7 +144,7 @@ export default function ResetPasswordPage() {
                     </button>
                   </div>
                   {confirmPassword && newPassword !== confirmPassword && (
-                    <p className="text-xs text-warn mt-1">{t("resetPassword.noMatch")}</p>
+                    <FormError className="mt-1" message={t("resetPassword.noMatch")} />
                   )}
                   {confirmPassword && newPassword === confirmPassword && (
                     <p className="text-xs text-good mt-1 flex items-center gap-1"><CheckCircle size={12} /> {t("resetPassword.match")}</p>

@@ -208,6 +208,8 @@
     "legendChanged": "Módosítva",
     "legendRemoved": "Törölve",
     "legendUnchanged": "Változatlan",
+    "currentSheet": "Jelenlegi táblázat",
+    "totalChanges": "Összes változás: {{total}}",
     "tableSummary": "Táblázatos diff nézet • {{rows}} sor, {{cols}} oszlop"
   },
   "versionTable": {
