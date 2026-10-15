@@ -3,9 +3,9 @@ import { APP_VERSION } from "./app-info-card/constants";
 import { AppIdentityPanel, AppInfoHeader, type StatusConfig } from "./app-info-card";
 import { useHealthReadyQuery } from "../hooks";
 
-export function AppInfoCard() {
+export function AppInfoCard({ live = false }: { live?: boolean }) {
   const { t } = useTranslation("dashboard");
-  const { data, isError } = useHealthReadyQuery();
+  const { data, isError } = useHealthReadyQuery({ poll: live });
   const healthy = !isError && data?.status === "healthy" && data?.database.status === "connected";
 
   const overallConfig: StatusConfig = healthy

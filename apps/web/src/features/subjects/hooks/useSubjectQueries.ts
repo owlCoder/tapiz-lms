@@ -5,11 +5,13 @@ import { qk } from "../../../shared/queryKeys";
 import { AvailableStudentFilters } from "../../../shared/types/studentFilters";
 import type { Subject } from "../../../shared/models/Subject";
 
-export function useMySubjects() {
+/** Assistant's own subjects. Pass `enabled: false` where the same component also serves students. */
+export function useMySubjects(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: qk.subjectsMy(),
     queryFn: () => subjectService.getMy().then((r) => r.data),
     staleTime: 10 * 60 * 1000,
+    enabled: options.enabled ?? true,
   });
 }
 
@@ -21,11 +23,13 @@ export function useInactiveSubjects() {
   });
 }
 
-export function useEnrolledSubjects() {
+/** Student's enrolled subjects. Pass `enabled: false` where the same component also serves assistants. */
+export function useEnrolledSubjects(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: qk.subjectsEnrolled(),
     queryFn: () => subjectService.getEnrolled().then((r) => r.data),
     staleTime: 10 * 60 * 1000,
+    enabled: options.enabled ?? true,
   });
 }
 

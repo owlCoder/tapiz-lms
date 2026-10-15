@@ -12,15 +12,15 @@ function formatUptime(sec: number) {
 
 export function StatusBar() {
   const { t } = useNamespace('dashboard');
-  const { data: health, isError } = useHealthReadyQuery();
+  const { data: health, isError } = useHealthReadyQuery({ poll: true });
 
   const ok = !isError && health?.status === "healthy";
   const dbOk = health?.database?.status === "connected";
 
   const pills = [
     { icon: <Clock size={13} />, label: t("statusBar.uptime"), value: health ? formatUptime(health.uptime) : "-" },
-    { icon: <Server size={13} />, label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database?.latency_ms ?? "-"}ms` : "-" },
-    { icon: <Database size={13} />, label: t("statusBar.database"), value: health ? (dbOk ? "pg 17.9" : "-") : "-" },
+    { icon: <Server size={13} />, label: t("statusBar.api"), value: health ? `v${health.version}` : "-" },
+    { icon: <Database size={13} />, label: t("statusBar.database"), value: health && dbOk && health.database.latency_ms !== null ? `${health.database.latency_ms}ms` : "-" },
     { icon: <Cpu size={13} />, label: t("statusBar.infrastructure"), value: t("statusBar.operational"), cls: ok ? "text-good" : "text-warn" },
   ];
 

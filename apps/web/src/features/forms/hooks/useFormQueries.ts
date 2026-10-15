@@ -4,11 +4,12 @@ import { formService } from "@tapizlabs/sdk/forms";
 import { qk } from "../../../shared/queryKeys";
 import type { FormSharePermission } from "../models/Form";
 
-export function useForms() {
+export function useForms(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: qk.forms(),
     queryFn: () => formService.list().then((r) => r.data),
     staleTime: 5 * 60 * 1000,
+    enabled: options.enabled ?? true,
   });
 }
 

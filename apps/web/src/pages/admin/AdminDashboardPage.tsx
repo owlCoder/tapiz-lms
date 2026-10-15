@@ -128,7 +128,7 @@ export default function AdminDashboardPage() {
           {/* 03 · O aplikaciji */}
           <section>
             <SectionHeader title={t("admin.sections.about")} />
-            <AppInfoCard />
+            <AppInfoCard live />
           </section>
 
         </div>

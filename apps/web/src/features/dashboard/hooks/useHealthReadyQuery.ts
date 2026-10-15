@@ -27,12 +27,19 @@ function mapHealthReady(value: unknown): HealthReadyData {
   };
 }
 
-export function useHealthReadyQuery() {
+/**
+ * Readiness runs a database check on the server. Only the admin dashboard polls it; everywhere
+ * else it is read once per load, so open student/assistant dashboards do not keep pinging the
+ * database every two minutes.
+ */
+export function useHealthReadyQuery(options: { poll?: boolean } = {}) {
+  const poll = options.poll ?? false;
   return useQuery({
     queryKey: qk.healthReady(),
     queryFn: () => systemService.getHealthReady().then((r) => mapHealthReady(r.data)),
-    staleTime: 120_000,
-    refetchInterval: 120_000,
+    staleTime: poll ? 120_000 : 10 * 60_000,
+    refetchInterval: poll ? 120_000 : false,
+    refetchOnWindowFocus: poll,
     retry: false,
   });
 }

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, BookOpen, Clock, Layers, Users, WarningTriangle } from "@tapizlabs/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
-import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader, StatusBar } from "../../features/dashboard";
+import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader } from "../../features/dashboard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { SendNotificationModal } from "../../features/notifications";
 import { DeferredPanel } from "../../shared/components/overlays/DeferredPanel";
@@ -106,7 +106,6 @@ export default function AssistantDashboard() {
             facultyName={user?.facultyName}
             universityName={user?.universityName}
           />
-          <StatusBar />
           <div className="flex flex-col gap-8">
             <section>
               <SectionHeader title={t("assistant.sections.licenseStatus")} />

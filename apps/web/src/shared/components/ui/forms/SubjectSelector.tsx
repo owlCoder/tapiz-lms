@@ -40,8 +40,9 @@ interface SubjectSelectorProps {
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "", showLoadingState = true }: SubjectSelectorProps) {
   const { t } = useNamespace("subjects");
   const { isStarter } = usePlan();
-  const assistantQ = useMySubjects();
-  const studentQ   = useEnrolledSubjects();
+  // Only the query for the current role runs: the other endpoint answers 403 for this role.
+  const assistantQ = useMySubjects({ enabled: role !== "student" });
+  const studentQ   = useEnrolledSubjects({ enabled: role === "student" });
   const { data: rawSubjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
 
   // Sort by sortOrder so dropdown reflects user's preferred order

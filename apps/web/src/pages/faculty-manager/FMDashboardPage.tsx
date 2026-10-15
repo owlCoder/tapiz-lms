@@ -7,7 +7,6 @@ import { DashboardHero, SectionHeader } from "../../features/dashboard";
 import { ArrowRight, Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard, TileDoodle } from "../../features/dashboard";
-import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
@@ -66,8 +65,6 @@ export default function FMDashboardPage() {
           facultyName={user?.facultyName}
           universityName={user?.universityName}
         />
-
-        <StatusBar />
 
         <div className="flex flex-col gap-8">
 
