@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@tapizlabs/ui/theme.css";
+@import "@tapizlabs/ui/tailwind-theme.css";
+
+@source "./**/*.{ts,tsx}";
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}

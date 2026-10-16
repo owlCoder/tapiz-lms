@@ -1,0 +1,1584 @@
+@import "tailwindcss";
+
+/* stylelint-disable */
+@theme {
+  /* 2.0 "Ink & Ember" — near-black purple ink, purple accent, ember orange
+     signal, rounded surfaces. Token NAMES are unchanged from 1.x so every
+     consumer inherits the new brand without code changes. */
+  --color-ink-000: #0d0b14;
+  --color-ink-100: #110e1a;
+  --color-ink-200: #171321;
+  --color-ink-300: #1f1c2e;
+  --color-ink-400: #2a2638;
+  --color-ink-500: #312e3f;
+  --color-border: #2a2638;
+  --color-border-hi: #3d3950;
+  --color-txt-1: #ffffff;
+  --color-txt-2: #d1d0d3;
+  --color-txt-3: #a2a1a6;
+  --color-txt-4: #74717a;
+
+  --color-primary-50: #f6f3fe;
+  --color-primary-100: #eee7fd;
+  --color-primary-200: #e3d6ff;
+  --color-primary-300: #a989f5;
+  --color-primary-400: #9877e0;
+  --color-primary-500: #7759c2;
+  --color-primary-600: #654aa8;
+  --color-primary-700: #533c8c;
+  --color-primary-800: #402e6d;
+  --color-primary-900: #2d2050;
+  --color-primary-950: #1a1230;
+
+  --color-signal-300: #fca326;
+  --color-signal-400: #fc6d26;
+  --color-signal-500: #e24329;
+
+  --color-warn: #f24f63;
+  --color-good: #48a651;
+
+  /* Pastel tint pair — soft brand-tinted fills for banners, empty states,
+     illustration backdrops. Dark theme: ink-based tints; light theme
+     overrides with true pastels (lavender / peach). */
+  --color-tint-lavender: color-mix(in srgb, #a989f5 9%, #171321);
+  --color-tint-peach: color-mix(in srgb, #fc6d26 8%, #171321);
+
+  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --font-editorial: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* Motion follows the landing page: one calm deceleration curve, no spring overshoot.
+     Entrances fill `backwards`, not `both`: every one ends on the element's natural state, and a
+     retained `transform` would override hover lifts, drag transforms and fixed-position children. */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in-up: fade-in-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-in-down: fade-in-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-in: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-out: fade-out 0.25s ease both;
+  --animate-count-up: count-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-slide-in-left: slide-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-scale-in: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-progress-fill: progress-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-shake: shake 0.4s ease both;
+  --animate-bounce-in: bounce-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-flip-in: flip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-blur-in: blur-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-slide-up-fade: slide-up-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Empty-state glyph motion. `glyph-draw` traces a stroke on with
+     stroke-dashoffset, so every consumer sets its own --glyph-len (the path
+     length) rather than guessing a shared dash array. */
+  --animate-glyph-draw: glyph-draw 0.9s cubic-bezier(0.65,0,0.35,1) both;
+  --animate-glyph-float: glyph-float 6s ease-in-out infinite;
+
+  @keyframes fade-in-up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fade-in-down { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+  @keyframes fade-out { from { opacity:1; } to { opacity:0; } }
+  @keyframes count-up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slide-in-right { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes slide-in-left { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes scale-in { from { opacity:0; transform:scale(0.97); } to { opacity:1; transform:scale(1); } }
+  @keyframes progress-fill { from { width: 0%; } }
+  @keyframes pulse-soft { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 20% { transform:translateX(-6px); } 40% { transform:translateX(6px); } 60% { transform:translateX(-4px); } 80% { transform:translateX(4px); } }
+  @keyframes bounce-in { from { opacity:0; transform:scale(0.96); } to { opacity:1; transform:scale(1); } }
+  @keyframes flip-in { from { opacity:0; transform:rotateX(-30deg) translateY(8px); } to { opacity:1; transform:rotateX(0deg) translateY(0); } }
+  @keyframes blur-in { from { opacity:0; filter:blur(6px); transform:scale(0.97); } to { opacity:1; filter:blur(0px); transform:scale(1); } }
+  @keyframes slide-up-fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes skeleton-shimmer { 0% { background-position:-400px 0; } 100% { background-position:400px 0; } }
+  @keyframes glyph-draw { from { stroke-dashoffset: var(--glyph-len, 200); } to { stroke-dashoffset: 0; } }
+  @keyframes glyph-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+  /* Opacity, not dash geometry: the glyph stays legible through the whole loop
+     and each stroke's existing animation-delay staggers it into a soft ripple. */
+  @keyframes glyph-trace {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+  /* Fetching table: rows scale in from their left edge, so they read as being
+     written into the table rather than sliding in from somewhere off-frame. */
+  @keyframes glyph-row-in {
+    0%, 5%    { transform: scaleX(0); opacity: 0; }
+    20%, 78%  { transform: scaleX(1); opacity: 1; }
+    92%, 100% { transform: scaleX(0); opacity: 0; }
+  }
+  /* The cursor steps down the rows, dipping slightly on each click. */
+  @keyframes glyph-cursor-move {
+    0%, 8%    { transform: translate(0, -11px); }
+    12%       { transform: translate(-1px, -9px); }
+    25%, 33%  { transform: translate(0, 0); }
+    37%       { transform: translate(-1px, 2px); }
+    50%, 58%  { transform: translate(0, 11px); }
+    62%       { transform: translate(-1px, 13px); }
+    75%, 100% { transform: translate(0, -11px); }
+  }
+  @keyframes glyph-click-ripple {
+    0%       { transform: scale(0.35); opacity: 0.5; }
+    100%     { transform: scale(1); opacity: 0; }
+  }
+}
+
+/* Empty-state glyph (EmptyStateGlyph.tsx). Paths carry pathLength="100", so the
+   dash array is a flat 100 for every stroke regardless of real geometry. */
+.tapiz-glyph-strokes path {
+  stroke-dasharray: 100;
+  --glyph-len: 100;
+  animation: var(--animate-glyph-draw);
+}
+
+/* Starts after the last stroke lands (0.9s draw + 0.28s stagger) so the glyph
+   settles before it begins to drift, rather than drawing on a moving target. */
+.tapiz-glyph-float {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: var(--animate-glyph-float);
+  animation-delay: 1.2s;
+}
+
+.tapiz-glyph-accent {
+  animation: var(--animate-fade-in);
+}
+
+/* Loading variant: the glyph stays fully drawn and pulses instead of retracting.
+   A travelling dash left it blank for most of the cycle, which reads as a broken
+   icon rather than as work in progress. */
+.tapiz-glyph-loading .tapiz-glyph-strokes path {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: glyph-trace 1.5s ease-in-out infinite;
+}
+
+/* The fetching table holds its frame still and animates only the contents: rows
+   arrive in sequence while a cursor clicks, which reads as data being pulled in
+   rather than as the generic button spinner. One 2.4s cycle drives all of it. */
+.tapiz-glyph-fetching .tapiz-glyph-strokes path {
+  animation: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  /* Lighter than the domain glyphs': the frame is a container here, not the
+     subject, so it recedes behind the rows that actually move. */
+  stroke-width: 3.5;
+}
+
+/* No drift: a table that floats undercuts the idea of a fixed surface filling. */
+.tapiz-glyph-fetching .tapiz-glyph-float {
+  animation: none;
+}
+
+.tapiz-glyph-row {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: glyph-row-in 2.4s ease-in-out infinite;
+}
+
+/* Staggered to match the cursor: each click lands just before its row. */
+.tapiz-glyph-row:nth-child(1) { animation-delay: 0.15s; }
+.tapiz-glyph-row:nth-child(2) { animation-delay: 0.75s; }
+.tapiz-glyph-row:nth-child(3) { animation-delay: 1.35s; }
+
+.tapiz-glyph-cursor {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: glyph-cursor-move 2.4s ease-in-out infinite;
+}
+
+.tapiz-glyph-click {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: glyph-click-ripple 0.6s ease-out infinite;
+}
+
+.tapiz-glyph-loading .tapiz-glyph-float {
+  animation-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Land on the finished drawing rather than replaying it. The loading variant
+     is included: a looping trace is exactly what this setting asks us to drop,
+     so it holds the completed glyph and lets its label carry the meaning. */
+  .tapiz-glyph-strokes path,
+  .tapiz-glyph-loading .tapiz-glyph-strokes path,
+  .tapiz-glyph-float,
+  .tapiz-glyph-accent,
+  .tapiz-glyph-row,
+  .tapiz-glyph-cursor,
+  .tapiz-glyph-click {
+    animation: none;
+  }
+
+  .tapiz-glyph-strokes path,
+  .tapiz-glyph-loading .tapiz-glyph-strokes path {
+    stroke-dashoffset: 0;
+  }
+
+  /* The fetching table rests fully populated, and its click ripple is dropped
+     entirely: with no motion it would read as a stray ring around the cursor. */
+  .tapiz-glyph-row {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .tapiz-glyph-click {
+    display: none;
+  }
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Semantic design tokens: use these in new components and app code.
+     Everything here derives from the primitive ramps above so that skins
+     (see the `data-skin` blocks below) only have to re-color primitives. */
+  --tapiz-bg-canvas: var(--color-ink-100);
+  --tapiz-bg-page: var(--color-ink-100);
+  --tapiz-bg-surface: var(--color-ink-200);
+  --tapiz-bg-surface-muted: var(--color-ink-300);
+  --tapiz-bg-surface-raised: color-mix(in srgb, var(--color-ink-300) 70%, var(--color-ink-400));
+  --tapiz-bg-surface-inverse: var(--color-txt-1);
+  --tapiz-bg-overlay: color-mix(in srgb, var(--color-ink-000) 74%, transparent);
+
+  --tapiz-border-subtle: var(--color-border);
+  --tapiz-border-strong: var(--color-border-hi);
+  --tapiz-border-focus: var(--color-primary-300);
+
+  --tapiz-text-primary: var(--color-txt-1);
+  --tapiz-text-secondary: var(--color-txt-2);
+  --tapiz-text-muted: var(--color-txt-3);
+  --tapiz-text-disabled: var(--color-txt-4);
+  --tapiz-text-inverse: var(--color-ink-200);
+
+  --tapiz-accent: var(--color-primary-300);
+  --tapiz-accent-hover: var(--color-primary-400);
+  --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+  --tapiz-accent-contrast: var(--color-ink-200);
+  --tapiz-signal: var(--color-signal-400);
+  --tapiz-signal-soft: color-mix(in srgb, var(--color-signal-400) 14%, transparent);
+  --tapiz-tint-primary: var(--color-tint-lavender);
+  --tapiz-tint-signal: var(--color-tint-peach);
+
+  --tapiz-success: var(--color-good);
+  --tapiz-success-soft: color-mix(in srgb, var(--color-good) 12%, transparent);
+  --tapiz-warning: #ffb800;
+  --tapiz-warning-soft: rgba(255, 184, 0, 0.12);
+  --tapiz-danger: var(--color-warn);
+  --tapiz-danger-soft: rgba(242, 79, 99, 0.12);
+  --tapiz-info: var(--color-primary-300);
+  --tapiz-info-soft: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+
+  --tapiz-shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --tapiz-shadow-md: 0 16px 44px rgba(0,0,0,0.28);
+  --tapiz-shadow-lg: 0 28px 80px rgba(0,0,0,0.4);
+  /* 1.x brutal offsets remapped to soft elevation — names kept for compat */
+  --tapiz-shadow-brutal: 0 6px 16px rgba(0,0,0,0.3);
+  --tapiz-shadow-brutal-lg: 0 12px 28px rgba(0,0,0,0.38);
+
+  --tapiz-brutal-border: 1px solid var(--tapiz-border-subtle);
+  --tapiz-brutal-shadow: var(--tapiz-shadow-brutal);
+  --tapiz-brutal-shadow-lg: var(--tapiz-shadow-brutal-lg);
+
+  --tapiz-space-page-x: clamp(1rem, 2vw, 2rem);
+  --tapiz-space-section-y: clamp(3rem, 7vw, 6rem);
+  --tapiz-motion-fast: 120ms ease;
+  --tapiz-motion-base: 180ms ease;
+  --tapiz-motion-spring: 240ms cubic-bezier(.2, .8, .2, 1);
+
+  --tapiz-surface-grid:
+    linear-gradient(var(--tapiz-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tapiz-border-subtle) 1px, transparent 1px);
+  --tapiz-surface-noise:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--tapiz-accent) 14%, transparent), transparent 28rem),
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--tapiz-signal) 10%, transparent), transparent 24rem);
+
+  /* Editorial layer (landing language, shared by apps since 3.2): the page sits
+     on a sheet over a darker frame; heroes use the inset panel gradient with
+     glass cards; display headings use the editorial serif. Every value derives
+     from the ink ramp so skins restyle it. */
+  --tapiz-bg-frame: var(--color-ink-000);
+  --tapiz-bg-sheet: var(--tapiz-bg-surface);
+  --tapiz-panel-gradient: linear-gradient(180deg,
+    var(--color-ink-500) 0%,
+    var(--color-ink-300) 45%,
+    var(--color-ink-200) 100%);
+  --tapiz-glass: color-mix(in srgb, var(--color-ink-300) 60%, transparent);
+  --tapiz-glass-border: color-mix(in srgb, var(--color-txt-1) 10%, transparent);
+  --tapiz-radius-sheet: clamp(1.25rem, 2.4vw, 2rem);
+
+  /* Content cards (editorial layer): larger radius, hairline border, layered soft shadow that
+     lifts on hover for interactive cards. */
+  --tapiz-radius-card: 1.375rem;
+  --tapiz-card-bg: var(--tapiz-bg-surface);
+  --tapiz-card-border: color-mix(in srgb, var(--color-border) 85%, transparent);
+  --tapiz-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 36px -26px rgba(0, 0, 0, 0.55);
+  --tapiz-card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.3), 0 26px 48px -26px rgba(0, 0, 0, 0.7);
+  --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 35%, var(--color-border));
+  --tapiz-icon-tile-bg: var(--color-txt-1);
+  --tapiz-icon-tile-fg: var(--color-ink-200);
+
+  /* Decorative edge glyphs (PageHeader, EmptyState, SidePanel, dialogs). The
+     light theme needs an ink tone and a higher opacity: the accent at 7% on a
+     white surface is practically invisible, while on dark ink it reads fine. */
+  --tapiz-glyph-color: var(--tapiz-accent);
+  --tapiz-glyph-opacity: 0.08;
+  --tapiz-glyph-opacity-soft: 0.05;
+
+  --color-icon-bg: var(--color-primary-950);
+  --btn-primary-color: var(--tapiz-accent-contrast);
+}
+
+html:not(.dark) {
+  color-scheme: light;
+
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f7f6f9;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #f2f1f5;
+  --color-ink-400: #e8e7eb;
+  --color-ink-500: #d1d0d3;
+  --color-border: #e8e7eb;
+  --color-border-hi: #d1d0d3;
+  --color-txt-1: #171321;
+  --color-txt-2: #45424d;
+  --color-txt-3: #74717a;
+  --color-txt-4: #a2a1a6;
+
+  --color-primary-300: #7759c2;
+  --color-primary-400: #654aa8;
+  --color-primary-500: #533c8c;
+  --color-signal-300: #fc6d26;
+  --color-signal-400: #e24329;
+  --color-signal-500: #c93a20;
+  --color-warn: #cb3446;
+  --color-good: #327338;
+
+  --color-tint-lavender: #f3effc;
+  --color-tint-peach: #fef0e7;
+
+  --tapiz-bg-canvas: var(--color-ink-100);
+  --tapiz-bg-page: var(--color-ink-100);
+  --tapiz-bg-surface: var(--color-ink-200);
+  --tapiz-bg-surface-muted: var(--color-ink-300);
+  --tapiz-bg-surface-raised: var(--color-ink-200);
+  --tapiz-bg-overlay: color-mix(in srgb, var(--color-txt-1) 45%, transparent);
+
+  --tapiz-border-subtle: var(--color-border);
+  --tapiz-border-strong: var(--color-border-hi);
+  --tapiz-border-focus: var(--color-primary-300);
+
+  --tapiz-text-primary: var(--color-txt-1);
+  --tapiz-text-secondary: var(--color-txt-2);
+  --tapiz-text-muted: var(--color-txt-3);
+  --tapiz-text-disabled: var(--color-txt-4);
+
+  --tapiz-accent: var(--color-primary-300);
+  --tapiz-accent-hover: var(--color-primary-400);
+  --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
+  --tapiz-signal: var(--color-signal-400);
+  --tapiz-signal-soft: color-mix(in srgb, var(--color-signal-400) 12%, transparent);
+
+  --tapiz-success: var(--color-good);
+  --tapiz-success-soft: rgba(50, 115, 56, 0.10);
+  --tapiz-warning: #b45309;
+  --tapiz-warning-soft: rgba(180, 83, 9, 0.10);
+  --tapiz-danger: var(--color-warn);
+  --tapiz-danger-soft: rgba(203, 52, 70, 0.10);
+  --tapiz-info: var(--color-primary-300);
+  --tapiz-info-soft: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
+
+  --tapiz-shadow-sm: 0 1px 2px rgba(23,19,33,0.06);
+  --tapiz-shadow-md: 0 18px 42px rgba(23,19,33,0.08);
+  --tapiz-shadow-lg: 0 26px 80px rgba(23,19,33,0.12);
+  --tapiz-shadow-brutal: 0 6px 16px rgba(23,19,33,0.1);
+  --tapiz-shadow-brutal-lg: 0 12px 28px rgba(23,19,33,0.14);
+
+  --tapiz-bg-frame: color-mix(in srgb, var(--color-ink-500) 45%, var(--color-ink-100));
+  --tapiz-bg-sheet: var(--tapiz-bg-surface);
+  --tapiz-panel-gradient: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-ink-500) 72%, var(--color-txt-3)) 0%,
+    var(--color-ink-500) 42%,
+    var(--color-ink-300) 100%);
+  --tapiz-glass: color-mix(in srgb, var(--color-ink-200) 55%, transparent);
+  --tapiz-glass-border: color-mix(in srgb, var(--color-ink-200) 70%, transparent);
+
+  --tapiz-card-border: color-mix(in srgb, var(--color-border) 90%, transparent);
+  --tapiz-card-shadow: 0 1px 2px rgba(23, 19, 33, 0.04), 0 18px 36px -28px rgba(23, 19, 33, 0.22);
+  --tapiz-card-shadow-hover: 0 2px 6px rgba(23, 19, 33, 0.05), 0 26px 48px -26px rgba(23, 19, 33, 0.28);
+  --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 30%, var(--color-border));
+
+  --tapiz-glyph-color: var(--color-txt-1);
+  --tapiz-glyph-opacity: 0.12;
+  --tapiz-glyph-opacity-soft: 0.075;
+
+  --color-icon-bg: color-mix(in srgb, var(--color-primary-300) 12%, var(--color-ink-200));
+  --btn-primary-color: var(--tapiz-accent-contrast);
+}
+
+/* ---------------------------------------------------------------------------
+   Predefined skins
+   ---------------------------------------------------------------------------
+   A skin re-colors the primitive ramps; every semantic token derives from
+   primitives, so overriding the ramps restyles the whole app in both modes.
+   Opt-in via `data-skin` on <html>, layered on top of the light/dark class
+   (no attribute = default Ink & Ember). Marketing/landing surfaces never set
+   `data-skin`, so they always keep the default brand. Skin ids + picker
+   metadata live in src/skins.ts (TAPIZ_SKINS).
+
+   Structure mirrors the base theme: `html[data-skin]` = dark-flavored
+   defaults (parallel to @theme), `html:not(.dark)[data-skin]` = the light
+   overrides (parallel to the html:not(.dark) block above, which it must
+   fully shadow for every variable the skin changes). Status colors
+   (--color-warn/--color-good/--tapiz-warning) stay unskinned on purpose. */
+
+/* Ocean — deep blue ink, sky-blue accent, teal signal. */
+html[data-skin="ocean"] {
+  --color-ink-000: #0a0d15;
+  --color-ink-100: #0d111c;
+  --color-ink-200: #121724;
+  --color-ink-300: #1a2030;
+  --color-ink-400: #242b3c;
+  --color-ink-500: #2c3446;
+  --color-border: #242b3c;
+  --color-border-hi: #3a4256;
+  --color-txt-2: #d0d3da;
+  --color-txt-3: #a0a6b2;
+  --color-txt-4: #707786;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #e0edfe;
+  --color-primary-200: #c6dffd;
+  --color-primary-300: #7fb5f2;
+  --color-primary-400: #5d9be6;
+  --color-primary-500: #3b7fd4;
+  --color-primary-600: #2f6ab6;
+  --color-primary-700: #265593;
+  --color-primary-800: #1e4271;
+  --color-primary-900: #152e4f;
+  --color-primary-950: #0d1c31;
+
+  --color-signal-300: #38cfc0;
+  --color-signal-400: #17b3a3;
+  --color-signal-500: #0f9184;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="ocean"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f5f7fa;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #eef2f7;
+  --color-ink-400: #e2e8f0;
+  --color-ink-500: #cbd5e1;
+  --color-border: #e2e8f0;
+  --color-border-hi: #cbd5e1;
+  --color-txt-1: #101725;
+  --color-txt-2: #414d61;
+  --color-txt-3: #6b7789;
+  --color-txt-4: #9aa4b5;
+
+  --color-primary-300: #2f6ab6;
+  --color-primary-400: #265593;
+  --color-primary-500: #1e4271;
+  --color-signal-300: #17b3a3;
+  --color-signal-400: #0f9184;
+  --color-signal-500: #0b7568;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Forest — green-tinted ink, emerald accent, amber signal. */
+html[data-skin="forest"] {
+  --color-ink-000: #0a0f0b;
+  --color-ink-100: #0d130e;
+  --color-ink-200: #121a14;
+  --color-ink-300: #19231b;
+  --color-ink-400: #223026;
+  --color-ink-500: #2a3a2e;
+  --color-border: #223026;
+  --color-border-hi: #37493c;
+  --color-txt-2: #d0d6d1;
+  --color-txt-3: #a0aaa2;
+  --color-txt-4: #6f7a71;
+
+  --color-primary-50: #effaf3;
+  --color-primary-100: #dcf5e6;
+  --color-primary-200: #bfecd2;
+  --color-primary-300: #7ed6a3;
+  --color-primary-400: #55c286;
+  --color-primary-500: #35a468;
+  --color-primary-600: #2b8a57;
+  --color-primary-700: #237047;
+  --color-primary-800: #1b5637;
+  --color-primary-900: #133c27;
+  --color-primary-950: #0c2618;
+
+  --color-signal-300: #fbc02d;
+  --color-signal-400: #f59e0b;
+  --color-signal-500: #d97706;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="forest"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f5f8f5;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #eef3ee;
+  --color-ink-400: #e1e9e2;
+  --color-ink-500: #c9d5cb;
+  --color-border: #e1e9e2;
+  --color-border-hi: #c9d5cb;
+  --color-txt-1: #121a14;
+  --color-txt-2: #414d43;
+  --color-txt-3: #6c786e;
+  --color-txt-4: #9aa69c;
+
+  --color-primary-300: #2b8a57;
+  --color-primary-400: #237047;
+  --color-primary-500: #1b5637;
+  --color-signal-300: #d97706;
+  --color-signal-400: #b45309;
+  --color-signal-500: #92400e;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Rose — warm plum ink, rose accent, gold signal. */
+html[data-skin="rose"] {
+  --color-ink-000: #130b10;
+  --color-ink-100: #180e14;
+  --color-ink-200: #1f1319;
+  --color-ink-300: #291b22;
+  --color-ink-400: #35252d;
+  --color-ink-500: #3d2c35;
+  --color-border: #35252d;
+  --color-border-hi: #4d3a44;
+  --color-txt-2: #d5cfd2;
+  --color-txt-3: #a89fa4;
+  --color-txt-4: #786f74;
+
+  --color-primary-50: #fdf2f7;
+  --color-primary-100: #fce7f0;
+  --color-primary-200: #f9d0e2;
+  --color-primary-300: #f290b8;
+  --color-primary-400: #e56f9f;
+  --color-primary-500: #cc5382;
+  --color-primary-600: #ad446c;
+  --color-primary-700: #8e3758;
+  --color-primary-800: #6e2a44;
+  --color-primary-900: #4e1d30;
+  --color-primary-950: #2f111d;
+
+  --color-signal-300: #f5c518;
+  --color-signal-400: #e0a80c;
+  --color-signal-500: #bc8a06;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="rose"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f9f6f8;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #f4eef1;
+  --color-ink-400: #eae1e6;
+  --color-ink-500: #d6c8cf;
+  --color-border: #eae1e6;
+  --color-border-hi: #d6c8cf;
+  --color-txt-1: #1c1218;
+  --color-txt-2: #4c4148;
+  --color-txt-3: #786f74;
+  --color-txt-4: #a69ba1;
+
+  --color-primary-300: #cc5382;
+  --color-primary-400: #ad446c;
+  --color-primary-500: #8e3758;
+  --color-signal-300: #a16207;
+  --color-signal-400: #854d0e;
+  --color-signal-500: #713f12;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Graphite — neutral gray ink, steel accent, ember signal. */
+html[data-skin="graphite"] {
+  --color-ink-000: #0b0b0d;
+  --color-ink-100: #0e0e11;
+  --color-ink-200: #141418;
+  --color-ink-300: #1c1c21;
+  --color-ink-400: #26262c;
+  --color-ink-500: #2e2e35;
+  --color-border: #26262c;
+  --color-border-hi: #3b3b44;
+  --color-txt-2: #d2d2d5;
+  --color-txt-3: #a2a2a8;
+  --color-txt-4: #717178;
+
+  --color-primary-50: #f4f6f8;
+  --color-primary-100: #e8ebef;
+  --color-primary-200: #d5dae1;
+  --color-primary-300: #a8b3c2;
+  --color-primary-400: #8d99ab;
+  --color-primary-500: #6f7d92;
+  --color-primary-600: #5c687c;
+  --color-primary-700: #4b5565;
+  --color-primary-800: #3a424f;
+  --color-primary-900: #282e38;
+  --color-primary-950: #171b21;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="graphite"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f6f6f7;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #f0f0f2;
+  --color-ink-400: #e4e4e7;
+  --color-ink-500: #cfcfd4;
+  --color-border: #e4e4e7;
+  --color-border-hi: #cfcfd4;
+  --color-txt-1: #131316;
+  --color-txt-2: #434349;
+  --color-txt-3: #717178;
+  --color-txt-4: #a2a2a8;
+
+  --color-primary-300: #5c687c;
+  --color-primary-400: #4b5565;
+  --color-primary-500: #3a424f;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Sand — warm desert ink, terracotta accent, teal signal. */
+html[data-skin="sand"] {
+  --color-ink-000: #120e0a;
+  --color-ink-100: #17120d;
+  --color-ink-200: #1e1812;
+  --color-ink-300: #291f17;
+  --color-ink-400: #362a1f;
+  --color-ink-500: #3f3226;
+  --color-border: #362a1f;
+  --color-border-hi: #4f4030;
+  --color-txt-2: #d6d1cb;
+  --color-txt-3: #a8a199;
+  --color-txt-4: #79726a;
+
+  --color-primary-50: #fdf4ef;
+  --color-primary-100: #fbe8dd;
+  --color-primary-200: #f7d2bc;
+  --color-primary-300: #eda87c;
+  --color-primary-400: #e18b55;
+  --color-primary-500: #c96f38;
+  --color-primary-600: #ab5c2e;
+  --color-primary-700: #8b4a26;
+  --color-primary-800: #6b391e;
+  --color-primary-900: #4b2815;
+  --color-primary-950: #2d180d;
+
+  --color-signal-300: #2dd4bf;
+  --color-signal-400: #14b8a6;
+  --color-signal-500: #0d9488;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="sand"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #faf7f3;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #f5f0e9;
+  --color-ink-400: #ebe3d7;
+  --color-ink-500: #d8ccba;
+  --color-border: #ebe3d7;
+  --color-border-hi: #d8ccba;
+  --color-txt-1: #1c150e;
+  --color-txt-2: #4c443a;
+  --color-txt-3: #79726a;
+  --color-txt-4: #a8a199;
+
+  --color-primary-300: #ab5c2e;
+  --color-primary-400: #8b4a26;
+  --color-primary-500: #6b391e;
+  --color-signal-300: #14b8a6;
+  --color-signal-400: #0d9488;
+  --color-signal-500: #0f766e;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Crimson — warm dark ink, ruby accent, gold signal. */
+html[data-skin="crimson"] {
+  --color-ink-000: #140b0c;
+  --color-ink-100: #190e0f;
+  --color-ink-200: #201315;
+  --color-ink-300: #2b1a1d;
+  --color-ink-400: #382427;
+  --color-ink-500: #402b2e;
+  --color-border: #382427;
+  --color-border-hi: #513a3e;
+  --color-txt-2: #d5cfd0;
+  --color-txt-3: #a89fa1;
+  --color-txt-4: #786f71;
+
+  --color-primary-50: #fef2f2;
+  --color-primary-100: #fde3e3;
+  --color-primary-200: #fbc9c9;
+  --color-primary-300: #f28b8b;
+  --color-primary-400: #e86a6a;
+  --color-primary-500: #d24a4a;
+  --color-primary-600: #b83b3b;
+  --color-primary-700: #973030;
+  --color-primary-800: #742525;
+  --color-primary-900: #521a1a;
+  --color-primary-950: #310f0f;
+
+  --color-signal-300: #f5c518;
+  --color-signal-400: #e0a80c;
+  --color-signal-500: #bc8a06;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="crimson"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f9f6f6;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #f5eeee;
+  --color-ink-400: #ebe1e1;
+  --color-ink-500: #d6c8c8;
+  --color-border: #ebe1e1;
+  --color-border-hi: #d6c8c8;
+  --color-txt-1: #1c1213;
+  --color-txt-2: #4c4142;
+  --color-txt-3: #786f71;
+  --color-txt-4: #a69b9d;
+
+  --color-primary-300: #b83b3b;
+  --color-primary-400: #973030;
+  --color-primary-500: #742525;
+  --color-signal-300: #a16207;
+  --color-signal-400: #854d0e;
+  --color-signal-500: #713f12;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+/* Aurora — blue-green ink, mint accent, violet signal. */
+html[data-skin="aurora"] {
+  --color-ink-000: #0a0f10;
+  --color-ink-100: #0d1314;
+  --color-ink-200: #121a1b;
+  --color-ink-300: #192324;
+  --color-ink-400: #223031;
+  --color-ink-500: #2a3a3b;
+  --color-border: #223031;
+  --color-border-hi: #37494b;
+  --color-txt-2: #d0d6d6;
+  --color-txt-3: #a0aaaa;
+  --color-txt-4: #6f7a7a;
+
+  --color-primary-50: #effaf8;
+  --color-primary-100: #d9f5ef;
+  --color-primary-200: #b8ece2;
+  --color-primary-300: #6fd9c4;
+  --color-primary-400: #43c3ab;
+  --color-primary-500: #21a58d;
+  --color-primary-600: #1b8a76;
+  --color-primary-700: #177061;
+  --color-primary-800: #12564b;
+  --color-primary-900: #0d3c34;
+  --color-primary-950: #08261f;
+
+  --color-signal-300: #b79cf7;
+  --color-signal-400: #9d7bef;
+  --color-signal-500: #7f57d9;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+html:not(.dark)[data-skin="aurora"] {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f4f8f8;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #ecf3f2;
+  --color-ink-400: #dfe9e8;
+  --color-ink-500: #c6d6d5;
+  --color-border: #dfe9e8;
+  --color-border-hi: #c6d6d5;
+  --color-txt-1: #101a19;
+  --color-txt-2: #414d4c;
+  --color-txt-3: #6c7877;
+  --color-txt-4: #9aa6a5;
+
+  --color-primary-300: #1b8a76;
+  --color-primary-400: #177061;
+  --color-primary-500: #12564b;
+  --color-signal-300: #7f57d9;
+  --color-signal-400: #6a45c0;
+  --color-signal-500: #5636a3;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--tapiz-border-subtle, currentcolor);
+  }
+
+  /* 2.0: the 1.x flat-brand `border-radius: 0 !important` reset is gone —
+     rounded corners are part of the brand again (see --radius-* scale). */
+
+  html {
+    /* Reserve the scrollbar gutter permanently: overlays can hide overflow
+       without the layout (sidebar, centered content) shifting sideways. */
+    scrollbar-gutter: stable;
+  }
+
+  html, body {
+    background: var(--tapiz-bg-page);
+    color: var(--tapiz-text-primary);
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  html *:not([class*="animate-"]):not(.sliding-logo):not(.pulse-line) {
+    transition:
+      background-color var(--tapiz-motion-base),
+      border-color var(--tapiz-motion-base),
+      color var(--tapiz-motion-fast),
+      box-shadow var(--tapiz-motion-base),
+      transform var(--tapiz-motion-base);
+  }
+
+  /* Tokom promene teme per-element tranzicije prave "pola svetlo / pola tamno" lag
+     (svaki element animira boje za sebe). Aplikacija pri toggle-u doda klasu
+     `theme-switching` na <html> i skine je sledeći frame — tema se menja odjednom. */
+  html.theme-switching *:not([class*="animate-"]):not(.sliding-logo):not(.pulse-line) {
+    transition: none !important;
+  }
+
+  /* `:where()` keeps the radius at zero specificity so a consumer's
+     `rounded-xl`/`rounded-full` utility still wins. Without it every input
+     was pinned to --radius-sm and any rounded utility silently did nothing
+     (the focus halo then traced that near-square shape). */
+  input, textarea, select {
+    background-color: var(--tapiz-bg-surface) !important;
+    border-color: var(--tapiz-border-strong) !important;
+    color: var(--tapiz-text-primary) !important;
+  }
+  :where(input, textarea, select) {
+    border-radius: var(--radius-sm);
+  }
+  input::placeholder, textarea::placeholder { color: var(--tapiz-text-disabled) !important; }
+  /* Soft focus ring: focus-colored border + wide translucent halo. Inputs that
+     live inside an already-framed control (command palette, inline editors)
+     opt out with the `input-bare` class. */
+  input:focus:not(.input-bare), textarea:focus:not(.input-bare), select:focus:not(.input-bare) {
+    border-color: var(--tapiz-border-focus) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-border-focus) 22%, transparent) !important;
+    outline: none !important;
+  }
+  input.input-bare, input.input-bare:focus {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* Native select arrow hugs the edge — replace it with our chevron, inset
+     from the right like the rest of the control's padding. */
+  select:not([multiple]):not([size]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px 14px;
+    padding-right: 32px !important;
+  }
+
+  table { color: var(--tapiz-text-secondary) !important; }
+  thead, thead tr { background-color: var(--tapiz-bg-surface-muted) !important; }
+  thead th {
+    background-color: var(--tapiz-bg-surface-muted) !important;
+    color: var(--tapiz-text-muted) !important;
+    border-color: var(--tapiz-border-subtle) !important;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  tbody tr { background-color: var(--tapiz-bg-surface) !important; border-color: var(--tapiz-border-subtle) !important; }
+  tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--tapiz-bg-surface-muted) 36%, var(--tapiz-bg-surface)) !important; }
+  tbody tr:hover { background-color: var(--tapiz-bg-surface-muted) !important; }
+  tbody td, tbody th { color: var(--tapiz-text-secondary) !important; border-color: var(--tapiz-border-subtle) !important; }
+
+  .bg-white { background-color: var(--tapiz-bg-surface) !important; }
+  .bg-gray-50 { background-color: var(--tapiz-bg-page) !important; }
+  .bg-gray-100 { background-color: var(--tapiz-bg-surface-muted) !important; }
+  .bg-gray-200 { background-color: var(--color-ink-400) !important; }
+  .border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--tapiz-border-subtle) !important; }
+  hr { border-color: var(--tapiz-border-subtle) !important; }
+  .text-gray-900, .text-gray-800 { color: var(--tapiz-text-primary) !important; }
+  .text-gray-700, .text-gray-600 { color: var(--tapiz-text-secondary) !important; }
+  .text-gray-500, .text-gray-400 { color: var(--tapiz-text-muted) !important; }
+  .text-gray-300 { color: var(--tapiz-text-disabled) !important; }
+
+  .card, .stat-card {
+    background-color: var(--tapiz-bg-surface) !important;
+    border-color: var(--tapiz-border-subtle) !important;
+  }
+}
+
+/* 2.0: kickers are plain muted labels — no uppercase, no letterspacing. */
+.kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--tapiz-text-muted);
+}
+
+.font-mono { font-family: var(--font-mono) !important; }
+.font-display { font-family: var(--font-display) !important; }
+
+.grid-bg, .tapiz-grid-bg {
+  background-image: var(--tapiz-surface-grid);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.tapiz-noise-bg { background-image: var(--tapiz-surface-noise); }
+.tapiz-enterprise-shell { background: var(--tapiz-bg-page); color: var(--tapiz-text-primary); }
+.tapiz-focus-ring:focus-visible { outline: 2px solid var(--tapiz-border-focus); outline-offset: 2px; }
+
+/* 2.0 primary: ink fill on light, white fill on dark (inverse-surface pair),
+   flat, 4px radius, hover softens toward the page surface — no offset shadow. */
+/* ---------- editorial layer utilities ---------- */
+
+/* Decorative edge glyph: pair with an icon/shape sized by the caller. */
+@utility tapiz-glyph {
+  color: var(--tapiz-glyph-color);
+  opacity: var(--tapiz-glyph-opacity);
+  pointer-events: none;
+}
+
+@utility tapiz-glyph-soft {
+  color: var(--tapiz-glyph-color);
+  opacity: var(--tapiz-glyph-opacity-soft);
+  pointer-events: none;
+}
+
+/* Content card: the one card recipe for page sections, lists and tiles. */
+@utility tapiz-card {
+  border-radius: var(--tapiz-radius-card);
+  background: var(--tapiz-card-bg);
+  border: 1px solid var(--tapiz-card-border);
+  box-shadow: var(--tapiz-card-shadow);
+}
+
+/* Clickable card: lifts toward the reader on hover, settles on press. */
+@utility tapiz-card-interactive {
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial), background-color 0.35s var(--ease-editorial);
+  &:hover { transform: translateY(-2px); box-shadow: var(--tapiz-card-shadow-hover); border-color: var(--tapiz-card-border-hover); }
+  &:active { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+}
+
+/* Table header band and row hover shared by DataTable and hand-built tables. */
+@utility tapiz-table-head {
+  background: color-mix(in srgb, var(--tapiz-bg-surface-muted) 60%, var(--tapiz-bg-surface));
+  border-bottom: 1px solid var(--tapiz-card-border);
+}
+
+@utility tapiz-table-row {
+  border-bottom: 1px solid var(--tapiz-card-border);
+  transition: background-color 0.2s var(--ease-editorial);
+  &:last-child { border-bottom: 0; }
+  &:hover { background: color-mix(in srgb, var(--tapiz-bg-surface-muted) 70%, var(--tapiz-bg-surface)); }
+}
+
+/* Ink icon tile (landing language): inverts with the theme. */
+@utility tapiz-icon-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--tapiz-icon-tile-bg);
+  color: var(--tapiz-icon-tile-fg);
+}
+
+/* Staggered entrance for the direct children of a list or grid. */
+@utility tapiz-stagger {
+  & > * { animation: var(--animate-fade-in-up); }
+  & > *:nth-child(2) { animation-delay: 40ms; }
+  & > *:nth-child(3) { animation-delay: 80ms; }
+  & > *:nth-child(4) { animation-delay: 120ms; }
+  & > *:nth-child(5) { animation-delay: 160ms; }
+  & > *:nth-child(6) { animation-delay: 200ms; }
+  & > *:nth-child(7) { animation-delay: 240ms; }
+  & > *:nth-child(n + 8) { animation-delay: 280ms; }
+  @media (prefers-reduced-motion: reduce) { & > * { animation: none; } }
+}
+
+/* The OS-level reduced-motion preference drops entrance animations everywhere (spinners stay). */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up, .animate-fade-in-down, .animate-fade-in, .animate-scale-in,
+  .animate-slide-in-right, .animate-slide-in-left, .animate-count-up, .animate-bounce-in,
+  .animate-flip-in, .animate-blur-in, .animate-slide-up-fade {
+    animation: none !important;
+  }
+}
+
+/* Inset hero panel (landing hero, PageHeader, dashboard hero). */
+@utility tapiz-editorial-panel {
+  background: var(--tapiz-panel-gradient);
+  border: 1px solid var(--tapiz-glass-border);
+}
+
+/* Frosted card that sits on an editorial panel. */
+@utility tapiz-glass {
+  background: var(--tapiz-glass);
+  border: 1px solid var(--tapiz-glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* App frame + sheet: the authenticated shell mirrors the landing frame. */
+@utility tapiz-app-frame {
+  background: var(--tapiz-bg-frame);
+}
+
+@utility tapiz-app-sheet {
+  background: var(--tapiz-bg-sheet);
+  border-radius: var(--tapiz-radius-sheet);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 30px 60px -40px rgba(0, 0, 0, 0.18);
+}
+
+@utility font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: var(--tapiz-bg-surface-inverse);
+  color: var(--tapiz-text-inverse);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1px solid var(--tapiz-bg-surface-inverse);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  &:hover {
+    background: color-mix(in srgb, var(--tapiz-bg-surface-inverse) 82%, var(--tapiz-bg-surface));
+    border-color: color-mix(in srgb, var(--tapiz-bg-surface-inverse) 82%, var(--tapiz-bg-surface));
+  }
+  &:active { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: var(--tapiz-bg-surface);
+  color: var(--tapiz-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--tapiz-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  &:hover { background: var(--tapiz-bg-surface-muted); }
+  &:active { background: var(--tapiz-bg-surface-muted); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+@utility btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--tapiz-danger);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: 1px solid var(--tapiz-danger);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  &:hover { background: var(--tapiz-danger-soft); }
+}
+
+@utility input-field {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background: var(--tapiz-bg-surface);
+  border: 1px solid var(--tapiz-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--tapiz-text-primary);
+  outline: none;
+  transition: border-color 0.2s var(--ease-editorial), box-shadow 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial);
+  &::placeholder { color: var(--tapiz-text-disabled); }
+  &:hover:not(:focus):not(:disabled) { border-color: color-mix(in srgb, var(--tapiz-text-primary) 28%, var(--tapiz-border-strong)); }
+  /* Landing focus: an ink edge with a soft halo, so focus reads the same in every skin. */
+  &:focus { border-color: var(--tapiz-text-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-text-primary) 12%, transparent); }
+}
+
+@utility skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-ink-300) 25%, var(--color-ink-400) 50%, var(--color-ink-300) 75%);
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.5s infinite linear;
+}
+
+@utility card {
+  border-radius: var(--tapiz-radius-card);
+  background: var(--tapiz-card-bg);
+  border: 1px solid var(--tapiz-card-border);
+  box-shadow: var(--tapiz-card-shadow);
+  padding: 1.25rem;
+}
+
+@utility form-panel {
+  border-radius: var(--tapiz-radius-card);
+  background: var(--tapiz-card-bg);
+  border: 1px solid var(--tapiz-card-border);
+  box-shadow: var(--tapiz-card-shadow);
+  padding: 1.25rem;
+}
+
+@utility stat-card {
+  border-radius: var(--tapiz-radius-card);
+  background: var(--tapiz-card-bg);
+  border: 1px solid var(--tapiz-card-border);
+  box-shadow: var(--tapiz-card-shadow);
+  padding: 1rem;
+}
+
+@utility card-hover {
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
+  &:hover { border-color: var(--tapiz-card-border-hover); box-shadow: var(--tapiz-card-shadow-hover); transform: translateY(-2px); }
+}
+
+@utility tapiz-brutal-card {
+  border-radius: var(--radius-lg);
+  background: var(--tapiz-bg-surface);
+  border: var(--tapiz-brutal-border);
+  box-shadow: var(--tapiz-brutal-shadow);
+}
+
+@utility tapiz-enterprise-card {
+  border-radius: var(--radius-lg);
+  background: var(--tapiz-bg-surface);
+  border: 1px solid var(--tapiz-border-subtle);
+  box-shadow: var(--tapiz-shadow-md);
+}
+
+@utility tapiz-landing-shell {
+  border-radius: var(--radius-xl);
+  pointer-events: auto;
+  border: 1px solid var(--tapiz-border-strong);
+  background: color-mix(in srgb, var(--tapiz-bg-surface) 88%, transparent);
+  box-shadow: var(--tapiz-shadow-md);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+@utility tapiz-landing-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--tapiz-text-muted);
+  transition: color 120ms ease, transform 120ms ease;
+  &:hover,
+  &:focus-visible { color: var(--tapiz-accent); }
+}
+
+@utility tapiz-landing-footer-heading {
+  color: var(--tapiz-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@utility tapiz-landing-footer-link {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tapiz-text-muted);
+  transition: color 120ms ease, transform 120ms ease;
+  &:hover,
+  &:focus-visible {
+    color: var(--tapiz-accent);
+    transform: translateX(3px);
+  }
+}
+
+@utility tapiz-landing-mobile-drawer {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--tapiz-border-strong);
+  background: color-mix(in srgb, var(--tapiz-bg-surface) 94%, transparent);
+  box-shadow: var(--tapiz-shadow-lg);
+  backdrop-filter: blur(22px);
+}
+
+/* ---------- header / navbar (LandingNavbarShell BEM classes) ----------
+   Canonical ecosystem navbar/drawer style (ported from tapiz-boards, the
+   reference implementation). This is the single source of truth for
+   structure/layout/animation — products only supply their own colors by
+   setting --tapiz-navbar-bg (defaults to --color-ink-000) once, e.g. on
+   .lp-page: { --tapiz-navbar-bg: var(--lp-bg); }. They must NOT re-declare
+   this block's structure/layout locally. */
+
+.tapiz-landing-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 130;
+  background: var(--tapiz-navbar-bg, var(--color-ink-000));
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.tapiz-landing-navbar-open .tapiz-landing-navbar {
+  background: var(--tapiz-navbar-bg, var(--color-ink-000));
+}
+
+.tapiz-landing-navbar__container {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+}
+
+.tapiz-landing-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: max-content;
+}
+
+.tapiz-landing-navbar__links {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.tapiz-landing-navbar__link,
+.tapiz-landing-navbar__drawer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--color-txt-1);
+  text-decoration: none;
+  transition: background-color .16s ease;
+}
+
+.tapiz-landing-navbar__link {
+  padding: .55rem .85rem;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tapiz-landing-navbar__link:hover {
+  background: var(--color-ink-100);
+}
+
+.tapiz-landing-navbar__link-icon {
+  display: inline-grid;
+  place-items: center;
+  color: inherit;
+}
+
+.tapiz-landing-navbar__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .6rem;
+  min-width: max-content;
+}
+
+.tapiz-landing-navbar__language {
+  display: flex;
+}
+
+.tapiz-landing-navbar__desktop-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.tapiz-landing-navbar__theme {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tapiz-landing-navbar__theme-track {
+  position: relative;
+  display: block;
+  width: 2.6rem;
+  height: 1.45rem;
+  border: 1px solid var(--color-border-hi);
+  border-radius: 999px;
+  background: var(--color-ink-100);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.tapiz-landing-navbar__theme:hover .tapiz-landing-navbar__theme-track {
+  border-color: var(--color-txt-1);
+}
+
+.tapiz-landing-navbar__theme-thumb {
+  position: absolute;
+  top: 50%;
+  left: .18rem;
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--color-txt-1);
+  color: var(--color-ink-000);
+  transform: translateY(-50%);
+  transition: transform .26s cubic-bezier(.2, .8, .2, 1);
+}
+
+html:not(.dark) .tapiz-landing-navbar__theme-thumb {
+  color: #ffffff;
+}
+
+.tapiz-landing-navbar__theme.is-dark .tapiz-landing-navbar__theme-thumb {
+  transform: translate(1.15rem, -50%);
+  background: #ffffff;
+  color: var(--color-ink-000);
+}
+
+.tapiz-landing-navbar__theme-sun,
+.tapiz-landing-navbar__theme-moon {
+  grid-area: 1 / 1;
+  transition: opacity .2s ease, transform .26s ease;
+}
+
+.tapiz-landing-navbar__theme.is-light .tapiz-landing-navbar__theme-moon,
+.tapiz-landing-navbar__theme.is-dark .tapiz-landing-navbar__theme-sun {
+  opacity: 0;
+  transform: scale(.4);
+}
+
+.tapiz-landing-navbar__theme.is-light .tapiz-landing-navbar__theme-sun,
+.tapiz-landing-navbar__theme.is-dark .tapiz-landing-navbar__theme-moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tapiz-landing-navbar__menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-100);
+  color: var(--color-txt-1);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.tapiz-landing-navbar__menu:hover {
+  background: var(--color-ink-200);
+  border-color: var(--color-txt-1);
+}
+
+@media (max-width: 1023px) {
+  .tapiz-landing-navbar__links,
+  .tapiz-landing-navbar__desktop-actions {
+    display: none;
+  }
+
+  .tapiz-landing-navbar__menu {
+    display: inline-flex;
+  }
+
+  .tapiz-landing-navbar__container {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tapiz-landing-navbar__scrim,
+  .tapiz-landing-navbar__drawer {
+    display: none;
+  }
+}
+
+/* ---------- mobile drawer ---------- */
+
+.tapiz-landing-navbar__scrim {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2000 !important;
+  border: 0 !important;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 0 !important;
+  transition: opacity 260ms ease !important;
+  pointer-events: none;
+}
+
+.tapiz-landing-navbar__scrim[data-state="open"] {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.tapiz-landing-navbar__drawer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2001 !important;
+  width: 100% !important;
+  height: auto !important;
+  background: var(--tapiz-navbar-bg, var(--color-ink-000)) !important;
+  padding: 1.25rem !important;
+  overflow-y: auto !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: translateX(100%) !important;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+  display: grid !important;
+  gap: 1.25rem !important;
+  align-content: start !important;
+}
+
+.tapiz-landing-navbar__drawer[data-state="open"] {
+  transform: translateX(0) !important;
+}
+
+.tapiz-landing-navbar__drawer[data-state="closed"] {
+  pointer-events: none;
+}
+
+@supports (color-mix(in lab, red, red)) {
+  .tapiz-landing-navbar__drawer,
+  .tapiz-landing-navbar__drawer.tapiz-landing-navbar__drawer {
+    background: var(--tapiz-navbar-bg, var(--color-ink-000)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .tapiz-landing-navbar__scrim,
+  .tapiz-landing-navbar__scrim.tapiz-landing-navbar__scrim {
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+.tapiz-landing-navbar__drawer-close {
+  display: inline-grid;
+  place-items: center;
+  justify-self: end;
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-txt-1);
+  cursor: pointer;
+  transition: background-color .16s ease;
+}
+
+.tapiz-landing-navbar__drawer-close:hover {
+  background: var(--color-ink-100);
+}
+
+.tapiz-landing-navbar__drawer-nav {
+  display: grid;
+  gap: .15rem;
+}
+
+.tapiz-landing-navbar__drawer-link {
+  padding: .7rem .5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.tapiz-landing-navbar__drawer-link:hover {
+  background: var(--color-ink-100);
+}
+
+.tapiz-landing-navbar__language--mobile {
+  justify-content: center;
+}
+
+.tapiz-landing-navbar__drawer-actions {
+  display: grid;
+  gap: .75rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.tapiz-landing-navbar__drawer-actions > * {
+  width: 100%;
+}

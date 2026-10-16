@@ -4,6 +4,7 @@
   "workspaces": [
     "apps/api",
     "apps/web",
+    "packages/ui",
     "packages/sdk/typescript",
     "packages/sdk/generator"
   ],
