@@ -40,29 +40,30 @@ function DocumentPreview() {
         aria-hidden
         className="absolute inset-x-2 inset-y-6 -rotate-2 rounded-2xl bg-primary-300/7"
       />
-      <div className="tapiz-doc-paper relative aspect-[0.72] overflow-hidden rounded-2xl border border-border/60 p-[10%] shadow-2xl">
+      {/* An illustration, not the editor page: it follows the theme instead of forcing white paper (`tapiz-doc-paper`). */}
+      <div className="relative aspect-[0.72] overflow-hidden rounded-2xl border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-raised) p-[10%] shadow-(--tapiz-card-shadow-hover)">
         <span className="block h-2 w-1/4 rounded-full bg-primary-300" />
-        <span className="mt-[8%] block h-4 w-3/4 rounded-full bg-slate-800" />
-        <span className="mt-[4%] block h-2 w-1/2 rounded-full bg-slate-300" />
+        <span className="mt-[8%] block h-4 w-3/4 rounded-full bg-txt-1" />
+        <span className="mt-[4%] block h-2 w-1/2 rounded-full bg-txt-4/60" />
         <div className="mt-[13%] space-y-[5%]">
-          <span className="block h-1.5 w-full rounded-full bg-slate-200" />
-          <span className="block h-1.5 w-11/12 rounded-full bg-slate-200" />
-          <span className="block h-1.5 w-full rounded-full bg-slate-200" />
-          <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
+          <span className="block h-1.5 w-full rounded-full bg-border" />
+          <span className="block h-1.5 w-11/12 rounded-full bg-border" />
+          <span className="block h-1.5 w-full rounded-full bg-border" />
+          <span className="block h-1.5 w-4/5 rounded-full bg-border" />
         </div>
-        <div className="mt-[13%] overflow-hidden rounded-lg border border-slate-200">
-          <div className="grid grid-cols-3 gap-px bg-slate-200">
+        <div className="mt-[13%] overflow-hidden rounded-lg border border-border">
+          <div className="grid grid-cols-3 gap-px bg-border">
             {[0, 1, 2].map((cell) => (
               <span key={cell} className="h-5 bg-primary-300/12" />
             ))}
             {[0, 1, 2, 3, 4, 5].map((cell) => (
-              <span key={cell} className="h-5 bg-white" />
+              <span key={cell} className="h-5 bg-(--tapiz-bg-surface-raised)" />
             ))}
           </div>
         </div>
         <div className="mt-[13%] space-y-[5%]">
-          <span className="block h-1.5 w-full rounded-full bg-slate-200" />
-          <span className="block h-1.5 w-2/3 rounded-full bg-slate-200" />
+          <span className="block h-1.5 w-full rounded-full bg-border" />
+          <span className="block h-1.5 w-2/3 rounded-full bg-border" />
         </div>
       </div>
     </div>

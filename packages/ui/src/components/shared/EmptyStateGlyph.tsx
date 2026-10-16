@@ -223,7 +223,7 @@ export function EmptyStateGlyph({ name, size = 44, loading = false, className = 
       fill="none"
       aria-hidden="true"
       focusable="false"
-      className={`tapiz-glyph ${loading ? "tapiz-glyph-loading" : ""} ${name === "fetching" ? "tapiz-glyph-fetching" : ""} ${className}`.replace(/\s+/g, " ").trim()}
+      className={`tapiz-empty-glyph ${loading ? "tapiz-glyph-loading" : ""} ${name === "fetching" ? "tapiz-glyph-fetching" : ""} ${className}`.replace(/\s+/g, " ").trim()}
     >
       {/* No backdrop shape here: the call site's icon tile already supplies the
           surface, and a second filled circle inside it just competes with the

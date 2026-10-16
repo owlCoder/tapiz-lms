@@ -128,8 +128,14 @@
   }
 }
 
-/* Empty-state glyph (EmptyStateGlyph.tsx). Paths carry pathLength="100", so the
-   dash array is a flat 100 for every stroke regardless of real geometry. */
+/* Empty-state glyph (EmptyStateGlyph.tsx). It is the subject of the state, not edge
+   decoration, so it has its own opacity token instead of the faint `tapiz-glyph` one. */
+.tapiz-empty-glyph {
+  opacity: var(--tapiz-empty-glyph-opacity);
+}
+
+/* Paths carry pathLength="100", so the dash array is a flat 100 for every stroke
+   regardless of real geometry. */
 .tapiz-glyph-strokes path {
   stroke-dasharray: 100;
   --glyph-len: 100;
@@ -323,6 +329,12 @@
   --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 35%, var(--color-border));
   --tapiz-icon-tile-bg: var(--color-txt-1);
   --tapiz-icon-tile-fg: var(--color-ink-200);
+  /* Decorative icon tiles (`tapiz-icon-tile`). On dark a solid white square is the brightest
+     thing on screen, so tiles are a raised ink surface with a light glyph; the strong
+     inverse pair above stays for active tabs, chips and the scan button. */
+  --tapiz-tile-bg: color-mix(in srgb, var(--color-txt-1) 9%, var(--color-ink-300));
+  --tapiz-tile-fg: var(--color-txt-1);
+  --tapiz-tile-border: color-mix(in srgb, var(--color-txt-1) 14%, transparent);
 
   /* Controls (buttons, inputs, selects) share one radius, a step under the card radius. */
   --tapiz-radius-control: 0.625rem;
@@ -340,6 +352,7 @@
      light theme needs an ink tone and a higher opacity: the accent at 7% on a
      white surface is practically invisible, while on dark ink it reads fine. */
   --tapiz-glyph-color: var(--tapiz-accent);
+  --tapiz-empty-glyph-opacity: 0.7;
   --tapiz-glyph-opacity: 0.08;
   --tapiz-glyph-opacity-soft: 0.05;
 
@@ -426,6 +439,9 @@ html:not(.dark) {
   --tapiz-card-shadow-hover: 0 2px 6px rgba(23, 19, 33, 0.05), 0 26px 48px -26px rgba(23, 19, 33, 0.28);
   --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 30%, var(--color-border));
 
+  --tapiz-tile-bg: var(--tapiz-icon-tile-bg);
+  --tapiz-tile-fg: var(--tapiz-icon-tile-fg);
+  --tapiz-tile-border: transparent;
   --tapiz-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(23, 19, 33, 0.16), 0 6px 14px -8px rgba(23, 19, 33, 0.45);
   --tapiz-btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 4px rgba(23, 19, 33, 0.18), 0 10px 20px -10px rgba(23, 19, 33, 0.5);
   --tapiz-btn-shadow: 0 1px 2px rgba(23, 19, 33, 0.06);
@@ -435,6 +451,7 @@ html:not(.dark) {
     var(--tapiz-card-bg);
 
   --tapiz-glyph-color: var(--color-txt-1);
+  --tapiz-empty-glyph-opacity: 0.45;
   --tapiz-glyph-opacity: 0.12;
   --tapiz-glyph-opacity-soft: 0.075;
 
@@ -1056,8 +1073,9 @@ html:not(.dark)[data-skin="aurora"] {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  background: var(--tapiz-icon-tile-bg);
-  color: var(--tapiz-icon-tile-fg);
+  background: var(--tapiz-tile-bg);
+  color: var(--tapiz-tile-fg);
+  box-shadow: inset 0 0 0 1px var(--tapiz-tile-border);
 }
 
 /* Staggered entrance for the direct children of a list or grid. */
@@ -1146,7 +1164,15 @@ html:not(.dark)[data-skin="aurora"] {
   }
   &:active { transform: scale(0.98); }
   &:focus-visible { outline: none; box-shadow: var(--tapiz-btn-primary-shadow), 0 0 0 3px color-mix(in srgb, var(--tapiz-accent) 35%, transparent); }
-  &:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
+  /* Disabled reads as an inactive control, not a faded ink slab (a 40% white fill turns muddy gray on dark). */
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--tapiz-bg-surface-muted);
+    border-color: var(--tapiz-card-border);
+    color: var(--tapiz-text-disabled);
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 @utility btn-secondary {

@@ -20,6 +20,7 @@ interface UseQuizAttemptManagerParams {
 }
 
 interface ErrorDto {
+  code?: string;
   message?: string;
   error?: string;
 }
@@ -42,10 +43,16 @@ function restoreAnswers(draft: Record<number, number[]>): Map<number, number[]> 
   return map;
 }
 
-function resolveError(t: (key: string) => string, apiMessage: string | undefined, fallback: string): string {
+function resolveError(t: (key: string, options?: { defaultValue: string }) => string, body: ErrorDto | undefined, fallback: string): string {
+  // Structured errors carry a stable code with a localized message in `common:errors`.
+  if (body?.code) {
+    const byCode = t(`common:errors.${body.code}`, { defaultValue: "" });
+    if (byCode) return byCode;
+  }
+  const apiMessage = body?.message ?? body?.error;
   if (!apiMessage) return fallback;
   const translated = t(apiMessage);
-  return translated !== apiMessage ? translated : apiMessage;
+  return translated !== apiMessage ? translated : fallback;
 }
 
 export function useQuizAttemptManager({
@@ -88,7 +95,7 @@ export function useQuizAttemptManager({
       setPhase("attempt");
     },
     onError: (errorResponse: AxiosError<ErrorDto>) => {
-      setStartError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, startErrorMessage));
+      setStartError(resolveError(t, errorResponse.response?.data, startErrorMessage));
     },
   });
   const startQuiz = startMutation.mutate;
@@ -121,7 +128,7 @@ export function useQuizAttemptManager({
         // inside the attempt view rather than replacing it.
         submittingRef.current = false;
         submitRetriesRef.current = 0;
-        setSubmitError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, submitErrorMessage));
+        setSubmitError(resolveError(t, errorResponse.response?.data, submitErrorMessage));
       }
     },
   });

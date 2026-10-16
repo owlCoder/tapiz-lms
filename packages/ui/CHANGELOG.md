@@ -36,6 +36,9 @@ The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is
 - Buttons and inputs share `--tapiz-radius-control` (10px). `btn-primary` uses Inter 600 with a soft layered shadow (`--tapiz-btn-primary-shadow`), an accent-tinted hover and a 0.98 press; `btn-secondary` has a hairline card border; `btn-danger` and every tone variant (`success`, `warning`, `info`, `muted-primary`, `outline-danger`, `outline-success`) are tinted (soft fill + hairline border) instead of bare outlines; `ghost` hovers to the muted surface instead of an accent border.
 - `PageHeader` default surface is `tapiz-page-header` (card fill, `--tapiz-header-bg` accent/signal glow, hairline border, card shadow) with an ink icon tile aligned to the title and one soft corner glyph. `tapiz-editorial-panel` (dashboard heroes) uses the same surface; the landing page keeps its own gray gradient.
 - `InfoBanner` `info` variant is neutral: muted surface, hairline border, secondary text and an accent icon.
+- Dark theme: `tapiz-icon-tile` uses `--tapiz-tile-bg/fg/border` (a raised ink tile with a light glyph) instead of the solid white inverse square; light keeps the ink tile. Active tabs, chips and the scan button keep the strong `--tapiz-icon-tile-*` pair.
+- `EmptyStateGlyph` has its own `--tapiz-empty-glyph-opacity` (0.7 dark / 0.45 light) instead of the faint edge-glyph `tapiz-glyph` opacity, so the empty-state icon is clearly visible on dark.
+- Disabled `btn-primary` renders as an inactive muted control instead of a 40% inverse fill (a muddy gray slab on dark).
 - `Accordion` no longer renders `meta` and the title inside one wide button; the row is a flex container with the toggle, optional `actions` and `meta`. Consumers that put buttons inside `title` should move them to `actions` (nested buttons are invalid HTML).
 
 ### Internal
