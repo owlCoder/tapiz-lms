@@ -19,6 +19,13 @@ data class AdminLoginResult(
     val twoFactorMethod: String? = null,
     val requiresTotpSetup: Boolean? = null,
     val tempToken: String? = null,
+    /** Issued only because every request carries `x-tapiz-client: android-admin`. */
+    val refreshToken: String? = null,
+)
+
+@Serializable
+data class AdminRefreshRequest(
+    val refreshToken: String,
 )
 
 @Serializable

@@ -281,7 +281,13 @@ private fun TermsStep(
     onBack: () -> Unit,
     onAccept: () -> Unit,
 ) {
-    val terms = if (language == AppLanguage.English) EnTerms else SrTerms
+    // An unconfirmed choice is still `System`: resolve it the same way the language step displays it.
+    val effective = if (language == AppLanguage.System) {
+        if (java.util.Locale.getDefault().language == "sr") AppLanguage.Serbian else AppLanguage.English
+    } else {
+        language
+    }
+    val terms = if (effective == AppLanguage.English) EnTerms else SrTerms
     val uriHandler = LocalUriHandler.current
 
     Column(

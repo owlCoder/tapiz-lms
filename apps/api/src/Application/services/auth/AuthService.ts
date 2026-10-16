@@ -17,7 +17,14 @@ import { ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ActiveSessionDto } from "../../../Domain/dto/auth/ActiveSessionDto";
 import jwt from "jsonwebtoken";
+import { ANDROID_ADMIN_CLIENT, type SessionRefreshRole } from "../../../Domain/types";
 import { JWT_EXPIRY, JWT_SECRET } from "../../../shared/config";
+
+/** Students and assistants always get a refresh session; a super admin only on the Android admin app. */
+function canHoldRefreshSession(role: string | undefined, allowStaffRefresh: boolean): role is SessionRefreshRole {
+  if (role === "assistant" || role === "student") return true;
+  return role === "super_admin" && allowStaffRefresh;
+}
 
 export class AuthService implements IAuthService {
   constructor(
@@ -31,12 +38,12 @@ export class AuthService implements IAuthService {
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
   async login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.login(email, password), { clientName });
+    return await this.withRefreshToken(await this.loginService.login(email, password), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
   async verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.verify2FA(email, code), { clientName });
+    return await this.withRefreshToken(await this.loginService.verify2FA(email, code), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
-  async refreshToken(userId: number, role: "assistant" | "student", sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>> {
+  async refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>> {
     return await this.withRefreshToken(await this.loginService.refreshToken(userId, role), { familyId: sessionFamilyId, clientName });
   }
 
@@ -56,17 +63,18 @@ export class AuthService implements IAuthService {
     // followed from any link.
     return this.withRefreshToken(
       await this.loginService.refreshToken(verified.identity.userId, verified.identity.role),
-      { jti: verified.successorJti, familyId: verified.familyId, familyCreatedAt: verified.familyCreatedAt, clientName: verified.clientName ?? clientName },
+      // A super admin can only hold this token because the Android admin app signed in with it.
+      { jti: verified.successorJti, familyId: verified.familyId, familyCreatedAt: verified.familyCreatedAt, clientName: verified.clientName ?? clientName, allowStaffRefresh: true },
     );
   }
 
   private async withRefreshToken(
     result: Result<LoginResult>,
-    issueOptions: { jti?: string; familyId?: string; familyCreatedAt?: Date; clientName?: string | null } = {},
+    { allowStaffRefresh = false, ...issueOptions }: { jti?: string; familyId?: string; familyCreatedAt?: Date; clientName?: string | null; allowStaffRefresh?: boolean } = {},
   ): Promise<Result<LoginResult>> {
     if (!result.ok || !result.value.token) return result;
     const role = result.value.role;
-    if (role !== "assistant" && role !== "student") return result;
+    if (!canHoldRefreshSession(role, allowStaffRefresh)) return result;
     const issued = await this.refreshTokenService.issueForAccessToken(result.value.token, role, issueOptions);
     return {
       ok: true,
@@ -78,16 +86,16 @@ export class AuthService implements IAuthService {
     };
   }
 
-  async listActiveSessions(userId: number, role: "assistant" | "student", currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>> {
+  async listActiveSessions(userId: number, role: SessionRefreshRole, currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>> {
     return { ok: true, value: await this.refreshTokenService.listActiveSessions({ userId, role }, currentFamilyId) };
   }
 
-  async revokeSession(userId: number, role: "assistant" | "student", familyId: string): Promise<Result<void>> {
+  async revokeSession(userId: number, role: SessionRefreshRole, familyId: string): Promise<Result<void>> {
     const revoked = await this.refreshTokenService.revokeSession({ userId, role }, familyId);
     return revoked ? { ok: true, value: undefined } : ErrCode(MessageCode.INVALID_REQUEST);
   }
 
-  async revokeOtherSessions(userId: number, role: "assistant" | "student", currentFamilyId: string): Promise<Result<void>> {
+  async revokeOtherSessions(userId: number, role: SessionRefreshRole, currentFamilyId: string): Promise<Result<void>> {
     await this.refreshTokenService.revokeOtherSessions({ userId, role }, currentFamilyId);
     return { ok: true, value: undefined };
   }

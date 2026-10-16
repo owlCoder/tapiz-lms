@@ -2,7 +2,7 @@ import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
-import type { JwtPayload, UserRole } from "../../Domain/types";
+import { isSessionRefreshRole, type JwtPayload, type UserRole } from "../../Domain/types";
 import { tenantFromJwt, type TenantContext } from "../../Infrastructure/tenancy/tenantContext";
 import { JWT_SECRET } from "../../shared/config";
 import { DevHintByMessageCode, type MessageCode } from "../../shared/errorCode";
@@ -59,7 +59,7 @@ export const authenticate = createMiddleware(async (c, next) => {
     throw unauthorized("SESSION_EXPIRED");
   }
   c.set("user", payload);
-  if ((payload.role === "student" || payload.role === "assistant") && payload.sessionFamilyId && await isSessionFamilyAccessRevoked(payload.sub, payload.role, payload.sessionFamilyId)) {
+  if (isSessionRefreshRole(payload.role) && payload.sessionFamilyId && await isSessionFamilyAccessRevoked(payload.sub, payload.role, payload.sessionFamilyId)) {
     throw unauthorized("SESSION_EXPIRED");
   }
   c.set("tenant", tenantFromJwt(payload));

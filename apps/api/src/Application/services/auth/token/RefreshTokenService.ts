@@ -4,10 +4,11 @@ import { JWT_REFRESH_EXPIRY, JWT_REFRESH_SECRET, JWT_SECRET } from "../../../../
 import type { IRefreshTokenRepository } from "../../../../Domain/repositories/auth/IRefreshTokenRepository";
 import type { ActiveSessionDto } from "../../../../Domain/dto/auth/ActiveSessionDto";
 import { markSessionFamilyRevoked } from "./sessionFamilyAccess";
+import { isSessionRefreshRole, type SessionRefreshRole } from "../../../../Domain/types";
 
 export type RefreshIdentity = {
   userId: number;
-  role: "assistant" | "student";
+  role: SessionRefreshRole;
 };
 
 export interface RefreshSessionIssue {
@@ -211,7 +212,7 @@ export class RefreshTokenService {
       const userId = Number(payload.sub);
       if (!Number.isInteger(userId) || userId <= 0) return null;
       if (payload.tokenUse !== "refresh") return null;
-      if (payload.role !== "assistant" && payload.role !== "student") return null;
+      if (typeof payload.role !== "string" || !isSessionRefreshRole(payload.role)) return null;
       if (typeof payload.jti !== "string" || payload.jti === "") return null;
       return { identity: { userId, role: payload.role }, jti: payload.jti };
     } catch {

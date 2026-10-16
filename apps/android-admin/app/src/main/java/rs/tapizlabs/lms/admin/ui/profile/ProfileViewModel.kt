@@ -13,8 +13,8 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.admin.core.Outcome
 import rs.tapizlabs.lms.admin.data.local.ThemePref
 import rs.tapizlabs.lms.admin.data.local.ThemeStore
-import rs.tapizlabs.lms.admin.data.local.TokenStore
 import rs.tapizlabs.lms.admin.data.repository.ProfileRepository
+import rs.tapizlabs.lms.admin.data.repository.SessionManager
 import rs.tapizlabs.lms.admin.ui.theme.AdminSkin
 import javax.inject.Inject
 
@@ -30,7 +30,7 @@ data class ProfileUiState(
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val repo: ProfileRepository,
-    private val tokenStore: TokenStore,
+    private val sessionManager: SessionManager,
     private val themeStore: ThemeStore,
 ) : ViewModel() {
 
@@ -64,7 +64,7 @@ class ProfileViewModel @Inject constructor(
 
     fun logout() {
         viewModelScope.launch {
-            tokenStore.clear()
+            sessionManager.signOut()
             _uiState.update { it.copy(loggedOut = true) }
         }
     }

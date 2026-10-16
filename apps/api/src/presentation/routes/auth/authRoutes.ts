@@ -29,6 +29,7 @@ import { createLoginEventRouter } from "./loginEventRoutes";
 import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
 import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
 import { setTokenResponseNoStore } from "./tokenResponseHeaders";
+import { ANDROID_ADMIN_CLIENT, isSessionRefreshRole } from "../../../Domain/types";
 
 export function createAuthRouter(
   authService: IAuthService,
@@ -223,7 +224,7 @@ export function createAuthRouter(
 
     authListActiveSessions: async (c) => {
       const user = c.get("user");
-      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      if (!isSessionRefreshRole(user.role)) return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
       const result = await svc.listActiveSessions(user.sub, user.role, user.sessionFamilyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, listActiveSessionsContract, 200, result.value);
@@ -231,7 +232,7 @@ export function createAuthRouter(
 
     authRevokeActiveSession: async (c, { params }) => {
       const user = c.get("user");
-      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      if (!isSessionRefreshRole(user.role)) return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
       const result = await svc.revokeSession(user.sub, user.role, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.SESSION_REVOKED);
@@ -239,7 +240,7 @@ export function createAuthRouter(
 
     authRevokeOtherActiveSessions: async (c) => {
       const user = c.get("user");
-      if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
+      if (!isSessionRefreshRole(user.role)) return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
       if (!user.sessionFamilyId) return sendError(c, structuredError(MessageCode.INVALID_REQUEST), 400);
       const result = await svc.revokeOtherSessions(user.sub, user.role, user.sessionFamilyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -279,6 +280,7 @@ export function createAuthRouter(
 function clientName(c: { req: { header(name: string): string | undefined } }): string {
   const declared = c.req.header("x-tapiz-client");
   if (declared === "android") return "Android app";
+  if (declared === "android-admin") return ANDROID_ADMIN_CLIENT;
   const userAgent = c.req.header("user-agent")?.toLowerCase() ?? "";
   return /mobile|android|iphone|ipad/.test(userAgent) ? "Mobile browser" : "Web browser";
 }

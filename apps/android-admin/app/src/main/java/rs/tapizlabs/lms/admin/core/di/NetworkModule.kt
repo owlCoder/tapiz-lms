@@ -14,6 +14,7 @@ import rs.tapizlabs.lms.admin.BuildConfig
 import rs.tapizlabs.lms.admin.data.remote.AdminAuthApi
 import rs.tapizlabs.lms.admin.data.remote.AuthInterceptor
 import rs.tapizlabs.lms.admin.data.remote.SessionAuthenticator
+import rs.tapizlabs.lms.admin.data.remote.SessionRefresher
 import rs.tapizlms.sdk.generated.apis.AdminApi
 import rs.tapizlms.sdk.generated.apis.AdminUserApi
 import rs.tapizlms.sdk.generated.apis.AuditApi
@@ -24,6 +25,7 @@ import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.PlanAdminApi
 import rs.tapizlms.sdk.generated.apis.SystemApi
 import java.util.concurrent.TimeUnit
+import javax.inject.Named
 import javax.inject.Singleton
 
 /**
@@ -70,6 +72,16 @@ object NetworkModule {
             .addInterceptor(logging)
             .build()
     }
+
+    /** Bare client for `POST /auth/refresh`: no authenticator, so a rejected refresh cannot recurse. */
+    @Provides
+    @Singleton
+    @Named(SessionRefresher.REFRESH_CLIENT)
+    fun provideRefreshClient(): OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
+        .build()
 
     @Provides
     @Singleton

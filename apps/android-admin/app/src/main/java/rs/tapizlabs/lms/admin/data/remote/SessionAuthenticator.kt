@@ -10,22 +10,35 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Fail-closed session authenticator for the current admin auth contract.
+ * Renews the admin session on a 401 instead of signing out.
  *
- * Admin login/2FA issues an access token only. `/auth/refresh` is currently
- * limited by the backend to `assistant`/`student`, so attempting it here would
- * be an incompatible client contract. A 401 therefore clears the session and
- * lets the app return to login. The response-count guard also prevents retry
- * loops if another authenticator or interceptor is introduced later.
+ * The access token lives 8 hours; the Android admin app also holds a rotating refresh token
+ * (see [AdminAuthApi]). A 401 is retried once with a renewed token. If the server refuses the
+ * refresh token the session is cleared and the app returns to login; if the server is just
+ * unreachable the session is kept and only this request fails. The response-count guard stops
+ * retry loops.
  */
 @Singleton
 class SessionAuthenticator @Inject constructor(
     private val tokenStore: TokenStore,
+    private val refresher: SessionRefresher,
 ) : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
-        if (responseCount(response) >= 2) return null
-        runBlocking { tokenStore.clear() }
-        return null
+        if (responseCount(response) >= 2) {
+            runBlocking { tokenStore.clear() }
+            return null
+        }
+        val failedToken = response.request.header("Authorization")?.removePrefix("Bearer ")
+        return when (val outcome = refresher.refresh(failedToken)) {
+            is RefreshOutcome.Renewed -> response.request.newBuilder()
+                .header("Authorization", "Bearer ${outcome.accessToken}")
+                .build()
+            RefreshOutcome.Rejected -> {
+                runBlocking { tokenStore.clear() }
+                null
+            }
+            RefreshOutcome.Unavailable -> null
+        }
     }
 
     private fun responseCount(response: Response): Int {

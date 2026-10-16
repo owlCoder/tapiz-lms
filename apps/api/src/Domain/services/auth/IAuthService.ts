@@ -1,3 +1,4 @@
+import type { SessionRefreshRole } from "../../types";
 import type { Result } from "../../../shared/result";
 import type { LoginResult } from "../../dto/auth/LoginResult";
 import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
@@ -46,11 +47,11 @@ export interface IAuthService {
 
   login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>>;
   verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>>;
-  refreshToken(userId: number, role: "assistant" | "student", sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;
   refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
-  listActiveSessions(userId: number, role: "assistant" | "student", currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>>;
-  revokeSession(userId: number, role: "assistant" | "student", familyId: string): Promise<Result<void>>;
-  revokeOtherSessions(userId: number, role: "assistant" | "student", currentFamilyId: string): Promise<Result<void>>;
+  listActiveSessions(userId: number, role: SessionRefreshRole, currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>>;
+  revokeSession(userId: number, role: SessionRefreshRole, familyId: string): Promise<Result<void>>;
+  revokeOtherSessions(userId: number, role: SessionRefreshRole, currentFamilyId: string): Promise<Result<void>>;
 
   toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>>;
   get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;

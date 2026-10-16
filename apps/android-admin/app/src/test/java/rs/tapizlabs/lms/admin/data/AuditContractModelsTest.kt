@@ -1,7 +1,7 @@
 package rs.tapizlabs.lms.admin.data
 
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromString
+import kotlinx.serialization.decodeFromString
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import rs.tapizlms.sdk.generated.models.AuditGetAll200ResponseDataInner

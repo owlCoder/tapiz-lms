@@ -1,3 +1,4 @@
+import type { SessionRefreshRole } from "../../../Domain/types";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { MessageCode } from "../../../shared/errorCode";
 import { type Result, ErrCode } from "../../../shared/result";
@@ -102,7 +103,7 @@ export class LoginService implements ILoginService {
     return ErrCode(MessageCode.USER_NOT_FOUND);
   }
 
-  async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
+  async refreshToken(userId: number, role: SessionRefreshRole): Promise<Result<LoginResult>> {
     const strategy = this.strategyByRole[role];
     if (!strategy.refreshToken) {
       return ErrCode(MessageCode.UNSUPPORTED_TOKEN_REFRESH);

@@ -57,4 +57,13 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
     const token = this.buildSuperAdminToken(admin);
     return Ok({ token, role: this.role, firstName: admin.firstName, lastName: admin.lastName });
   }
+
+  /** Android admin app session refresh: a deactivated admin cannot renew. */
+  async refreshToken(userId: number): Promise<Result<LoginResult>> {
+    const result = await this.superAdminRepo.findById(userId);
+    if (!result.ok) return result;
+    const admin = result.value;
+    if (!admin || !admin.isActive) return ErrCode(MessageCode.USER_NOT_ACTIVE);
+    return Ok({ token: this.buildSuperAdminToken(admin), role: this.role, firstName: admin.firstName, lastName: admin.lastName });
+  }
 }

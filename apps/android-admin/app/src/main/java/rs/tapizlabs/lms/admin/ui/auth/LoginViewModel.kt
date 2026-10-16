@@ -116,7 +116,7 @@ class LoginViewModel @Inject constructor(
     }
 
     /** Checks the role and, if acceptable, persists the token and marks login complete. */
-    private fun finishLogin(token: String, displayName: String?, role: String?) {
+    private fun finishLogin(token: String, displayName: String?, role: String?, refreshToken: String? = null) {
         if (role != null && role != SUPER_ADMIN_ROLE) {
             _uiState.update {
                 it.copy(
@@ -130,7 +130,7 @@ class LoginViewModel @Inject constructor(
             return
         }
         viewModelScope.launch {
-            tokenStore.save(token = token, displayName = displayName, role = role)
+            tokenStore.save(token = token, displayName = displayName, role = role, refreshToken = refreshToken)
             _uiState.update { it.copy(loggedIn = true, isLoading = false, isVerifying = false, isSettingUp = false) }
         }
     }
@@ -166,7 +166,7 @@ class LoginViewModel @Inject constructor(
             return
         }
         when {
-            result.token != null -> finishLogin(result.token, displayNameOf(result.firstName, result.lastName), result.role)
+            result.token != null -> finishLogin(result.token, displayNameOf(result.firstName, result.lastName), result.role, result.refreshToken)
             result.requiresTotpSetup == true && result.tempToken != null -> {
                 _uiState.update {
                     it.copy(isLoading = false, tempToken = result.tempToken, step = AuthStep.TOTP_SETUP, error = null)
@@ -251,7 +251,7 @@ class LoginViewModel @Inject constructor(
                     _uiState.update { it.copy(isVerifying = false, verifyError = string(R.string.auth_error_unexpected_response)) }
                     return@launch
                 }
-                finishLogin(body.token, displayNameOf(body.firstName, body.lastName), body.role)
+                finishLogin(body.token, displayNameOf(body.firstName, body.lastName), body.role, body.refreshToken)
             } catch (e: IOException) {
                 _uiState.update { it.copy(isVerifying = false, verifyError = string(R.string.auth_error_network)) }
             } catch (e: Exception) {
