@@ -1,16 +1,31 @@
 import type { UserRole } from "../../../../Domain/types";
-import type { ISessionRevocationStore } from "../../../../Domain/ports/ISessionRevocationStore";
+import { RevocationStoreUntrustedError, type ISessionRevocationStore } from "../../../../Domain/ports/ISessionRevocationStore";
+import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 
 type FamilyRevocationLookup = (userId: number, role: UserRole, familyId: string) => Promise<boolean>;
 let lookup: FamilyRevocationLookup | undefined;
 let store: ISessionRevocationStore | undefined;
+let rebuild: (() => Promise<unknown>) | undefined;
+let rebuildInFlight = false;
 const revokedFamilies = new Set<string>();
 
 const cacheKey = (userId: number, role: UserRole, familyId: string) => `${userId}:${role}:${familyId}`;
 
-export function configureSessionFamilyAccess(nextLookup: FamilyRevocationLookup, nextStore?: ISessionRevocationStore): void {
+export function configureSessionFamilyAccess(
+  nextLookup: FamilyRevocationLookup,
+  nextStore?: ISessionRevocationStore,
+  nextRebuild?: () => Promise<unknown>,
+): void {
   lookup = nextLookup;
   store = nextStore;
+  rebuild = nextRebuild;
+}
+
+/** One rebuild per instance at a time; the store's own lock keeps instances from duplicating it. */
+function requestRebuild(): void {
+  if (!rebuild || rebuildInFlight) return;
+  rebuildInFlight = true;
+  runInBackground("session-revocation-rebuild", rebuild().finally(() => { rebuildInFlight = false; }));
 }
 
 /** Call after the revocation is committed to the DB; publishes it to every instance via the shared store. */
@@ -32,8 +47,10 @@ export async function isSessionFamilyAccessRevoked(userId: number, role: UserRol
       const revoked = await store.isRevoked(userId, role, familyId);
       if (revoked) revokedFamilies.add(key);
       return revoked;
-    } catch {
-      // Store unreachable — fall through to the authoritative DB check.
+    } catch (e) {
+      // Store unreachable, or reachable but possibly missing a marker: either way only the
+      // database can answer. An untrusted store is repaired in the background.
+      if (e instanceof RevocationStoreUntrustedError) requestRebuild();
     }
   }
   if (!lookup) return false;

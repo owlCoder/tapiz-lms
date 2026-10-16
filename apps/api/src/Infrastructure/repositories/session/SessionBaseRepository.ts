@@ -164,6 +164,12 @@ export class SessionBaseRepository implements ISessionBaseRepository {
     });
   }
 
+  updateQrToken(sessionId: number, qrToken: string): Promise<Result<void>> {
+    return repoTry("SessionBaseRepository.updateQrToken", MessageCode.INTERNAL_ERROR, async () => {
+      await this.db.update(sessions).set({ qrToken }).where(eq(sessions.id, sessionId));
+    });
+  }
+
   countBySubject(subjectId: number): Promise<Result<number>> {
     return repoTry("SessionBaseRepository.countBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(sessions).where(eq(sessions.subject_id, subjectId));

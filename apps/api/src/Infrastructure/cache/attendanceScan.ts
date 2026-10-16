@@ -57,6 +57,9 @@ if not expiresAtUnix then return "expired" end
 if expiresAtUnix < tonumber(ARGV[3]) then return "expired" end
 
 if ARGV[7] == "1" then
+  -- A subject with nobody enrolled is cached as a "__empty__" string; SISMEMBER on it is a
+  -- WRONGTYPE error that would push every scan onto the DB fallback.
+  if redis.call('TYPE', KEYS[2]).ok ~= 'set' then return "not_enrolled" end
   local enrolled = redis.call('SISMEMBER', KEYS[2], ARGV[2])
   if enrolled == 0 then return "not_enrolled" end
 end
@@ -132,6 +135,7 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
 //   ARGV[7] = assistant lock TTL seconds
 const ASSISTANT_SCAN_SCRIPT = `
 if ARGV[5] == "1" then
+  if redis.call('TYPE', KEYS[1]).ok ~= 'set' then return "not_enrolled" end
   local enrolled = redis.call('SISMEMBER', KEYS[1], ARGV[1])
   if enrolled == 0 then return "not_enrolled" end
 end

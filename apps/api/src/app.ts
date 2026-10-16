@@ -115,6 +115,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/maintenance", routers.maintenance);
   app.route("/retention", routers.retention);
   app.route("/storage", routers.storageQuotaAlert);
+  app.route("/auth/revocations", routers.sessionRevocationCron);
   app.route("/oauth", routers.oauth);
   app.route("/todos", routers.todos);
   app.route("/news", routers.news);

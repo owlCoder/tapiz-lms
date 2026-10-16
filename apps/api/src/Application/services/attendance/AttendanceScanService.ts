@@ -23,6 +23,22 @@ import {
   attendanceLockedToOtherAssistant, duplicateAttendance, expiredQr, invalidQr, notEnrolled, successScan, successStudentScan
 } from "./attendanceShared";
 import { verifyStudentQrToken } from "./studentQrToken";
+import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
+
+/** In-flight enrollment-set loads, shared by concurrent scans on this instance. */
+const enrollmentWarmups = new Map<number, Promise<boolean>>();
+
+/**
+ * Starts a threshold flush once enough scans are pending. Runs through `runInBackground` so on
+ * Vercel the invocation stays alive until the batch insert commits: a bare promise was frozen
+ * mid-transaction with the response, holding a Postgres connection and the flush lock for
+ * minutes. A missed flush is still non-critical; the external cron is the authoritative trigger.
+ */
+function flushWhenThresholdReached(sessionId: number): void {
+  runInBackground("attendance-threshold-flush", pendingCountForSession(sessionId).then(async (count) => {
+    if (count >= FLUSH_THRESHOLD) await flushForSession(sessionId);
+  }));
+}
 
 export class AttendanceScanService {
   constructor(
@@ -90,13 +106,7 @@ export class AttendanceScanService {
         const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, cachedSession);
         if (scanned && "refusal" in scanned) return scanned.refusal;
         if (scanned) {
-          if (scanned.result === "ok") {
-            // Fire-and-forget: launched before the response and only a threshold-triggered flush,
-            // so a dropped call costs nothing but a slightly later flush.
-            pendingCountForSession(dto.sessionId)
-              .then((count) => { if (count >= FLUSH_THRESHOLD) flushForSession(dto.sessionId).catch(() => {}); })
-              .catch(() => {});
-          }
+          if (scanned.result === "ok") flushWhenThresholdReached(dto.sessionId);
           return this.handleAtomicResult(scanned.result, cachedSession.sessionNumber);
         }
         cachedSession = null;
@@ -238,11 +248,7 @@ export class AttendanceScanService {
       if (result === "not_enrolled") return notEnrolled();
       if (result === "duplicate") return duplicateAttendance();
       if (result === "locked_to_other_assistant") return attendanceLockedToOtherAssistant();
-      // Fire-and-forget launched before the response; a missed threshold flush is non-critical —
-      // the external cron flush is the authoritative trigger (see attendanceFlush.ts).
-      pendingCountForSession(dto.sessionId)
-        .then((count) => { if (count >= FLUSH_THRESHOLD) flushForSession(dto.sessionId).catch(() => {}); })
-        .catch(() => {});
+      flushWhenThresholdReached(dto.sessionId);
       return successStudentScan(sessionNumber, new Date(), student);
     } catch (e) {
       this.logger.warn("[AttendanceScanService.scanStudent] Valkey unavailable, falling back to DB path", {
@@ -322,6 +328,17 @@ export class AttendanceScanService {
    */
   private async ensureEnrollmentWarm(subjectId: number): Promise<boolean> {
     if (await enrollmentCacheExists(subjectId)) return true;
+    // A cold set during a lecture-hall burst would otherwise send every concurrent scan on this
+    // instance to load the full enrollment list. One load per instance is enough; the rest wait.
+    let warming = enrollmentWarmups.get(subjectId);
+    if (!warming) {
+      warming = this.loadEnrollment(subjectId).finally(() => enrollmentWarmups.delete(subjectId));
+      enrollmentWarmups.set(subjectId, warming);
+    }
+    return warming;
+  }
+
+  private async loadEnrollment(subjectId: number): Promise<boolean> {
     const studentsResult = await this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
     if (!studentsResult.ok) return false;
     await warmEnrollmentCache(subjectId, studentsResult.value.map((ss) => ss.student.id));

@@ -35,6 +35,13 @@ export interface ActiveRefreshTokenFamily {
   expiresAt: Date;
 }
 
+export interface RevokedSessionFamily {
+  userId: number;
+  role: UserRole;
+  familyId: string;
+  revokedAt: Date;
+}
+
 export interface IRefreshTokenRepository {
   create(token: NewRefreshToken): Promise<StoredRefreshToken>;
 
@@ -63,6 +70,8 @@ export interface IRefreshTokenRepository {
   revokeOtherFamilies(userId: number, role: UserRole, currentFamilyId: string, revokedAt: Date): Promise<number>;
   /** True when this owned opaque family has been explicitly revoked; access middleware uses it for immediate sign-out. */
   isFamilyRevoked(userId: number, role: UserRole, familyId: string): Promise<boolean>;
+  /** Session families with a token revoked after `since`, newest revocation per family. Feeds marker republishing. */
+  listFamiliesRevokedSince(since: Date): Promise<RevokedSessionFamily[]>;
 
   /** Retention: drop tokens that expired before the cutoff. Returns rows removed. */
   deleteExpiredBefore(cutoff: Date): Promise<number>;

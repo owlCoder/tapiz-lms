@@ -13,10 +13,20 @@ const SUBJECT_SESSIONS_TTL_S = 300;
 
 const subjectSessionsKey = (subjectId: number) => cacheKey("sessions", "subject", subjectId, "student-view");
 
+/** In-flight loads per subject on this instance: a cold key under a burst costs one query, not one per request. */
+const inFlight = new Map<number, Promise<StudentSessionView[]>>();
+
 export function getSubjectSessionsCached(subjectId: number, load: () => Promise<StudentSessionView[]>): Promise<StudentSessionView[]> {
-  return cacheWithFallback({ key: subjectSessionsKey(subjectId), ttlSeconds: SUBJECT_SESSIONS_TTL_S, fetch: load });
+  const pending = inFlight.get(subjectId);
+  if (pending) return pending;
+  const request = cacheWithFallback({ key: subjectSessionsKey(subjectId), ttlSeconds: SUBJECT_SESSIONS_TTL_S, fetch: load })
+    .finally(() => inFlight.delete(subjectId));
+  inFlight.set(subjectId, request);
+  return request;
 }
 
 export function invalidateSubjectSessions(subjectId: number): Promise<void> {
+  // A load that started before this write may return the old list; later callers must not join it.
+  inFlight.delete(subjectId);
   return invalidate(subjectSessionsKey(subjectId));
 }

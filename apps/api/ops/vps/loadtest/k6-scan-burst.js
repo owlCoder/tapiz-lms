@@ -40,8 +40,13 @@ export const options = {
       maxDuration: "60s",
     },
   },
+  // Only 200 (recorded) and 409 (duplicate on a repeat run) are valid outcomes. A 401/403/404 means
+  // the scan was refused (expired QR, revoked session, not enrolled), so it fails the run like a 5xx
+  // would, instead of hiding in a counter nobody asserts on.
   thresholds: {
     scan_failed_5xx_or_timeout: ["count==0"],
+    scan_rejected_4xx: ["count==0"],
+    "checks{check:scan accepted (200/409)}": ["rate==1"],
     scan_duration_ms: ["p(95)<3000"],
   },
 };
@@ -83,12 +88,14 @@ export default function (data) {
     { headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, tags: { name: "scan" }, timeout: "30s" },
   );
   scanDuration.add(res.timings.duration);
-  check(res, { "scan: not 5xx": (r) => r.status > 0 && r.status < 500 });
+  check(res, { "scan accepted (200/409)": (r) => r.status === 200 || r.status === 409 });
 
   if (res.status >= 200 && res.status < 300) scanOk.add(1);
   else if (res.status === 409) scanDuplicate.add(1);
-  else if (res.status > 0 && res.status < 500) scanRejected.add(1);
-  else {
+  else if (res.status > 0 && res.status < 500) {
+    scanRejected.add(1);
+    console.warn(`scan rejected: VU ${__VU} HTTP ${res.status} ${String(res.body).slice(0, 160)}`);
+  } else {
     scanFailed.add(1);
     console.warn(`scan failed: VU ${__VU} HTTP ${res.status} ${res.error || ""} ${String(res.body).slice(0, 160)}`);
   }

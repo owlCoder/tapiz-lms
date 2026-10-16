@@ -13,6 +13,8 @@ export interface ISessionBaseRepository {
   deactivateByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<void>>;
   save(session: Partial<Session>): Promise<Result<Session>>;
   update(session: Session): Promise<Result<Session>>;
+  /** QR rotation: writes only the token. The student session list never shows it, so its cache stays valid. */
+  updateQrToken(sessionId: number, qrToken: string): Promise<Result<void>>;
   countBySubject(subjectId: number): Promise<Result<number>>;
   /** Student-facing session list for a subject, served from a shared per-subject cache. */
   findStudentViewBySubject(subjectId: number): Promise<Result<StudentSessionView[]>>;

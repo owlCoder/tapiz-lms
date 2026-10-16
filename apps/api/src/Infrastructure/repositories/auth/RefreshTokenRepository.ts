@@ -1,9 +1,9 @@
-import { and, asc, desc, eq, gt, isNotNull, isNull, lt, ne } from "drizzle-orm";
+import { and, asc, desc, eq, gt, isNotNull, isNull, lt, max, ne } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { refreshTokens } from "../../db/schema";
 import type { UserRole } from "../../../Domain/types";
 import type {
-  IRefreshTokenRepository, NewRefreshToken, StoredRefreshToken,
+  IRefreshTokenRepository, NewRefreshToken, RevokedSessionFamily, StoredRefreshToken,
 } from "../../../Domain/repositories/auth/IRefreshTokenRepository";
 
 type RefreshTokenDbRow = typeof refreshTokens.$inferSelect;
@@ -130,6 +130,22 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
       eq(refreshTokens.userId, userId), eq(refreshTokens.role, role), eq(refreshTokens.familyId, familyId), isNotNull(refreshTokens.revokedAt),
     )).limit(1);
     return row !== undefined;
+  }
+
+  async listFamiliesRevokedSince(since: Date): Promise<RevokedSessionFamily[]> {
+    const rows = await this.db
+      .select({
+        userId: refreshTokens.userId,
+        role: refreshTokens.role,
+        familyId: refreshTokens.familyId,
+        revokedAt: max(refreshTokens.revokedAt),
+      })
+      .from(refreshTokens)
+      .where(gt(refreshTokens.revokedAt, since))
+      .groupBy(refreshTokens.userId, refreshTokens.role, refreshTokens.familyId);
+    return rows.flatMap((row) => row.revokedAt
+      ? [{ userId: row.userId, role: row.role as UserRole, familyId: row.familyId, revokedAt: row.revokedAt }]
+      : []);
   }
 
   async deleteExpiredBefore(cutoff: Date): Promise<number> {
