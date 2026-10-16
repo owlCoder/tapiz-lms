@@ -36,7 +36,7 @@ export function VersionDiffToolbar({
         {cellCount > 0 && <Badge label={badgeCellsLabel} count={cellCount} color="#4d8fd6" />}
         {rowAddedCount > 0 && <Badge label={badgeRowAddedLabel} count={rowAddedCount} color="#4dd6a3" />}
         {rowRemovedCount > 0 && <Badge label={badgeRowRemovedLabel} count={rowRemovedCount} color="#ff7a4d" />}
-        {colCount > 0 && <Badge label={badgeColsLabel} count={colCount} color="#a78bfa" />}
+        {colCount > 0 && <Badge label={badgeColsLabel} count={colCount} color="#f59e0b" />}
       </div>
 
       <div className="rounded-lg flex items-center gap-1 border border-border-hi bg-ink-400 p-0.5">

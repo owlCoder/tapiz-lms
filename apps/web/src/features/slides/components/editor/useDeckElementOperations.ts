@@ -108,7 +108,7 @@ export function useDeckElementOperations({
     addElement({
       id: newId("e"), type: "shape", shape,
       x: 400, y: 400, ...DEFAULT_SHAPE_SIZE, rotation: 0, z: nextZ(slide),
-      fill: draftRef.current.deckConfig.accentColor ?? "#7759c2",
+      fill: draftRef.current.deckConfig.accentColor ?? "#3b7fd4",
     } as SlideElement);
   }, [activeIndex, addElement, draftRef]);
 

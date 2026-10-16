@@ -43,7 +43,7 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
           points:      q.points,
           explanation: q.explanation.trim(),
           options:     ensureValidOptions(q.type, q.options),
-          tags:        q.tags.map((t) => ({ name: t.name.trim(), color: t.color?.trim() || "#6366f1" })).filter((t) => t.name),
+          tags:        q.tags.map((t) => ({ name: t.name.trim(), color: t.color?.trim() || "#3b7fd4" })).filter((t) => t.name),
         }))
         .filter((q) => q.text.length > 0 && q.options.length >= 2);
 

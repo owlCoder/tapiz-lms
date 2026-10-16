@@ -11,7 +11,6 @@ import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark"
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { passkeySupported } from "../../features/settings";
 import { useToast } from "../../shared/hooks/useToast";
 import type { UserRole } from "../../types/UserRole";
@@ -35,7 +34,6 @@ export default function LoginPage() {
 
   const { t } = useNamespace('auth');
   const { login } = useAuth();
-  useApplySkin();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { showToast } = useToast();

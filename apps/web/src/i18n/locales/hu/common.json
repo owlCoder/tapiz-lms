@@ -90,7 +90,11 @@
     "scheduleAndSpace": "Ütemezés és termek",
     "tools": "Eszközök",
     "systemAdministration": "Adminisztráció",
-    "myWeekShort": "Hét"
+    "myWeekShort": "Hét",
+    "pinned": "Kitűzve",
+    "pin": "Kitűzés a menübe: {{page}}",
+    "unpin": "Levétel a menüből: {{page}}",
+    "pinLimit": "Legfeljebb {{max}} kitűzött oldal"
   },
   "roles": {
     "student": "Hallgató",

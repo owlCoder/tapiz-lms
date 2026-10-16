@@ -525,5 +525,23 @@
       "studyPrograms": "Filières",
       "studyProgramsDesc": "Gestion des filières de la faculté"
     }
+  },
+  "customize": {
+    "open": "Personnaliser",
+    "title": "Personnalisez votre accueil",
+    "subtitle": "Choisissez ce que vous voyez et dans quel ordre.",
+    "sectionsTitle": "Sections",
+    "sectionsHint": "Désactivez ce que vous n'utilisez pas et remontez l'essentiel.",
+    "shortcutsTitle": "Raccourcis",
+    "shortcutsHint": "{{count}} sur {{max}} maximum. N'importe quelle page du menu peut devenir un raccourci.",
+    "moveUp": "Monter : {{item}}",
+    "moveDown": "Descendre : {{item}}",
+    "showSection": "Afficher : {{item}}",
+    "required": "Toujours affiché",
+    "reset": "Rétablir par défaut",
+    "done": "Terminé",
+    "allHiddenTitle": "Toutes les sections sont masquées",
+    "allHidden": "Réactivez-les avec le bouton Personnaliser.",
+    "deviceNote": "Les changements ne s'appliquent qu'à vous, sur cet appareil."
   }
 }

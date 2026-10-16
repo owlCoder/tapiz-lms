@@ -16,10 +16,8 @@ import {
   ReleaseTimeline,
   useChangelogReleases,
 } from "./changelog";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function ChangelogPage() {
-  useApplySkin();
   const { releases, loading } = useChangelogReleases();
   const { theme, setTheme } = useTheme();
   const { t } = useTranslation(["misc", "common", "landing"]);

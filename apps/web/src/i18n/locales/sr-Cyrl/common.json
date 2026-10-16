@@ -90,7 +90,11 @@
     "scheduleAndSpace": "Термини и простор",
     "tools": "Алати",
     "systemAdministration": "Администрација",
-    "myWeekShort": "Недеља"
+    "myWeekShort": "Недеља",
+    "pinned": "Закачено",
+    "pin": "Закачи у мени: {{page}}",
+    "unpin": "Откачи из менија: {{page}}",
+    "pinLimit": "Највише {{max}} закачених страница"
   },
   "roles": {
     "student": "Студент",

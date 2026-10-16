@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Lock, Wrench } from "@tapizlabs/ui";
 import type { NavGroup } from "../../../../types/NavItem";
+import { NavPinButton } from "../../../../features/personalization";
 import { usePlan } from "../../../../features/plan";
 
 interface DesktopSidebarNavGroupProps {
@@ -28,6 +29,7 @@ export function DesktopSidebarNavGroup({
     <div className="mb-1">
       {collapsed ? (
         <Link
+          data-nav-item
           to={group.items[0]?.to ?? "#"}
           title={group.label}
           className={`mx-2.5 flex min-h-10 items-center justify-center rounded-xl border px-0 py-1.5 no-underline transition-[background-color,border-color,color,box-shadow] duration-150 ${
@@ -38,6 +40,7 @@ export function DesktopSidebarNavGroup({
         </Link>
       ) : (
         <button
+          data-nav-item
           type="button"
           aria-expanded={isOpen}
           onClick={() => onToggle(group.key)}
@@ -112,7 +115,7 @@ export function DesktopSidebarNavGroup({
                         <Lock size={11} />
                       </span>
                     )}
-                    {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-primary-300" />}
+                    {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-primary-300 transition-opacity group-hover/pin:opacity-0" />}
                   </>
                 );
 
@@ -130,9 +133,12 @@ export function DesktopSidebarNavGroup({
                 }
 
                 return (
-                  <Link key={item.to} to={item.to} className={className}>
-                    {content}
-                  </Link>
+                  <div key={item.to} className="group/pin relative">
+                    <Link to={item.to} className={className}>
+                      {content}
+                    </Link>
+                    <NavPinButton to={item.to} label={item.label} className="right-1" />
+                  </div>
                 );
               })}
             </div>

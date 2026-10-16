@@ -526,5 +526,23 @@
       "studyPrograms": "Smerovi",
       "studyProgramsDesc": "Upravljanje smerovima fakulteta"
     }
+  },
+  "customize": {
+    "open": "Prilagodi",
+    "title": "Prilagodite početnu stranu",
+    "subtitle": "Izaberite šta vidite i kojim redom.",
+    "sectionsTitle": "Sekcije",
+    "sectionsHint": "Isključite ono što ne koristite i pomerite važno na vrh.",
+    "shortcutsTitle": "Prečice",
+    "shortcutsHint": "Izabrano {{count}} od najviše {{max}}. Prečica može biti bilo koja stranica iz menija.",
+    "moveUp": "Pomeri gore: {{item}}",
+    "moveDown": "Pomeri dole: {{item}}",
+    "showSection": "Prikaži: {{item}}",
+    "required": "Uvek prikazano",
+    "reset": "Vrati podrazumevano",
+    "done": "Gotovo",
+    "allHiddenTitle": "Sve sekcije su skrivene",
+    "allHidden": "Uključite ih ponovo dugmetom Prilagodi.",
+    "deviceNote": "Promene važe samo za vas, na ovom uređaju."
   }
 }

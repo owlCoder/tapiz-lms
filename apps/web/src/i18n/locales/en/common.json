@@ -90,7 +90,11 @@
     "scheduleAndSpace": "Schedule & Spaces",
     "tools": "Tools",
     "systemAdministration": "Administration",
-    "myWeekShort": "Week"
+    "myWeekShort": "Week",
+    "pinned": "Pinned",
+    "pin": "Pin to menu: {{page}}",
+    "unpin": "Unpin from menu: {{page}}",
+    "pinLimit": "Up to {{max}} pinned pages"
   },
   "roles": {
     "student": "Student",

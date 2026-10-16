@@ -7,7 +7,6 @@ import { oauthService } from "@tapizlabs/sdk/oauth";
 import { Button, Check, FormError, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useTheme } from "../../shared/hooks/useTheme";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useAuth } from "../../features/auth";
@@ -33,7 +32,6 @@ export default function OAuthAuthorizePage() {
   const { t: tCommon } = useTranslation("common");
   const { theme, setTheme } = useTheme();
   const { isAuthenticated, isLoading, user } = useAuth();
-  useApplySkin();
   const navigate = useNavigate();
   const location = useLocation();
   const [submitting, setSubmitting] = useState(false);

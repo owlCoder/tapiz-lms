@@ -3,10 +3,8 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { BackToTop, Footer, Navbar } from "../../features/landing";
 import { ProductTourCta, ProductTourHero, ProductTourSectionsSwitcher, ProductTourTabsNav, useProductTourRole } from "../../features/product-tour";
 import "../../features/landing/styles/effects.css";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function ProductTourPage() {
-  useApplySkin();
   const { t } = useNamespace("productTour");
   const { activeRole, setActiveRole } = useProductTourRole();
 

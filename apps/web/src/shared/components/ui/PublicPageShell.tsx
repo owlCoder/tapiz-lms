@@ -1,19 +1,13 @@
-import { useLayoutEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { applyTapizSkin, clearTapizSkin } from "@tapizlabs/ui";
 import { EcosystemLogoMark } from "./EcosystemLogoMark";
 
 interface PublicPageShellProps {
   children: ReactNode;
 }
 
-/** Shared shell for no-auth public pages (shared materials, forms, flashcard sets): LMS header link + ambient glow background, forced to the ocean skin since no user/theme context exists on these pages. */
+/** Shared shell for no-auth public pages (shared materials, forms, flashcard sets): LMS header link + ambient glow background in the brand palette. */
 export function PublicPageShell({ children }: PublicPageShellProps) {
-  useLayoutEffect(() => {
-    applyTapizSkin("ocean");
-    return () => clearTapizSkin();
-  }, []);
-
   return (
     <div
       className="relative min-h-screen overflow-x-clip text-txt-1"

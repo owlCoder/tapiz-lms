@@ -229,7 +229,7 @@
     "code": "404",
     "title": "Page introuvable",
     "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a été supprimé.",
-    "tag": "Err_route_not_found",
+    "tag": "Erreur 404",
     "back": "Retour",
     "home": "Accueil"
   },
@@ -237,7 +237,7 @@
     "code": "403",
     "title": "Accès refusé",
     "subtitle": "Vous n'avez pas la permission d'accéder à cette page.",
-    "tag": "Err_access_denied",
+    "tag": "Erreur 403",
     "back": "Retour",
     "home": "Accueil"
   },
@@ -308,7 +308,7 @@
   "serverError": {
     "title": "Une nouvelle version est disponible",
     "subtitle": "Tapiz LMS a été mis à jour en arrière-plan. Rechargez la page pour charger la dernière version.",
-    "tag": "Update_available",
+    "tag": "Nouvelle version",
     "home": "Accueil",
     "reload": "Recharger la page"
   },

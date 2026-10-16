@@ -11,7 +11,7 @@
     "descriptions": {
       "account": "Lični podaci, status naloga i skladište koje je dostupno vašoj ulozi.",
       "security": "Zaštitite pristup lozinkom, verifikacijom u dva koraka, passkey ključevima i pregledom prijava.",
-      "appearance": "Prilagodite temu i paletu boja bez uticaja na sadržaj.",
+      "appearance": "Prilagodite temu i gustinu prikaza bez uticaja na sadržaj.",
       "notifications": "Odaberite korisne email izveštaje i smanjite nepotrebne poruke.",
       "accessibility": "Podesite čitljivost, veličinu teksta i količinu pokreta u interfejsu.",
       "language": "Izaberite jezik na kome se prikazuju navigacija, poruke i kontrole.",
@@ -47,25 +47,26 @@
   },
   "appearance": {
     "title": "Izgled",
-    "subtitle": "Tema i šeme boja",
-    "preferencesTitle": "Tema i paleta",
+    "subtitle": "Tema i gustina prikaza",
+    "preferencesTitle": "Tema i prikaz",
     "themeTitle": "Tema",
     "themeDesc": "Izaberite svetli ili tamni režim.",
     "light": "Svetla",
     "dark": "Tamna",
     "auto": "Automatski",
-    "skinTitle": "Šeme boja",
-    "skinDesc": "Šeme boja menjaju izgled aplikacije u oba režima. Početna stranica uvek zadržava podrazumevani izgled.",
-    "skins": {
-      "default": "Ink & Ember",
-      "ocean": "Okean",
-      "forest": "Šuma",
-      "rose": "Ruža",
-      "graphite": "Grafit",
-      "sand": "Pesak",
-      "crimson": "Grimiz",
-      "aurora": "Aurora"
-    }
+    "densityTitle": "Gustina prikaza",
+    "densityDesc": "Kompaktan prikaz smanjuje razmake u tabelama, meniju i na stranicama, pa na ekran stane više redova.",
+    "density": {
+      "comfortable": "Udobno",
+      "compact": "Kompaktno"
+    },
+    "homeTitle": "Početna strana",
+    "homeDesc": "Kartice i prečice birate na samoj početnoj strani, dugmetom Prilagodi.",
+    "homeReset": "Vrati podrazumevano",
+    "pinsTitle": "Zakačene stranice",
+    "pinsDesc": "Zakačite stranicu iz menija ikonicom čiode. Zakačene stranice stoje na vrhu menija.",
+    "pinsCount": "Zakačeno: {{count}}",
+    "pinsClear": "Otkači sve"
   },
   "notifications": {
     "title": "Obaveštenja e-poštom",
@@ -309,6 +310,8 @@
     "reduceMotion": "Smanji animacije",
     "reduceMotionDesc": "Isključuje animacije i tranzicije u celoj aplikaciji.",
     "underlineLinks": "Podvuci linkove",
-    "underlineLinksDesc": "Linkovi su uvek podvučeni, pa se razlikuju i bez boje."
+    "underlineLinksDesc": "Linkovi su uvek podvučeni, pa se razlikuju i bez boje.",
+    "highContrast": "Visok kontrast",
+    "highContrastDesc": "Jači tekst i ivice, pune površine i izražen fokus. Dekorativne grafike se sakrivaju."
   }
 }

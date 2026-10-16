@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { BookOpen, Icons } from "@tapizlabs/ui";
+import { BookOpen } from "@tapizlabs/ui";
 import { DashboardHeroActions } from "../../../features/dashboard";
+import type { DashboardHeroAction } from "../../../features/dashboard";
 import { latinToCyrillic, nameInitials } from "../../../utils/latinToCyrillic";
 
 interface StudentDashboardHeroProps {
@@ -14,12 +15,14 @@ interface StudentDashboardHeroProps {
   facultyShortName?: string | null;
   universityName?: string | null;
   universityShortName?: string | null;
+  /** Shortcuts chosen on the dashboard (scan and My QR by default). */
+  actions: DashboardHeroAction[];
 }
 
 /**
  * Student dashboard hero, same composition as the staff DashboardHero: soft layered surface, a
  * dash caption with the live date, a large greeting and the institution. On tablets and desktop
- * the right side holds the two attendance shortcuts; on phones the bottom bar already carries
+ * the right side holds the student's shortcuts (scan and My QR by default); on phones the bottom bar already carries
  * them (with QR scan as the raised action), so they are not repeated here.
  */
 export function StudentDashboardHero({
@@ -33,8 +36,9 @@ export function StudentDashboardHero({
   facultyShortName,
   universityName,
   universityShortName,
+  actions,
 }: StudentDashboardHeroProps) {
-  const { t, i18n } = useTranslation(["dashboard", "common"]);
+  const { i18n } = useTranslation();
   const isCyrl = i18n.language === "sr-Cyrl";
   const label = (text: string | null | undefined) =>
     text ? (isCyrl ? latinToCyrillic(text) : text) : null;
@@ -84,14 +88,11 @@ export function StudentDashboardHero({
           ) : null}
         </div>
 
-        <div className="hidden sm:block">
-          <DashboardHeroActions
-            actions={[
-              { label: t("common:nav.scanQr"), meta: t("student.heroScanMeta"), icon: Icons.scan, to: "/dashboard/scan" },
-              { label: t("common:nav.myQr"), meta: t("student.heroMyQrMeta"), icon: Icons.qrCode, to: "/dashboard/my-qr" },
-            ]}
-          />
-        </div>
+        {actions.length > 0 ? (
+          <div className="hidden sm:block">
+            <DashboardHeroActions actions={actions} />
+          </div>
+        ) : null}
       </div>
     </section>
   );

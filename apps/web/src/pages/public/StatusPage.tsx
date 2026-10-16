@@ -17,10 +17,8 @@ import { Brand } from "../../features/landing/components/primitives/Brand";
 import { Eyebrow } from "../../features/landing/components/primitives/Eyebrow";
 import "../../features/landing/styles/effects.css";
 import "../../features/status/styles/status.css";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function StatusPage() {
-  useApplySkin();
   const { t } = useNamespace("misc");
   const { t: tLanding } = useNamespace("landing");
   const { theme, setTheme } = useTheme();

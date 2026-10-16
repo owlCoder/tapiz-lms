@@ -205,7 +205,7 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
       for (let i = 0; i < state.trail.length; i++) {
         const tdot = state.trail[i];
         const a = (i / state.trail.length) * 0.4;
-        ctx.fillStyle = `rgba(169,137,245,${a})`;
+        ctx.fillStyle = `rgba(127,181,242,${a})`;
         ctx.beginPath();
         ctx.arc(tdot.x, tdot.y, 2 + (i / state.trail.length) * 2, 0, Math.PI * 2);
         ctx.fill();
@@ -215,8 +215,8 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
       for (const c of state.coins) {
         const pr = c.r + Math.sin(c.pulse) * 1.2;
         const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, pr * 2.8);
-        glow.addColorStop(0, "rgba(169,137,245,0.55)");
-        glow.addColorStop(1, "rgba(169,137,245,0)");
+        glow.addColorStop(0, "rgba(127,181,242,0.55)");
+        glow.addColorStop(1, "rgba(127,181,242,0)");
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(c.x, c.y, pr * 2.8, 0, Math.PI * 2);
@@ -296,8 +296,8 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
       ctx.translate(sx, sy);
       const gr = 22 + state.flash * 10;
       const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
-      glow.addColorStop(0, `rgba(169,137,245,${0.5 + state.flash * 0.4})`);
-      glow.addColorStop(1, "rgba(169,137,245,0)");
+      glow.addColorStop(0, `rgba(127,181,242,${0.5 + state.flash * 0.4})`);
+      glow.addColorStop(1, "rgba(127,181,242,0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(0, 0, gr, 0, Math.PI * 2);

@@ -202,7 +202,7 @@
     "code": "404",
     "title": "Page not found",
     "subtitle": "The path you opened does not exist or has been removed.",
-    "tag": "Err_route_not_found",
+    "tag": "Error 404",
     "back": "Back",
     "home": "Home"
   },
@@ -210,7 +210,7 @@
     "code": "403",
     "title": "Access denied",
     "subtitle": "You do not have permission to access this page.",
-    "tag": "Err_access_denied",
+    "tag": "Error 403",
     "back": "Back",
     "home": "Home"
   },
@@ -311,7 +311,7 @@
   "serverError": {
     "title": "A new version is available",
     "subtitle": "Tapiz LMS has been updated in the background. Reload the page to load the latest version.",
-    "tag": "Update_available",
+    "tag": "New version",
     "home": "Home",
     "reload": "Reload page"
   },

@@ -10,11 +10,9 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function ResetPasswordPage() {
   const { t } = useNamespace('auth');
-  useApplySkin();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") ?? "";
 

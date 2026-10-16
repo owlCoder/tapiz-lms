@@ -202,7 +202,7 @@
     "code": "404",
     "title": "Stranica nije pronađena",
     "subtitle": "Putanja koju ste otvorili ne postoji ili je uklonjena.",
-    "tag": "Err_route_not_found",
+    "tag": "Greška 404",
     "back": "Nazad",
     "home": "Početna"
   },
@@ -210,7 +210,7 @@
     "code": "403",
     "title": "Pristup zabranjen",
     "subtitle": "Nemate dozvolu za pristup ovoj stranici.",
-    "tag": "Err_access_denied",
+    "tag": "Greška 403",
     "back": "Nazad",
     "home": "Početna"
   },
@@ -311,7 +311,7 @@
   "serverError": {
     "title": "Dostupna je nova verzija",
     "subtitle": "Tapiz LMS je ažuriran u pozadini. Osvežite stranicu da biste učitali najnoviju verziju.",
-    "tag": "Update_available",
+    "tag": "Nova verzija",
     "home": "Početna",
     "reload": "Osveži stranicu"
   },

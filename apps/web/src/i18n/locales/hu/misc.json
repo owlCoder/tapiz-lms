@@ -229,7 +229,7 @@
     "code": "404",
     "title": "Az oldal nem található",
     "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
-    "tag": "Err_route_not_found",
+    "tag": "404-es hiba",
     "back": "Vissza",
     "home": "Főoldal"
   },
@@ -237,7 +237,7 @@
     "code": "403",
     "title": "Hozzáférés megtagadva",
     "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
-    "tag": "Err_access_denied",
+    "tag": "403-as hiba",
     "back": "Vissza",
     "home": "Főoldal"
   },
@@ -308,7 +308,7 @@
   "serverError": {
     "title": "Új verzió érhető el",
     "subtitle": "A Tapiz LMS a háttérben frissült. Töltse újra az oldalt a legújabb verzió betöltéséhez.",
-    "tag": "Update_available",
+    "tag": "Új verzió",
     "home": "Kezdőlap",
     "reload": "Oldal újratöltése"
   },

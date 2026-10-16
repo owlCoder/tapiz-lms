@@ -11,7 +11,7 @@
     "descriptions": {
       "account": "Személyes adatok, fiókállapot és a szerepköréhez elérhető tárhely.",
       "security": "Védje a hozzáférést jelszóval, kétlépcsős ellenőrzéssel, passkey-kulcsokkal és bejelentkezési előzményekkel.",
-      "appearance": "Állítsa be a témát és a színpalettát a tartalom módosítása nélkül.",
+      "appearance": "Állítsa be a témát és a megjelenítés sűrűségét a tartalom módosítása nélkül.",
       "notifications": "Válassza ki a hasznos e-mail jelentéseket.",
       "accessibility": "Állítsa be az olvashatóságot, a szövegméretet és az animációkat.",
       "language": "Válassza ki a navigáció és a vezérlők nyelvét.",
@@ -47,25 +47,26 @@
   },
   "appearance": {
     "title": "Megjelenés",
-    "subtitle": "Téma és színsémák",
-    "preferencesTitle": "Téma és színpaletta",
+    "subtitle": "Téma és megjelenítési sűrűség",
+    "preferencesTitle": "Téma és megjelenítés",
     "themeTitle": "Téma",
     "themeDesc": "Válassz világos vagy sötét módot.",
     "light": "Világos",
     "dark": "Sötét",
     "auto": "Automatikus",
-    "skinTitle": "Színsémák",
-    "skinDesc": "A színsémák mindkét módban átszínezik az alkalmazást. A nyitóoldal mindig az alapértelmezett megjelenést tartja meg.",
-    "skins": {
-      "default": "Ink & Ember",
-      "ocean": "Óceán",
-      "forest": "Erdő",
-      "rose": "Rózsa",
-      "graphite": "Grafit",
-      "sand": "Homok",
-      "crimson": "Karmazsin",
-      "aurora": "Auróra"
-    }
+    "densityTitle": "Megjelenítési sűrűség",
+    "densityDesc": "A tömör nézet szűkebbre veszi a táblázatokat, a menüt és a térközöket, így több sor fér el.",
+    "density": {
+      "comfortable": "Kényelmes",
+      "compact": "Tömör"
+    },
+    "homeTitle": "Kezdőlap",
+    "homeDesc": "A kártyákat és parancsikonokat magán a kezdőlapon, a Testreszabás gombbal választhatja ki.",
+    "homeReset": "Alapértelmezés visszaállítása",
+    "pinsTitle": "Kitűzött oldalak",
+    "pinsDesc": "Tűzzön ki egy oldalt a menüből a gombostű ikonnal. A kitűzött oldalak a menü tetején jelennek meg.",
+    "pinsCount": "Kitűzve: {{count}}",
+    "pinsClear": "Összes levétele"
   },
   "notifications": {
     "title": "E-mail értesítések",
@@ -309,6 +310,8 @@
     "reduceMotion": "Animációk csökkentése",
     "reduceMotionDesc": "Kikapcsolja az animációkat és átmeneteket az egész alkalmazásban.",
     "underlineLinks": "Linkek aláhúzása",
-    "underlineLinksDesc": "A linkek mindig aláhúzva jelennek meg, így szín nélkül is felismerhetők."
+    "underlineLinksDesc": "A linkek mindig aláhúzva jelennek meg, így szín nélkül is felismerhetők.",
+    "highContrast": "Nagy kontraszt",
+    "highContrastDesc": "Erősebb szöveg és szegélyek, tömör felületek és jól látható fókusz. A díszítő grafikák elrejtve."
   }
 }

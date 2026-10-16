@@ -5,11 +5,10 @@
    Scoped via `.auth-page` so it never leaks into the app shell.
 
    Unlike the landing page (brand deliberately fixed regardless of theme),
-   auth pages must follow the chosen skin (data-skin on the html element): the
-   accent/purple/orange tokens below are overridden to read the skin-aware
-   color-primary / color-signal primitives instead of the landing
-   hardcoded hex, so switching skin visibly changes login/register/forgot/
-   reset accents, the dev banner, tab pills and the left-panel headline/mesh.
+   auth pages read the brand palette: the accent/purple/orange tokens below
+   (historical names) resolve to the color-primary / color-signal primitives
+   instead of hardcoded hex, for the login/register/forgot/reset accents, the
+   dev banner, tab pills and the left-panel headline/mesh.
 
    BUILD GOTCHA — do not reintroduce either of these in the comments here:
      1. A slash-star-slash-style token: writing the two token names with a

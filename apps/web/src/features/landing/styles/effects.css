@@ -27,11 +27,10 @@ html:has(main.lp-page.lp-framed) body {
 
 /*
  * "Editorial frame" palette (see ../DESIGN.md). Every color resolves through
- * the design-system semantic tokens, so the public pages follow BOTH the
- * light/dark theme and the color skin chosen in the app (useApplySkin is
- * mounted on every public page): surfaces, text and borders come from the
- * skin ink/txt ramps, the accent from --tapiz-accent. `--lp-rust`/`--lp-teal`
- * keep their historical names but carry the skin accent / signal.
+ * the design-system semantic tokens, so the public pages follow the
+ * light/dark theme and the brand palette: surfaces, text and borders come
+ * from the ink/txt ramps, the accent from --tapiz-accent. `--lp-rust`/`--lp-teal`
+ * keep their historical names but carry the accent / signal.
  *
  * Declared on `.lp-page` and mirrored on `html:has(main.lp-page)`: shared
  * components that portal to document.body (language dropdown, accessibility
@@ -3275,9 +3274,8 @@ html.dark .lp-features-tab {
 }
 
 /* Demo frame: hosts REAL authenticated-app components (scoresheet,
-   attendance table, ...) inside the marketing page. Public pages apply the
-   app skin on <html> (useApplySkin), so the DS tokens these components read
-   (--color-*, --tapiz-*) already match the visitor theme and skin; the frame
+   attendance table, ...) inside the marketing page. The DS tokens these
+   components read (--color-*, --tapiz-*) already match the visitor theme; the frame
    only sets its own surface. */
 .tapiz-app-scope {
   background: var(--tapiz-bg-canvas);

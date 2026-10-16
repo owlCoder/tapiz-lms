@@ -11,7 +11,7 @@
     "descriptions": {
       "account": "Informations personnelles, état du compte et stockage disponible pour votre rôle.",
       "security": "Protégez l’accès avec un mot de passe, la vérification en deux étapes, des passkeys et l’historique des connexions.",
-      "appearance": "Adaptez le thème et la palette de couleurs sans modifier votre contenu.",
+      "appearance": "Ajustez le thème et la densité d'affichage sans toucher à votre contenu.",
       "notifications": "Choisissez les rapports utiles par e-mail.",
       "accessibility": "Réglez la lisibilité, la taille du texte et les animations.",
       "language": "Choisissez la langue de la navigation, des messages et des contrôles.",
@@ -47,25 +47,26 @@
   },
   "appearance": {
     "title": "Apparence",
-    "subtitle": "Thème et couleurs",
-    "preferencesTitle": "Thème et palette",
+    "subtitle": "Thème et densité d'affichage",
+    "preferencesTitle": "Thème et affichage",
     "themeTitle": "Thème",
     "themeDesc": "Choisissez le mode clair ou sombre.",
     "light": "Clair",
     "dark": "Sombre",
     "auto": "Automatique",
-    "skinTitle": "Thèmes de couleurs",
-    "skinDesc": "Les thèmes de couleurs recolorent l'application dans les deux modes. La page d'accueil conserve toujours l'apparence par défaut.",
-    "skins": {
-      "default": "Ink & Ember",
-      "ocean": "Océan",
-      "forest": "Forêt",
-      "rose": "Rose",
-      "graphite": "Graphite",
-      "sand": "Sable",
-      "crimson": "Carmin",
-      "aurora": "Aurore"
-    }
+    "densityTitle": "Densité d'affichage",
+    "densityDesc": "Le mode compact resserre les tableaux, le menu et les espacements pour afficher plus de lignes.",
+    "density": {
+      "comfortable": "Confortable",
+      "compact": "Compact"
+    },
+    "homeTitle": "Page d'accueil",
+    "homeDesc": "Choisissez les cartes et raccourcis directement sur la page d'accueil, avec le bouton Personnaliser.",
+    "homeReset": "Rétablir par défaut",
+    "pinsTitle": "Pages épinglées",
+    "pinsDesc": "Épinglez une page depuis le menu avec l'icône d'épingle. Elles apparaissent en haut du menu.",
+    "pinsCount": "Épinglées : {{count}}",
+    "pinsClear": "Tout désépingler"
   },
   "notifications": {
     "title": "Notifications par e-mail",
@@ -309,6 +310,8 @@
     "reduceMotion": "Réduire les animations",
     "reduceMotionDesc": "Désactive les animations et transitions dans toute l'application.",
     "underlineLinks": "Souligner les liens",
-    "underlineLinksDesc": "Les liens sont toujours soulignés pour rester visibles sans couleur."
+    "underlineLinksDesc": "Les liens sont toujours soulignés pour rester visibles sans couleur.",
+    "highContrast": "Contraste élevé",
+    "highContrastDesc": "Texte et bordures renforcés, surfaces pleines et contour de focus marqué. Les décorations sont masquées."
   }
 }

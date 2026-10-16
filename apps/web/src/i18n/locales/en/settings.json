@@ -11,7 +11,7 @@
     "descriptions": {
       "account": "Personal details, account status, and storage available to your role.",
       "security": "Protect access with a password, two-step verification, passkeys, and sign-in review.",
-      "appearance": "Adjust the theme and color palette without affecting your content.",
+      "appearance": "Adjust the theme and display density without affecting your content.",
       "notifications": "Choose useful email reports and reduce unnecessary messages.",
       "accessibility": "Tune readability, text size, and the amount of motion in the interface.",
       "language": "Choose the language used for navigation, messages, and controls.",
@@ -47,25 +47,26 @@
   },
   "appearance": {
     "title": "Appearance",
-    "subtitle": "Theme and color skins",
-    "preferencesTitle": "Theme and palette",
+    "subtitle": "Theme and display density",
+    "preferencesTitle": "Theme and display",
     "themeTitle": "Theme",
     "themeDesc": "Choose between light and dark mode.",
     "light": "Light",
     "dark": "Dark",
     "auto": "Auto",
-    "skinTitle": "Color skins",
-    "skinDesc": "Skins recolor the app in both light and dark mode. The landing page always keeps the default look.",
-    "skins": {
-      "default": "Ink & Ember",
-      "ocean": "Ocean",
-      "forest": "Forest",
-      "rose": "Rose",
-      "graphite": "Graphite",
-      "sand": "Sand",
-      "crimson": "Crimson",
-      "aurora": "Aurora"
-    }
+    "densityTitle": "Display density",
+    "densityDesc": "Compact tightens tables, the menu and page spacing so more rows fit on screen.",
+    "density": {
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    },
+    "homeTitle": "Home page",
+    "homeDesc": "Choose cards and shortcuts on the home page itself with the Customize button.",
+    "homeReset": "Reset to default",
+    "pinsTitle": "Pinned pages",
+    "pinsDesc": "Pin a page from the menu with the pin icon. Pinned pages sit at the top of the menu.",
+    "pinsCount": "Pinned: {{count}}",
+    "pinsClear": "Unpin all"
   },
   "notifications": {
     "title": "Email notifications",
@@ -309,6 +310,8 @@
     "reduceMotion": "Reduce motion",
     "reduceMotionDesc": "Disables animations and transitions across the app.",
     "underlineLinks": "Underline links",
-    "underlineLinksDesc": "Always underline links so they stand out without color."
+    "underlineLinksDesc": "Always underline links so they stand out without color.",
+    "highContrast": "High contrast",
+    "highContrastDesc": "Stronger text and borders, solid surfaces and a bold focus outline. Decorative graphics are hidden."
   }
 }

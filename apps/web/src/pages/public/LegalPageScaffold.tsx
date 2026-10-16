@@ -9,7 +9,6 @@ import { Eyebrow } from "../../features/landing/components/primitives/Eyebrow";
 import { HandDrawnMark } from "../../features/landing/components/primitives/HandDrawnMark";
 import { ThematicBgGlyphs } from "../../features/landing/components/primitives/ThematicGlyphs";
 import "../../features/landing/styles/effects.css";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export type LegalSection = { title: string; text: string };
 
@@ -48,7 +47,6 @@ export function LegalPageScaffold({
     changelog: string;
   };
 }) {
-  useApplySkin();
   const { theme, setTheme } = useTheme();
   const { t } = useTranslation("common");
   const { t: tLanding } = useTranslation("landing");

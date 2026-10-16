@@ -7,8 +7,6 @@ export const ThemeContext = createContext<ThemeContextType>({
   themeMode: "light",
   setTheme: () => {},
   setThemeMode: () => {},
-  skin: "default",
-  setSkin: () => {},
 });
 
 export function useTheme() {

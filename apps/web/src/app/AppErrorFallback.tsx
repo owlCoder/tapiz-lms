@@ -14,7 +14,7 @@ export function AppErrorFallback() {
       icon={<RefreshCw size={26} />}
       title={t("serverError.title", "Dostupna je nova verzija")}
       subtitle={t("serverError.subtitle", "Tapiz LMS je ažuriran u pozadini. Osvežite stranicu da biste učitali najnoviju verziju.")}
-      tag={t("serverError.tag", "Update_available")}
+      tag={t("serverError.tag", "Nova verzija")}
       actions={
         <>
           <button onClick={() => { window.location.href = "/"; }} className="btn-secondary flex-1 inline-flex items-center justify-center gap-1.5 text-xs py-2.5">

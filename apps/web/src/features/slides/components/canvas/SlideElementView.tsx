@@ -150,7 +150,7 @@ function renderNode(node: TiptapNodeLike, key: number): React.ReactNode {
 }
 
 function ShapeContent({ element }: { element: ShapeElement }) {
-  const fill = element.fill ?? "#7759c2";
+  const fill = element.fill ?? "#3b7fd4";
   const stroke = element.stroke;
   const strokeWidth = element.strokeWidth ?? 0;
 
@@ -299,6 +299,7 @@ function TableContent({ element }: { element: TableElement }) {
 
   return (
     <table
+      data-density-fixed
       className="h-full w-full select-none"
       style={{ borderCollapse: "collapse", tableLayout: "fixed" }}
     >

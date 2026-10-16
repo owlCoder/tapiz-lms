@@ -74,7 +74,7 @@ export function HomeRibbon({
             value={selected?.type === "text"
               ? textFormatting?.color ?? "#171321"
               : selected?.type === "shape"
-                ? (selected as ShapeElement).fill ?? "#7759c2"
+                ? (selected as ShapeElement).fill ?? "#3b7fd4"
                 : selected?.type === "line"
                   ? (selected as LineElement).stroke ?? "#171321"
                   : slideBackground}

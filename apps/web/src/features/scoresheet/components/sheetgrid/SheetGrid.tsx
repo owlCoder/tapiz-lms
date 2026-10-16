@@ -168,7 +168,7 @@ export function SheetGrid({  sheet,
               className="sheet-scroll min-h-0 flex-1 overflow-auto"
               style={{ opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
             >
-              <table className="scoresheet-grid w-full border-collapse text-sm" style={{ minWidth: Math.max(640, 304 + visibleCols.length * 140) }}>
+              <table data-density-fixed className="scoresheet-grid w-full border-collapse text-sm" style={{ minWidth: Math.max(640, 304 + visibleCols.length * 140) }}>
                 <SheetTableHeader
                   visibleCols={visibleCols}
                   dragOverColId={dragOverColId}

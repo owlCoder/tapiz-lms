@@ -3,11 +3,14 @@ import { Link } from "react-router-dom";
 import { Lock, Wrench } from "@tapizlabs/ui";
 import type { NavItem } from "../../../../types/NavItem";
 import { usePlan } from "../../../../features/plan";
+import { NavPinButton } from "../../../../features/personalization";
 
 interface DesktopSidebarNavItemProps {
   item: NavItem;
   collapsed: boolean;
   active: boolean;
+  /** Show the pin toggle on hover (expanded sidebar only). */
+  pinnable?: boolean;
 }
 
 const itemClassName = (active: boolean, collapsed: boolean, locked: boolean, disabled: boolean) =>
@@ -21,7 +24,7 @@ const itemClassName = (active: boolean, collapsed: boolean, locked: boolean, dis
           : "border-transparent font-medium text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
   } ${collapsed ? "justify-center px-0" : "px-2"}`;
 
-export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSidebarNavItemProps) {
+export function DesktopSidebarNavItem({ item, collapsed, active, pinnable = true }: DesktopSidebarNavItemProps) {
   const { t } = useTranslation("misc");
   const { hasFeature } = usePlan();
   const disabled = !!item.disabled;
@@ -42,7 +45,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
       >
         {item.icon}
       </span>
-      {!collapsed && <span>{item.label}</span>}
+      {!collapsed && <span className="min-w-0 truncate pr-6">{item.label}</span>}
       {!collapsed && disabled && (
         <span className="ml-auto inline-flex h-4 w-4 shrink-0 items-center justify-center text-txt-4">
           <Wrench size={12} />
@@ -54,7 +57,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
         </span>
       )}
       {!collapsed && active && !locked && !disabled && (
-        <span className="ml-auto h-4 w-1 shrink-0 rounded-full bg-primary-300" />
+        <span className="ml-auto h-4 w-1 shrink-0 rounded-full bg-primary-300 transition-opacity group-hover/pin:opacity-0" />
       )}
     </>
   );
@@ -63,6 +66,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
     return (
       <span
         aria-disabled="true"
+        data-nav-item
         title={t("featureUnavailable.tooltip")}
         className={itemClassName(false, collapsed, false, true)}
       >
@@ -77,6 +81,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
         href={item.to}
         target="_blank"
         rel="noopener noreferrer"
+        data-nav-item
         title={collapsed ? item.label : undefined}
         className={itemClassName(false, collapsed, locked, false)}
       >
@@ -85,13 +90,21 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
     );
   }
 
-  return (
+  const link = (
     <Link
+      data-nav-item
       to={item.to}
       title={collapsed ? item.label : undefined}
       className={itemClassName(active, collapsed, locked, false)}
     >
       {content}
     </Link>
+  );
+  if (collapsed || !pinnable) return link;
+  return (
+    <div className="group/pin relative">
+      {link}
+      <NavPinButton to={item.to} label={item.label} className="right-4" />
+    </div>
   );
 }

@@ -9,7 +9,7 @@ interface ActivityTimelineProps {
 
 const entityColor: Record<string, string> = {
   post:       "#3b82f6",
-  material:   "#8b5cf6",
+  material:   "#f59e0b",
   quiz:       "var(--color-signal-400)",
   form:       "#22c55e",
   session:    "#06b6d4",

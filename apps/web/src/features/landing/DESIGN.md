@@ -9,17 +9,15 @@ under `.lp-page`; the hero and logo strip live in
 > **"Editorial frame" (2026-10).** Modeled on a framed-sheet SaaS reference
 > the product owner picked: the page sits on a white rounded sheet over a
 > gray frame, the hero is an inset gray-gradient panel with a giant serif
-> wordmark, large surfaces are neutral and the accent comes from the app skin. Replaces the earlier
+> wordmark, large surfaces are neutral and the accent comes from the brand palette. Replaces the earlier
 > "Ocean" blue and "Editorial Warmth" cream systems. Light and dark are both
-> supported, and every public page mounts `useApplySkin`, so the accent
-> follows the skin chosen in the app (default `ocean`, blue).
+> supported. The app has a single brand palette (blue accent, teal signal); the
+> former color skins were removed on 2026-10-16.
 
 ## 1. Palette (fully theme-aware)
 
 Every `--lp-*` color resolves through the design-system semantic tokens, so
-the public pages follow both light/dark and the color skin chosen in the app
-(`useApplySkin` runs on landing, status, legal, changelog, integration,
-product tour and auth). Nothing in the palette is a hardcoded hex. Tokens are
+the public pages follow light/dark and the brand palette. Nothing in the palette is a hardcoded hex. Tokens are
 declared on `.lp-page` and mirrored on `html:has(main.lp-page)` for portaled
 components; dark mode only swaps ramp steps.
 
@@ -34,15 +32,15 @@ components; dark mode only swaps ramp steps.
 | `--lp-rust`, `--lp-vivid` | `--tapiz-accent` | Accent text and small accent fills |
 | `--lp-on-vivid` | `--tapiz-accent-contrast` | Text/icons on accent fills (dark text in dark mode) |
 | `--lp-teal` | `--tapiz-signal` | Secondary (historical name) |
-| `--lp-panel-gradient` | ink ramp of the skin | Hero, trust, eco hub, status heading, footer CTA, auth panel |
+| `--lp-panel-gradient` | ink ramp of the palette | Hero, trust, eco hub, status heading, footer CTA, auth panel |
 | `--lp-stage` | txt-1 (light) / ink-500 (dark) gradient + faint accent glow | Hero card behind the phone |
 | `--lp-glass`, `--lp-glass-border` | translucent ink-200 / ink-300 | Frosted cards |
 
-Rules: large surfaces are always neutral for the skin (its ink ramp); the
+Rules: large surfaces are always neutral (the palette's ink ramp); the
 accent only appears on small elements. `/status` uses `--tapiz-success`,
 `--tapiz-warning` and `--tapiz-danger`, never the accent. The product tour
 demo frame (`.tapiz-app-scope`) no longer re-declares a fixed palette: the
-real app components inside it read the same skin tokens from `<html>`.
+real app components inside it read the same tokens from `<html>`.
 
 ## 2. Frame
 
@@ -123,4 +121,4 @@ in `authAside.css`) uses the same language: the panel is an inset
 `--lp-panel-gradient` card with rounded corners next to the form, a dash
 eyebrow, a large thin serif headline (emphasis in italic, no hand-drawn
 marks), a hairline above the lede, and white cards / step rows whose active
-state uses `--lp-vivid` from the skin.
+state uses `--lp-vivid` from the palette.

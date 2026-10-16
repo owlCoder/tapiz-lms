@@ -1,7 +1,7 @@
 import { useState, useLayoutEffect, ReactNode, useCallback, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { ThemeContext } from "../shared/hooks/useTheme";
-import { themeModeSchema, skinSchema, type Skin, type Theme, type ThemeMode } from "./ThemeContext.types";
+import { themeModeSchema, type Theme, type ThemeMode } from "./ThemeContext.types";
 
 function systemPrefersDark(): boolean {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -27,25 +27,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return themeModeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
   });
   const [theme, setThemeState] = useState<Theme>(() => resolveTheme(themeMode));
-
-  // Skin choice is only *stored* here; the `data-skin` attribute is applied by
-  // useApplySkin (app shell UILayout + auth pages), so landing/public pages
-  // always keep the default Ink & Ember brand.
-  const [skin, setSkinState] = useState<Skin>(() => {
-    return skinSchema.catch("ocean").parse(localStorage.getItem("ev-skin"));
-  });
-
-  // Persist the resolved skin if localStorage held nothing/garbage, so the
-  // index.html pre-paint script and React can never disagree on the fallback.
-  useLayoutEffect(() => {
-    if (localStorage.getItem("ev-skin") !== skin) localStorage.setItem("ev-skin", skin);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const setSkin = useCallback((s: Skin) => {
-    localStorage.setItem("ev-skin", s);
-    setSkinState(s);
-  }, []);
 
   // useLayoutEffect fires synchronously after DOM mutation but before browser paint.
   // This ensures the correct class is on <html> before the first pixel is drawn.
@@ -116,7 +97,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [themeMode, applyResolvedTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, themeMode, setTheme, setThemeMode, skin, setSkin }}>
+    <ThemeContext.Provider value={{ theme, themeMode, setTheme, setThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );

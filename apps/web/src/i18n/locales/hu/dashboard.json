@@ -525,5 +525,23 @@
       "studyPrograms": "Szakirányok",
       "studyProgramsDesc": "Kari szakirányok kezelése"
     }
+  },
+  "customize": {
+    "open": "Testreszabás",
+    "title": "Kezdőlap testreszabása",
+    "subtitle": "Válassza ki, mit és milyen sorrendben lát.",
+    "sectionsTitle": "Szakaszok",
+    "sectionsHint": "Kapcsolja ki, amit nem használ, és vigye előre a fontosakat.",
+    "shortcutsTitle": "Parancsikonok",
+    "shortcutsHint": "{{count}} kiválasztva, legfeljebb {{max}}. A menü bármely oldala lehet parancsikon.",
+    "moveUp": "Feljebb: {{item}}",
+    "moveDown": "Lejjebb: {{item}}",
+    "showSection": "Megjelenítés: {{item}}",
+    "required": "Mindig látható",
+    "reset": "Alapértelmezés",
+    "done": "Kész",
+    "allHiddenTitle": "Minden szakasz rejtve van",
+    "allHidden": "Kapcsolja vissza őket a Testreszabás gombbal.",
+    "deviceNote": "A változások csak Önre vonatkoznak, ezen az eszközön."
   }
 }

@@ -63,7 +63,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                             : "var(--color-ink-400)",
                                         color: col.status === "added" ? "var(--color-good)"
                                             : col.status === "removed" ? "var(--color-warn)"
-                                            : col.status === "renamed" ? "#a78bfa"
+                                            : col.status === "renamed" ? "#f59e0b"
                                             : "var(--color-txt-4)",
                                     }}
                                 >

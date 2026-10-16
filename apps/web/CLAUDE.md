@@ -38,7 +38,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Modals → `<BaseModal>` or `<ConfirmDialog>`
 - Buttons, inputs, badges, tables, etc. → from `@tapizlabs/ui`
 - Editorial layer (since 3.2.0): the shell is `tapiz-app-frame` + `tapiz-app-sheet`; heroes use `tapiz-editorial-panel`, cards on them `tapiz-glass`, display headings `font-editorial`. Decorative edge glyphs use `tapiz-glyph` / `tapiz-glyph-soft` (theme-aware color and opacity), never a hardcoded `opacity-[0.0x]`.
-- Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui` (workspace source in `packages/ui`); picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
+- Theming: `contexts/ThemeContext.tsx` applies light/dark/auto; there are no color skins (removed 2026-10-16). Display and accessibility prefs (font size, reduced motion, underlined links, high contrast `a11y-high-contrast`, density `data-density="compact"`) live in `shared/hooks/useAccessibility.ts`; their CSS is in `src/index.css`. Tables with fixed geometry opt out of compact density with `data-density-fixed`. Per-user personalization (home page sections/shortcuts, pinned menu pages) is `features/personalization` (localStorage, keyed by role + user id).
 
 ### Mandatory authenticated-page composition
 

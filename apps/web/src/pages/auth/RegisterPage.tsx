@@ -12,7 +12,6 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
 import { useApiError } from "../../shared/hooks/useApiError";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import "../../css/auth-page.css";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -20,7 +19,6 @@ function pad(n: number) { return String(n).padStart(2, "0"); }
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
   const { resolveApiError } = useApiError();
-  useApplySkin();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
   const [showPw, setShowPw] = useState(false);

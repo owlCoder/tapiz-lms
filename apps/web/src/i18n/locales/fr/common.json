@@ -90,7 +90,11 @@
     "scheduleAndSpace": "Horaires et espaces",
     "tools": "Outils",
     "systemAdministration": "Administration",
-    "myWeekShort": "Semaine"
+    "myWeekShort": "Semaine",
+    "pinned": "Épinglées",
+    "pin": "Épingler au menu : {{page}}",
+    "unpin": "Retirer du menu : {{page}}",
+    "pinLimit": "{{max}} pages épinglées au maximum"
   },
   "roles": {
     "student": "Étudiant",

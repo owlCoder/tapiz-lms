@@ -1,0 +1,10 @@
+export { DashboardSections } from "./components/DashboardSections";
+export { ShortcutCards } from "./components/ShortcutCards";
+export { NavPinButton } from "./components/NavPinButton";
+export { useDashboardCustomization } from "./hooks/useDashboardCustomization";
+export type { DashboardCustomization } from "./hooks/useDashboardCustomization";
+export { usePinnedPages, MAX_PINNED_PAGES } from "./hooks/usePinnedPages";
+export { flattenNav } from "./navCatalog";
+export type { NavLeaf } from "./navCatalog";
+export type { DashboardSectionDef, DashboardShortcut } from "./dashboardCustomization.types";
+export { useHomeLayout } from "./hooks/useHomeLayout";

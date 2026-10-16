@@ -1,4 +1,4 @@
-import { Activity, Link2, Select, Switch, Type } from "@tapizlabs/ui";
+import { Activity, Contrast, Link2, Select, Switch, Type } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import {
   useAccessibility,
@@ -44,9 +44,11 @@ export function AccessibilitySection() {
     fontScale,
     reduceMotion,
     underlineLinks,
+    highContrast,
     setFontScale,
     setReduceMotion,
     setUnderlineLinks,
+    setHighContrast,
   } = useAccessibility();
 
   return (
@@ -82,6 +84,13 @@ export function AccessibilitySection() {
             </Select>
           </div>
           <div className="divide-y divide-border/70 border-t border-border/70">
+            <PreferenceRow
+              icon={<Contrast size={17} />}
+              label={t("accessibility.highContrast")}
+              description={t("accessibility.highContrastDesc")}
+              checked={highContrast}
+              onChange={setHighContrast}
+            />
             <PreferenceRow
               icon={<Activity size={17} />}
               label={t("accessibility.reduceMotion")}

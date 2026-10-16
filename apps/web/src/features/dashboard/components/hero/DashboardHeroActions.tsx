@@ -8,7 +8,7 @@ const ROW_CLASS =
 function ActionContent({ action }: { action: DashboardHeroAction }) {
   return (
     <>
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-txt-1 text-ink-200 transition-colors group-hover:bg-primary-300">
+      <span className="tapiz-icon-tile size-9 rounded-lg">
         {action.icon}
       </span>
       <span className="min-w-0 flex-1">

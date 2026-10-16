@@ -7,14 +7,13 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { IdleLockGuard } from "../../../features/auth";
 import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
-import { useApplySkin } from "../../hooks/useApplySkin";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { PageSearchBar } from "./PageSearchBar";
 import { MobileSearchButton } from "./MobileSearchButton";
-import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
+import { getNavForRole } from "../../../config/navConfig";
 import type { NavEntry } from "../../../types/NavItem";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
 
@@ -47,7 +46,6 @@ export default function Layout({
   const location = useLocation();
 
   useCommandPalette();
-  useApplySkin();
 
   const [showAppearance, setShowAppearance] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -60,13 +58,7 @@ export default function Layout({
     () => localStorage.getItem("sidebar-collapsed") === "true"
   );
 
-  const rawNavItems: NavEntry[] =
-    user?.role === "super_admin" ? getSuperAdminNav(t) :
-    user?.role === "faculty_manager" ? getFacultyManagerNav(t) :
-    user?.role === "assistant" ? getAssistantNav(t) :
-    getStudentNav(t);
-
-  const navItems = rawNavItems;
+  const navItems: NavEntry[] = getNavForRole(user?.role, t);
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";

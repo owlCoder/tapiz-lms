@@ -9,7 +9,7 @@ import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, UserPlus, ChevronDown } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, UserPlus, ChevronDown, Icons } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { usePlan } from "../../features/plan";
@@ -18,7 +18,7 @@ import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";
 import { StudentQuizView } from "../../features/knowledge";
 import { StudentPracticalView } from "../../features/knowledge";
-import { SectionHeader } from "./dashboard/SectionHeader";
+import { DashboardSections, useDashboardCustomization, type DashboardSectionDef } from "../../features/personalization";
 import { StudentOfficeHoursPanel } from "../../features/officeHours";
 import { StudentExamsPanel } from "../../features/exams";
 import { MyTeamPanel } from "../../features/teams";
@@ -194,6 +194,105 @@ export default function StudentDashboard() {
     content: d.id === activeContent ? d.render() : null,
   }));
 
+  const sections: DashboardSectionDef[] = [
+    {
+      id: "subject",
+      title: t("student.sections.subject"),
+      required: true,
+      render: () => (
+        <div className="tapiz-card overflow-hidden">
+          <div className="p-3 sm:p-4">
+            <SubjectSelector
+              value={effectiveSubjectId}
+              onChange={handleSubjectChange}
+              onSubjectChange={setSelectedSubject}
+              role="student"
+              className="w-full"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setEnrollmentMounted(true);
+              setEnrollmentOpen((open) => !open);
+            }}
+            aria-expanded={enrollmentOpen}
+            className="flex w-full items-center justify-between gap-4 border-t border-border bg-ink-300/35 px-4 py-3 text-left transition-colors hover:bg-ink-300/70"
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+                <UserPlus size={16} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-txt-1">{t("student.sections.enrollment")}</span>
+                <span className="block text-xs text-txt-4">{t("student.blocks.enrollment")} · {enrolledSubjects.length}</span>
+              </span>
+            </span>
+            <ChevronDown
+              size={16}
+              className={`shrink-0 text-txt-3 transition-transform duration-200 ${enrollmentOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          <div
+            aria-hidden={!enrollmentOpen}
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+              enrollmentOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="overflow-hidden">
+              {enrollmentMounted ? (
+                <div className="border-t border-border/70 bg-ink-100/60 p-3 sm:p-4">
+                  <SelfEnrollmentPanel />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "overview",
+      title: t("student.sections.overview"),
+      render: () => {
+        if (loading) return <StudentDashboardLoading />;
+        if (!effectiveSubjectId) return null;
+        return (
+          <div className="flex flex-col gap-4">
+            <DashboardBento
+              attendancePct={overallAttendancePct}
+              perTypeDataList={perTypeDataList}
+            />
+            {tabItems.length > 0 && (
+              <DashboardTabs
+                items={tabItems}
+                activeId={activeContent}
+                onChange={setActiveContentTab}
+                label={t("student.sections.overview")}
+              />
+            )}
+          </div>
+        );
+      },
+    },
+    {
+      id: "about",
+      title: t("student.sections.about"),
+      render: () => <AppInfoCard />,
+    },
+  ];
+  const dash = useDashboardCustomization({
+    id: "student",
+    sections,
+    defaultShortcuts: [
+      { id: "/dashboard/scan", label: t("common:nav.scanQr"), meta: t("student.heroScanMeta"), icon: Icons.scan, to: "/dashboard/scan" },
+      { id: "/dashboard/my-qr", label: t("common:nav.myQr"), meta: t("student.heroMyQrMeta"), icon: Icons.qrCode, to: "/dashboard/my-qr" },
+    ],
+    maxShortcuts: 6,
+    homeRoute: "/dashboard",
+  });
+
   return (
       <div className="flex flex-col gap-8 pb-4">
         <StudentDashboardHero
@@ -207,90 +306,10 @@ export default function StudentDashboard() {
           facultyShortName={user?.facultyShortName}
           universityName={user?.universityName}
           universityShortName={user?.universityShortName}
+          actions={dash.shortcuts}
         />
 
-        <div className="flex flex-col gap-8">
-          <section aria-labelledby="student-subject-heading">
-            <SectionHeader id="student-subject-heading" title={t("student.sections.subject")} />
-            <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
-              <div className="p-3 sm:p-4">
-                <SubjectSelector
-                  value={effectiveSubjectId}
-                  onChange={handleSubjectChange}
-                  onSubjectChange={setSelectedSubject}
-                  role="student"
-                  className="w-full"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setEnrollmentMounted(true);
-                  setEnrollmentOpen((open) => !open);
-                }}
-                aria-expanded={enrollmentOpen}
-                className="flex w-full items-center justify-between gap-4 border-t border-border bg-ink-300/35 px-4 py-3 text-left transition-colors hover:bg-ink-300/70"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
-                    <UserPlus size={16} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-txt-1">{t("student.sections.enrollment")}</span>
-                    <span className="block text-xs text-txt-4">{t("student.blocks.enrollment")} · {enrolledSubjects.length}</span>
-                  </span>
-                </span>
-                <ChevronDown
-                  size={16}
-                  className={`shrink-0 text-txt-3 transition-transform duration-200 ${enrollmentOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              <div
-                aria-hidden={!enrollmentOpen}
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  enrollmentOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  {enrollmentMounted ? (
-                    <div className="border-t border-border/70 bg-ink-100/60 p-3 sm:p-4">
-                      <SelfEnrollmentPanel />
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {loading && <StudentDashboardLoading />}
-
-          {effectiveSubjectId && !loading && (
-            <section aria-labelledby="student-overview-heading">
-              <SectionHeader id="student-overview-heading" title={t("student.sections.overview")} />
-              <div className="flex flex-col gap-4">
-                <DashboardBento
-                  attendancePct={overallAttendancePct}
-                  perTypeDataList={perTypeDataList}
-                />
-                {tabItems.length > 0 && (
-                  <DashboardTabs
-                    items={tabItems}
-                    activeId={activeContent}
-                    onChange={setActiveContentTab}
-                    label={t("student.sections.overview")}
-                  />
-                )}
-              </div>
-            </section>
-          )}
-
-          <section aria-labelledby="student-about-heading">
-            <SectionHeader id="student-about-heading" title={t("student.sections.about")} />
-            <AppInfoCard />
-          </section>
-        </div>
+        <DashboardSections customization={dash} />
       </div>
   );
 }

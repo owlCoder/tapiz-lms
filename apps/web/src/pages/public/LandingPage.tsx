@@ -2,10 +2,8 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useNamespace } from "../../i18n/useNamespace";
 import { BackToTop, Footer, Hero, LandingSectionsStack, Navbar } from "../../features/landing";
 import "../../features/landing/styles/effects.css";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function LandingPage() {
-  useApplySkin();
   const { t } = useNamespace("landing");
 
   return (

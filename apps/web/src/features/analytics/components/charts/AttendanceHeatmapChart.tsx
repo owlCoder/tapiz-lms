@@ -99,7 +99,7 @@ export function AttendanceHeatmapChart({ heatmap }: Props) {
   return (
     <div className="space-y-3">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-2xl border-separate border-spacing-0.5">
+        <table data-density-fixed className="w-full min-w-2xl border-separate border-spacing-0.5">
           <caption className="sr-only">{t("charts.heatmap.tableCaption")}</caption>
           <thead>
             <tr>

@@ -235,3 +235,11 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
     },
   ];
 }
+
+/** The full navigation for a role: the sidebar, pinned pages and dashboard shortcuts all read from it. */
+export function getNavForRole(role: string | undefined, t: TFunction): NavEntry[] {
+  if (role === "super_admin") return getSuperAdminNav(t);
+  if (role === "faculty_manager") return getFacultyManagerNav(t);
+  if (role === "assistant") return getAssistantNav(t);
+  return getStudentNav(t);
+}

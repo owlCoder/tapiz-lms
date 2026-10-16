@@ -47,7 +47,7 @@ export function AppearanceRibbon({
           {selected?.type === "shape" ? (
             <>
               <TapizColorPicker
-                value={selected.fill ?? "#7759c2"}
+                value={selected.fill ?? "#3b7fd4"}
                 title={t("inspector.fill")}
                 onChange={(fill) => onUpdateElement(selected.id, { fill } as Partial<SlideElement>)}
               />

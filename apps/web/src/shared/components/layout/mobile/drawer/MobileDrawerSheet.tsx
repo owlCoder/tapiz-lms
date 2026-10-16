@@ -3,6 +3,7 @@ import type { UserNavBarInfo } from "../../../../../types/UserNavBarInfo";
 import { MobileDrawerHeader } from "./MobileDrawerHeader";
 import { MobileDrawerAccountActions } from "./MobileDrawerAccountActions";
 import { MobileDrawerExtraEntries } from "./MobileDrawerExtraEntries";
+import { MobileDrawerPinned } from "./MobileDrawerPinned";
 
 interface MobileDrawerSheetProps {
   user: UserNavBarInfo | null;
@@ -15,6 +16,8 @@ interface MobileDrawerSheetProps {
   guideLabel: string;
   logoutLabel: string;
   extraEntries: NavEntry[];
+  /** The role's full menu, used to resolve pinned pages. */
+  allEntries: NavEntry[];
   onClose: () => void;
   onSettings: () => void;
   onAppearance: () => void;
@@ -34,6 +37,7 @@ export function MobileDrawerSheet({
   guideLabel,
   logoutLabel,
   extraEntries,
+  allEntries,
   onClose,
   onSettings,
   onAppearance,
@@ -45,11 +49,13 @@ export function MobileDrawerSheet({
     <div className="fixed inset-0 z-80 border-t border-primary-300/15 sm:hidden" onClick={onClose}>
       <div className="absolute inset-0 backdrop-blur-lg transition-all" />
       <div
-        className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col rounded-t-2xl border-t border-border/60 bg-ink-100 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)]"
+        className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col rounded-t-2xl border-t border-border/60 bg-ink-100 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl animate-[slide-up_0.3s_cubic-bezier(0.22,1,0.36,1)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="overflow-y-auto py-1.5">
           <MobileDrawerHeader user={user} roleLabel={roleLabel} closeLabel={closeLabel} onClose={onClose} />
+
+          <MobileDrawerPinned entries={allEntries} pathname={pathname} onSelect={onSelectEntry} />
 
           <div className="mb-3">
             <div className="flex items-center gap-1.5 px-4 pb-1.5 pt-3">

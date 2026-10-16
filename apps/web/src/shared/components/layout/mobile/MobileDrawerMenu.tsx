@@ -83,6 +83,7 @@ export const MobileDrawerMenu = ({
           guideLabel={t("mobile.guide")}
           logoutLabel={t("mobile.logout")}
           extraEntries={extraEntries}
+          allEntries={navItems}
           onClose={closeSheet}
           onSettings={handleSettings}
           onAppearance={handleAppearance}

@@ -17,10 +17,10 @@ export function BankTagsPanel({ bankId }: Props) {
   const { showToast } = useToast();
   const qc = useQueryClient();
   const [newName, setNewName] = useState("");
-  const [newColor, setNewColor] = useState("#6366f1");
+  const [newColor, setNewColor] = useState("#3b7fd4");
   const [editingTagId, setEditingTagId] = useState<number | null>(null);
   const [editingName, setEditingName] = useState("");
-  const [editingColor, setEditingColor] = useState("#6366f1");
+  const [editingColor, setEditingColor] = useState("#3b7fd4");
   const [confirmDeleteTag, setConfirmDeleteTag] = useState<QuestionTagDto | null>(null);
 
   const { data: tags = [] } = useQuery({

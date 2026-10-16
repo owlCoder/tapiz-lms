@@ -8,12 +8,10 @@ import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
-import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { useState } from "react";
 
 export default function ForgotPasswordPage() {
   const { t } = useNamespace('auth');
-  useApplySkin();
   const [captchaPassed, setCaptchaPassed] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");

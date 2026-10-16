@@ -57,38 +57,19 @@
     <meta data-static-seo name="twitter:image:alt" content="Tapiz LMS platforma za obrazovne ustanove" />
 
     <style>
+      /* Splash colors mirror the app canvas (--color-ink-100) of the brand palette in
+         @tapizlabs/ui theme.css, so the pre-React frames match the first real paint. */
       html {
-        --boot-bg: #ffffff;
-        --boot-ink: #171321;
+        --boot-bg: #f5f7fa;
+        --boot-ink: #101725;
         background: var(--boot-bg);
         color: var(--boot-ink);
       }
 
       html.dark {
-        --boot-bg: #171321;
+        --boot-bg: #0d111c;
         --boot-ink: #f1f4f9;
       }
-
-      /* Skin-aware splash backgrounds — must mirror each skin's --color-ink-100
-         app canvas from @tapizlabs/ui theme.css, otherwise the pre-React frames
-         flash the default Ink brand before the bundle CSS (with the active
-         data-skin) loads. Keep in sync with theme.css when skins change.
-         Every route applies the skin now, public pages included. */
-      html.dark[data-skin="ocean"] { --boot-bg: #0d111c; }
-      html.dark[data-skin="forest"] { --boot-bg: #0d130e; }
-      html.dark[data-skin="rose"] { --boot-bg: #180e14; }
-      html.dark[data-skin="graphite"] { --boot-bg: #0e0e11; }
-      html.dark[data-skin="sand"] { --boot-bg: #17120d; }
-      html.dark[data-skin="crimson"] { --boot-bg: #190e0f; }
-      html.dark[data-skin="aurora"] { --boot-bg: #0d1314; }
-
-      html:not(.dark)[data-skin="ocean"] { --boot-bg: #f5f7fa; --boot-ink: #101725; }
-      html:not(.dark)[data-skin="forest"] { --boot-bg: #f5f8f5; }
-      html:not(.dark)[data-skin="rose"] { --boot-bg: #f9f6f8; }
-      html:not(.dark)[data-skin="graphite"] { --boot-bg: #f6f6f7; }
-      html:not(.dark)[data-skin="sand"] { --boot-bg: #faf7f3; }
-      html:not(.dark)[data-skin="crimson"] { --boot-bg: #f9f6f6; }
-      html:not(.dark)[data-skin="aurora"] { --boot-bg: #f4f8f8; }
 
       body,
       #root {
@@ -105,7 +86,7 @@
       /* Boot splash, "editorial frame" language (see
          features/landing/DESIGN.md). Runs before any bundle CSS, so every
          color derives from currentColor and --boot-bg, which already follow
-         the light/dark theme and the skin. */
+         the light/dark theme. */
       .boot-splash {
         position: fixed;
         inset: 0;
@@ -240,26 +221,8 @@
       }
     </style>
     <script>
-      (function () {
-        var root = document.documentElement;
-        // Apply the chosen skin synchronously, before React boots, so the app
-        // never flashes the default brand for a frame and then swaps to the
-        // user's skin (see useApplySkin, which runs post-hydration on every
-        // route, the public marketing pages included).
-        try {
-          // Fallback must match ThemeContext's skinSchema.catch("ocean") — if they
-          // disagree, the first paint uses one skin and React then swaps to the
-          // other, which is exactly the flash this script exists to prevent.
-          var skin = localStorage.getItem("ev-skin") || "ocean";
-          if (skin !== "default") {
-            root.setAttribute("data-skin", skin);
-          } else {
-            root.removeAttribute("data-skin");
-          }
-        } catch (_) {
-          root.removeAttribute("data-skin");
-        }
-      })();
+      // Color skins were removed: drop the stored choice so nothing re-applies it.
+      try { localStorage.removeItem("ev-skin"); } catch (_) {}
     </script>
 
     <!-- Icons -->

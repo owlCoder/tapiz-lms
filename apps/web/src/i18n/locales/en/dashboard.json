@@ -526,5 +526,23 @@
       "studyPrograms": "Study Programs",
       "studyProgramsDesc": "Manage faculty study programs"
     }
+  },
+  "customize": {
+    "open": "Customize",
+    "title": "Customize your home page",
+    "subtitle": "Choose what you see and in which order.",
+    "sectionsTitle": "Sections",
+    "sectionsHint": "Turn off what you do not use and move what matters to the top.",
+    "shortcutsTitle": "Shortcuts",
+    "shortcutsHint": "{{count}} of up to {{max}} selected. Any page from the menu can be a shortcut.",
+    "moveUp": "Move up: {{item}}",
+    "moveDown": "Move down: {{item}}",
+    "showSection": "Show: {{item}}",
+    "required": "Always shown",
+    "reset": "Reset to default",
+    "done": "Done",
+    "allHiddenTitle": "All sections are hidden",
+    "allHidden": "Turn them back on with the Customize button.",
+    "deviceNote": "Changes apply only to you, on this device."
   }
 }

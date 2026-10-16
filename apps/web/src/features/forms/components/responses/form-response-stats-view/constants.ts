@@ -1,12 +1,13 @@
+/** Categorical chart colors: brand blue first, then clearly separated hues that read in both themes. */
 export const CHART_PALETTE = [
-  "#7759c2",
-  "#fc6d26",
-  "#4dd6a3",
-  "#a989f5",
-  "#f24f63",
-  "#48a651",
-  "#e24329",
-  "#9b8afb",
-  "#c9a5ff",
-  "#5a4494",
+  "#3b7fd4",
+  "#17b3a3",
+  "#f59e0b",
+  "#e5484d",
+  "#46a758",
+  "#7fb5f2",
+  "#d97706",
+  "#0f9184",
+  "#e879a8",
+  "#265593",
 ];

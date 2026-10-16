@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
-import { DashboardHero, SectionHeader } from "../../features/dashboard";
-import { ArrowRight, Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
+import { DashboardHero } from "../../features/dashboard";
+import { DashboardSections, ShortcutCards, useDashboardCustomization, type DashboardSectionDef, type DashboardShortcut } from "../../features/personalization";
+import { Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
@@ -37,12 +37,34 @@ export default function FMDashboardPage() {
   });
 
 
-  const SECTIONS = [
-    { label: t("fm.modules.assistants"),    to: facultyManagerRoutes.assistants,    desc: t("fm.modules.assistantsDesc"),    icon: <Users size={18} />,     accent: "bg-primary-300" },
-    { label: t("fm.modules.students"),      to: facultyManagerRoutes.students,      desc: t("fm.modules.studentsDesc"),      icon: <UserCheck size={18} />, accent: "bg-primary-300" },
-    { label: t("fm.modules.departments"),   to: facultyManagerRoutes.departments,   desc: t("fm.modules.departmentsDesc"),   icon: <Grid size={18} />,      accent: "bg-signal-400" },
-    { label: t("fm.modules.studyPrograms"), to: facultyManagerRoutes.studyPrograms, desc: t("fm.modules.studyProgramsDesc"), icon: <Book size={18} />,      accent: "bg-signal-400" },
+  const defaultShortcuts: DashboardShortcut[] = [
+    { id: facultyManagerRoutes.assistants,    label: t("fm.modules.assistants"),    to: facultyManagerRoutes.assistants,    meta: t("fm.modules.assistantsDesc"),    icon: <Users size={18} /> },
+    { id: facultyManagerRoutes.students,      label: t("fm.modules.students"),      to: facultyManagerRoutes.students,      meta: t("fm.modules.studentsDesc"),      icon: <UserCheck size={18} /> },
+    { id: facultyManagerRoutes.departments,   label: t("fm.modules.departments"),   to: facultyManagerRoutes.departments,   meta: t("fm.modules.departmentsDesc"),   icon: <Grid size={18} /> },
+    { id: facultyManagerRoutes.studyPrograms, label: t("fm.modules.studyPrograms"), to: facultyManagerRoutes.studyPrograms, meta: t("fm.modules.studyProgramsDesc"), icon: <Book size={18} /> },
   ];
+
+  const sections: DashboardSectionDef[] = [
+    { id: "licenseStatus", title: t("fm.sections.licenseStatus"), render: () => <PlanStatusCard /> },
+    {
+      id: "modules",
+      title: t("fm.sections.modules"),
+      render: () => (dash.shortcuts.length > 0 ? <ShortcutCards shortcuts={dash.shortcuts} /> : null),
+    },
+    { id: "healthScore", title: t("fm.sections.healthScore"), render: () => <FacultyHealthScoreCard /> },
+    { id: "subjectAnalytics", title: t("fm.sections.subjectAnalytics"), render: () => <FacultyKpiDashboard /> },
+    { id: "assistantWorkload", title: t("fm.sections.assistantWorkload"), render: () => <AssistantWorkloadTable /> },
+    { id: "departmentComparison", title: t("fm.sections.departmentComparison"), render: () => <DepartmentComparisonTable /> },
+    { id: "activity", title: t("activity.title"), render: () => <ActivityTimelinePanel mode="faculty" /> },
+    { id: "about", title: t("fm.sections.about"), render: () => <AppInfoCard /> },
+  ];
+  const dash = useDashboardCustomization({
+    id: "faculty_manager",
+    sections,
+    defaultShortcuts,
+    maxShortcuts: 9,
+    homeRoute: facultyManagerRoutes.home,
+  });
 
   const facultyLabel = [user?.facultyShortName, user?.universityShortName].filter(Boolean).join(" · ");
 
@@ -63,79 +85,7 @@ export default function FMDashboardPage() {
           universityName={user?.universityName}
         />
 
-        <div className="flex flex-col gap-8">
-
-          {/* 00 · Plan status */}
-          <section>
-            <SectionHeader title={t("fm.sections.licenseStatus")} />
-            <PlanStatusCard />
-          </section>
-
-          {/* Headline figures live in the hero; repeating them here only pushed the modules down. */}
-
-          {/* Module quick nav */}
-          <section>
-            <SectionHeader title={t("fm.sections.modules")} />
-            <div className="tapiz-stagger grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-              {SECTIONS.map(({ label, to, desc, icon, accent }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className="tapiz-card tapiz-card-interactive group relative isolate flex items-center gap-3.5 overflow-hidden px-5 py-4.5 hover:bg-ink-300 no-underline"
-                >
-                  <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-ink-300 text-primary-300">
-                    {icon}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display font-semibold text-sm text-txt-1">{label}</span>
-                    <span className="mt-0.5 line-clamp-2 text-xs-plus text-txt-3">{desc}</span>
-                  </span>
-                  <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
-                    <ArrowRight size={16} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* 03 · Institution health score */}
-          <section>
-            <SectionHeader title={t("fm.sections.healthScore")} />
-            <FacultyHealthScoreCard />
-          </section>
-
-          {/* 04 · Analytics KPI */}
-          <section>
-            <SectionHeader title={t("fm.sections.subjectAnalytics")} />
-            <FacultyKpiDashboard />
-          </section>
-
-          {/* 05 · Assistant workload */}
-          <section>
-            <SectionHeader title={t("fm.sections.assistantWorkload")} />
-            <AssistantWorkloadTable />
-          </section>
-
-          {/* 06 · Department comparison */}
-          <section>
-            <SectionHeader title={t("fm.sections.departmentComparison")} />
-            <DepartmentComparisonTable />
-          </section>
-
-          {/* 07 · Activity timeline */}
-          <section>
-            <SectionHeader title={t("activity.title")} />
-            <ActivityTimelinePanel mode="faculty" />
-          </section>
-
-          {/* 08 · O aplikaciji */}
-          <section>
-            <SectionHeader title={t("fm.sections.about")} />
-            <AppInfoCard />
-          </section>
-
-        </div>
+        <DashboardSections customization={dash} />
       </div>
   );
 }
