@@ -70,7 +70,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <div className="mb-3">
             <Shield size={28} className="text-signal-400" />
           </div>
-          <h1 className="text-xl font-bold text-txt-1">{t("login.twoFactor.recovery.title")}</h1>
+          <h1 className="font-editorial text-xl text-txt-1">{t("login.twoFactor.recovery.title")}</h1>
           <p className="text-txt-3 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
         </div>
         <FormError message={error} className="mb-4" />
@@ -95,7 +95,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="relative inline-flex mb-2 -ml-1">
           <Shield size={28} className="text-primary-300" />
         </div>
-        <h1 className="text-2xl font-bold text-txt-1 tracking-tight">{t("login.twoFactor.title")}</h1>
+        <h1 className="font-editorial text-2xl text-txt-1">{t("login.twoFactor.title")}</h1>
         <p className="text-txt-3 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
             <>{t("login.twoFactor.totpDesc")}{" "}

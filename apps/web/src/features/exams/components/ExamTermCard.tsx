@@ -107,9 +107,8 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
 
   return (
     <div className={`${LIST_ROW_CLASSNAME} min-h-48 space-y-4`}>
-      <Icon.Calendar aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
       <div className="relative flex items-start gap-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+        <div className="tapiz-icon-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
           <Icon.Calendar size={19} />
         </div>
         <div className="min-w-0 flex-1">

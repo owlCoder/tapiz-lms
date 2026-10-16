@@ -108,7 +108,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
           placeholder={labelMap[state.mode]}
         />
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onCancel}>
+          <Button type="button" variant="secondary" size="sm" icon={<Icon.X size={14} />} onClick={onCancel}>
             {t("actions.cancel")}
           </Button>
           <Button

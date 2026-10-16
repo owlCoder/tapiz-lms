@@ -30,10 +30,10 @@ export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend 
       : {};
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition-colors duration-300 hover:border-primary-300/30 animate-fade-in-up">
+    <article className="tapiz-card tapiz-card-interactive relative flex flex-col overflow-hidden p-5">
       <div className="flex items-start justify-between gap-3">
         {icon ? (
-          <span className="grid size-10 place-items-center rounded-xl bg-primary-300/10 text-primary-300">
+          <span className="tapiz-icon-tile grid size-10 place-items-center rounded-xl">
             {icon}
           </span>
         ) : <span />}

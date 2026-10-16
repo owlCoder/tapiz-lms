@@ -9,7 +9,7 @@ interface DrawnQuestionsListProps {
 
 export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm">
+    <div className="tapiz-card flex flex-col gap-3 p-5">
       {drawn.length === 0 ? (
         <TableEmptyState size="compact" glyph="knowledge" message={t("examDraw.notEnough")} />
       ) : (

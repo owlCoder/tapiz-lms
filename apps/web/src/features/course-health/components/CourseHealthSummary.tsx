@@ -39,7 +39,7 @@ export function CourseHealthSummary({ health }: { health: CourseHealthResult }) 
       {cards.map(({ label, value, icon: Icon, tone, soft, spark, note }, index) => (
         <article
           key={label}
-          className="group relative overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-300/30 hover:shadow-lg animate-fade-in-up"
+          className="tapiz-card tapiz-card-interactive group relative overflow-hidden p-5 animate-fade-in-up"
           style={{ animationDelay: `${index * 65}ms` }}
         >
           <div aria-hidden className="absolute -right-8 -top-8 size-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-20" style={{ background: tone }} />

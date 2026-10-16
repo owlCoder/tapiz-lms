@@ -212,7 +212,7 @@ export function SlideToolbar({
         >
           <Icon.ChevronLeft size={17} />
         </button>
-        <span className="slides-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+        <span className="tapiz-icon-tile slides-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
           <Icon.Presentation size={16} />
         </span>
         <div className="slides-editor-title min-w-0">

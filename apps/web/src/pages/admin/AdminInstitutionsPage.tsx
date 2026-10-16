@@ -16,20 +16,26 @@ import { InstitutionPanelContent } from "./InstitutionPanelContent";
 
 import { useInstitutionManagement, type DepartmentActions, type FacultyActions } from "./useInstitutionManagement";
 
-function FacultyCardHeader({ f, actions }: { f: Faculty; actions: FacultyActions }) {
+function FacultyCardHeader({ f }: { f: Faculty }) {
   const { t } = useNamespace("admin");
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <span className="flex flex-wrap items-center gap-3">
       <span className="font-semibold text-txt-1">{f.shortName} - {f.name}</span>
       <PlanBadge plan={f.plan} />
       {f.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
-      <span className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
-        <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => actions.onEditFaculty(f)}>{t("shared.actions.edit")}</Button>
-        <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => actions.onLicenseFaculty(f)}>{t("shared.actions.license")}</Button>
-        <Button variant="outline-secondary" size="xs" icon={<Image size={11} />} onClick={() => actions.onLogoFaculty(f)}>Logo</Button>
-        <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => actions.onDeleteFaculty(f)}>{t("shared.actions.delete")}</Button>
-      </span>
-    </div>
+    </span>
+  );
+}
+
+function FacultyCardActions({ f, actions }: { f: Faculty; actions: FacultyActions }) {
+  const { t } = useNamespace("admin");
+  return (
+    <>
+      <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => actions.onEditFaculty(f)}>{t("shared.actions.edit")}</Button>
+      <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => actions.onLicenseFaculty(f)}>{t("shared.actions.license")}</Button>
+      <Button variant="outline-secondary" size="xs" icon={<Image size={11} />} onClick={() => actions.onLogoFaculty(f)}>{t("shared.actions.logo")}</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => actions.onDeleteFaculty(f)}>{t("shared.actions.delete")}</Button>
+    </>
   );
 }
 
@@ -126,7 +132,8 @@ function UniversityFacultiesAccordion({ university, facultyActions, departmentAc
         <Accordion
           items={faculties.map((f: Faculty) => ({
             id: String(f.id),
-            title: <FacultyCardHeader f={f} actions={facultyActions} />,
+            title: <FacultyCardHeader f={f} />,
+            actions: <FacultyCardActions f={f} actions={facultyActions} />,
             content: <FacultyDepartmentsPanel facultyId={f.id} actions={departmentActions} />,
           }))}
           openIds={openFacultyIds}
@@ -137,19 +144,25 @@ function UniversityFacultiesAccordion({ university, facultyActions, departmentAc
   );
 }
 
-function UniversityCardHeader({ u, onEdit, onLicense, onDelete }: { u: University; onEdit: (u: University) => void; onLicense: (u: University) => void; onDelete: (u: University) => void }) {
+function UniversityCardHeader({ u }: { u: University }) {
   const { t } = useNamespace("admin");
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <span className="flex flex-wrap items-center gap-3">
       <span className="font-semibold text-txt-1">{u.shortName} - {u.name}</span>
       <PlanBadge plan={u.plan} />
       {u.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
-      <span className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
-        <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => onEdit(u)}>{t("shared.actions.edit")}</Button>
-        <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => onLicense(u)}>{t("shared.actions.license")}</Button>
-        <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => onDelete(u)}>{t("shared.actions.delete")}</Button>
-      </span>
-    </div>
+    </span>
+  );
+}
+
+function UniversityCardActions({ u, onEdit, onLicense, onDelete }: { u: University; onEdit: (u: University) => void; onLicense: (u: University) => void; onDelete: (u: University) => void }) {
+  const { t } = useNamespace("admin");
+  return (
+    <>
+      <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => onEdit(u)}>{t("shared.actions.edit")}</Button>
+      <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => onLicense(u)}>{t("shared.actions.license")}</Button>
+      <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => onDelete(u)}>{t("shared.actions.delete")}</Button>
+    </>
   );
 }
 
@@ -204,7 +217,8 @@ export default function AdminInstitutionsPage() {
 
   const universityItems: AccordionItem[] = universities.map((u) => ({
     id: String(u.id),
-    title: <UniversityCardHeader u={u} onEdit={openEditUniversity} onLicense={openLicenseUniversity} onDelete={setDeleteUniversityTarget} />,
+    title: <UniversityCardHeader u={u} />,
+    actions: <UniversityCardActions u={u} onEdit={openEditUniversity} onLicense={openLicenseUniversity} onDelete={setDeleteUniversityTarget} />,
     content: <UniversityFacultiesAccordion university={u} facultyActions={facultyActions} departmentActions={departmentActions} />,
   }));
 

@@ -84,7 +84,7 @@ export default function MaintenancePage() {
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold text-txt-1 leading-tight font-display">{t("maintenance.title")}</h1>
+          <h1 className="font-editorial text-2xl text-txt-1 leading-tight">{t("maintenance.title")}</h1>
           <p className="text-txt-2 text-sm mt-2 leading-relaxed text-justify">
             {t("maintenance.description")}
             <br/><br/>

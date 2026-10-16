@@ -75,7 +75,7 @@ export function StudentProgressDashboard({
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="tapiz-stagger grid grid-cols-3 gap-3">
         <KpiCard
           label={t("studentProgress.kpi.rate")}
           value={`${summary.rate}%`}
@@ -86,13 +86,11 @@ export function StudentProgressDashboard({
           value={summary.present}
           sub={t("studentProgress.kpi.ofSessions", { count: summary.total })}
           color="text-signal-400"
-          delay={60}
         />
         <KpiCard
           label={t("studentProgress.kpi.absent")}
           value={summary.absent}
           color="text-warn"
-          delay={120}
         />
       </div>
 

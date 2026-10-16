@@ -109,7 +109,7 @@ export default function AdminApiKeysPage() {
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {metrics.map(({ label, value, hint, spark, icon }) => (
-            <article key={String(label)} className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-4 shadow-sm">
+            <article key={String(label)} className="tapiz-card relative isolate overflow-hidden p-4">
               <TileDoodle icon={icon} position="top-right" />
               <div className="text-2xs font-semibold uppercase tracking-wide text-txt-4">{label}</div>
               <div className="mt-2 text-2xl font-semibold text-txt-1">{value}</div>
@@ -120,7 +120,7 @@ export default function AdminApiKeysPage() {
 
         <section>
           <SectionHeader title={t("apiKeys.usageSection")} />
-          <div className="mt-4 rounded-lg border border-border bg-ink-200 p-4 space-y-3">
+          <div className="tapiz-card mt-4 space-y-3 p-4">
             <p className="text-xs text-txt-3">{t("apiKeys.usage.intro")}</p>
             <div className="space-y-2">
               <div className="text-2xs font-semibold text-txt-4">{t("apiKeys.usage.authHeader")}</div>
@@ -161,7 +161,7 @@ Authorization: Bearer &lt;api_key&gt;
           <div className="rounded-lg max-w-full overflow-hidden border border-border bg-ink-200">
           <div className="overflow-x-auto">
             <table className="min-w-190 w-full text-left border-collapse">
-              <thead className="bg-ink-300 border-b border-border">
+              <thead className="tapiz-table-head">
                 <tr>{[
                   t("apiKeys.columns.name"),
                   t("apiKeys.columns.prefix"),

@@ -12,9 +12,9 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
   const { t } = useTranslation("transcript");
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-primary-300/20 hover:shadow-md">
+    <article className="tapiz-card tapiz-card-interactive flex h-full flex-col overflow-hidden">
       <header className="flex min-w-0 items-center gap-3 border-b border-border/45 p-4 sm:p-5">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+        <span className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
           <FileText size={18} />
         </span>
         <div className="min-w-0">
@@ -39,7 +39,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
           to="/dashboard/grades"
           className="group flex items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4 transition-colors hover:border-primary-300/25 hover:bg-primary-300/6"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/9 text-primary-300">
+          <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             <Table size={17} />
           </span>
           <span>

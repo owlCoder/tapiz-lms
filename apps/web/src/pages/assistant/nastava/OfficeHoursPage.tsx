@@ -10,7 +10,7 @@ export default function OfficeHoursPage() {
   const [createOpen, setCreateOpen] = useState(false);
 
   return (
-      <div className="flex w-full flex-col gap-6 px-2 py-6">
+      <div className="w-full space-y-5">
         <PageHeader
           title={t("officeHoursPage.title")}
           subtitle={t("officeHoursPage.subtitle")}

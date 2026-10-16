@@ -207,7 +207,7 @@ export default function ContentLibraryPage() {
 
       {!canEdit ? <InfoBanner text={t("contentLibrary.readOnly")} /> : null}
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Surface className="flex items-center gap-3 p-4" radius="lg">
           <div className="rounded-lg bg-surface-2 p-2"><Folder size={18} /></div>
           <div>
@@ -376,7 +376,6 @@ export default function ContentLibraryPage() {
             edit: t("contentLibrary.edit"),
             publish: t("contentLibrary.publish"),
             archive: t("contentLibrary.archive"),
-            readOnly: t("contentLibrary.readOnly"),
           }}
         />
       )}

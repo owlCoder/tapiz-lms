@@ -88,7 +88,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
       {!embedded ? <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">{t("storage.title")}</h3> : null}
       <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
         <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300"><Gear size={18} /></span>
+          <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Gear size={18} /></span>
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold text-txt-1">{t("storage.byosLabel")}</div>
             <div className="mt-1 text-xs-plus leading-relaxed text-txt-2">{enabled ? t("storage.byosDescEnabled") : t("storage.byosDescDisabled")}</div>
@@ -121,7 +121,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
 
           <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-100/55">
             <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300"><Gear size={18} /></span>
+              <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Gear size={18} /></span>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-txt-1">{t("storage.migrateExisting")}</div>
                 <div className="mt-1 text-xs-plus leading-relaxed text-txt-2">{t("storage.migrateExistingDesc")}</div>

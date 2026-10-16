@@ -55,7 +55,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
         <div className="min-w-0">
           <div className="mb-5 flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300"><Shield size={18} /></span>
+            <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Shield size={18} /></span>
             <div>
               <h4 className="text-lg font-bold text-txt-1">{tAuth("login.totpSetup.scanTitle")}</h4>
               <p className="mt-1 text-sm leading-relaxed text-txt-2">{tAuth("login.totpSetup.scanInstructionsPre")} <strong>Google Authenticator</strong>, <strong>Authy</strong> {tAuth("login.totpSetup.scanInstructionsPost")}</p>

@@ -28,11 +28,9 @@ export default defineConfig(({ mode }) => ({
     // anything resolving "localhost" to IPv4 127.0.0.1 got ECONNREFUSED.
     host: "0.0.0.0",
     fs: {
-      // "../.." covers the tapiz-lms monorepo; "../../../tapiz-design-system" additionally covers the
-      // npm-linked sibling repo (local dev only — @tapizlabs/ui resolves through a symlink there,
-      // and Vite's fs.allow doesn't traverse symlinks up past the linked target's real path) so its
-      // bundled font files (dist/files/*.woff2) don't 403.
-      allow: ["../..", "../../../tapiz-design-system"],
+      // "../.." covers the tapiz-lms monorepo, including the packages/ui workspace that
+      // @tapizlabs/ui symlinks to, so its bundled font files (dist/files/*.woff2) don't 403.
+      allow: ["../.."],
     },
   },
   define: {
@@ -78,7 +76,8 @@ export default defineConfig(({ mode }) => ({
           // These packages are used across many routes, but splitting them from the
           // catch-all vendor chunk lets route chunks load without pulling unrelated
           // editor/utility dependencies into the first authenticated screen.
-          if (id.includes("@tapizlabs/ui")) return "vendor-ui";
+          // The workspace symlink resolves to its real path, packages/ui/.
+          if (id.includes("@tapizlabs/ui") || id.includes("/packages/ui/")) return "vendor-ui";
           if (id.includes("/zod/")) return "vendor-zod";
           if (id.includes("/axios/")) return "vendor-axios";
           if (id.includes("/jotai/")) return "vendor-jotai";

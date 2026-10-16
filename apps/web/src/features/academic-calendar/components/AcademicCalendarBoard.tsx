@@ -320,10 +320,6 @@ function WorkCalendarGrid({
       radius="xl"
       className="relative overflow-hidden border-border/50 bg-surface/95 shadow-sm"
     >
-      <CalendarMonth
-        size={72}
-        className="pointer-events-none absolute -right-3 -top-4 text-primary-300 opacity-[0.05]"
-      />
       <div className="relative flex items-center justify-between px-4 pb-2 pt-4">
         <div className="flex items-center gap-2">
           <span className="h-5 w-1 rounded-full bg-primary-300" />
@@ -384,7 +380,7 @@ function SummaryCards({
     [copy.summary.important, "important"],
   ];
   return (
-    <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
       {cards.map(([label, kind]) => {
         const count = entries.filter(
           (entry) => normalizedKind(entry.kind) === kind,
@@ -395,10 +391,6 @@ function SummaryCards({
             radius="xl"
             className="relative overflow-hidden p-4"
           >
-            <CalendarMonth
-              size={54}
-              className={`pointer-events-none absolute -bottom-3 -right-2 opacity-[0.06] ${KIND_STYLES[kind].icon}`}
-            />
             <div className="relative flex items-center gap-2">
               <span
                 className={`size-2.5 rounded-full ${KIND_STYLES[kind].dot}`}
@@ -440,10 +432,6 @@ function Legend({
         }));
   return (
     <Surface radius="xl" className="relative overflow-hidden p-4">
-      <Palette
-        size={72}
-        className="pointer-events-none absolute -bottom-4 right-5 text-primary-300 opacity-[0.05]"
-      />
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
@@ -572,10 +560,6 @@ export function AcademicCalendarBoard({
   return (
     <div className="space-y-4">
       <Surface radius="xl" className="relative overflow-hidden p-4">
-        <CalendarMonth
-          size={88}
-          className="pointer-events-none absolute -bottom-5 right-8 text-primary-300 opacity-[0.05]"
-        />
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-primary-300">
@@ -706,10 +690,6 @@ export function AcademicCalendarBoard({
         </Surface>
       ) : entries.length === 0 ? (
         <Surface radius="xl" className="relative overflow-hidden p-8">
-          <CalendarMonth
-            size={110}
-            className="pointer-events-none absolute -bottom-8 -left-6 text-primary-300 opacity-[0.05]"
-          />
           <EmptyState
             glyph="schedule"
             icon={<CalendarMonth size={26} />}
@@ -742,10 +722,6 @@ export function AcademicCalendarBoard({
         </div>
       ) : examEntries.length === 0 ? (
         <Surface radius="xl" className="relative overflow-hidden p-8">
-          <CalendarMonth
-            size={110}
-            className="pointer-events-none absolute -bottom-8 -left-6 text-primary-300 opacity-[0.05]"
-          />
           <EmptyState
             glyph="schedule"
             icon={<CalendarMonth size={26} />}

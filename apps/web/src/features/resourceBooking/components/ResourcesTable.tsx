@@ -58,7 +58,7 @@ export function ResourcesTable({ resources, isLoading, onEdit, onDelete }: Resou
               <Icon.Monitor aria-hidden="true" className={COMPACT_CARD_EDGE_GLYPH_CLASSNAME} />
 
               <div className="relative flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-300/15 bg-primary-300/8 text-primary-300">
+                <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
                   <Icon.Monitor size={15} />
                 </span>
 

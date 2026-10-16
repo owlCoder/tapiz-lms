@@ -153,7 +153,7 @@ export default function ScanStudentsPage() {
   };
 
   return (
-      <div className="flex w-full flex-col gap-6 px-2 py-6">
+      <div className="w-full space-y-5">
         <PageHeader
           icon={<Scan size={18} />}
           title={t("scanStudents.page.title")}
@@ -162,7 +162,7 @@ export default function ScanStudentsPage() {
         />
 
         <Surface radius="xl" padding="md" className="relative overflow-hidden animate-fade-in-up">
-          <Scan aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 size-36 rotate-12 text-primary-300 opacity-[0.045]" />
+          <Scan aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 size-36 rotate-12 tapiz-glyph-soft" />
           <div className="relative grid grid-cols-1 items-end gap-4 md:grid-cols-3">
             <label className="space-y-1.5">
               <span className="text-xs font-semibold text-txt-2">{t("qr.page.subjectLabel")}</span>
@@ -228,7 +228,7 @@ export default function ScanStudentsPage() {
         </Surface>
 
         <Surface radius="xl" padding="none" className="relative isolate overflow-hidden">
-          <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 -rotate-12 text-primary-300 opacity-[0.04]" />
+          <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 -rotate-12 tapiz-glyph-soft" />
           <div className="relative grid min-h-128 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
             <div className="relative min-h-112 overflow-hidden bg-ink-100/55 lg:min-h-128">
               <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" playsInline muted />
@@ -264,7 +264,7 @@ export default function ScanStudentsPage() {
             <aside className="flex min-w-0 flex-col border-t border-border/55 bg-ink-200/62 p-5 lg:border-l lg:border-t-0">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300"><UserCheck size={17} /></span>
+                  <span className="tapiz-icon-tile grid size-10 place-items-center rounded-xl"><UserCheck size={17} /></span>
                   <h2 className="font-display text-base font-semibold text-txt-1">{t("scanStudents.page.feedTitle")}</h2>
                 </div>
                 <span className="rounded-lg border border-primary-300/16 bg-primary-300/7 px-2.5 py-1 text-xs font-semibold tabular-nums text-primary-300">
@@ -275,7 +275,7 @@ export default function ScanStudentsPage() {
               <div className="mt-4 grid gap-2">
                 {SCAN_STEP_ICONS.map((StepIcon, index) => (
                   <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-2.5">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/8 text-primary-300"><StepIcon size={14} /></span>
+                    <span className="tapiz-icon-tile grid size-8 shrink-0 place-items-center rounded-lg"><StepIcon size={14} /></span>
                     <span className="text-xs font-medium text-txt-2">{t(`scanStudents.page.steps.${index + 1}`)}</span>
                     <span className="ml-auto text-2xs tabular-nums text-txt-4">0{index + 1}</span>
                   </div>

@@ -149,7 +149,7 @@ export function TwoFactorRow({
     return (
       <div>
         <div className="flex min-h-[5.25rem] items-center gap-3.5 px-4 py-4">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300 transition-colors duration-200 group-hover:bg-primary-300/13 motion-reduce:transition-none">
+          <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-200 motion-reduce:transition-none">
             <Fingerprint size={17} />
           </span>
           <span className="min-w-0 flex-1">
@@ -219,7 +219,7 @@ export function TwoFactorRow({
   return (
     <div>
       <div className="flex min-h-20 items-center gap-3.5 px-4 py-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300">
+        <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
           <Fingerprint size={18} />
         </span>
         <span className="min-w-0 flex-1">

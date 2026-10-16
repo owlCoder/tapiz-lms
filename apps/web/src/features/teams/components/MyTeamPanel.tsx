@@ -22,9 +22,9 @@ export function MyTeamPanel({ subjectId }: MyTeamPanelProps) {
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm">
+    <section className="tapiz-card overflow-hidden">
       <div className="flex items-center gap-3 border-b border-border/50 bg-ink-300/35 px-4 py-4 sm:px-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+        <div className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
           <Icon.Users size={18} />
         </div>
         <div className="min-w-0 flex-1">

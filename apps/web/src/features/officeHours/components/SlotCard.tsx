@@ -67,9 +67,8 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
   return (
     <>
       <div id={focused ? `notification-office-hours-${slot.id}` : undefined} className={`${LIST_ROW_CLASSNAME} min-h-48 ${focused ? "ring-2 ring-primary-300/50" : ""}`}>
-        <Icon.OfficeHours aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8">
+        <div className="tapiz-icon-tile mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
           <span className="text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>

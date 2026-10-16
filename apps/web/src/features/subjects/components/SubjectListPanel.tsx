@@ -61,7 +61,7 @@ export function SubjectListPanel({
       {tab === "aktivni" ? (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
-            <div className="space-y-2">
+            <div className="tapiz-stagger space-y-2">
               {orderedSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyActive")} icon={<Book size={24} />} />}
               {orderedSubjects.map((s, idx) => {
                 if (isFreePlan && idx >= FREE_PLAN_SUBJECT_LIMIT) return null;
@@ -104,7 +104,7 @@ export function SubjectListPanel({
           </DragOverlay>
         </DndContext>
       ) : (
-        <div className="space-y-2">
+        <div className="tapiz-stagger space-y-2">
           {inactiveSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyInactive")} icon={<Book size={24} />} />}
           {inactiveSubjects.map((s) => (
             <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}

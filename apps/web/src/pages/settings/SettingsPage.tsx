@@ -122,11 +122,11 @@ export default function SettingsPage() {
       className="settings-panel-enter min-w-0 outline-none motion-reduce:animate-none"
     >
       <header className="mb-6 flex items-start gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-300/10 text-primary-300 [&_svg]:size-5">
+        <span className="tapiz-icon-tile grid size-11 shrink-0 place-items-center rounded-2xl [&_svg]:size-5">
           {active.icon}
         </span>
         <div className="min-w-0">
-          <h2 id={`settings-heading-${active.id}`} className="font-display text-xl font-semibold tracking-tight text-txt-1 sm:text-2xl">
+          <h2 id={`settings-heading-${active.id}`} className="font-editorial text-xl text-txt-1 sm:text-2xl">
             {active.label}
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-txt-2">{active.description}</p>

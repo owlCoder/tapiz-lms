@@ -79,9 +79,9 @@ export default function SubjectComparisonPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {matrixA && matrixB && (
-            <div className="flex flex-col rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.06)]">
+            <div className="tapiz-card flex flex-col p-5">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
+                <div className="tapiz-icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
                   <BarChart size={16} />
                 </div>
                 <div>
@@ -96,9 +96,9 @@ export default function SubjectComparisonPage() {
           )}
 
           {statsA && statsB && (
-            <div className="flex flex-col rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.06)]">
+            <div className="tapiz-card flex flex-col p-5">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
+                <div className="tapiz-icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
                   <Activity size={16} />
                 </div>
                 <div>
@@ -114,9 +114,9 @@ export default function SubjectComparisonPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
+          <div className="tapiz-card p-5">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
+              <div className="tapiz-icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
                 <Info size={16} />
               </div>
               <div>
@@ -126,7 +126,7 @@ export default function SubjectComparisonPage() {
             </div>
             <AtRiskList stats={statsA!} threshold={kpiData.threshA} colorTheme="primary" />
           </div>
-          <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
+          <div className="tapiz-card p-5">
             <div className="mb-4 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-signal-400/22 bg-signal-400/8 text-signal-400">
                 <Info size={16} />
@@ -176,7 +176,7 @@ export default function SubjectComparisonPage() {
           <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_7%,var(--color-ink-200)),var(--color-ink-200))] p-5">
             <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-primary-300/7" />
             <div className="relative flex gap-3">
-              <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
+              <div className="tapiz-icon-tile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                 <Info size={16} />
               </div>
               <div className="flex-1">

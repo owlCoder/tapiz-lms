@@ -58,7 +58,7 @@ export function SegmentedTabs<T extends string>({
     <div ref={containerRef} className={`${segmentedTabContainerClass} relative ${className}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute rounded-md border border-primary-300/50 bg-primary-300/12 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-primary-300)_10%,transparent)] transition-[left,top,width,height] duration-300 ease-out"
+        className="pointer-events-none absolute rounded-lg bg-(--tapiz-icon-tile-bg) shadow-(--tapiz-card-shadow) transition-[left,top,width,height] duration-400 ease-editorial motion-reduce:transition-none"
         style={{ left: indicator.left, top: indicator.top, width: indicator.width, height: indicator.height }}
       />
       {items.map((item, index) => {
@@ -72,7 +72,7 @@ export function SegmentedTabs<T extends string>({
             }}
             type="button"
             onClick={() => onChange(item.id)}
-            className={`${segmentedTabButtonClass({ active })} relative z-10 ${buttonClassName}`}
+            className={`${segmentedTabButtonClass({ active, withIndicator: true })} relative z-10 ${buttonClassName}`}
           >
             {item.icon ? (
               <span className={segmentedTabIconClass(active)}>{item.icon}</span>

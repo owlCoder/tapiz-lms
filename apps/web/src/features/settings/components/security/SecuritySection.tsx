@@ -129,7 +129,7 @@ export function SecuritySection() {
       >
         <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
           <div className="grid min-h-[5.25rem] grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-3 border-b border-border/70 px-4 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300">
+            <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
               <QrCode size={17} />
             </span>
             <div className="min-w-0 flex-1">

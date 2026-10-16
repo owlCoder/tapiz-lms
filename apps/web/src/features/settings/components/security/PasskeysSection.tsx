@@ -122,7 +122,7 @@ export function PasskeysSection() {
         <ul className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border-hi bg-ink-000/35">
           {passkeys.map((passkey) => (
             <li key={passkey.id} className="flex items-center gap-3 px-4 py-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300">
+              <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
                 <PasskeyIcon deviceType={passkey.deviceType} />
               </span>
               <span className="min-w-0 flex-1">

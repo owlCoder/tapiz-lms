@@ -136,7 +136,7 @@ export default function FMStudentsPage() {
           <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border/60 bg-ink-300">
+                <tr className="tapiz-table-head">
                   {[
                     t("fm.students.columns.name"),
                     t("fm.students.columns.email"),

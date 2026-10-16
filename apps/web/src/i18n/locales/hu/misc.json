@@ -110,7 +110,7 @@
     "operational": "Működőképes",
     "app": "Alkalmazás",
     "database": "Adatbázis",
-    "fullStatusLink": "Az összes Tapiz szolgáltatás állapota →",
+    "fullStatusLink": "Az összes Tapiz szolgáltatás állapota",
     "sections": {
       "services": "Szolgáltatások",
       "componentsKicker": "Összetevők",
@@ -122,7 +122,10 @@
     "maintenanceTitle": "Karbantartás meglepetések nélkül",
     "maintenanceDescription": "A tervezett munkákat és nagyobb változásokat lehetőség szerint előre bejelentjük. A sürgős biztonsági beavatkozások rövidebb értesítést igényelhetnek.",
     "incidentsTitle": "Incidensek és előzmények",
-    "incidentsDescription": "A központi állapotoldalon részletesebben megtekintheti a Tapiz termékeit, a korábbi eseményeket és az értesítéseket."
+    "incidentsDescription": "A központi állapotoldalon részletesebben megtekintheti a Tapiz termékeit, a korábbi eseményeket és az értesítéseket.",
+    "affected": "Érintett:",
+    "autoRefresh": "Percenként automatikusan frissül",
+    "refresh": "Frissítés"
   },
   "attendance": {
     "status": {

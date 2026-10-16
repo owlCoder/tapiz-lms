@@ -15,12 +15,11 @@ export function FlashcardSetCard({ set, onOpen, onDelete }: FlashcardSetCardProp
 
   return (
     <article
-      className="relative isolate flex min-h-40 flex-col gap-3 overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-border-hi/80 hover:shadow-md"
+      className="tapiz-card tapiz-card-interactive relative isolate flex min-h-40 flex-col gap-3 overflow-hidden p-5"
       style={{ animation: "var(--animate-fade-in-up)" }}
     >
-      <Layers aria-hidden="true" className="pointer-events-none absolute -bottom-8 -right-6 h-28 w-28 rotate-12 text-primary-300 opacity-[0.05]" />
       <div className="relative flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+        <div className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
           <Layers size={18} />
         </div>
         <div className="min-w-0 flex-1">

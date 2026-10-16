@@ -111,12 +111,12 @@ export function CommandPalette({ navItems }: Props) {
       style={{ background: "color-mix(in srgb, var(--color-ink-000) 72%, transparent)", backdropFilter: "blur(8px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="cmd-panel relative flex w-full max-w-150 flex-col overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-2xl animate-scale-in">
+      <div className="tapiz-card cmd-panel relative flex w-full max-w-150 flex-col overflow-hidden shadow-2xl animate-scale-in">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary-300/8 blur-3xl" />
 
         {/* Input row */}
         <div className="relative flex items-center gap-3 border-b border-border/50 bg-ink-100/70 p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
             <Search size={16} />
           </span>
           <input

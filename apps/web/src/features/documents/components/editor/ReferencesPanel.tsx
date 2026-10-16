@@ -43,7 +43,7 @@ export function ReferencesPanel({ editor }: Props) {
     <>
       <RibbonGroup label={t("references.toc")}>
         <div className="flex h-full items-center gap-3">
-          <div className="grid size-14 shrink-0 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300">
+          <div className="tapiz-icon-tile grid size-14 shrink-0 place-items-center rounded-xl">
             <Icon.FileText size={24} />
           </div>
           <div className="min-w-28">

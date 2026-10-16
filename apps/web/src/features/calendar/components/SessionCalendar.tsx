@@ -147,7 +147,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
   };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+    <section className="tapiz-card overflow-hidden">
       <div className="grid lg:grid-cols-[minmax(420px,0.95fr)_minmax(0,1.05fr)]">
 
         {/* Left: calendar grid */}

@@ -128,7 +128,7 @@ export function TapizColorPicker({ value, title, onChange }: TapizColorPickerPro
                   applyHex();
                   setOpen(false);
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary-300/25 bg-primary-300/10 text-primary-300 hover:bg-primary-300/16"
+                className="tapiz-icon-tile flex h-9 w-9 items-center justify-center rounded-lg"
               >
                 <Icon.Check size={15} />
               </button>

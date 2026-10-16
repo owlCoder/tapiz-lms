@@ -61,7 +61,7 @@ export default function KnowledgePage() {
 
   return (
       <PlanGate feature="quizzes" header={{ icon: <Icon.CheckSquare size={20} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
-      <div className="flex flex-col gap-6 px-2 py-6 w-full">
+      <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
         ) : (

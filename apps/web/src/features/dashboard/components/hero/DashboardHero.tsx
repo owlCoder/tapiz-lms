@@ -39,8 +39,7 @@ export function DashboardHero({
   const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-linear-to-b from-ink-300 to-ink-200 shadow-sm">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 size-80 rounded-full bg-primary-300/10 blur-3xl" />
+    <section className="tapiz-editorial-panel relative isolate overflow-hidden rounded-2xl">
 
       <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-center lg:p-9">
         <div className="min-w-0">
@@ -50,18 +49,18 @@ export function DashboardHero({
             <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-good tz-pulse" />
           </div>
 
-          <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.02] tracking-tight text-txt-1">
-            <span className="font-medium text-txt-3">{greeting},</span> {firstName}.
+          <h1 className="font-editorial mt-5 max-w-2xl text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] text-txt-1">
+            <span className="text-txt-2">{greeting},</span> {firstName}.
           </h1>
           {description ? <p className="mt-3 max-w-xl text-sm text-txt-2">{description}</p> : null}
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border/60 pt-5">
-            <span className="rounded-full border border-border bg-ink-200 px-3 py-1 text-xs font-semibold capitalize text-txt-2">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-txt-1/10 pt-5">
+            <span className="tapiz-glass rounded-full px-3 py-1 text-xs font-semibold capitalize text-txt-2">
               {roleLabel}
             </span>
             {(facultyName || universityName) ? (
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-ink-200">
+                <span className="tapiz-glass flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl">
                   {facultyLogoUrl ? (
                     <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
                   ) : (

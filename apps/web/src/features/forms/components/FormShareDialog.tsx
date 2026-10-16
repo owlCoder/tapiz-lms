@@ -93,7 +93,7 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
             <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-primary-300/7 p-4">
               <div aria-hidden className="absolute -right-5 -top-5 size-20 rotate-12 rounded-2xl border-2 border-primary-300/8" />
               <div className="relative flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary-300/22 bg-primary-300/10 text-primary-300"><Icon.Users size={18} /></span>
+                <span className="tapiz-icon-tile grid size-11 shrink-0 place-items-center rounded-xl"><Icon.Users size={18} /></span>
                 <div>
                   <p className="font-display text-sm font-bold text-txt-1">{t("share.title")}</p>
                   <p className="mt-0.5 text-xs-plus leading-relaxed text-txt-3">{t("share.subtitle")}</p>

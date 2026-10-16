@@ -103,7 +103,7 @@ export default function QRPage() {
   );
 
   return (
-      <div className="flex w-full flex-col gap-6 px-2 py-6">
+      <div className="w-full space-y-5">
         <PageHeader
           icon={<QrCode size={18} />}
           title={t("qr.page.title")}
@@ -120,11 +120,11 @@ export default function QRPage() {
         ) : (
           <div ref={setupCardRef} className="scroll-mt-24">
             <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
-              <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 text-primary-300 opacity-[0.045]" />
+              <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 tapiz-glyph-soft" />
               <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
                 <div className="p-6 lg:p-7">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
+                    <span className="tapiz-icon-tile grid size-12 shrink-0 place-items-center rounded-2xl">
                       <QrCode size={20} />
                     </span>
                     <div className="min-w-0">
@@ -191,12 +191,12 @@ export default function QRPage() {
                 </div>
 
                 <aside className="relative border-t border-border/55 bg-ink-200/58 p-5 lg:border-l lg:border-t-0">
-                  <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 text-primary-300 opacity-[0.045]" />
+                  <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 tapiz-glyph-soft" />
                   <h3 className="relative font-display text-sm font-semibold text-txt-1">{t("qr.page.stepsTitle")}</h3>
                   <div className="relative mt-4 grid gap-3">
                     {QR_SETUP_STEP_ICONS.map((StepIcon, index) => (
                       <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                        <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                           <StepIcon size={15} />
                         </span>
                         <span className="text-sm font-medium text-txt-2">{t(`qr.page.steps.${index + 1}`)}</span>
@@ -260,7 +260,7 @@ export default function QRPage() {
                 <div className="mt-4 grid gap-3">
                   {QR_EMPTY_STEP_ICONS.map((StepIcon, index) => (
                     <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                         <StepIcon size={15} />
                       </span>
                       <span className="text-sm font-medium text-txt-2">{t(`qr.page.emptySteps.${index + 1}`)}</span>

@@ -23,9 +23,9 @@ export function CoursePreviewControls({ viewers, target, targetValue, asOf, onTa
   ];
 
   return (
-    <section className="relative overflow-visible rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm sm:p-6">
+    <section className="tapiz-card relative overflow-visible p-5 sm:p-6">
       <div aria-hidden className="absolute right-0 top-0 h-32 w-48 rounded-bl-full bg-primary-300/5" />
-      <div className="relative flex items-start gap-3"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300"><SlidersHorizontal size={19} /></div><div><h2 className="text-sm font-semibold text-txt-1">{t("controls.title")}</h2><p className="mt-1 text-xs text-txt-4">{t("controls.description")}</p></div></div>
+      <div className="relative flex items-start gap-3"><div className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><SlidersHorizontal size={19} /></div><div><h2 className="text-sm font-semibold text-txt-1">{t("controls.title")}</h2><p className="mt-1 text-xs text-txt-4">{t("controls.description")}</p></div></div>
 
       <div className="relative mt-5 grid gap-3 sm:grid-cols-3">
         {targetCards.map(({ id, icon: Icon, count }) => <button key={id} type="button" onClick={() => onTargetChange(id)} className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition duration-200 ${target === id ? "border-primary-300/50 bg-primary-300/10 shadow-sm" : "border-border/60 bg-ink-100/45 hover:-translate-y-0.5 hover:border-primary-300/25"}`}><span className={`grid size-9 place-items-center rounded-lg ${target === id ? "bg-primary-300 text-white" : "bg-ink-300 text-txt-3 group-hover:text-primary-300"}`}><Icon size={16} /></span><span className="min-w-0"><span className="block text-xs-plus font-semibold text-txt-1">{t(`target.${id}`)}</span><span className="text-2xs text-txt-4">{t("controls.availableCount", { count })}</span></span></button>)}

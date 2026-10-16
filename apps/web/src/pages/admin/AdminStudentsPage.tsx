@@ -85,7 +85,7 @@ export default function AdminStudentsPage() {
           <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border bg-ink-300">
+                <tr className="tapiz-table-head">
                   {[t("students.columns.name"), t("students.columns.email"), t("students.columns.index"), t("students.columns.status"), t("students.columns.institution"), t("students.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold">{h}</th>
                   ))}

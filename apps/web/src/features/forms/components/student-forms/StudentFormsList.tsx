@@ -54,10 +54,10 @@ export function StudentFormsList({
       {pagedForms.map((form) => (
         <article
           key={form.id}
-          className="flex w-full flex-col gap-4 rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_112px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+          className="tapiz-card tapiz-card-interactive flex w-full flex-col gap-4 p-4 [contain-intrinsic-size:auto_112px] [content-visibility:auto] sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+            <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
               <FileText size={16} />
             </span>
             <div className="min-w-0 space-y-1">

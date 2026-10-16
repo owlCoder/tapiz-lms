@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
@@ -19,7 +20,7 @@ interface Props {
   onToggleActive: (s: FMStudentRow) => void;
 }
 
-export function FMStudentTableRow({ s, onToggleActive }: Props) {
+export const FMStudentTableRow = memo(function FMStudentTableRow({ s, onToggleActive }: Props) {
   const { t } = useTranslation("admin");
   const active = s.isActive !== false;
   const smerLabel = s.smer ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}` : "-";
@@ -34,7 +35,7 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
   return (
     <>
       {/* Desktop row */}
-      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+      <tr className="hidden md:table-row tapiz-table-row">
         <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{s.firstName} {s.lastName}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{smerLabel}</td>
@@ -57,5 +58,4 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
       </tr>
     </>
   );
-}
-
+});

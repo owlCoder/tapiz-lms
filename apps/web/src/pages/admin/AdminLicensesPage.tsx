@@ -89,7 +89,7 @@ export default function AdminLicensesPage() {
           <div className="rounded-lg max-w-full overflow-hidden border border-border bg-ink-200">
           <div className="overflow-x-auto">
           <table className="min-w-190 w-full text-left border-collapse">
-            <thead className="bg-ink-300 border-b border-border">
+            <thead className="tapiz-table-head">
               <tr>{[
                 t("licenses.columns.key"),
                 t("licenses.columns.plan"),

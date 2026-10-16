@@ -32,7 +32,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             <div className="flex items-center justify-between mb-3">
               {/* Header with icon, title, and subtitle */}
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-sm font-bold text-primary-300">
+                <div className="tapiz-icon-tile flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold">
                   123
                 </div>
                 <div>

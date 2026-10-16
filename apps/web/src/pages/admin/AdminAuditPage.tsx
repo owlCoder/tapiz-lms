@@ -6,7 +6,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { History, Select } from "@tapizlabs/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
-import { adminInputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
+import { useUniversities, useFacultiesByUniversity } from "../../features/admin";
 
 export default function AdminAuditPage() {
   const { t } = useTranslation("audit");
@@ -36,8 +36,6 @@ export default function AdminAuditPage() {
     placeholderData: (prev) => prev,
   });
 
-  const selectClass = `${adminInputClass} h-8 py-0 text-xs`;
-
   return (
       <div className="min-w-0 space-y-5">
         <PageHeader
@@ -46,13 +44,13 @@ export default function AdminAuditPage() {
           subtitle={t("subtitle", { count: data?.total ?? "-" })}
         />
 
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} />
 
           <Select
             value={universityId ?? ""}
             onChange={(e) => handleUniversityChange(e.target.value)}
-            className={selectClass}
+            aria-label={t("filter.allUniversities")}
           >
             <option value="">{t("filter.allUniversities")}</option>
             {universities?.map((u) => (
@@ -64,7 +62,7 @@ export default function AdminAuditPage() {
             value={facultyId ?? ""}
             onChange={(e) => handleFacultyChange(e.target.value)}
             disabled={universityId === undefined}
-            className={selectClass}
+            aria-label={t("filter.allFaculties")}
           >
             <option value="">{t("filter.allFaculties")}</option>
             {faculties?.map((f) => (

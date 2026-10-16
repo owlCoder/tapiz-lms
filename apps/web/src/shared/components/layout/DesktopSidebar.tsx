@@ -45,11 +45,10 @@ export function DesktopSidebar({
       {showOnboarding && <OnboardingWizard open={showOnboarding} onClose={onOnboardingClose} />}
 
       <aside
-        className={`sticky top-0 z-20 isolate flex h-screen shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200 shadow-[6px_0_24px_rgba(0,0,0,0.035)] transition-[width,box-shadow] duration-200 ease-in-out ${
+        className={`sticky top-0 z-20 isolate flex h-screen shrink-0 flex-col overflow-hidden bg-transparent transition-[width,box-shadow] duration-200 ease-in-out ${
           collapsed ? "w-16" : "w-60"
         }`}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 -z-0 h-64 w-64 rounded-full bg-primary-300/6 blur-3xl" />
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <DesktopSidebarBrand
             collapsed={collapsed}

@@ -14,7 +14,7 @@ export function GradingQueueRow({ item, onOpen }: GradingQueueRowProps) {
       <Icon.FileText aria-hidden="true" className={CARD_EDGE_GLYPH_CLASSNAME} />
 
       <div className="relative flex min-w-0 items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300">
+        <span className="tapiz-icon-tile grid size-11 shrink-0 place-items-center rounded-xl">
           <Icon.FileText size={17} />
         </span>
         <div className="min-w-0 flex-1">

@@ -32,8 +32,8 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
           near the corners, never behind the text, token-colored so every skin stays valid. */}
       {icon && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-          <span className="absolute -left-10 top-[12%] h-32 w-32 -rotate-12 opacity-[0.06] [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
-          <span className="absolute -right-12 bottom-[14%] h-40 w-40 rotate-12 opacity-[0.05] [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
+          <span className="absolute -left-10 top-[12%] h-32 w-32 -rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
+          <span className="absolute -right-12 bottom-[14%] h-40 w-40 rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
         </div>
       )}
 

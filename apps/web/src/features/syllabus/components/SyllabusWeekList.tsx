@@ -46,8 +46,7 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
     <ol className="space-y-3">
       {weeks.map((week) => (
         <li key={week.id} className={`min-h-36 ${LIST_ROW_CLASSNAME} flex gap-4 [contain-intrinsic-size:auto_144px] [content-visibility:auto]`}>
-          <Icon.Book aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
-          <div className="relative flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8">
+          <div className="tapiz-icon-tile relative flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl">
             <span className="text-sm font-bold text-primary-300">{week.weekNumber}</span>
           </div>
           <div className="relative min-w-0 flex-1">

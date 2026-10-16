@@ -35,7 +35,7 @@ export function FacultyRow({ f, onEdit, onLicense, onLogo, onDelete }: Props) {
   );
   return (
     <>
-      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+      <tr className="hidden md:table-row tapiz-table-row">
         <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{f.name}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{f.shortName}</td>
         <td className="px-4 py-3"><PlanBadge plan={f.plan} /></td>

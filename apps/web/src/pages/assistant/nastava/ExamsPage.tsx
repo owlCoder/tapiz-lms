@@ -48,7 +48,7 @@ export default function ExamsPage() {
   }, [resolvedId, subjectStorageKey, user?.sub]);
 
   return (
-    <div className="flex w-full flex-col gap-6 px-2 py-6">
+    <div className="w-full space-y-5">
       {isLoading ? (
         <PageLoadingState />
       ) : (

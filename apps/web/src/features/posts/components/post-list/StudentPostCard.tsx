@@ -48,11 +48,11 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
   const showFull = !isLong || expanded;
 
   return (
-    <article className="flex flex-col rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [animation:var(--animate-fade-in-up)] [contain-intrinsic-size:auto_180px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md">
+    <article className="tapiz-card tapiz-card-interactive flex flex-col [contain-intrinsic-size:auto_180px] [content-visibility:auto]">
       <div className="flex flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
-            <Icon.FileText size={16} className="text-primary-300" />
+          <div className="tapiz-icon-tile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+            <Icon.FileText size={16} className="" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-txt-1">{post.title}</p>

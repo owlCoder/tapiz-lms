@@ -93,7 +93,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-4 py-3.5">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300">
+              <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                 <Bell size={17} />
               </span>
               <div className="min-w-0">

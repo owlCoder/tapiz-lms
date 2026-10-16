@@ -18,7 +18,7 @@ export function AssistantMaterialList({ subjectId, createOpen, onCreateOpenChang
   const manager = useAssistantMaterialListManager({ subjectId, createOpen, onCreateOpenChange });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="tapiz-stagger flex flex-col gap-4">
       <MaterialsHeader
         total={manager.allMaterials.length}
       />

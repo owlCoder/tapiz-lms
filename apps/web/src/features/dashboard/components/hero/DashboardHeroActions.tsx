@@ -3,7 +3,7 @@ import { ChevronRight } from "@tapizlabs/ui";
 import type { DashboardHeroAction } from "./dashboardHero.types";
 
 const ROW_CLASS =
-  "group flex w-full items-center gap-3 rounded-xl border border-border/50 bg-ink-200/80 p-3.5 text-left backdrop-blur-sm transition-colors hover:border-primary-300/40 hover:bg-ink-200";
+  "tapiz-glass group flex w-full items-center gap-3 rounded-xl p-3.5 text-left transition-colors hover:bg-ink-200";
 
 function ActionContent({ action }: { action: DashboardHeroAction }) {
   return (

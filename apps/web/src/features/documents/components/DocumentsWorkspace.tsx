@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 import { DocumentBrowser } from "./DocumentBrowser";
 import { DocumentEditor } from "./DocumentEditor";
@@ -94,12 +93,6 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
     <div className="documents-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg">
       {!wm.selectedId ? (
         <div className="documents-browser-pane relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
-          {/* Thematic edge graphic, token-colored and pointer-transparent per the design guidelines. */}
-          <Icon.FileText
-            size={112}
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-7 -top-6 rotate-6 text-primary-300 opacity-[0.04]"
-          />
           <DocumentBrowser sections={wm.sections} wm={wm} isLoading={wm.isLoading} />
         </div>
       ) : null}

@@ -1,6 +1,6 @@
 export function AdminKpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
+    <div className="tapiz-card flex flex-col gap-1.5 p-5">
       <div className="flex items-center gap-2 mb-0.5">
         <span className="text-primary-300">{icon}</span>
         <div className="text-2xs font-semibold text-txt-3">{label}</div>

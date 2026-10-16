@@ -71,7 +71,7 @@ export function FormList({
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="tapiz-stagger grid grid-cols-1 gap-4 md:grid-cols-2">
             {visibleForms.map((form) => (
               <FormCard
                 key={form.id}

@@ -46,7 +46,7 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
 
   return (
     <>
-      <tr className="border-b border-border/60 last:border-b-0 hover:bg-ink-300/40 transition-colors">
+      <tr className="tapiz-table-row">
         <td className="font-semibold px-4 py-3 text-sm text-txt-1 whitespace-nowrap">
           <button
             type="button"
@@ -104,7 +104,7 @@ export default function FMDepartmentUsagePage() {
           <div className="overflow-x-auto">
             <table className="min-w-160 w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border/60 bg-ink-300">
+                <tr className="tapiz-table-head">
                   {[
                     t("departmentUsage.columns.name"),
                     t("departmentUsage.columns.activeStudents"),

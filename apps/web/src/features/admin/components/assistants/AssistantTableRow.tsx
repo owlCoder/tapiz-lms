@@ -67,7 +67,7 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
   );
   return (
     <>
-      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+      <tr className="hidden md:table-row tapiz-table-row">
         <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{a.firstName} {a.lastName}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{a.email}</td>
         <td className="px-4 py-3">{instInfo}</td>

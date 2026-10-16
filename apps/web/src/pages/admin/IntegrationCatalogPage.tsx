@@ -54,14 +54,12 @@ export default function IntegrationCatalogPage() {
     return (
       <Surface key={entry.provider} radius="xl" padding="md" className="group relative isolate h-full overflow-hidden border border-border/60 shadow-sm transition-shadow hover:shadow-md">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-primary-300">
-          <Icon className="absolute -right-8 -top-9 size-32 rotate-12 opacity-[0.055]" strokeWidth={0.8} />
-          <Icon className="absolute -bottom-9 left-[44%] size-20 -rotate-12 opacity-[0.03]" strokeWidth={0.8} />
           <span className="absolute -right-10 bottom-8 size-32 rounded-full bg-primary-300/5 blur-2xl" />
         </div>
 
         <div className="relative flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/10 text-primary-300">
+            <div className="tapiz-icon-tile flex size-10 shrink-0 items-center justify-center rounded-xl">
               <Icon size={19} />
             </div>
             <div className="min-w-0">

@@ -123,9 +123,9 @@ export default function Layout({
   };
 
   return (
-    <div className="min-h-screen bg-ink-100 flex flex-col">
+    <div className="tapiz-app-frame min-h-screen flex flex-col">
       {/* Mobile header */}
-      <header className="app-mobile-header sticky top-0 z-30 border-b border-border/60 bg-ink-100 animate-fade-in-down sm:hidden">
+      <header className="app-mobile-header tapiz-app-frame sticky top-0 z-30 animate-fade-in-down sm:hidden">
         <div className="mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <LogoSection />
@@ -181,10 +181,11 @@ export default function Layout({
           {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
         </Suspense>
 
-        {/* Main content */}
-        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
+        {/* Main content: a sheet over the frame, the same composition as the landing page. */}
+        <main ref={mainRef} className="tapiz-app-sheet my-3 mr-3 flex-1 min-w-0 overflow-y-auto">
           <div className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6`}>
-            {!isSettingsRoute && <PageSearchBar />}
+            {/* Settings has no search bar; keep the same top inset so its header does not touch the sheet edge. */}
+            {isSettingsRoute ? <div aria-hidden="true" className="h-6" /> : <PageSearchBar />}
             <div
               key={location.pathname}
               data-app-route-content="true"
@@ -197,8 +198,8 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 pb-32">
-        <div key={location.pathname} data-app-route-content="true" className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
+      <main className="tapiz-app-sheet sm:hidden mx-2 flex-1 pb-32">
+        <div key={location.pathname} data-app-route-content="true" className="px-3 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}
         </div>
       </main>

@@ -17,9 +17,9 @@ export function TranscriptSummaryHeader({ summary }: TranscriptSummaryHeaderProp
   ];
 
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm sm:p-6">
+    <section className="tapiz-card relative isolate overflow-hidden p-5 sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-primary-300">
-        <Table className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.05]" />
+        <Table className="absolute -right-10 -top-12 h-40 w-40 rotate-12 tapiz-glyph-soft" />
       </div>
       <div className="relative grid items-center gap-4 lg:grid-cols-[220px_repeat(3,minmax(0,1fr))]">
         <div className="flex items-center justify-center rounded-2xl border border-border/50 bg-ink-300/30 p-3 lg:justify-start">
@@ -32,7 +32,7 @@ export function TranscriptSummaryHeader({ summary }: TranscriptSummaryHeaderProp
         </div>
         {metrics.map((metric) => (
           <div key={metric.label} className="flex min-h-24 items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/9 text-primary-300">
+            <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
               {metric.icon}
             </span>
             <div>

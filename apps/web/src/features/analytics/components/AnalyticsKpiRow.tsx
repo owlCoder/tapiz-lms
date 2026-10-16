@@ -36,18 +36,16 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
       : stats.totalStudents);
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <div className="tapiz-stagger grid grid-cols-2 sm:grid-cols-4 gap-3">
       <KpiCard
         label={t("kpi.enrolledStudents")}
         value={enrolledValue}
         color="text-primary-300"
-        delay={0}
       />
       <KpiCard
         label={t("kpi.sessionCount")}
         value={stats.totalSessions}
         color="text-txt-1"
-        delay={80}
       />
       <KpiCard
         label={t("kpi.avgAttendance")}
@@ -61,14 +59,12 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
             ? "text-good"
             : "text-signal-400"
         }
-        delay={160}
       />
       <KpiCard
         label={t("kpi.inNorm", { threshold: absenceThreshold })}
         value={passing}
         sub={t("kpi.outOf", { count: stats.perStudent.length })}
         color={passing === stats.perStudent.length ? "text-good" : "text-warn"}
-        delay={240}
       />
     </div>
   );

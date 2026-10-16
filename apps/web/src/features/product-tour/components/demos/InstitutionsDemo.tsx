@@ -41,7 +41,7 @@ export function InstitutionsDemo() {
               key={faculty.id}
               className="flex flex-col gap-3 rounded-xl border border-border/55 bg-ink-200/80 p-4 sm:flex-row sm:items-center"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+              <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                 <University size={17} />
               </span>
 

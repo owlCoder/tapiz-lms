@@ -25,7 +25,7 @@ export default function MaterialsPage() {
 
   return (
       <PlanGate feature="materials" header={{ icon: <Icon.Layers size={20} />, title: t("materialsPage.title"), subtitle: t("materialsPage.subtitle") }}>
-      <div className="flex flex-col gap-6 px-2 py-6 w-full">
+      <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
         ) : (

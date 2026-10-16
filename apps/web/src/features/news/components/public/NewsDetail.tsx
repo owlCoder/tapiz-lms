@@ -14,7 +14,7 @@ export function NewsDetail({ post, typeLabel, formatPostDate }: NewsDetailProps)
         <span className={NEWS_TAG_CLASS}>{typeLabel}</span>
         <span className="text-xs text-txt-4">{formatPostDate(post.publishedAt ?? post.createdAt)}</span>
       </div>
-      <h2 className="mt-3 text-2xl font-display font-bold text-txt-1">{post.title}</h2>
+      <h2 className="font-editorial mt-3 text-2xl text-txt-1">{post.title}</h2>
       <p className="mt-2 text-sm text-txt-3">{post.summary}</p>
       <div
         className="news-markdown-preview mt-5"

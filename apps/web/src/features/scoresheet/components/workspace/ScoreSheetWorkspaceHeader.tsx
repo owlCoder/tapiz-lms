@@ -48,7 +48,7 @@ export function ScoreSheetWorkspaceHeader({
 
   return (
     <header className="scoresheet-workspace-header flex shrink-0 items-center gap-3 border-b border-border/55 bg-ink-100 px-3 text-txt-1">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+      <span className="tapiz-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
         <TableProperties size={16} />
       </span>
       <div className="min-w-0">

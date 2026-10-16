@@ -49,7 +49,7 @@ export function TableEmptyState({
   const isCompact = size === "compact";
   const padding = isCompact ? "py-8" : "py-14";
   const surfaceClass = surface
-    ? "rounded-2xl border border-border/60 bg-ink-200/80 shadow-sm"
+    ? "tapiz-card"
     : "";
 
   return (
@@ -67,7 +67,7 @@ export function TableEmptyState({
         className={
           isCompact
             ? "text-sm text-txt-2"
-            : "font-display text-base font-semibold text-txt-1"
+            : "font-editorial text-xl text-txt-1"
         }
       >
         {message}

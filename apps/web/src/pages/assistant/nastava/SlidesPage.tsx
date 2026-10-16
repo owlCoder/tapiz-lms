@@ -24,7 +24,7 @@ export default function SlidesPage() {
 
   return (
     <PlanGate feature="decks" header={{ icon: <Icon.Presentation size={19} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
-      <div className="slides-page flex h-full min-h-0 w-full flex-col gap-5 px-2 py-6">
+      <div className="slides-page flex h-full min-h-0 w-full flex-col gap-5">
         {isLoading ? (
           <PageLoadingState />
         ) : (

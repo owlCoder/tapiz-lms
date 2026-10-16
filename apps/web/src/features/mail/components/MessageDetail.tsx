@@ -72,7 +72,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 border-b border-border/50 pb-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-sm font-semibold text-primary-300">
+          <span className="tapiz-icon-tile flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-semibold">
             {senderInitial(message)}
           </span>
           <div className="min-w-0">
@@ -104,7 +104,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
         </div>
       </div>
 
-      <div className="min-h-64 rounded-2xl border border-border/50 bg-ink-200/70 p-4 shadow-sm sm:p-5">
+      <div className="tapiz-card min-h-64 p-4 sm:p-5">
         {isLoading ? (
           <PageLoadingState />
         ) : body?.html ? (

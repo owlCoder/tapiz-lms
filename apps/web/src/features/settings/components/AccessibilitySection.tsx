@@ -23,7 +23,7 @@ function PreferenceRow({
 }) {
   return (
     <div className="flex min-h-20 items-start gap-3 px-4 py-4 sm:items-center">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-lg">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export function AccessibilitySection() {
       >
         <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/42 shadow-sm">
           <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+            <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-lg">
               <Type size={17} />
             </span>
             <div className="min-w-0 flex-1">

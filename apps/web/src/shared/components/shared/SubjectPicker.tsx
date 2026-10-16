@@ -92,13 +92,9 @@ export function SubjectPicker({
   return (
     <div className={`w-full ${className}`.trim()}>
       <Surface padding="md" className="relative overflow-hidden">
-        <Grid
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rotate-12 text-primary-300 opacity-[0.055]"
-        />
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/16 bg-primary-300/8 text-primary-300">
+            <div className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
               <Grid size={16} />
             </div>
 
@@ -193,7 +189,7 @@ export function SubjectPicker({
 
                     <div className="shrink-0">
                       {active ? (
-                        <span className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300 bg-primary-300/8 text-primary-300">
+                        <span className="tapiz-icon-tile flex h-8 w-8 items-center justify-center rounded-md border-primary-300">
                           <Check size={14} />
                         </span>
                       ) : (

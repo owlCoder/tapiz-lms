@@ -13,6 +13,15 @@ import { readQRFrame } from "../../../utils/readQRFrame";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
+function parseScanPayload(raw: string) {
+  try {
+    const parsed = qrScanPayloadSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function ScanPage() {
   const { t } = useTranslation("misc");
   const { resolveApiError } = useApiError();
@@ -46,11 +55,15 @@ export default function ScanPage() {
       await video.play();
 
       const tick = async () => {
+        // The camera may have been stopped while a decode was in flight.
+        if (!streamRef.current) return;
         const result = await readQRFrame(video, canvasRef.current!);
-        if (result) {
+        // A QR that is not an attendance code (a poster, a link) keeps the camera scanning
+        // instead of ending the attempt with an error.
+        const data = result ? parseScanPayload(result) : null;
+        if (data) {
           stopCamera();
           try {
-            const data = qrScanPayloadSchema.parse(JSON.parse(result));
             const res = await attendanceService.scan(data.sessionId, data.token);
             setScanState("success");
             setMessage(res.data.message);
@@ -80,18 +93,18 @@ export default function ScanPage() {
           subtitle={t("scan.page.subtitle")}
         />
 
-        <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
+        <section className="tapiz-card relative isolate w-full overflow-hidden animate-scale-in [animation-delay:80ms]">
           <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.08]" />
-            <QrCode className="absolute -bottom-10 -left-10 h-40 w-40 -rotate-12 opacity-[0.07]" />
-            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 opacity-[0.04]" />
+            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 tapiz-glyph" />
+            <QrCode className="absolute -bottom-10 -left-10 h-40 w-40 -rotate-12 tapiz-glyph" />
+            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 tapiz-glyph-soft" />
           </div>
 
           {scanState === "idle" ? (
             <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
               <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
-                <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
+                <span className="tapiz-icon-tile mb-5 flex h-16 w-16 items-center justify-center rounded-2xl shadow-sm">
                   <Scan size={27} />
                 </span>
                 <p className="text-lg font-semibold text-txt-1">{t("scan.camera.inactive")}</p>
@@ -114,8 +127,8 @@ export default function ScanPage() {
                   { icon: <Smartphone size={17} />, label: t("scan.camera.steps.point") },
                   { icon: <Check size={17} />, label: t("scan.camera.steps.confirmation") },
                 ].map((step, index) => (
-                  <div key={index} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                  <div key={index} className="tapiz-card flex items-center gap-3 p-3.5">
+                    <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                       {step.icon}
                     </span>
                     <span className="text-sm font-semibold leading-snug text-txt-2">{step.label}</span>
@@ -174,7 +187,7 @@ export default function ScanPage() {
             </div>
 
             <div className="flex flex-col justify-center gap-3 rounded-2xl border border-border/50 bg-ink-300/32 p-4">
-              <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-xl border border-primary-300/18 bg-primary-300/9 text-primary-300">
+              <span className="tapiz-icon-tile mb-1 flex h-11 w-11 items-center justify-center rounded-xl">
                 <Scan size={19} />
               </span>
               <p className="mb-2 text-sm leading-relaxed text-txt-3">

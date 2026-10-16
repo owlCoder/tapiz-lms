@@ -19,7 +19,7 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
   return (
     <Surface radius="xl" padding="md" bordered>
       <div className="mb-3 flex items-center gap-2">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+        <span className="tapiz-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-primary-300/20">
           <BarChart size={14} />
         </span>
         <p className="text-xs-plus font-semibold text-txt-2">{title}</p>

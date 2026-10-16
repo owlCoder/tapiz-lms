@@ -113,7 +113,7 @@
     "appDescription": "The web application, sign-in, and essential teaching workflows.",
     "database": "Database",
     "databaseDescription": "Reading and storing LMS records, settings, and operational data.",
-    "fullStatusLink": "All Tapiz services status →",
+    "fullStatusLink": "All Tapiz services status",
     "sections": {
       "services": "Services",
       "componentsKicker": "Components",
@@ -125,7 +125,10 @@
     "maintenanceTitle": "Maintenance without surprises",
     "maintenanceDescription": "We announce planned work and larger changes in advance whenever practical. Urgent security work can be shorter and require a faster response.",
     "incidentsTitle": "Incidents and history",
-    "incidentsDescription": "Open the central status page for a fuller view of Tapiz products, past events, and notifications."
+    "incidentsDescription": "Open the central status page for a fuller view of Tapiz products, past events, and notifications.",
+    "affected": "Affected:",
+    "autoRefresh": "Refreshes automatically every minute",
+    "refresh": "Refresh"
   },
   "attendance": {
     "status": {

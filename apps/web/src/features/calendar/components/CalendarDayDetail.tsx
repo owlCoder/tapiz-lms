@@ -13,9 +13,9 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
   if (!selectedDate || sessions.length === 0) {
     return (
       <div className="relative isolate flex min-h-105 items-center justify-center overflow-hidden p-6 text-center">
-        <Calendar aria-hidden="true" className="absolute -bottom-12 -right-10 h-40 w-40 rotate-12 text-primary-300 opacity-[0.05]" />
+        <Calendar aria-hidden="true" className="absolute -bottom-12 -right-10 h-40 w-40 rotate-12 tapiz-glyph-soft" />
         <div className="relative z-10">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/18 bg-primary-300/9 text-primary-300 shadow-sm">
+          <div className="tapiz-icon-tile mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl shadow-sm">
             <Calendar size={26} />
           </div>
           <p className="text-base font-semibold text-txt-1">{t("shared.noDateSelected")}</p>

@@ -125,7 +125,7 @@ export default function OAuthAuthorizePage() {
             <div className="inline-flex items-center justify-center mb-4 text-txt-1">
               <EcosystemLogoMark variant="lms" size={48} tone="mono" />
             </div>
-            <h1 className="font-display text-2xl font-semibold text-txt-1">
+            <h1 className="font-editorial text-2xl text-txt-1">
               {t("oauth.title", { client: clientName })}
             </h1>
             <p className="text-sm text-txt-3 mt-2">{t("oauth.subtitle")}</p>

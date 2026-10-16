@@ -112,7 +112,7 @@ export default function AssistantDashboard() {
           <div className="flex flex-col gap-8">
             <section>
               <SectionHeader title={t("assistant.sections.kpi")} />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="tapiz-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <DashboardKpiCard
                   label={t("assistant.kpi.registeredStudents")}
                   value={String(totalStudents ?? DASH_PLACEHOLDER)}
@@ -200,14 +200,14 @@ export default function AssistantDashboard() {
                 <PlanStatusCard />
                 {(user?.departmentId || user?.chairId) && (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="relative isolate flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm">
+                    <div className="tapiz-card relative isolate flex flex-col overflow-hidden p-5">
                       {/* Mini decorative corner doodle - Android dashboard-card parity. */}
-                      <Layers size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
+                      <Layers size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 tapiz-glyph-soft" />
                       <span className="text-xs font-semibold text-txt-3">{t("assistant.institutionCard.departmentLabel")}</span>
                       <span className="mt-1 font-semibold text-txt-1 text-sm">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
                     </div>
-                    <div className="relative isolate flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm">
-                      <Users size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
+                    <div className="tapiz-card relative isolate flex flex-col overflow-hidden p-5">
+                      <Users size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 tapiz-glyph-soft" />
                       <span className="text-xs font-semibold text-txt-3">{t("assistant.institutionCard.chairLabel")}</span>
                       <span className="mt-1 font-semibold text-txt-1 text-sm">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>
                     </div>

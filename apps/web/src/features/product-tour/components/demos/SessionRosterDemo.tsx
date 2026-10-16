@@ -17,7 +17,7 @@ export function SessionRosterDemo() {
     <div className="flex flex-col gap-4">
       <Surface radius="lg" padding="md" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <span className="tapiz-icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
             <Users size={18} />
           </span>
           <div>

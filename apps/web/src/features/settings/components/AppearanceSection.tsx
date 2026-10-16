@@ -18,7 +18,7 @@ function ControlRow({
 }) {
   return (
     <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-lg">
         {icon}
       </span>
       <div className="min-w-0 flex-1">

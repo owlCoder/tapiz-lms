@@ -1,8 +1,8 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, History, ChevronLeft, ChevronRight } from "@tapizlabs/ui";
-import { adminInputClass, InfoBanner } from "../../../features/admin";
+import { Button, History, ChevronLeft, ChevronRight, Input } from "@tapizlabs/ui";
+import { InfoBanner } from "../../../features/admin";
 import { useStorageAudit, StorageAuditTable } from "../../../features/storage-admin";
 
 export default function AdminStorageAuditPage() {
@@ -16,8 +16,6 @@ export default function AdminStorageAuditPage() {
     actor: actor || undefined,
     action: action || undefined,
   });
-
-  const inputClass = `${adminInputClass} h-8 w-40 py-0 text-xs`;
 
   const applyFilter = (setter: (v: string) => void) => (value: string) => {
     setter(value);
@@ -33,10 +31,10 @@ export default function AdminStorageAuditPage() {
         aside={<InfoBanner text={t("audit.retentionNote")} />}
       />
 
-      <div className="flex items-center gap-3 flex-wrap">
-        <input className={inputClass} placeholder={t("audit.filter.scopePlaceholder")} value={scope} onChange={(e) => applyFilter(setScope)(e.target.value)} />
-        <input className={inputClass} placeholder={t("audit.filter.actorPlaceholder")} value={actor} onChange={(e) => applyFilter(setActor)(e.target.value)} />
-        <input className={inputClass} placeholder={t("audit.filter.actionPlaceholder")} value={action} onChange={(e) => applyFilter(setAction)(e.target.value)} />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Input aria-label={t("audit.filter.scopePlaceholder")} placeholder={t("audit.filter.scopePlaceholder")} value={scope} onChange={(e) => applyFilter(setScope)(e.target.value)} />
+        <Input aria-label={t("audit.filter.actorPlaceholder")} placeholder={t("audit.filter.actorPlaceholder")} value={actor} onChange={(e) => applyFilter(setActor)(e.target.value)} />
+        <Input aria-label={t("audit.filter.actionPlaceholder")} placeholder={t("audit.filter.actionPlaceholder")} value={action} onChange={(e) => applyFilter(setAction)(e.target.value)} />
       </div>
 
       <StorageAuditTable entries={entries} isLoading={isLoading} />

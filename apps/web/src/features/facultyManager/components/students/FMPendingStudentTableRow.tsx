@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { UserCheck, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
@@ -11,7 +12,7 @@ interface Props {
   deleting?: boolean;
 }
 
-export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, deleting }: Props) {
+export const FMPendingStudentTableRow = memo(function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, deleting }: Props) {
   const { t } = useTranslation("admin");
   const smerLabel = s.smer
     ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}`
@@ -43,7 +44,7 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
   return (
     <>
       {/* Desktop row */}
-      <tr className="hidden md:table-row border-t border-border/60 transition-colors hover:bg-ink-300/50">
+      <tr className="hidden md:table-row tapiz-table-row">
         <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{s.firstName} {s.lastName}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{smerLabel}</td>
@@ -70,5 +71,4 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
       </tr>
     </>
   );
-}
-
+});

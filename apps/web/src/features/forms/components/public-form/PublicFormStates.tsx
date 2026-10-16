@@ -44,7 +44,7 @@ export function PublicFormUnavailable({ title, message, variant = "error", openA
               <div className="mt-4 grid gap-3">
                 {FORM_STEP_ICONS.map((StepIcon, index) => (
                   <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                    <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                       <StepIcon size={15} />
                     </span>
                     <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>

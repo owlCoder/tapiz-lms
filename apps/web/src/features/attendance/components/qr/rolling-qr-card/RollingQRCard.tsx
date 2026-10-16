@@ -206,8 +206,8 @@ export const RollingQRCard = memo(function RollingQRCard({
   // -----------------------------------------------------------------------------
   return (
     <article className="group relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200/72 shadow-[0_18px_48px_rgba(0,0,0,0.08)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/24">
-      <QrCode aria-hidden="true" className="pointer-events-none absolute -right-8 -top-9 size-36 rotate-12 text-primary-300 opacity-[0.045]" />
-      <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-10 size-28 -rotate-12 text-primary-300 opacity-[0.03]" />
+      <QrCode aria-hidden="true" className="pointer-events-none absolute -right-8 -top-9 size-36 rotate-12 tapiz-glyph-soft" />
+      <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-10 size-28 -rotate-12 tapiz-glyph-soft" />
 
       <div className="relative grid min-h-96 grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(19rem,0.75fr)]">
         <QRImagePanel qrDataUrl={current.qrDataUrl} rotating={rotating} wrapperRef={wrapperRef} />

@@ -147,7 +147,7 @@ export default function FMAssistantsPage() {
           <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border/60 bg-ink-300">
+                <tr className="tapiz-table-head">
                   {[t("fm.assistants.columns.name"), t("fm.assistants.columns.email"), t("fm.assistants.columns.status"), t("fm.assistants.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold">{h}</th>
                   ))}

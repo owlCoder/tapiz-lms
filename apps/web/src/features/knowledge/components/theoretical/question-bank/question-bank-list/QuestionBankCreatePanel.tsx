@@ -17,8 +17,8 @@ export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCre
   return (
     <div className="rounded-lg flex h-full flex-col gap-4 border border-border bg-ink-200 p-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-300/8 ring-1 ring-inset ring-primary-300/15">
-          <Icon.Book size={16} className="text-primary-300" />
+        <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-primary-300/15">
+          <Icon.Book size={16} className="" />
         </div>
         <div>
           <p className="text-sm font-semibold text-txt-1">{t("banks.formTitle")}</p>

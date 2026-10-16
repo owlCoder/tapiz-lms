@@ -26,7 +26,7 @@ export default function FMAuditPage() {
           subtitle={t("subtitleFaculty", { count: data?.total ?? "-" })}
         />
 
-        <div className="flex items-center gap-3">
+        <div className="sm:max-w-xs">
           <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} scope="faculty" />
         </div>
 

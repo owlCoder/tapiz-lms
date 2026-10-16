@@ -44,7 +44,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
   return (
     <>
       <div className="mb-6">
-        <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">{t("login.welcomeBack", "Welcome back")}</h1>
+        <h1 className="font-editorial text-3xl text-txt-1">{t("login.welcomeBack", "Welcome back")}</h1>
         <p className="text-txt-3 mt-1.5 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 

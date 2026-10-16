@@ -36,7 +36,7 @@ export default function OfflinePage() {
         <div className="w-16 h-16 rounded-2xl flex items-center justify-center border border-border bg-ink-200/70 backdrop-blur-sm">
           <WifiOff size={30} className="text-txt-2" aria-hidden="true" />
         </div>
-        <h1 className="text-2xl font-bold text-txt-1 leading-tight font-display">{t("offline.title")}</h1>
+        <h1 className="font-editorial text-2xl text-txt-1 leading-tight">{t("offline.title")}</h1>
         <p className="text-txt-2 text-sm leading-relaxed">{t("offline.description")}</p>
       </div>
 

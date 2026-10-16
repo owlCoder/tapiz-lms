@@ -116,7 +116,6 @@ export default function StudentsPage() {
             />
 
             <Surface padding="md" className="relative flex flex-col gap-4 overflow-hidden">
-              <Users aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
               <div className="relative flex flex-wrap items-center justify-between gap-3">
                 <StudentsPageTabs tab={tab} activeCount={total} pendingCount={pendingRows.length} onChange={setTab} />
                 <Button

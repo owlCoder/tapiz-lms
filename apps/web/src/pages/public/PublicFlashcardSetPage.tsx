@@ -35,7 +35,7 @@ export default function PublicFlashcardSetPage() {
                 <div className="mt-4 grid gap-3">
                   {PUBLIC_STEP_ICONS.map((StepIcon, index) => (
                     <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                         <StepIcon size={15} />
                       </span>
                       <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>
@@ -70,7 +70,7 @@ export default function PublicFlashcardSetPage() {
                 <div className="mt-4 grid gap-3">
                   {PUBLIC_STEP_ICONS.map((StepIcon, index) => (
                     <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
                         <StepIcon size={15} />
                       </span>
                       <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>
@@ -83,7 +83,7 @@ export default function PublicFlashcardSetPage() {
         )}
 
         {set && studying && (
-          <div className="rounded-2xl border border-border/60 bg-ink-200/80 p-6 shadow-sm">
+          <div className="tapiz-card p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-txt-1">{set.name}</h2>

@@ -75,7 +75,7 @@ export function LicenseKeyPanel() {
         <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
           <div className="relative overflow-hidden rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
             {/* Mini decorative doodle bleeding off the bottom-right corner - low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
-            <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 text-primary-300 opacity-10" />
+            <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 tapiz-glyph-soft" />
             <div className="relative">
               <div className=" text-2xs font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
               <div className="font-display text-xl font-semibold text-txt-1">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
@@ -104,9 +104,7 @@ export function LicenseKeyPanel() {
               copyLabel={tc("common.copy")}
               copiedLabel={tc("common.copied")}
             />
-          ) : (
-            <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3" />
-          )}
+          ) : null}
 
           {activationId ? (
             <SecretRow
@@ -125,9 +123,7 @@ export function LicenseKeyPanel() {
                 </div>
               )}
             />
-          ) : (
-            <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3" />
-          )}
+          ) : null}
 
           <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3 space-y-2">
             <div className=" text-2xs font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>

@@ -201,7 +201,7 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
         <>
           <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-8 place-items-center rounded-lg bg-primary-300/10 text-primary-300"><Icon.Grid size={15} /></span>
+              <span className="tapiz-icon-tile grid size-8 place-items-center rounded-lg"><Icon.Grid size={15} /></span>
               <div>
                 <p className="text-sm font-semibold text-txt-1">{t("picker.catalogTitle")}</p>
                 <p className="text-xs text-txt-4">{t("picker.catalogSubtitle")}</p>
@@ -234,7 +234,6 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                       : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
                   }`}
                 >
-                  <TypeIcon aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-3 h-16 w-16 rotate-12 text-primary-300 opacity-[0.06]" />
                   <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-primary-300/15 text-primary-300" : "bg-ink-300/60 text-txt-3"}`}>
                     <TypeIcon size={16} />
                   </span>
@@ -274,7 +273,6 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                       : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
                   }`}
                 >
-                  <TypeIcon aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-3 h-16 w-16 rotate-12 text-primary-300 opacity-[0.06]" />
                   <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-primary-300/15 text-primary-300" : "bg-ink-300/60 text-txt-3"}`}>
                     <TypeIcon size={16} />
                   </span>

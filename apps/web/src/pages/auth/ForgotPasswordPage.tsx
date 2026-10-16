@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
               <div className="auth-badge is-good mx-auto mb-4">
                 <CheckCircle size={28} />
               </div>
-              <h2 className="font-display text-xl font-bold text-txt-1">{t("forgotPassword.success.title")}</h2>
+              <h2 className="font-editorial text-xl text-txt-1">{t("forgotPassword.success.title")}</h2>
               <p className="text-txt-3 text-sm mt-2 max-w-xs mx-auto">
                 {t("forgotPassword.success.message", { email: getValues("email") })}
               </p>
@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
                 >
                   <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
-                <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">
+                <h1 className="font-editorial text-3xl text-txt-1">
                   {t("forgotPassword.headline")}
                 </h1>
                 <p className="text-txt-3 mt-1.5 text-sm">

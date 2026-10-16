@@ -22,7 +22,7 @@ export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {
   const navigate = useNavigate();
 
   return (
-    <div className="group overflow-hidden rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md">
+    <div className="tapiz-card tapiz-card-interactive group overflow-hidden">
       <div className="flex items-center gap-2 p-2 sm:gap-3 sm:p-3">
         <button
           type="button"
@@ -30,7 +30,7 @@ export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {
           className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-ink-300/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/50"
           onClick={onToggleOpen}
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             <CheckSquare size={17} />
           </span>
 

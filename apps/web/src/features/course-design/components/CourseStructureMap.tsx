@@ -87,7 +87,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
         </Surface>
         <div className="mt-5 border-t border-border/60 pt-5">
           <div className="mb-3 flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300"><Link2 size={16} /></span>
+            <span className="tapiz-icon-tile flex size-9 shrink-0 items-center justify-center rounded-lg"><Link2 size={16} /></span>
             <div><h3 className="text-sm font-semibold text-txt-1">{t("map.connectionsTitle")}</h3><p className="mt-0.5 text-xs leading-relaxed text-txt-4">{t("map.connectionsDescription")}</p></div>
           </div>
           {prerequisites.length === 0 ? <div className="rounded-xl border border-dashed border-border bg-ink-200/35 px-4 py-3 text-sm text-txt-3">{t("map.noConnections")}</div> : <div className="grid min-w-0 gap-3 md:grid-cols-2">{prerequisites.map((edge) => {
@@ -104,7 +104,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
 function NodeCard({ node, onClick }: { node: CourseDesignNode; onClick: () => void }) {
   const { t } = useTranslation("courseDesign");
   const Icon = node.kind === "material" ? FileText : node.kind === "quiz" ? CheckSquare : node.kind === "activity" ? Activity : Book;
-  return <button type="button" title={node.title} onClick={onClick} className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-border/60 bg-ink-100 p-3 text-left transition hover:-translate-y-0.5 hover:border-primary-300/40 hover:shadow-sm"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300"><Icon size={15} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-txt-1">{node.title}</span><span className="mt-0.5 block text-xs text-txt-4">{t(`kinds.${node.kind}`)} · {t("map.minutes", { value: node.plannedEstimatedMinutes })}</span></span>{node.changed && <span className="size-2 rounded-full bg-warning" title={t("status.changed")} />}</button>;
+  return <button type="button" title={node.title} onClick={onClick} className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-border/60 bg-ink-100 p-3 text-left transition hover:-translate-y-0.5 hover:border-primary-300/40 hover:shadow-sm"><span className="tapiz-icon-tile flex size-9 shrink-0 items-center justify-center rounded-lg"><Icon size={15} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-txt-1">{node.title}</span><span className="mt-0.5 block text-xs text-txt-4">{t(`kinds.${node.kind}`)} · {t("map.minutes", { value: node.plannedEstimatedMinutes })}</span></span>{node.changed && <span className="size-2 rounded-full bg-warning" title={t("status.changed")} />}</button>;
 }
 
 function MapEmpty() {

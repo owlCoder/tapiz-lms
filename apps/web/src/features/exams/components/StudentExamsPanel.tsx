@@ -114,9 +114,9 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
         const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
 
         return (
-          <article id={term.id === initialTermId ? `notification-exam-${term.id}` : undefined} key={term.id} className={`rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md ${term.id === initialTermId ? "ring-2 ring-primary-300/50" : ""}`}>
+          <article id={term.id === initialTermId ? `notification-exam-${term.id}` : undefined} key={term.id} className={`tapiz-card tapiz-card-interactive p-4 transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5${term.id === initialTermId ? "ring-2 ring-primary-300/50" : ""}`}>
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+              <div className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                 <Icon.Calendar size={17} />
               </div>
               <div className="min-w-0 flex-1">

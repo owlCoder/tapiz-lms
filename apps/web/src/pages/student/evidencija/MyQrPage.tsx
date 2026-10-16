@@ -54,12 +54,12 @@ export default function MyQrPage() {
           <InfoBanner text={t("myQr.page.info")} />
         </div>
 
-        <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
+        <section className="tapiz-card relative isolate w-full overflow-hidden animate-scale-in [animation-delay:80ms]">
           <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.08]" />
-            <QrCode className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 opacity-[0.07]" />
-            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 opacity-[0.04]" />
+            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 tapiz-glyph" />
+            <QrCode className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 tapiz-glyph" />
+            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 tapiz-glyph-soft" />
           </div>
 
           <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
@@ -78,8 +78,8 @@ export default function MyQrPage() {
             </div>
 
             <div className="flex flex-col justify-center gap-3 border-t border-border/50 bg-ink-300/35 p-5 sm:p-6 lg:border-l lg:border-t-0">
-              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+              <div className="tapiz-card flex items-center gap-3 p-3.5">
+                <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                   <User size={17} />
                 </span>
                 <span className="text-sm font-semibold text-txt-2">
@@ -87,8 +87,8 @@ export default function MyQrPage() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+              <div className="tapiz-card flex items-center gap-3 p-3.5">
+                <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                   <RefreshCw size={17} className={secondsLeft === 0 ? "animate-spin" : undefined} />
                 </span>
                 <span aria-live="polite" className="text-sm font-semibold text-txt-2">
@@ -98,8 +98,8 @@ export default function MyQrPage() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+              <div className="tapiz-card flex items-center gap-3 p-3.5">
+                <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                   <Check size={17} />
                 </span>
                 <span className="text-sm font-semibold leading-snug text-txt-2">{t("myQr.page.hint")}</span>

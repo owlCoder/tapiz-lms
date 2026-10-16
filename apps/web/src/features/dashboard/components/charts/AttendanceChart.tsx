@@ -63,16 +63,16 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
           <div className="flex gap-1 flex-wrap">
             <button
               onClick={() => setSelectedType("all")}
-              className={`rounded-md px-2.5 py-1 text-2xs font-semibold border transition-colors ${selectedType === "all"
-                ? "border-transparent bg-(--tapiz-accent) text-(--tapiz-accent-contrast)"
+              className={`rounded-lg px-2.5 py-1 text-2xs font-semibold border transition-colors duration-200 ease-editorial ${selectedType === "all"
+                ? "border-transparent bg-(--tapiz-icon-tile-bg) text-(--tapiz-icon-tile-fg)"
                 : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
             >{t("attendanceChart.allTypes")}</button>
             {availableTypes.map((t) => (
               <button
                 key={t}
                 onClick={() => setSelectedType(t)}
-                className={`rounded-md px-2.5 py-1 text-2xs font-semibold border transition-colors ${selectedType === t
-                  ? "border-transparent bg-(--tapiz-accent) text-(--tapiz-accent-contrast)"
+                className={`rounded-lg px-2.5 py-1 text-2xs font-semibold border transition-colors duration-200 ease-editorial ${selectedType === t
+                  ? "border-transparent bg-(--tapiz-icon-tile-bg) text-(--tapiz-icon-tile-fg)"
                   : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
               >{t}</button>
             ))}

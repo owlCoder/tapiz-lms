@@ -130,9 +130,9 @@ export default function SessionComparisonPage() {
         {initialLoading ? <PageLoadingState /> : (
           <>
         <Surface padding="lg" className="relative overflow-hidden">
-          <Compare aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 h-40 w-40 rotate-12 text-primary-300 opacity-[0.05]" />
+          <Compare aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 h-40 w-40 rotate-12 tapiz-glyph-soft" />
           <div className="relative mb-6 flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+            <div className="tapiz-icon-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
               <Compare size={19} />
             </div>
             <div>
@@ -153,7 +153,7 @@ export default function SessionComparisonPage() {
             />
 
             <div className="flex justify-center sm:items-end sm:pb-1.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+              <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                 <Compare size={13} />
               </div>
             </div>
@@ -199,10 +199,10 @@ export default function SessionComparisonPage() {
         {bothSelected && !isLoading && matrix && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <KpiCard label={t("session.comparisonPage.kpiBoth")}    value={counts["both"]}    color="text-good" delay={0}   />
-              <KpiCard label={t("session.comparisonPage.kpiOnlyA")}   value={counts["only-a"]}  color="text-primary-300" delay={60}  />
-              <KpiCard label={t("session.comparisonPage.kpiOnlyB")}   value={counts["only-b"]}  color="text-signal-400"   delay={120} />
-              <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-warn"     delay={180} />
+              <KpiCard label={t("session.comparisonPage.kpiBoth")}    value={counts["both"]}    color="text-good"   />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyA")}   value={counts["only-a"]}  color="text-primary-300"  />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyB")}   value={counts["only-b"]}  color="text-signal-400" />
+              <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-warn" />
             </div>
 
             <Surface padding="md">

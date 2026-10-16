@@ -79,7 +79,7 @@ export function PlanStatusCard() {
               clipped to the pane, behind the content (Android dashboard-card parity). */}
           <CreditCard
             size={96}
-            className="pointer-events-none absolute -bottom-4 -right-4 -z-10 -rotate-12 text-primary-300/10"
+            className="pointer-events-none absolute -bottom-4 -right-4 -z-10 -rotate-12 tapiz-glyph-soft"
           />
           <div>
             <div className="text-2xs font-semibold text-txt-4 mb-1">{t("plan.planLabel")}</div>

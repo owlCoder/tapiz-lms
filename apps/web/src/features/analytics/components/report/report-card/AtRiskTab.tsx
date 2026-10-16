@@ -35,7 +35,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
       <div className="overflow-hidden rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border bg-ink-100">
+            <tr className="tapiz-table-head">
               <th className="px-4 py-2.5 text-left text-xs font-semibold text-txt-3">
                 {t("reportCard.colStudent")}
               </th>

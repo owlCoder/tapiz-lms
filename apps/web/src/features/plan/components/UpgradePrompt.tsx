@@ -70,7 +70,7 @@ export function UpgradePrompt({ feature }: { feature: FeatureKey }) {
 
   return (
     <>
-      <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+      <section className="tapiz-card relative isolate w-full overflow-hidden">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-10 -left-8 -z-10 -rotate-10 text-primary-300 opacity-6"
@@ -85,7 +85,7 @@ export function UpgradePrompt({ feature }: { feature: FeatureKey }) {
               <span aria-hidden="true" className="h-px w-4 bg-current" />
               {t("plan.upgradePrompt.eyebrow")}
             </p>
-            <h2 className="mt-3 max-w-xl text-balance font-display text-2xl font-semibold tracking-tight text-txt-1 sm:text-3xl">
+            <h2 className="font-editorial mt-3 max-w-xl text-balance text-2xl text-txt-1 sm:text-3xl">
               {title}
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-6 text-txt-2">

@@ -481,7 +481,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
             <ChevronLeft size={17} />
           </button>
           <span
-            className="tapiz-doc-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300"
+            className="tapiz-icon-tile tapiz-doc-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
             title={t("help.appName")}
           >
             <DocsLogoMark size={16} />

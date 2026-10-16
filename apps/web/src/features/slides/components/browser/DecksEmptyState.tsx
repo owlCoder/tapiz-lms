@@ -67,7 +67,7 @@ export function DecksEmptyState({ templates, importing, onCreate, onImport }: Pr
         <div className="grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_0.95fr] lg:p-9">
           <div className="text-left">
             <div className="mb-5 flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-txt-1">
+              <span className="tapiz-icon-tile grid size-12 place-items-center rounded-2xl">
                 <DecksLogoMark size={28} />
               </span>
               <div>
@@ -78,7 +78,7 @@ export function DecksEmptyState({ templates, importing, onCreate, onImport }: Pr
               </div>
             </div>
 
-            <h2 className="max-w-xl font-display text-3xl font-bold tracking-tight text-txt-1">
+            <h2 className="font-editorial max-w-xl text-3xl text-txt-1">
               {t("workspace.startTitle")}
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-txt-3">

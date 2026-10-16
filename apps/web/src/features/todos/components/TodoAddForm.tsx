@@ -22,7 +22,7 @@ export function TodoAddForm({ onCreate }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-ink-200/80 p-3 shadow-sm sm:flex-row">
+    <div className="tapiz-card flex flex-col gap-2 p-3 sm:flex-row">
       <Input
         type="text"
         value={value}

@@ -233,7 +233,7 @@ export default function StudentDashboard() {
                 className="flex w-full items-center justify-between gap-4 border-t border-border bg-ink-300/35 px-4 py-3 text-left transition-colors hover:bg-ink-300/70"
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-300/20 bg-primary-300/10 text-primary-300">
+                  <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
                     <UserPlus size={16} />
                   </span>
                   <span className="min-w-0">

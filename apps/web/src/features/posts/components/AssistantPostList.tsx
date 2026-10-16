@@ -20,7 +20,7 @@ export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }:
   const manager = useAssistantPostListManager({ subjectId, createOpen, onCreateOpenChange });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="tapiz-stagger flex flex-col gap-4">
       <PostsHeader
         total={manager.total}
       />

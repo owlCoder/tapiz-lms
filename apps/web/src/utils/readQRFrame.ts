@@ -1,25 +1,70 @@
 // Decodes a QR code from the current video frame, preferring the native
-// BarcodeDetector API with a jsQR fallback for browsers without it.
+// BarcodeDetector API with a jsQR fallback for browsers without it (iOS Safari).
+//
+// Callers drive this from a requestAnimationFrame loop, so it throttles itself per video:
+// decoding every frame at full camera resolution overheats low-end phones and slows the
+// lecture-hall scan rather than speeding it up. The jsQR path also decodes a downscaled frame;
+// an attendance QR fills a large part of the image, so 640px is plenty to read it.
+
+type NativeDetector = { detect(src: CanvasImageSource): Promise<{ rawValue: string }[]> };
+type BarcodeDetectorCtor = { new (opts: { formats: string[] }): NativeDetector };
+
+const NATIVE_INTERVAL_MS = 100;
+const FALLBACK_INTERVAL_MS = 180;
+const FALLBACK_MAX_SIDE = 640;
+
+const lastReadAt = new WeakMap<HTMLVideoElement, number>();
+let detector: NativeDetector | null | undefined;
+let jsQRLoader: Promise<typeof import("jsqr").default> | null = null;
+
+function nativeDetector(): NativeDetector | null {
+  if (detector !== undefined) return detector;
+  const Ctor = (window as Window & { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
+  try {
+    detector = Ctor ? new Ctor({ formats: ["qr_code"] }) : null;
+  } catch {
+    detector = null;
+  }
+  return detector;
+}
+
+function loadJsQR() {
+  jsQRLoader ??= import("jsqr").then((m) => m.default);
+  return jsQRLoader;
+}
+
 export async function readQRFrame(
   video: HTMLVideoElement,
   canvas: HTMLCanvasElement,
 ): Promise<string | null> {
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx || video.readyState < 2) return null;
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-  ctx.drawImage(video, 0, 0);
+  if (video.readyState < 2 || !video.videoWidth) return null;
 
-  if ("BarcodeDetector" in window) {
+  const native = nativeDetector();
+  const now = performance.now();
+  if (now - (lastReadAt.get(video) ?? 0) < (native ? NATIVE_INTERVAL_MS : FALLBACK_INTERVAL_MS)) return null;
+  lastReadAt.set(video, now);
+
+  if (native) {
     try {
-      const detector = new (window as Window & { BarcodeDetector: { new(opts: object): { detect(src: HTMLCanvasElement): Promise<{ rawValue: string }[]> } } }).BarcodeDetector({ formats: ["qr_code"] });
-      const codes = await detector.detect(canvas);
+      const codes = await native.detect(video);
       return codes[0]?.rawValue ?? null;
-    } catch { void 0; }
+    } catch {
+      // Some implementations reject video sources or unsupported formats; use jsQR from now on.
+      detector = null;
+    }
   }
 
-  const { default: jsQR } = await import("jsqr");
-  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const code = jsQR(imageData.data, imageData.width, imageData.height);
-  return code?.data ?? null;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  const scale = Math.min(1, FALLBACK_MAX_SIDE / Math.max(video.videoWidth, video.videoHeight));
+  const width = Math.round(video.videoWidth * scale);
+  const height = Math.round(video.videoHeight * scale);
+  // Assigning canvas size reallocates the backing store, so only do it when it changes.
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  ctx.drawImage(video, 0, 0, width, height);
+
+  const jsQR = await loadJsQR();
+  const imageData = ctx.getImageData(0, 0, width, height);
+  return jsQR(imageData.data, width, height)?.data ?? null;
 }

@@ -115,7 +115,6 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
         <div className="space-y-3 lg:sticky lg:top-6">
           {selected ? (
             <Surface variant="muted" padding="sm" className="relative overflow-hidden">
-              <Icon.CheckCircle aria-hidden="true" className="pointer-events-none absolute -bottom-5 -right-3 size-20 text-primary-300 opacity-[0.06]" />
               <div className="relative flex items-center gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-good/10 text-good"><Icon.Check size={17} /></span>
                 <div className="min-w-0">

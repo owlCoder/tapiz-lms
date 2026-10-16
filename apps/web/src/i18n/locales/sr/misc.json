@@ -113,7 +113,7 @@
     "appDescription": "Web aplikacija, prijava i osnovni nastavni tokovi.",
     "database": "Baza podataka",
     "databaseDescription": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.",
-    "fullStatusLink": "Status svih Tapiz servisa →",
+    "fullStatusLink": "Status svih Tapiz servisa",
     "sections": {
       "services": "Servisi",
       "componentsKicker": "Komponente",
@@ -125,7 +125,10 @@
     "maintenanceTitle": "Održavanje bez iznenađenja",
     "maintenanceDescription": "Planirani radovi i veće promene objavljuju se unapred kada je to moguće. Hitne bezbednosne intervencije mogu biti kraće i zahtevati brzu reakciju.",
     "incidentsTitle": "Incidenti i istorija",
-    "incidentsDescription": "Za detaljniji pregled svih Tapiz proizvoda, prethodnih događaja i obaveštenja otvorite centralnu status stranicu."
+    "incidentsDescription": "Za detaljniji pregled svih Tapiz proizvoda, prethodnih događaja i obaveštenja otvorite centralnu status stranicu.",
+    "affected": "Pogođeno:",
+    "autoRefresh": "Osvežava se automatski svakog minuta",
+    "refresh": "Osveži"
   },
   "attendance": {
     "status": {

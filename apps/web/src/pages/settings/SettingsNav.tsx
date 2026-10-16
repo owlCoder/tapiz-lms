@@ -40,7 +40,7 @@ export function SettingsNav({ groups, activeId, onSelect, variant, emptyLabel }:
                       onClick={() => onSelect(section.id)}
                       className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors active:bg-ink-300"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300">
+                      <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
                         {section.icon}
                       </span>
                       <span className="min-w-0 flex-1">

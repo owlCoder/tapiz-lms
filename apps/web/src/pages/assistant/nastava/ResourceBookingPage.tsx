@@ -16,7 +16,7 @@ export default function ResourceBookingPage() {
   const mode = user?.role === "faculty_manager" ? "fm" : "assistant";
 
   return (
-    <div className="flex w-full flex-col gap-6 px-2 py-6">
+    <div className="w-full space-y-5">
       <PageHeader
         title={t("page.title")}
         subtitle={t("page.subtitle")}

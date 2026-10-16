@@ -25,7 +25,7 @@ export default function PostsPage() {
 
   return (
       <PlanGate feature="posts" header={{ icon: <Icon.Clipboard size={20} />, title: t("postsPage.title"), subtitle: t("postsPage.subtitle") }}>
-      <div className="flex flex-col gap-6 px-2 py-6 w-full">
+      <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
         ) : (

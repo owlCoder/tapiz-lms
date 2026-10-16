@@ -41,7 +41,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         {statCards.map((k, i) => (
           <div
             key={k.label}
-            className="rounded-2xl border border-border/60 bg-ink-200/90 py-5 text-center shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-primary-300/20 hover:shadow-md animate-count-up"
+            className="tapiz-card tapiz-card-interactive py-5 text-center animate-count-up"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
@@ -52,7 +52,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm animate-fade-in-up [animation-delay:60ms]">
+        <div className="tapiz-card animate-fade-in-up [animation-delay:60ms]">
           <div className="border-b border-border/50 px-4 py-3 flex items-center justify-between">
             <span className="text-xs font-semibold text-txt-3">{t("student.attendance.attendanceCard")}</span>
             <div className="flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
           </div>
         </div>
 
-        <div className="flex flex-col rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm animate-fade-in-up animate-delay-100">
+        <div className="tapiz-card flex flex-col animate-fade-in-up animate-delay-100">
           <div className="border-b border-border/50 px-4 py-3">
             <span className="text-xs font-semibold text-txt-3">{t("student.attendance.presentAbsent")}</span>
           </div>
@@ -115,7 +115,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm animate-fade-in-up [animation-delay:140ms]">
+      <div className="tapiz-card animate-fade-in-up [animation-delay:140ms]">
         <div className="border-b border-border/50 px-4 py-3 flex items-center justify-between">
           <span className="text-xs font-semibold text-txt-3">{t("student.attendance.recordedSessions")}</span>
           {attended > 0 && (

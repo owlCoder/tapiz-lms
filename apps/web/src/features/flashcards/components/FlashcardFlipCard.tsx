@@ -32,7 +32,7 @@ export function FlashcardFlipCard({ card, flipped, onFlip, onPrevious, onNext }:
           }}
         >
           <div
-            className="absolute inset-0 flex items-center justify-center rounded-2xl border border-border/60 bg-ink-200 p-6 transition-colors hover:border-primary-300/30"
+            className="tapiz-card tapiz-card-interactive absolute inset-0 flex items-center justify-center p-6"
             style={{ backfaceVisibility: "hidden" }}
           >
             <div className="space-y-2">

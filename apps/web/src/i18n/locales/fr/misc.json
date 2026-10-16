@@ -110,7 +110,7 @@
     "operational": "Opérationnel",
     "app": "Application",
     "database": "Base de données",
-    "fullStatusLink": "Statut de tous les services Tapiz →",
+    "fullStatusLink": "Statut de tous les services Tapiz",
     "sections": {
       "services": "Services",
       "componentsKicker": "Composants",
@@ -122,7 +122,10 @@
     "maintenanceTitle": "Une maintenance sans surprise",
     "maintenanceDescription": "Nous annonçons les interventions planifiées et les changements importants à l'avance lorsque cela est possible. Les interventions de sécurité urgentes peuvent être plus brèves.",
     "incidentsTitle": "Incidents et historique",
-    "incidentsDescription": "Consultez la page de statut centrale pour voir les produits Tapiz, les événements passés et les notifications."
+    "incidentsDescription": "Consultez la page de statut centrale pour voir les produits Tapiz, les événements passés et les notifications.",
+    "affected": "Concernés :",
+    "autoRefresh": "Actualisation automatique chaque minute",
+    "refresh": "Actualiser"
   },
   "attendance": {
     "status": {

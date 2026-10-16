@@ -6,11 +6,9 @@ import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
 import { ArrowRight, Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
-import { AppInfoCard, TileDoodle } from "../../features/dashboard";
+import { AppInfoCard } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
-import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
-import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 import { facultyManagerRoutes } from "../../app/routing/routeCatalog";
 
 export default function FMDashboardPage() {
@@ -38,7 +36,6 @@ export default function FMDashboardPage() {
     queryFn: () => facultyManagerService.getDepartments().then((r) => r.data as unknown[]),
   });
 
-  const isLoading = loadingAssistants || loadingStudents || loadingDepts;
 
   const SECTIONS = [
     { label: t("fm.modules.assistants"),    to: facultyManagerRoutes.assistants,    desc: t("fm.modules.assistantsDesc"),    icon: <Users size={18} />,     accent: "bg-primary-300" },
@@ -74,40 +71,25 @@ export default function FMDashboardPage() {
             <PlanStatusCard />
           </section>
 
-          {/* KPI section */}
-          <section>
-            <SectionHeader title={t("fm.sections.facultyOverview")} />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {isLoading ? (
-                <PageLoadingState className="sm:col-span-3" />
-              ) : (
-                <>
-                  <FMDashboardKpiCard label={t("fm.kpi.assistants")} value={String(assistants.length)} sub={t("fm.kpi.teachingStaff")} icon={<Users size={14} />} />
-                  <FMDashboardKpiCard label={t("fm.kpi.students")} value={String(students.length)} sub={t("fm.kpi.enrolledStudents")} icon={<UserCheck size={14} />} />
-                  <FMDashboardKpiCard label={t("fm.kpi.departments")} value={String(departments.length)} sub={t("fm.kpi.orgUnits")} icon={<Grid size={14} />} />
-                </>
-              )}
-            </div>
-          </section>
+          {/* Headline figures live in the hero; repeating them here only pushed the modules down. */}
 
           {/* Module quick nav */}
           <section>
             <SectionHeader title={t("fm.sections.modules")} />
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+            <div className="tapiz-stagger grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
                   key={to}
                   to={to}
-                  className="group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl border border-border/60 bg-(--tapiz-bg-surface) px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
+                  className="tapiz-card tapiz-card-interactive group relative isolate flex items-center gap-3.5 overflow-hidden px-5 py-4.5 hover:bg-ink-300 no-underline"
                 >
-                  <TileDoodle icon={icon} />
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-ink-300 text-primary-300">
                     {icon}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-semibold text-sm text-txt-1">{label}</span>
-                    <span className="block mt-0.5 text-xs font-semibold text-txt-3 truncate">{desc}</span>
+                    <span className="mt-0.5 line-clamp-2 text-xs-plus text-txt-3">{desc}</span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
                     <ArrowRight size={16} />

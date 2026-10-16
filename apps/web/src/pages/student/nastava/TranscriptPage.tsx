@@ -23,7 +23,7 @@ export default function TranscriptPage() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-6 px-2 py-6 animate-fade-in-up">
+    <div className="w-full space-y-5 animate-fade-in-up">
       <PageHeader
         icon={<FileText size={18} />}
         title={t("page.title")}

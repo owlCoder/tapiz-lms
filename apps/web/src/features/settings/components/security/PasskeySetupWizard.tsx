@@ -157,7 +157,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
           </p>
           <div className="min-w-0">
             <div className="flex items-start gap-3 rounded-xl border border-border/55 bg-ink-200/40 p-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/12 text-primary-300">
+              <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-lg">
                 <Key size={16} />
               </span>
               <span className="min-w-0">

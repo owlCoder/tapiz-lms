@@ -16,7 +16,7 @@ export function UniversityCard({ u, onEdit, onLicense, onDelete }: Props) {
   const { t } = useNamespace("admin");
 
   return (
-    <div className="rounded-lg border border-border bg-ink-200 p-4 transition-colors hover:border-border-hi">
+    <div className="tapiz-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-txt-1 truncate">{u.name}</div>

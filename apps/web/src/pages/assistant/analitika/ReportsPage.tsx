@@ -12,7 +12,7 @@ export default function ReportsPage() {
 
   return (
       <PlanGate feature="analytics" header={{ icon: <FileText size={18} />, title: t("reportsPage.title"), subtitle: t("reportsPage.subtitle") }}>
-      <div className="flex w-full flex-col gap-6 px-2 py-6">
+      <div className="w-full space-y-5">
         <PageHeader
           icon={<FileText size={18} />}
           title={t("reportsPage.title")}

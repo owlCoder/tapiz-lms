@@ -21,7 +21,7 @@ export function PracticalActivityRow({
     <div className={LIST_ROW_CLASSNAME}>
       <Icon.ClipboardCheck aria-hidden="true" className={CARD_EDGE_GLYPH_CLASSNAME} />
       <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
+        <div className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
           <span className="text-xs font-semibold text-primary-300">
             A{String(index).padStart(2, "0")}
           </span>

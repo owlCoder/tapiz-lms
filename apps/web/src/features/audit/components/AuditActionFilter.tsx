@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { adminInputClass } from "../../admin";
 import type { AuditAction } from "../models/auditModels";
 import { Select } from "@tapizlabs/ui";
 
@@ -44,7 +43,7 @@ export function AuditActionFilter({ value, onChange, scope = "admin" }: Props) {
     <Select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`${adminInputClass} h-8 py-0 text-xs`}
+      aria-label={t("filter.allActions")}
     >
       <option value="">{t("filter.allActions")}</option>
       {actions.map((a) => (

@@ -41,7 +41,7 @@ function GuideTimeline({
       <ol className="divide-y divide-border/70">
         {entries.map((entry, index) => (
           <li key={entry.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 px-4 py-4">
-            <span className="relative grid size-9 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+            <span className="tapiz-icon-tile relative grid size-9 place-items-center rounded-lg">
               {entry.icon}
               <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-primary-300 text-3xs font-bold text-white">
                 {index + 1}

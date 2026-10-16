@@ -159,7 +159,7 @@ export function NotificationsSection() {
 function Row({ icon, children, compact = false, category = false }: { icon: React.ReactNode; children: React.ReactNode; compact?: boolean; category?: boolean }) {
   return (
     <div className={`${category ? "grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 lg:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)]" : "flex items-center gap-3"} px-4 transition-colors duration-150 hover:bg-ink-100/70 motion-reduce:transition-none ${compact ? "min-h-18 py-3" : "min-h-20 py-4"}`}>
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+      <span className="tapiz-icon-tile grid size-8 shrink-0 place-items-center rounded-lg">
         {icon}
       </span>
       <div className={category ? "contents" : "min-w-0 flex-1"}>{children}</div>

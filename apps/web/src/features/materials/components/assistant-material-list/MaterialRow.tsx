@@ -64,7 +64,6 @@ export function MaterialRow({
 
   return (
     <div className={`${LIST_ROW_SHELL_CLASSNAME} min-h-56`}>
-      <Icon.Layers aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
       <div className={`flex flex-col gap-3 sm:flex-row sm:items-start ${LIST_ROW_PADDING_CLASSNAME}`}>
         <div className="shrink-0 self-start pt-1 flex flex-col gap-1">
           <button
@@ -88,7 +87,7 @@ export function MaterialRow({
         </div>
 
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <div className="tapiz-icon-tile mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
             <Icon.Layers size={19} />
           </div>
 

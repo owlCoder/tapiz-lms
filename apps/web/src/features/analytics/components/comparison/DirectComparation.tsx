@@ -52,9 +52,9 @@ export function DirectComparison({
   const moreLabel = t("compare.more");
 
   return (
-    <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
+    <div className="tapiz-card p-5">
       <div className="flex items-center gap-3 mb-5">
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
+        <div className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
           <Compare size={16} />
         </div>
         <div>

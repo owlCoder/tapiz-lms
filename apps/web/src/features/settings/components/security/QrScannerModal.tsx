@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
 import { BaseModal, Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
-
-// jsQR je lightweight lib za dekodovanje QR iz canvas-a
-// Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
-let jsQR: ((data: Uint8ClampedArray, width: number, height: number) => { data: string } | null) | null = null;
-import("jsqr").then((m) => { jsQR = m.default; }).catch(() => {});
+import { readQRFrame } from "../../../../utils/readQRFrame";
 
 interface Props {
   onClose: () => void;
@@ -52,25 +48,19 @@ export function QrScannerModal({ onClose }: Props) {
     }
   };
 
-  const scanFrame = () => {
+  const scanFrame = async () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
-    if (!video || !canvas || video.readyState < 2 || !jsQR) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    ctx.drawImage(video, 0, 0);
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const code = jsQR(imageData.data, imageData.width, imageData.height);
-    if (!code) return;
+    if (!video || !canvas || !intervalRef.current) return;
+    const url = await readQRFrame(video, canvas);
+    // The scan may have been stopped (closed, or another frame matched) while decoding.
+    if (!url || !intervalRef.current) return;
     // Proveravamo da li URL sadrži /qr-confirm?token= - zaštita od skeniranja random QR-ova
-    const url = code.data;
     const match = url.match(/[?&]token=([a-f0-9-]{36})/);
     if (!match) return;
-    clearInterval(intervalRef.current!);
+    clearInterval(intervalRef.current);
     intervalRef.current = null;
-    handleToken(match[1]);
+    void handleToken(match[1]);
   };
 
   useEffect(() => {
@@ -82,9 +72,10 @@ export function QrScannerModal({ onClose }: Props) {
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          videoRef.current.play();
+          // play() rejects when the modal closes mid-start; the cleanup already stopped the stream.
+          videoRef.current.play().catch(() => {});
         }
-        intervalRef.current = setInterval(scanFrame, SCAN_INTERVAL);
+        intervalRef.current = setInterval(() => { void scanFrame(); }, SCAN_INTERVAL);
       })
       .catch(() => {
         if (!cancelled) setStatus("camera-denied");

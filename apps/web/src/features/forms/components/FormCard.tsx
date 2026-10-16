@@ -30,11 +30,11 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
 
   return (
     <article
-      className="flex min-h-72 flex-col rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm transition duration-200 [content-visibility:auto] [contain-intrinsic-size:320px] hover:-translate-y-0.5 hover:border-border-hi/80 hover:shadow-md"
+      className="tapiz-card tapiz-card-interactive flex min-h-72 flex-col p-5 [content-visibility:auto] [contain-intrinsic-size:320px]"
       style={{ animation: "var(--animate-fade-in-up)" }}
     >
       <div className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+        <span className="tapiz-icon-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
           <Icon.FormIcon size={20} />
         </span>
         <div className="min-w-0 flex-1">

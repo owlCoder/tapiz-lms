@@ -57,7 +57,7 @@ export default function AdminStorageProviderPage() {
               <PageLoadingState className="sm:col-span-3" />
             ) : (
               <>
-                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
+                <div className="tapiz-card space-y-2 p-4.5">
                   <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.storage")}</div>
                   <Progress value={data?.storage.usedPct ?? 0} max={100} tone={meterTone(data?.storage.usedPct ?? null, softThresholdPct)} />
                   <div className="text-2xs text-txt-4">
@@ -65,7 +65,7 @@ export default function AdminStorageProviderPage() {
                     {data?.storage.usedPct != null ? ` · ${data.storage.usedPct}%` : ""}
                   </div>
                 </div>
-                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
+                <div className="tapiz-card space-y-2 p-4.5">
                   <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.classAOps")}</div>
                   <Progress value={data?.classAOps.usedPct ?? 0} max={100} tone={meterTone(data?.classAOps.usedPct ?? null, softThresholdPct)} />
                   <div className="text-2xs text-txt-4">
@@ -73,7 +73,7 @@ export default function AdminStorageProviderPage() {
                     {data?.classAOps.usedPct != null ? ` · ${data.classAOps.usedPct}%` : ""}
                   </div>
                 </div>
-                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
+                <div className="tapiz-card space-y-2 p-4.5">
                   <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.classBOps")}</div>
                   <Progress value={data?.classBOps.usedPct ?? 0} max={100} tone={meterTone(data?.classBOps.usedPct ?? null, softThresholdPct)} />
                   <div className="text-2xs text-txt-4">

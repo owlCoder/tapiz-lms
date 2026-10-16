@@ -17,14 +17,14 @@ export function StudentGradesDemo() {
         const max = subject.entries.reduce((sum, entry) => sum + entry.maxPoints, 0);
 
         return (
-          <section key={subject.id} className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+          <section key={subject.id} className="tapiz-card overflow-hidden">
             <button
               type="button"
               aria-expanded={open}
               onClick={() => setOpenId(open ? null : subject.id)}
               className="group flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-ink-100/35 sm:p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+              <span className="tapiz-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
                 <Table size={18} />
               </span>
               <span className="min-w-0">

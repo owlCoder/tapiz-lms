@@ -176,8 +176,8 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
 
       <div className="flex items-center justify-between py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-300/8">
-            <Icon.FileText size={15} className="text-primary-300" />
+          <div className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
+            <Icon.FileText size={15} className="" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-txt-1">{t("practical.submissions", { count: submissions.length })}</p>

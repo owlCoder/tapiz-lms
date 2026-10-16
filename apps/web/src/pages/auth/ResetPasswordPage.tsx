@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
               <div className="auth-badge is-good mx-auto mb-4">
                 <CheckCircle size={28} />
               </div>
-              <h2 className="font-display text-xl font-bold text-txt-1">{t("resetPassword.success.title")}</h2>
+              <h2 className="font-editorial text-xl text-txt-1">{t("resetPassword.success.title")}</h2>
               <p className="text-txt-3 text-sm mt-2">
                 {t("resetPassword.success.message")}
               </p>
@@ -72,7 +72,7 @@ export default function ResetPasswordPage() {
               <div className="auth-badge is-warn mx-auto mb-4">
                 <Info size={28} />
               </div>
-              <h2 className="font-display text-xl font-bold text-txt-1">{t("resetPassword.invalidLink.title")}</h2>
+              <h2 className="font-editorial text-xl text-txt-1">{t("resetPassword.invalidLink.title")}</h2>
               <p className="text-txt-3 text-sm mt-2">
                 {t("resetPassword.invalidLink.message")}
               </p>
@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
                 <Link to="/login" className="inline-flex items-center gap-1 text-sm text-txt-3 hover:text-primary-300 transition-colors mb-4">
                   <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
-                <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">{t("resetPassword.headline")}</h1>
+                <h1 className="font-editorial text-3xl text-txt-1">{t("resetPassword.headline")}</h1>
                 <p className="text-txt-3 mt-1.5 text-sm">{t("resetPassword.description")}</p>
               </div>
 

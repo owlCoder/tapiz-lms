@@ -72,7 +72,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
         </Surface>
       ) : (
         <Surface radius="xl" padding="md" bordered className="flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+          <div className="tapiz-icon-tile grid h-10 w-10 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-primary-300/20">
             <FileText size={18} />
           </div>
           <div className="min-w-0 flex-1">

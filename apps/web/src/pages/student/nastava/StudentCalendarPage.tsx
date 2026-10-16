@@ -30,7 +30,7 @@ export default function StudentCalendarPage() {
   }));
 
   return (
-      <div className="flex w-full flex-col gap-6 px-2 py-6" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="w-full space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} />}
           title={t("student.title")}
@@ -59,7 +59,7 @@ export default function StudentCalendarPage() {
         ) : null}
 
         {!initialSubjectLoading && effectiveSubjectId && isLoading ? (
-          <div className="grid min-h-110 overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
+          <div className="tapiz-card grid min-h-110 overflow-hidden">
             <PageLoadingState />
           </div>
         ) : null}
