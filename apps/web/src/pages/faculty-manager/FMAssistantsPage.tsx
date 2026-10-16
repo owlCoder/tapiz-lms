@@ -177,7 +177,7 @@ export default function FMAssistantsPage() {
         onClose={closePanel}
         title={panelTitle}
         subtitle={t("fm.assistantForm.subtitle")}
-        icon={<Users size={18} className="text-primary-300" />}
+        icon={<Users size={18} className="text-txt-3" />}
         closeLabel={t("fm.assistantForm.cancel")}
         showCloseButton={false}
         footer={

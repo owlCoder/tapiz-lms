@@ -60,7 +60,7 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
                   >
                     <span
                       className={`flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                        selected ? "bg-primary-300/20 text-primary-300" : "bg-ink-300 text-txt-3"
+                        selected ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300 text-txt-3"
                       }`}
                     >
                       {initials(account)}

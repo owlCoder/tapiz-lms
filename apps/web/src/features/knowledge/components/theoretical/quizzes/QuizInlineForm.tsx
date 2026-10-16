@@ -76,7 +76,7 @@ export function QuizInlineForm({
       isOpen={isOpen}
       onClose={() => runAfterClose(onCancel)}
       title={titleLabel}
-      icon={<CheckSquare size={18} className="text-primary-300" />}
+      icon={<CheckSquare size={18} className="text-txt-3" />}
       closeLabel={t("quiz.cancel")}
       footer={
         <div className="flex gap-2">

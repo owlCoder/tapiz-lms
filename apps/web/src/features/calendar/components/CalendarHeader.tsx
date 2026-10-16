@@ -41,7 +41,7 @@ export function CalendarHeader({
           {!isCurrentMonthView && (
             <button
               onClick={onGoToday}
-              className="mr-1 rounded-lg px-2 py-1 text-xs font-medium text-primary-300 transition-colors hover:bg-primary-300/10 hover:text-primary-400"
+              className="mr-1 rounded-lg px-2 py-1 text-xs font-medium text-txt-2 transition-colors hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1"
             >
               {t("shared.today")}
             </button>

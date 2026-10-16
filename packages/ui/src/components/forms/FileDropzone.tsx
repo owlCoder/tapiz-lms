@@ -62,7 +62,7 @@ export function FileDropzone({
         disabled
           ? "cursor-not-allowed border-border bg-ink-300 opacity-60"
           : isDragOver
-            ? "cursor-pointer border-primary-300 bg-primary-300/8"
+            ? "cursor-pointer border-(--tapiz-selected) bg-(--tapiz-selected-soft)"
             : "cursor-pointer border-border-hi bg-ink-300 hover:bg-ink-200"
       } ${className}`}
     >
@@ -81,7 +81,7 @@ export function FileDropzone({
         {isDragOver ? (dragActiveTitle ?? title) : title}
       </span>
       {description ? <span className="mt-1 block text-xs text-txt-4">{description}</span> : null}
-      <span className="mt-3 inline-flex rounded-sm border border-border-hi px-3 py-1.5 text-xs font-semibold text-primary-300">
+      <span className="mt-3 inline-flex rounded-sm border border-border-hi px-3 py-1.5 text-xs font-semibold text-txt-1">
         {actionLabel}
       </span>
     </label>

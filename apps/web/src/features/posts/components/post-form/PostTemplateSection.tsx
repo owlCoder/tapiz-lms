@@ -68,7 +68,7 @@ export function PostTemplateSection({ subjectId, title, content, onApply }: Post
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Icon.FileText size={14} className="text-primary-300" />
+        <Icon.FileText size={14} className="text-txt-3" />
         <span className="text-sm font-semibold text-txt-2">{t("posts.templates.heading")}</span>
       </div>
 

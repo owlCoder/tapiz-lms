@@ -150,7 +150,7 @@ export function InlineImageLibraryPanel({
         isOpen={isOpen}
         onClose={onClose}
         title={t("nav.contentLibrary")}
-        icon={<Icon.Image size={18} className="text-primary-300" />}
+        icon={<Icon.Image size={18} className="text-txt-3" />}
         closeLabel={t("common.close")}
         width="lg"
         footer={canEdit ? (

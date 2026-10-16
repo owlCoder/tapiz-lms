@@ -154,7 +154,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
         onClose={() => setShowPanel(false)}
         title={t("exams.card.registeredStudentsTitle")}
         subtitle={t("exams.card.registeredStudentsSubtitle", { count: registrations.length })}
-        icon={<Icon.Users size={18} className="text-primary-300" />}
+        icon={<Icon.Users size={18} className="text-txt-3" />}
         width="md"
         closeLabel={t("exams.card.close")}
         footer={
@@ -201,7 +201,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                   </span>
                   <input
                     type="datetime-local"
-                    className="h-7 flex-1 border border-border-hi bg-ink-400 px-2 text-xs text-txt-1 outline-none focus:border-primary-300"
+                    className="h-7 flex-1 border border-border-hi bg-ink-400 px-2 text-xs text-txt-1 outline-none focus:border-txt-1"
                     value={bulkSlot}
                     onChange={(e) => setBulkSlot(e.target.value)}
                   />
@@ -223,11 +223,11 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                     <div key={r.id}>
                       {showGroupHeader && (
                         <p className="mb-1 mt-3 flex items-center gap-1.5 text-xs font-semibold text-txt-3 first:mt-0">
-                          <Icon.Clock size={12} className="text-primary-300" />
+                          <Icon.Clock size={12} className="text-txt-3" />
                           {r.assignedSlotAt ? formatDateTime(r.assignedSlotAt) : t("exams.card.slotUnassigned")}
                         </p>
                       )}
-                      <div className="rounded-lg group border border-border bg-ink-200 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
+                      <div className="rounded-lg group border border-border bg-ink-200 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)">
                         <div className="flex items-start gap-3">
                           <Checkbox
                             checked={selectedIds.includes(r.id)}
@@ -253,7 +253,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                               {t("exams.card.slotLabel")}:
                               <input
                                 type="datetime-local"
-                                className="h-7 flex-1 border border-border-hi bg-ink-400 px-2 text-xs text-txt-1 outline-none focus:border-primary-300"
+                                className="h-7 flex-1 border border-border-hi bg-ink-400 px-2 text-xs text-txt-1 outline-none focus:border-txt-1"
                                 value={isoToLocalDatetimeInput(r.assignedSlotAt)}
                                 onChange={(e) => assignSlot({ registrationId: r.id, assignedSlotAt: localDatetimeToIso(e.target.value) })}
                               />

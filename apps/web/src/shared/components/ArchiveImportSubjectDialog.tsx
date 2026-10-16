@@ -55,7 +55,7 @@ export function ArchiveImportSubjectDialog({
       isOpen={open}
       onClose={onClose}
       title={title}
-      icon={<Icon.Upload size={18} className="text-primary-300" />}
+      icon={<Icon.Upload size={18} className="text-txt-3" />}
       closeLabel={cancelLabel}
       footer={(
         <div className="flex w-full gap-2">

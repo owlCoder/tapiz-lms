@@ -49,7 +49,7 @@ export const FMPendingStudentTableRow = memo(function FMPendingStudentTableRow({
         <td className="px-4 py-3 text-txt-3 text-xs">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 text-xs">{smerLabel}</td>
         <td className="px-4 py-3">
-          <span className="inline-flex items-center gap-1 rounded-full text-2xs font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 rounded-full text-2xs font-semibold text-txt-2 bg-(--tapiz-bg-surface-muted) px-2 py-0.5">
             {t("fm.students.pending.tab").toUpperCase()}
           </span>
         </td>
@@ -64,7 +64,7 @@ export const FMPendingStudentTableRow = memo(function FMPendingStudentTableRow({
               <p className="text-xs text-txt-3 truncate">{s.email}</p>
               {s.smer && <p className="text-2xs text-txt-4 mt-0.5">{smerLabel}</p>}
             </div>
-            <span className="inline-flex items-center gap-1 shrink-0 rounded-full text-2xs font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">{t("fm.students.pending.tab").toUpperCase()}</span>
+            <span className="inline-flex items-center gap-1 shrink-0 rounded-full text-2xs font-semibold text-txt-2 bg-(--tapiz-bg-surface-muted) px-2 py-0.5">{t("fm.students.pending.tab").toUpperCase()}</span>
           </div>
           <div className="mt-2">{actionBtns}</div>
         </td>

@@ -58,7 +58,7 @@ export function StudentImportDialog({ isOpen, onClose }: StudentImportDialogProp
     <SidePanel
       isOpen={isOpen}
       onClose={onClose}
-      icon={<FileUpload size={18} className="text-primary-300" />}
+      icon={<FileUpload size={18} className="text-txt-3" />}
       title={t("fm.students.import.title")}
       subtitle={t("fm.students.import.subtitle")}
       closeLabel={t("fm.students.import.cancel")}

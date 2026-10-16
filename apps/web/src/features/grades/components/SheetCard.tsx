@@ -40,7 +40,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
           </div>
         </div>
         {row ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary-300/15 bg-primary-300/8 px-3 py-1 text-xs font-medium text-primary-300">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-1 text-xs font-medium text-txt-1">
             {t("grades.card.evidented")}
           </span>
         ) : (
@@ -96,7 +96,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
             return (
               <div key={col.id} className={`min-h-25 rounded-2xl border border-border/50 p-3.5 transition-colors ${hasValue ? "bg-ink-100/65" : "bg-ink-300/20"}`}>
                 <div className="mb-2 flex items-center gap-2">
-                  <ColIcon size={14} className="text-primary-300" />
+                  <ColIcon size={14} className="text-txt-3" />
                   <p className="line-clamp-2 text-xs font-medium text-txt-3">{col.name}</p>
                 </div>
                 <p className={`text-xl font-bold ${valueColor}`}>

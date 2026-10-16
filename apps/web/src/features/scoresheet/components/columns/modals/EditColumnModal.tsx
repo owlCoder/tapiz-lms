@@ -110,7 +110,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       onClose={onClose}
       title={t("colModal.editTitle")}
       subtitle={t("colModal.editSubtitle")}
-      icon={<Edit size={18} className="text-primary-300" />}
+      icon={<Edit size={18} className="text-txt-3" />}
       closeLabel={t("colModal.cancelBtn")}
       footer={
         <div className="flex gap-2">

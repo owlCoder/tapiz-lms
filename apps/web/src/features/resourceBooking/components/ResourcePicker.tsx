@@ -234,7 +234,7 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                       : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
                   }`}
                 >
-                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-primary-300/15 text-primary-300" : "bg-ink-300/60 text-txt-3"}`}>
+                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/60 text-txt-3"}`}>
                     <TypeIcon size={16} />
                   </span>
                   <span className="relative min-w-0 flex-1">
@@ -273,7 +273,7 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                       : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
                   }`}
                 >
-                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-primary-300/15 text-primary-300" : "bg-ink-300/60 text-txt-3"}`}>
+                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/60 text-txt-3"}`}>
                     <TypeIcon size={16} />
                   </span>
                   <span className="relative min-w-0 flex-1">

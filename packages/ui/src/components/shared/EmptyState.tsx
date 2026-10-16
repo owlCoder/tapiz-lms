@@ -56,7 +56,7 @@ export function EmptyState({
       {/* The glyph stands on its own: no tile, no filled backdrop. A bordered
           square behind it competed with the rounded-square glyph itself, and in a
           card-hosted state it read as a second nested surface. */}
-      <div className="mb-4 flex justify-center text-primary-300">
+      <div className="mb-4 flex justify-center text-txt-1">
         {glyph
           ? <EmptyStateGlyph name={glyph} size={glyphSize} />
           : icon ?? <Info size={20} />}

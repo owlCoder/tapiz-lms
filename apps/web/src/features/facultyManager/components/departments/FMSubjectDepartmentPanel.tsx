@@ -111,7 +111,7 @@ export function FMSubjectDepartmentPanel({
                   }}
                   className="flex cursor-pointer items-center gap-3 border-b border-border/60 px-3 py-2.5 hover:bg-ink-300 last:border-b-0"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-tint-lavender text-primary-300">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--tapiz-bg-surface-muted) text-txt-2">
                     <Book size={14} />
                   </span>
                   <div className="min-w-0">
@@ -131,7 +131,7 @@ export function FMSubjectDepartmentPanel({
             {deptSubjects.map((subject) => (
               <div key={subject.id} className="rounded-lg flex items-center justify-between gap-2 border border-border/60 bg-ink-100 px-3 py-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-tint-lavender text-primary-300">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--tapiz-bg-surface-muted) text-txt-2">
                     <Book size={14} />
                   </span>
                   <div className="min-w-0">

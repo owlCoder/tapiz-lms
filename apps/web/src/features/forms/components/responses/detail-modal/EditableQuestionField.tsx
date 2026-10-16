@@ -48,7 +48,7 @@ export function EditableQuestionField({
         <Select
           value={strVal}
           onChange={(event) => onSetField(question.id, event.target.value)}
-          className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-primary-300/45"
+          className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-txt-1"
         >
           <option value="">- odaberi -</option>
           {(question.options ?? []).map((option) => (
@@ -69,7 +69,7 @@ export function EditableQuestionField({
           value={(value as string | undefined) ?? ""}
           onChange={(event) => onSetField(question.id, event.target.value)}
           rows={3}
-          className="w-full resize-none rounded-xl border border-border/70 bg-ink-200/65 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-primary-300/45"
+          className="w-full resize-none rounded-xl border border-border/70 bg-ink-200/65 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-txt-1"
         />
       </div>
     );
@@ -82,7 +82,7 @@ export function EditableQuestionField({
         type={question.type === "number" ? "number" : "text"}
         value={(value as string | undefined) ?? ""}
         onChange={(event) => onSetField(question.id, event.target.value)}
-        className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-primary-300/45"
+        className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-txt-1"
       />
     </div>
   );

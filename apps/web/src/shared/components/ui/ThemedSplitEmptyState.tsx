@@ -30,7 +30,7 @@ export function ThemedSplitEmptyState({
       </div>
 
       <div className="flex flex-col items-center justify-center px-7 py-14 text-center">
-        <span className="mb-4 flex items-center justify-center text-primary-300">
+        <span className="mb-4 flex items-center justify-center text-txt-1">
           <EmptyStateGlyph name={glyph} size={88} />
         </span>
         <h2 className="font-editorial text-xl text-txt-1 sm:text-2xl">{title}</h2>

@@ -33,7 +33,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
       isOpen
       onClose={onCancel}
       title={t("exportDialog.title")}
-      icon={<Pdf size={18} className="text-primary-300" />}
+      icon={<Pdf size={18} className="text-txt-3" />}
       closeLabel={t("exportDialog.cancel")}
       footer={
         <div className="flex gap-2">

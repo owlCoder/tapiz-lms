@@ -44,7 +44,7 @@ export function SignInHistorySection() {
       {signIns.map((event) => (
         <li key={event.id} className="rounded-2xl border border-border-hi bg-ink-000/40 p-4">
           <div className="flex items-start gap-3">
-          <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${event.isNewDevice ? "bg-warn/8 text-warn" : "bg-primary-300/9 text-primary-300"}`}>
+          <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${event.isNewDevice ? "bg-warn/8 text-warn" : "bg-(--tapiz-bg-surface-muted) text-txt-2"}`}>
             {event.isNewDevice ? <WarningTriangle size={16} /> : <Laptop size={16} />}
           </span>
           <span className="min-w-0 flex-1">

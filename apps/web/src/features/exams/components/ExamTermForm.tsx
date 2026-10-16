@@ -165,7 +165,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
       onClose={() => onDone(false)}
       title={term ? t("exams.form.editTitle") : t("exams.form.title")}
       subtitle={t("exams.form.subtitle")}
-      icon={<Icon.Calendar size={18} className="text-primary-300" />}
+      icon={<Icon.Calendar size={18} className="text-txt-3" />}
       closeLabel={t("exams.form.cancel")}
       footer={
         <div className="flex gap-2">

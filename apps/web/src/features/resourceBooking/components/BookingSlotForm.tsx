@@ -144,7 +144,7 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
       onClose={() => onDone(false)}
       title={title}
       subtitle={subtitle}
-      icon={<Icon.CalendarMonth size={18} className="text-primary-300" />}
+      icon={<Icon.CalendarMonth size={18} className="text-txt-3" />}
       closeLabel={t("booking.cancel")}
       footer={
         <div className="flex gap-2">

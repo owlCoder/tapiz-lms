@@ -38,7 +38,7 @@ export function FlashcardSetForm({ isOpen, onClose, onSubmit, isSubmitting, erro
       onClose={handleClose}
       title={t("form.createTitle")}
       subtitle={t("form.createSubtitle")}
-      icon={<Layers size={18} className="text-primary-300" />}
+      icon={<Layers size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("form.cancel")}
       footer={

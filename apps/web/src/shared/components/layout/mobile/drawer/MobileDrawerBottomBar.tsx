@@ -60,7 +60,7 @@ export function MobileDrawerBottomBar({
             disabled
               ? "cursor-not-allowed text-txt-4 opacity-50"
               : active
-                ? "text-primary-300"
+                ? "text-txt-1"
                 : locked
                   ? "text-txt-3 opacity-70"
                   : "text-txt-3 hover:text-txt-1"

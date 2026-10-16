@@ -143,7 +143,7 @@ export function TeamCard({
                           { onError: (err) => showToast(resolveApiError(err, t("teams.grading.saveError")), false) },
                         );
                       }}
-                      className="w-14 border border-border-hi bg-ink-300 px-2 py-1 text-center text-xs text-txt-1 outline-none focus:border-primary-300"
+                      className="w-14 border border-border-hi bg-ink-300 px-2 py-1 text-center text-xs text-txt-1 outline-none focus:border-txt-1"
                     />
                   </div>
                 </div>

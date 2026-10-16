@@ -60,7 +60,7 @@ export function PublishedFlashcardSetCard({
           {t("list.cardCount", { count: set.cardCount })}
         </span>
         {isPublished ? (
-          <span className="flex items-center gap-1 rounded-full border border-primary-300/20 bg-primary-300/8 px-2 py-0.5 text-2xs text-primary-300">
+          <span className="flex items-center gap-1 rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2 py-0.5 text-2xs text-txt-1">
             <Eye size={10} />
             {t("published.visibleBadge")}
           </span>

@@ -42,7 +42,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       <div className="border-b border-border px-4.5 py-3.5 flex flex-col gap-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
               <BarChart size={16} />
             </div>
             <div className="min-w-0">

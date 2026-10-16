@@ -25,7 +25,7 @@ export function PublishedFlashcardSetDetail({ set, onClose }: PublishedFlashcard
       onClose={onClose}
       title={set.name}
       subtitle={`${set.subjectName} ${set.subjectAcademicYear}`}
-      icon={<Layers size={18} className="text-primary-300" />}
+      icon={<Layers size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("detail.close")}
     >

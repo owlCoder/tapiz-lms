@@ -329,6 +329,12 @@
   --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 35%, var(--color-border));
   --tapiz-icon-tile-bg: var(--color-txt-1);
   --tapiz-icon-tile-fg: var(--color-ink-200);
+  /* Selected/on state of controls (switches, checkboxes, active menu items, pagination).
+     Interface chrome is monochrome; the accent is kept for links, focus and data. */
+  --tapiz-selected: var(--color-txt-1);
+  --tapiz-selected-fg: var(--color-ink-200);
+  --tapiz-selected-soft: color-mix(in srgb, var(--color-txt-1) 7%, transparent);
+  --tapiz-selected-border: color-mix(in srgb, var(--color-txt-1) 22%, transparent);
   /* Decorative icon tiles (`tapiz-icon-tile`). On dark a solid white square is the brightest
      thing on screen, so tiles are a raised ink surface with a light glyph; the strong
      inverse pair above stays for active tabs, chips and the scan button. */

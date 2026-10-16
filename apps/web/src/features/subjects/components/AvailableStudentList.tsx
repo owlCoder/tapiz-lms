@@ -58,7 +58,7 @@ export function AvailableStudentList({
           <UserCheck className="mt-0.5 mr-1" size={16} />
           {t("enrollment.availableTitle")}
           {!loadingEnrolled && (
-            <span className="ml-2 text-xs font-normal text-primary-300 bg-primary-300/15 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-txt-2 bg-(--tapiz-bg-surface-muted) px-2 py-0.5 rounded-full">
               {filteredCount}
             </span>
           )}
@@ -67,7 +67,7 @@ export function AvailableStudentList({
           <button
             onClick={onBatchEnroll}
             disabled={batchLoading || loadingEnrolled}
-            className="flex items-center gap-1 text-xs font-medium text-primary-300 hover:bg-primary-300/10 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
+            className="flex items-center gap-1 text-xs font-medium text-txt-2 hover:bg-(--tapiz-bg-surface-muted) px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
           >
             {batchLoading ? <Spinner /> : <UserPlus size={14} />}
             <span>{t("enrollment.enrollVisible")}</span>
@@ -112,7 +112,7 @@ export function AvailableStudentList({
                     <button
                       onClick={() => onEnroll(s.id)}
                       disabled={enrollLoading === s.id || batchLoading}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-300 hover:bg-primary-300/10 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-txt-2 hover:bg-(--tapiz-bg-surface-muted) px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === s.id ? <Spinner /> : <UserPlus size={14} />}
                       <span>{t("enrollment.enroll")}</span>

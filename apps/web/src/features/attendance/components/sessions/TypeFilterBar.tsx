@@ -28,7 +28,7 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
     <>
       {/* Mobile: native select */}
       <Select
-        className="rounded-sm md:hidden w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
+        className="rounded-sm md:hidden w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1"
         value={active ?? ""}
         onChange={(e) => onChange(e.target.value === "" ? null : e.target.value as SessionType)}
       >

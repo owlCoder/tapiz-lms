@@ -107,7 +107,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
       title={initialForm ? t("builder.editTitle") : t("builder.newTitle")}
       subtitle={t("builder.subtitle")}
       width="lg"
-      icon={initialForm ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+      icon={initialForm ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />}
       closeLabel={t("builder.cancel")}
       footer={
         <div className="flex gap-2">
@@ -195,7 +195,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
         ))}
 
         <button onClick={addQuestion}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border py-3 text-sm text-txt-3 transition-colors hover:border-primary-300 hover:bg-primary-300/8 hover:text-primary-300">
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border py-3 text-sm text-txt-3 transition-colors hover:border-(--tapiz-selected-border) hover:bg-(--tapiz-selected-soft) hover:text-txt-1">
           <Plus size={16} />{t("builder.addQuestion")}
         </button>
       </div>

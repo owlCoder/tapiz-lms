@@ -74,8 +74,8 @@ export function FMDepartmentsTable({
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-3xs font-bold ${
                   isSelected
-                    ? "border-primary-300/35 bg-primary-300/15 text-primary-300"
-                    : "border-primary-300/15 bg-primary-300/8 text-primary-300"
+                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
+                    : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                 }`}
               >
                 {dept.shortName ?? <Grid size={15} />}

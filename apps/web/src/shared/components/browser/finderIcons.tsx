@@ -28,5 +28,5 @@ export const finderIconTone = (kind: "subject" | "folder" | "file"): string =>
   kind === "file"
     ? "bg-ink-100/70 text-txt-3"
     : kind === "subject"
-      ? "bg-primary-300/12 text-primary-300"
-      : "bg-primary-300/10 text-primary-300";
+      ? "bg-(--tapiz-bg-surface-muted) text-txt-2"
+      : "bg-(--tapiz-bg-surface-muted) text-txt-2";

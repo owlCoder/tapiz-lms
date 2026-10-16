@@ -16,7 +16,7 @@ export function ActivityHealthList({ activities }: { activities: CourseHealthRes
   return (
     <Surface radius="xl" padding="none" className="overflow-hidden border-border/60">
       <div className="border-b border-border/60 p-5">
-        <div className="flex items-center gap-3"><CheckSquare size={19} className="text-primary-300" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.activities.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.activities.subtitle")}</p></div><Badge variant="muted">{activities.length}</Badge></div>
+        <div className="flex items-center gap-3"><CheckSquare size={19} className="text-txt-3" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.activities.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.activities.subtitle")}</p></div><Badge variant="muted">{activities.length}</Badge></div>
       </div>
       {activities.length === 0 ? <div className="p-5"><EmptyState size="compact" glyph="forms" surface={false} message={t("courseHealth.activities.empty")} /></div> : (
         <div className="grid gap-3 p-4">

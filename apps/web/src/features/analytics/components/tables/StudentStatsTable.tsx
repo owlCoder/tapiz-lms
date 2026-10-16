@@ -99,7 +99,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: t("table.index"),
         sortable: true,
         cell: (row) => (
-          <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs font-semibold">
+          <span className="px-1.5 py-0.5 bg-(--tapiz-bg-surface-muted) text-txt-2 rounded text-xs font-semibold">
             {row.smer} {row.indexNumber}/{row.enrollmentYear}
           </span>
         ),
@@ -202,7 +202,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
               <div className={`${cardBg} border-b border-border p-4 space-y-3 hover:bg-ink-100/70 transition-all`}>
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs -ml-1 font-semibold">
+                    <span className="px-1.5 py-0.5 bg-(--tapiz-bg-surface-muted) text-txt-2 rounded text-xs -ml-1 font-semibold">
                       {row.smer} {row.indexNumber}/{row.enrollmentYear}
                     </span>
                     <div className="font-medium text-txt-1 mt-1">

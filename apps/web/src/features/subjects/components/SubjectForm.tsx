@@ -80,7 +80,7 @@ export function SubjectForm({
       onClose={onCancel}
       title={mode === "edit" ? t("form.editTitle") : t("form.createTitle")}
       subtitle={t("form.subtitle")}
-      icon={mode === "edit" ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+      icon={mode === "edit" ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />}
       closeLabel={t("form.cancel")}
       footer={
         <div className="flex gap-2">

@@ -60,7 +60,7 @@ export function SettingsDisclosure({
         className="group flex min-h-[5.25rem] w-full items-center gap-3.5 rounded-xl px-4 py-4 text-left outline-none transition-[background-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-ink-100/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300 active:scale-[0.995] motion-reduce:transition-none"
       >
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-200 motion-reduce:transition-none ${
-          danger ? "bg-warn/8 text-warn" : "bg-primary-300/9 text-primary-300 group-hover:-translate-y-px group-hover:bg-primary-300/13"
+          danger ? "bg-warn/8 text-warn" : "bg-(--tapiz-bg-surface-muted) text-txt-2 group-hover:-translate-y-px group-hover:bg-(--tapiz-bg-surface-muted)"
         }`}>
           {icon}
         </span>

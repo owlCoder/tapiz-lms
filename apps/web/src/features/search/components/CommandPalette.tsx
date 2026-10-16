@@ -174,7 +174,7 @@ export function CommandPalette({ navItems }: Props) {
                 onClick={() => navigate_to(item)}
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-primary-300/20 bg-primary-300/8 shadow-sm" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}
               >
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "bg-primary-300/10 text-primary-300" : "bg-ink-300/70 text-txt-4"}`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/70 text-txt-4"}`}>
                   {icon}
                 </span>
                 <span className="flex-1 flex items-baseline gap-2">

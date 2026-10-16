@@ -199,7 +199,7 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
                   <span className="block truncate text-xs font-semibold text-txt-1">
                     {t(`templates.items.${template.id}.name`)}
                   </span>
-                  <span className="mt-1 block truncate text-3xs text-txt-4 group-hover:text-primary-300">
+                  <span className="mt-1 block truncate text-3xs text-txt-4 group-hover:text-txt-1">
                     {t("emptyState.openGallery")}
                   </span>
                 </span>

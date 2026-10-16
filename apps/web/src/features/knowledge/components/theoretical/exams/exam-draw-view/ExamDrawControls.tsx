@@ -41,7 +41,7 @@ export function ExamDrawControls({
       <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-end">
         <div className="flex flex-col gap-1.5 lg:flex-1">
           <Select
-            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-primary-300/40"
+            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-txt-1"
             value={activeBankId ?? ""}
             onChange={(event) => onSelectBank(Number(event.target.value))}
           >
@@ -63,7 +63,7 @@ export function ExamDrawControls({
             max={activeBankQuestionCount}
             value={count}
             onChange={(event) => onCountChange(Number(event.target.value))}
-            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-primary-300/40"
+            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-txt-1"
           />
         </div>
 

@@ -88,7 +88,7 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       onClose={() => onDone(false)}
       title={t("officeHours.form.editTitle")}
       subtitle={t("officeHours.form.subtitle")}
-      icon={<Icon.Edit size={18} className="text-primary-300" />}
+      icon={<Icon.Edit size={18} className="text-txt-3" />}
       closeLabel={t("officeHours.form.cancel")}
       footer={
         <div className="flex gap-2">

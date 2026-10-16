@@ -184,7 +184,7 @@ export default function FMDepartmentsPage() {
         onClose={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}
         title={t("departments.newDept")}
         subtitle={t("departments.newDeptSubtitle")}
-        icon={<Plus size={18} className="text-primary-300" />}
+        icon={<Plus size={18} className="text-txt-3" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={
@@ -218,7 +218,7 @@ export default function FMDepartmentsPage() {
         onClose={() => { actions.setEditDeptTarget(null); actions.setDeptForm(EMPTY_NAME_FORM); }}
         title={t("departments.formEditDept", { name: actions.editDeptTarget?.name ?? "" })}
         subtitle={t("fm.departments.editDeptSubtitle")}
-        icon={<Edit size={18} className="text-primary-300" />}
+        icon={<Edit size={18} className="text-txt-3" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={
@@ -252,7 +252,7 @@ export default function FMDepartmentsPage() {
         onClose={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}
         title={t("departments.newChair")}
         subtitle={t("departments.newChairSubtitle")}
-        icon={<Plus size={18} className="text-primary-300" />}
+        icon={<Plus size={18} className="text-txt-3" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={
@@ -286,7 +286,7 @@ export default function FMDepartmentsPage() {
         onClose={() => { actions.setEditChairTarget(null); actions.setChairForm(EMPTY_NAME_FORM); }}
         title={t("departments.formEditChair", { name: actions.editChairTarget?.name ?? "" })}
         subtitle={t("fm.departments.editChairSubtitle")}
-        icon={<Edit size={18} className="text-primary-300" />}
+        icon={<Edit size={18} className="text-txt-3" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={
@@ -340,7 +340,7 @@ export default function FMDepartmentsPage() {
         subtitle={t("fm.departments.subjectAssignment.subtitle", {
           name: actions.subjectsDeptTarget?.shortName ?? actions.subjectsDeptTarget?.name ?? "",
         })}
-        icon={<Book size={18} className="text-primary-300" />}
+        icon={<Book size={18} className="text-txt-3" />}
         closeLabel={tc("common.close")}
       >
         {actions.subjectsDeptTarget && (
@@ -374,7 +374,7 @@ export default function FMDepartmentsPage() {
         onClose={() => actions.setSelectedChair(null)}
         title={t("fm.departments.chairAssistants.title")}
         subtitle={selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}
-        icon={<Users size={18} className="text-primary-300" />}
+        icon={<Users size={18} className="text-txt-3" />}
         closeLabel={tc("common.close")}
       >
         {actions.selectedChair && actions.selectedDept && (

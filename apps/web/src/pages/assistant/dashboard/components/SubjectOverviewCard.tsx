@@ -38,7 +38,7 @@ export function SubjectOverviewCard({
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
       <div className="flex items-center gap-2.5 border-b border-border px-4.5 py-3.5">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
           <Table size={16} />
         </div>
         <div>

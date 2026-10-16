@@ -109,7 +109,7 @@ function UndoBar({ message, onUndo }: { message: string; onUndo: () => void }) {
       <button
         type="button"
         onClick={onUndo}
-        className="rounded-lg px-2 py-1 text-xs-plus font-semibold text-primary-300 transition-colors hover:bg-primary-300/10"
+        className="rounded-lg px-2 py-1 text-xs-plus font-semibold text-txt-2 transition-colors hover:bg-(--tapiz-bg-surface-muted)"
       >
         {t("undo.action", { seconds: remaining })}
       </button>

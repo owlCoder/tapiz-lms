@@ -18,7 +18,7 @@ function PasswordField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-12 items-stretch rounded-xl border border-border-hi bg-ink-000/65 shadow-[0_1px_0_rgba(255,255,255,0.025)] transition-[border-color,background-color,box-shadow] duration-200 ease-out focus-within:border-primary-300/55 focus-within:bg-ink-000 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-primary-300)_12%,transparent)] motion-reduce:transition-none">
+    <div className="flex min-h-12 items-stretch rounded-xl border border-border-hi bg-ink-000/65 shadow-[0_1px_0_rgba(255,255,255,0.025)] transition-[border-color,background-color,box-shadow] duration-200 ease-out focus-within:border-txt-1 focus-within:bg-ink-000 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-primary-300)_12%,transparent)] motion-reduce:transition-none">
       <span className="grid w-12 shrink-0 place-items-center text-primary-300">
         <Lock size={15} />
       </span>

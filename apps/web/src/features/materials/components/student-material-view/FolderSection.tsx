@@ -13,7 +13,7 @@ export function FolderSection({ folder, materials }: FolderSectionProps) {
         type="button"
         aria-expanded={!collapsed}
         onClick={() => setCollapsed((prev) => !prev)}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-primary-300/6"
+        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-(--tapiz-selected-soft)"
       >
         <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
           <Icon.Layers size={15} />

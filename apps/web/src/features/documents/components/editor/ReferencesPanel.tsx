@@ -79,7 +79,7 @@ export function ReferencesPanel({ editor }: Props) {
                     <span className={`block truncate text-xs ${h.level === 1 ? "font-semibold text-txt-1" : "text-txt-2"}`}>
                       {h.text || t("references.untitled")}
                     </span>
-                    <span className="mt-0.5 block text-3xs text-txt-4 group-hover:text-primary-300">
+                    <span className="mt-0.5 block text-3xs text-txt-4 group-hover:text-txt-1">
                       {t("references.goTo")}
                     </span>
                   </span>

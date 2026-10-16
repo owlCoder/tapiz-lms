@@ -43,7 +43,7 @@ const defaultMenuStyle: CSSProperties = {
 };
 
 const itemBaseClass =
-  "group/menu-item relative flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-medium outline-none transition-[background-color,color,transform] duration-150 hover:bg-primary-300/8 focus-visible:bg-primary-300/8 focus-visible:ring-1 focus-visible:ring-primary-300/40 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40";
+  "group/menu-item relative flex min-h-11 w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-medium outline-none transition-[background-color,color,transform] duration-150 hover:bg-(--tapiz-selected-soft) focus-visible:bg-(--tapiz-selected-soft) focus-visible:ring-1 focus-visible:ring-primary-300/40 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40";
 
 const iconBaseClass =
   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150";
@@ -110,11 +110,11 @@ export function ActionMenu({
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full border border-primary-300/10 bg-primary-300/4"
+          className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full border border-txt-1/8 bg-txt-1/3"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-10 -left-8 h-20 w-20 rounded-full border border-primary-300/8"
+          className="pointer-events-none absolute -bottom-10 -left-8 h-20 w-20 rounded-full border border-txt-1/6"
         />
         <div ref={menuRef} className="relative max-h-full overflow-y-auto overflow-x-hidden">
         {items.map((item, index) => (
@@ -139,7 +139,7 @@ export function ActionMenu({
                   className={`${iconBaseClass} ${
                     item.danger
                       ? "border-warn/18 bg-warn/7 text-warn group-hover/menu-item:border-warn/28 group-hover/menu-item:bg-warn/10"
-                      : "border-primary-300/14 bg-primary-300/7 text-primary-300 group-hover/menu-item:border-primary-300/24 group-hover/menu-item:bg-primary-300/11"
+                      : "border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) text-txt-2 group-hover/menu-item:border-(--tapiz-selected-border) group-hover/menu-item:text-txt-1"
                   }`}
                 >
                   {item.icon}
@@ -172,7 +172,7 @@ export function ActionMenu({
         className={[
           "rounded-xl border-border/55! bg-ink-200/60 text-txt-2 transition-colors",
           "hover:border-border-hi! hover:bg-ink-200 hover:text-txt-1",
-          open ? "border-primary-300/45! bg-primary-300/8 text-primary-300" : "",
+          open ? "border-(--tapiz-selected-border)! bg-(--tapiz-selected-soft) text-txt-1" : "",
           buttonClassName,
         ].filter(Boolean).join(" ").trim()}
         fullWidth={fullWidth}

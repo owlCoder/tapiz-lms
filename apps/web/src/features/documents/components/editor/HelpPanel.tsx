@@ -44,7 +44,7 @@ export function HelpPanel() {
           <div className="min-w-0">
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <h2 className="font-display text-xl font-bold tracking-tight text-txt-1">{t("help.appName")}</h2>
-              <span className="rounded-full border border-primary-300/22 bg-primary-300/10 px-2.5 py-1 text-3xs font-bold tracking-[0.08em] text-primary-300">
+              <span className="rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-3xs font-bold tracking-[0.08em] text-txt-1">
                 {t("help.release", { version: DOCS_VERSION })}
               </span>
             </div>

@@ -34,7 +34,7 @@ export function PostForm({
       onClose={onCancel}
       title={manager.isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
       subtitle={manager.isEdit ? t("posts.editEyebrow") : t("posts.createEyebrow")}
-      icon={<Icon.FileText size={18} className="text-primary-300" />}
+      icon={<Icon.FileText size={18} className="text-txt-3" />}
       closeLabel={t("posts.cancel")}
       footer={
         <div className="flex gap-2">

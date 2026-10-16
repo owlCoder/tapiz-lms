@@ -43,7 +43,7 @@ export function EnrolledStudentList({
           <UserPlus className="mt-0.5 mr-1" size={16} />
           {t("enrollment.enrolledTitle")}
           {!loadingEnrolled && (
-            <span className="ml-2 text-xs font-normal text-primary-300 bg-primary-300/15 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-txt-2 bg-(--tapiz-bg-surface-muted) px-2 py-0.5 rounded-full">
               {filteredCount}
             </span>
           )}

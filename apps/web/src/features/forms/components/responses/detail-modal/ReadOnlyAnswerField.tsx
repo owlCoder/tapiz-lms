@@ -22,7 +22,7 @@ export function ReadOnlyAnswerField({ question, answer, noAnswerLabel }: ReadOnl
             href={String(display[0])}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 break-all rounded-xl border border-primary-300/18 bg-primary-300/7 px-3 py-2.5 text-sm text-primary-300"
+            className="flex items-center gap-1.5 break-all rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2.5 text-sm text-txt-1"
           >
             <span>{display[0]}</span>
             <Icon.ExternalLink size={12} className="shrink-0" />

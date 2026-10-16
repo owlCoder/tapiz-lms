@@ -64,8 +64,8 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
               onChange={(e) => handleInputChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               onFocus={(e) => e.target.select()}
-              className={`h-13 w-full rounded-xl border bg-ink-100/60 text-center font-mono text-xl font-bold text-txt-1 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-primary-300 focus:ring-2 focus:ring-primary-300/20 motion-reduce:transition-none ${
-                digit ? "border-primary-300/55 bg-primary-300/7 text-primary-300" : "border-border-hi"
+              className={`h-13 w-full rounded-xl border bg-ink-100/60 text-center font-mono text-xl font-bold text-txt-1 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-txt-1 focus:ring-2 focus:ring-txt-1/10 motion-reduce:transition-none ${
+                digit ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1" : "border-border-hi"
               }`}
             />
           </div>

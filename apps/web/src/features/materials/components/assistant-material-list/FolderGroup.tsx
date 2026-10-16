@@ -34,9 +34,9 @@ export function FolderGroup({
         <button
           type="button"
           onClick={() => setCollapsed((prev) => !prev)}
-          className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-primary-300/8"
+          className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-(--tapiz-selected-soft)"
         >
-          <Icon.Layers size={14} className="text-primary-300" />
+          <Icon.Layers size={14} className="text-txt-3" />
           <span className="flex-1 text-sm font-semibold text-txt-2">{label}</span>
           <span className="text-xs text-txt-4">
             {t("materials.item_other", { count: materials.length })}

@@ -83,7 +83,7 @@ export function SyllabusWeekForm({ subjectId, week, suggestedWeekNumber, isOpen,
       onClose={() => onDone(false)}
       title={week ? t("syllabus.form.editTitle") : t("syllabus.form.title")}
       subtitle={t("syllabus.form.subtitle")}
-      icon={<Icon.Book size={18} className="text-primary-300" />}
+      icon={<Icon.Book size={18} className="text-txt-3" />}
       closeLabel={t("syllabus.form.cancel")}
       footer={
         <div className="flex gap-2">
@@ -128,12 +128,12 @@ export function SyllabusWeekForm({ subjectId, week, suggestedWeekNumber, isOpen,
                   <label
                     key={m.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors ${
-                      isSelected ? "border-primary-300/40 bg-primary-300/8" : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-primary-300/8"
+                      isSelected ? "border-primary-300/40 bg-primary-300/8" : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
                     }`}
                   >
                     <Icon.Checkbox checked={isSelected} onChange={() => toggleMaterial(m.id)} size="md" />
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-[color-mix(in_srgb,var(--color-primary-300)_14%,var(--color-ink-100))]">
-                      <Icon.FileText size={14} className="text-primary-300" />
+                      <Icon.FileText size={14} className="text-txt-3" />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-txt-1">{m.title}</p>

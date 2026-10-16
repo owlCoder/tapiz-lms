@@ -122,7 +122,7 @@ export function TapizCaptcha({ onVerified }: Props) {
                   className={`flex items-center justify-center rounded-lg border-2 p-3.5 transition-all duration-150 cursor-pointer
                     ${isWrong
                       ? "border-warn/40 bg-warn/10 text-warn"
-                      : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-primary-300/10 hover:text-primary-400"
+                      : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-(--tapiz-selected-soft) hover:text-txt-1"
                     }`}
                 >
                   <div className="text-current">{icon.icon}</div>

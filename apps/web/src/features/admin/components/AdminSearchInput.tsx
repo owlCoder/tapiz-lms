@@ -14,7 +14,7 @@ export function AdminSearchInput({ value, onChange, placeholder, width = 340 }: 
       onChange={onChange}
       placeholder={placeholder}
       style={{ width: "100%", maxWidth: width }}
-      inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+      inputClassName="w-full pr-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-txt-1"
       iconClassName="text-txt-4"
       clearable={false}
     />

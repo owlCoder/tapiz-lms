@@ -33,7 +33,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
       onClose={onClose}
       title={t("copyColumns.title")}
       subtitle={t("copyColumns.subtitle")}
-      icon={<Copy size={18} className="text-primary-300" />}
+      icon={<Copy size={18} className="text-txt-3" />}
       closeLabel={t("copyColumns.cancel")}
       footer={
         <div className="flex gap-2">

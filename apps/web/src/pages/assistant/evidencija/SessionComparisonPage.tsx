@@ -171,7 +171,7 @@ export default function SessionComparisonPage() {
 
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-              <span className="rounded-md border border-primary-300/16 bg-primary-300/8 px-2.5 py-1 text-xs font-medium text-primary-300">
+              <span className="rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-medium text-txt-1">
                 A: #{sessionAMeta.sessionNumber} - {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
@@ -185,7 +185,7 @@ export default function SessionComparisonPage() {
         {!bothSelected && (
           <Surface padding="none" className="overflow-hidden">
             <EmptyState glyph="attendance"
-              icon={<Compare size={38} className="text-primary-300" />}
+              icon={<Compare size={38} className="text-txt-3" />}
               title={t("session.comparisonPage.emptyTitle")}
               description={t("session.comparisonPage.emptyBody")}
               size="large"

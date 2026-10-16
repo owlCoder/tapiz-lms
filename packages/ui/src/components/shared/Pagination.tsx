@@ -82,7 +82,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
                 onClick={() => onChange(entry)}
                 className={`h-7 w-7 rounded-sm border text-[12px] font-medium transition-colors ${
                   page === entry
-                    ? "border-primary-300 bg-primary-300/10 text-primary-300"
+                    ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                     : "border-border text-txt-3 hover:border-border-hi hover:text-txt-1"
                 }`}
               >

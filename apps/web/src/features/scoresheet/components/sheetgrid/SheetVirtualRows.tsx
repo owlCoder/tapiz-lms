@@ -120,7 +120,7 @@ export function SheetVirtualRows({
             key={row.id}
             data-index={virtualRow.index}
             ref={virtualizer.measureElement}
-            className={`group transition-colors hover:bg-primary-300/6 ${isOdd ? "bg-ink-200/25" : ""}`}
+            className={`group transition-colors hover:bg-(--tapiz-selected-soft) ${isOdd ? "bg-ink-200/25" : ""}`}
           >
             <td className={`scoresheet-frozen-student border-b border-r border-border/55 px-0 py-0 ${isOdd ? "bg-ink-200" : "bg-ink-100"}`}>
               <div className="flex items-center gap-1.5">

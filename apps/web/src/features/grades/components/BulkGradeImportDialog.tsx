@@ -56,7 +56,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
     <SidePanel
       isOpen={isOpen}
       onClose={onClose}
-      icon={<FileUpload size={18} className="text-primary-300" />}
+      icon={<FileUpload size={18} className="text-txt-3" />}
       title={t("bulkImport.title")}
       subtitle={t("bulkImport.subtitle")}
       closeLabel={t("bulkImport.cancel")}

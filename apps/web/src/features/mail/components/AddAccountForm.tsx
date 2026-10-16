@@ -147,7 +147,7 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
       onClose={() => onDone(false)}
       title={t("addAccount.title")}
       subtitle={t("addAccount.subtitle")}
-      icon={<Icon.Mail size={18} className="text-primary-300" />}
+      icon={<Icon.Mail size={18} className="text-txt-3" />}
       closeLabel={t("addAccount.cancel")}
       footer={
         <div className="flex flex-col gap-2">

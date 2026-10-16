@@ -63,10 +63,10 @@ export function PendingApprovalsPanel() {
     <div className="space-y-3">
       <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-txt-2">
-          <Icon.ClipboardCheck size={14} className="text-primary-300" />
+          <Icon.ClipboardCheck size={14} className="text-txt-3" />
           {t("approval.title")}
         </div>
-        <span className="rounded-full bg-primary-300/8 px-2 py-0.5 text-xs font-semibold text-primary-300">{pending.length}</span>
+        <span className="rounded-full bg-(--tapiz-bg-surface-muted) px-2 py-0.5 text-xs font-semibold text-txt-2">{pending.length}</span>
       </Surface>
 
       {isLoading && (

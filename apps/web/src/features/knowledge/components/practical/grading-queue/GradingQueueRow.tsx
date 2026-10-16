@@ -19,13 +19,13 @@ export function GradingQueueRow({ item, onOpen }: GradingQueueRowProps) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate text-sm font-semibold text-txt-1 transition-colors group-hover:text-primary-300">
+            <h3 className="truncate text-sm font-semibold text-txt-1 transition-colors group-hover:text-txt-1">
               {item.studentName}
             </h3>
             {overdue ? <Badge variant="danger">{t("gradingQueue.overdue")}</Badge> : null}
           </div>
           <p className="mt-1 truncate text-sm text-txt-3">{item.activityTitle}</p>
-          <span className="mt-2 inline-flex rounded-lg border border-primary-300/14 bg-primary-300/6 px-2.5 py-1 text-xs font-medium text-primary-300">
+          <span className="mt-2 inline-flex rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-medium text-txt-1">
             {item.subjectName}
           </span>
         </div>

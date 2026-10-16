@@ -130,7 +130,7 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
         isOpen={open}
         onClose={closePanel}
         title={t("banks.importSectionTitle")}
-        icon={<Icon.FileUpload size={18} className="text-primary-300" />}
+        icon={<Icon.FileUpload size={18} className="text-txt-3" />}
         closeLabel={t("banks.cancel")}
       >
         <div className="space-y-4">

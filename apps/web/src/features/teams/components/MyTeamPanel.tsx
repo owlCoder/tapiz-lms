@@ -31,7 +31,7 @@ export function MyTeamPanel({ subjectId }: MyTeamPanelProps) {
           <p className="text-sm font-semibold text-txt-1">{team.name}</p>
           <p className="text-xs text-txt-4">{t("teams.card.memberCount", { count: team.members.length })}</p>
         </div>
-        <span className="rounded-full border border-primary-300/15 bg-primary-300/8 px-2.5 py-1 text-xs font-semibold text-primary-300">{team.members.length}</span>
+        <span className="rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-semibold text-txt-1">{team.members.length}</span>
       </div>
       <div className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4">
         {team.members.map((m) => (

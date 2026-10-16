@@ -16,7 +16,7 @@ export function SettingsProfileCard() {
 
   return (
     <div className="relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl border border-border/60 bg-linear-to-b from-ink-300 to-ink-200 p-4 shadow-sm">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 -z-10 size-32 rounded-full bg-primary-300/12 blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 -z-10 size-32 rounded-full bg-txt-1/6 blur-2xl" />
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-txt-1 text-sm font-semibold tracking-wide text-ink-200">
         {initials}
       </span>

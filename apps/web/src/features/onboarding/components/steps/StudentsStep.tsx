@@ -11,7 +11,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       <div className="rounded-lg">
         {stepKeys.map((key, i) => (
           <div key={key} className="flex gap-3 p-4 bg-tint-lavender rounded-lg mb-1.5">
-            <div className="w-6 h-6 rounded-full bg-primary-300/15 text-primary-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-6 h-6 rounded-full bg-(--tapiz-bg-surface-muted) text-txt-2 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
               {i + 1}
             </div>
             <p className="text-sm text-txt-1 leading-relaxed">

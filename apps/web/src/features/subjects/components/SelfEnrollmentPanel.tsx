@@ -166,7 +166,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
   const { t } = useTranslation("subjects");
   return (
     <div
-      className="flex items-center justify-between gap-3 rounded-lg border border-border/70 bg-ink-200 px-3 py-3 transition-colors hover:border-primary-300/25 hover:bg-primary-300/8"
+      className="flex items-center justify-between gap-3 rounded-lg border border-border/70 bg-ink-200 px-3 py-3 transition-colors hover:border-primary-300/25 hover:bg-(--tapiz-selected-soft)"
       style={{ animationDelay: `${delay}ms` }}
     >
       <div className="min-w-0 flex-1">

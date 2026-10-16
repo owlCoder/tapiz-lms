@@ -146,7 +146,7 @@ export function AccountSection() {
       >
         <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
           <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
-            <div className="grid size-14 shrink-0 place-items-center rounded-full border border-primary-300/35 bg-primary-300/10 text-sm font-bold text-primary-300">
+            <div className="grid size-14 shrink-0 place-items-center rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-sm font-bold text-txt-1">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
@@ -158,7 +158,7 @@ export function AccountSection() {
           <dl className="settings-detail-list divide-y divide-border/50 border-t border-border/50">
             <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] gap-2 px-5 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center">
               <dt className="col-span-2 inline-flex items-center gap-2 text-sm font-medium text-txt-2 sm:col-span-1">
-                <Mail size={14} className="text-primary-300" />
+                <Mail size={14} className="text-txt-3" />
                 {tDashboard("profileCard.email", { defaultValue: "Email" })}
               </dt>
               <dd className="min-w-0 truncate text-sm font-semibold text-txt-1">{displayEmail}</dd>
@@ -185,7 +185,7 @@ export function AccountSection() {
             {hasLastLogin ? (
               <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
                 <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
-                  <Clock size={14} className="text-primary-300" />
+                  <Clock size={14} className="text-txt-3" />
                   {tDashboard("profileCard.lastLogin")}
                 </dt>
                 <dd className="text-sm font-semibold text-txt-1">{formatDateTime(lastLoginAt)}</dd>
@@ -194,7 +194,7 @@ export function AccountSection() {
             {activeProfile?.createdAt ? (
               <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
                 <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
-                  <Calendar size={14} className="text-primary-300" />
+                  <Calendar size={14} className="text-txt-3" />
                   {tDashboard("profileCard.created")}
                 </dt>
                 <dd className="text-sm font-semibold text-txt-1">{formatDateTime(activeProfile.createdAt)}</dd>
@@ -238,7 +238,7 @@ export function AccountSection() {
               {user?.facultyLogoUrl ? (
                 <img src={user.facultyLogoUrl} alt={facultyName} className="faculty-logo size-full object-contain p-1.5" />
               ) : (
-                <span className="text-sm font-bold text-primary-300">{facultyInitials || "—"}</span>
+                <span className="text-sm font-bold text-txt-1">{facultyInitials || "—"}</span>
               )}
             </div>
             <div className="min-w-0">
@@ -249,14 +249,14 @@ export function AccountSection() {
           <dl className="settings-detail-list divide-y divide-border/50 border-t border-border/50">
             <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
               <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
-                <University size={14} className="text-primary-300" />
+                <University size={14} className="text-txt-3" />
                 {tCommon("institutionSetup.universityLabel")}
               </dt>
               <dd className="text-sm font-semibold text-txt-1">{universityName}</dd>
             </div>
             <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
               <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
-                <Faculty size={14} className="text-primary-300" />
+                <Faculty size={14} className="text-txt-3" />
                 {tCommon("institutionSetup.facultyLabel")}
               </dt>
               <dd className="text-sm font-semibold text-txt-1">{facultyName}</dd>

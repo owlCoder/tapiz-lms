@@ -89,7 +89,7 @@ export function DirectComparison({
                   </div>
                 </div>
 
-                <div className="flex self-center rounded bg-primary-300/8 px-1 text-xs font-semibold text-primary-300">
+                <div className="flex self-center rounded bg-(--tapiz-bg-surface-muted) px-1 text-xs font-semibold text-txt-2">
                   {t("compare.vs")}
                 </div>
 

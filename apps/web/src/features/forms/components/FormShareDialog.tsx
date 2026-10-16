@@ -62,7 +62,7 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
       onClose={onClose}
       title={t("share.title")}
       subtitle={t("share.subtitle")}
-      icon={<Icon.Users size={18} className="text-primary-300" />}
+      icon={<Icon.Users size={18} className="text-txt-3" />}
       closeLabel={t("share.cancel")}
       footer={
         subjectId == null ? undefined : (

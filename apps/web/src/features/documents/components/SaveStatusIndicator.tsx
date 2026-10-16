@@ -54,7 +54,7 @@ export function SaveStatusIndicator({ status, leaseState, reason }: Props) {
     if (savedFadePhase === "hidden") return null;
     return (
       <span
-        className="inline-flex items-center gap-1.5 rounded-lg bg-primary-300/8 px-2 py-1 text-2xs font-semibold text-primary-300"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-(--tapiz-bg-surface-muted) px-2 py-1 text-2xs font-semibold text-txt-2"
         style={{
           opacity: savedFadePhase === "fading" ? 0 : 1,
           transition: savedFadePhase === "fading" ? "opacity 0.4s ease" : "none",

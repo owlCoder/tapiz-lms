@@ -152,7 +152,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
           title={t("filter.title")}
           subtitle={t("filter.subtitle")}
           width="md"
-          icon={<Intersect size={18} className="text-primary-300" />}
+          icon={<Intersect size={18} className="text-txt-3" />}
           closeLabel={t("filter.reset")}
         >
           <SheetFilterPanel
@@ -236,7 +236,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
         onClose={() => setIsStatsOpen(false)}
         title={t("statsTab")}
         width="xl"
-        icon={<BarChart size={18} className="text-primary-300" />}
+        icon={<BarChart size={18} className="text-txt-3" />}
       >
         <StatsPanel sheet={sheet} />
       </SidePanel>

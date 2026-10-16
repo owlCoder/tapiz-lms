@@ -117,7 +117,7 @@ export function EditStudentModal({ student, isOpen, saving, onSave, onCancel }: 
       onClose={onCancel}
       title={t("students.edit.title")}
       subtitle={activeStudent ? `${activeStudent.lastName} ${activeStudent.firstName}` : undefined}
-      icon={<Edit size={18} className="text-primary-300" />}
+      icon={<Edit size={18} className="text-txt-3" />}
       closeLabel={t("students.edit.cancel")}
       footer={
         <div className="flex gap-2">

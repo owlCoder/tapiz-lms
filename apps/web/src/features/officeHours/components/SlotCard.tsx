@@ -77,7 +77,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
-                <p className="text-base font-semibold text-txt-1 group-hover:text-primary-300">
+                <p className="text-base font-semibold text-txt-1 group-hover:text-txt-1">
                   {formatTime(slot.startsAt)} - {endTime}
                 </p>
 
@@ -104,7 +104,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                   <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs ${
                     isFull
                       ? "border-warn/50 bg-warn/10 text-warn"
-                      : "border-primary-300/16 bg-primary-300/8 text-primary-300"
+                      : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   }`}>
                     <Icon.Users size={11} className="shrink-0" />
                     {slot.bookingCount}/{slot.maxBookings}
@@ -179,7 +179,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
           onClose={() => setShowBookingsModal(false)}
           title={t("officeHours.attendeesTitle")}
           subtitle={t("officeHours.attendeesSubtitle", { count: confirmedBookings.length })}
-          icon={<Icon.Users size={18} className="text-primary-300" />}
+          icon={<Icon.Users size={18} className="text-txt-3" />}
           width="md"
           closeLabel={t("officeHours.form.cancel")}
           footer={

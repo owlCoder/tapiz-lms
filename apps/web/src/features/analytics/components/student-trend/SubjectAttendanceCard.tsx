@@ -61,7 +61,7 @@ function SubjectAttendanceEmptyCard({ subject, message }: { subject: Subject; me
   return (
     <div className="w-full self-start overflow-hidden rounded-lg border border-border bg-ink-200">
       <div className="flex items-start gap-2.5 border-b border-border px-4 py-3.5">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
           <Book size={16} />
         </div>
         <div>
@@ -133,7 +133,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
     <div className="rounded-lg border border-border bg-ink-200 flex flex-col animate-fade-in-up">
       <div className="border-b border-border px-4.5 py-3.5 flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
             <Book size={16} />
           </div>
           <div className="min-w-0">

@@ -67,7 +67,7 @@ export function DayCell({
         hasSessions && !disabled
           ? isToday
             ? "cursor-pointer group hover:brightness-110"
-            : "cursor-pointer group hover:border-primary-300/25 hover:bg-primary-300/10"
+            : "cursor-pointer group hover:border-primary-300/25 hover:bg-(--tapiz-selected-soft)"
           : "cursor-default",
         isToday ? "border-primary-500 bg-primary-500 shadow-sm" : "",
         className,

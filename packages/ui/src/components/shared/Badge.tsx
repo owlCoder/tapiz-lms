@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type Variant = "default" | "success" | "warning" | "danger" | "info" | "muted";
 
 const variantClasses: Record<Variant, string> = {
-  default: "border-(--tapiz-accent) text-(--tapiz-accent) bg-(--tapiz-accent-soft)",
+  default: "border-(--tapiz-card-border) text-(--tapiz-text-secondary) bg-(--tapiz-bg-surface-muted)",
   success: "border-(--tapiz-success) text-(--tapiz-success) bg-(--tapiz-success-soft)",
   warning: "border-(--tapiz-warning) text-(--tapiz-warning) bg-(--tapiz-warning-soft)",
   danger: "border-(--tapiz-danger) text-(--tapiz-danger) bg-(--tapiz-danger-soft)",

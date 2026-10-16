@@ -44,7 +44,7 @@ export function TagDistributionPanel({
                 <input
                   type="number"
                   min={0}
-                  className="rounded-md h-8 w-16 shrink-0 border border-border bg-ink-200 px-2 text-center text-xs font-semibold text-txt-1 outline-none transition-colors focus:border-primary-300/40"
+                  className="rounded-md h-8 w-16 shrink-0 border border-border bg-ink-200 px-2 text-center text-xs font-semibold text-txt-1 outline-none transition-colors focus:border-txt-1"
                   value={tagDistribution[tag.id] ?? ""}
                   onChange={(event) =>
                     onTagDistributionChange((currentDistribution) => ({

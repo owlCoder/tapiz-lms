@@ -71,7 +71,7 @@ export function CreateSlotForm({ isOpen, onDone }: CreateSlotFormProps) {
       onClose={() => onDone(false)}
       title={t("officeHours.form.title")}
       subtitle={t("officeHours.form.subtitle")}
-      icon={<Icon.OfficeHours size={18} className="text-primary-300" />}
+      icon={<Icon.OfficeHours size={18} className="text-txt-3" />}
       closeLabel={t("officeHours.form.cancel")}
       footer={
         <div className="flex gap-2">

@@ -60,7 +60,7 @@ export function TableEmptyState({
     >
       {/* Bare glyph, no tile: the surface above already bounds this state, and a
           bordered square behind the mark read as a second nested one. */}
-      <div className="mb-3 flex items-center justify-center text-primary-300">
+      <div className="mb-3 flex items-center justify-center text-txt-1">
         <EmptyStateGlyph name={glyph} size={isCompact ? 60 : 72} />
       </div>
       <p

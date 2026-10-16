@@ -28,8 +28,8 @@ export function InfoBanner(props: InfoBannerProps) {
           ? "bg-tint-peach border-signal-400/30 text-signal-500"
           : "bg-(--tapiz-bg-surface-muted) border-(--tapiz-card-border) text-txt-2";
 
-    // Info stays neutral (ink text, accent icon) so it never competes with the page's primary action.
-    const iconTone = variant === "info" ? "text-primary-300" : "";
+    // Info stays neutral (secondary text and icon) so it never competes with the page's primary action.
+    const iconTone = variant === "info" ? "text-txt-3" : "";
     const icon = variant === "lock"
       ? <Lock size={15} className="shrink-0" />
       : <Info size={15} className={`shrink-0 ${iconTone}`} />;

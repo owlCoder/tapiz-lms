@@ -85,9 +85,9 @@ export function QuestionBankDetail({
       : t("banks.newQuestion")
     : t("banks.viewQuestions");
   const panelIcon = showForm ? (
-    isEditing ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />
+    isEditing ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />
   ) : (
-    <Eye size={18} className="text-primary-300" />
+    <Eye size={18} className="text-txt-3" />
   );
 
   // Action buttons always live at the bottom of the SidePanel (footer slot).

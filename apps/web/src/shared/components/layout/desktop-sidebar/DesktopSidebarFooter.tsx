@@ -27,7 +27,7 @@ function getRoleLabel(user: AuthUser | null, t: (key: string) => string): string
 }
 
 const toolButtonClass =
-  "flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-txt-3 transition-[background-color,border-color,color] hover:border-border/50 hover:bg-ink-100/60 hover:text-primary-300";
+  "flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-txt-3 transition-[background-color,border-color,color] hover:border-border/50 hover:bg-ink-100/60 hover:text-txt-1";
 
 export function DesktopSidebarFooter({
   user,
@@ -52,12 +52,12 @@ export function DesktopSidebarFooter({
               <div className="truncate text-sm font-semibold text-txt-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <span className="mt-1 inline-flex items-center whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/8 px-2 py-0.5 text-3xs font-semibold text-primary-300">
+              <span className="mt-1 inline-flex items-center whitespace-nowrap rounded-full border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) px-2 py-0.5 text-3xs font-semibold text-txt-2">
                 {getRoleLabel(user, t)}
               </span>
               {institutionLabel && (
                 <div
-                  className="mt-1.5 max-w-full truncate text-2xs font-semibold text-signal-500"
+                  className="mt-1.5 max-w-full truncate text-2xs font-semibold text-txt-3"
                   title={institutionTooltip}
                 >
                   <span className="truncate">{institutionLabel}</span>

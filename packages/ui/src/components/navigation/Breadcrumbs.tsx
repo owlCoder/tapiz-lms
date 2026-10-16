@@ -20,7 +20,7 @@ export function Breadcrumbs({ items, separator = "/", className = "" }: Breadcru
           <li key={index} className="flex items-center gap-2">
             {index > 0 ? <span aria-hidden="true" className="text-(--tapiz-text-disabled)">{separator}</span> : null}
             {item.href && !item.current ? (
-              <a className="hover:text-(--tapiz-accent)" href={item.href}>{item.label}</a>
+              <a className="hover:text-(--tapiz-text-primary) hover:underline underline-offset-4" href={item.href}>{item.label}</a>
             ) : (
               <span aria-current={item.current ? "page" : undefined} className={item.current ? "text-(--tapiz-text-primary)" : ""}>{item.label}</span>
             )}

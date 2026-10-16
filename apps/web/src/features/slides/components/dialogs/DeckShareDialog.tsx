@@ -104,7 +104,7 @@ export function DeckShareDialog({
       onClose={onClose}
       title={t("share.title")}
       subtitle={deckTitle}
-      icon={<Icon.Users size={18} className="text-primary-300" />}
+      icon={<Icon.Users size={18} className="text-txt-3" />}
       closeLabel={t("share.cancel")}
       footer={
         <div className="flex gap-2">

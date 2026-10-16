@@ -40,6 +40,7 @@ The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is
 - `EmptyStateGlyph` has its own `--tapiz-empty-glyph-opacity` (0.7 dark / 0.45 light) instead of the faint edge-glyph `tapiz-glyph` opacity, so the empty-state icon is clearly visible on dark.
 - **Breaking: color skins removed.** `TAPIZ_SKINS`, `TAPIZ_SKIN_IDS`, `applyTapizSkin`, `clearTapizSkin` and the `html[data-skin]` blocks are gone. The former Ocean palette is now the only palette (`html:root` blocks in `theme.css`).
 - Icons: `Contrast`, `LayoutDashboard`, `Rows3`.
+- Monochrome chrome: `--tapiz-selected`, `--tapiz-selected-fg`, `--tapiz-selected-soft`, `--tapiz-selected-border`. Switch, Checkbox, RadioButton, Pagination, Stepper, FileDropzone, ActionMenu, Badge (default), EmptyState glyph, ConfirmDialog and InfoBanner no longer use the accent; `StatusBadge` `active` is the success tone.
 - `LandingNavbarShell` theme toggle is a round sun/moon icon button (same control family as the navbar icon buttons) instead of a sliding switch.
 - Disabled `btn-primary` renders as an inactive muted control instead of a 40% inverse fill (a muddy gray slab on dark).
 - `Accordion` no longer renders `meta` and the title inside one wide button; the row is a flex container with the toggle, optional `actions` and `meta`. Consumers that put buttons inside `title` should move them to `actions` (nested buttons are invalid HTML).

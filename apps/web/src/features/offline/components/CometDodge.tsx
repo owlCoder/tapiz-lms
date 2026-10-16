@@ -19,7 +19,7 @@ export function CometDodge() {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none" />
 
       <div className="absolute top-3 left-3 flex items-center gap-1.5 text-txt-1 text-sm font-bold">
-        <Zap size={14} className="text-primary-300" aria-hidden="true" />
+        <Zap size={14} className="text-txt-3" aria-hidden="true" />
         {score}
       </div>
       {best > 0 && (

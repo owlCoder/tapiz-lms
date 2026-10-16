@@ -13,7 +13,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
 
   if (scopedAtRisk.length === 0) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-primary-300/15 bg-tint-lavender px-4 py-3 text-sm text-primary-300">
+      <div className="flex items-center gap-2 rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-4 py-3 text-sm text-txt-1">
         <Check size={16} />
         {activeSessionType
           ? t("reportCard.allOkType", { type: activeSessionType })

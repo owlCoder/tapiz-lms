@@ -18,7 +18,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
           <FileText size={18} />
         </span>
         <div className="min-w-0">
-          <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-2xs font-semibold text-primary-300">
+          <span className="inline-flex rounded-md bg-(--tapiz-bg-surface-muted) px-2 py-0.5 text-2xs font-semibold text-txt-2">
             {row.subjectCode}
           </span>
           <h3 className="mt-1 truncate text-base font-semibold text-txt-1">{row.subjectName}</h3>
@@ -37,7 +37,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
 
         <Link
           to="/dashboard/grades"
-          className="group flex items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4 transition-colors hover:border-primary-300/25 hover:bg-primary-300/6"
+          className="group flex items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4 transition-colors hover:border-primary-300/25 hover:bg-(--tapiz-selected-soft)"
         >
           <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             <Table size={17} />
@@ -46,7 +46,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
             <span className="block text-xs font-medium text-txt-3">{t("subjectCard.sheetsLabel")}</span>
             <span className="mt-1 block text-xl font-semibold text-txt-1">{row.sheetCount}</span>
           </span>
-          <ChevronRight size={15} className="ml-auto text-txt-4 transition-transform group-hover:translate-x-0.5 group-hover:text-primary-300" />
+          <ChevronRight size={15} className="ml-auto text-txt-4 transition-transform group-hover:translate-x-0.5 group-hover:text-txt-1" />
         </Link>
       </div>
 

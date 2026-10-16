@@ -15,7 +15,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
   return (
     <div className="flex items-start gap-3">
       <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
-        <Icon.FileText size={14} className="text-primary-300" />
+        <Icon.FileText size={14} className="text-txt-3" />
       </div>
 
       <div className="min-w-0 flex-1">

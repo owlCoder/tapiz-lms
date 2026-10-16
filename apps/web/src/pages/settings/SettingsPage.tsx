@@ -109,7 +109,7 @@ export default function SettingsPage() {
         onChange={(event) => setQuery(event.target.value)}
         placeholder={t("page.search")}
         aria-label={t("page.search")}
-        className="h-10 w-full rounded-xl border border-border/60 bg-ink-200 pl-10 pr-3 text-sm text-txt-1 placeholder:text-txt-4 focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-300/25"
+        className="h-10 w-full rounded-xl border border-border/60 bg-ink-200 pl-10 pr-3 text-sm text-txt-1 placeholder:text-txt-4 focus:border-txt-1 focus:outline-none focus:ring-2 focus:ring-txt-1/10"
       />
     </label>
   );

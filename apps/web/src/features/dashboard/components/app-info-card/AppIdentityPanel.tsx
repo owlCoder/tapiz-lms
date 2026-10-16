@@ -31,7 +31,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
             ))}
           </div>
         </div>
-        <span className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold text-primary-300 border border-primary-300/30 bg-primary-300/8">
+        <span className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold text-txt-1 border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)">
           RELEASE
         </span>
       </div>
@@ -53,7 +53,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
             className="group flex items-center justify-between rounded-lg border border-border/60 bg-ink-300/30 px-3.5 py-3 transition-colors hover:border-primary-300/25 hover:bg-ink-300/70 no-underline"
           >
             <span className="text-xs text-txt-2 group-hover:text-txt-1 transition-colors">{t(`appInfo.${key}`)}</span>
-            <span className="text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
+            <span className="text-txt-4 group-hover:text-txt-1 group-hover:translate-x-0.5 transition-all">
               <ArrowIcon />
             </span>
           </Link>

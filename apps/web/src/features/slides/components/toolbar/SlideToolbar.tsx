@@ -234,7 +234,7 @@ export function SlideToolbar({
                   disabled={lockPending}
                   title={t("lock.unlockHint")}
                   aria-label={t("lock.unlockAction")}
-                  className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-primary-300/35 bg-primary-300/10 px-1.5 text-primary-300 transition-colors hover:bg-primary-300/20 disabled:opacity-60"
+                  className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-1.5 text-txt-1 transition-colors hover:bg-(--tapiz-selected-soft) disabled:opacity-60"
                 >
                   {lockPending
                     ? <Icon.RefreshCw size={13} className="animate-spin" />

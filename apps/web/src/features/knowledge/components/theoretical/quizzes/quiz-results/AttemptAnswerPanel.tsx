@@ -22,7 +22,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
     <div className="rounded-lg border border-border-hi bg-ink-200">
       <div className="flex items-center justify-between border-b border-border-hi px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <CheckSquare size={13} className="text-primary-300" />
+          <CheckSquare size={13} className="text-txt-3" />
           <span className="text-xs font-semibold text-txt-2">
             {t("quiz.colReview")}
             {data && (

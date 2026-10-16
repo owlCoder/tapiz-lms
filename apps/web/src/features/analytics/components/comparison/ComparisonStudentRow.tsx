@@ -9,7 +9,7 @@ interface Props {
 export function ComparisonStudentRow({ row, delay }: Props) {
   return (
     <div
-      className="flex min-h-18 items-center gap-3 rounded-xl border border-border/50 bg-ink-300/30 px-4 py-3 transition-colors hover:border-primary-300/28 hover:bg-primary-300/5 [animation:var(--animate-slide-in-right)]"
+      className="flex min-h-18 items-center gap-3 rounded-xl border border-border/50 bg-ink-300/30 px-4 py-3 transition-colors hover:border-primary-300/28 hover:bg-(--tapiz-selected-soft) [animation:var(--animate-slide-in-right)]"
       style={{ animationDelay: `${delay}ms` }}
     >
       <UserInitialsAvatar firstName={row.firstName} lastName={row.lastName} size="sm" />

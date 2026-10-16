@@ -52,7 +52,7 @@ export function QuestionMetadataPanel({
       onClose={onClose}
       title={labels.title}
       subtitle={labels.subtitle}
-      icon={<Edit size={18} className="text-primary-300" />}
+      icon={<Edit size={18} className="text-txt-3" />}
       closeLabel={labels.cancel}
       footer={
         <div className="flex gap-2">

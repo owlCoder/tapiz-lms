@@ -33,7 +33,7 @@ export function MobileDrawerExtraEntries({
                 onClick={onSelect}
                 className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] active:scale-95 ${
                   active
-                    ? "border-primary-300/40 bg-tint-lavender text-primary-300"
+                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                     : locked
                       ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60"
                       : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1"
@@ -71,7 +71,7 @@ export function MobileDrawerExtraEntries({
                   itemDisabled
                     ? "cursor-not-allowed border-border/55 bg-ink-300/30 text-txt-4 opacity-50"
                     : active
-                      ? "border-primary-300/40 bg-tint-lavender text-primary-300 active:scale-95"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1 active:scale-95"
                       : locked
                         ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60 active:scale-95"
                         : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1 active:scale-95"

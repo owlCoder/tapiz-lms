@@ -188,7 +188,7 @@ export function QuestionTagsSection({ bankTags, selectedTagIds, onToggleTag }: Q
               onClick={() => onToggleTag(tag.id)}
               className={`rounded-lg border px-2 py-1 text-xs transition-colors ${
                 active
-                  ? "border-primary-300 bg-primary-300/10 text-primary-300"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   : "border-border-hi bg-ink-400 text-txt-3"
               }`}
             >

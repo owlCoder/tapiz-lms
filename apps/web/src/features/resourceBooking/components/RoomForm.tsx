@@ -74,7 +74,7 @@ export function RoomForm({ room, isOpen, onDone }: RoomFormProps) {
       onClose={() => onDone(false)}
       title={isEdit ? t("room.editTitle") : t("room.createTitle")}
       subtitle={t("room.formSubtitle")}
-      icon={isEdit ? <Icon.Edit size={18} className="text-primary-300" /> : <Icon.Plus size={18} className="text-primary-300" />}
+      icon={isEdit ? <Icon.Edit size={18} className="text-txt-3" /> : <Icon.Plus size={18} className="text-txt-3" />}
       closeLabel={t("form.cancel")}
       footer={
         <div className="flex gap-2">

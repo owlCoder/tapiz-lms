@@ -93,7 +93,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
     <div className="w-full max-w-sm mx-auto" style={{ animation: "fadeInUp 0.35s ease both" }}>
       <div className="mb-8">
         <div className="relative inline-flex mb-2 -ml-1">
-          <Shield size={28} className="text-primary-300" />
+          <Shield size={28} className="text-txt-3" />
         </div>
         <h1 className="font-editorial text-2xl text-txt-1">{t("login.twoFactor.title")}</h1>
         <p className="text-txt-3 mt-1.5 text-sm leading-relaxed">

@@ -238,7 +238,7 @@ export function CollectionSidePanel({
       onClose={onClose}
       title={isEdit ? labels.editTitle : labels.createTitle}
       subtitle={isEdit ? labels.editSubtitle : labels.createSubtitle}
-      icon={isEdit ? <Icon.Edit size={18} className="text-primary-300" /> : <Icon.FolderPlus size={18} className="text-primary-300" />}
+      icon={isEdit ? <Icon.Edit size={18} className="text-txt-3" /> : <Icon.FolderPlus size={18} className="text-txt-3" />}
       closeLabel={labels.cancel}
       width="lg"
       footer={

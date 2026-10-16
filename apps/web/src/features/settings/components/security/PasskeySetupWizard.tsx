@@ -51,7 +51,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
                 i < stepIndex
                   ? "bg-primary-300 text-ink-000"
                   : i === stepIndex
-                    ? "bg-primary-300/12 text-primary-300 ring-1 ring-primary-300/35"
+                    ? "bg-(--tapiz-bg-surface-muted) text-txt-2 ring-1 ring-(--tapiz-selected-border)"
                     : "bg-ink-200/70 text-txt-3"
               }`}
             >
@@ -83,7 +83,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
               onKeyDown={(e) => { if (e.key === "Enter" && trimmed) setStep("place"); }}
               maxLength={100}
               placeholder={t("passkeys.labelPlaceholder")}
-              className="min-h-12 w-full rounded-xl border border-border-hi bg-ink-000/65 px-4 text-sm text-txt-1 outline-none transition-[border-color,box-shadow] duration-200 focus:border-primary-300/55 focus-visible:ring-2 focus-visible:ring-primary-300/35 motion-reduce:transition-none"
+              className="min-h-12 w-full rounded-xl border border-border-hi bg-ink-000/65 px-4 text-sm text-txt-1 outline-none transition-[border-color,box-shadow] duration-200 focus:border-txt-1 focus-visible:ring-2 focus-visible:ring-primary-300/35 motion-reduce:transition-none"
             />
             <div className="mt-4 flex flex-col-reverse gap-2 border-t border-border/55 pt-4 sm:flex-row sm:justify-end">
               <Button className="w-full sm:w-auto sm:min-w-36" variant="secondary" icon={<X size={14} />} onClick={onCancel}>
@@ -120,7 +120,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
                 >
                   <span
                     className={`grid size-9 shrink-0 place-items-center rounded-lg ${
-                      active ? "bg-primary-300/12 text-primary-300" : "bg-ink-300/70 text-txt-4"
+                      active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/70 text-txt-4"
                     }`}
                   >
                     {option === "phone" ? <Smartphone size={16} /> : <Laptop size={16} />}

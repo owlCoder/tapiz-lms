@@ -122,7 +122,7 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
         tone === "danger"
           ? "text-signal-400 hover:bg-signal-400/10"
-          : "text-txt-4 hover:bg-primary-300/10 hover:text-primary-300"
+          : "text-txt-4 hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-2"
       }`}
     >
       {icon}

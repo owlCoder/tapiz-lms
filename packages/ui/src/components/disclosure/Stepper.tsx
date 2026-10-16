@@ -15,7 +15,7 @@ export interface StepperProps extends BaseProps {
 
 const tone = {
   complete: "border-(--tapiz-success) bg-(--tapiz-success-soft) text-(--tapiz-success)",
-  current: "border-(--tapiz-accent) bg-(--tapiz-accent-soft) text-(--tapiz-accent)",
+  current: "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)",
   upcoming: "border-(--tapiz-border-subtle) bg-(--tapiz-bg-surface) text-(--tapiz-text-muted)",
   error: "border-(--tapiz-danger) bg-(--tapiz-danger-soft) text-(--tapiz-danger)",
 };

@@ -28,7 +28,7 @@ export function MobileDrawerPinned({ entries, pathname, onSelect }: { entries: N
               to={item.to}
               onClick={onSelect}
               className={`flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-2.5 ${
-                active ? "border-primary-300/40 bg-tint-lavender text-primary-300" : "border-border/55 bg-ink-300/30 text-txt-2"
+                active ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1" : "border-border/55 bg-ink-300/30 text-txt-2"
               }`}
             >
               <MobileNavIcon icon={item.icon} locked={false} sizeClassName="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5" active={active} />

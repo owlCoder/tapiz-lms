@@ -15,7 +15,7 @@ export function RollingQRHeader({ sessionNumberLabel, sessionType, fallbackLabel
         <h3 className="mt-1 truncate font-display text-lg font-semibold text-txt-1">{sessionNumberLabel}</h3>
         <p className="mt-1 truncate text-sm font-medium text-primary-300">{sessionType ?? fallbackLabel}</p>
       </div>
-      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-primary-300/18 bg-primary-300/8 px-3 py-2 text-primary-300">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2 text-txt-1">
         <Clock size={15} />
         <p ref={headerTimerRef} className="font-mono text-lg font-semibold tabular-nums" />
       </div>

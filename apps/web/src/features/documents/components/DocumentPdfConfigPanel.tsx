@@ -89,7 +89,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
                 disabled={!editable || !footer.showPageNumber}
                 value={footer.pageNumberFormat ?? "withTotal"}
                 onChange={(e) => setFooter({ pageNumberFormat: e.target.value as PageNumberFormat })}
-                className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50 disabled:opacity-50"
+                className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-txt-1 disabled:opacity-50"
               >
                 {PAGE_FORMAT_OPTIONS.map((f) => (
                   <option key={f} value={f}>{t(`pdf.pageFormat_${f}`)}</option>
@@ -168,7 +168,7 @@ function AlignSelect({ value, disabled, onChange, t }: {
       disabled={disabled}
       value={value}
       onChange={(e) => onChange(e.target.value as FooterAlign)}
-      className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50 disabled:opacity-50"
+      className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-txt-1 disabled:opacity-50"
     >
       {ALIGN_OPTIONS.map((a) => (
         <option key={a} value={a}>{t(`pdf.align_${a}`)}</option>

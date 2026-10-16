@@ -201,7 +201,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         title={t("practical.submissionsTitle")}
         subtitle={t("practical.submissions", { count: submissions.length })}
         width="lg"
-        icon={<Icon.FileText size={18} className="text-primary-300" />}
+        icon={<Icon.FileText size={18} className="text-txt-3" />}
         closeLabel={t("practical.cancel")}
       >
         {subsLoading ? (

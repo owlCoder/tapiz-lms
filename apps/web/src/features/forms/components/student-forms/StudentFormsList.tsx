@@ -74,7 +74,7 @@ export function StudentFormsList({
 
           <div className="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end">
             {form.hasResponded ? (
-              <span className="flex items-center gap-1 rounded-full bg-primary-300/12 px-2.5 py-1 text-xs font-semibold text-primary-300">
+              <span className="flex items-center gap-1 rounded-full bg-(--tapiz-bg-surface-muted) px-2.5 py-1 text-xs font-semibold text-txt-2">
                 <Check size={12} /> {respondedLabel}
               </span>
             ) : (

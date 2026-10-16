@@ -34,7 +34,7 @@ export function SendNotificationModal({
       onClose={onClose}
       title={t("modal.title")}
       subtitle={subtitle}
-      icon={<Bell size={18} className="text-primary-300" />}
+      icon={<Bell size={18} className="text-txt-3" />}
       closeLabel={t("modal.cancel")}
       footer={
         manager.sent !== null ? (

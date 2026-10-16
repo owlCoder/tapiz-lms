@@ -44,7 +44,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
 
   return (
     <>
-      <div className="tapiz-card tapiz-card-interactive group flex items-center gap-3 px-4 py-3 hover:bg-primary-300/6">
+      <div className="tapiz-card tapiz-card-interactive group flex items-center gap-3 px-4 py-3 hover:bg-(--tapiz-selected-soft)">
         <button
           onClick={() => onToggle(todo.id, !todo.is_done)}
           className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${

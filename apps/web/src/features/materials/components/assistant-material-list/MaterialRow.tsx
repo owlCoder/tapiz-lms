@@ -92,7 +92,7 @@ export function MaterialRow({
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{material.title}</span>
+            <span className="text-base font-semibold text-txt-1 group-hover:text-txt-1">{material.title}</span>
 
             {material.description && (
               <p className="line-clamp-2 text-sm leading-relaxed text-txt-3">{material.description}</p>
@@ -100,11 +100,11 @@ export function MaterialRow({
 
             <div className="mt-1 grid grid-cols-2 gap-2 text-xs text-txt-3">
               <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
-                <Icon.Clock size={13} className="text-primary-300" />
+                <Icon.Clock size={13} className="text-txt-3" />
                 {timeAgo(material.createdAt)}
               </span>
               <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
-                <Icon.FileText size={13} className="text-primary-300" />
+                <Icon.FileText size={13} className="text-txt-3" />
                 {t("materials.item_other", { count: material.attachmentCount })}
               </span>
               {material.publishAt && new Date(material.publishAt) > new Date() && (

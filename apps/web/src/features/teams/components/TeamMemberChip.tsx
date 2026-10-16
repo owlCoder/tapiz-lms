@@ -28,7 +28,7 @@ export function TeamMemberChip({ member, onRemove }: TeamMemberChipProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-lg border border-border bg-ink-200 py-1 pl-1.5 pr-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
+        className="flex items-center gap-2 rounded-lg border border-border bg-ink-200 py-1 pl-1.5 pr-3 transition-colors hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
       >
         <UserInitialsAvatar firstName={member.firstName} lastName={member.lastName} size="sm" />
         <span className="flex min-w-0 flex-col items-start leading-tight">

@@ -43,7 +43,7 @@ export function NewTeamPanel({ subjectId, isOpen, onDone }: NewTeamPanelProps) {
       isOpen={isOpen}
       onClose={() => onDone(false)}
       title={t("teams.createPanel.title")}
-      icon={<Icon.Plus size={18} className="text-primary-300" />}
+      icon={<Icon.Plus size={18} className="text-txt-3" />}
       closeLabel={t("teams.createPanel.cancel")}
       footer={
         <div className="flex gap-2">
@@ -69,7 +69,7 @@ export function NewTeamPanel({ subjectId, isOpen, onDone }: NewTeamPanelProps) {
             onKeyDown={(e) => { if (e.key === "Enter") handleSubmit(); }}
             placeholder={t("teams.createPanel.namePlaceholder")}
             maxLength={100}
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
+            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1"
           />
         </div>
 

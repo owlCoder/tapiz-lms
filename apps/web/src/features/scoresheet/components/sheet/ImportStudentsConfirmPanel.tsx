@@ -16,7 +16,7 @@ export function ImportStudentsConfirmPanel({ isOpen, onConfirm, onClose }: Impor
       onClose={onClose}
       title={t("importStudentsPanel.title")}
       subtitle={t("importStudentsPanel.subtitle")}
-      icon={<UserPlus size={18} className="text-primary-300" />}
+      icon={<UserPlus size={18} className="text-txt-3" />}
       footer={
         <div className="flex gap-2">
           <Button variant="primary" icon={<Check size={14} />} onClick={onConfirm} className="flex-1">
@@ -33,7 +33,7 @@ export function ImportStudentsConfirmPanel({ isOpen, onConfirm, onClose }: Impor
         <ul className="space-y-2.5">
           {(["bulletAdd", "bulletUpdate", "bulletKeep"] as const).map((key) => (
             <li key={key} className="flex items-start gap-2.5 rounded-lg border border-border bg-ink-200 p-3">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary-300/12 text-primary-300">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-(--tapiz-bg-surface-muted) text-txt-2">
                 <Check size={11} />
               </span>
               <span className="text-sm leading-relaxed text-txt-2">{t(`importStudentsPanel.${key}`)}</span>

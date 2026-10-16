@@ -108,7 +108,7 @@ export default function StudentTrendPage() {
               <div className="lg:col-span-1">
                 <Surface padding="none" className="sticky top-6 overflow-hidden">
                   <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
-                    <div className="grid size-9 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+                    <div className="grid size-9 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
                       <User size={16} />
                     </div>
                     <div>

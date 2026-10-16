@@ -19,7 +19,7 @@ export function DesktopSidebarBrand({ collapsed, versionLabel }: DesktopSidebarB
           </span>
           <div className="min-w-0">
             <div className="truncate font-display text-[1.0625rem] font-bold tracking-[-0.02em] text-txt-1">Tapiz LMS</div>
-            <div className="mt-0.5 truncate font-mono text-[0.5625rem] font-semibold tracking-wide text-primary-300">{versionLabel}</div>
+            <div className="mt-0.5 truncate font-mono text-[0.5625rem] font-semibold tracking-wide text-txt-3">{versionLabel}</div>
           </div>
         </div>
       )}

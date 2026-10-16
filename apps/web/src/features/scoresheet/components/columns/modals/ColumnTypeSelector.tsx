@@ -21,7 +21,7 @@ export function ColumnTypeSelector({ value, onChange }: ColumnTypeSelectorProps)
           onClick={() => onChange(t.id)}
           className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-lg border text-xs font-medium transition-all ${
             value === t.id
-              ? "border-primary-500 bg-tint-lavender text-primary-300"
+              ? "border-primary-500 bg-(--tapiz-bg-surface-muted) text-txt-2"
               : "border-border text-txt-2 hover:border-border"
           }`}
         >

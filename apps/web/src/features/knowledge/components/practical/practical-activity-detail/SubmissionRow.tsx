@@ -18,7 +18,7 @@ interface SubmissionRowProps {
 }
 
 const inputClassName =
-  "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300";
+  "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1";
 
 export function SubmissionRow({
   submission,

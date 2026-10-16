@@ -195,7 +195,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
       onClose={onClose}
       title={t("transfer.title")}
       subtitle={t("transfer.subtitle")}
-      icon={<Repeat size={18} className="text-primary-300" />}
+      icon={<Repeat size={18} className="text-txt-3" />}
       closeLabel={t("transfer.cancelBtn")}
       footer={footer}
     >

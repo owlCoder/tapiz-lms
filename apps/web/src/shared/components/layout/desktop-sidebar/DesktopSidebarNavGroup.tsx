@@ -33,10 +33,10 @@ export function DesktopSidebarNavGroup({
           to={group.items[0]?.to ?? "#"}
           title={group.label}
           className={`mx-2.5 flex min-h-10 items-center justify-center rounded-xl border px-0 py-1.5 no-underline transition-[background-color,border-color,color,box-shadow] duration-150 ${
-            hasActive ? "border-primary-300/18 bg-primary-300/10 text-primary-300 shadow-sm" : groupLocked ? "border-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
+            hasActive ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1" : groupLocked ? "border-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
           }`}
         >
-          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${hasActive ? "bg-primary-300/12" : ""}`}>{group.icon}</span>
+          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${hasActive ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : ""}`}>{group.icon}</span>
         </Link>
       ) : (
         <button
@@ -45,10 +45,10 @@ export function DesktopSidebarNavGroup({
           aria-expanded={isOpen}
           onClick={() => onToggle(group.key)}
           className={`group mx-2.5 flex min-h-10 w-[calc(100%-1.25rem)] cursor-pointer items-center gap-2.5 rounded-xl border px-2 py-1.5 text-sm font-semibold transition-[background-color,border-color,color] duration-150 ${
-            hasActive ? "border-border/45 bg-ink-300/40 text-primary-300" : groupLocked ? "border-transparent bg-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent bg-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
+            hasActive ? "border-border/45 bg-ink-300/40 text-txt-1" : groupLocked ? "border-transparent bg-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent bg-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
           }`}
         >
-          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${hasActive ? "bg-primary-300/10" : "text-txt-3 group-hover:bg-ink-100/60 group-hover:text-txt-1"}`}>{group.icon}</span>
+          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${hasActive ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "text-txt-3 group-hover:bg-ink-100/60 group-hover:text-txt-1"}`}>{group.icon}</span>
           <span className="flex-1 text-left tracking-[0.01em]">{group.label}</span>
           {groupLocked && (
             <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
@@ -88,7 +88,7 @@ export function DesktopSidebarNavGroup({
                   itemDisabled
                     ? "cursor-not-allowed border-transparent font-medium text-txt-4 opacity-50"
                     : active
-                      ? "border-primary-300/16 bg-primary-300/10 font-semibold text-txt-1"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) font-semibold text-txt-1"
                       : itemLocked
                         ? "border-transparent font-medium text-txt-4 opacity-70 hover:bg-ink-300/55 hover:text-txt-2"
                         : "border-transparent font-medium text-txt-3 hover:bg-ink-300/55 hover:text-txt-1"
@@ -97,7 +97,7 @@ export function DesktopSidebarNavGroup({
                   <>
                     <span
                       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${
-                        active ? "text-primary-300" : itemLocked || itemDisabled ? "text-txt-4" : "text-txt-4 group-hover:text-txt-2"
+                        active ? "text-txt-1" : itemLocked || itemDisabled ? "text-txt-4" : "text-txt-4 group-hover:text-txt-2"
                       }`}
                     >
                       {item.icon}
@@ -115,7 +115,7 @@ export function DesktopSidebarNavGroup({
                         <Lock size={11} />
                       </span>
                     )}
-                    {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-primary-300 transition-opacity group-hover/pin:opacity-0" />}
+                    {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-txt-1 transition-opacity group-hover/pin:opacity-0" />}
                   </>
                 );
 
@@ -148,7 +148,7 @@ export function DesktopSidebarNavGroup({
 
       {collapsed && hasActive && (
         <div className="flex justify-center pb-0.5">
-          <span className="h-1 w-1 rounded-full bg-primary-300" />
+          <span className="h-1 w-1 rounded-full bg-txt-1" />
         </div>
       )}
     </div>

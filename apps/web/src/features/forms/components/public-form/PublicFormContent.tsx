@@ -41,7 +41,7 @@ export function PublicFormContent({
     <PublicPageShell>
       <div className="mx-auto max-w-xl space-y-4 px-4 py-10">
         {form.closeAt && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-primary-300 bg-primary-300/15 px-4 py-3 text-sm text-primary-300">
+          <div className="flex items-center gap-2.5 rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-4 py-3 text-sm text-txt-1">
             <Clock size={14} className="shrink-0" />
             <span>{openUntilLabel} <strong>{formatPublicFormDateTime(form.closeAt)}</strong></span>
           </div>

@@ -46,7 +46,7 @@ export function AttendanceByTypePanel({
                 flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors sm:shrink-0 sm:whitespace-nowrap
                 ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
                 ${isActive
-                  ? "border-primary-300/30 bg-primary-300/10 text-primary-300 shadow-sm"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1 shadow-sm"
                   : "border-transparent text-txt-3 hover:bg-ink-200 hover:text-txt-1"}
               `}
             >

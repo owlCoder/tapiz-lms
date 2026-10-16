@@ -24,7 +24,7 @@ export function EnrollCodeCard({ subject }: { subject: Subject }) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border bg-ink-200 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-tint-lavender text-primary-300">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-(--tapiz-bg-surface-muted) text-txt-2">
           <Key size={16} />
         </span>
         <div className="min-w-0">
@@ -42,7 +42,7 @@ export function EnrollCodeCard({ subject }: { subject: Subject }) {
               title={copied ? t("enrollCode.copied") : t("enrollCode.copy")}
               className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-ink-400 text-txt-3 transition-colors hover:text-txt-1"
             >
-              {copied ? <Check size={13} className="text-primary-300" /> : <Copy size={13} />}
+              {copied ? <Check size={13} className="text-txt-3" /> : <Copy size={13} />}
             </button>
           </div>
         ) : null}

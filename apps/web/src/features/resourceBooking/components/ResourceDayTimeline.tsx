@@ -140,7 +140,7 @@ export function ResourceDayTimeline({
                     <button
                       type="button"
                       onClick={() => onSelectEmptySlot(suggested)}
-                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-primary-300/50 hover:bg-primary-300/5"
+                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-primary-300/50 hover:bg-(--tapiz-selected-soft)"
                     >
                       <span className="text-sm text-txt-4">
                         {formatTime(seg.start, locale)} – {formatTime(seg.end, locale, true)}

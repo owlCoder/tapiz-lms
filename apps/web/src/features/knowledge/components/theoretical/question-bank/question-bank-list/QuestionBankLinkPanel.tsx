@@ -76,7 +76,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
         isOpen={open}
         onClose={closePanel}
         title={t("banks.link.panelTitle")}
-        icon={<Icon.Link2 size={18} className="text-primary-300" />}
+        icon={<Icon.Link2 size={18} className="text-txt-3" />}
         closeLabel={t("banks.cancel")}
       >
         <div className="space-y-4">
@@ -88,7 +88,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
                   key={subject.id}
                   type="button"
                   onClick={() => setSourceSubjectId(subject.id)}
-                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-ink-200 px-3 py-3 text-left transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
+                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-ink-200 px-3 py-3 text-left transition-colors hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
                 >
                   <span className="min-w-0 truncate text-sm font-semibold text-txt-1">{subject.name}</span>
                   <span className="shrink-0 text-xs text-txt-4">{subject.academicYear}</span>

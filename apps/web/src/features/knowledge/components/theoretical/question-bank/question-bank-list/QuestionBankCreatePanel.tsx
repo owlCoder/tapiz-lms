@@ -32,7 +32,7 @@ export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCre
           <input
             value={newName}
             onChange={(event) => onNameChange(event.target.value)}
-            className="rounded-sm h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-primary-300"
+            className="rounded-sm h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-txt-1"
             placeholder={t("banks.namePlaceholder")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && canCreate) onCreate();

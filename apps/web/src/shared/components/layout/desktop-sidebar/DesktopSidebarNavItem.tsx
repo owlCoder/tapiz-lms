@@ -18,7 +18,7 @@ const itemClassName = (active: boolean, collapsed: boolean, locked: boolean, dis
     disabled
       ? "cursor-not-allowed border-transparent font-medium text-txt-4 opacity-50"
       : active
-        ? "border-primary-300/18 bg-primary-300/10 font-semibold text-txt-1 shadow-sm"
+        ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) font-semibold text-txt-1"
         : locked
           ? "border-transparent font-medium text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2"
           : "border-transparent font-medium text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
@@ -37,7 +37,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active, pinnable = true
           disabled
             ? "text-txt-4"
             : active
-              ? "bg-primary-300/12 text-primary-300"
+              ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
               : locked
                 ? "text-txt-4"
                 : "text-txt-3 group-hover:bg-ink-100/60 group-hover:text-txt-1"
@@ -57,7 +57,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active, pinnable = true
         </span>
       )}
       {!collapsed && active && !locked && !disabled && (
-        <span className="ml-auto h-4 w-1 shrink-0 rounded-full bg-primary-300 transition-opacity group-hover/pin:opacity-0" />
+        <span className="ml-auto h-4 w-1 shrink-0 rounded-full bg-txt-1 transition-opacity group-hover/pin:opacity-0" />
       )}
     </>
   );

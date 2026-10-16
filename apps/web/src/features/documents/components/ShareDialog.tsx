@@ -83,7 +83,7 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
       onClose={onClose}
       title={t("share.title")}
       subtitle={t("share.subtitle")}
-      icon={<Icon.Users size={18} className="text-primary-300" />}
+      icon={<Icon.Users size={18} className="text-txt-3" />}
       closeLabel={t("actions.cancel")}
       footer={
         <div className="flex gap-2">

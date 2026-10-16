@@ -274,7 +274,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
 
       {sheet && (
         <SidePanel
-          icon={<History size={18} className="text-primary-300" />}
+          icon={<History size={18} className="text-txt-3" />}
           isOpen={actions.showHistory}
           onClose={() => actions.setShowHistory(false)}
           title={t("history.title")}

@@ -106,7 +106,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 <button
                   type="button"
                   onClick={() => markAllRead()}
-                  className="rounded-lg px-2.5 py-1.5 text-2xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/8"
+                  className="rounded-lg px-2.5 py-1.5 text-2xs font-semibold text-txt-2 transition-colors hover:bg-(--tapiz-bg-surface-muted)"
                 >
                   {t("bell.markAll")}
                 </button>
@@ -148,7 +148,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 >
                   <span
                     className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${
-                      n.isRead ? "bg-ink-100 text-txt-4" : "bg-primary-300/10 text-primary-300"
+                      n.isRead ? "bg-ink-100 text-txt-4" : "bg-(--tapiz-bg-surface-muted) text-txt-2"
                     }`}
                   >
                     <Bell size={15} />
@@ -181,7 +181,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 <button
                   type="button"
                   onClick={() => setSnooze(null)}
-                  className="shrink-0 rounded-lg px-2 py-1 text-2xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/8"
+                  className="shrink-0 rounded-lg px-2 py-1 text-2xs font-semibold text-txt-2 transition-colors hover:bg-(--tapiz-bg-surface-muted)"
                 >
                   {t("bell.snoozeOff")}
                 </button>

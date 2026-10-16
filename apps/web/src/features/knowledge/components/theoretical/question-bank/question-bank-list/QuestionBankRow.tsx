@@ -70,7 +70,7 @@ export function QuestionBankRow({
               autoFocus
               value={renameValue}
               onChange={(event) => onRenameValueChange(event.target.value)}
-              className="rounded-sm h-8 min-w-0 flex-1 border border-border bg-ink-200 px-2 text-sm text-txt-1 outline-none focus:border-primary-300"
+              className="rounded-sm h-8 min-w-0 flex-1 border border-border bg-ink-200 px-2 text-sm text-txt-1 outline-none focus:border-txt-1"
               onKeyDown={(event) => {
                 if (event.key === "Escape") onRenameCancel();
               }}
@@ -95,7 +95,7 @@ export function QuestionBankRow({
 
         <div className="min-w-0 flex-1">
           <button className="min-w-0 text-left" onClick={() => onOpen(bank.id)}>
-            <span className="block truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{bank.name}</span>
+            <span className="block truncate text-base font-semibold text-txt-1 group-hover:text-txt-1">{bank.name}</span>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
@@ -105,7 +105,7 @@ export function QuestionBankRow({
               {bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}
             </span>
             {bank.isLinked && (
-              <span className="flex items-center gap-1 rounded-full border border-primary-300/20 bg-primary-300/8 px-2 py-0.5 text-2xs text-primary-300">
+              <span className="flex items-center gap-1 rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2 py-0.5 text-2xs text-txt-1">
                 <Icon.Link2 size={10} />
                 {t("banks.link.linkedBadge")}
               </span>

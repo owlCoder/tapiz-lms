@@ -137,7 +137,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
                     {isDownloading ? (
                       <Icon.RefreshCw size={14} className="animate-spin text-primary-300" />
                     ) : (
-                      <Icon.FileText size={14} className="text-primary-300" />
+                      <Icon.FileText size={14} className="text-txt-3" />
                     )}
                     <span className="max-w-50 truncate">{attachment.filename}</span>
                     <span className="text-xs text-txt-4">({Math.ceil(attachment.size / 1024)} KB)</span>

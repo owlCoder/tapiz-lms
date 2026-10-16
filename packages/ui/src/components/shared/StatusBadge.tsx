@@ -21,7 +21,7 @@ const BASE =
 
 const variantStyles: Record<StatusBadgeVariant, string> = {
   default: "border-(--tapiz-border-strong) text-(--tapiz-text-secondary) bg-(--tapiz-bg-surface-muted)",
-  active: "border-(--tapiz-accent) text-(--tapiz-accent) bg-(--tapiz-accent-soft)",
+  active: "border-(--tapiz-success) text-(--tapiz-success) bg-(--tapiz-success-soft)",
   success: "border-(--tapiz-success) text-(--tapiz-success) bg-(--tapiz-success-soft)",
   inactive: "border-(--tapiz-text-disabled) text-(--tapiz-text-disabled) bg-transparent",
   warning: "border-(--tapiz-warning) text-(--tapiz-warning) bg-(--tapiz-warning-soft)",

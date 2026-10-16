@@ -164,7 +164,7 @@ export function DecksEmptyState({ templates, importing, onCreate, onImport }: Pr
                 <ThemePreview template={template} compact />
                 <span className="min-w-0">
                   <span className="block truncate text-xs font-semibold text-txt-1">{template.name}</span>
-                  <span className="mt-1 block truncate text-3xs text-txt-4 group-hover:text-primary-300">
+                  <span className="mt-1 block truncate text-3xs text-txt-4 group-hover:text-txt-1">
                     {t("workspace.previewTheme")}
                   </span>
                 </span>

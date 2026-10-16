@@ -55,14 +55,14 @@ export function RadioButton({
             flex items-center justify-center ${s.outer}
             rounded-full border transition-all duration-150
             ${isChecked
-              ? "bg-ink-400 border-primary-300 shadow-[0_0_0_1px_var(--color-primary-300)]"
-              : "bg-ink-400 border-border-hi group-hover:border-primary-400"
+              ? "bg-ink-400 border-(--tapiz-selected) shadow-[0_0_0_1px_var(--tapiz-selected)]"
+              : "bg-ink-400 border-border-hi group-hover:border-txt-2"
             }
             ${focused ? "ring-1 ring-primary-300" : ""}
           `}
         >
           {isChecked && (
-            <span className={`${s.inner} rounded-full bg-primary-300`} />
+            <span className={`${s.inner} rounded-full bg-(--tapiz-selected)`} />
           )}
         </span>
       </span>

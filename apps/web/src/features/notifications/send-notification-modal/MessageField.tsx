@@ -21,7 +21,7 @@ export function MessageField({ message, onChange }: MessageFieldProps) {
         className={`w-full resize-none rounded-md border px-3 py-2.5 text-sm text-txt-1 outline-none transition-colors duration-150 ${
           isOverLimit
             ? "border-warn bg-ink-300"
-            : "border-border-hi bg-ink-300 focus:border-primary-300"
+            : "border-border-hi bg-ink-300 focus:border-txt-1"
         }`}
         placeholder={t("modal.messagePlaceholder")}
       />

@@ -34,7 +34,7 @@ export function StudentStatsMobile({
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs -ml-1 font-semibold">
+                <span className="px-1.5 py-0.5 bg-(--tapiz-bg-surface-muted) text-txt-2 rounded text-xs -ml-1 font-semibold">
                   {student.smer} {student.indexNumber}/{student.enrollmentYear}
                 </span>
 

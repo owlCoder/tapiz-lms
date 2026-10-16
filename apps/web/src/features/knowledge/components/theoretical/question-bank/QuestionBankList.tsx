@@ -273,7 +273,7 @@ export function QuestionBankList({ subjectId }: Props) {
           isOpen={tagsOpen}
           onClose={() => setTagsOpen(false)}
           title={selectedTagsBank.name}
-          icon={<Icon.Book size={18} className="text-primary-300" />}
+          icon={<Icon.Book size={18} className="text-txt-3" />}
           closeLabel={t("banks.cancel")}
         >
           <div className="space-y-4">

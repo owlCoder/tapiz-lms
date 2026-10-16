@@ -23,7 +23,7 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
         disabled
           ? "border-transparent text-txt-4"
           : active
-            ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+            ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
             : "border-transparent text-txt-2 hover:bg-ink-300/90"
       }`}
     >
@@ -56,7 +56,7 @@ export function LargeToolbarButton({
         disabled
           ? "cursor-not-allowed border-border/40 bg-ink-300/45 opacity-60"
           : active
-            ? "border-primary-300/30 bg-primary-300/12 text-primary-300"
+            ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
             : "border-border/55 bg-ink-300/80 hover:bg-ink-400"
       }`}
     >
@@ -85,7 +85,7 @@ export function RibbonActionButton({
         disabled
           ? "cursor-not-allowed border-transparent text-txt-4"
           : active
-            ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+            ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
             : "border-transparent text-txt-2 hover:bg-ink-300/90"
       }`}
     >
@@ -166,7 +166,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
       title={title}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className="h-7 rounded-lg border border-border/65 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50"
+      className="h-7 rounded-lg border border-border/65 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-txt-1"
       style={{ width }}
     >
       {options.map((o) => (
@@ -197,7 +197,7 @@ export function PasteButton({ label }: { label: string }) {
       title={label}
       className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300/80 text-txt-1"
     >
-      <Icon.Clipboard size={20} className="text-primary-300" />
+      <Icon.Clipboard size={20} className="text-txt-3" />
       <span className="text-[0.5625rem] leading-none">{label}</span>
     </button>
   );

@@ -115,7 +115,7 @@ export function PublishFlashcardsPanel({
       onClose={onClose}
       title={t("publish.title")}
       subtitle={bankName}
-      icon={<Layers size={18} className="text-primary-300" />}
+      icon={<Layers size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("publish.cancel")}
       footer={

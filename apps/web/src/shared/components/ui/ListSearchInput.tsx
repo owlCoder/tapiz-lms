@@ -34,7 +34,7 @@ export function ListSearchInput({
         aria-label={label ?? placeholder}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full rounded-xl border border-border/60 bg-ink-200 pl-9 pr-9 text-sm text-txt-1 outline-none transition-colors placeholder:text-txt-4 focus:border-primary-300/40"
+        className="h-10 w-full rounded-xl border border-border/60 bg-ink-200 pl-9 pr-9 text-sm text-txt-1 outline-none transition-colors placeholder:text-txt-4 focus:border-txt-1"
       />
       {value && (
         <button

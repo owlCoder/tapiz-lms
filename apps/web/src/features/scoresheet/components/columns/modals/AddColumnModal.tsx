@@ -60,7 +60,7 @@ export function AddColumnModal({ isOpen, sheetColumns, onClose, onAdd }: AddColu
       onClose={onClose}
       title={t("colModal.addTitle")}
       subtitle={t("colModal.addSubtitle")}
-      icon={<Plus size={18} className="text-primary-300" />}
+      icon={<Plus size={18} className="text-txt-3" />}
       closeLabel={t("colModal.cancelBtn")}
       footer={
         <div className="flex gap-2">

@@ -95,7 +95,7 @@ export function FinderEntryRow({
             <span
               className={`flex h-5 shrink-0 items-center gap-1 rounded-md border px-1.5 text-3xs font-medium ${
                 entry.badge === "canEdit"
-                  ? "border-primary-300/25 bg-primary-300/10 text-primary-300"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   : "border-border/45 bg-ink-100/70 text-txt-4"
               }`}
             >

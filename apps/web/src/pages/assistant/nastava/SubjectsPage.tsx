@@ -57,7 +57,7 @@ export default function SubjectsPage() {
 
       {controller.confirmActivate && (
         <ConfirmDialog
-          icon={<Info className="text-primary-300" size={20} />}
+          icon={<Info className="text-txt-3" size={20} />}
           title={t("confirm.activateTitle")}
           description={
             <>

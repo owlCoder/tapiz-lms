@@ -22,7 +22,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
               <Compare size={16} />
             </div>
             <div>
@@ -36,7 +36,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
               <Grid size={16} />
             </div>
             <div>
@@ -52,7 +52,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
               <History size={16} />
             </div>
             <div>
@@ -66,7 +66,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
         </div>
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
-            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
               <Info size={16} />
             </div>
             <div>

@@ -9,7 +9,7 @@ interface MobileNavIconProps {
 }
 
 export function MobileNavIcon({ icon, locked, sizeClassName, active = false }: MobileNavIconProps) {
-  const iconTone = active ? "text-primary-300" : "text-txt-3";
+  const iconTone = active ? "text-txt-1" : "text-txt-3";
 
   return (
     <span className={`flex items-center justify-center ${sizeClassName} ${iconTone}`}>

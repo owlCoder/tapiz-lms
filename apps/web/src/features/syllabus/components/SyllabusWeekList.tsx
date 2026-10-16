@@ -69,7 +69,7 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
                       key={att.id}
                       type="button"
                       onClick={() => handleDownload(att.id)}
-                      className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border/60 bg-ink-300/70 px-2.5 py-1.5 text-xs text-txt-2 transition-colors hover:border-primary-300/40 hover:text-primary-300"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border/60 bg-ink-300/70 px-2.5 py-1.5 text-xs text-txt-2 transition-colors hover:border-primary-300/40 hover:text-txt-1"
                     >
                       <Icon.Download size={11} /> {material.title}
                     </button>

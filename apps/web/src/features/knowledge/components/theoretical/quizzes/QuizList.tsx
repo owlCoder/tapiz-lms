@@ -120,7 +120,7 @@ export function QuizList({ subjectId }: Props) {
           isOpen={isResultsPanelOpen}
           onClose={closeResultsPanel}
           title={selectedResultsQuiz.title}
-          icon={<BarChart size={18} className="text-primary-300" />}
+          icon={<BarChart size={18} className="text-txt-3" />}
           closeLabel={t("quiz.cancel")}
         >
           <QuizResults

@@ -69,7 +69,7 @@ export default function TotpSetupWizard({
           }`}>
             <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${
               i < stepIndex ? "bg-primary-500 text-white"
-              : i === stepIndex ? "bg-primary-300/12 text-primary-300"
+              : i === stepIndex ? "bg-(--tapiz-bg-surface-muted) text-txt-2"
               : "bg-ink-100 text-txt-3"
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}

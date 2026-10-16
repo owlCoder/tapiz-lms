@@ -38,12 +38,12 @@ export function DashboardTabs({ items, activeId, onChange, label }: Props) {
               onClick={() => onChange(item.id)}
               className={`group flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition-colors lg:w-full ${
                 isActive
-                  ? "border-primary-300/35 bg-primary-300/12 text-primary-300 shadow-sm"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1 shadow-sm"
                   : "border-transparent text-txt-3 hover:border-border hover:bg-ink-200 hover:text-txt-1"
               }`}
             >
               <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
-                isActive ? "bg-primary-300/14 text-primary-300" : "bg-ink-400 text-txt-4 group-hover:text-txt-2"
+                isActive ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-400 text-txt-4 group-hover:text-txt-2"
               }`}>
                 {item.icon}
               </span>

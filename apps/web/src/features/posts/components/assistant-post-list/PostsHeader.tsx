@@ -11,7 +11,7 @@ export function PostsHeader({ total }: PostsHeaderProps) {
   return (
     <Surface padding="md" className="relative overflow-hidden">
       <p className="relative flex items-center gap-2 text-sm text-txt-3">
-        <Clipboard size={15} className="text-primary-300" />
+        <Clipboard size={15} className="text-txt-3" />
         {t("posts.count", { count: total })}
       </p>
     </Surface>

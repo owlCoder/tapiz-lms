@@ -32,7 +32,7 @@ function Panel({ icon, title, subtitle, children }: PanelProps) {
   return (
     <div className="card">
       <div className="flex items-center gap-3 mb-5">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
           {icon}
         </div>
         <div>
@@ -70,7 +70,7 @@ export function StudentProgressDashboard({
     <div className="space-y-5 animate-fade-in-up">
       {subjectName && (
         <div className="flex items-center gap-2 kicker text-txt-3">
-          <Calendar size={13} className="text-primary-300" />
+          <Calendar size={13} className="text-txt-3" />
           <span>{t("studentProgress.scopedTo", { subject: subjectName })}</span>
         </div>
       )}

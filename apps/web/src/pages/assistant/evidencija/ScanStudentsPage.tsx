@@ -237,7 +237,7 @@ export default function ScanStudentsPage() {
               {!scanning ? (
                 <div className="absolute inset-0 flex items-center justify-center px-6">
                   <div className="max-w-md text-center animate-fade-in">
-                    <span className={`mx-auto mb-4 grid size-16 place-items-center rounded-2xl border ${cameraError ? "border-warn/25 bg-warn/8 text-warn" : "border-primary-300/20 bg-primary-300/8 text-primary-300"}`}>
+                    <span className={`mx-auto mb-4 grid size-16 place-items-center rounded-2xl border ${cameraError ? "border-warn/25 bg-warn/8 text-warn" : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"}`}>
                       <Scan size={25} />
                     </span>
                     <h2 className="font-display text-lg font-semibold text-txt-1">
@@ -267,7 +267,7 @@ export default function ScanStudentsPage() {
                   <span className="tapiz-icon-tile grid size-10 place-items-center rounded-xl"><UserCheck size={17} /></span>
                   <h2 className="font-display text-base font-semibold text-txt-1">{t("scanStudents.page.feedTitle")}</h2>
                 </div>
-                <span className="rounded-lg border border-primary-300/16 bg-primary-300/7 px-2.5 py-1 text-xs font-semibold tabular-nums text-primary-300">
+                <span className="rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-semibold tabular-nums text-txt-1">
                   {t("scanStudents.page.scannedCount", { count: successCount })}
                 </span>
               </div>

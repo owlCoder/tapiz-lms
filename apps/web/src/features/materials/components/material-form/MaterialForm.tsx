@@ -32,7 +32,7 @@ export function MaterialForm({
       onClose={onCancel}
       title={manager.isEdit ? t("materials.formTitleEdit") : t("materials.formTitleNew")}
       subtitle={manager.isEdit ? t("materials.saveChanges") : t("materials.createMaterial")}
-      icon={<Icon.Layers size={18} className="text-primary-300" />}
+      icon={<Icon.Layers size={18} className="text-txt-3" />}
       closeLabel={t("posts.cancel")}
       footer={
         <div className="flex gap-2">

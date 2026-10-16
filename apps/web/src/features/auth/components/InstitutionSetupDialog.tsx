@@ -87,7 +87,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
       onClose={() => { /* required setup - cannot be dismissed until completed */ }}
       title={t("institutionSetup.title")}
       subtitle={t("institutionSetup.badge")}
-      icon={<Layers size={18} className="text-primary-300" />}
+      icon={<Layers size={18} className="text-txt-3" />}
       closeLabel={t("common.save")}
       footer={
         <Button

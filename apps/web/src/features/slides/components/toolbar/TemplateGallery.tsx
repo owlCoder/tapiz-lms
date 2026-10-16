@@ -227,7 +227,7 @@ export function TemplateGallery({
             <div className="flex items-center gap-2">
               <h3 className="text-base font-semibold text-txt-1">{selected.name}</h3>
               {selected.featured ? (
-                <span className="rounded-full bg-primary-300/12 px-2 py-0.5 text-2xs font-semibold text-primary-300">
+                <span className="rounded-full bg-(--tapiz-bg-surface-muted) px-2 py-0.5 text-2xs font-semibold text-txt-2">
                   {t("templateGallery.featured")}
                 </span>
               ) : null}
@@ -259,7 +259,7 @@ export function TemplateGallery({
                     onKeyDown={(event) => {
                       if (event.key === "Enter") void submitCreate();
                     }}
-                    className="w-full rounded-xl border border-border bg-ink-300/50 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-primary-300"
+                    className="w-full rounded-xl border border-border bg-ink-300/50 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-txt-1"
                     autoFocus
                   />
                 </label>
@@ -332,7 +332,7 @@ export function TemplateGallery({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("templateGallery.search")}
-                className="w-full rounded-xl border border-border bg-ink-200/70 py-2.5 pl-10 pr-3 text-sm text-txt-1 outline-none focus:border-primary-300"
+                className="w-full rounded-xl border border-border bg-ink-200/70 py-2.5 pl-10 pr-3 text-sm text-txt-1 outline-none focus:border-txt-1"
               />
             </div>
             <div className="mt-3 flex gap-2 overflow-x-auto pb-1">

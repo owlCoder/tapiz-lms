@@ -37,7 +37,7 @@ export function SRow({
         className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-200 ${
           danger
             ? "bg-warn/8 text-warn"
-            : "bg-primary-300/9 text-primary-300 group-hover:bg-primary-300/13"
+            : "bg-(--tapiz-bg-surface-muted) text-txt-2 group-hover:bg-(--tapiz-bg-surface-muted)"
         }`}
       >
         {icon}
@@ -48,7 +48,7 @@ export function SRow({
         </div>
         <div className="mt-1 text-xs-plus leading-snug text-txt-2">{desc}</div>
       </div>
-      <span className="shrink-0 text-txt-4 transition-colors duration-150 group-hover:text-primary-300">
+      <span className="shrink-0 text-txt-4 transition-colors duration-150 group-hover:text-txt-1">
         {right ?? <ChevronRight size={14} />}
       </span>
     </button>

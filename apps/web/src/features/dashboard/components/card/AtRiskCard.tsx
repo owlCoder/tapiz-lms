@@ -39,7 +39,7 @@ export function AtRiskCard({
     <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm animate-fade-in-up" style={{ animationDelay: "160ms" }}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-3.5">
         <div className="flex items-center gap-[10px]">
-          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
             <Info size={16} />
           </div>
           <div>
@@ -54,7 +54,7 @@ export function AtRiskCard({
           </div>
         </div>
         {students.length > 0 && (
-          <span className="whitespace-nowrap rounded-full border border-primary-300/30 bg-primary-300/12 px-2.5 py-1 text-2xs font-semibold text-primary-300">
+          <span className="whitespace-nowrap rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-2xs font-semibold text-txt-1">
             {students.length} {t("atRiskCard.students")}
           </span>
         )}
@@ -67,7 +67,7 @@ export function AtRiskCard({
             <Select
               value={filterSubject}
               onChange={(e) => setFilterSubject(e.target.value === "all" ? "all" : Number(e.target.value))}
-              className="rounded-sm h-10 w-full border border-border-hi bg-ink-300 px-3 text-sm text-txt-2 outline-none transition-colors focus:border-primary-300"
+              className="rounded-sm h-10 w-full border border-border-hi bg-ink-300 px-3 text-sm text-txt-2 outline-none transition-colors focus:border-txt-1"
             >
               <option value="all">{t("atRiskCard.allSubjects")}</option>
               {subjectOptions.map((s) => (

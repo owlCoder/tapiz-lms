@@ -11,7 +11,7 @@ export const LogoSection = () => {
         <span className="font-display text-sm-plus font-bold leading-tight tracking-tight text-txt-1">
           Tapiz LMS
         </span>
-        <span className="font-mono text-3xs font-semibold leading-tight text-primary-300">
+        <span className="font-mono text-3xs font-semibold leading-tight text-txt-3">
           v{__APP_VERSION__}
         </span>
       </span>

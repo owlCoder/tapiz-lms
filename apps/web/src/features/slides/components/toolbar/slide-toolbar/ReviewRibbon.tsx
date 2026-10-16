@@ -78,7 +78,7 @@ export function ReviewRibbon({
             icon={lockPending
               ? <Icon.RefreshCw size={19} className="animate-spin" />
               : locked
-                ? <Icon.Unlock size={19} className="text-primary-300" />
+                ? <Icon.Unlock size={19} className="text-txt-3" />
                 : <Icon.Lock size={19} />}
             label={locked ? t("lock.unlockAction") : t("lock.lockAction")}
             description={locked ? t("lock.unlockHint") : t("lock.lockHint")}

@@ -7,7 +7,7 @@ export function SubjectCardInfo({ subject }: SubjectCardInfoProps) {
   return (
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-1.5">
-        <span className="shrink-0 rounded-md border border-primary-300/25 bg-primary-300/8 px-1.5 py-0.5 text-2xs font-semibold text-primary-300">
+        <span className="shrink-0 rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-1.5 py-0.5 text-2xs font-semibold text-txt-1">
           {subject.code}
         </span>
         <span className="truncate text-xs-plus font-medium text-txt-1">{subject.name}</span>

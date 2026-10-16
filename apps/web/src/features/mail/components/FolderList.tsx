@@ -37,7 +37,7 @@ export function FolderList({ folders, selectedFolderId, onSelect }: FolderListPr
               onClick={() => onSelect(folder.id)}
               className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
                 selected
-                  ? "border-primary-300/25 bg-primary-300/10 font-medium text-primary-300 shadow-sm"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) font-medium text-txt-1 shadow-sm"
                   : "border-transparent text-txt-2 hover:border-border/60 hover:bg-ink-300/70"
               }`}
             >

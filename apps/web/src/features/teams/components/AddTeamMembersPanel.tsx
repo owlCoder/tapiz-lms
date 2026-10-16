@@ -67,7 +67,7 @@ export function AddTeamMembersPanel({ team, unassigned, isOpen, isPending, onClo
       onClose={handleClose}
       title={t("teams.addMembers.title")}
       subtitle={t("teams.addMembers.subtitle", { name: team.name })}
-      icon={<Icon.Plus size={18} className="text-primary-300" />}
+      icon={<Icon.Plus size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("teams.card.close")}
       footer={
@@ -115,7 +115,7 @@ export function AddTeamMembersPanel({ team, unassigned, isOpen, isPending, onClo
                 return (
                   <label
                     key={s.id}
-                    className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-primary-300/50 bg-primary-300/6" : "border-border-hi bg-ink-200 hover:border-primary-300/30 hover:bg-primary-300/8"}`}
+                    className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-primary-300/50 bg-primary-300/6" : "border-border-hi bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"}`}
                   >
                     <Checkbox checked={checked} onChange={() => toggleSelected(s.id)} size="md" className="shrink-0" />
                     <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />

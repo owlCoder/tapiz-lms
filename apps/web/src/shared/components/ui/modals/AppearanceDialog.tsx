@@ -15,7 +15,7 @@ export function AppearanceDialog({ onClose }: AppearanceDialogProps) {
       onClose={onClose}
       title={t("appearance.title")}
       subtitle={t("appearance.subtitle")}
-      icon={<Palette size={18} className="text-primary-300" />}
+      icon={<Palette size={18} className="text-txt-3" />}
       closeLabel={t("close")}
     >
       <AppearanceSection />

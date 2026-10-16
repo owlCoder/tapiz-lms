@@ -31,7 +31,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
                 onClick={() => insert(`col${col.id}`)}
                 className={`px-2 py-1 rounded text-2xs font-medium border transition-all hover:scale-105 active:scale-95 ${
                   col.type === "formula"
-                    ? "bg-tint-lavender border-primary-300/25 text-primary-300 hover:bg-primary-300/15"
+                    ? "bg-(--tapiz-selected-soft) border-(--tapiz-selected-border) text-txt-1 hover:bg-(--tapiz-selected-soft)"
                     : "bg-good/10 border-good/25 text-good hover:bg-good/20"
                 }`}
                 title={t("formula.insertColumnTitle", { id: col.id, name: col.name })}

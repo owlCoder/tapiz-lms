@@ -73,7 +73,7 @@ export function ResourceForm({ resource, isOpen, onDone }: ResourceFormProps) {
       onClose={() => onDone(false)}
       title={isEdit ? t("form.editTitle") : t("form.createTitle")}
       subtitle={t("form.subtitle")}
-      icon={isEdit ? <Icon.Edit size={18} className="text-primary-300" /> : <Icon.Plus size={18} className="text-primary-300" />}
+      icon={isEdit ? <Icon.Edit size={18} className="text-txt-3" /> : <Icon.Plus size={18} className="text-txt-3" />}
       closeLabel={t("form.cancel")}
       footer={
         <div className="flex gap-2">

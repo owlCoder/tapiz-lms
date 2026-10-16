@@ -6,7 +6,7 @@ export function AdminBillingStatusBadge({ status }: { status: InvoiceStatus }) {
   const tone = status === "paid"
     ? "border-good/40 bg-good/10 text-good"
     : status === "issued"
-      ? "border-primary-300/40 bg-primary-300/10 text-primary-300"
+      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
       : status === "void"
         ? "border-danger/40 bg-danger/10 text-danger"
         : "border-border/60 text-txt-3";

@@ -20,7 +20,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
   const isPrimary = colorTheme === "primary";
   const accentBorderClass = isPrimary ? "border-t-primary-300" : "border-t-signal-400";
   const badgeColor = isPrimary
-    ? "border-primary-300/16 bg-primary-300/8 text-primary-300"
+    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
     : "border-signal-400/30 bg-signal-400/10 text-signal-400";
   const progressColor = isPrimary ? "bg-primary-300" : "bg-signal-400";
 

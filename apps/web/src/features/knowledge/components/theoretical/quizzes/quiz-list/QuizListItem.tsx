@@ -57,7 +57,7 @@ export function QuizListItem({
         <div className="min-w-0 flex-1">
           <button className="min-w-0 text-left" onClick={() => onViewResults(quiz.id)}>
             <span className="flex flex-wrap items-center gap-2">
-              <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{quiz.title}</span>
+              <span className="truncate text-base font-semibold text-txt-1 group-hover:text-txt-1">{quiz.title}</span>
               <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-2xs ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
                 {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
               </span>

@@ -46,7 +46,7 @@ export function MobileDrawerSheet({
   onSelectEntry,
 }: MobileDrawerSheetProps) {
   return (
-    <div className="fixed inset-0 z-80 border-t border-primary-300/15 sm:hidden" onClick={onClose}>
+    <div className="fixed inset-0 z-80 border-t border-border/40 sm:hidden" onClick={onClose}>
       <div className="absolute inset-0 backdrop-blur-lg transition-all" />
       <div
         className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col rounded-t-2xl border-t border-border/60 bg-ink-100 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl animate-[slide-up_0.3s_cubic-bezier(0.22,1,0.36,1)]"

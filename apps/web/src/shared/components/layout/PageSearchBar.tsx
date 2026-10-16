@@ -12,7 +12,7 @@ export function PageSearchBar() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex h-11 w-full cursor-text items-center gap-3 rounded-xl border border-border/70 bg-ink-200 px-3.5 text-left shadow-sm transition-[border-color,background-color,box-shadow] hover:border-primary-300/25 hover:bg-ink-300/70 hover:shadow-md sm:max-w-2xl"
+        className="group flex h-11 w-full cursor-text items-center gap-3 rounded-xl border border-border/70 bg-ink-200 px-3.5 text-left shadow-sm transition-[border-color,background-color,box-shadow] hover:border-border-hi hover:bg-ink-300/70 hover:shadow-md sm:max-w-2xl"
       >
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-txt-3 transition-colors group-hover:text-txt-1">
           <Search size={14} />

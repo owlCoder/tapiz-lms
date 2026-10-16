@@ -134,7 +134,7 @@ export function FormResponsesView({ isOpen, form, onBack }: Props) {
       title={form.title}
       subtitle={t("responses.subtitle", { count: data?.responses.length ?? "..." })}
       width="xl"
-      icon={<FormIcon size={18} className="text-primary-300" />}
+      icon={<FormIcon size={18} className="text-txt-3" />}
       closeLabel={t("back")}
     >
       {detailIdx !== null && data && (

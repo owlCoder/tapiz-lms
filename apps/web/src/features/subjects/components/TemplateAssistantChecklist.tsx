@@ -38,7 +38,7 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
             <label
               key={a.id}
               className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors ${
-                isSelected ? "border-primary-300/40 bg-primary-300/8" : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-primary-300/8"
+                isSelected ? "border-primary-300/40 bg-primary-300/8" : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
               }`}
             >
               <Checkbox checked={isSelected} onChange={() => onToggle(a.id)} size="md" />

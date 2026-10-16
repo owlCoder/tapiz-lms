@@ -28,7 +28,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
                 onClick={() => onSelect(subject.id)}
                 className={`flex flex-col items-start rounded-md border px-3 py-1.5 text-left transition-colors duration-150 ${
                   isActive
-                    ? "border-primary-300 bg-primary-300/8 text-primary-300"
+                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                     : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"
                 }`}
               >

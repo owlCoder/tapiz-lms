@@ -20,7 +20,7 @@ export function AttemptQuestionNav({ questions, currentQ, answers, onSelect }: A
               current
                 ? "border-primary-300 bg-primary-300 text-black"
                 : answered
-                  ? "border-primary-300/30 bg-primary-300/15 text-primary-300"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   : "border-border/60 bg-ink-400 text-txt-3"
             }`}
           >

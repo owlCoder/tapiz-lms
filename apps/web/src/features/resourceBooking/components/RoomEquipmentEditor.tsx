@@ -48,7 +48,7 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
       onClose={onClose}
       title={t("room.equipmentEditorTitle")}
       subtitle={room?.name ?? ""}
-      icon={<Icon.Server size={18} className="text-primary-300" />}
+      icon={<Icon.Server size={18} className="text-txt-3" />}
       closeLabel={t("form.cancel")}
     >
       <div className="space-y-4">

@@ -52,7 +52,7 @@ export function AccessibilityControls() {
               onClick={() => setFontScale(opt)}
               className={`flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl border p-2 transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/65 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-100 ${
                 fontScale === opt
-                  ? "border-primary-300/40 bg-primary-300/10 text-primary-300"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   : "border-border-hi bg-transparent text-txt-2 hover:border-primary-300/55 hover:bg-ink-100"
               }`}
             >

@@ -21,11 +21,11 @@ export function MobileDrawerHeader({ user, roleLabel, closeLabel, onClose }: Mob
           {user?.firstName} {user?.lastName}
         </p>
         <div className="mt-1 flex items-center gap-1.5">
-          <span className="shrink-0 whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/8 px-1.5 py-px text-3xs font-semibold text-primary-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) px-1.5 py-px text-3xs font-semibold text-txt-2">
             {roleLabel}
           </span>
           {place && (
-            <p className="truncate text-2xs font-medium text-primary-300">
+            <p className="truncate text-2xs font-medium text-txt-3">
               {place}
             </p>
           )}

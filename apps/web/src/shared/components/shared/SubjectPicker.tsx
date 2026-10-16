@@ -129,7 +129,7 @@ export function SubjectPicker({
         isOpen={open}
         onClose={closePanel}
         title={t("selector.pickTitle")}
-        icon={<Grid size={18} className="text-primary-300" />}
+        icon={<Grid size={18} className="text-txt-3" />}
         closeLabel={t("selector.close")}
       >
         <div className="space-y-3">
@@ -166,7 +166,7 @@ export function SubjectPicker({
                     className={`flex min-w-0 items-start justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors ${
                       active
                         ? "border-primary-300 bg-primary-300/8"
-                        : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-primary-300/8"
+                        : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
                     }`}
                   >
                     <div className="min-w-0">

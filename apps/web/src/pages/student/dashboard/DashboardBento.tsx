@@ -28,7 +28,7 @@ export const DashboardBento = React.memo(function DashboardBento({
       <div className="border-b border-border p-5 md:border-b-0 md:border-r">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-txt-3">{t("student.blocks.attendance")}</span>
-          <Activity size={15} className="text-primary-300" />
+          <Activity size={15} className="text-txt-3" />
         </div>
         <span className="text-3xl font-semibold leading-none text-txt-1">
           {attendancePct !== null ? `${attendancePct}%` : "-"}

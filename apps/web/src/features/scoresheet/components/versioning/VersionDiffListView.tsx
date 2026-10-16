@@ -117,7 +117,7 @@ export function VersionDiffListView({
 
         return (
           <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-primary-300/25 bg-primary-300/8 px-2 py-1.5 text-2xs">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-300/15 text-3xs font-bold text-primary-300">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--tapiz-bg-surface-muted) text-3xs font-bold text-txt-2">
               {change.kind === "added" ? "+" : change.kind === "removed" ? "-" : "↔"}
             </span>
             <span className="break-all text-txt-2">

@@ -79,7 +79,7 @@ export function ConfirmDialog({
         <div className="relative z-10 flex flex-col gap-5 p-5 sm:p-6">
           <div className="flex items-center gap-3">
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${danger ? "border-warn/25 bg-warn/10 text-warn" : "border-primary-300/20 bg-primary-300/8 text-primary-300"}`}
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${danger ? "border-warn/25 bg-warn/10 text-warn" : "tapiz-icon-tile border-transparent"}`}
             >
               {resolvedIcon}
             </div>

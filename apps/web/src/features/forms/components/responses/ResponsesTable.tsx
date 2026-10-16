@@ -132,7 +132,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onViewDetails && (
                 <button
                   onClick={() => onViewDetails(i)}
-                  className="flex h-8 items-center gap-1.5 rounded-lg border border-primary-300/24 bg-primary-300/8 px-2.5 text-xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/14"
+                  className="flex h-8 items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 text-xs font-semibold text-txt-1 transition-colors hover:bg-(--tapiz-selected-soft)"
                 >
                   <Icon.Eye size={12} /> {t("table.details")}
                 </button>
@@ -140,7 +140,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onEditResponse && (
                 <button
                   onClick={() => onEditResponse(i)}
-                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-primary-300/24 hover:text-primary-300"
+                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-primary-300/24 hover:text-txt-1"
                 >
                   <Icon.Edit size={12} />
                 </button>
@@ -176,7 +176,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   {onViewDetails && (
                     <button
                       onClick={() => onViewDetails(i)}
-                      className="flex h-8 items-center gap-1.5 rounded-lg border border-primary-300/24 bg-primary-300/8 px-2.5 text-xs font-semibold text-primary-300"
+                      className="flex h-8 items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 text-xs font-semibold text-txt-1"
                     >
                       <Icon.Eye size={12} /> {t("table.details")}
                     </button>

@@ -28,7 +28,7 @@ export function NewSheetModal({ isOpen, onClose, onCreate }: {
       onClose={onClose}
       title={t("modal.title")}
       subtitle={t("modal.subtitle")}
-      icon={<Plus size={18} className="text-primary-300" />}
+      icon={<Plus size={18} className="text-txt-3" />}
       closeLabel={t("common.cancel")}
       footer={
         <div className="flex gap-2">

@@ -94,7 +94,7 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
       isOpen={isOpen}
       onClose={onClose}
       title={t("materials.publicLink.title")}
-      icon={<Icon.ExternalLink size={18} className="text-primary-300" />}
+      icon={<Icon.ExternalLink size={18} className="text-txt-3" />}
       closeLabel={t("materials.publicLink.close")}
       footer={
         loading ? undefined : (

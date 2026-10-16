@@ -11,7 +11,7 @@ export function SortIcon({ colId, sortConfig }: SortIconProps) {
     return <ChevronUp size={11} className="opacity-30" />;
   }
   return sortConfig.dir === "asc"
-    ? <ChevronUp size={11} className="text-primary-300" />
-    : <ChevronDown size={11} className="text-primary-300" />;
+    ? <ChevronUp size={11} className="text-txt-3" />
+    : <ChevronDown size={11} className="text-txt-3" />;
 }
 

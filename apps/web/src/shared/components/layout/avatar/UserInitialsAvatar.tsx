@@ -20,18 +20,10 @@ export const UserInitialsAvatar = ({
   // layout slots, but the initials inside it scale with the rest of the interface.
   const fontSize = { sm: "0.6875rem", md: "0.875rem", lg: "1rem" }[size];
 
-  const nameKey = (firstName ?? "") + (lastName ?? "");
-  let hash = 0;
-  for (let i = 0; i < nameKey.length; i++) {
-    hash = (nameKey.charCodeAt(i) + ((hash << 5) - hash)) | 0;
-  }
-  const useSignal = Math.abs(hash) % 3 === 0;
-  // Prigušena akcentna pozadina (accent-soft / signal-soft) + akcentna slova i
-  // inset akcentni ring - usklađeno sa DESIGN.md icon-chip jezikom. Izbegava
-  // puni jaki akcenat koji je presvetao na tamnoj temi.
-  const background = useSignal ? "var(--tapiz-signal-soft)" : "var(--tapiz-accent-soft)";
-  const textColor = useSignal ? "var(--color-signal-500)" : "var(--color-primary-300)";
-  const ring = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  // Monochrome initials tile: interface chrome carries no accent color.
+  const background = "var(--tapiz-bg-surface-muted)";
+  const textColor = "var(--color-txt-1)";
+  const ring = "var(--color-txt-1)";
 
   return (
     <div

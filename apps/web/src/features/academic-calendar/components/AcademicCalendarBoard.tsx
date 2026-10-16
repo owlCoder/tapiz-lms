@@ -435,7 +435,7 @@ function Legend({
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Palette size={16} className="text-primary-300" />
+            <Palette size={16} className="text-txt-3" />
             <h2 className="text-sm font-semibold text-txt-1">
               {copy.legendTitle}
             </h2>
@@ -748,7 +748,7 @@ export function AcademicCalendarBoard({
       {releases.length > 0 ? (
         <Surface radius="xl" className="p-4">
           <div className="flex items-center gap-2">
-            <Clock size={16} className="text-primary-300" />
+            <Clock size={16} className="text-txt-3" />
             <h2 className="text-sm font-semibold text-txt-1">
               {copy.releasesTitle}
             </h2>

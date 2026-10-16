@@ -107,7 +107,7 @@ export function AssistantPanel({
   return (
     <div className="rounded-lg card space-y-4 border border-border bg-ink-100" style={{ animation: "var(--animate-fade-in-up)" }}>
       <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-tint-lavender text-primary-300">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-(--tapiz-bg-surface-muted) text-txt-2">
           <Users size={16} />
         </span>
         <div className="min-w-0">

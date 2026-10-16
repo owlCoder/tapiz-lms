@@ -147,7 +147,7 @@ export default function FMStudyProgramsPage() {
         onClose={closePanel}
         title={editing ? t("fm.studyPrograms.editTitle", { name: editing.name }) : t("fm.studyPrograms.newTitle")}
         subtitle={editing ? t("fm.studyPrograms.editSubtitle") : t("fm.studyPrograms.newSubtitle")}
-        icon={editing ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+        icon={editing ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={

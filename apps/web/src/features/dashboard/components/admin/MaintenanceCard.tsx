@@ -62,7 +62,7 @@ export function MaintenanceCard() {
     <div className={`mt-2 flex flex-wrap items-center gap-0 overflow-hidden rounded-xl border border-border/70 text-xs shadow-sm ${isActive ? "bg-tint-peach" : "bg-ink-200"}`}>
       {/* Status label */}
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border shrink-0">
-        <div className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-md border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-primary-300/15 bg-tint-lavender text-primary-300"}`}>
+        <div className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-md border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"}`}>
           {isActive && <span className="absolute inset-0 rounded-md border border-warn/40 tz-pulse" />}
           <Shield size={13} />
         </div>

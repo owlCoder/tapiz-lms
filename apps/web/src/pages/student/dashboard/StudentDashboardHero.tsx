@@ -69,7 +69,7 @@ export function StudentDashboardHero({
                 {facultyLogoUrl ? (
                   <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
                 ) : (
-                  <BookOpen size={17} className="text-primary-300" />
+                  <BookOpen size={17} className="text-txt-3" />
                 )}
               </span>
               <span className="min-w-0">

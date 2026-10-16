@@ -17,7 +17,7 @@ export function AttemptErrorState({ error, onBack }: AttemptErrorStateProps) {
         <span
           className={`mx-auto flex size-12 items-center justify-center rounded-xl border ${
             isAttemptsExceeded
-              ? "border-primary-300/20 bg-primary-300/10 text-primary-300"
+              ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
               : "border-warn/25 bg-warn/8 text-warn"
           }`}
         >

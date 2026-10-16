@@ -11,7 +11,7 @@ export function MaterialsHeader({ total }: MaterialsHeaderProps) {
   return (
     <Surface padding="md" className="relative overflow-hidden">
       <p className="relative flex items-center gap-2 text-sm text-txt-3">
-        <Layers size={15} className="text-primary-300" />
+        <Layers size={15} className="text-txt-3" />
         {t("materials.item_other", { count: total })}
       </p>
     </Surface>

@@ -33,7 +33,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         </div>
       </div>
       <button type="button" onClick={copyRecoveryCodes}
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2 text-sm text-primary-300 outline-none transition-colors hover:bg-primary-300/10 focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none">
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2 text-sm text-txt-2 outline-none transition-colors hover:bg-(--tapiz-bg-surface-muted) focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none">
         {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
         {copied ? t("login.totpSetup.copied") : t("login.totpSetup.copyRecoveryCodes")}
       </button>

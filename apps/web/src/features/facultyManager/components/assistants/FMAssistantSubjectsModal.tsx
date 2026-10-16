@@ -34,7 +34,7 @@ export function FMAssistantSubjectsModal({ assistant, onClose }: Props) {
       isOpen={assistant !== null}
       onClose={onClose}
       title={assistant ? `${assistant.firstName} ${assistant.lastName}` : ""}
-      icon={<BookOpen size={18} className="text-primary-300" />}
+      icon={<BookOpen size={18} className="text-txt-3" />}
       closeLabel={t("fm.assistantForm.cancel")}
     >
       {isLoading ? (

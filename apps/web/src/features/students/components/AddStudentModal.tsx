@@ -28,7 +28,7 @@ export function AddStudentModal({ isOpen, saving, onSave, onCancel }: AddStudent
       onClose={onCancel}
       title={t("students.add.title")}
       subtitle={t("students.add.subtitle")}
-      icon={<UserPlus size={18} className="text-primary-300" />}
+      icon={<UserPlus size={18} className="text-txt-3" />}
       closeLabel={t("students.add.cancel")}
       footer={
         <div className="flex gap-2">

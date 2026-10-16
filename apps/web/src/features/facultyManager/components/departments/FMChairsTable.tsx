@@ -70,7 +70,7 @@ export function FMChairsTable({
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-3xs font-bold ${
                   isSelected
                     ? "border-signal-400/35 bg-signal-400/15 text-signal-400"
-                    : "border-primary-300/15 bg-primary-300/8 text-primary-300"
+                    : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                 }`}
               >
                 {chair.shortName ?? <Layers size={15} />}

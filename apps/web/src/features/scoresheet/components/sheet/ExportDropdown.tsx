@@ -37,7 +37,7 @@ export function ExportDropdown({
         {
           key: "excel",
           label: excelAvailable ? t("exportExcel") : t("workspace.unavailableAction", { action: t("exportExcel") }),
-          icon: <Table size={14} className="text-primary-300" />,
+          icon: <Table size={14} className="text-txt-3" />,
           onSelect: onExcelExport,
           disabled: busy || !excelAvailable,
           loading: exportingExcel,
@@ -45,7 +45,7 @@ export function ExportDropdown({
         {
           key: "pdf",
           label: pdfAvailable ? t("exportPdf") : t("workspace.unavailableAction", { action: t("exportPdf") }),
-          icon: <Pdf size={14} className="text-primary-300" />,
+          icon: <Pdf size={14} className="text-txt-3" />,
           onSelect: onPdfExport,
           disabled: busy || !pdfAvailable,
           loading: exportingPdf,

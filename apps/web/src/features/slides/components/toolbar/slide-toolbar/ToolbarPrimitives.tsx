@@ -81,7 +81,7 @@ export function ToolButton({
       disabled={disabled}
       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-txt-2 transition-colors disabled:pointer-events-none disabled:opacity-35 ${
         active
-          ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+          ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
           : "border-transparent hover:bg-ink-300 hover:text-txt-1"
       }`}
     >

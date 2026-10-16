@@ -9,7 +9,7 @@ export function AppInfoHeader({ healthy, overallConfig }: AppInfoHeaderProps) {
   return (
     <div className="flex items-center justify-between border-b border-border/70 bg-ink-300/35 px-5 py-4">
       <div className="flex items-center gap-2.5">
-        <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-primary-300/15 bg-tint-lavender text-primary-300">
+        <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">
           <Info size={16} />
         </div>
         <span className="text-2xs font-semibold text-txt-2">Tapiz LMS</span>

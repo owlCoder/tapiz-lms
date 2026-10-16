@@ -29,7 +29,7 @@ export function PrintRosterDialog({ sessions, studentCount, loading, onConfirm, 
       isOpen
       onClose={onCancel}
       title={t("rosterDialog.title")}
-      icon={<Printer size={18} className="text-primary-300" />}
+      icon={<Printer size={18} className="text-txt-3" />}
       closeLabel={t("rosterDialog.cancel")}
       footer={
         <div className="flex gap-2">

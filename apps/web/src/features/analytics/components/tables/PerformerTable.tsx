@@ -32,11 +32,11 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
   type Row = typeof sorted[0];
   const TableRow = ({ s, rank, good }: { s: Row; rank: number; good: boolean }) => (
     <div className="flex items-center gap-3 py-2.5 border-b border-border last:border-0">
-      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-tint-lavender text-primary-300" : "bg-warn/10 text-warn"}`}>{rank}</span>
+      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-warn/10 text-warn"}`}>{rank}</span>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-txt-1 truncate">{s.lastName} {s.firstName}</p>
         <p className="text-xs text-txt-3">
-          <span className={`${good ? "bg-tint-lavender text-primary-300" : "bg-warn/10 text-warn"} px-1 py-0.5 rounded text-xs font-semibold mr-1`}>{s.smer} 
+          <span className={`${good ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-warn/10 text-warn"} px-1 py-0.5 rounded text-xs font-semibold mr-1`}>{s.smer} 
           {s.indexNumber}/{s.enrollmentYear}</span>
         </p>
       </div>

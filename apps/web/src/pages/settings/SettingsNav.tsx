@@ -66,7 +66,7 @@ export function SettingsNav({ groups, activeId, onSelect, variant, emptyLabel }:
                   >
                     <span
                       className={`grid size-8 shrink-0 place-items-center rounded-lg transition-colors ${
-                        active ? "bg-primary-300 text-ink-200" : "bg-ink-300 text-txt-3 group-hover:text-txt-1"
+                        active ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "bg-ink-300 text-txt-3 group-hover:text-txt-1"
                       }`}
                     >
                       {section.icon}

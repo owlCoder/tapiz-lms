@@ -68,7 +68,7 @@ export function AssistantPostRow({
 
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{post.title}</span>
+              <span className="text-base font-semibold text-txt-1 group-hover:text-txt-1">{post.title}</span>
               <span
                 className={`shrink-0 rounded-md border px-2 py-0.5 text-xs font-semibold ${
                   post.isPublished
@@ -94,11 +94,11 @@ export function AssistantPostRow({
 
             <div className="mt-1 grid grid-cols-2 gap-2 text-xs text-txt-3">
               <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
-                <Icon.Clock size={13} className="text-primary-300" />
+                <Icon.Clock size={13} className="text-txt-3" />
                 {timeAgo(post.createdAt)}
               </span>
               <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
-                <Icon.FileText size={13} className="text-primary-300" />
+                <Icon.FileText size={13} className="text-txt-3" />
                 {t("posts.files_other", { count: post.attachmentCount })}
               </span>
               {post.publishAt && new Date(post.publishAt) > new Date() && (

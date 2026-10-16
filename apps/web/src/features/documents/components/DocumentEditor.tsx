@@ -58,7 +58,7 @@ function ToolButton({ onClick, title, disabled, active = false, children }: {
       aria-pressed={active || undefined}
       disabled={disabled}
       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors disabled:pointer-events-none disabled:opacity-35 ${
-        active ? "bg-primary-300/10 text-primary-300" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+        active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
       }`}
     >
       {children}

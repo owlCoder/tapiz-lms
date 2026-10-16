@@ -55,7 +55,7 @@ export function VersionMobileCards({
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="min-w-0">
                   {isCompareBase && (
-                    <span className="inline-block text-2xs font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
+                    <span className="inline-block text-2xs font-bold text-txt-2 bg-(--tapiz-bg-surface-muted) rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
                   )}
                   <p className="font-semibold text-txt-1 text-sm truncate">{v.label}</p>
                   <p className="text-xs text-primary-300 mt-0.5">{formatDate(v.createdAt)}</p>
@@ -73,10 +73,10 @@ export function VersionMobileCards({
                     className={[
                       "p-2 rounded-lg transition-colors disabled:opacity-50",
                       isCompareBase
-                        ? "bg-primary-300/15 text-primary-300"
+                        ? "bg-(--tapiz-bg-surface-muted) text-txt-2"
                         : compareBase
-                          ? "bg-primary-300/8 hover:bg-primary-300/15 text-primary-300/80"
-                          : "bg-primary-300/8 hover:bg-primary-300/15 text-primary-300/60",
+                          ? "bg-(--tapiz-bg-surface-muted) hover:bg-(--tapiz-bg-surface-muted) text-txt-2/80"
+                          : "bg-(--tapiz-bg-surface-muted) hover:bg-(--tapiz-bg-surface-muted) text-txt-2/60",
                     ].join(" ")}
                     title={isCompareBase ? t("versionTable.cancelCompareBase") : compareBase ? t("versionTable.compareWith") : t("versionTable.compareBase")}
                   >

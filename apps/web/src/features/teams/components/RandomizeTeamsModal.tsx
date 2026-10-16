@@ -48,7 +48,7 @@ export function RandomizeTeamsModal({ subjectId, unassignedCount, isOpen, onDone
       onClose={() => onDone(false)}
       title={t("teams.randomize.title")}
       subtitle={t("teams.randomize.subtitle", { count: unassignedCount })}
-      icon={<Icon.Repeat size={18} className="text-primary-300" />}
+      icon={<Icon.Repeat size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("teams.randomize.cancel")}
       footer={

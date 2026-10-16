@@ -27,7 +27,7 @@ export function FlashcardStudyMode({ cards, title, onClose }: FlashcardStudyMode
       onClose={onClose}
       title={title}
       subtitle={t("study.progress", { current: index + 1, total: cards.length })}
-      icon={<Layers size={18} className="text-primary-300" />}
+      icon={<Layers size={18} className="text-txt-3" />}
       width="md"
       closeLabel={t("detail.close")}
     >

@@ -5,7 +5,7 @@ import type { AuditAction } from "../models/auditModels";
 const GOOD = "border-good/30 bg-good/10 text-good";
 const WARN = "border-warn/30 bg-warn/10 text-warn";
 const CHANGE = "border-signal-400/30 bg-signal-400/10 text-signal-400";
-const AUTH = "border-primary-300/30 bg-primary-300/10 text-primary-300";
+const AUTH = "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1";
 
 const colorMap: Record<string, string> = {
   // create/activate
