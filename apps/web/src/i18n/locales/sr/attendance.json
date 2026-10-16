@@ -238,7 +238,11 @@
         "1": "Izaberite predmet i termin",
         "2": "Pokrenite kameru",
         "3": "Skenirajte lični QR studenta"
-      }
+      },
+      "recorded": "Prisustvo zabeleženo",
+      "notRecorded": "Nije zabeleženo",
+      "soundOn": "Uključi zvuk",
+      "soundOff": "Isključi zvuk"
     },
     "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
   },

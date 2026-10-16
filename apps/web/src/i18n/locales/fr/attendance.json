@@ -238,7 +238,11 @@
         "1": "Sélectionnez la matière et la séance",
         "2": "Démarrez la caméra",
         "3": "Scannez le QR personnel de l’étudiant"
-      }
+      },
+      "recorded": "Présence enregistrée",
+      "notRecorded": "Non enregistrée",
+      "soundOn": "Activer le son",
+      "soundOff": "Couper le son"
     },
     "scanFailed": "Échec du scan. Veuillez réessayer."
   },

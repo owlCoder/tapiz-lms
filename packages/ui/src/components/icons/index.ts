@@ -134,6 +134,8 @@ export {
   Users,
   Video,
   WifiOff,
+  Volume2,
+  VolumeX,
   Wrench,
   X,
   Zap,

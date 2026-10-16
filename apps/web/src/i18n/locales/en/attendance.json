@@ -238,7 +238,11 @@
         "1": "Select a subject and session",
         "2": "Start the camera",
         "3": "Scan the student's personal QR"
-      }
+      },
+      "recorded": "Attendance recorded",
+      "notRecorded": "Not recorded",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
     },
     "scanFailed": "Scan failed. Please try again."
   },

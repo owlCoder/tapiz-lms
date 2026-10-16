@@ -17,8 +17,11 @@ import {
   Select,
   Surface,
   UserCheck,
+  Volume2,
+  VolumeX,
   X,
 } from "@tapizlabs/ui";
+import { primeScanAudio, readScanSoundPref, signalScanResult, writeScanSoundPref } from "./scan/scanFeedback";
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
@@ -28,6 +31,8 @@ import { TableEmptyState } from "../../../shared/components/shared/TableEmptySta
 const REPEAT_SCAN_COOLDOWN_MS = 4000;
 // Pause between an accepted scan and the next camera read, so the feedback is visible.
 const NEXT_SCAN_DELAY_MS = 1200;
+// How long the result stays over the camera image.
+const RESULT_VISIBLE_MS = 2200;
 const SCAN_STEP_ICONS = [Scan, QrCode, CheckCircle] as const;
 
 interface ScanFeedEntry {
@@ -47,6 +52,13 @@ export default function ScanStudentsPage() {
   const [cameraError, setCameraError] = useState(false);
   const [feed, setFeed] = useState<ScanFeedEntry[]>([]);
   const [successCount, setSuccessCount] = useState(0);
+  // Latest result shown over the camera image: on a phone the feed list sits below the fold.
+  const [lastResult, setLastResult] = useState<ScanFeedEntry | null>(null);
+  const [soundOn, setSoundOn] = useState(readScanSoundPref);
+  // The scan loop keeps the callbacks from when it started, so it reads the setting from a ref.
+  const soundOnRef = useRef(soundOn);
+  const resultTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cameraRef = useRef<HTMLDivElement>(null);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -82,7 +94,12 @@ export default function ScanStudentsPage() {
 
   const pushFeed = (status: ScanFeedEntry["status"], label: string) => {
     feedIdRef.current += 1;
-    setFeed((prev) => [{ id: feedIdRef.current, status, label }, ...prev].slice(0, 8));
+    const entry = { id: feedIdRef.current, status, label };
+    setFeed((prev) => [entry, ...prev].slice(0, 8));
+    setLastResult(entry);
+    signalScanResult(status, soundOnRef.current);
+    if (resultTimeoutRef.current !== null) clearTimeout(resultTimeoutRef.current);
+    resultTimeoutRef.current = setTimeout(() => setLastResult(null), RESULT_VISIBLE_MS);
   };
 
   const handleDecoded = async (text: string, forSessionId: number) => {
@@ -105,6 +122,9 @@ export default function ScanStudentsPage() {
     if (!effectiveSessionId) return;
     setCameraError(false);
     setScanning(true);
+    primeScanAudio();
+    // On a phone the controls sit above the camera; bring the viewfinder into view.
+    cameraRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
@@ -139,7 +159,17 @@ export default function ScanStudentsPage() {
     }
   };
 
-  useEffect(() => () => stopCamera(), []);
+  useEffect(() => () => {
+    stopCamera();
+    if (resultTimeoutRef.current !== null) clearTimeout(resultTimeoutRef.current);
+  }, []);
+
+  const toggleSound = () => {
+    const next = !soundOnRef.current;
+    soundOnRef.current = next;
+    writeScanSoundPref(next);
+    setSoundOn(next);
+  };
 
   // Switching subject/session mid-scan would record against the wrong session - stop first.
   const handleSubjectChange = (next: number | null) => {
@@ -230,7 +260,7 @@ export default function ScanStudentsPage() {
         <Surface radius="xl" padding="none" className="relative isolate overflow-hidden">
           <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 -rotate-12 tapiz-glyph-soft" />
           <div className="relative grid min-h-128 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
-            <div className="relative min-h-112 overflow-hidden bg-ink-100/55 lg:min-h-128">
+            <div ref={cameraRef} className="relative min-h-112 scroll-mt-20 overflow-hidden sm:scroll-mt-4 bg-ink-100/55 lg:min-h-128">
               <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" playsInline muted />
               <canvas ref={canvasRef} className="hidden" />
 
@@ -250,15 +280,58 @@ export default function ScanStudentsPage() {
 
               {scanning ? (
                 <div className="pointer-events-none absolute inset-0 bg-black/10">
-                  <div className="absolute inset-[12%] rounded-2xl border border-white/30 shadow-[0_0_0_999px_rgba(0,0,0,0.18)]">
-                    <div className="absolute left-0 top-0 size-10 rounded-tl-xl border-l-4 border-t-4 border-primary-300" />
-                    <div className="absolute right-0 top-0 size-10 rounded-tr-xl border-r-4 border-t-4 border-primary-300" />
-                    <div className="absolute bottom-0 left-0 size-10 rounded-bl-xl border-b-4 border-l-4 border-primary-300" />
-                    <div className="absolute bottom-0 right-0 size-10 rounded-br-xl border-b-4 border-r-4 border-primary-300" />
-                    <span className="absolute left-5 right-5 top-1/2 h-0.5 bg-primary-300/75 shadow-[0_0_14px_rgba(96,165,250,0.7)]" />
+                  <div
+                    className={`absolute inset-[12%] rounded-2xl border shadow-[0_0_0_999px_rgba(0,0,0,0.18)] transition-colors duration-200 ${
+                      lastResult?.status === "success" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white/30"
+                    }`}
+                  >
+                    {(["left-0 top-0 rounded-tl-xl border-l-4 border-t-4", "right-0 top-0 rounded-tr-xl border-r-4 border-t-4", "bottom-0 left-0 rounded-bl-xl border-b-4 border-l-4", "bottom-0 right-0 rounded-br-xl border-b-4 border-r-4"] as const).map((corner) => (
+                      <div
+                        key={corner}
+                        className={`absolute size-10 transition-colors duration-200 ${corner} ${
+                          lastResult?.status === "success" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white"
+                        }`}
+                      />
+                    ))}
+                    {!lastResult ? <span className="absolute left-5 right-5 top-1/2 h-0.5 bg-white/75 shadow-[0_0_14px_rgba(255,255,255,0.6)]" /> : null}
                   </div>
                 </div>
               ) : null}
+
+              {scanning ? (
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-pressed={soundOn}
+                  title={soundOn ? t("scanStudents.page.soundOff") : t("scanStudents.page.soundOn")}
+                  aria-label={soundOn ? t("scanStudents.page.soundOff") : t("scanStudents.page.soundOn")}
+                  className="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/60"
+                >
+                  {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
+                </button>
+              ) : null}
+
+              {/* Result over the camera image, announced to screen readers as well. */}
+              <div aria-live="assertive" className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex justify-center">
+                {scanning && lastResult ? (
+                  <div
+                    key={lastResult.id}
+                    className={`flex w-full max-w-sm items-center gap-3 rounded-2xl px-4 py-3 text-white shadow-lg animate-scale-in ${
+                      lastResult.status === "success" ? "bg-good" : "bg-warn"
+                    }`}
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20">
+                      {lastResult.status === "success" ? <Check size={20} /> : <X size={20} />}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-white/80">
+                        {lastResult.status === "success" ? t("scanStudents.page.recorded") : t("scanStudents.page.notRecorded")}
+                      </span>
+                      <span className="block truncate text-base font-semibold">{lastResult.label}</span>
+                    </span>
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             <aside className="flex min-w-0 flex-col border-t border-border/55 bg-ink-200/62 p-5 lg:border-l lg:border-t-0">

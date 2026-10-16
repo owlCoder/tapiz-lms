@@ -238,7 +238,11 @@
         "1": "Válasszon tárgyat és alkalmat",
         "2": "Indítsa el a kamerát",
         "3": "Olvassa be a hallgató személyes QR-kódját"
-      }
+      },
+      "recorded": "Jelenlét rögzítve",
+      "notRecorded": "Nincs rögzítve",
+      "soundOn": "Hang bekapcsolása",
+      "soundOff": "Hang kikapcsolása"
     },
     "scanFailed": "A beolvasás nem sikerült. Próbálja újra."
   },
