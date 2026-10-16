@@ -8,6 +8,8 @@
 
 ## 1. Distribution Model
 
+> **Superseded 2026-10-16:** the package now lives in the `tapiz-lms` monorepo (`packages/ui`) as a private workspace package and is **no longer published to npm**. The rest of this section records the original decision.
+
 **Decision:** Published npm package (`@tapizlabs/ui`), not a private workspace-only package.
 
 **Rationale:**

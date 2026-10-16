@@ -43,7 +43,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 ### Mandatory authenticated-page composition
 
 - Every non-dashboard route uses the shared `PageHeader` composition. Until the matching DS release is consumed, use `shared/components/ui/ThemedPageHeader` only as the compatibility wrapper. Do not build another page-header variant.
-- PageHeader left column: vertically centered icon tile, title, subtitle/description, then an optional primary action below the text. Right column: one `InfoBanner` or `SubjectPicker`, vertically centered.
+- PageHeader left column: ink icon tile aligned with the title, title, subtitle/description, then an optional primary action below the text. Right column: one `InfoBanner` or `SubjectPicker`, vertically centered.
 - When a subject picker is required and the subtitle already explains the page, omit a redundant short InfoBanner.
 - PageHeader create/add/export actions use `Button variant="primary"`, 36–40px height, and the regular button radius. Do not use pill-shaped buttons.
 - Main cards use DS `Surface radius="xl"`, soft semantic borders (`border-border/50` to `/65`), semantic surfaces, and restrained elevation. Nested groups use `Surface radius="lg"` or canonical DS controls. Do not introduce sharp cards, heavy full-strength borders, or local radius overrides.
@@ -51,7 +51,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Until the matching DS release is consumed by the running app, use `shared/components/ui/ThemedSplitEmptyState` as the single compatibility wrapper for broad split empty states. Do not recreate this layout inside pages.
 - PageHeader, EmptyState, and SidePanel graphics must reuse their semantic icon, use the `tapiz-glyph` / `tapiz-glyph-soft` tokens for color and opacity, and never capture pointer events.
 - Dialogs must use DS `BaseModal` or `ConfirmDialog`. Do not create page-local backdrops or modal surface geometry. The canonical composition is a centered semantic icon tile, title/subtitle header, scrollable body, restrained thematic edge graphics, and a footer using DS `Button` sizes. Destructive confirmations use `ConfirmDialog danger`; regular confirmations use its primary hierarchy.
-- **Dialog actions go in `BaseModal`'s `footer` prop** (current app range: `@tapizlabs/ui` 3.0.37), never at the end of `children` — content there scrolls away, so in a tall dialog the confirm button is unreachable until the user scrolls to the bottom. A submit button in the footer sits outside the body's `<form>`, so keep a hidden `type="submit"` inside the form if Enter-to-submit matters.
+- **Dialog actions go in `BaseModal`'s `footer` prop** (local workspace `packages/ui`), never at the end of `children` — content there scrolls away, so in a tall dialog the confirm button is unreachable until the user scrolls to the bottom. A submit button in the footer sits outside the body's `<form>`, so keep a hidden `type="submit"` inside the form if Enter-to-submit matters.
 - Dialog behavior is also centralized: focus trap, initial/restore focus, Escape handling, backdrop dismissal, body scroll lock, `dialog`/`alertdialog` semantics, and responsive action order must not be reimplemented at call sites.
 - Body/explanatory copy defaults to 14px. Supporting metadata stays at 12–13px and must not carry the main message.
 - Apply the same patterns for student, assistant, faculty manager, and admin roles.

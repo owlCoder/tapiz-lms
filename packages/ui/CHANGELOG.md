@@ -2,7 +2,7 @@
 
 All notable changes to `@tapizlabs/ui` should be documented in this file.
 
-The format is based on Keep a Changelog and the package follows Semantic Versioning for published releases.
+The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is private to the `tapiz-lms` monorepo and is not published to npm; version numbers are internal bookkeeping.
 
 ## [Unreleased]
 
@@ -32,10 +32,14 @@ The format is based on Keep a Changelog and the package follows Semantic Version
 - `SidePanel` and `BaseModal` header icon tiles are ink.
 - `SegmentedTabs` slides an ink indicator under the active tab.
 - `DataTable` renders as a card, defaults to `striped={false}` and uses the table head/row utilities.
-- `input-field` focus: ink border with a soft halo. The 4px radius is unchanged.
+- `input-field` focus: ink border with a soft halo.
+- Buttons and inputs share `--tapiz-radius-control` (10px). `btn-primary` uses Inter 600 with a soft layered shadow (`--tapiz-btn-primary-shadow`), an accent-tinted hover and a 0.98 press; `btn-secondary` has a hairline card border; `btn-danger` and every tone variant (`success`, `warning`, `info`, `muted-primary`, `outline-danger`, `outline-success`) are tinted (soft fill + hairline border) instead of bare outlines; `ghost` hovers to the muted surface instead of an accent border.
+- `PageHeader` default surface is `tapiz-page-header` (card fill, `--tapiz-header-bg` accent/signal glow, hairline border, card shadow) with an ink icon tile aligned to the title and one soft corner glyph. `tapiz-editorial-panel` (dashboard heroes) uses the same surface; the landing page keeps its own gray gradient.
+- `InfoBanner` `info` variant is neutral: muted surface, hairline border, secondary text and an accent icon.
 - `Accordion` no longer renders `meta` and the title inside one wide button; the row is a flex container with the toggle, optional `actions` and `meta`. Consumers that put buttons inside `title` should move them to `actions` (nested buttons are invalid HTML).
 
 ### Internal
+- The package is `"private": true` and is no longer published to npm (`publishConfig` and `prepublishOnly` removed).
 - The package source now lives in the `tapiz-lms` monorepo as the `packages/ui` workspace. `scripts/build-assets.mjs` resolves `@fontsource-variable/inter` through Node so the build works when dependencies are hoisted.
 
 ## [3.0.29] - 2026-07-26

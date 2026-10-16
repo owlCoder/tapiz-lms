@@ -7,6 +7,8 @@
 
 Shared Tapiz design system package for React applications.
 
+> **Local only.** Since 2026-10-16 this package lives in the `tapiz-lms` monorepo (`packages/ui`) as a private npm workspace and is **not published to npm** anymore. The installation and publishing notes below describe the historical npm distribution.
+
 Repository: `https://github.com/owlCoder/tapiz-design-system`
 
 `@tapizlabs/ui` centralizes the visual foundation used across Tapiz frontends:

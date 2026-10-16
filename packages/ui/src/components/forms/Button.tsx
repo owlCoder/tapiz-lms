@@ -43,39 +43,29 @@ type ButtonIcon = ReactNode | ComponentType<{
   className?: string;
 }>;
 
-const TOKEN_BASE = "inline-flex items-center justify-center gap-2 rounded-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150";
+const TOKEN_BASE = "inline-flex items-center justify-center gap-2 rounded-(--tapiz-radius-control) border font-semibold cursor-pointer transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-editorial active:scale-[0.98] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary-300/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100";
+
+// Tinted variants share one recipe: a soft fill of the tone, a hairline border of the same tone,
+// full-strength text. Class names are written out in full so Tailwind can find them.
+const TINT_GOOD = `${TOKEN_BASE} border-good/25 bg-good/8 text-good hover:border-good/45 hover:bg-good/14`;
+const TINT_WARN = `${TOKEN_BASE} border-warn/25 bg-warn/8 text-warn hover:border-warn/45 hover:bg-warn/14`;
+const TINT_ACCENT = `${TOKEN_BASE} border-primary-300/25 bg-primary-300/8 text-primary-300 hover:border-primary-300/45 hover:bg-primary-300/14`;
 
 const variantClasses: Record<Variant, string> = {
-  primary: "btn-primary",
-  secondary: "btn-secondary",
-  danger: "btn-danger",
+  primary: "btn-primary gap-2 active:scale-[0.98]",
+  secondary: "btn-secondary gap-2",
+  danger: "btn-danger gap-2",
 
-  ghost: `${TOKEN_BASE} font-medium border border-transparent
-    text-txt-3 hover:border-primary-300 hover:text-primary-300`,
+  ghost: `${TOKEN_BASE} border-transparent bg-transparent text-txt-2 hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1`,
 
-  success: `${TOKEN_BASE} border border-good text-good
-    bg-transparent hover:bg-good/12`,
-
-  warning: `${TOKEN_BASE} border border-warn text-warn
-    bg-transparent hover:bg-warn/12`,
-
-  info: `${TOKEN_BASE} border border-primary-300 text-primary-300
-    bg-transparent hover:bg-primary-300/12`,
-
-  "muted-primary": `${TOKEN_BASE} border border-primary-300 text-primary-300
-    bg-primary-300/12 hover:bg-primary-300/12`,
-
-  "outline-primary": `${TOKEN_BASE} border border-primary-300 text-primary-300
-    hover:bg-primary-300/12`,
-
-  "outline-secondary": `${TOKEN_BASE} border border-border-hi text-txt-2
-    hover:border-txt-2 hover:text-txt-1`,
-
-  "outline-danger": `${TOKEN_BASE} border border-warn text-warn
-    hover:bg-warn/12`,
-
-  "outline-success": `${TOKEN_BASE} border border-good text-good
-    hover:bg-good/12`,
+  success: TINT_GOOD,
+  warning: TINT_WARN,
+  info: TINT_ACCENT,
+  "muted-primary": TINT_ACCENT,
+  "outline-primary": `${TOKEN_BASE} border-primary-300/35 bg-transparent text-primary-300 hover:bg-primary-300/10`,
+  "outline-secondary": `${TOKEN_BASE} border-(--tapiz-card-border) bg-(--tapiz-bg-surface) text-txt-2 shadow-(--tapiz-btn-shadow) hover:border-(--tapiz-border-strong) hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1`,
+  "outline-danger": TINT_WARN,
+  "outline-success": TINT_GOOD,
 
   link: "text-primary-300 hover:text-primary-400 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1",
 };

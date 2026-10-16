@@ -1,6 +1,7 @@
 {
   "name": "@tapizlabs/ui",
   "version": "3.2.0",
+  "private": true,
   "description": "Centralized design system, theming foundation, and reusable React UI components for the Tapiz platform.",
   "license": "MIT",
   "type": "module",
@@ -54,16 +55,12 @@
     "CHANGELOG.md",
     "FRAMEWORK_BOUNDARY.md"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "tsup && npm run build:css && npm run build:assets",
     "dev": "tsup --watch --onSuccess \"npm run build:css && npm run build:assets\"",
     "build:assets": "node scripts/build-assets.mjs",
     "build:css": "node scripts/copy-theme.mjs",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm run build && npm run pack:check",
     "pack:check": "npm pack --dry-run"
   },
   "peerDependencies": {
