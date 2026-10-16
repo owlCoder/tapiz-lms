@@ -243,7 +243,7 @@
   },
   "changelog": {
     "path": "/changelog",
-    "label": "// változásnapló",
+    "label": "Újdonságok",
     "title": "Változásnapló",
     "subtitle": "Minden változás, fejlesztés és hibajavítás - időrendi sorrendben.",
     "badges": {
@@ -252,9 +252,9 @@
       "fix": "Javítás"
     },
     "tags": {
-      "release": "Release",
-      "beta": "Stabil",
-      "hotfix": "Hotfix"
+      "release": "Kiadás",
+      "beta": "Béta",
+      "hotfix": "Gyorsjavítás"
     },
     "empty": "A változásnapló nem elérhető.",
     "back": "Vissza"

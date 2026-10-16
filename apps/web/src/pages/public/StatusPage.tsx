@@ -1,9 +1,7 @@
 import { useLayoutEffect } from "react";
-import { Clock, LandingNavbarShell, Shield } from "@tapizlabs/ui";
+import { Clock, Shield } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
-import { useTheme } from "../../shared/hooks/useTheme";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { LanguageSwitcher } from "../../shared/components/ui/LanguageSwitcher";
 import {
   CORE_COMPONENTS,
   INTEGRATION_COMPONENTS,
@@ -13,15 +11,14 @@ import {
   useStatusView,
   useSystemStatusQuery,
 } from "../../features/status";
-import { Brand } from "../../features/landing/components/primitives/Brand";
+import { InfoPageShell } from "./info/InfoPageShell";
 import { Eyebrow } from "../../features/landing/components/primitives/Eyebrow";
 import "../../features/landing/styles/effects.css";
 import "../../features/status/styles/status.css";
 
 export default function StatusPage() {
   const { t } = useNamespace("misc");
-  const { t: tLanding } = useNamespace("landing");
-  const { theme, setTheme } = useTheme();
+  useNamespace("landing");
   const { data, isLoading, isError, isFetching, refetch } = useSystemStatusQuery();
   const view = useStatusView(data, isLoading, isError);
 
@@ -32,27 +29,7 @@ export default function StatusPage() {
   return (
     <>
       <SEOHead title={t("status.title")} description={t("status.intro")} canonical="/status" />
-      <main className="lp-page lp-framed st-page">
-        <div className="lp-sheet">
-          <LandingNavbarShell
-            ariaNavLabel={tLanding("navbar.menu")}
-            brand={<Brand />}
-            containerClassName="lp-container"
-            closeMenuLabel={tLanding("navbar.closeMenu")}
-            menuLabel={tLanding("navbar.menu")}
-            items={[
-              { href: "/status", label: t("status.navLabel") },
-              { href: "/privacy-policy", label: tLanding("footer.privacy") },
-              { href: "/terms-of-service", label: tLanding("footer.terms") },
-              { href: "/changelog", label: tLanding("footer.links.changelog") },
-            ]}
-            onThemeToggle={() => setTheme(theme === "dark" ? "light" : "dark")}
-            theme={theme}
-            themeLabels={{ dark: tLanding("navbar.toggleTheme"), light: tLanding("navbar.toggleTheme") }}
-            desktopLanguageSwitcher={<LanguageSwitcher variant="full" />}
-            mobileLanguageSwitcher={<LanguageSwitcher variant="full" />}
-          />
-
+      <InfoPageShell className="st-page">
           <section className="st-hero">
             <div className="lp-container">
               <StatusOverview
@@ -94,8 +71,7 @@ export default function StatusPage() {
               </div>
             </div>
           </section>
-        </div>
-      </main>
+      </InfoPageShell>
     </>
   );
 }

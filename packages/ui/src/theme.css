@@ -1080,50 +1080,44 @@ body.tapiz-landing-navbar-open .tapiz-landing-navbar {
   cursor: pointer;
 }
 
+/* Theme toggle: a round icon button (sun/moon), the same control as the other navbar icons. */
 .tapiz-landing-navbar__theme-track {
   position: relative;
-  display: block;
-  width: 2.6rem;
-  height: 1.45rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--color-border-hi);
   border-radius: 999px;
-  background: var(--color-ink-100);
-  transition: background-color .2s ease, border-color .2s ease;
+  background: transparent;
+  color: var(--color-txt-1);
+  transition: background-color .2s var(--ease-editorial), border-color .2s var(--ease-editorial);
 }
 
 .tapiz-landing-navbar__theme:hover .tapiz-landing-navbar__theme-track {
-  border-color: var(--color-txt-1);
+  background: color-mix(in srgb, var(--color-txt-1) 7%, transparent);
+  border-color: color-mix(in srgb, var(--color-txt-1) 35%, var(--color-border-hi));
+}
+
+.tapiz-landing-navbar__theme:focus-visible {
+  outline: none;
+}
+
+.tapiz-landing-navbar__theme:focus-visible .tapiz-landing-navbar__theme-track {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-300) 35%, transparent);
 }
 
 .tapiz-landing-navbar__theme-thumb {
-  position: absolute;
-  top: 50%;
-  left: .18rem;
   display: grid;
   place-items: center;
-  width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 999px;
-  background: var(--color-txt-1);
-  color: var(--color-ink-000);
-  transform: translateY(-50%);
-  transition: transform .26s cubic-bezier(.2, .8, .2, 1);
-}
-
-html:not(.dark) .tapiz-landing-navbar__theme-thumb {
-  color: #ffffff;
-}
-
-.tapiz-landing-navbar__theme.is-dark .tapiz-landing-navbar__theme-thumb {
-  transform: translate(1.15rem, -50%);
-  background: #ffffff;
-  color: var(--color-ink-000);
 }
 
 .tapiz-landing-navbar__theme-sun,
 .tapiz-landing-navbar__theme-moon {
   grid-area: 1 / 1;
-  transition: opacity .2s ease, transform .26s ease;
+  width: 15px;
+  height: 15px;
+  transition: opacity .2s ease, transform .3s var(--ease-editorial);
 }
 
 .tapiz-landing-navbar__theme.is-light .tapiz-landing-navbar__theme-moon,

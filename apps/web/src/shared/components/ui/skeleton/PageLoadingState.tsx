@@ -1,6 +1,5 @@
 import { useContext, useId } from "react";
 import { useTranslation } from "react-i18next";
-import { EcosystemLogoMark } from "../EcosystemLogoMark";
 import { PageLoadingScopeContext } from "./PageLoadingScopeContext";
 import "./PageLoadingState.css";
 
@@ -11,8 +10,8 @@ interface Props {
 
 /**
  * App-level branded loading state, same language as the boot splash in index.html:
- * an ink disc with the LMS mark and an orbiting arc, a dash caption and a hairline
- * progress bar whose moving segment uses the skin accent.
+ * the LMS mark tracing itself stroke by stroke in ink, a serif caption and a hairline
+ * progress bar.
  *
  * This is the one place that resolves the wait label. `common` is the default
  * namespace and is always
@@ -54,9 +53,10 @@ export function PageLoadingState({ size = "default", className }: Props) {
       aria-live="polite"
       aria-label={message}
     >
-      <span className="tapiz-loader__mark" aria-hidden="true">
-        <EcosystemLogoMark variant="lms" tone="mono" size={size === "compact" ? 18 : 24} />
-      </span>
+      <svg className="tapiz-loader__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path pathLength={100} d="M18 8V34H36" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <path pathLength={100} d="M30 14L40 24" fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" />
+      </svg>
       <span className="tapiz-loader__label" aria-hidden="true">{message}</span>
       <span className="tapiz-loader__progress" aria-hidden="true">
         <span />

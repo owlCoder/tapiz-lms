@@ -637,5 +637,9 @@
     "ctaBody": "Napravite nalog, dodajte predmet i pozovite studente. Prvo prisustvo QR kodom možete uzeti već na sledećem času.",
     "ecoCardTitle": "Jedan nalog za ceo ekosistem",
     "ecoCardBody": "Prijavite se jednom i otvorite bilo koji Tapiz proizvod."
+  },
+  "legal": {
+    "eyebrow": "Pravni dokumenti",
+    "contents": "Sadržaj"
   }
 }

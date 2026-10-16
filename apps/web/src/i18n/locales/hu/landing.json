@@ -501,5 +501,9 @@
     "ctaBody": "Hozzon létre fiókot, adjon hozzá egy tárgyat, és hívja meg a hallgatókat. Az első QR-kódos jelenlétet már a következő órán rögzítheti.",
     "ecoCardTitle": "Egy fiók a teljes ökoszisztémához",
     "ecoCardBody": "Jelentkezzen be egyszer, és nyisson meg bármely Tapiz terméket."
+  },
+  "legal": {
+    "eyebrow": "Jogi dokumentumok",
+    "contents": "Tartalom"
   }
 }

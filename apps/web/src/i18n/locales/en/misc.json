@@ -216,7 +216,7 @@
   },
   "changelog": {
     "path": "/changelog",
-    "label": "// changelog",
+    "label": "What's new",
     "title": "Changelog",
     "subtitle": "All changes, improvements and fixes - in chronological order.",
     "badges": {
@@ -226,7 +226,7 @@
     },
     "tags": {
       "release": "Release",
-      "beta": "Stable",
+      "beta": "Beta",
       "hotfix": "Hotfix"
     },
     "empty": "Changelog unavailable.",

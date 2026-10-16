@@ -1,88 +1,73 @@
-/* Branded page loader, "editorial frame" language (matches the boot splash
-   in index.html). Every color reads DS tokens, so it follows light/dark and
-   the active skin. */
+/* Branded page loader, "editorial frame" language (matches the boot splash in
+   index.html): the LMS mark traces itself in ink, a serif caption and a hairline
+   progress bar. Colors are DS tokens, so it follows light/dark and high contrast. */
 
 .tapiz-loader {
-  --tapiz-loader-mark: 3.5rem;
+  --tapiz-loader-mark: 3rem;
   display: flex;
   min-width: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.1rem;
+  gap: 1rem;
   padding-block: 3.5rem;
   text-align: center;
+  color: var(--color-txt-1);
   animation: tapiz-loader-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .tapiz-loader--compact {
-  --tapiz-loader-mark: 2.6rem;
-  gap: 0.8rem;
+  --tapiz-loader-mark: 2.25rem;
+  gap: 0.75rem;
   padding-block: 1.75rem;
 }
 
 .tapiz-loader__mark {
-  position: relative;
-  display: grid;
+  display: block;
   width: var(--tapiz-loader-mark);
   height: var(--tapiz-loader-mark);
-  place-items: center;
-  border-radius: 50%;
-  color: var(--color-ink-200);
-  background: var(--color-txt-1);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-txt-1) 70%, transparent);
 }
 
-/* orbiting arc around the disc */
-.tapiz-loader__mark::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1.5px solid transparent;
-  border-top-color: var(--color-txt-1);
-  border-right-color: color-mix(in srgb, var(--color-txt-1) 30%, transparent);
-  border-radius: 50%;
-  animation: tapiz-loader-spin 1.1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+.tapiz-loader__mark path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: tapiz-loader-trace 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.tapiz-loader__mark path + path {
+  animation-delay: 0.18s;
 }
 
 .tapiz-loader__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
   color: var(--color-txt-2);
-  font-size: 0.6875rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
 }
 
-.tapiz-loader__label::before {
-  content: "";
-  width: 1rem;
-  height: 1px;
-  background: currentColor;
+.tapiz-loader--compact .tapiz-loader__label {
+  font-size: 0.875rem;
 }
 
 .tapiz-loader__progress {
   position: relative;
-  width: 9rem;
-  height: 2px;
+  width: 8rem;
+  height: 1px;
   overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-txt-1) 12%, transparent);
+  background: color-mix(in srgb, var(--color-txt-1) 14%, transparent);
 }
 
 .tapiz-loader--compact .tapiz-loader__progress {
-  width: 6rem;
+  width: 5.5rem;
 }
 
 .tapiz-loader__progress > span {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 38%;
-  border-radius: inherit;
-  background: var(--tapiz-accent, var(--color-primary-300));
-  animation: tapiz-loader-progress 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  width: 34%;
+  background: var(--color-txt-1);
+  animation: tapiz-loader-progress 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 /* quiet section skeleton for later loads on the same page */
@@ -138,8 +123,10 @@
   border-radius: 1rem;
 }
 
-@keyframes tapiz-loader-spin {
-  to { transform: rotate(1turn); }
+@keyframes tapiz-loader-trace {
+  0% { stroke-dashoffset: 100; }
+  42%, 62% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
 }
 
 @keyframes tapiz-loader-rise {
@@ -149,7 +136,7 @@
 
 @keyframes tapiz-loader-progress {
   0% { transform: translateX(-105%); }
-  100% { transform: translateX(270%); }
+  100% { transform: translateX(300%); }
 }
 
 @keyframes tapiz-section-shimmer {
@@ -159,14 +146,25 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tapiz-loader,
-  .tapiz-loader__mark::after,
+  .tapiz-loader__mark path,
   .tapiz-loader__progress > span,
   .tapiz-section-loader__line,
   .tapiz-section-loader__tiles > span {
     animation: none;
   }
 
-  .tapiz-loader__progress > span {
-    left: 31%;
+  .tapiz-loader__mark path {
+    stroke-dashoffset: 0;
   }
+
+  .tapiz-loader__progress > span {
+    left: 33%;
+  }
+}
+
+/* The in-app "reduce motion" setting shortens every animation to ~0ms, which would leave the
+   traced mark at its undrawn start; show it whole and still instead. */
+html.a11y-reduce-motion .tapiz-loader__mark path {
+  animation: none !important;
+  stroke-dashoffset: 0;
 }

@@ -501,5 +501,9 @@
     "ctaBody": "Créez un compte, ajoutez un cours et invitez vos étudiants. Vous pouvez faire votre premier appel par QR code dès la séance suivante.",
     "ecoCardTitle": "Un seul compte pour tout l'écosystème",
     "ecoCardBody": "Connectez-vous une fois et ouvrez n'importe quel produit Tapiz."
+  },
+  "legal": {
+    "eyebrow": "Mentions légales",
+    "contents": "Sommaire"
   }
 }

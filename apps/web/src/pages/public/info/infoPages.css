@@ -1,0 +1,300 @@
+/* ---------- public information pages (privacy, terms, changelog) ----------
+   Same editorial language as the landing and /status: framed sheet, gradient
+   hero panel with a serif headline, hairline surfaces. Reading pages get a
+   sticky contents rail on wide screens. */
+
+.ip-hero {
+  margin-inline: clamp(0.5rem, 1.1vw, 1rem);
+  padding-block: clamp(2.5rem, 5.5vw, 4.25rem);
+  border-radius: var(--lp-panel-radius);
+  background: var(--lp-panel-gradient);
+}
+
+.ip-hero-inner {
+  max-width: 50rem;
+}
+
+.ip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-text);
+}
+
+.ip-eyebrow > span {
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.ip-hero h1 {
+  margin: 1rem 0 0;
+  font-family: var(--lp-font-display);
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--lp-text);
+}
+
+.ip-intro {
+  margin: 1.1rem 0 0;
+  max-width: 42rem;
+  font-size: 1.08rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--lp-muted);
+}
+
+.ip-meta {
+  margin-top: 1.5rem;
+}
+
+.ip-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--lp-radius-pill);
+  border: 1px solid var(--lp-border);
+  background: color-mix(in srgb, var(--lp-surface) 72%, transparent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--lp-muted);
+}
+
+.ip-body {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+}
+
+/* ---------- legal documents ---------- */
+
+.ip-doc {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .ip-doc {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.ip-toc {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .ip-toc {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+}
+
+.ip-toc-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-muted-2);
+}
+
+.ip-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--lp-border);
+}
+
+.ip-toc a {
+  display: flex;
+  gap: 0.6rem;
+  margin-left: -1px;
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  border-left: 1px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--lp-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial);
+}
+
+.ip-toc a:hover {
+  color: var(--lp-text);
+  border-left-color: var(--lp-text);
+}
+
+.ip-toc a span {
+  font-variant-numeric: tabular-nums;
+  color: var(--lp-muted-2);
+}
+
+.ip-article {
+  max-width: 46rem;
+}
+
+.ip-section {
+  scroll-margin-top: 6rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--lp-border);
+}
+
+.ip-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ip-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  font-family: var(--lp-font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--lp-text);
+}
+
+.ip-section h2 span {
+  font-family: var(--lp-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lp-muted-2);
+}
+
+.ip-section p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--lp-muted);
+}
+
+.ip-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- changelog ---------- */
+
+.ip-releases {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 50rem;
+}
+
+.ip-release {
+  position: relative;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--tapiz-radius-card);
+  background: var(--lp-surface);
+  box-shadow: var(--tapiz-card-shadow);
+}
+
+.ip-release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.ip-release-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ip-release-version {
+  font-family: var(--lp-font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--lp-text);
+}
+
+.ip-release.is-latest .ip-release-version::after {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+  border-radius: 999px;
+  background: var(--tapiz-success);
+}
+
+.ip-release-date {
+  font-size: 0.85rem;
+  color: var(--lp-muted-2);
+}
+
+.ip-release-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ip-change {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--lp-muted);
+}
+
+@media (max-width: 30rem) {
+  .ip-change { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}
+
+.ip-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+.ip-type::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--lp-muted-2);
+}
+
+.ip-type-new::before { background: var(--tapiz-accent); }
+.ip-type-improved::before { background: var(--tapiz-signal); }
+
+.ip-empty {
+  padding: 2rem;
+  border: 1px dashed var(--lp-border);
+  border-radius: var(--tapiz-radius-card);
+  text-align: center;
+  color: var(--lp-muted);
+}

@@ -146,7 +146,6 @@ html.dark:has(main.lp-page) {
    request — everything else backed by --color-ink-100 stays cream, this is
    a targeted override on these two controls only. Dark mode is untouched
    (already correct). */
-html:has(main.lp-page):not(.dark) .tapiz-landing-navbar__theme-track,
 html:has(main.lp-page):not(.dark) .tapiz-landing-navbar__menu {
   background: var(--lp-surface);
 }
@@ -390,7 +389,9 @@ main.lp-page.lp-framed {
 }
 
 .lp-login-link:hover {
-  color: var(--lp-rust);
+  color: var(--lp-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ---------- navbar: cream at rest, hairline border, white + shadow on scroll ----------
@@ -421,7 +422,7 @@ main.lp-page.lp-framed {
 }
 
 .lp-nav-primary {
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   padding-inline: 0.9rem !important;
   white-space: nowrap;
 }
@@ -430,8 +431,8 @@ main.lp-page.lp-framed {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   border: 1px solid var(--lp-border-hi);
   background: transparent;
@@ -440,12 +441,11 @@ main.lp-page.lp-framed {
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-/* same inversion as the pill buttons: ink fill on hover */
+/* Same quiet hover as the theme toggle and language pill: one control family. */
 .lp-icon-button:hover,
 .lp-icon-button[aria-expanded="true"] {
-  background: var(--lp-text);
-  border-color: var(--lp-text);
-  color: var(--lp-canvas);
+  background: color-mix(in srgb, var(--lp-text) 7%, transparent);
+  border-color: color-mix(in srgb, var(--lp-text) 35%, var(--lp-border-hi));
 }
 
 .lp-status-compact {
@@ -506,23 +506,6 @@ main.lp-page.lp-framed {
 .lp-page .tapiz-landing-navbar__link:hover::after,
 .lp-page .tapiz-landing-navbar__link.is-active::after {
   transform: scaleX(1);
-}
-
-/* Product tour nav link: marked with a small accent "live" dot instead of a
-   second pill, so the outlined navbar CTA stays the only bordered action. */
-.lp-page .tapiz-landing-navbar__link[href="/product-tour"] {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.lp-page .tapiz-landing-navbar__link[href="/product-tour"]::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--lp-vivid);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-vivid) 22%, transparent);
 }
 
 /* scroll state: cream -> white + hairline shadow. Base --tapiz-navbar-bg is
@@ -2767,355 +2750,6 @@ html.dark .lp-features-tab {
   color: var(--lp-muted);
   font-size: 0.92rem;
   line-height: 1.6;
-}
-
-/* ---------- legal pages (privacy/terms): landing editorial visual language ---------- */
-
-.lp-legal-page {
-  min-height: 100vh;
-}
-
-.lp-legal-hero {
-  position: relative;
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-  overflow: clip;
-}
-
-.lp-legal-hero-mark {
-  top: 6%;
-  left: 4%;
-  width: 90px;
-}
-
-/* .lp-legal-hero-mark already owns the top-left corner */
-.lp-legal-hero-bg-glyph {
-  position: absolute;
-  z-index: 0;
-  opacity: 0.07;
-  pointer-events: none;
-}
-
-.lp-legal-hero-bg-glyph svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.lp-legal-hero-bg-glyph-1 {
-  top: 8%;
-  right: 5%;
-  width: 42px;
-  transform: rotate(-8deg);
-}
-
-.lp-legal-hero-bg-glyph-2 {
-  bottom: 10%;
-  right: 10%;
-  width: 34px;
-  transform: rotate(10deg);
-}
-
-.lp-legal-hero-bg-glyph-3 {
-  bottom: 14%;
-  left: 40%;
-  width: 30px;
-  transform: rotate(-6deg);
-}
-
-.lp-legal-hero-bg-glyph-4,
-.lp-legal-hero-bg-glyph-5,
-.lp-legal-hero-bg-glyph-6 {
-  display: none;
-}
-
-@media (max-width: 860px) {
-  .lp-legal-hero-bg-glyph {
-    display: none;
-  }
-}
-
-.lp-legal-hero-inner {
-  max-width: 46rem;
-}
-
-.lp-legal-hero-inner h1 {
-  margin: 1rem 0 0;
-  font-family: var(--lp-font-display);
-  font-variation-settings: "SOFT" 55, "opsz" 72;
-  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  color: var(--lp-text);
-}
-
-.lp-legal-hero-intro {
-  margin: 1rem 0 0;
-  max-width: 40rem;
-  color: var(--lp-muted);
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.6;
-}
-
-.lp-legal-hero-updated {
-  margin: 1rem 0 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--lp-muted-2);
-}
-
-.lp-legal-body {
-  padding-top: 0;
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
-}
-
-.lp-legal-sections {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 58rem;
-}
-
-.lp-legal-card {
-  border-radius: var(--lp-radius);
-  border: 1px solid var(--lp-border);
-  background: var(--lp-surface);
-  padding: clamp(1.75rem, 3.5vw, 2.5rem);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.lp-legal-card:hover {
-  border-color: var(--lp-border-hi);
-  box-shadow: 0 12px 28px -22px rgba(27, 23, 18, 0.18);
-}
-
-.lp-legal-card-head {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-}
-
-.lp-legal-card-number {
-  font-family: var(--lp-font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--lp-rust);
-}
-
-.lp-legal-card-head h2 {
-  margin: 0;
-  font-family: var(--lp-font-display);
-  font-variation-settings: "SOFT" 55, "opsz" 68;
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--lp-text);
-}
-
-.lp-legal-card-body {
-  display: grid;
-  gap: 1rem;
-  max-width: 48rem;
-}
-
-.lp-legal-card-body p {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: var(--lp-muted);
-}
-
-@media (max-width: 860px) {
-  .lp-legal-hero-mark {
-    display: none;
-  }
-}
-
-/* ---------- changelog: landing editorial visual language ---------- */
-
-.lp-changelog-empty {
-  padding: clamp(3rem, 8vw, 5rem) 0;
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--lp-muted-2);
-}
-
-.lp-changelog-skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  max-width: 58rem;
-}
-
-.lp-changelog-skeleton-card {
-  height: 150px;
-  border-radius: var(--lp-radius);
-  background: var(--lp-surface);
-  border: 1px solid var(--lp-border);
-  animation: lpChangelogPulse 1.4s ease-in-out infinite;
-}
-
-@keyframes lpChangelogPulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-.lp-changelog-timeline {
-  position: relative;
-  max-width: 58rem;
-}
-
-.lp-changelog-timeline-rail {
-  position: absolute;
-  left: 5px;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 1px;
-  background: var(--lp-border);
-}
-
-@media (max-width: 640px) {
-  .lp-changelog-timeline-rail {
-    display: none;
-  }
-}
-
-.lp-changelog-timeline-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.lp-changelog-release {
-  position: relative;
-  padding-left: 0;
-}
-
-@media (min-width: 641px) {
-  .lp-changelog-release {
-    padding-left: 2.25rem;
-  }
-}
-
-.lp-changelog-release-dot {
-  display: none;
-}
-
-@media (min-width: 641px) {
-  .lp-changelog-release-dot {
-    display: block;
-    position: absolute;
-    left: 0;
-    top: 0.4rem;
-    width: 11px;
-    height: 11px;
-    border-radius: 999px;
-    border: 2px solid var(--lp-border);
-    background: var(--lp-canvas-alt);
-    z-index: 1;
-  }
-
-  .lp-changelog-release-dot.is-latest {
-    border-color: var(--lp-rust);
-    background: var(--lp-rust);
-  }
-}
-
-.lp-changelog-release-card {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-}
-
-.lp-changelog-release-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--lp-border);
-}
-
-.lp-changelog-release-head-left {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.lp-changelog-release-version {
-  font-family: var(--lp-font-display);
-  font-variation-settings: "SOFT" 55, "opsz" 60;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--lp-text);
-}
-
-.lp-changelog-release-date {
-  font-size: 0.78rem;
-  color: var(--lp-muted-2);
-}
-
-.lp-changelog-tag {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--lp-rust);
-  background: color-mix(in srgb, var(--lp-rust) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lp-rust) 30%, transparent);
-}
-
-.lp-changelog-release-changes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.lp-changelog-change {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.lp-changelog-change span {
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--lp-muted);
-}
-
-.lp-changelog-type {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  border-radius: var(--lp-radius-sm);
-}
-
-.lp-changelog-type-new {
-  color: var(--lp-teal);
-  background: color-mix(in srgb, var(--lp-teal) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lp-teal) 30%, transparent);
-}
-
-.lp-changelog-type-improved {
-  color: var(--lp-rust);
-  background: color-mix(in srgb, var(--lp-rust) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lp-rust) 30%, transparent);
-}
-
-.lp-changelog-type-fix {
-  color: var(--lp-muted);
-  background: color-mix(in srgb, var(--lp-muted) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lp-muted) 30%, transparent);
 }
 
 /* Product tour page (/product-tour): reuses .lp-integration-* primitives

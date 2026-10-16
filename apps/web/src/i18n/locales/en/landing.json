@@ -497,5 +497,9 @@
     "ctaBody": "Create an account, add a course and invite your students. You can take your first QR attendance in the very next class.",
     "ecoCardTitle": "One account for the whole ecosystem",
     "ecoCardBody": "Sign in once and open any Tapiz product."
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "contents": "Contents"
   }
 }

@@ -181,8 +181,8 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
       <button
         ref={buttonRef}
         onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 text-sm transition-colors duration-150"
-        style={{ color: open ? 'var(--color-txt-1)' : 'var(--color-txt-3)', background: 'transparent', border: 'none', cursor: 'pointer' }}
+        aria-expanded={open}
+        className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm text-txt-1 transition-colors duration-200 ease-editorial hover:border-txt-1/35 hover:bg-txt-1/7 ${open ? "border-txt-1/35 bg-txt-1/7" : "border-border-hi bg-transparent"}`}
       >
         <Globe size={14} />
         <span className="text-xs font-bold">{current.short}</span>

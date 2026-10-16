@@ -216,7 +216,7 @@
   },
   "changelog": {
     "path": "/changelog",
-    "label": "// istorija izmena",
+    "label": "Šta je novo",
     "title": "Istorija izmena",
     "subtitle": "Sve promene, poboljšanja i ispravke - hronološkim redom.",
     "badges": {
@@ -225,9 +225,9 @@
       "fix": "Ispravka"
     },
     "tags": {
-      "release": "Release",
-      "beta": "Stabilno",
-      "hotfix": "Hotfix"
+      "release": "Izdanje",
+      "beta": "Beta",
+      "hotfix": "Hitna ispravka"
     },
     "empty": "Istorija izmena nije dostupna.",
     "back": "Nazad"

@@ -243,7 +243,7 @@
   },
   "changelog": {
     "path": "/changelog",
-    "label": "// journal des modifications",
+    "label": "Nouveautés",
     "title": "Journal des modifications",
     "subtitle": "Toutes les modifications, améliorations et corrections - par ordre chronologique.",
     "badges": {
@@ -252,9 +252,9 @@
       "fix": "Correction"
     },
     "tags": {
-      "release": "Release",
-      "beta": "Stable",
-      "hotfix": "Correctif"
+      "release": "Version",
+      "beta": "Bêta",
+      "hotfix": "Correctif urgent"
     },
     "empty": "Journal des modifications indisponible.",
     "back": "Retour"
