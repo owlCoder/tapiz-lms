@@ -1,4 +1,6 @@
 {
+  "v2_181026_1_scan_create": "Créez une séance depuis le scanner et poursuivez l’enregistrement des présences",
+  "v2_181026_1_scan_roster": "Consultez toutes les présences de la séance, y compris les QR codes qui viennent d’être acceptés",
   "v2_181026_editor_save": "Les documents et présentations conservent les modifications pendant un enregistrement lent et confirment la sauvegarde avant de quitter",
   "v2_181026_sign_in": "La connexion à deux facteurs est liée à votre propre vérification du mot de passe",
   "v2_181026_analytics": "Les statistiques de présence incluent les archives et les séances rouvertes, et les catégories de contenu sont enregistrées correctement",

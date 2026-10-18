@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
+import { AttendanceBaseRepository } from "../src/Infrastructure/repositories/attendance/AttendanceBaseRepository";
 import { RetentionRepository } from "../src/Infrastructure/repositories/maintenance/RetentionRepository";
 import { FacultyAnalyticsRepository } from "../src/Infrastructure/repositories/analytics/FacultyAnalyticsRepository";
 import { ContentLibraryRepository } from "../src/Infrastructure/repositories/contentLibrary/ContentLibraryRepository";
@@ -42,6 +43,22 @@ test("PostgreSQL: retention arrays, interrupted purge, taxonomy scope and reopen
       INSERT INTO faculty_content_taxonomies VALUES (1,1,NULL), (2,1,NOW()), (3,2,NULL);
     `);
     const db = drizzle(client) as unknown as Db;
+    await client.query(`ALTER TABLE students ADD COLUMN "indexNumber" int DEFAULT 1, ADD COLUMN "enrollmentYear" int DEFAULT 2026, ADD COLUMN smer text DEFAULT 'PR';
+      ALTER TABLE attendances ADD COLUMN "recordedAt" timestamptz DEFAULT NOW();
+      INSERT INTO students (id, "facultyId", "isActive", "firstName", "lastName") VALUES (2,1,true,'Mila','Test');`);
+    const attendance = new AttendanceBaseRepository(db);
+    const roster = await attendance.findSessionRoster(11, [
+      { studentId: 1, recordedAt: '2026-10-18T12:00:00.000Z' },
+      { studentId: 2, recordedAt: '2026-10-18T12:01:00.000Z' },
+      { studentId: 999, recordedAt: '2026-10-18T12:02:00.000Z' },
+    ]);
+    assert(roster.ok);
+    assert.deepEqual(roster.value.map(row => row.student.id).sort(), [1,2], 'committed and pending are deduplicated, missing students ignored');
+    assert.equal(roster.value.find(row => row.student.id === 2)!.recordedAt, '2026-10-18T12:01:00.000Z');
+    const noPending = await attendance.findSessionRoster(11, []);
+    assert(noPending.ok);
+    assert.equal(noPending.value.length, 1);
+    assert(!('email' in roster.value[0].student));
     const retention = new RetentionRepository(db);
     const analytics = new FacultyAnalyticsRepository(db);
     const taxonomy = new ContentLibraryRepository(() => db);

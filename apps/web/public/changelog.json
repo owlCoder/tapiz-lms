@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.181026.1-w",
+    "date": "2026-10-18",
+    "tag": "release",
+    "changes": [
+      {
+        "key": "v2_181026_1_scan_create",
+        "type": "new"
+      },
+      {
+        "key": "v2_181026_1_scan_roster",
+        "type": "improved"
+      }
+    ]
+  },
+  {
     "version": "2.181026-w",
     "date": "2026-10-18",
     "tag": "release",

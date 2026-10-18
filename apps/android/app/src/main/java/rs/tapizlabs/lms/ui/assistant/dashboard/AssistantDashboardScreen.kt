@@ -48,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -135,16 +134,11 @@ fun AssistantDashboardScreen(
         }
     }
 
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (anyOverlayOpen) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "dashboardOverlayBlur",
-    )
 
     Refreshable(
         refreshing = state.refreshing,
         onRefresh = vm::refresh,
-        modifier = Modifier.blur(backdropBlur),
+        modifier = Modifier,
     ) {
         // A real Scaffold measures topBar itself and hands the content the exact
         // padding it needs — no more manually guessing/measuring the greeting

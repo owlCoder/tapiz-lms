@@ -1,7 +1,6 @@
 package rs.tapizlabs.lms.ui.navigation
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -22,7 +21,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -48,6 +46,7 @@ import rs.tapizlabs.lms.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlabs.lms.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlabs.lms.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlabs.lms.ui.assistant.todos.AssistantTodosScreen
+import rs.tapizlabs.lms.ui.assistant.attendance.AssistantScanOverlay
 import rs.tapizlabs.lms.ui.attendance.ScanSheetContent
 import rs.tapizlabs.lms.ui.auth.ChangePasswordOverlay
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
@@ -94,6 +93,7 @@ internal fun AssistantScaffold(
     var securityOpen by remember { mutableStateOf(false) }
     var profileOpen by remember { mutableStateOf(false) }
     var scanOpen by remember { mutableStateOf(false) }
+    var scanLoginOpen by remember { mutableStateOf(false) }
     var licenseOpen by remember { mutableStateOf(false) }
     var aboutOpen by remember { mutableStateOf(false) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
@@ -102,6 +102,7 @@ internal fun AssistantScaffold(
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = scanOpen) { scanOpen = false }
+    BackHandler(enabled = scanLoginOpen) { scanLoginOpen = false }
     BackHandler(enabled = licenseOpen) { licenseOpen = false }
     BackHandler(enabled = aboutOpen) { aboutOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
@@ -109,11 +110,6 @@ internal fun AssistantScaffold(
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
-    val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || aboutOpen || upsellFeature != null || appLockState.showPinSheet) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "assistantBackdropBlur",
-    )
 
     fun selectTab(route: String) {
         navController.navigate(route) {
@@ -132,7 +128,7 @@ internal fun AssistantScaffold(
        // One blurred layer for the whole backdrop (content + header + nav bar) so
        // opening an overlay blurs everything in a single smooth pass. Overlays
        // render after this Box, outside the blur, staying crisp on the frosting.
-       Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
+       Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = Routes.A_DASHBOARD,
@@ -172,7 +168,7 @@ internal fun AssistantScaffold(
             composable(Routes.A_SETTINGS) {
                 AssistantSettingsScreen(
                     onOpenAbout = { aboutOpen = true },
-                    onScanLogin = { scanOpen = true },
+                    onScanLogin = { scanLoginOpen = true },
                     onOpenLicense = { licenseOpen = true },
                     appLockVm = appLockVm,
                 )
@@ -314,13 +310,15 @@ internal fun AssistantScaffold(
         // QR scanner — bottom-sheet (shared with the student flow), used here for
         // the tapiz.site web-login QR opened from Postavke.
         SheetOverlay(
-            visible = scanOpen,
+            visible = scanLoginOpen,
             title = strings.qrScannerTitle,
-            onDismiss = { scanOpen = false },
+            onDismiss = { scanLoginOpen = false },
             heightFraction = null,
         ) {
-            ScanSheetContent(onDone = { scanOpen = false })
+            ScanSheetContent(onDone = { scanLoginOpen = false })
         }
+
+        AssistantScanOverlay(visible = scanOpen, onDismiss = { scanOpen = false })
 
         // License detail bottom-sheet (opened from Postavke) — rendered here so it
         // floats over the shared blurred backdrop like the other overlays.

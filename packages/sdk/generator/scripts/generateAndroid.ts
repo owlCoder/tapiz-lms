@@ -70,7 +70,7 @@ if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
   for (const file of walk(SOURCE_ROOT).filter((candidate) => {
     const normalizedPath = candidate.replaceAll("\\", "/");
     return ["AuthRegister400Response.kt", "AuthLogin200Response.kt", "AuthLogin200ResponseOneOf1.kt", "AuthVerify2faRequest.kt"]
-      .some(name => normalizedPath.endsWith(`models/${name}`));
+      .some(name => normalizedPath.endsWith(`models/${name}`)) || normalizedPath.endsWith("apis/AttendanceApi.kt");
   })) {
     const source = readFileSync(file, "utf8");
     const normalized = source.replace(/[ \t]+$/gm, "").replace(/\n+$/u, "\n");
@@ -80,3 +80,6 @@ if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
 }
 
 console.log(`Android SDK generated to ${OUT_DIR}`);
+
+const attendanceDocPath = path.join(OUT_DIR, "docs", "AttendanceApi.md");
+writeFileSync(attendanceDocPath, readFileSync(attendanceDocPath, "utf8").replace(/[ \t]+$/gm, ""), "utf8");

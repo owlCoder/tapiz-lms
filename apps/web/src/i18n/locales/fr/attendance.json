@@ -221,17 +221,17 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Scanner le QR",
+      "title": "Présence : scanner les étudiants",
       "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
       "info": "Sélectionnez une matière et une séance, puis scannez le QR personnel de chaque étudiant. La présence est enregistrée immédiatement et les doublons sont signalés.",
       "sessionLabel": "Séance",
       "startBtn": "Démarrer le scan",
       "stopBtn": "Arrêter",
-      "noSessions": "Aucune séance n’existe encore pour cette matière. Créez-en une sur la page Code QR.",
+      "noSessions": "Aucune séance. Créez-en une ici pour continuer.",
       "cameraIdle": "Caméra inactive",
       "cameraHint": "Sélectionnez une séance et démarrez la caméra lorsque vous êtes prêt.",
       "cameraError": "Impossible d'accéder à la caméra",
-      "feedTitle": "Scannés",
+      "feedTitle": "L’étudiant présente « Mon QR »",
       "feedEmpty": "Aucun scan pour l'instant.",
       "scannedCount": "{{count}} enregistré(s)",
       "steps": {
@@ -242,7 +242,12 @@
       "recorded": "Présence enregistrée",
       "notRecorded": "Non enregistrée",
       "soundOn": "Activer le son",
-      "soundOff": "Couper le son"
+      "soundOff": "Couper le son",
+      "createSession": "Nouvelle séance",
+      "createAndSelect": "Créer et sélectionner",
+      "rosterTitle": "Présences enregistrées",
+      "rosterError": "La liste des présences est indisponible.",
+      "rosterLoading": "Chargement des présences…"
     },
     "scanFailed": "Échec du scan. Veuillez réessayer."
   },

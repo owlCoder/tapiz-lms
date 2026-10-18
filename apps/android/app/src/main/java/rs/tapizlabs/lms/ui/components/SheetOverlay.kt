@@ -63,7 +63,7 @@ fun SheetOverlay(
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(Motion.enterTween(Motion.Normal)),
-        exit = fadeOut(Motion.exitTween(Motion.Fast)),
+        exit = fadeOut(Motion.exitTween(Motion.Normal)),
     ) {
         Box(
             modifier = Modifier
@@ -73,20 +73,17 @@ fun SheetOverlay(
                 // dark in both light and dark mode. Read from DarkColors (not
                 // AppColors.surfaceInverse, which flips to white in dark mode)
                 // so it re-skins with the palette instead of freezing this hex.
-                // The blur lives on the *content behind* the overlay (each
-                // caller's own backdropBlur on its scrollable content), not on
-                // this scrim or the panel.
+                // Stable scrim: avoid filtering the full screen during the panel animation.
                 .background(DarkColors.canvasTop.copy(alpha = 0.45f))
                 .clickableNoRipple(onDismiss),
         ) {
-            AnimatedVisibility(
-                visible = visible,
-                enter = slideInVertically(Motion.offsetSpring) { it } + fadeIn(Motion.enterTween(Motion.Normal)),
-                exit = slideOutVertically(Motion.exitTween(Motion.Normal)) { it } + fadeOut(Motion.exitTween(Motion.Fast)),
-                modifier = Modifier.align(Alignment.BottomCenter),
-            ) {
-                Column(
+            Column(
                     modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .animateEnterExit(
+                            enter = slideInVertically(Motion.enterTween(Motion.Slow)) { it },
+                            exit = slideOutVertically(Motion.exitTween(Motion.Normal)) { it },
+                        )
                         .fillMaxWidth()
                         // Fixed fraction, or wrap to content (e.g. the compact QR
                         // scanner sheet) when heightFraction is null.
@@ -167,7 +164,6 @@ fun SheetOverlay(
                     // gesture devices where navigationBarsPadding can be tiny.
                     Spacer(Modifier.height(16.dp).navigationBarsPadding())
                 }
-            }
         }
     }
 }

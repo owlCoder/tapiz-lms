@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -85,14 +84,8 @@ fun AssistantAttendancePickerScreen(
     // pattern as the dashboard's backdropBlur, so opening either sheet here
     // doesn't leave the content behind sharp (the scrim-only blur previously
     // missing on this screen was a bug, not a style choice).
-    val anyOverlayOpen = state.qrCreateOpen || state.liveSessionsOpen
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (anyOverlayOpen) 14.dp else 0.dp,
-        animationSpec = rs.tapizlabs.lms.ui.theme.Motion.enterTween(200),
-        label = "attendancePickerBackdropBlur",
-    )
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.blur(backdropBlur).systemBarsPadding()) {
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.systemBarsPadding()) {
       Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

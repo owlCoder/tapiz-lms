@@ -17,6 +17,7 @@ export const qk = {
   sessions:          (sid: number)    => ["sessions", sid]                    as const,
   sessionsActive:    (sid: number)    => ["sessions", sid, "active"]          as const,
   attendances:       (sid: number, page = 1, limit = 50) => ["attendances", sid, page, limit] as const,
+  attendanceSessionRoster: (sessionId: number) => ["attendance-roster", sessionId] as const,
   attendanceBySession: (sessionId: number) => ["attendances", "session", sessionId] as const,
   attendanceStats:   (sid: number)    => ["attendances", sid, "stats"]        as const,
   attendanceMatrix:  (sid: number)    => ["attendances", sid, "matrix"]       as const,

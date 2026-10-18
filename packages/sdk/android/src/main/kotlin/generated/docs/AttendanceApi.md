@@ -11,6 +11,7 @@ All URIs are relative to */api*
 | [**attendanceMyQrToken**](AttendanceApi.md#attendanceMyQrToken) | **GET** attendance/my-qr-token |  |
 | [**attendanceScan**](AttendanceApi.md#attendanceScan) | **POST** attendance/scan |  |
 | [**attendanceScanStudent**](AttendanceApi.md#attendanceScanStudent) | **POST** attendance/scan-student |  |
+| [**attendanceSessionRoster**](AttendanceApi.md#attendanceSessionRoster) | **GET** attendance/session-roster/{sessionId} |  |
 | [**attendanceStats**](AttendanceApi.md#attendanceStats) | **GET** attendance/stats |  |
 
 
@@ -27,7 +28,7 @@ All URIs are relative to */api*
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val sessionId : kotlin.Int = 56 // kotlin.Int | 
+val sessionId : kotlin.Int = 56 // kotlin.Int |
 
 launch(Dispatchers.IO) {
     val result : kotlin.collections.List<AttendanceBySession200ResponseInner> = webService.attendanceBySession(sessionId)
@@ -67,8 +68,8 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val id : kotlin.Int = 56 // kotlin.Int | 
-val subjectId : kotlin.Int = 56 // kotlin.Int | 
+val id : kotlin.Int = 56 // kotlin.Int |
+val subjectId : kotlin.Int = 56 // kotlin.Int |
 
 launch(Dispatchers.IO) {
     val result : NotificationMarkAllRead200Response = webService.attendanceDelete(id, subjectId)
@@ -109,7 +110,7 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val attendanceManualBulkAddRequest : AttendanceManualBulkAddRequest =  // AttendanceManualBulkAddRequest | 
+val attendanceManualBulkAddRequest : AttendanceManualBulkAddRequest =  // AttendanceManualBulkAddRequest |
 
 launch(Dispatchers.IO) {
     val result : AttendanceManualBulkAdd201Response = webService.attendanceManualBulkAdd(attendanceManualBulkAddRequest)
@@ -149,7 +150,7 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val subjectId : kotlin.Int = 56 // kotlin.Int | 
+val subjectId : kotlin.Int = 56 // kotlin.Int |
 
 launch(Dispatchers.IO) {
     val result : AttendanceMy200Response = webService.attendanceMy(subjectId)
@@ -226,7 +227,7 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val attendanceScanRequest : AttendanceScanRequest =  // AttendanceScanRequest | 
+val attendanceScanRequest : AttendanceScanRequest =  // AttendanceScanRequest |
 
 launch(Dispatchers.IO) {
     val result : AttendanceScan200Response = webService.attendanceScan(attendanceScanRequest)
@@ -266,7 +267,7 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val attendanceScanStudentRequest : AttendanceScanStudentRequest =  // AttendanceScanStudentRequest | 
+val attendanceScanStudentRequest : AttendanceScanStudentRequest =  // AttendanceScanStudentRequest |
 
 launch(Dispatchers.IO) {
     val result : AttendanceScanStudent200Response = webService.attendanceScanStudent(attendanceScanStudentRequest)
@@ -306,7 +307,47 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val subjectId : kotlin.Int = 56 // kotlin.Int | 
+val sessionId : kotlin.Int = 56 // kotlin.Int |
+
+launch(Dispatchers.IO) {
+    val result : kotlin.collections.List<AttendanceSessionRoster200ResponseInner> = webService.attendanceSessionRoster(sessionId)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **sessionId** | **kotlin.Int**|  | |
+
+### Return type
+
+[**kotlin.collections.List&lt;AttendanceSessionRoster200ResponseInner&gt;**](AttendanceSessionRoster200ResponseInner.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AttendanceApi::class.java)
+val subjectId : kotlin.Int = 56 // kotlin.Int |
 
 launch(Dispatchers.IO) {
     val result : AttendanceStats200Response = webService.attendanceStats(subjectId)

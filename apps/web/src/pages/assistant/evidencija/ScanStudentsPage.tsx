@@ -25,7 +25,8 @@ import { primeScanAudio, readScanSoundPref, signalScanResult, writeScanSoundPref
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
-import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
+import { ScanSessionCreate } from "./scan/ScanSessionCreate";
+import { ScanRoster, type RecordedScan } from "./scan/ScanRoster";
 
 // Ignore repeat reads of the same QR payload for this long (student still holding the phone up).
 const REPEAT_SCAN_COOLDOWN_MS = 4000;
@@ -50,8 +51,9 @@ export default function ScanStudentsPage() {
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [scanning, setScanning] = useState(false);
   const [cameraError, setCameraError] = useState(false);
-  const [feed, setFeed] = useState<ScanFeedEntry[]>([]);
-  const [successCount, setSuccessCount] = useState(0);
+  const [recorded, setRecorded] = useState<RecordedScan[]>([]);
+  const generationRef = useRef(0);
+  const subjectRef = useRef<number | null>(null);
   // Latest result shown over the camera image: on a phone the feed list sits below the fold.
   const [lastResult, setLastResult] = useState<ScanFeedEntry | null>(null);
   const [soundOn, setSoundOn] = useState(readScanSoundPref);
@@ -81,8 +83,10 @@ export default function ScanStudentsPage() {
     [sessions],
   );
   const effectiveSessionId = sessionId ?? sortedSessions[0]?.id ?? null;
+  useEffect(() => { subjectRef.current = effectiveSubjectId; }, [effectiveSubjectId]);
 
   const stopCamera = () => {
+    generationRef.current += 1;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     if (resumeTimeoutRef.current !== null) clearTimeout(resumeTimeoutRef.current);
     rafRef.current = null;
@@ -95,24 +99,26 @@ export default function ScanStudentsPage() {
   const pushFeed = (status: ScanFeedEntry["status"], label: string) => {
     feedIdRef.current += 1;
     const entry = { id: feedIdRef.current, status, label };
-    setFeed((prev) => [entry, ...prev].slice(0, 8));
     setLastResult(entry);
     signalScanResult(status, soundOnRef.current);
     if (resultTimeoutRef.current !== null) clearTimeout(resultTimeoutRef.current);
     resultTimeoutRef.current = setTimeout(() => setLastResult(null), RESULT_VISIBLE_MS);
   };
 
-  const handleDecoded = async (text: string, forSessionId: number) => {
+  const handleDecoded = async (text: string, forSessionId: number, generation: number) => {
+    if (generationRef.current !== generation) return false;
     const last = lastScanRef.current;
     if (last && last.text === text && Date.now() - last.at < REPEAT_SCAN_COOLDOWN_MS) return false;
     lastScanRef.current = { text, at: Date.now() };
     try {
       const res = await attendanceService.scanStudent(forSessionId, text);
-      const { student } = res.data;
-      setSuccessCount((c) => c + 1);
+      if (generationRef.current !== generation) return false;
+      const { student, recordedAt } = res.data;
+      setRecorded(previous => [{ student, recordedAt, receivedAt: Date.now() }, ...previous.filter(row => row.student.id !== student.id)]);
       pushFeed("success", `${student.firstName} ${student.lastName}`);
       qc.invalidateQueries({ queryKey: qk.attendanceBySession(forSessionId) });
     } catch (e: unknown) {
+      if (generationRef.current !== generation) return false;
       pushFeed("error", resolveApiError(e, t("scanStudents.scanFailed")));
     }
     return true;
@@ -120,6 +126,7 @@ export default function ScanStudentsPage() {
 
   const startScan = async () => {
     if (!effectiveSessionId) return;
+    const generation = ++generationRef.current;
     setCameraError(false);
     setScanning(true);
     primeScanAudio();
@@ -129,6 +136,7 @@ export default function ScanStudentsPage() {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
       });
+      if (generationRef.current !== generation) { stream.getTracks().forEach(track => track.stop()); return; }
       streamRef.current = stream;
       const video = videoRef.current!;
       video.srcObject = stream;
@@ -136,15 +144,16 @@ export default function ScanStudentsPage() {
 
       const tick = async () => {
         // The stream is gone once the user stops scanning - end the loop quietly.
-        if (!streamRef.current) return;
+        if (!streamRef.current || generationRef.current !== generation) return;
         const result = await readQRFrame(video, canvasRef.current!);
+        if (generationRef.current !== generation) return;
         if (result) {
-          const accepted = await handleDecoded(result, effectiveSessionId);
+          const accepted = await handleDecoded(result, effectiveSessionId, generation);
           if (accepted) {
             // Brief pause so the result is readable before the next scan.
             resumeTimeoutRef.current = setTimeout(() => {
               resumeTimeoutRef.current = null;
-              if (!streamRef.current) return;
+              if (!streamRef.current || generationRef.current !== generation) return;
               rafRef.current = requestAnimationFrame(() => { void tick(); });
             }, NEXT_SCAN_DELAY_MS);
             return;
@@ -154,6 +163,7 @@ export default function ScanStudentsPage() {
       };
       rafRef.current = requestAnimationFrame(() => { void tick(); });
     } catch {
+      if (generationRef.current !== generation) return;
       stopCamera();
       setCameraError(true);
     }
@@ -176,10 +186,12 @@ export default function ScanStudentsPage() {
     stopCamera();
     setSubjectId(next);
     setSessionId(null);
+    setRecorded([]); setLastResult(null); lastScanRef.current = null;
   };
   const handleSessionChange = (next: number | null) => {
     stopCamera();
     setSessionId(next);
+    setRecorded([]); setLastResult(null); lastScanRef.current = null;
   };
 
   return (
@@ -252,6 +264,12 @@ export default function ScanStudentsPage() {
             </div>
           </div>
 
+          {effectiveSubjectId && <ScanSessionCreate key={effectiveSubjectId} subjectId={effectiveSubjectId} sessions={sessions} onBeforeCreate={stopCamera}
+            onCreated={async (forSubjectId, createdSessionId) => {
+              await qc.invalidateQueries({ queryKey: qk.sessions(forSubjectId) });
+              await qc.invalidateQueries({ queryKey: qk.sessionsActive(forSubjectId) });
+              if (subjectRef.current === forSubjectId) handleSessionChange(createdSessionId);
+            }} />}
           {effectiveSubjectId && !loadingSessions && sortedSessions.length === 0 && (
             <p className="relative mt-3 text-sm text-txt-3">{t("scanStudents.page.noSessions")}</p>
           )}
@@ -340,9 +358,7 @@ export default function ScanStudentsPage() {
                   <span className="tapiz-icon-tile grid size-10 place-items-center rounded-xl"><UserCheck size={17} /></span>
                   <h2 className="font-display text-base font-semibold text-txt-1">{t("scanStudents.page.feedTitle")}</h2>
                 </div>
-                <span className="rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-semibold tabular-nums text-txt-1">
-                  {t("scanStudents.page.scannedCount", { count: successCount })}
-                </span>
+
               </div>
 
               <div className="mt-4 grid gap-2">
@@ -355,22 +371,7 @@ export default function ScanStudentsPage() {
                 ))}
               </div>
 
-              <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
-                {feed.length === 0 ? (
-                  <TableEmptyState size="compact" glyph="attendance" message={t("scanStudents.page.feedEmpty")} />
-                ) : (
-                  <ul className="space-y-2">
-                    {feed.map((entry) => (
-                      <li key={entry.id} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-2.5 text-sm">
-                        <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${entry.status === "success" ? "bg-good/10 text-good" : "bg-warn/10 text-warn"}`}>
-                          {entry.status === "success" ? <Check size={14} /> : <X size={14} />}
-                        </span>
-                        <span className={entry.status === "success" ? "text-txt-1" : "text-txt-2"}>{entry.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              <ScanRoster key={effectiveSessionId} sessionId={effectiveSessionId} recent={recorded} />
             </aside>
           </div>
         </Surface>

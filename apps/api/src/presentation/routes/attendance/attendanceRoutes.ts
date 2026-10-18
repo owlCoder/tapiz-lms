@@ -8,6 +8,7 @@ import { respond } from "../../contracts/respond";
 import {
   allAttendanceContract,
   attendanceBySessionContract,
+  attendanceSessionRosterContract,
   attendanceContractManifest,
   attendanceMatrixContract,
   attendanceStatsContract,
@@ -80,6 +81,12 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       const result = await attendanceService.getMyAllAttendance(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, myAllAttendanceContract, 200, { subjects: result.value });
+    },
+
+    attendanceSessionRoster: async (c, { params }) => {
+      const result = await attendanceService.getSessionRoster(params.sessionId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, attendanceSessionRosterContract, 200, result.value);
     },
 
     // GET /by-session/:sessionId — assistant: all attendances for a specific session

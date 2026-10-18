@@ -49,6 +49,8 @@ export const attendanceService = {
     }
     return { ...first, data: all };
   },
+  getSessionRoster: (sessionId: number) =>
+    apiClient.get<{ student: Pick<Attendance["student"], "id" | "firstName" | "lastName" | "indexNumber" | "enrollmentYear" | "smer">; recordedAt: string }[]>(`/attendance/session-roster/${sessionId}`),
   getBySession: (sessionId: number) =>
     apiClient.get<Attendance[]>(`/attendance/by-session/${sessionId}`),
   getStats: (subjectId: number) =>

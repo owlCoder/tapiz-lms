@@ -32,6 +32,7 @@ internal fun AuthenticatedNavHost(
     chromeHazeState: HazeState,
     showBottomBar: Boolean,
     onScan: () -> Unit,
+    onScanLogin: () -> Unit,
     onMyQr: () -> Unit,
     onSelectTab: (String) -> Unit,
     onOpenNotifications: () -> Unit,
@@ -74,7 +75,7 @@ internal fun AuthenticatedNavHost(
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onOpenAbout = onOpenAbout,
-                onScanLogin = onScan,
+                onScanLogin = onScanLogin,
                 appLockVm = appLockVm,
             )
         }

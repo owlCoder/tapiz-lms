@@ -1,4 +1,6 @@
 {
+  "v2_181026_1_scan_create": "Create a session directly from the scanner and continue recording attendance",
+  "v2_181026_1_scan_roster": "See every recorded student for the selected session, including newly accepted QR scans",
   "v2_181026_editor_save": "Documents and presentations keep pending edits during slow saves and confirm saving before leaving",
   "v2_181026_sign_in": "Two-factor sign-in is tied to your own password verification",
   "v2_181026_analytics": "Attendance analytics include archived records and reopened sessions, and content categories save correctly",

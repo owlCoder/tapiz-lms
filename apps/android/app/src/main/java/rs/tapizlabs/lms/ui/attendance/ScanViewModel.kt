@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -38,6 +39,8 @@ class ScanViewModel @Inject constructor(
     // Guards against the analyzer firing the same payload many times per second.
     @Volatile private var handled = false
 
+    private var scanJob: Job? = null
+
     private val json = Json { ignoreUnknownKeys = true }
 
     /**
@@ -48,12 +51,12 @@ class ScanViewModel @Inject constructor(
      * 2. **Attendance** — encodes `{ "sessionId": <int>, "token": "<str>" }`
      *    (with a `sessionId:token` plain-text fallback) → records presence.
      */
-    fun onQrDetected(raw: String) {
+    fun onQrDetected(raw: String, allowWebLogin: Boolean = true) {
         if (handled) return
 
         // Web-login QR takes priority: a confirm URL carrying a token.
         val loginToken = parseLoginToken(raw)
-        if (loginToken != null) {
+        if (allowWebLogin && loginToken != null) {
             handled = true
             _status.update { ScanStatus.LoginPrompt(loginToken) }
             return
@@ -68,7 +71,7 @@ class ScanViewModel @Inject constructor(
         handled = true
         val (sessionId, token) = parsed
         _status.update { ScanStatus.Submitting }
-        viewModelScope.launch {
+        scanJob = viewModelScope.launch {
             when (val r = repo.scan(sessionId, token)) {
                 is Outcome.Success -> _status.update { ScanStatus.Success(CurrentStrings.value.attendanceRecordedToast) }
                 is Outcome.Failure -> fail(r.message)
@@ -79,7 +82,7 @@ class ScanViewModel @Inject constructor(
     /** Approve the scanned web login (from the [ScanStatus.LoginPrompt] sheet). */
     fun confirmLogin(token: String) {
         _status.update { ScanStatus.Submitting }
-        viewModelScope.launch {
+        scanJob = viewModelScope.launch {
             when (val r = authRepo.qrConfirm(token)) {
                 is Outcome.Success -> _status.update { ScanStatus.Success(CurrentStrings.value.scanLoginApprovedToast) }
                 is Outcome.Failure -> fail(r.message)
@@ -124,6 +127,8 @@ class ScanViewModel @Inject constructor(
     }
 
     fun reset() {
+        scanJob?.cancel()
+        scanJob = null
         handled = false
         _status.update { ScanStatus.Scanning }
     }

@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -105,13 +104,8 @@ fun AssistantSubjectDetailScreen(
     val subject = state.subject
     val archived = subject?.isActive == false
     val year = subject?.academicYear.orEmpty()
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (editOpen || archiveConfirmOpen || documentsOpen) 14.dp else 0.dp,
-        animationSpec = rs.tapizlabs.lms.ui.theme.Motion.enterTween(200),
-        label = "subjectEditBackdropBlur",
-    )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             // Extra top gap so content sits clearly below the header.

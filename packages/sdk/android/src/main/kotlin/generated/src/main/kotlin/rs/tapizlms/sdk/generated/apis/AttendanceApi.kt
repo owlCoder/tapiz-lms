@@ -16,6 +16,7 @@ import rs.tapizlms.sdk.generated.models.AttendanceScan200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScanRequest
 import rs.tapizlms.sdk.generated.models.AttendanceScanStudent200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScanStudentRequest
+import rs.tapizlms.sdk.generated.models.AttendanceSessionRoster200ResponseInner
 import rs.tapizlms.sdk.generated.models.AttendanceStats200Response
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
@@ -23,8 +24,8 @@ import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
 interface AttendanceApi {
     /**
      * GET attendance/by-session/{sessionId}
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -32,7 +33,7 @@ interface AttendanceApi {
      *  - 403: Error
      *  - 500: Error
      *
-     * @param sessionId 
+     * @param sessionId
      * @return [kotlin.collections.List<AttendanceBySession200ResponseInner>]
      */
     @GET("attendance/by-session/{sessionId}")
@@ -40,8 +41,8 @@ interface AttendanceApi {
 
     /**
      * DELETE attendance/{id}
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -50,8 +51,8 @@ interface AttendanceApi {
      *  - 404: Error
      *  - 500: Error
      *
-     * @param id 
-     * @param subjectId 
+     * @param id
+     * @param subjectId
      * @return [NotificationMarkAllRead200Response]
      */
     @DELETE("attendance/{id}")
@@ -59,8 +60,8 @@ interface AttendanceApi {
 
     /**
      * POST attendance/manual-bulk
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 201: Success
      *  - 400: Error
@@ -69,7 +70,7 @@ interface AttendanceApi {
      *  - 404: Error
      *  - 500: Error
      *
-     * @param attendanceManualBulkAddRequest 
+     * @param attendanceManualBulkAddRequest
      * @return [AttendanceManualBulkAdd201Response]
      */
     @POST("attendance/manual-bulk")
@@ -77,8 +78,8 @@ interface AttendanceApi {
 
     /**
      * GET attendance/my
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -86,7 +87,7 @@ interface AttendanceApi {
      *  - 403: Error
      *  - 500: Error
      *
-     * @param subjectId 
+     * @param subjectId
      * @return [AttendanceMy200Response]
      */
     @GET("attendance/my")
@@ -94,8 +95,8 @@ interface AttendanceApi {
 
     /**
      * GET attendance/my-qr-token
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 401: Error
@@ -109,8 +110,8 @@ interface AttendanceApi {
 
     /**
      * POST attendance/scan
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -119,7 +120,7 @@ interface AttendanceApi {
      *  - 404: Error
      *  - 500: Error
      *
-     * @param attendanceScanRequest 
+     * @param attendanceScanRequest
      * @return [AttendanceScan200Response]
      */
     @POST("attendance/scan")
@@ -127,8 +128,8 @@ interface AttendanceApi {
 
     /**
      * POST attendance/scan-student
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -138,16 +139,34 @@ interface AttendanceApi {
      *  - 409: Error
      *  - 500: Error
      *
-     * @param attendanceScanStudentRequest 
+     * @param attendanceScanStudentRequest
      * @return [AttendanceScanStudent200Response]
      */
     @POST("attendance/scan-student")
     suspend fun attendanceScanStudent(@Body attendanceScanStudentRequest: AttendanceScanStudentRequest): Response<AttendanceScanStudent200Response>
 
     /**
+     * GET attendance/session-roster/{sessionId}
+     *
+     *
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 500: Error
+     *
+     * @param sessionId
+     * @return [kotlin.collections.List<AttendanceSessionRoster200ResponseInner>]
+     */
+    @GET("attendance/session-roster/{sessionId}")
+    suspend fun attendanceSessionRoster(@Path("sessionId") sessionId: kotlin.Int): Response<kotlin.collections.List<AttendanceSessionRoster200ResponseInner>>
+
+    /**
      * GET attendance/stats
-     * 
-     * 
+     *
+     *
      * Responses:
      *  - 200: Success
      *  - 400: Error
@@ -155,7 +174,7 @@ interface AttendanceApi {
      *  - 403: Error
      *  - 500: Error
      *
-     * @param subjectId 
+     * @param subjectId
      * @return [AttendanceStats200Response]
      */
     @GET("attendance/stats")

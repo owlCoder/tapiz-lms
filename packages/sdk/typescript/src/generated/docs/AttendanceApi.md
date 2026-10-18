@@ -16,6 +16,7 @@ All URIs are relative to */api*
 |[**attendanceMyQrToken**](#attendancemyqrtoken) | **GET** /attendance/my-qr-token | |
 |[**attendanceScan**](#attendancescan) | **POST** /attendance/scan | |
 |[**attendanceScanStudent**](#attendancescanstudent) | **POST** /attendance/scan-student | |
+|[**attendanceSessionRoster**](#attendancesessionroster) | **GET** /attendance/session-roster/{sessionId} | |
 |[**attendanceStats**](#attendancestats) | **GET** /attendance/stats | |
 |[**attendanceStudentStats**](#attendancestudentstats) | **GET** /attendance/student-stats | |
 |[**attendanceWeeklyTrend**](#attendanceweeklytrend) | **GET** /attendance/weekly-trend | |
@@ -670,6 +671,61 @@ const { status, data } = await apiInstance.attendanceScanStudent(
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**409** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **attendanceSessionRoster**
+> Array<AttendanceSessionRoster200ResponseInner> attendanceSessionRoster()
+
+
+### Example
+
+```typescript
+import {
+    AttendanceApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AttendanceApi(configuration);
+
+let sessionId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.attendanceSessionRoster(
+    sessionId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sessionId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<AttendanceSessionRoster200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

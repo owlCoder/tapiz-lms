@@ -1,3 +1,5 @@
+import { readPendingRoster } from "../../../Infrastructure/cache/attendanceRoster";
+import type { SessionRosterEntry } from "../../../Domain/dto/attendance/SessionRosterEntry";
 import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
@@ -29,7 +31,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     private readonly enrollmentChecker: IEnrollmentChecker,
     private readonly sessionRepo: ISessionBaseRepository,
     private studentRepo: IStudentBaseRepository,
-    logger: ILogger,
+    private readonly logger: ILogger,
     subjectAssistantRepo: ISubjectAssistantBaseRepository,
     subjectEnrollmentRepo: ISubjectEnrollmentRepository,
   ) {
@@ -129,6 +131,23 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     const attendanceResult = await this.accessService.ensureAttendanceBelongsToSubject(attendanceId, subjectId);
     if (!attendanceResult.ok) return attendanceResult;
     return this.attendanceBaseRepo.deleteById(attendanceId);
+  }
+
+  async getSessionRoster(sessionId: number, assistantId: number): Promise<Result<SessionRosterEntry[]>> {
+    const session = await this.sessionRepo.findById(sessionId);
+    if (!session.ok) return session;
+    if (!session.value?.subject?.id) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+    const access = await this.accessService.ensureAssistantSubjectAccess(assistantId, session.value.subject.id);
+    if (!access.ok) return access;
+    try {
+      // Snapshot pending first: flush commits before removing pending keys. A concurrent flush
+      // therefore cannot make a recorded student disappear between the cache and DB reads.
+      const pending = await readPendingRoster(sessionId);
+      return this.attendanceBaseRepo.findSessionRoster(sessionId, pending);
+    } catch (error) {
+      this.logger.warn("Live attendance roster unavailable", { sessionId, error });
+      return ErrCode(MessageCode.INTERNAL_ERROR);
+    }
   }
 
   async getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {

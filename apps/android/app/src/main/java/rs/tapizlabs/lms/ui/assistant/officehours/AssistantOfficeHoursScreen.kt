@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -89,14 +88,8 @@ fun AssistantOfficeHoursScreen(
 
     // Frost the screen behind any open sheet — matches the command-palette /
     // attendance overlay language so sheets don't float over sharp content.
-    val anySheetOpen = state.createOpen || state.selectedSlotForBookings != null || pendingDelete != null
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (anySheetOpen) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "officeHoursBackdropBlur",
-    )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),

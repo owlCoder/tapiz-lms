@@ -58,7 +58,7 @@ ui/assistant     assistant-only screens (dashboard, subjects, attendance, scores
                  forms, analytics, settings/license)
 ui/gating        feature gating: LocalEntitlements.hasFeature(key), LockableNavRow,
                  LockedPanel, UpsellSheet (web usePlan() parity)
-ui/theme         TapizColors (light/dark × 8 skins, TapizSkin), AppColors accessor
+ui/theme         TapizColors (one neutral light/dark palette), AppColors accessor
 
 Both roles share polish primitives — do NOT fork per-role visuals: ThemePickerCard
 + SettingsNavRow (SettingsComponents.kt), InlineSearchField (filter long lists),
@@ -121,7 +121,9 @@ retired eight-skin / accent-chrome guidance. Canonical values are in
   **and** the search/notification overlays. Tabs switch via `selectTab` (single
   `popUpTo(HOME)` so back-stack stays sane). Detail screens slide in from the
   right; tab changes fade + rise.
-- The QR scanner is a top-level destination with its own back button.
+- The central Scan action is role-aware: student scans the session code; assistant opens `AssistantScanOverlay` to select/create a session and scan student personal codes. Web-login scanning remains separate in Settings.
+- Scanner roster polling uses `/attendance/session-roster/:sessionId`, every 10 seconds only while lifecycle STARTED; accepted scans appear immediately without forcing a DB flush.
+- Do not animate full-screen blur behind sheets. Keep the stable dim scrim and coordinated sheet transform.
 
 ## Checks before committing
 

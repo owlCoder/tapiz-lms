@@ -37,3 +37,10 @@ Legacy skin preferences map to this palette without clearing account data. Keep 
 the existing `StateFlow`/`collectAsStateWithLifecycle` pattern. See
 [`../CLAUDE.md`](../CLAUDE.md) and [`../MAP.md`](../MAP.md) for authoritative
 rules and navigation.
+
+## Attendance scanner refinement (2026-10-18, 1.181026.1-a)
+
+- Central student Scan opens attendance-only decoding; web-login scanning remains in Settings.
+- Central assistant Scan opens `AssistantScanOverlay`: subject, session, inline create, then student “My QR” camera and full roster.
+- `GET /attendance/session-roster/:sessionId` merges committed attendance and accepted Valkey pending scans. The poll is uncached and lifecycle-bound at 10 seconds; successful local scans appear immediately.
+- Primary chrome is neutral in both themes. `link` carries the blue focus/detail color. Full-screen animated blur is removed; sheets use one coordinated transform and dim scrim.

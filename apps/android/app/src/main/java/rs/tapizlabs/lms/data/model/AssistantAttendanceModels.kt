@@ -35,6 +35,7 @@ data class BulkAttendanceResponse(
  * personal "Moj QR" code. Transient (never cached), so not serializable.
  */
 data class StudentScanResult(
+    val studentId: Int,
     val firstName: String,
     val lastName: String,
     val sessionNumber: Int,
@@ -71,3 +72,6 @@ data class StudentAttendanceCount(
     val enrollmentYear: String = "",
     val count: String = "0",
 )
+
+/** Live read model, includes accepted scans still awaiting the batched DB flush. */
+data class SessionRosterEntry(val student: StudentRef, val recordedAt: String)

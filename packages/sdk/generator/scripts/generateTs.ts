@@ -26,6 +26,10 @@ const readmePath = path.join(OUT_DIR, "README.md");
 const readme = readFileSync(readmePath, "utf8");
 writeFileSync(readmePath, readme.replace(/[ \t]+$/gm, ""), "utf8");
 
+// Normalize the touched attendance API template, including blank JSDoc lines.
+const attendanceApiPath = path.join(OUT_DIR, "api", "attendance-api.ts");
+writeFileSync(attendanceApiPath, readFileSync(attendanceApiPath, "utf8").replace(/[ \t]+$/gm, ""), "utf8");
+
 // The template leaves `createRequestFunction`'s return type inferred. Since axios 1.20, that type
 // mentions axios' private `unique symbol` default for `request<T, R>`, which a declaration file
 // cannot name (TS2527), so the SDK build fails. Annotating the returned function fixes the emit.

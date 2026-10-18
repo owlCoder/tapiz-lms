@@ -1,3 +1,4 @@
+import type { SessionRosterEntry, PendingRosterScan } from "../../../Domain/dto/attendance/SessionRosterEntry";
 import { eq, and, ne, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects, assistants } from "../../db/schema";
@@ -60,6 +61,25 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .orderBy(desc(attendances.recordedAt))
         .limit(limit);
       return rows.map(r => buildAttendance(r.attendance, undefined, r.session));
+    });
+  }
+
+  /** Caller authorizes subject access before reading this roster. Pending scans have no fake DB ids. */
+  findSessionRoster(sessionId: number, pending: PendingRosterScan[]): Promise<Result<SessionRosterEntry[]>> {
+    return repoTry("AttendanceBaseRepository.findSessionRoster", MessageCode.INTERNAL_ERROR, async () => {
+      const projection = { id: students.id, firstName: students.firstName, lastName: students.lastName,
+        indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear, smer: students.smer };
+      const rows = await this.db.select({ student: projection, recordedAt: attendances.recordedAt })
+        .from(attendances).innerJoin(students, eq(attendances.student_id, students.id))
+        .where(eq(attendances.session_id, sessionId));
+      const roster = new Map<number, SessionRosterEntry>(rows.map(row => [row.student.id,
+        { student: row.student, recordedAt: row.recordedAt.toISOString() }]));
+      const pendingTimes = new Map(pending.filter(row => !roster.has(row.studentId)).map(row => [row.studentId, row.recordedAt]));
+      if (pendingTimes.size) {
+        const profiles = await this.db.select(projection).from(students).where(inArray(students.id, [...pendingTimes.keys()]));
+        for (const student of profiles) roster.set(student.id, { student, recordedAt: pendingTimes.get(student.id)! });
+      }
+      return [...roster.values()].sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
     });
   }
 

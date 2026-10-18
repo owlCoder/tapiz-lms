@@ -36,7 +36,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -82,13 +81,8 @@ fun AssistantTodosScreen(
     val shown = if (tab == 0) active else done
 
     // Frost the screen behind the create/edit sheet — same overlay language as search.
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.sheetOpen) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "todosBackdropBlur",
-    )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),

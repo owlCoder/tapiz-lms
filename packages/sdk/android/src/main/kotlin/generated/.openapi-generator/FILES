@@ -43,6 +43,8 @@ docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
 docs/AttendanceScanStudent200Response.md
 docs/AttendanceScanStudentRequest.md
+docs/AttendanceSessionRoster200ResponseInner.md
+docs/AttendanceSessionRoster200ResponseInnerStudent.md
 docs/AttendanceStats200Response.md
 docs/AttendanceStats200ResponsePerSessionInner.md
 docs/AttendanceStats200ResponsePerStudentInner.md
@@ -319,6 +321,8 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScan200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudentRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceSessionRoster200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceSessionRoster200ResponseInnerStudent.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerSessionInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerStudentInner.kt
@@ -549,6 +553,8 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScan200ResponseTest.k
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudentRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceSessionRoster200ResponseInnerStudentTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceSessionRoster200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerSessionInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerStudentInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponseTest.kt

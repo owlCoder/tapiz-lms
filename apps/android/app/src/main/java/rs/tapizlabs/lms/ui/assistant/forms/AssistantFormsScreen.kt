@@ -34,7 +34,6 @@ import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -78,14 +77,8 @@ fun AssistantFormsScreen(
 
     // Frost the screen behind the builder / delete confirm — same overlay language as the
     // rest of the assistant surfaces so sheets don't float over sharp content.
-    val anySheetOpen = state.sheetOpen || pendingDelete != null
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (anySheetOpen) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "formsBackdropBlur",
-    )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),

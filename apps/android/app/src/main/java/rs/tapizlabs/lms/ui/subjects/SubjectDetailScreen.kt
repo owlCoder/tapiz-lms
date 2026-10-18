@@ -3,7 +3,6 @@ package rs.tapizlabs.lms.ui.subjects
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -45,7 +44,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -107,14 +105,9 @@ fun SubjectDetailScreen(
 
     // Soft-blur the screen behind the quiz-start sheet, matching the overlay
     // backdrop language used across the app (no-op below API 31).
-    val backdropBlur by animateDpAsState(
-        targetValue = if (pendingQuiz != null || pendingForm != null || upsellFeature != null) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "subjectBackdropBlur",
-    )
 
     Box(modifier = Modifier.fillMaxSize()) {
-      Box(modifier = Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+      Box(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             // Match the spacing under the header used by the tab pages, so the gap

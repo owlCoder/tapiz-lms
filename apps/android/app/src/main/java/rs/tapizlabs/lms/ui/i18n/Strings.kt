@@ -388,6 +388,14 @@ class Strings internal constructor() {
     lateinit var assistantScanStudentsTitle: String
     lateinit var assistantScanScannedCountFormat: (Int) -> String
     lateinit var assistantScanEmptyHint: String
+    lateinit var assistantScanRoleHint: String
+    lateinit var assistantScanCreateSession: String
+    lateinit var assistantScanCreateAndSelect: String
+    lateinit var assistantScanRosterTitle: String
+    lateinit var assistantScanRosterLoading: String
+    lateinit var assistantScanNoSessionsHint: String
+    lateinit var assistantScanSessionPlaceholder: String
+    lateinit var studentScanRoleHint: String
     // Attendance overview — errors
     lateinit var attendancePartiallyUnavailableError: String
     // Search — errors

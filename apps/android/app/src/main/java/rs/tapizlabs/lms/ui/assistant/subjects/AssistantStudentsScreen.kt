@@ -44,7 +44,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -102,14 +101,9 @@ fun AssistantStudentsScreen(
     val enrolled = state.filteredEnrolled()
 
     // Frosted backdrop while either student overlay is open.
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.scoresStudent != null || detail != null || pendingUnenroll != null) 14.dp else 0.dp,
-        animationSpec = rs.tapizlabs.lms.ui.theme.Motion.enterTween(200),
-        label = "studentsBackdropBlur",
-    )
 
     Box(Modifier.fillMaxSize()) {
-      Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+      Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),

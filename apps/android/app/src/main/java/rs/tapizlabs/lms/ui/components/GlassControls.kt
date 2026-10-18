@@ -334,7 +334,7 @@ fun GlassTextField(
     // active field reads clearly without a jarring snap.
     val borderWidth by animateDpAsState(if (focused) 1.8.dp else 1.dp, label = "fieldBorder")
     val borderColor by animateColorAsState(
-        if (focused) AppColors.primary else AppColors.strokeStrong,
+        if (focused) AppColors.link else AppColors.strokeStrong,
         label = "fieldBorderColor",
     )
     val textFieldColors = OutlinedTextFieldDefaults.colors(
@@ -346,7 +346,7 @@ fun GlassTextField(
         focusedBorderColor = Color.Transparent,
         unfocusedBorderColor = Color.Transparent,
         disabledBorderColor = Color.Transparent,
-        cursorColor = AppColors.primary,
+        cursorColor = AppColors.link,
     )
 
     Row(
@@ -362,7 +362,7 @@ fun GlassTextField(
             enabled = enabled,
             singleLine = singleLine,
             textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
-            cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.primary),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.link),
             visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(
                 keyboardType = if (isPassword) KeyboardType.Password else keyboardType,

@@ -88,3 +88,5 @@ The legacy `presentation/routes/<domain>/*Routes.ts` files are still what DI cal
 | Error/success i18n codes | `shared/errorCode.ts` (+ `successCode.ts`), `presentation/middleware/errorHandler.ts` (`sendError`/`sendSuccess`) |
 | Config / env | `shared/config.ts` (centralized; prefer over scattered `process.env`) |
 | DI wiring | `Infrastructure/di/container.ts` + `di/repositories/build*.ts`, `di/services/build*.ts` |
+
+Live attendance roster: `attendanceRosterContract.ts` → `AttendanceBaseService.getSessionRoster` authorizes subject access, reads `attendanceRoster.ts` pending batches, then `AttendanceBaseRepository.findSessionRoster` merges student ids with committed rows. Read-only; no forced flush or scan hot-path changes.

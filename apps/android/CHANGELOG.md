@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.181026.1-a] — 2026-10-18
+
+### Changed
+- Use neutral black/white chrome throughout, keeping blue for focus and small details.
+- Slow navigation and sheets with balanced easing; replace per-frame full-screen blur with a stable scrim.
+
+### Added
+- Assistant attendance scanner from the central navigation action, with inline subject/session selection and session creation.
+- Complete live session roster, including QR scans accepted before the regular batched DB flush.
+
+### Fixed
+- Keep web-login scanning separate from student attendance scanning and assistant student-code scanning.
+- Cancel stale scanner callbacks when a sheet closes or the selected session changes.
+
 ## [1.181026-a] — 2026-10-18
 
 ### Changed

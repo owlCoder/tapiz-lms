@@ -1,3 +1,4 @@
+import type { SessionRosterEntry } from "../../../Domain/dto/attendance/SessionRosterEntry";
 import type { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
 import type { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import type { IAttendanceStatisticsService, StudentStatsPagedInput } from "../../../Domain/services/attendance/IAttendanceStatisticsService";
@@ -30,6 +31,7 @@ export class AttendanceService implements IAttendanceService {
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> { return this.core.manualAdd(subjectId, studentId, sessionId, assistantId); }
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> { return this.core.manualBulkAdd(subjectId, studentIds, sessionId, assistantId); }
   manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>> { return this.core.manualDelete(attendanceId, subjectId, assistantId); }
+  getSessionRoster(sessionId: number, assistantId: number): Promise<Result<SessionRosterEntry[]>> { return this.core.getSessionRoster(sessionId, assistantId); }
   getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> { return this.core.getBySession(sessionId, assistantId); }
 
   getStatsBySubject(subjectId: number, assistantId: number): Promise<Result<AttendanceStats>> { return this.stats.getStatsBySubject(subjectId, assistantId); }

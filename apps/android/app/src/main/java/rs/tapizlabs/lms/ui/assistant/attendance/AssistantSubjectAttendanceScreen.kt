@@ -33,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -88,13 +87,7 @@ fun AssistantSubjectAttendanceScreen(
 
     // Frosted backdrop while any sheet (generate QR / QR display / manual
     // attendance / scan students) is open — mirrors the command-palette overlay pattern.
-    val anySheetOpen = generateOpen || scanSessionId != null || state.activeQr != null || state.sheetSessionId != null
 
-    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (anySheetOpen) 14.dp else 0.dp,
-        animationSpec = rs.tapizlabs.lms.ui.theme.Motion.enterTween(200),
-        label = "attendanceBackdropBlur",
-    )
 
     // Ticking clock so a session that crosses its QR-expiry re-splits from "Aktivne" to
     // "Zatvorene" in real time (isLive depends on the wall clock, not on state.sessions).
@@ -119,7 +112,7 @@ fun AssistantSubjectAttendanceScreen(
             }
     }
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             // Extra top gap so content "breathes" below the header.
@@ -236,9 +229,9 @@ fun AssistantSubjectAttendanceScreen(
         // No reload needed on dismiss: each successful scan already invalidated that
         // session's attendance cache, so the manual sheet re-fetches fresh data.
         onDismiss = { scanSessionId = null },
-        heightFraction = null,  // wrap the compact scanner content
+        heightFraction = 0.80f,
     ) {
-        scanSessionId?.let { AssistantScanSheetContent(sessionId = it) }
+        scanSessionId?.let { AssistantScanSheetContent(sessionId = it, modifier = Modifier.weight(1f)) }
     }
 }
 

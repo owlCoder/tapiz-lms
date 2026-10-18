@@ -221,17 +221,17 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Scan QR",
+      "title": "Attendance: scan students",
       "subtitle": "Scan students' personal QR codes to record attendance",
       "info": "Select a subject and session, then scan each student's personal QR code. Attendance is recorded immediately and duplicates are reported.",
       "sessionLabel": "Session",
       "startBtn": "Start scanning",
       "stopBtn": "Stop",
-      "noSessions": "There are no sessions for this subject yet. Create one on the QR code page first.",
+      "noSessions": "No session listed. Create one here and continue scanning.",
       "cameraIdle": "Camera not active",
       "cameraHint": "Select a session and start the camera when you are ready.",
       "cameraError": "Unable to access camera",
-      "feedTitle": "Scanned",
+      "feedTitle": "Student shows “My QR”",
       "feedEmpty": "No scans yet.",
       "scannedCount": "{{count}} recorded",
       "steps": {
@@ -242,7 +242,12 @@
       "recorded": "Attendance recorded",
       "notRecorded": "Not recorded",
       "soundOn": "Turn sound on",
-      "soundOff": "Turn sound off"
+      "soundOff": "Turn sound off",
+      "createSession": "New session",
+      "createAndSelect": "Create and select",
+      "rosterTitle": "Recorded for this session",
+      "rosterError": "The attendance list is currently unavailable.",
+      "rosterLoading": "Loading recorded students…"
     },
     "scanFailed": "Scan failed. Please try again."
   },

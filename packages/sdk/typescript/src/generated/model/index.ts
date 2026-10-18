@@ -74,6 +74,8 @@ export * from './attendance-scan200-response';
 export * from './attendance-scan-request';
 export * from './attendance-scan-student200-response';
 export * from './attendance-scan-student-request';
+export * from './attendance-session-roster200-response-inner';
+export * from './attendance-session-roster200-response-inner-student';
 export * from './attendance-stats200-response';
 export * from './attendance-stats200-response-per-session-inner';
 export * from './attendance-stats200-response-per-student-inner';

@@ -143,6 +143,7 @@ Class | Method | HTTP request | Description
 *AttendanceApi* | [**attendanceMyQrToken**](docs/AttendanceApi.md#attendancemyqrtoken) | **GET** /attendance/my-qr-token |
 *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** /attendance/scan |
 *AttendanceApi* | [**attendanceScanStudent**](docs/AttendanceApi.md#attendancescanstudent) | **POST** /attendance/scan-student |
+*AttendanceApi* | [**attendanceSessionRoster**](docs/AttendanceApi.md#attendancesessionroster) | **GET** /attendance/session-roster/{sessionId} |
 *AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** /attendance/stats |
 *AttendanceApi* | [**attendanceStudentStats**](docs/AttendanceApi.md#attendancestudentstats) | **GET** /attendance/student-stats |
 *AttendanceApi* | [**attendanceWeeklyTrend**](docs/AttendanceApi.md#attendanceweeklytrend) | **GET** /attendance/weekly-trend |
@@ -765,6 +766,8 @@ Class | Method | HTTP request | Description
  - [AttendanceScanRequest](docs/AttendanceScanRequest.md)
  - [AttendanceScanStudent200Response](docs/AttendanceScanStudent200Response.md)
  - [AttendanceScanStudentRequest](docs/AttendanceScanStudentRequest.md)
+ - [AttendanceSessionRoster200ResponseInner](docs/AttendanceSessionRoster200ResponseInner.md)
+ - [AttendanceSessionRoster200ResponseInnerStudent](docs/AttendanceSessionRoster200ResponseInnerStudent.md)
  - [AttendanceStats200Response](docs/AttendanceStats200Response.md)
  - [AttendanceStats200ResponsePerSessionInner](docs/AttendanceStats200ResponsePerSessionInner.md)
  - [AttendanceStats200ResponsePerStudentInner](docs/AttendanceStats200ResponsePerStudentInner.md)

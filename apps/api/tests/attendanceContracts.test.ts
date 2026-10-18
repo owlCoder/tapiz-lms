@@ -1034,13 +1034,13 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 8 of 15 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll, attendanceHeatmap)", async () => {
+test("attendanceContractManifest: 9 of 16 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll, attendanceHeatmap)", async () => {
   const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 8);
+  assert.equal(androidRoutes.length, 9);
   assert.equal(tsOnlyRoutes.length, 7);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
@@ -1059,7 +1059,7 @@ test("attendanceContractManifest: analytics-gated routes are exactly stats/stude
   );
 });
 
-test("attendanceContractManifest: 11 routes are assistant-only, 4 are student-only", async () => {
+test("attendanceContractManifest: 12 routes are assistant-only, 4 are student-only", async () => {
   const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
@@ -1069,7 +1069,24 @@ test("attendanceContractManifest: 11 routes are assistant-only, 4 are student-on
     (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
   );
 
-  assert.equal(assistantRoutes.length, 11);
+  assert.equal(assistantRoutes.length, 12);
   assert.equal(studentRoutes.length, 4);
   assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyAll", "attendanceMyQrToken", "attendanceScan"]);
+});
+
+
+test("attendanceSessionRoster: requires an assistant, validates the session and strips secrets", async () => {
+  let received: number[] = [];
+  const app = await buildApp({ getSessionRoster: async (id, assistantId) => {
+    received = [id, assistantId];
+    return { ok: true, value: [{ student: sampleStudentWithSecrets, recordedAt: "2026-10-18T12:00:00.000Z" }] };
+  } });
+  assert.equal((await app.request("/attendance/session-roster/1")).status, 401);
+  assert.equal((await app.request("/attendance/session-roster/1", { headers: { authorization: `Bearer ${studentToken()}` } })).status, 403);
+  assert.equal((await app.request("/attendance/session-roster/no", { headers: { authorization: `Bearer ${assistantToken()}` } })).status, 400);
+  const response = await app.request("/attendance/session-roster/1", { headers: { authorization: `Bearer ${assistantToken()}` } });
+  assert.equal(response.status, 200);
+  assert.deepEqual(received, [1, 7]);
+  const rows = await response.json();
+  assert.deepEqual(rows, [{ student: { id: 9, firstName: "Ana", lastName: "Anić", indexNumber: 123, enrollmentYear: 2023, smer: "PR" }, recordedAt: "2026-10-18T12:00:00.000Z" }]);
 });

@@ -1,7 +1,6 @@
 package rs.tapizlabs.lms.ui.quiz
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -101,14 +99,9 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
 
     // Soft-blur the questions behind the confirmation sheet, matching the overlay
     // backdrop language used across the app (no-op below API 31).
-    val backdropBlur by animateDpAsState(
-        targetValue = if (showConfirm) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "quizBackdropBlur",
-    )
 
     Box(Modifier.fillMaxSize()) {
-      Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+      Box(Modifier.fillMaxSize().systemBarsPadding()) {
         Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

@@ -3,7 +3,6 @@ package rs.tapizlabs.lms.ui.navigation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -26,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -116,6 +114,7 @@ private fun StudentScaffold(
     // QR scanner + change-password are overlays (full-bleed / bottom-sheet) rather
     // than nav destinations, so they float above the current tab.
     var scanOpen by rememberSaveable { mutableStateOf(false) }
+    var scanLoginOpen by rememberSaveable { mutableStateOf(false) }
     var myQrOpen by rememberSaveable { mutableStateOf(false) }
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
     var profileOpen by rememberSaveable { mutableStateOf(false) }
@@ -132,6 +131,7 @@ private fun StudentScaffold(
     // System back closes any open overlay first (in priority order) instead of
     // popping the nav back-stack, so back behaves as "dismiss this surface".
     BackHandler(enabled = scanOpen) { scanOpen = false }
+    BackHandler(enabled = scanLoginOpen) { scanLoginOpen = false }
     BackHandler(enabled = myQrOpen) { myQrOpen = false }
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
@@ -166,11 +166,6 @@ private fun StudentScaffold(
     // Soft blur on everything behind the search overlay, animated in/out so the
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
-    val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || aboutOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null || appLockState.showPinSheet) 14.dp else 0.dp,
-        animationSpec = Motion.enterTween(200),
-        label = "overlayBackdropBlur",
-    )
 
     CompositionLocalProvider(
         LocalChromeHazeState provides chromeHazeState,
@@ -181,7 +176,7 @@ private fun StudentScaffold(
         // smooth pass (instead of independent `blur` modifiers, which is what made
         // opening an overlay stutter). Overlays render after this box, outside the
         // blur, so they stay crisp on a frosted backdrop.
-        Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
+        Box(modifier = Modifier.fillMaxSize()) {
             AuthenticatedNavHost(
                 navController = navController,
                 displayName = displayName,
@@ -189,6 +184,7 @@ private fun StudentScaffold(
                 chromeHazeState = chromeHazeState,
                 showBottomBar = showBar && currentRoute != Routes.HOME,
                 onScan = onScan,
+                onScanLogin = { scanLoginOpen = true },
                 onMyQr = onMyQr,
                 onSelectTab = ::selectTab,
                 onOpenNotifications = {
@@ -275,10 +271,15 @@ private fun StudentScaffold(
         SheetOverlay(
             visible = scanOpen,
             title = strings.qrScannerTitle,
+            subtitle = strings.studentScanRoleHint,
             onDismiss = { scanOpen = false },
             heightFraction = null,  // wrap the compact scanner content (not full height)
         ) {
-            ScanSheetContent(onDone = { scanOpen = false })
+            ScanSheetContent(onDone = { scanOpen = false }, attendanceOnly = true)
+        }
+
+        SheetOverlay(visible = scanLoginOpen, title = strings.qrScannerTitle, onDismiss = { scanLoginOpen = false }, heightFraction = null) {
+            ScanSheetContent(onDone = { scanLoginOpen = false })
         }
 
         // "Moj QR" — the student's personal attendance QR (assistant scans it),

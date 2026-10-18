@@ -1,3 +1,5 @@
+import { attendanceSessionRosterContract } from "./attendanceRosterContract";
+export { attendanceSessionRosterContract } from "./attendanceRosterContract";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
 export { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
@@ -240,6 +242,7 @@ export const attendanceContractManifest = defineContractRouter({
     myQrTokenContract,
     scanStudentContract,
     attendanceBySessionContract,
+    attendanceSessionRosterContract,
     allAttendanceContract,
     attendanceStatsContract,
     studentStatsContract,

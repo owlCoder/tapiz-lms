@@ -26,6 +26,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.core.DateFormat
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +68,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 @Composable
 fun AssistantScanSheetContent(
     sessionId: Int,
+    modifier: Modifier = Modifier,
     vm: AssistantScanViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -68,14 +77,20 @@ fun AssistantScanSheetContent(
 
     // Fresh feed/counter every time the sheet opens (VM outlives the sheet).
     DisposableEffect(sessionId) {
-        vm.reset()
-        onDispose { }
+        vm.bindSession(sessionId)
+        onDispose { vm.closeSession(sessionId) }
     }
 
-    // Confirmation buzz on every newly recorded student.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(sessionId, lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) { vm.refreshRoster(sessionId); delay(10_000) }
+        }
+    }
+    // Confirmation buzz only on this device's newly accepted scans.
     val view = LocalView.current
-    LaunchedEffect(state.recordedCount) {
-        if (state.recordedCount > 0) view.performConfirmationHaptic()
+    LaunchedEffect(state.acceptedCount) {
+        if (state.acceptedCount > 0) view.performConfirmationHaptic()
     }
 
     var hasPermission by remember {
@@ -93,8 +108,9 @@ fun AssistantScanSheetContent(
     }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -102,7 +118,7 @@ fun AssistantScanSheetContent(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(248.dp)
+                    .height(200.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(Color.Black),
             ) {
@@ -142,43 +158,26 @@ fun AssistantScanSheetContent(
             }
         }
 
-        // Live counter + short feed of the latest results.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                strings.assistantScanScannedCountFormat(state.recordedCount),
-                style = MaterialTheme.typography.titleSmall,
-                color = AppColors.textPrimary,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-            )
+        state.lastResult?.let { entry ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(if (entry.success) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null,
+                    tint = if (entry.success) AppColors.mint else AppColors.coral, modifier = Modifier.size(20.dp))
+                Text(entry.label, color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
+            }
         }
-
-        if (state.feed.isEmpty()) {
-            Text(
-                strings.assistantScanEmptyHint,
-                style = MaterialTheme.typography.bodySmall,
-                color = AppColors.textMuted,
-            )
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                state.feed.forEach { entry ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            if (entry.success) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline,
-                            contentDescription = null,
-                            tint = if (entry.success) AppColors.mint else AppColors.coral,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            entry.label,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (entry.success) AppColors.textPrimary else AppColors.textMuted,
-                            maxLines = 2,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+        Text(strings.assistantScanRosterTitle, style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary)
+        Text(strings.assistantScanScannedCountFormat(state.recorded.size), style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
+        state.rosterError?.let { ErrorBanner(it) }
+        if (state.rosterLoading) Text(strings.assistantScanRosterLoading, color = AppColors.textMuted)
+        else if (state.recorded.isEmpty()) Text(strings.assistantScanEmptyHint, color = AppColors.textMuted, style = MaterialTheme.typography.bodySmall)
+        state.recorded.forEach { entry ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.mint, modifier = Modifier.size(18.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(entry.student.fullName, color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
+                    entry.student.indexLabel?.let { Text(it, color = AppColors.textMuted, style = MaterialTheme.typography.bodySmall) }
                 }
+                Text(DateFormat.time(entry.recordedAt), color = AppColors.textMuted, style = MaterialTheme.typography.labelSmall)
             }
         }
     }

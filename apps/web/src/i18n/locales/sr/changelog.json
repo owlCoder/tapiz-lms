@@ -1,4 +1,6 @@
 {
+  "v2_181026_1_scan_create": "Napravite termin direktno iz skeniranja i odmah nastavite evidenciju prisustva",
+  "v2_181026_1_scan_roster": "Pregledajte sve evidentirane studente za izabrani termin, uključujući upravo prihvaćene QR skenove",
   "v2_181026_editor_save": "Dokumenti i prezentacije čuvaju izmene tokom sporog snimanja i potvrđuju snimanje pre izlaska",
   "v2_181026_sign_in": "Dvofaktorska prijava vezana je za vašu proveru lozinke",
   "v2_181026_analytics": "Analitika prisustva obuhvata arhivu i ponovo otvorene sesije, a kategorije sadržaja se ispravno čuvaju",

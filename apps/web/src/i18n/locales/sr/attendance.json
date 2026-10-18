@@ -221,17 +221,17 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Skeniraj QR",
+      "title": "Prisustvo: skeniraj studente",
       "subtitle": "Skenirajte lične QR kodove studenata za evidenciju prisustva",
       "info": "Izaberite predmet i termin, pa skenirajte lični QR studenta. Prisustvo se evidentira odmah, a duplikati se prijavljuju.",
       "sessionLabel": "Termin",
       "startBtn": "Pokreni skeniranje",
       "stopBtn": "Zaustavi",
-      "noSessions": "Još nema termina za ovaj predmet. Prvo ga kreirajte na stranici QR kod.",
+      "noSessions": "Nema termina na listi. Kreirajte ga ovde i odmah nastavite sa skeniranjem.",
       "cameraIdle": "Kamera nije aktivna",
       "cameraHint": "Izaberite termin i pokrenite kameru kada budete spremni.",
       "cameraError": "Nije moguće pristupiti kameri",
-      "feedTitle": "Skenirano",
+      "feedTitle": "Student pokazuje „Moj QR”",
       "feedEmpty": "Još nema skeniranja.",
       "scannedCount": "{{count}} evidentirano",
       "steps": {
@@ -242,7 +242,12 @@
       "recorded": "Prisustvo zabeleženo",
       "notRecorded": "Nije zabeleženo",
       "soundOn": "Uključi zvuk",
-      "soundOff": "Isključi zvuk"
+      "soundOff": "Isključi zvuk",
+      "createSession": "Novi termin",
+      "createAndSelect": "Kreiraj i izaberi",
+      "rosterTitle": "Evidentirani za termin",
+      "rosterError": "Lista prisustva trenutno nije dostupna.",
+      "rosterLoading": "Učitavanje evidentiranih…"
     },
     "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
   },

@@ -1,4 +1,6 @@
 {
+  "v2_181026_1_scan_create": "Hozzon létre alkalmat közvetlenül a beolvasóból, majd folytassa a jelenlét rögzítését",
+  "v2_181026_1_scan_roster": "Tekintse meg az alkalom összes rögzített hallgatóját, az éppen elfogadott QR-kódokkal együtt",
   "v2_181026_editor_save": "A dokumentumok és prezentációk lassú mentés közben is megőrzik a módosításokat, és kilépés előtt megerősítik a mentést",
   "v2_181026_sign_in": "A kétlépcsős bejelentkezés a saját jelszóellenőrzéséhez kapcsolódik",
   "v2_181026_analytics": "A jelenléti statisztikák az archív adatokat és az újranyitott alkalmakat is figyelembe veszik, a tartalomkategóriák mentése pedig javult",

@@ -72,8 +72,13 @@ import java.util.concurrent.Executors
 @Composable
 fun ScanSheetContent(
     onDone: () -> Unit,
+    attendanceOnly: Boolean = false,
     vm: ScanViewModel = hiltViewModel(),
 ) {
+    DisposableEffect(vm, attendanceOnly) {
+        vm.reset()
+        onDispose { vm.reset() }
+    }
     val context = LocalContext.current
     val status by vm.status.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
@@ -117,7 +122,7 @@ fun ScanSheetContent(
                     .clip(RoundedCornerShape(20.dp))
                     .background(Color.Black),
             ) {
-                CameraPreview(onQr = vm::onQrDetected, modifier = Modifier.fillMaxSize())
+                CameraPreview(onQr = { vm.onQrDetected(it, allowWebLogin = !attendanceOnly) }, modifier = Modifier.fillMaxSize())
                 Box(
                     Modifier
                         .fillMaxSize()

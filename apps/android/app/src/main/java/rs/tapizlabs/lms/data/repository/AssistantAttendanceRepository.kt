@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.model.QrSession
 import rs.tapizlabs.lms.data.model.SessionAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentRef
+import rs.tapizlabs.lms.data.model.SessionRosterEntry
 import rs.tapizlabs.lms.data.model.StudentScanResult
 import rs.tapizlabs.lms.data.model.SessionRef
 import rs.tapizlabs.lms.data.remote.AssistantApi
@@ -142,6 +143,18 @@ class AssistantAttendanceRepository @Inject constructor(
             }
         }
 
+    /** Never cached/offline: the scanner must not label an old list as current. */
+    suspend fun sessionRoster(sessionId: Int): Outcome<List<SessionRosterEntry>> = apiCall {
+        val response = attendanceApi.attendanceSessionRoster(sessionId)
+        if (!response.isSuccessful) throw HttpException(response)
+        requireNotNull(response.body()).map { row -> SessionRosterEntry(
+            student = StudentRef(id = row.student.id, firstName = row.student.firstName,
+                lastName = row.student.lastName, indexNumber = row.student.indexNumber,
+                enrollmentYear = row.student.enrollmentYear, smer = row.student.smer),
+            recordedAt = row.recordedAt,
+        ) }
+    }
+
     suspend fun mark(subjectId: Int, sessionId: Int, studentId: Int): Outcome<Unit> =
         apiCall { api.markAttendance(ManualAttendanceRequest(subjectId, studentId, sessionId)) }.toUnit()
             .also { if (it is Outcome.Success) sessionAttendanceCache.invalidate(sessionId) }
@@ -157,6 +170,7 @@ class AssistantAttendanceRepository @Inject constructor(
             if (!response.isSuccessful) throw HttpException(response)
             val body = requireNotNull(response.body()) { "attendanceScanStudent: successful response with null body" }
             StudentScanResult(
+                studentId = body.student.id,
                 firstName = body.student.firstName,
                 lastName = body.student.lastName,
                 sessionNumber = body.sessionNumber,

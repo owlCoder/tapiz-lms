@@ -1,6 +1,5 @@
 package rs.tapizlabs.lms.ui.auth
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -15,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -25,7 +23,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.ui.components.*
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import rs.tapizlabs.lms.ui.theme.Motion
 
 @Composable
 fun LoginScreen(
@@ -39,14 +36,8 @@ fun LoginScreen(
     var password by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("") }
     var forgotOpen by rememberSaveable { mutableStateOf(false) }
-    val backdropBlur by
-        animateDpAsState(
-            if (forgotOpen) 14.dp else 0.dp,
-            Motion.enterTween(200),
-            label = "loginBackdropBlur",
-        )
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+        Box(Modifier.fillMaxSize()) {
             AuthScaffold(title = "Tapiz LMS", subtitle = strings.loginSubtitle) {
                 AuthFormCard {
                     if (state.twoFactorRequired) {

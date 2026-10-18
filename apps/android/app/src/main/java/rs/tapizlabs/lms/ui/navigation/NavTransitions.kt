@@ -23,12 +23,12 @@ import rs.tapizlabs.lms.ui.theme.Motion
  * (it's gone before it has slid far), while the INCOMING screen leads with its own
  * fade — the slide is just flavour on top, not what hides the old content.
  */
-private const val ParallaxDivisor = 6  // how far the underlying screen drifts (1/6 of width)
+private const val ParallaxDivisor = 16  // how far the underlying screen drifts (1/6 of width)
 
 /** Push: detail enters from the right and fades in. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailEnter(): EnterTransition =
-    slideInHorizontally(Motion.enterTween(Motion.Normal)) { it } +
-        fadeIn(Motion.enterTween(Motion.Fast))
+    slideInHorizontally(Motion.enterTween(Motion.Normal)) { it / ParallaxDivisor } +
+        fadeIn(Motion.enterTween(Motion.Normal))
 
 /** Push: the screen left behind drifts left a touch and fades out fast. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailExit(): ExitTransition =
@@ -38,18 +38,17 @@ fun AnimatedContentTransitionScope<NavBackStackEntry>.detailExit(): ExitTransiti
 /** Pop: the revealed screen eases back from its parallax offset, leading with a fade. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailPopEnter(): EnterTransition =
     slideInHorizontally(Motion.enterTween(Motion.Normal)) { -it / ParallaxDivisor } +
-        fadeIn(Motion.enterTween(Motion.Fast))
+        fadeIn(Motion.enterTween(Motion.Normal))
 
 /** Pop: the top screen slides back out to the right and fades out fast (no ghosting). */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailPopExit(): ExitTransition =
-    slideOutHorizontally(Motion.exitTween(Motion.Normal)) { it } +
+    slideOutHorizontally(Motion.exitTween(Motion.Normal)) { it / ParallaxDivisor } +
         fadeOut(Motion.exitTween(Motion.Fast))
 
 /** Tab switch: gentle cross-fade + slight upward rise (no horizontal slide). */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.tabEnter(): EnterTransition =
     fadeIn(Motion.enterTween(Motion.Normal)) +
-        androidx.compose.animation.slideInVertically(Motion.enterTween(Motion.Normal)) { it / 16 } +
-        androidx.compose.animation.scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.99f)
+        androidx.compose.animation.slideInVertically(Motion.enterTween(Motion.Normal)) { it / 16 }
 
 /** Tab switch: outgoing tab fades out (kept brief so the incoming fade leads). */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.tabExit(): ExitTransition =

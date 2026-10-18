@@ -147,6 +147,8 @@ docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
 docs/AttendanceScanStudent200Response.md
 docs/AttendanceScanStudentRequest.md
+docs/AttendanceSessionRoster200ResponseInner.md
+docs/AttendanceSessionRoster200ResponseInnerStudent.md
 docs/AttendanceStats200Response.md
 docs/AttendanceStats200ResponsePerSessionInner.md
 docs/AttendanceStats200ResponsePerStudentInner.md
@@ -853,6 +855,8 @@ model/attendance-scan-request.ts
 model/attendance-scan-student-request.ts
 model/attendance-scan-student200-response.ts
 model/attendance-scan200-response.ts
+model/attendance-session-roster200-response-inner-student.ts
+model/attendance-session-roster200-response-inner.ts
 model/attendance-stats200-response-per-session-inner.ts
 model/attendance-stats200-response-per-student-inner.ts
 model/attendance-stats200-response.ts

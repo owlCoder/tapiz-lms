@@ -11,11 +11,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import retrofit2.Retrofit
+import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
 
 class AndroidRestContractMockWebServerTest {
     private lateinit var server: MockWebServer
     private lateinit var subjects: SubjectsApi
+    private lateinit var attendance: AttendanceApi
 
     @Before
     fun setUp() {
@@ -26,6 +28,7 @@ class AndroidRestContractMockWebServerTest {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
         subjects = retrofit.create(SubjectsApi::class.java)
+        attendance = retrofit.create(AttendanceApi::class.java)
     }
 
     @After
@@ -57,6 +60,15 @@ class AndroidRestContractMockWebServerTest {
 
         assertEquals(409, response.code())
         assertEquals("SUBJECT_CONFLICT", response.errorBody()!!.string().let { Regex("\\\"code\\\":\\\"([^\\\"]+)").find(it)!!.groupValues[1] })
+    }
+
+    @Test
+    fun `live attendance roster reads the chosen session and pending student projection`() = runTest {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""[{"student":{"id":9,"firstName":"Ana","lastName":"Test","indexNumber":61,"enrollmentYear":2026,"smer":"PR"},"recordedAt":"2026-10-18T12:00:00Z"}]"""))
+        val response = attendance.attendanceSessionRoster(42)
+        assertEquals("/api/attendance/session-roster/42", server.takeRequest().path)
+        assertEquals(9, response.body()!!.single().student.id)
+        assertEquals(61, response.body()!!.single().student.indexNumber)
     }
 
     private companion object {

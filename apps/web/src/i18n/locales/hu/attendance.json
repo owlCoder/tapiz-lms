@@ -221,17 +221,17 @@
   },
   "scanStudents": {
     "page": {
-      "title": "QR beolvasása",
+      "title": "Jelenlét: hallgatók beolvasása",
       "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
       "info": "Válasszon tárgyat és alkalmat, majd olvassa be a hallgató személyes QR-kódját. A jelenlét azonnal rögzül, a duplikációkat pedig jelzi a rendszer.",
       "sessionLabel": "Alkalom",
       "startBtn": "Beolvasás indítása",
       "stopBtn": "Leállítás",
-      "noSessions": "Ehhez a tárgyhoz még nincs alkalom. Először hozza létre a QR-kód oldalon.",
+      "noSessions": "Nincs alkalom a listán. Hozzon létre egyet itt a beolvasáshoz.",
       "cameraIdle": "A kamera nem aktív",
       "cameraHint": "Válasszon alkalmat, majd indítsa el a kamerát, amikor készen áll.",
       "cameraError": "Nem sikerült hozzáférni a kamerához",
-      "feedTitle": "Beolvasva",
+      "feedTitle": "A hallgató megmutatja a „Saját QR” kódját",
       "feedEmpty": "Még nincs beolvasás.",
       "scannedCount": "{{count}} rögzítve",
       "steps": {
@@ -242,7 +242,12 @@
       "recorded": "Jelenlét rögzítve",
       "notRecorded": "Nincs rögzítve",
       "soundOn": "Hang bekapcsolása",
-      "soundOff": "Hang kikapcsolása"
+      "soundOff": "Hang kikapcsolása",
+      "createSession": "Új alkalom",
+      "createAndSelect": "Létrehozás és kiválasztás",
+      "rosterTitle": "Rögzített jelenlétek",
+      "rosterError": "A jelenléti lista jelenleg nem érhető el.",
+      "rosterLoading": "Jelenlétek betöltése…"
     },
     "scanFailed": "A beolvasás nem sikerült. Próbálja újra."
   },
