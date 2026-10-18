@@ -256,7 +256,7 @@ export function SlideToolbar({
             <div className="mt-0.5 flex items-center gap-1.5">
               <span className={`h-1.5 w-1.5 rounded-full ${
                 saveStatus === "saved" ? "bg-emerald-400"
-                  : saveStatus === "conflict" ? "bg-signal-400"
+                  : saveStatus === "conflict" ? "bg-warning"
                   : "bg-amber-400"
               }`} />
               <SaveIndicator status={saveStatus} />

@@ -198,9 +198,9 @@
 }
 
 .slides-ribbon-tabs > button.is-active {
-  border-color: color-mix(in srgb, var(--color-primary-300) 24%, transparent);
-  background: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
-  color: var(--color-primary-300);
+  border-color: var(--tapiz-selected-border);
+  background: var(--tapiz-selected-soft);
+  color: var(--color-txt-1);
 }
 
 /*
@@ -435,8 +435,8 @@
 }
 
 .slides-review-command:hover {
-  border-color: color-mix(in srgb, var(--color-primary-300) 32%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-300));
+  border-color: var(--color-border-hi);
+  background: var(--color-ink-300);
   color: var(--color-txt-1);
 }
 
@@ -446,8 +446,8 @@
   height: 38px;
   place-items: center;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--color-primary-300) 11%, transparent);
-  color: var(--color-primary-300);
+  background: var(--tapiz-tile-bg);
+  color: var(--tapiz-tile-fg);
 }
 
 .slides-review-command strong,
@@ -520,9 +520,9 @@
 
 .slides-color-trigger:hover,
 .slides-color-trigger[aria-expanded="true"] {
-  border-color: color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-300));
-  color: var(--color-primary-300);
+  border-color: var(--color-border-hi);
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
 }
 
 .slides-color-trigger-swatch {
@@ -580,9 +580,9 @@
 
 .slides-spacing-trigger:hover,
 .slides-spacing-trigger[aria-expanded="true"] {
-  border-color: color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-300));
-  color: var(--color-primary-300);
+  border-color: var(--color-border-hi);
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
 }
 
 .slides-spacing-menu {
@@ -621,7 +621,7 @@
 }
 
 .slides-spacing-menu > button.is-active {
-  color: var(--color-primary-300);
+  color: var(--color-txt-1);
   font-weight: 650;
 }
 
@@ -685,10 +685,10 @@
 }
 
 .slides-theme-chip.is-active {
-  border-color: color-mix(in srgb, var(--color-primary-300) 48%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-300));
-  color: var(--color-primary-300);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 14%, transparent);
+  border-color: var(--tapiz-selected-border);
+  background: var(--tapiz-selected-soft);
+  color: var(--color-txt-1);
+  box-shadow: none;
 }
 
 .slides-theme-chip > span {
@@ -718,16 +718,16 @@
   flex: 0 0 30px;
   align-items: center;
   justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--color-primary-300) 30%, var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--color-primary-300) 9%, transparent);
-  color: var(--color-primary-300);
+  background: transparent;
+  color: var(--color-txt-2);
   transition: background 140ms ease, border-color 140ms ease;
 }
 
 .slides-theme-expand:hover {
-  border-color: color-mix(in srgb, var(--color-primary-300) 58%, var(--color-border));
-  background: color-mix(in srgb, var(--color-primary-300) 16%, transparent);
+  border-color: var(--color-border-hi);
+  background: var(--color-ink-300);
 }
 
 .slides-ribbon-group-label {
@@ -1102,7 +1102,7 @@ html.dark .slides-player {
 .slides-player-notes > span {
   display: block;
   margin-bottom: 6px;
-  color: var(--color-primary-300);
+  color: var(--color-txt-3);
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1529,9 +1529,9 @@ html.a11y-reduce-motion .slides-player-overview {
 }
 
 .slides-find-panel > button.is-active {
-  border-color: color-mix(in srgb, var(--color-primary-300) 25%, transparent);
-  background: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
-  color: var(--color-primary-300);
+  border-color: var(--tapiz-selected-border);
+  background: var(--tapiz-selected-soft);
+  color: var(--color-txt-1);
 }
 
 .slides-find-divider {

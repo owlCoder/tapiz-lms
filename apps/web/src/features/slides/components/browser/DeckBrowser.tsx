@@ -137,7 +137,7 @@ export function DeckBrowser({
       onClick={onClick}
       className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
         tone === "danger"
-          ? "text-signal-400 hover:bg-signal-400/10"
+          ? "text-warn hover:bg-warn/10"
           : "text-txt-4 hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-2"
       }`}
     >

@@ -29,7 +29,7 @@ export function MenuItem({
       onClick={onClick}
       className={`flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-xs transition-colors disabled:pointer-events-none disabled:opacity-35 ${
         danger
-          ? "text-signal-400 hover:bg-signal-400/8"
+          ? "text-warn hover:bg-warn/8"
           : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
       }`}
     >

@@ -106,7 +106,7 @@ export function RibbonAction({
       disabled={disabled}
       className={`flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-35 ${
         danger
-          ? "text-signal-400 hover:bg-signal-400/10"
+          ? "text-warn hover:bg-warn/10"
           : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
       }`}
     >
@@ -162,7 +162,7 @@ export function SaveIndicator({ status }: { status: DeckSaveStatus }) {
     saved: { label: t("save.saved"), className: "text-txt-4" },
     saving: { label: t("save.saving"), className: "text-txt-3" },
     dirty: { label: t("save.dirty"), className: "text-txt-3" },
-    conflict: { label: t("save.conflict"), className: "text-signal-400" },
+    conflict: { label: t("save.conflict"), className: "text-warning" },
   };
   const current = map[status];
   return <span className={`text-2xs ${current.className}`}>{current.label}</span>;

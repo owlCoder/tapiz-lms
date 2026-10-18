@@ -130,7 +130,7 @@ export function DecksEmptyState({ templates, importing, onCreate, onImport }: Pr
                 aria-hidden
                 className="absolute inset-x-8 inset-y-4 rotate-3 rounded-2xl border border-border/50 bg-ink-300/70"
               />
-              <div aria-hidden className="absolute inset-x-5 inset-y-7 -rotate-2 rounded-2xl bg-primary-300/7" />
+              <div aria-hidden className="absolute inset-x-5 inset-y-7 -rotate-2 rounded-2xl bg-(--tapiz-selected-soft)" />
               <div className="relative">
                 <ThemePreview template={heroTemplate} />
               </div>
@@ -159,7 +159,7 @@ export function DecksEmptyState({ templates, importing, onCreate, onImport }: Pr
                 key={template.id}
                 type="button"
                 onClick={onCreate}
-                className="group grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-2xl border border-border/55 bg-ink-200/65 p-2.5 text-left transition hover:-translate-y-0.5 hover:border-primary-300/25 hover:bg-ink-300/70"
+                className="group grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-2xl border border-border/55 bg-ink-200/65 p-2.5 text-left transition hover:-translate-y-0.5 hover:border-border-hi hover:bg-ink-300/70"
               >
                 <ThemePreview template={template} compact />
                 <span className="min-w-0">

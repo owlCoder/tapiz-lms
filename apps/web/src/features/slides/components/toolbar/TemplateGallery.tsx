@@ -98,7 +98,7 @@ function TemplateCard({
       onClick={onSelect}
       className={`group min-w-0 rounded-xl border p-2 text-left transition ${
         selected
-          ? "border-primary-300 bg-primary-300/8 ring-2 ring-primary-300/20"
+          ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) ring-2 ring-(--tapiz-selected-border)"
           : "border-border/60 bg-ink-200/55 hover:-translate-y-0.5 hover:border-border-hi hover:bg-ink-200"
       }`}
       aria-pressed={selected}
@@ -110,7 +110,7 @@ function TemplateCard({
           <span className="block truncate text-2xs text-txt-4">{categoryLabel}</span>
         </span>
         {selected ? (
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-300 text-ink-000">
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--tapiz-selected) text-(--tapiz-selected-fg)">
             <Icon.Check size={12} />
           </span>
         ) : null}
@@ -343,7 +343,7 @@ export function TemplateGallery({
                   onClick={() => setCategory(item)}
                   className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     category === item
-                      ? "bg-primary-300 text-ink-000"
+                      ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                       : "bg-ink-200 text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                   }`}
                 >
