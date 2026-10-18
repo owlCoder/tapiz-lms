@@ -330,9 +330,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
 
   const onSaveAndLeave = useCallback(async () => {
     setLeaving(true);
-    try {
-      await flush();
-    } catch {
+    if (!(await flush())) {
       // Leave the user in the editor with the dialog closed rather than discarding their work
       // silently; the status pill still shows the document as unsaved.
       showToast(t("errors.generic"), false);
@@ -357,7 +355,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     if (!doc) return;
     setExportingArchive(true);
     try {
-      await flush();
+      // The archive is built from the stored copy, so an unsaved document would export stale text.
+      if (!(await flush())) throw new Error("unsaved");
       await documentService.downloadArchive(doc.id, doc.title);
       showToast(t("export.archiveSuccess"), true);
     } catch {

@@ -22,6 +22,9 @@ function keepaliveSave(deckId: number, draft: DeckDraft, sessionId: string): voi
 
 export type DeckSaveStatus = "saved" | "saving" | "dirty" | "conflict";
 
+/** `stale`: stored, but newer edits arrived while the request was in flight. */
+type SaveOutcome = "saved" | "stale" | "failed";
+
 export interface DeckDraft {
   slides: DeckContent;
   deckConfig: DeckConfig;
@@ -31,8 +34,12 @@ interface UseDeckAutosaveResult {
   status: DeckSaveStatus;
   /** Marks the draft dirty so the next tick will persist it. Cheap — safe to call per pointer move. */
   markDirty: () => void;
-  /** Forces an immediate save. No-op when not dirty or not editable. */
-  flush: () => Promise<void>;
+  /**
+   * Saves pending edits now, waiting for a save already in flight. Resolves true only once the latest
+   * edit is confirmed stored (or there was nothing to store); false when it could not be saved.
+   * Never rejects, so fire-and-forget callers need no catch.
+   */
+  flush: () => Promise<boolean>;
 }
 
 /**
@@ -52,23 +59,40 @@ export function useDeckAutosave(
   const [status, setStatus] = useState<DeckSaveStatus>("saved");
   const dirtyRef = useRef(false);
   const lastSavedRef = useRef<string>("");
-  const savingRef = useRef(false);
+
+  /*
+   * `revisionRef` counts edits; a save only clears "dirty" when no edit arrived while it was in
+   * flight. Clearing it unconditionally used to mark text typed during a slow save as saved, so
+   * neither the next tick nor the unload save ever sent it. `generationRef` changes whenever another
+   * deck loads, so a late response for the previous one cannot touch this one's state.
+   */
+  const revisionRef = useRef(0);
+  const generationRef = useRef(0);
+  const inflightRef = useRef<Promise<SaveOutcome> | null>(null);
 
   const markDirty = useCallback(() => {
+    // Counted on every change, even while already dirty: an in-flight save compares it to tell the
+    // edits it carried from edits made while it was on the wire.
+    revisionRef.current++;
     if (dirtyRef.current) return; // already dirty — avoid a setState per pointer move
     dirtyRef.current = true;
     setStatus((s) => (s === "conflict" ? s : "dirty"));
   }, []);
 
-  const flush = useCallback(async () => {
-    if (deckId == null || !editable || !sessionId) return;
-    if (!dirtyRef.current || savingRef.current) return;
+  const saveOnce = useCallback(async (): Promise<SaveOutcome> => {
+    if (!dirtyRef.current) return "saved";
+    if (deckId == null || !editable || !sessionId) return "failed";
 
+    const generation = generationRef.current;
+    const revision = revisionRef.current;
     const draft = draftRef.current;
     const snapshot = JSON.stringify(draft);
-    if (snapshot === lastSavedRef.current) { dirtyRef.current = false; return; }
+    if (snapshot === lastSavedRef.current) {
+      dirtyRef.current = false;
+      setStatus("saved");
+      return "saved";
+    }
 
-    savingRef.current = true;
     setStatus("saving");
     try {
       await deckService.update(deckId, {
@@ -76,23 +100,49 @@ export function useDeckAutosave(
         deckConfig: draft.deckConfig,
         editingSessionId: sessionId,
       });
+      if (generation !== generationRef.current) return "failed";
       lastSavedRef.current = snapshot;
+      if (revisionRef.current !== revision) {
+        setStatus("dirty");
+        return "stale";
+      }
       dirtyRef.current = false;
       setStatus("saved");
+      return "saved";
     } catch (e) {
+      if (generation !== generationRef.current) return "failed";
       // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
       // does not survive that, so both shapes are read or a lost lease would look like a plain
       // network hiccup and the editor would keep pretending it can save.
       const err = e as { status?: number; response?: { status?: number } };
       const httpStatus = err?.status ?? err?.response?.status;
       setStatus(httpStatus === 409 ? "conflict" : "dirty");
-    } finally {
-      savingRef.current = false;
+      return "failed";
     }
   }, [deckId, editable, sessionId, draftRef]);
 
+  const flush = useCallback(async (): Promise<boolean> => {
+    // Wait for a save already on the wire instead of reporting success before it lands.
+    while (inflightRef.current) await inflightRef.current;
+    // A second pass sends edits made during the first; if even that is overtaken the user is still
+    // editing, and the next tick continues.
+    for (let pass = 0; pass < 2; pass++) {
+      const run = saveOnce();
+      inflightRef.current = run;
+      let outcome: SaveOutcome;
+      try {
+        outcome = await run;
+      } finally {
+        inflightRef.current = null;
+      }
+      if (outcome !== "stale") return outcome === "saved";
+    }
+    return false;
+  }, [saveOnce]);
+
   // Seed last-saved snapshot whenever a fresh deck loads.
   useEffect(() => {
+    generationRef.current++;
     lastSavedRef.current = JSON.stringify(draftRef.current);
     dirtyRef.current = false;
     setStatus("saved"); // eslint-disable-line react-hooks/set-state-in-effect

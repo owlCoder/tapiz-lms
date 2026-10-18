@@ -470,7 +470,11 @@ export function SlidesWorkspace({
             onToggleLock={isOwner
               ? () => {
                 if (editor.isLocked) setUnlockConfirmOpen(true);
-                else void editor.flush().then(() => setLocked(true));
+                // Locking freezes the stored copy, so only lock once the latest edit is stored.
+                else void editor.flush().then((saved) => {
+                  if (saved) setLocked(true);
+                  else showToast(t("save.conflict"), false);
+                });
               }
               : undefined}
             onOpenAbout={() => setIsAboutOpen(true)}

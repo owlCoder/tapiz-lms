@@ -1,0 +1,92 @@
+import { useRef } from "react";
+import { act, renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useDocumentAutosave, type DocumentDraft } from "./useDocumentAutosave";
+
+// A plain function rather than a `vi.fn` spy: the spy tracks a rejected promise's settlement on its
+// own, which vitest then reports as an unhandled rejection even though the hook handled it.
+let impl: (...args: unknown[]) => Promise<void> = async () => {};
+const calls: unknown[][] = [];
+const update = {
+  mockReset() { impl = async () => {}; calls.length = 0; },
+  mockImplementation(next: typeof impl) { impl = next; return update; },
+};
+vi.mock("@tapizlabs/sdk/documents", () => ({
+  documentService: { update: (...args: unknown[]) => { calls.push(args); return impl(...args); } },
+}));
+vi.mock("@tapizlabs/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
+
+const draftWith = (text: string) => ({ content: { type: "doc", content: [{ type: "paragraph", text }] } }) as unknown as DocumentDraft;
+
+function setup() {
+  return renderHook(() => {
+    const draftRef = useRef<DocumentDraft>(draftWith("initial"));
+    return { draftRef, ...useDocumentAutosave(1, draftRef, "session-1", true) };
+  });
+}
+
+function deferred() {
+  let resolve!: () => void;
+  let reject!: (e: unknown) => void;
+  const promise = new Promise<void>((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+
+describe("useDocumentAutosave", () => {
+  beforeEach(() => update.mockReset());
+
+  it("keeps edits made while a save is in flight and sends them next", async () => {
+    const first = deferred();
+    update.mockImplementation(() => { update.mockImplementation(async () => {}); return first.promise; });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    let flushing!: Promise<boolean>;
+    act(() => { flushing = result.current.flush(); });
+    act(() => { result.current.draftRef.current = draftWith("B"); result.current.markDirty(); });
+    await act(async () => { first.resolve(); expect(await flushing).toBe(true); });
+
+    expect(calls).toHaveLength(2);
+    expect(calls[1][1]).toMatchObject({ content: draftWith("B").content });
+    expect(result.current.status).toBe("saved");
+  });
+
+  it("reports a failed save to the caller instead of resolving as if it succeeded", async () => {
+    update.mockImplementation(async () => { throw new Error("offline"); });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    await act(async () => { expect(await result.current.flush()).toBe(false); });
+    expect(result.current.status).toBe("dirty");
+  });
+
+  it("marks a lost lease as a conflict and reports failure", async () => {
+    update.mockImplementation(async () => { throw { status: 409 }; });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    await act(async () => { expect(await result.current.flush()).toBe(false); });
+    expect(result.current.status).toBe("conflict");
+  });
+
+  it("waits for a save already in flight instead of returning early", async () => {
+    const first = deferred();
+    update.mockImplementation(() => first.promise);
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    let interval!: Promise<boolean>;
+    let leave!: Promise<boolean>;
+    act(() => { interval = result.current.flush(); leave = result.current.flush(); });
+
+    let leaveSettled = false;
+    void leave.then(() => { leaveSettled = true; });
+    await act(async () => { await Promise.resolve(); });
+    expect(leaveSettled).toBe(false);
+
+    update.mockImplementation(async () => {});
+    await act(async () => { first.reject(new Error("offline")); await interval; });
+    expect(await leave).toBe(true);
+    expect(calls).toHaveLength(2);
+  });
+});

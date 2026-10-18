@@ -28,6 +28,9 @@ function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: stri
 
 export type SaveStatus = "saved" | "saving" | "dirty" | "conflict";
 
+/** `stale`: stored, but newer edits arrived while the request was in flight. */
+type SaveOutcome = "saved" | "stale" | "failed";
+
 export interface DocumentDraft {
   content: TiptapDoc;
   headerConfig: HeaderConfig;
@@ -39,8 +42,12 @@ interface UseDocumentAutosaveResult {
   status: SaveStatus;
   /** Marks the draft dirty so the next tick / blur will persist it. */
   markDirty: () => void;
-  /** Forces an immediate save (used on blur). No-op when not dirty or not editable. */
-  flush: () => Promise<void>;
+  /**
+   * Saves pending edits now, waiting for a save already in flight. Resolves true only once the latest
+   * edit is confirmed stored (or there was nothing to store); false when it could not be saved.
+   * Never rejects, so fire-and-forget callers need no catch.
+   */
+  flush: () => Promise<boolean>;
 }
 
 /**
@@ -56,22 +63,37 @@ export function useDocumentAutosave(
   const [status, setStatus] = useState<SaveStatus>("saved");
   const dirtyRef = useRef(false);
   const lastSavedRef = useRef<string>("");
-  const savingRef = useRef(false);
+
+  /*
+   * `revisionRef` counts edits; a save only clears "dirty" when no edit arrived while it was in
+   * flight. Clearing it unconditionally used to mark text typed during a slow save as saved, so
+   * neither the next tick nor the unload save ever sent it. `generationRef` changes whenever another
+   * document loads, so a late response for the previous one cannot touch this one's state.
+   */
+  const revisionRef = useRef(0);
+  const generationRef = useRef(0);
+  const inflightRef = useRef<Promise<SaveOutcome> | null>(null);
 
   const markDirty = useCallback(() => {
+    revisionRef.current++;
     dirtyRef.current = true;
     setStatus((s) => (s === "conflict" ? s : "dirty"));
   }, []);
 
-  const flush = useCallback(async () => {
-    if (documentId == null || !editable || !sessionId) return;
-    if (!dirtyRef.current || savingRef.current) return;
+  const saveOnce = useCallback(async (): Promise<SaveOutcome> => {
+    if (!dirtyRef.current) return "saved";
+    if (documentId == null || !editable || !sessionId) return "failed";
 
+    const generation = generationRef.current;
+    const revision = revisionRef.current;
     const draft = draftRef.current;
     const snapshot = JSON.stringify(draft);
-    if (snapshot === lastSavedRef.current) { dirtyRef.current = false; return; }
+    if (snapshot === lastSavedRef.current) {
+      dirtyRef.current = false;
+      setStatus("saved");
+      return "saved";
+    }
 
-    savingRef.current = true;
     setStatus("saving");
     try {
       await documentService.update(documentId, {
@@ -81,23 +103,49 @@ export function useDocumentAutosave(
         pageConfig: draft.pageConfig,
         editingSessionId: sessionId,
       });
+      if (generation !== generationRef.current) return "failed";
       lastSavedRef.current = snapshot;
+      if (revisionRef.current !== revision) {
+        setStatus("dirty");
+        return "stale";
+      }
       dirtyRef.current = false;
       setStatus("saved");
+      return "saved";
     } catch (e) {
+      if (generation !== generationRef.current) return "failed";
       // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
       // does not survive that, so both shapes are read or a lost lease would look like a plain
       // network hiccup and the editor would keep pretending it can save.
       const err = e as { status?: number; response?: { status?: number } };
       const httpStatus = err?.status ?? err?.response?.status;
       setStatus(httpStatus === 409 ? "conflict" : "dirty");
-    } finally {
-      savingRef.current = false;
+      return "failed";
     }
   }, [documentId, editable, sessionId, draftRef]);
 
+  const flush = useCallback(async (): Promise<boolean> => {
+    // Wait for a save already on the wire instead of reporting success before it lands.
+    while (inflightRef.current) await inflightRef.current;
+    // A second pass sends edits made during the first; if even that is overtaken the user is still
+    // editing, and the next tick continues.
+    for (let pass = 0; pass < 2; pass++) {
+      const run = saveOnce();
+      inflightRef.current = run;
+      let outcome: SaveOutcome;
+      try {
+        outcome = await run;
+      } finally {
+        inflightRef.current = null;
+      }
+      if (outcome !== "stale") return outcome === "saved";
+    }
+    return false;
+  }, [saveOnce]);
+
   // Seed last-saved snapshot whenever a fresh document loads.
   useEffect(() => {
+    generationRef.current++;
     lastSavedRef.current = JSON.stringify(draftRef.current);
     dirtyRef.current = false;
     setStatus("saved"); // eslint-disable-line react-hooks/set-state-in-effect

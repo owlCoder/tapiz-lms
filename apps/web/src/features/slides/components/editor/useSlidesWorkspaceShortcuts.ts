@@ -18,7 +18,7 @@ interface UseSlidesWorkspaceShortcutsOptions {
   redo: () => void;
   setFindOpen: (open: boolean) => void;
   duplicateSlide: (index: number) => void;
-  flush: () => void | Promise<void>;
+  flush: () => Promise<boolean>;
   selectAllElements: () => void;
   selectAllSlides: () => void;
   copySelectedElements: () => void;
