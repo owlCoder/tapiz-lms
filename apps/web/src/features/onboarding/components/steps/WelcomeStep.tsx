@@ -13,7 +13,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-tint-lavender border border-primary-300/20 p-5">
+      <div className="rounded-xl bg-tint-lavender border border-(--tapiz-selected-border) p-5">
         <p className="text-sm text-txt-2 leading-relaxed">{t("welcome.description")}</p>
       </div>
 

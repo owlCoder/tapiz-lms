@@ -9,12 +9,12 @@ export function getPrimary(shade: number): string {
   return (
     getComputedStyle(document.documentElement)
       .getPropertyValue(`--color-primary-${shade}`)
-      .trim() || "#6d28d9"
+      .trim() || "#7fb5f2"
   );
 }
 
 /** Read an arbitrary CSS custom property by its full name. */
-export function getCssVar(name: string, fallback = "#6d28d9"): string {
+export function getCssVar(name: string, fallback = "#7fb5f2"): string {
   const styles = getComputedStyle(document.documentElement);
 
   if (name === "--color-border") {

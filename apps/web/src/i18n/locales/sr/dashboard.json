@@ -83,7 +83,8 @@
       "noSessions": "Nema termina za ovaj predmet."
     },
     "heroScanMeta": "Prijavite prisustvo na času",
-    "heroMyQrMeta": "Pokažite kod asistentu"
+    "heroMyQrMeta": "Pokažite kod asistentu",
+    "greetingFallback": "studente"
   },
   "atRiskCard": {
     "title": "Studenti u riziku",
@@ -140,7 +141,11 @@
       "avgCol": "Prosek",
       "monthlyHeadline": "Mesečni pregled predmeta",
       "monthlyKicker": "Prisustvo po predmetima",
-      "noMonthly": "Nema mesečnih podataka."
+      "noMonthly": "Nema mesečnih podataka.",
+      "enrolledCount_one": "{{count}} upisan",
+      "enrolledCount_few": "{{count}} upisana",
+      "enrolledCount_other": "{{count}} upisanih",
+      "atRiskTag": "u riziku"
     },
     "institutionCard": {
       "departmentLabel": "Departman",

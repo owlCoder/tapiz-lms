@@ -34,7 +34,7 @@ export default function ScoreSheetsPage() {
         <PageLoadingState />
       ) : subjectId === null ? (
         <Surface padding="none" className="overflow-hidden">
-          <EmptyState glyph="knowledge" icon={<Book size={24} />} message={t("page.info")} />
+          <EmptyState glyph="knowledge" icon={<Book size={24} />} title={t("page.selectSubject")} description={t("page.info")} />
         </Surface>
       ) : (
         <ScoreSheetWorkspaceContainer subjectId={subjectId} />

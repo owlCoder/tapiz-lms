@@ -50,7 +50,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
   return (
     <div className="rounded-lg flex h-full flex-col gap-4 border border-border bg-ink-200 p-4">
       <div className="flex items-center gap-3">
-        <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-primary-300/15">
+        <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-(--tapiz-selected-border)">
           <Icon.Link2 size={16} className="" />
         </div>
         <div>
@@ -88,7 +88,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
                   key={subject.id}
                   type="button"
                   onClick={() => setSourceSubjectId(subject.id)}
-                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-ink-200 px-3 py-3 text-left transition-colors hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
+                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-ink-200 px-3 py-3 text-left transition-colors hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
                 >
                   <span className="min-w-0 truncate text-sm font-semibold text-txt-1">{subject.name}</span>
                   <span className="shrink-0 text-xs text-txt-4">{subject.academicYear}</span>

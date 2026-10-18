@@ -62,7 +62,7 @@ export function LicenseKeyPanel() {
       <Surface radius="xl" padding="none" className="min-w-0 border-border/60 animate-fade-in-up">
         <div className="flex flex-col gap-3 border-b border-border/60 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="mt-0.5 shrink-0 rounded-xl border border-primary-300/30 bg-primary-300/10 p-2">
+            <div className="mt-0.5 shrink-0 rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) p-2">
               <LicenseIcon size={16} />
             </div>
             <div className="min-w-0">
@@ -70,7 +70,7 @@ export function LicenseKeyPanel() {
               <div className="mt-1 text-xs leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
             </div>
           </div>
-          {snapshot?.isTrial && <span className="rounded-full text-2xs font-semibold text-signal-400 border border-signal-400/40 px-2 py-0.5">{t("licenses.labels.trial")}</span>}
+          {snapshot?.isTrial && <span className="rounded-full text-2xs font-semibold text-warning border border-warning/40 px-2 py-0.5">{t("licenses.labels.trial")}</span>}
         </div>
         <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
           <div className="relative overflow-hidden rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
@@ -128,7 +128,7 @@ export function LicenseKeyPanel() {
           <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3 space-y-2">
             <div className=" text-2xs font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
             <div className="flex items-center gap-2 text-2xs font-semibold text-txt-2">
-              <Clock size={13} className="text-signal-400 shrink-0" />
+              <Clock size={13} className="text-warning shrink-0" />
               <span>{formatDate(snapshot?.licenseExpiresAt)}</span>
             </div>
             <div className="pt-1 text-2xs font-semibold text-txt-4">{t("fm.license.fields.graceUntil")}</div>
@@ -161,7 +161,7 @@ export function LicenseKeyPanel() {
                   {showEnteredKey ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {activate.isError && <div className="text-xs text-danger">{t("fm.license.activateError")}</div>}
+              {activate.isError && <div className="text-xs text-warn">{t("fm.license.activateError")}</div>}
               {activate.isSuccess && <div className="text-xs text-good">{t("fm.license.activateSuccess")}</div>}
               <Button variant="primary" type="submit" icon={<LicenseIcon size={14} />} disabled={!key.trim()} loading={activate.isPending}>
                 {t("fm.license.activate")}

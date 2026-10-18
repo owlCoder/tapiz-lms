@@ -103,7 +103,7 @@ export default function PublicFormResultsPage() {
 
         <div className="flex items-center justify-center gap-2 py-6">
           <span className="text-xs text-txt-3">{t("publicResults.generatedBy")}</span>
-          <div className="flex items-center gap-1.5 rounded-lg border border-primary-300/20 bg-primary-300/8 px-2.5 py-1">
+          <div className="flex items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1">
             <EcosystemLogoMark variant="lms" size={14} tone="mono" />
             <span className="text-xs font-bold tracking-tight text-txt-1">Tapiz LMS</span>
           </div>

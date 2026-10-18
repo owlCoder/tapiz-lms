@@ -108,7 +108,7 @@ export function PlanStatusCard() {
           {!isStarter && (
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 text-2xs font-semibold text-txt-2">
-                <ClockIcon className="shrink-0 text-signal-400" />
+                <ClockIcon className="shrink-0 text-warning" />
                 <span>
                   {hasPlanExpiry && resolvedExpiry
                     ? `${t("plan.expiryDate", "Istek")}: ${formatDateLong(resolvedExpiry)}`

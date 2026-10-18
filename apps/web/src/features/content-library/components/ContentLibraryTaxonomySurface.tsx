@@ -68,7 +68,7 @@ export function ContentLibraryTaxonomySurface({
     return (
       <div
         key={taxonomy.id}
-        className="flex min-w-0 items-center gap-2 rounded-lg border border-border-1 bg-surface-1 px-2.5 py-2"
+        className="flex min-w-0 items-center gap-2 rounded-lg border border-border-1 bg-ink-200 px-2.5 py-2"
       >
         {editing ? (
           <Input

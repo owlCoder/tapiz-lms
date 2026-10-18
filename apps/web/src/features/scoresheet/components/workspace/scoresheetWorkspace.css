@@ -77,7 +77,7 @@
 .scoresheet-workspace-canvas {
   min-height: 0;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 94%, var(--color-primary-300) 6%), var(--color-ink-100));
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 94%, var(--color-txt-1) 2%), var(--color-ink-100));
 }
 
 .scoresheet-save-state {
@@ -116,9 +116,9 @@
 }
 
 .scoresheet-workspace-tabs button.is-active {
-  border-color: color-mix(in srgb, var(--color-primary-300) 24%, transparent);
-  background: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
-  color: var(--color-primary-300);
+  border-color: var(--tapiz-selected-border);
+  background: var(--tapiz-selected-soft);
+  color: var(--color-txt-1);
 }
 
 .scoresheet-command-panel {
@@ -204,14 +204,14 @@
 }
 
 .scoresheet-command-option.is-active {
-  border-color: color-mix(in srgb, var(--color-primary-300) 20%, transparent);
-  background: color-mix(in srgb, var(--color-primary-300) 8%, transparent);
-  color: var(--color-primary-300);
+  border-color: var(--tapiz-selected-border);
+  background: var(--tapiz-selected-soft);
+  color: var(--color-txt-1);
 }
 
 .scoresheet-command-option.is-active .scoresheet-command-option-icon {
-  background: color-mix(in srgb, var(--color-primary-300) 14%, transparent);
-  color: var(--color-primary-300);
+  background: var(--tapiz-selected);
+  color: var(--tapiz-selected-fg);
 }
 
 .scoresheet-command-option.is-danger {
@@ -284,7 +284,7 @@ thead .scoresheet-frozen-index {
 
 tbody tr:hover .scoresheet-frozen-student,
 tbody tr:hover .scoresheet-frozen-index {
-  background: color-mix(in srgb, var(--color-primary-300) 6%, var(--color-ink-100));
+  background: color-mix(in srgb, var(--color-ink-300) 70%, var(--color-ink-100));
 }
 
 .scoresheet-grid td[data-selected="true"] {

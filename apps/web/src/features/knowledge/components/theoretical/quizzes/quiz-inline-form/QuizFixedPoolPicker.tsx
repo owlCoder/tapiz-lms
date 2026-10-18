@@ -196,7 +196,7 @@ export function QuizFixedPoolPicker({
                   key={question.id}
                   className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition-colors ${
                     selected
-                      ? "border-primary-300/50 bg-primary-300/8"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
                       : "border-transparent bg-ink-300/60 hover:bg-ink-100/70"
                   }`}
                 >

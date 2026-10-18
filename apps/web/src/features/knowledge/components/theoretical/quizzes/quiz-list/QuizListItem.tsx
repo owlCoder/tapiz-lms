@@ -7,7 +7,7 @@ import { CARD_EDGE_GLYPH_CLASSNAME, CONTENT_CARD_CLASSNAME } from "../../../../.
 const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {
   draft: "border-txt-4/60 bg-txt-4/10 text-txt-4",
   open: "border-good/60 bg-good/10 text-good",
-  closed: "border-warn/60 bg-warn/10 text-warn",
+  closed: "border-border-hi bg-ink-300/50 text-txt-3",
 };
 
 function formatQuizDate(value: string | null) {

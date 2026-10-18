@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface ErrorPageShellProps {
-  /** Large status code rendered with the brand gradient; omit for icon-led pages (e.g. update prompt). */
+  /** Large status code rendered with the ink gradient; omit for icon-led pages (e.g. update prompt). */
   code?: string;
   icon?: ReactNode;
   title: string;
@@ -10,7 +10,7 @@ interface ErrorPageShellProps {
   actions: ReactNode;
 }
 
-/** Shared full-screen shell for 403/404/500 pages - 2.0 language: soft canvas, gradient code, pastel chip.
+/** Shared full-screen shell for 403/404/500 pages - 2.0 language: soft canvas, ink-gradient code, pastel chip.
  */
 export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: ErrorPageShellProps) {
   return (
@@ -20,14 +20,14 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
         className="pointer-events-none absolute left-1/2 top-[18%] h-60 w-120 -translate-x-1/2"
         style={{
           background:
-            "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary-300) 8%, transparent) 0%, transparent 70%)",
+            "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-txt-1) 5%, transparent) 0%, transparent 70%)",
         }}
       />
 
       {/* Thematic edge graphics derived from the page icon - subtle outline copies
           near the corners, never behind the text, token-colored so every skin stays valid. */}
       {icon && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <span className="absolute -left-10 top-[12%] h-32 w-32 -rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
           <span className="absolute -right-12 bottom-[14%] h-40 w-40 rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
         </div>
@@ -39,7 +39,7 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
             className="font-display font-extrabold leading-none tracking-tight bg-clip-text text-transparent"
             style={{
               fontSize: "clamp(4.5rem, 16vw, 7.5rem)",
-              backgroundImage: "linear-gradient(94deg, var(--color-signal-500) 8%, var(--color-signal-400) 45%, var(--color-primary-300) 96%)",
+              backgroundImage: "linear-gradient(180deg, var(--color-txt-1) 20%, var(--color-txt-4) 100%)",
             }}
           >
             {code}

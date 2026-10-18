@@ -61,12 +61,12 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
   const progressColor = isFull
     ? "bg-warn"
     : fillPct >= 75
-      ? "bg-signal-400"
+      ? "bg-warning"
       : "bg-good";
 
   return (
     <>
-      <div id={focused ? `notification-office-hours-${slot.id}` : undefined} className={`${LIST_ROW_CLASSNAME} min-h-48 ${focused ? "ring-2 ring-primary-300/50" : ""}`}>
+      <div id={focused ? `notification-office-hours-${slot.id}` : undefined} className={`${LIST_ROW_CLASSNAME} min-h-48 ${focused ? "ring-2 ring-(--tapiz-selected-border)" : ""}`}>
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="tapiz-icon-tile mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
           <span className="text-xs font-semibold text-primary-300">

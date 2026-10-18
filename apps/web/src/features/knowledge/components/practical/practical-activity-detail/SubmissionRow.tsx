@@ -49,7 +49,7 @@ export function SubmissionRow({
   };
 
   return (
-    <div className={`rounded-xl border bg-ink-200 shadow-sm ${isFlagged ? "border-signal-400/40" : "border-border/60"}`}>
+    <div className={`rounded-xl border bg-ink-200 shadow-sm ${isFlagged ? "border-warning/40" : "border-border/60"}`}>
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
@@ -57,7 +57,7 @@ export function SubmissionRow({
               <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
               {isFlagged && (
                 <span
-                  className="inline-flex items-center gap-1 rounded-md border border-signal-400/30 bg-signal-400/10 px-1.5 py-0.5 text-3xs font-semibold text-signal-500"
+                  className="inline-flex items-center gap-1 rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-3xs font-semibold text-warning"
                   title={t("practical.antiCheatFlagTitle")}
                 >
                   <Icon.Ban size={10} />
@@ -76,7 +76,7 @@ export function SubmissionRow({
               </span>
             )}
             {!isGrading && (
-              <Button size="xs" variant="outline-primary" icon={<Icon.Edit size={12} />} onClick={handleStartGrade}>
+              <Button size="xs" variant="outline-secondary" icon={<Icon.Edit size={12} />} onClick={handleStartGrade}>
                 {t("practical.gradeButton")}
               </Button>
             )}

@@ -102,7 +102,7 @@ export function StudentsPageDialogs({
       {resetResult && (
         <BaseModal isOpen onClose={onCloseResetResult} title={t("studentsPage.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
           <div className="space-y-4">
-            <p className="text-sm text-ink-600">
+            <p className="text-sm text-ink-500">
               {t("studentsPage.resetSuccessDesc", {
                 name: `${resetResult.student.firstName} ${resetResult.student.lastName}`,
               })}

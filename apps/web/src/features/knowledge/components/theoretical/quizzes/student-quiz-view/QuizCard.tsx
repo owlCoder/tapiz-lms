@@ -14,7 +14,7 @@ interface QuizCardProps {
 
 const QUIZ_STATUS_CLASSES: Record<string, string> = {
   open: "border-good/70 bg-good/10 text-good",
-  closed: "border-warn/70 bg-warn/10 text-warn",
+  closed: "border-border-hi bg-ink-300/50 text-txt-3",
 };
 
 export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {

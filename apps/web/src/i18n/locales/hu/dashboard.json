@@ -83,7 +83,8 @@
       "noSessions": "Nincsenek alkalmak ehhez a tárgyhoz."
     },
     "heroScanMeta": "Jelenlét rögzítése az órán",
-    "heroMyQrMeta": "Mutassa meg a kódot az oktatónak"
+    "heroMyQrMeta": "Mutassa meg a kódot az oktatónak",
+    "greetingFallback": "hallgató"
   },
   "atRiskCard": {
     "title": "Veszélyeztetett hallgatók",
@@ -140,7 +141,10 @@
       "avgCol": "Átlag",
       "monthlyHeadline": "Havi tárgy áttekintés",
       "monthlyKicker": "Jelenlét tárgyanként",
-      "noMonthly": "Nincs havi adat."
+      "noMonthly": "Nincs havi adat.",
+      "enrolledCount_one": "{{count}} beiratkozott",
+      "enrolledCount_other": "{{count}} beiratkozott",
+      "atRiskTag": "veszélyeztetett"
     },
     "institutionCard": {
       "departmentLabel": "Tanszék",

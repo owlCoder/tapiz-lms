@@ -83,24 +83,25 @@ export const defaultForm: RegisterForm = {
   confirmPassword: "",
 };
 
+/** Returns an `auth` namespace i18n key for the first invalid field of the step, or null. */
 export function validateStep(step: number, form: RegisterForm): string | null {
   if (step === 0) {
-    if (!form.universityId) return "Izaberite univerzitet";
-    if (!form.facultyId) return "Izaberite fakultet";
-    if (!form.studyProgramId) return "Izaberite smer";
+    if (!form.universityId) return "register.validation.university";
+    if (!form.facultyId) return "register.validation.faculty";
+    if (!form.studyProgramId) return "register.validation.studyProgram";
   }
   if (step === 1) {
     const idx = parseInt(form.indexNumber);
-    if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti izmedju 1 i 300";
+    if (isNaN(idx) || idx < 1 || idx > 300) return "register.validation.indexNumber";
   }
   if (step === 2) {
-    if (!form.lastName.trim() || !form.firstName.trim()) return "Ime i prezime su obavezni";
-    if (!form.email.includes("@") || !form.email.includes(".")) return "Email adresa nije ispravna";
-    if (!ACADEMIC_EMAIL_REGEX.test(form.email.trim())) return "Email mora zavrsavati na ac.rs ili edu.rs";
+    if (!form.lastName.trim() || !form.firstName.trim()) return "register.validation.name";
+    if (!form.email.includes("@") || !form.email.includes(".")) return "register.validation.email";
+    if (!ACADEMIC_EMAIL_REGEX.test(form.email.trim())) return "register.validation.academicEmail";
   }
   if (step === 3) {
-    if (form.password.length < 8) return "Lozinka mora imati najmanje 8 karaktera";
-    if (form.password !== form.confirmPassword) return "Lozinke se ne poklapaju";
+    if (form.password.length < 8) return "register.validation.passwordLength";
+    if (form.password !== form.confirmPassword) return "register.validation.passwordMatch";
   }
   return null;
 }

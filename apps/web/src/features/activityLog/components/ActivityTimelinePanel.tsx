@@ -43,7 +43,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
               onClick={() => handleRangeChange(d)}
               className={`rounded-md px-2 py-1 text-xs transition-colors ${
                 days === d
-                  ? "bg-primary-300 text-ink-000"
+                  ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                   : "bg-ink-300 text-txt-2 hover:bg-ink-400"
               }`}
             >

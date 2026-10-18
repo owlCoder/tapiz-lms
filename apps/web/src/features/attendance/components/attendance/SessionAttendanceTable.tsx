@@ -1,7 +1,7 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Trash, User } from "@tapizlabs/ui";
+import { Button, Trash, User } from "@tapizlabs/ui";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import { SessionType } from "../../../../constants/SessionTypes";
@@ -55,7 +55,7 @@ export const AttendanceTable = memo(function AttendanceTable({
             {a.student.lastName} {a.student.firstName}
           </span>
           <p className="text-xs text-txt-3 mt-1">
-            <span className="mr-1 rounded border border-border-hi bg-ink-300 px-1 py-0.5 text-xs font-semibold text-primary-300">
+            <span className="mr-1 rounded border border-border-hi bg-ink-300 px-1 py-0.5 text-xs font-semibold text-txt-1">
               {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
             </span>
           </p>
@@ -99,15 +99,15 @@ export const AttendanceTable = memo(function AttendanceTable({
   ];
 
   const deleteButton = (a: Attendance) => (
-    <button
+    <Button
+      variant="ghost-danger"
+      size="xs"
+      icon={<Trash size={13} />}
       onClick={() => onDeleteClick(a)}
-      disabled={deleting}
-      className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
+      loading={deleting}
     >
-      {deleting
-        ? <><span className="w-3 h-3 border border-warn border-t-transparent animate-spin" /> {t("attendanceTable.deleting")}</>
-        : <><Trash size={14} className="mt-0.5" /> {t("attendanceTable.markAbsent")}</>}
-    </button>
+      {deleting ? t("attendanceTable.deleting") : t("attendanceTable.markAbsent")}
+    </Button>
   );
 
   return (

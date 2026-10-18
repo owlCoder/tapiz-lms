@@ -167,7 +167,7 @@ export function PublishFlashcardsPanel({
                 return (
                   <label
                     key={question.id}
-                    className="flex cursor-pointer gap-3 rounded-xl border border-border/60 bg-ink-200 p-3 transition-colors hover:border-primary-300/40"
+                    className="flex cursor-pointer gap-3 rounded-xl border border-border/60 bg-ink-200 p-3 transition-colors hover:border-border-hi"
                   >
                     <Checkbox
                       checked={isSelected}

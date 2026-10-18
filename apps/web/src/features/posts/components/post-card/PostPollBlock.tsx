@@ -53,11 +53,11 @@ export function PostPollBlock({ postId, poll, canVote, className = "pl-9" }: Pos
             disabled={disabled}
             onClick={() => voteMutation.mutate(option.id)}
             className={`relative overflow-hidden rounded-md border px-3 py-1.5 text-left text-xs transition-colors ${
-              isMine ? "border-primary-300/40 bg-primary-300/8" : "border-border-hi bg-ink-300"
-            } ${disabled ? "cursor-default" : "cursor-pointer hover:border-primary-300/30"}`}
+              isMine ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border-hi bg-ink-300"
+            } ${disabled ? "cursor-default" : "cursor-pointer hover:border-border-hi"}`}
           >
             <div
-              className="absolute inset-y-0 left-0 bg-primary-300/12"
+              className="absolute inset-y-0 left-0 bg-(--tapiz-selected-soft)"
               style={{ width: `${pct}%` }}
             />
             <div className="relative flex items-center justify-between gap-2">

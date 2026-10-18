@@ -386,7 +386,8 @@
       "deleteConfirmDescription": "\"{{name}}\" will be removed. Posts already created from it stay unchanged."
     },
     "emptyAssistantTitle": "No announcements yet",
-    "emptyAssistantBody": "Announcements reach the students of this course on the web and in the Android app."
+    "emptyAssistantBody": "Announcements reach the students of this course on the web and in the Android app.",
+    "contentPlaceholder": "Write the announcement..."
   },
   "selfEnrollment": {
     "title": "Course Enrollment",

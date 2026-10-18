@@ -67,7 +67,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
     const n = numVal(value);
     return (
       <td
-        className="border-b border-r border-border/55 bg-primary-300/5 px-3 py-2.5 text-center text-xs outline-none"
+        className="border-b border-r border-border/55 bg-ink-300/40 px-3 py-2.5 text-center text-xs outline-none"
         data-selected={isSelected ? "true" : undefined}
         tabIndex={isSelected ? 0 : -1}
         onClick={() => onSelect(rowId, colId)}

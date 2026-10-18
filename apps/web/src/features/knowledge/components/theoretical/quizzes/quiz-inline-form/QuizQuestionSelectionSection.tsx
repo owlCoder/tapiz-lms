@@ -83,7 +83,7 @@ export function QuizQuestionSelectionSection({
                     <label
                       key={tag.id}
                       className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors ${
-                        checked ? "border-primary-300 bg-primary-300/10" : "border-border bg-ink-300"
+                        checked ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border bg-ink-300"
                       }`}
                     >
                       <Checkbox

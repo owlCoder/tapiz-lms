@@ -195,7 +195,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
           ) : (
             <>
               {selectedIds.length > 0 && (
-                <div className="flex items-center gap-2 rounded-lg border border-primary-300/40 bg-primary-300/6 px-3 py-2">
+                <div className="flex items-center gap-2 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2">
                   <span className="shrink-0 text-xs font-semibold text-primary-300">
                     {t("exams.card.selectedCount", { count: selectedIds.length })}
                   </span>
@@ -227,7 +227,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                           {r.assignedSlotAt ? formatDateTime(r.assignedSlotAt) : t("exams.card.slotUnassigned")}
                         </p>
                       )}
-                      <div className="rounded-lg group border border-border bg-ink-200 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)">
+                      <div className="rounded-lg group border border-border bg-ink-200 px-3 py-2.5 transition-colors hover:border-border-hi hover:bg-(--tapiz-selected-soft)">
                         <div className="flex items-start gap-3">
                           <Checkbox
                             checked={selectedIds.includes(r.id)}

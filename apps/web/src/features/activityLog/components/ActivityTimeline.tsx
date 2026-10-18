@@ -7,14 +7,15 @@ interface ActivityTimelineProps {
   loading?: boolean;
 }
 
+// Entity categories, drawn from the theme's categorical hues (never the status colors).
 const entityColor: Record<string, string> = {
-  post:       "#3b82f6",
-  material:   "#f59e0b",
+  post:       "var(--color-primary-300)",
+  material:   "var(--color-cat-violet)",
   quiz:       "var(--color-signal-400)",
-  form:       "#22c55e",
-  session:    "#06b6d4",
-  scoresheet: "#ec4899",
-  practical:  "#f97316",
+  form:       "var(--color-txt-1)",
+  session:    "var(--color-primary-500)",
+  scoresheet: "var(--color-txt-3)",
+  practical:  "var(--color-signal-300)",
 };
 
 const localeByLanguage: Record<string, string> = {
@@ -66,7 +67,7 @@ export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
 
 function ActivityItem({ item, locale }: { item: ActivityLogDto; locale: string }) {
   const { t } = useTranslation("dashboard");
-  const color = entityColor[item.entity] ?? "#6b7280";
+  const color = entityColor[item.entity] ?? "var(--color-txt-4)";
   const time  = new Date(item.createdAt).toLocaleTimeString(locale, {
     hour:   "2-digit",
     minute: "2-digit",

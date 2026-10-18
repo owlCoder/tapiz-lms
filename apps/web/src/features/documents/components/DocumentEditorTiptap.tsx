@@ -228,7 +228,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
     <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">
       {imagesLoading ? (
         <div
-          className="tapiz-doc-image-loading pointer-events-none absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary-300/30 bg-ink-100/95 px-3 py-1.5 text-xs font-medium text-txt-2 shadow-lg backdrop-blur"
+          className="tapiz-doc-image-loading pointer-events-none absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-(--tapiz-selected-border) bg-ink-100/95 px-3 py-1.5 text-xs font-medium text-txt-2 shadow-lg backdrop-blur"
           role="status"
           aria-live="polite"
         >

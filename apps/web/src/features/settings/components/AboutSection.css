@@ -8,9 +8,9 @@
   min-height: 8.75rem;
   isolation: isolate;
   background:
-    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--color-primary-300) 20%, transparent), transparent 31%),
-    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--color-primary-300) 13%, transparent), transparent 42%),
-    linear-gradient(135deg, color-mix(in srgb, var(--color-ink-100) 88%, #080d18), var(--color-ink-000));
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--color-primary-300) 10%, transparent), transparent 31%),
+    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--color-signal-400) 6%, transparent), transparent 42%),
+    linear-gradient(135deg, var(--color-ink-100), var(--color-ink-000));
 }
 
 .about-brand-hero::after {

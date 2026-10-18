@@ -17,7 +17,7 @@ export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCre
   return (
     <div className="rounded-lg flex h-full flex-col gap-4 border border-border bg-ink-200 p-4">
       <div className="flex items-center gap-3">
-        <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-primary-300/15">
+        <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ring-(--tapiz-selected-border)">
           <Icon.Book size={16} className="" />
         </div>
         <div>

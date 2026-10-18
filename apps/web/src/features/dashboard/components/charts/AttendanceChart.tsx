@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { EmptyState, Select } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { BarChart } from "@tapizlabs/ui";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
-  const { t } = useTranslation("dashboard");
+  const { t } = useNamespace(["dashboard", "attendance"]);
   const [selectedSubjectId, setSelectedSubjectId] = useState<number | "all">("all");
   const [selectedType, setSelectedType] = useState<string | "all">("all");
 
@@ -67,14 +67,14 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
                 ? "border-transparent bg-(--tapiz-icon-tile-bg) text-(--tapiz-icon-tile-fg)"
                 : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
             >{t("attendanceChart.allTypes")}</button>
-            {availableTypes.map((t) => (
+            {availableTypes.map((type) => (
               <button
-                key={t}
-                onClick={() => setSelectedType(t)}
-                className={`rounded-lg px-2.5 py-1 text-2xs font-semibold border transition-colors duration-200 ease-editorial ${selectedType === t
+                key={type}
+                onClick={() => setSelectedType(type)}
+                className={`rounded-lg px-2.5 py-1 text-2xs font-semibold border transition-colors duration-200 ease-editorial ${selectedType === type
                   ? "border-transparent bg-(--tapiz-icon-tile-bg) text-(--tapiz-icon-tile-fg)"
                   : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
-              >{t}</button>
+              >{t(`attendance:sessionTypes.${type}`, { defaultValue: type })}</button>
             ))}
           </div>
         )}

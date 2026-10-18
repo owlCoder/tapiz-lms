@@ -106,7 +106,7 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
             <label
               key={col.id}
               className={`flex items-center gap-2 cursor-pointer select-none px-2 py-1 rounded ${
-                selected.has(String(col.id)) ? "bg-primary-300/5" : ""
+                selected.has(String(col.id)) ? "bg-(--tapiz-selected-soft)" : ""
               }`}
             >
               <input

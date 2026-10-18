@@ -49,7 +49,7 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
                 <div
                   className={`group flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-sm transition-colors ${
                     selected
-                      ? "border-primary-300/30 bg-primary-300/10 text-txt-1 shadow-sm"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1 shadow-sm"
                       : "border-transparent bg-transparent text-txt-2 hover:border-border/70 hover:bg-ink-300/70"
                   }`}
                 >

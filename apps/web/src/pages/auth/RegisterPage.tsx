@@ -59,11 +59,11 @@ export default function RegisterPage() {
 
   const progressPct = ((step + (success ? 1 : 0)) / STEPS.length) * 100;
 
-  const handleNext = () => { const err = validateStep(step, form); if (err) { setError(err); return; } setError(""); setStep(s => s + 1); };
+  const handleNext = () => { const err = validateStep(step, form); if (err) { setError(t(err)); return; } setError(""); setStep(s => s + 1); };
   const handleBack = () => { setError(""); setStep(s => s - 1); };
 
   const handleSubmit = async () => {
-    const err = validateStep(3, form); if (err) { setError(err); return; }
+    const err = validateStep(3, form); if (err) { setError(t(err)); return; }
     setError(""); setLoading(true);
     try {
       const grupaNum = form.grupa.trim() ? parseInt(form.grupa) : null;

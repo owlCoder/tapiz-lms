@@ -128,7 +128,6 @@
   --tapiz-bg-canvas: var(--color-ink-000);
   --tapiz-bg-surface: var(--color-ink-100);
   --tapiz-bg-surface-raised: var(--color-ink-200);
-  --tapiz-bg-surface-muted: var(--color-ink-100);
   --tapiz-border-subtle: color-mix(
     in srgb,
     var(--color-border) 72%,
@@ -151,8 +150,8 @@
 }
 
 html.dark {
-  --chart-grid-color: rgba(148, 163, 184, 0.12);
-  --chart-axis-color: rgba(148, 163, 184, 0.62);
+  --chart-grid-color: rgba(161, 161, 170, 0.12);
+  --chart-axis-color: rgba(161, 161, 170, 0.62);
 }
 
 /* Shared surfaces keep the same softer visual language across every role. */
@@ -245,11 +244,7 @@ html:not(.dark) .faculty-logo {
 @supports (-moz-appearance: none) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(
-        in srgb,
-        var(--color-primary-300) 55%,
-        transparent
-      )
+    scrollbar-color: color-mix(in srgb, var(--color-txt-4) 55%, transparent)
       transparent;
   }
 }
@@ -270,7 +265,7 @@ html:not(.dark) .faculty-logo {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-primary-300) 45%, transparent);
+  background: color-mix(in srgb, var(--color-txt-4) 45%, transparent);
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 999px;
@@ -278,12 +273,12 @@ html:not(.dark) .faculty-logo {
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-primary-300) 70%, transparent);
+  background: color-mix(in srgb, var(--color-txt-3) 70%, transparent);
   background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:active {
-  background: var(--color-primary-300);
+  background: var(--color-txt-3);
   background-clip: padding-box;
 }
 
@@ -293,8 +288,7 @@ html:not(.dark) .faculty-logo {
 
 /* Scoresheet grid: scrolls both axes at once over a dense data table, so the
    default thin/transparent-track bar is easy to miss - a slightly larger thumb
-   with a brand gradient (primary -> signal, the same pairing used on the error
-   pages' status-code text) makes "there's more to the right/below" a small
+   with a brand gradient (primary -> signal) makes "there's more to the right/below" a small
    delightful detail instead of a bare system-gray bar. */
 @supports (-moz-appearance: none) {
   .sheet-scroll {
@@ -358,174 +352,6 @@ html:not(.dark) .faculty-logo {
 .nav-scroll::-webkit-scrollbar {
   width: 0;
   height: 0;
-}
-
-/* Shared SidePanel shell. The package owns the markup, while the application
-   owns the visual rhythm so every role receives the same panel treatment. */
-div[role="dialog"][aria-modal="true"]:has(
-    > div.h-full.w-full.flex-col.overflow-hidden
-  ) {
-  background: color-mix(
-    in srgb,
-    var(--color-ink-000) 68%,
-    transparent
-  ) !important;
-  backdrop-filter: blur(8px) saturate(115%);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden {
-  position: relative;
-  border-left: 1px solid
-    color-mix(in srgb, var(--color-border-hi) 60%, transparent);
-  background:
-    radial-gradient(
-      circle at 12% 0%,
-      color-mix(in srgb, var(--color-primary-300) 7%, transparent),
-      transparent 30%
-    ),
-    var(--color-ink-200) !important;
-  box-shadow: -28px 0 72px rgba(0, 0, 0, 0.28);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden::before,
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden::after {
-  position: absolute;
-  z-index: 0;
-  content: "";
-  pointer-events: none;
-  border: 2px solid color-mix(in srgb, var(--color-primary-300) 9%, transparent);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden::before {
-  top: 7.5rem;
-  right: -2.25rem;
-  width: 7rem;
-  height: 5.25rem;
-  transform: rotate(12deg);
-  border-radius: 1.35rem;
-  box-shadow:
-    -3.5rem 2.75rem 0 -1.35rem
-      color-mix(in srgb, var(--color-primary-300) 6%, transparent),
-    -5.5rem -1rem 0 -1.7rem
-      color-mix(in srgb, var(--color-primary-300) 5%, transparent);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden::after {
-  bottom: 3.5rem;
-  left: -2.75rem;
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  box-shadow:
-    2.65rem -2rem 0 -1.65rem
-      color-mix(in srgb, var(--color-primary-300) 6%, transparent),
-    5.4rem 1.3rem 0 -2.1rem
-      color-mix(in srgb, var(--color-primary-300) 5%, transparent);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > * {
-  position: relative;
-  z-index: 1;
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child {
-  padding: 0 1.25rem;
-  border-bottom-color: color-mix(in srgb, var(--color-border) 65%, transparent);
-  background: color-mix(in srgb, var(--color-ink-200) 88%, transparent);
-  backdrop-filter: blur(16px);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child
-  > div:first-child
-  > div:first-child {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.875rem;
-  border-color: color-mix(
-    in srgb,
-    var(--color-primary-300) 24%,
-    var(--color-border)
-  );
-  background: color-mix(
-    in srgb,
-    var(--color-primary-300) 9%,
-    var(--color-ink-300)
-  );
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child
-  h3 {
-  font-size: 1rem;
-  line-height: 1.25rem;
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child
-  p {
-  margin-top: 0.125rem;
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child
-  button {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.75rem;
-  border: 1px solid transparent;
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div:first-child
-  button:hover {
-  border-color: var(--color-border);
-  background: var(--color-ink-300);
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div.min-h-0.flex-1.overflow-y-auto {
-  padding: 1.25rem;
-}
-
-div[role="dialog"][aria-modal="true"]
-  > div.h-full.w-full.flex-col.overflow-hidden
-  > div.shrink-0.border-t {
-  padding: 0.875rem 1.25rem;
-  border-top-color: color-mix(in srgb, var(--color-border) 65%, transparent);
-  background: color-mix(
-    in srgb,
-    var(--color-ink-300) 42%,
-    var(--color-ink-200)
-  );
-}
-
-@media (min-width: 640px) {
-  div[role="dialog"][aria-modal="true"]
-    > div.h-full.w-full.flex-col.overflow-hidden {
-    margin-block: 0.75rem;
-    height: calc(100% - 1.5rem);
-    border-block: 1px solid
-      color-mix(in srgb, var(--color-border-hi) 55%, transparent);
-    border-radius: 1.375rem 0 0 1.375rem;
-  }
 }
 
 /* Settings dialog: hide only its own scroll container's scrollbar. */
@@ -771,11 +597,11 @@ html.a11y-underline-links a {
 /* High contrast: stronger text and borders, solid surfaces, no decorative glyphs and a
    thick focus outline. Selectors outrank the brand palette (`html:root`) in packages/ui. */
 html:root.a11y-high-contrast {
-  --color-txt-2: #eceef2;
-  --color-txt-3: #d3d7de;
-  --color-txt-4: #b6bcc7;
-  --color-border: #4b5569;
-  --color-border-hi: #7a8498;
+  --color-txt-2: #ededef;
+  --color-txt-3: #d4d4d8;
+  --color-txt-4: #b4b4bb;
+  --color-border: #52525b;
+  --color-border-hi: #7c7c86;
   --tapiz-card-border: var(--color-border-hi);
   --tapiz-glass-border: var(--color-border-hi);
   --tapiz-header-bg: var(--tapiz-card-bg);
@@ -832,11 +658,7 @@ html[data-density="compact"] [data-app-route-content] > .space-y-5 > :not(:last-
 }
 
 .settings-surface:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--color-border) 72%,
-    var(--color-primary-300) 8%
-  );
+  border-color: var(--color-border-hi);
   box-shadow:
     0 14px 38px color-mix(in srgb, var(--color-ink-000) 19%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--color-txt-1) 3.5%, transparent);

@@ -127,7 +127,7 @@ export function AttendanceHeatmapChart({ heatmap }: Props) {
                     return (
                       <td
                         key={hour}
-                        className="h-8 rounded-xs border border-border/40 bg-surface-muted/40"
+                        className="h-8 rounded-xs border border-border/40 bg-ink-300/40"
                         aria-label={t("charts.heatmap.emptyCell", {
                           day: weekdayLabels?.[dayIndex] ?? String(day),
                           hour: String(hour).padStart(2, "0"),

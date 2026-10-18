@@ -14,7 +14,7 @@ interface Props {
   borderColor?: string;
 }
 
-export function NameForm({ title, form, onChange, onSave, onCancel, isPending, borderColor = "border-primary-300/40" }: Props) {
+export function NameForm({ title, form, onChange, onSave, onCancel, isPending, borderColor = "border-(--tapiz-selected-border)" }: Props) {
   const { t } = useTranslation("admin");
   return (
     <div className={`rounded-lg border-2 ${borderColor} bg-ink-200 p-4 space-y-3 animate-fade-in-up`}>

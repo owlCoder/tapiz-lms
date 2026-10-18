@@ -36,7 +36,7 @@ export function GradingQueueRow({ item, onOpen }: GradingQueueRowProps) {
           <Icon.FileUpload size={14} className="shrink-0 text-primary-300" />
           <span className="truncate">{t("gradingQueue.submittedAt", { date: formatQueueDate(item.submittedAt) })}</span>
         </div>
-        <div className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs ${overdue ? "border-danger/20 bg-danger/5 text-danger" : "border-border/55 bg-ink-100/42 text-txt-3"}`}>
+        <div className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs ${overdue ? "border-warn/20 bg-warn/5 text-warn" : "border-border/55 bg-ink-100/42 text-txt-3"}`}>
           <Icon.Clock size={14} className="shrink-0" />
           <span className="truncate">
             {item.deadline

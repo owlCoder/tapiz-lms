@@ -16,7 +16,7 @@ export const ExamEligibilityBadge = React.memo(function ExamEligibilityBadge({ e
 
   if (!isEligible) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-danger/30 bg-danger/10 px-2 py-0.5 text-2xs font-medium text-danger shrink-0">
+      <span className="inline-flex items-center gap-1 rounded-md border border-warn/30 bg-warn/10 px-2 py-0.5 text-2xs font-medium text-warn shrink-0">
         <Info size={10} />{t("student.exam.ineligible", { pct: eligibility.minAttendancePct })}
       </span>
     );

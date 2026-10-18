@@ -346,7 +346,8 @@
     "success": "A hozzáférést megadtuk.",
     "error": "A hozzáférés megadása nem sikerült.",
     "removeSuccess": "A hozzáférést visszavontuk.",
-    "removeError": "A hozzáférés visszavonása nem sikerült."
+    "removeError": "A hozzáférés visszavonása nem sikerült.",
+    "loadError": "A megosztások nem tölthetők be. Próbálja újra."
   },
   "tree": {
     "empty": "Itt még nincs semmi."

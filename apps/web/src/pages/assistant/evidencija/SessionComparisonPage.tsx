@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState, SegmentedTabs, Surface } from "@tapizlabs/ui";
 import { KpiCard } from "../../../features/analytics";
@@ -31,7 +31,7 @@ const TAB_CONFIG: { id: CompareGroup; labelKey: string; tooltipKey: string }[] =
 
 
 export default function SessionComparisonPage() {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace(["misc", "attendance"]);
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [sessionA, setSessionA] = useState<number | null>(null);
   const [sessionB, setSessionB] = useState<number | null>(null);
@@ -171,12 +171,12 @@ export default function SessionComparisonPage() {
 
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-              <span className="rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1 text-xs font-medium text-txt-1">
-                A: #{sessionAMeta.sessionNumber} - {sessionAMeta.sessionType}
+              <span className="rounded-md border border-primary-300/30 bg-primary-300/10 px-2.5 py-1 text-xs font-medium text-primary-300">
+                A: #{sessionAMeta.sessionNumber} - {t(`attendance:sessionTypes.${sessionAMeta.sessionType}`, { defaultValue: sessionAMeta.sessionType })}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
               <span className="rounded-md border border-signal-400/30 bg-signal-400/10 px-2.5 py-1 text-xs font-medium text-signal-400">
-                B: #{sessionBMeta.sessionNumber} - {sessionBMeta.sessionType}
+                B: #{sessionBMeta.sessionNumber} - {t(`attendance:sessionTypes.${sessionBMeta.sessionType}`, { defaultValue: sessionBMeta.sessionType })}
               </span>
             </div>
           )}

@@ -89,7 +89,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </div>
                 <div className="w-full bg-ink-100 rounded-full h-2">
                   <div
-                    className={`h-2 rounded-full ${col.passRate >= 70 ? "bg-good/70" : col.passRate >= 50 ? "bg-signal-400/70" : "bg-warn/70"
+                    className={`h-2 rounded-full ${col.passRate >= 70 ? "bg-good/70" : col.passRate >= 50 ? "bg-warning/70" : "bg-warn/70"
                       }`}
                     style={{ width: `${Math.min(col.passRate, 100)}%` }}
                   />

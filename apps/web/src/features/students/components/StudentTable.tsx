@@ -150,7 +150,7 @@ export const StudentTable = memo(function StudentTable({
               <div className="mb-0.5 font-semibold text-txt-1">{s.lastName} {s.firstName}</div>
               <div className="break-all text-xs text-txt-3">{s.email}</div>
               {s.grupa != null && (
-                <div className="mt-0.5 text-xs text-primary-300">
+                <div className="mt-0.5 text-xs text-txt-3">
                   {t("students.table.groupLabel", { number: s.grupa })}
                 </div>
               )}

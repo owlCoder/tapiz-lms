@@ -6,7 +6,9 @@
     "empty": "No sheets for this subject",
     "emptyDesc": "Create your first score sheet to start entering columns and grading students.",
     "createFirst": "Create first sheet",
-    "transferDone": "Transfer complete"
+    "transferDone": "Transfer complete",
+    "selectSubject": "Select a subject",
+    "selectSheet": "Select a sheet"
   },
   "workspace": {
     "student": "Student",
@@ -28,8 +30,22 @@
       "exitFocus": "Exit focus mode"
     },
     "unavailableAction": "{{action}} (currently unavailable)",
-    "tabs": { "label": "Score sheet tools", "overview": "Review", "insert": "Insert", "view": "View" },
-    "groups": { "search": "Find", "output": "Export", "structure": "Columns", "students": "Students", "transfer": "Transfer", "table": "Table", "insights": "Insights", "safety": "Safety" }
+    "tabs": {
+      "label": "Score sheet tools",
+      "overview": "Review",
+      "insert": "Insert",
+      "view": "View"
+    },
+    "groups": {
+      "search": "Find",
+      "output": "Export",
+      "structure": "Columns",
+      "students": "Students",
+      "transfer": "Transfer",
+      "table": "Table",
+      "insights": "Insights",
+      "safety": "Safety"
+    }
   },
   "history": {
     "title": "Change history",
@@ -221,7 +237,8 @@
     "legendChanged": "Changed",
     "legendUnchanged": "Unchanged",
     "currentSheet": "Current sheet",
-    "totalChanges": "Total changes: {{total}}"
+    "totalChanges": "Total changes: {{total}}",
+    "emptyValue": "empty"
   },
   "versionTable": {
     "colName": "Name",
@@ -365,5 +382,10 @@
   "colHeader": {
     "notPublished": "Not visible to students",
     "scheduled": "Visible to students from {{date}}"
+  },
+  "columnTypeTooltip": {
+    "formula": "Formula: the value is calculated automatically",
+    "text": "Text: free text entry",
+    "number": "Number: points or a grade"
   }
 }

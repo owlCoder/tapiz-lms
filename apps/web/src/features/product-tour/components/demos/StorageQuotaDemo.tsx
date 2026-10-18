@@ -39,7 +39,7 @@ export function StorageQuotaDemo() {
               aria-pressed={isActive}
               className={`rounded-xl border p-3 text-left transition-colors ${
                 isActive
-                  ? "border-primary-300/30 bg-primary-300/8"
+                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
                   : "border-border/55 bg-ink-200/75 hover:bg-ink-100/40"
               }`}
             >

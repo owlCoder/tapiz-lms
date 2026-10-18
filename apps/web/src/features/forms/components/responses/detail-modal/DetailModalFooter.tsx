@@ -58,7 +58,7 @@ export function DetailModalFooter({
       <div className="flex items-center gap-3">
         <span className="hidden text-xs text-txt-4 md:inline">{keyboardHintLabel}</span>
         {showEditButton && (
-          <Button variant="muted-primary" size="sm" icon={<Edit size={14} />} onClick={onStartEdit}>
+          <Button variant="secondary" size="sm" icon={<Edit size={14} />} onClick={onStartEdit}>
             {editLabel}
           </Button>
         )}

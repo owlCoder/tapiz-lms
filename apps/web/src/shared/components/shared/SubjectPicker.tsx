@@ -165,8 +165,8 @@ export function SubjectPicker({
                     }}
                     className={`flex min-w-0 items-start justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors ${
                       active
-                        ? "border-primary-300 bg-primary-300/8"
-                        : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
+                        ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
+                        : "border-border bg-ink-200 hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
                     }`}
                   >
                     <div className="min-w-0">
@@ -177,7 +177,7 @@ export function SubjectPicker({
                       ) : null}
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <p
-                          className={`min-w-0 truncate text-sm font-semibold ${active ? "text-primary-300" : "text-txt-1"}`}
+                          className={`min-w-0 truncate text-sm font-semibold ${active ? "text-txt-1" : "text-txt-2"}`}
                         >
                           {subject.name}
                         </p>
@@ -189,7 +189,7 @@ export function SubjectPicker({
 
                     <div className="shrink-0">
                       {active ? (
-                        <span className="tapiz-icon-tile flex h-8 w-8 items-center justify-center rounded-md border-primary-300">
+                        <span className="tapiz-icon-tile flex h-8 w-8 items-center justify-center rounded-md border-(--tapiz-selected-border)">
                           <Check size={14} />
                         </span>
                       ) : (

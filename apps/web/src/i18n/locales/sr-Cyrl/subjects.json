@@ -390,7 +390,8 @@
       "deleteConfirmDescription": "\"{{name}}\" ће бити уклоњен. Објаве које сте већ направили од њега остају непромењене."
     },
     "emptyAssistantTitle": "Још нема објава",
-    "emptyAssistantBody": "Објаве стижу студентима овог предмета на вебу и у Android апликацији."
+    "emptyAssistantBody": "Објаве стижу студентима овог предмета на вебу и у Android апликацији.",
+    "contentPlaceholder": "Унесите садржај објаве..."
   },
   "selfEnrollment": {
     "title": "Упис на предмете",

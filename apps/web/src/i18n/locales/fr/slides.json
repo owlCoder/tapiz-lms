@@ -346,7 +346,8 @@
     "success": "Accès accordé.",
     "error": "Impossible d'accorder l'accès.",
     "removeSuccess": "Accès retiré.",
-    "removeError": "Impossible de retirer l'accès."
+    "removeError": "Impossible de retirer l'accès.",
+    "loadError": "Impossible de charger les partages. Réessayez."
   },
   "tree": {
     "empty": "Rien ici pour le moment."

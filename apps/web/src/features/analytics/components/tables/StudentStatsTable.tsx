@@ -119,7 +119,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         cell: (row) => {
           const ok = row.status === "Ispunio";
           const warn = row.status === "Rizik";
-          const ratioColor = ok ? "var(--color-primary-300)" : warn ? "var(--color-signal-400)" : "var(--color-warn)";
+          const ratioColor = ok ? "var(--color-good)" : warn ? "var(--color-warning)" : "var(--color-warn)";
           return (
             <span className="text-xs font-semibold" style={{ color: ratioColor }}>
               {row.ratio}%
@@ -196,7 +196,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
             const idx = pagedRows.indexOf(row);
             const ok = row.status === "Ispunio";
             const warn = row.status === "Rizik";
-            const ratioColor = ok ? "var(--color-primary-300)" : warn ? "var(--color-signal-400)" : "var(--color-warn)";
+            const ratioColor = ok ? "var(--color-good)" : warn ? "var(--color-warning)" : "var(--color-warn)";
             const cardBg = idx % 2 === 0 ? "bg-ink-100" : "bg-ink-100";
             return (
               <div className={`${cardBg} border-b border-border p-4 space-y-3 hover:bg-ink-100/70 transition-all`}>

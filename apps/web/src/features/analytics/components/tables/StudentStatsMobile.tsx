@@ -19,9 +19,9 @@ export function StudentStatsMobile({
         const warn = student.status === "Rizik";
 
         const ratioColor = ok
-          ? "var(--color-primary-300)"
+          ? "var(--color-good)"
           : warn
-          ? "var(--color-signal-400)"
+          ? "var(--color-warning)"
           : "var(--color-warn)";
 
         const cardBg =

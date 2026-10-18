@@ -66,11 +66,11 @@ export function RandomizeTeamsModal({ subjectId, unassignedCount, isOpen, onDone
         <InfoBanner text={t("teams.randomize.info")} />
 
         <div className="grid grid-cols-2 gap-2">
-          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${mode === "size" ? "border-primary-300 text-txt-1" : "border-border-hi text-txt-3"}`}>
+          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${mode === "size" ? "border-(--tapiz-selected-border) text-txt-1" : "border-border-hi text-txt-3"}`}>
             <input type="radio" checked={mode === "size"} onChange={() => setMode("size")} className="accent-primary-300" />
             {t("teams.randomize.bySize")}
           </label>
-          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${mode === "count" ? "border-primary-300 text-txt-1" : "border-border-hi text-txt-3"}`}>
+          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${mode === "count" ? "border-(--tapiz-selected-border) text-txt-1" : "border-border-hi text-txt-3"}`}>
             <input type="radio" checked={mode === "count"} onChange={() => setMode("count")} className="accent-primary-300" />
             {t("teams.randomize.byCount")}
           </label>

@@ -64,9 +64,9 @@ export function FinderEntryRow({
       }}
       className={`group flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary-300/45 ${className} ${
         isDropTarget
-          ? "bg-primary-300/16 ring-1 ring-primary-300/40"
+          ? "bg-(--tapiz-selected-soft) ring-1 ring-(--tapiz-selected-border)"
           : selected
-            ? "bg-primary-300/12"
+            ? "bg-(--tapiz-selected-soft)"
             : "hover:bg-ink-300/70"
       }`}
     >

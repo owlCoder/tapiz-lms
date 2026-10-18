@@ -230,8 +230,8 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                   onClick={() => onSelect({ kind: "room", room })}
                   className={`group relative isolate flex min-h-18 items-center gap-3 overflow-hidden rounded-xl border px-3.5 py-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/40 ${
                     active
-                      ? "border-primary-300/55 bg-primary-300/10 shadow-sm"
-                      : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) shadow-sm"
+                      : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-border-hi hover:shadow-sm"
                   }`}
                 >
                   <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/60 text-txt-3"}`}>
@@ -269,8 +269,8 @@ export function ResourcePicker({ rooms, resources, isLoading, selected, onSelect
                   onClick={() => onSelect({ kind: "resource", resource })}
                   className={`group relative isolate flex min-h-18 items-center gap-3 overflow-hidden rounded-xl border px-3.5 py-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/40 ${
                     active
-                      ? "border-primary-300/55 bg-primary-300/10 shadow-sm"
-                      : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-sm"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) shadow-sm"
+                      : "border-border/60 bg-ink-200 hover:-translate-y-0.5 hover:border-border-hi hover:shadow-sm"
                   }`}
                 >
                   <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/60 text-txt-3"}`}>

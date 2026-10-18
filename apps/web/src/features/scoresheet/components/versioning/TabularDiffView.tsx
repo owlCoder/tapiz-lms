@@ -59,11 +59,11 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                         borderBottom: "1px solid var(--color-border-hi)",
                                         background: col.status === "added" ? "rgba(77,214,163,0.12)"
                                             : col.status === "removed" ? "rgba(255,122,77,0.12)"
-                                            : col.status === "renamed" ? "rgba(167,139,250,0.12)"
+                                            : col.status === "renamed" ? "color-mix(in srgb, var(--color-warning) 12%, transparent)"
                                             : "var(--color-ink-400)",
                                         color: col.status === "added" ? "var(--color-good)"
                                             : col.status === "removed" ? "var(--color-warn)"
-                                            : col.status === "renamed" ? "#f59e0b"
+                                            : col.status === "renamed" ? "var(--color-warning)"
                                             : "var(--color-txt-4)",
                                     }}
                                 >

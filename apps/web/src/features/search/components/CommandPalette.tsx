@@ -107,15 +107,14 @@ export function CommandPalette({ navItems }: Props) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-0 sm:pb-[12vh]"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 72%, transparent)", backdropFilter: "blur(8px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
+      className="tapiz-backdrop fixed inset-0 z-90 flex items-start justify-center overflow-y-auto px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-0 sm:pb-[12vh]"
+      style={{ paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="tapiz-card cmd-panel relative flex w-full max-w-150 flex-col overflow-hidden shadow-2xl animate-scale-in">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary-300/8 blur-3xl" />
+      <div className="tapiz-dialog relative flex w-full max-w-150 flex-col overflow-hidden animate-scale-in">
 
         {/* Input row */}
-        <div className="relative flex items-center gap-3 border-b border-border/50 bg-ink-100/70 p-4">
+        <div className="tapiz-dialog-head relative flex items-center gap-3 p-4">
           <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
             <Search size={16} />
           </span>
@@ -132,7 +131,7 @@ export function CommandPalette({ navItems }: Props) {
               <X size={13} />
             </button>
           ) : null}
-          <kbd className="shrink-0 rounded-lg border border-border/70 bg-ink-300 px-2 py-1 text-xs font-medium text-txt-4">
+          <kbd className="shrink-0 rounded-md border border-(--tapiz-card-border) bg-ink-300 px-2 py-0.5 font-mono text-2xs font-medium text-txt-3">
             Esc
           </kbd>
         </div>
@@ -172,9 +171,9 @@ export function CommandPalette({ navItems }: Props) {
                 type="button"
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate_to(item)}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-primary-300/20 bg-primary-300/8 shadow-sm" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}
               >
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-300/70 text-txt-4"}`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "tapiz-icon-tile" : "bg-ink-300/70 text-txt-3"}`}>
                   {icon}
                 </span>
                 <span className="flex-1 flex items-baseline gap-2">
@@ -194,10 +193,10 @@ export function CommandPalette({ navItems }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-4 border-t border-border/50 bg-ink-100/70 px-4 py-2.5">
+        <div className="tapiz-dialog-foot flex items-center gap-4 px-4 py-2.5">
           {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
             <span key={key} className="flex items-center gap-1.5">
-              <kbd className="rounded-lg border border-border/70 bg-ink-300 px-1.5 py-0.5 text-xs font-medium text-txt-4">
+              <kbd className="rounded-md border border-(--tapiz-card-border) bg-ink-300 px-1.5 py-0.5 font-mono text-2xs font-medium text-txt-3">
                 {key}
               </kbd>
               <span className="text-xs text-txt-4">{label}</span>

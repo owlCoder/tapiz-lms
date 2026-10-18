@@ -83,7 +83,8 @@
       "noSessions": "Нема термина за овај предмет."
     },
     "heroScanMeta": "Пријавите присуство на часу",
-    "heroMyQrMeta": "Покажите код асистенту"
+    "heroMyQrMeta": "Покажите код асистенту",
+    "greetingFallback": "студенте"
   },
   "atRiskCard": {
     "title": "Студенти у ризику",
@@ -140,7 +141,11 @@
       "avgCol": "Просек",
       "monthlyHeadline": "Месечни преглед предмета",
       "monthlyKicker": "Присуство по предметима",
-      "noMonthly": "Нема месечних података."
+      "noMonthly": "Нема месечних података.",
+      "enrolledCount_one": "{{count}} уписан",
+      "enrolledCount_few": "{{count}} уписана",
+      "enrolledCount_other": "{{count}} уписаних",
+      "atRiskTag": "у ризику"
     },
     "institutionCard": {
       "departmentLabel": "Департман",

@@ -40,12 +40,12 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
         {workspace.nodes.length === 0 ? <MapEmpty /> : (
           <div className="grid min-w-0 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 p-5 sm:p-6">
-              <div className="relative space-y-4 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-primary-300/25">
+              <div className="relative space-y-4 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-(--tapiz-selected-soft)">
                 {weeks.map((week) => {
                   const children = workspace.nodes.filter((node) => node.weekNumber === week.weekNumber && node.kind !== "syllabus");
                   return (
                     <div key={week.key} className="relative pl-12">
-                      <span className="absolute left-0 top-4 z-10 flex size-10 items-center justify-center rounded-xl border border-primary-300/25 bg-ink-100 text-primary-300 shadow-sm"><CalendarWeek size={17} /></span>
+                      <span className="absolute left-0 top-4 z-10 flex size-10 items-center justify-center rounded-xl border border-(--tapiz-selected-border) bg-ink-100 text-primary-300 shadow-sm"><CalendarWeek size={17} /></span>
                       <Surface variant="muted" radius="lg" padding="md" className="border border-border/60">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
@@ -65,7 +65,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
             <aside className="min-w-0 border-t border-border/60 bg-ink-200/45 p-5 sm:p-6 xl:border-l xl:border-t-0">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-signal/10 text-signal"><Activity size={17} /></span>
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-signal-400/10 text-signal-400"><Activity size={17} /></span>
                   <div><p className="text-xs font-semibold uppercase tracking-wide text-txt-4">{t("map.independent")}</p><h3 className="text-sm font-semibold text-txt-1">{t("map.assessments")}</h3></div>
                 </div>
                 <StatusBadge variant="info" label={String(unassigned.length)} />
@@ -104,7 +104,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
 function NodeCard({ node, onClick }: { node: CourseDesignNode; onClick: () => void }) {
   const { t } = useTranslation("courseDesign");
   const Icon = node.kind === "material" ? FileText : node.kind === "quiz" ? CheckSquare : node.kind === "activity" ? Activity : Book;
-  return <button type="button" title={node.title} onClick={onClick} className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-border/60 bg-ink-100 p-3 text-left transition hover:-translate-y-0.5 hover:border-primary-300/40 hover:shadow-sm"><span className="tapiz-icon-tile flex size-9 shrink-0 items-center justify-center rounded-lg"><Icon size={15} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-txt-1">{node.title}</span><span className="mt-0.5 block text-xs text-txt-4">{t(`kinds.${node.kind}`)} · {t("map.minutes", { value: node.plannedEstimatedMinutes })}</span></span>{node.changed && <span className="size-2 rounded-full bg-warning" title={t("status.changed")} />}</button>;
+  return <button type="button" title={node.title} onClick={onClick} className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-border/60 bg-ink-100 p-3 text-left transition hover:-translate-y-0.5 hover:border-border-hi hover:shadow-sm"><span className="tapiz-icon-tile flex size-9 shrink-0 items-center justify-center rounded-lg"><Icon size={15} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-txt-1">{node.title}</span><span className="mt-0.5 block text-xs text-txt-4">{t(`kinds.${node.kind}`)} · {t("map.minutes", { value: node.plannedEstimatedMinutes })}</span></span>{node.changed && <span className="size-2 rounded-full bg-warning" title={t("status.changed")} />}</button>;
 }
 
 function MapEmpty() {

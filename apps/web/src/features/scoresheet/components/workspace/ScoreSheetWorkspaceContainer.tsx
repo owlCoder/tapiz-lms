@@ -235,7 +235,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
           }}
         />
       ) : (
-        <EmptyState glyph="knowledge" icon={<Book size={24} />} message={t("page.info")} />
+        <EmptyState glyph="knowledge" icon={<Book size={24} />} title={t("page.selectSheet")} description={t("page.info")} />
       )}
 
       <ImportStudentsConfirmPanel

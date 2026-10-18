@@ -93,14 +93,14 @@ const KIND_STYLES: Record<
     icon: "text-primary-300",
   },
   teaching: {
-    cell: "border-border/65 bg-surface",
-    dot: "bg-success",
-    icon: "text-success",
+    cell: "border-border/65 bg-ink-200",
+    dot: "bg-good",
+    icon: "text-good",
   },
   non_working: {
-    cell: "border-danger/35 bg-danger/10",
-    dot: "bg-danger",
-    icon: "text-danger",
+    cell: "border-warn/35 bg-warn/10",
+    dot: "bg-warn",
+    icon: "text-warn",
   },
   make_up: {
     cell: "border-warn/40 bg-warn/10",
@@ -108,32 +108,32 @@ const KIND_STYLES: Record<
     icon: "text-warn",
   },
   exam: {
-    cell: "border-info/40 bg-info/10",
-    dot: "bg-info",
-    icon: "text-info",
+    cell: "border-primary-300/40 bg-primary-300/10",
+    dot: "bg-primary-300",
+    icon: "text-primary-300",
   },
   important: {
-    cell: "border-accent/40 bg-accent/10",
-    dot: "bg-accent",
-    icon: "text-accent",
+    cell: "border-primary-300/40 bg-primary-300/10",
+    dot: "bg-primary-300",
+    icon: "text-primary-300",
   },
   term: {
-    cell: "border-border/65 bg-surface",
-    dot: "bg-success",
-    icon: "text-success",
+    cell: "border-border/65 bg-ink-200",
+    dot: "bg-good",
+    icon: "text-good",
   },
   enrollment: {
-    cell: "border-accent/40 bg-accent/10",
-    dot: "bg-accent",
-    icon: "text-accent",
+    cell: "border-primary-300/40 bg-primary-300/10",
+    dot: "bg-primary-300",
+    icon: "text-primary-300",
   },
   holiday: {
-    cell: "border-danger/35 bg-danger/10",
-    dot: "bg-danger",
-    icon: "text-danger",
+    cell: "border-warn/35 bg-warn/10",
+    dot: "bg-warn",
+    icon: "text-warn",
   },
   custom: {
-    cell: "border-border/65 bg-surface-subtle",
+    cell: "border-border/65 bg-ink-300",
     dot: "bg-txt-3",
     icon: "text-txt-3",
   },
@@ -241,7 +241,7 @@ function CalendarDay({
     ? KIND_STYLES[primary.kind].cell
     : isSunday
       ? "border-warn/20 bg-warn/[0.07]"
-      : "border-border/45 bg-surface/85";
+      : "border-border/45 bg-ink-200/85";
   const categoryColor = primary
     ? categories.find((category) => category.key === primary.categoryKey)?.color
     : undefined;
@@ -318,14 +318,14 @@ function WorkCalendarGrid({
   return (
     <Surface
       radius="xl"
-      className="relative overflow-hidden border-border/50 bg-surface/95 shadow-sm"
+      className="relative overflow-hidden border-border/50 bg-ink-200/95 shadow-sm"
     >
       <div className="relative flex items-center justify-between px-4 pb-2 pt-4">
         <div className="flex items-center gap-2">
           <span className="h-5 w-1 rounded-full bg-primary-300" />
           <h2 className="text-sm font-semibold text-txt-1">{title}</h2>
         </div>
-        <span className="rounded-full border border-border/45 bg-surface-subtle/60 px-2.5 py-1 text-xs font-medium text-txt-3">
+        <span className="rounded-full border border-border/45 bg-ink-300/60 px-2.5 py-1 text-xs font-medium text-txt-3">
           {localizedMonthYear(range.start, copy)}
           {" – "}
           {localizedMonthYear(range.end, copy)}

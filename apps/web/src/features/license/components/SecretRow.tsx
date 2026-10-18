@@ -25,7 +25,7 @@ export function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskV
         <button
           type="button"
           onClick={onToggle}
-          className="rounded-lg inline-flex h-9 w-full items-center justify-center border border-border bg-ink-200 text-txt-3 transition-colors hover:border-primary-300 hover:text-txt-1 sm:w-9 sm:shrink-0"
+          className="rounded-lg inline-flex h-9 w-full items-center justify-center border border-border bg-ink-200 text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 sm:w-9 sm:shrink-0"
           aria-label={shown ? "Hide value" : "Show value"}
         >
           {shown ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -33,7 +33,7 @@ export function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskV
         <button
           type="button"
           onClick={onCopy}
-          className="rounded-lg inline-flex h-9 w-full items-center justify-center gap-1.5 border border-border bg-ink-200 px-3 text-2xs font-semibold text-txt-3 transition-colors hover:border-primary-300 hover:text-txt-1 sm:w-auto sm:shrink-0"
+          className="rounded-lg inline-flex h-9 w-full items-center justify-center gap-1.5 border border-border bg-ink-200 px-3 text-2xs font-semibold text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 sm:w-auto sm:shrink-0"
         >
           <Copy size={13} />
           {copied ? copiedLabel : copyLabel}

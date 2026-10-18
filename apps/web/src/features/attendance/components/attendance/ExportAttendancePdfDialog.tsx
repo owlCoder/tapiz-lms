@@ -7,7 +7,7 @@ import type { Session } from "../../../../shared/models/Session";
 
 const scopeCardCls = (active: boolean) =>
   `flex cursor-pointer select-none items-start gap-2.5 border px-3 py-2.5 ${
-    active ? "border-primary-300/30 bg-primary-300/5" : "border-transparent"
+    active ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-transparent"
   }`;
 
 export type AttendanceExportScope = "visible" | "all" | "session";

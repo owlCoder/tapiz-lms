@@ -181,7 +181,8 @@
       "description": "Stranica se nije mogla prikazati ispravno. Osvežavanje obično vraća sesiju.",
       "refresh": "Osveži stranicu"
     },
-    "preparingData": "Podaci se pripremaju"
+    "preparingData": "Podaci se pripremaju",
+    "actions": "Radnje"
   },
   "language": {
     "label": "Jezik",

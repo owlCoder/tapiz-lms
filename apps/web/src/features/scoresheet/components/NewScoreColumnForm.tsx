@@ -28,7 +28,7 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
   };
 
   return (
-    <div className="space-y-2.5 border-l-2 border-primary-300/30 pl-4">
+    <div className="space-y-2.5 border-l-2 border-(--tapiz-selected-border) pl-4">
       {/*
         A select, not a row of buttons: sheet count is data. A subject with several sheets wrapped
         the buttons onto multiple lines inside an already narrow side panel.

@@ -96,7 +96,7 @@ export function AdminFacultyManagersDialogs({
       {resetResult && (
         <BaseModal isOpen onClose={onCloseResetResult} title={t("facultyManagers.confirm.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
           <div className="space-y-4">
-            <p className="text-sm text-ink-600">
+            <p className="text-sm text-ink-500">
               {t("facultyManagers.confirm.resetSuccessDesc", {
                 firstName: resetResult.manager.firstName,
                 lastName: resetResult.manager.lastName,

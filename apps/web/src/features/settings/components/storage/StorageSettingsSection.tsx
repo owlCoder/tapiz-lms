@@ -98,7 +98,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
       </div>
 
       {showForm && (
-        <div className="mt-4 space-y-5 rounded-2xl border border-primary-300/25 bg-ink-000/45 p-4 shadow-sm sm:p-5">
+        <div className="mt-4 space-y-5 rounded-2xl border border-(--tapiz-selected-border) bg-ink-000/45 p-4 shadow-sm sm:p-5">
           <div>
             <div className="font-display text-sm font-semibold text-txt-1">{t("storage.formTitle")}</div>
             <p className="mt-1 text-xs-plus text-txt-2">{t("storage.formDesc")}</p>

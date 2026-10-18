@@ -94,8 +94,10 @@ export const PLAN_LABELS: Record<PlanType, string> = {
   institution: "Campus",
 };
 
+// Plan tone, not decoration: institutional/unlimited reads as a positive status (design
+// guidelines, freemium section), Pro uses the accent, Starter stays neutral.
 export const PLAN_ACCENTS: Record<PlanType, string> = {
-  starter: "#378ADD",
+  starter: "var(--color-txt-3)",
   pro: "var(--color-primary-300)",
-  institution: "#534AB7",
+  institution: "var(--color-good)",
 };

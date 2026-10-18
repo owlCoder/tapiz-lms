@@ -128,13 +128,13 @@ export function SheetFilterPanel({
               <span className="kicker text-txt-4">{t("filter.operatorLabel")}</span>
             </div>
             <div className="flex items-center justify-center gap-2">
-              <div className="h-px flex-1 bg-primary-300/14" />
+              <div className="h-px flex-1 bg-(--tapiz-selected-soft)" />
               <div className="rounded-lg inline-flex border border-border-hi bg-ink-200 p-1">
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}
                   className={`rounded-md px-3 py-1 text-2xs font-semibold transition-colors ${
-                    filterState.logic === "AND" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
+                    filterState.logic === "AND" ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
                   {t("filter.logicAnd")}
@@ -143,13 +143,13 @@ export function SheetFilterPanel({
                   type="button"
                   onClick={() => onSetLogic("OR")}
                   className={`rounded-md px-3 py-1 text-2xs font-semibold ${
-                    filterState.logic === "OR" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
+                    filterState.logic === "OR" ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
                   {t("filter.logicOr")}
                 </button>
               </div>
-              <div className="h-px flex-1 bg-primary-300/14" />
+              <div className="h-px flex-1 bg-(--tapiz-selected-soft)" />
             </div>
             <p className="text-center text-xs text-txt-3">
               {filterState.logic === "AND"
@@ -188,7 +188,7 @@ export function SheetFilterPanel({
         )}
 
         <Button
-          variant="outline-primary"
+          variant="outline-secondary"
           onClick={onAdd}
           icon={<Plus size={14} />}
           className="w-full"

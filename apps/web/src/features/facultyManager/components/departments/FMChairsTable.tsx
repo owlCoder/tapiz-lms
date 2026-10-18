@@ -60,7 +60,7 @@ export function FMChairsTable({
             key={chair.id}
             onClick={() => onSelectChair(chair.id)}
             className={`${COMPACT_CARD_CLASSNAME} cursor-pointer ${
-              isSelected ? "border-signal-400/45 bg-signal-400/5" : ""
+              isSelected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : ""
             }`}
           >
             <Layers aria-hidden="true" className={COMPACT_CARD_EDGE_GLYPH_CLASSNAME} />
@@ -69,7 +69,7 @@ export function FMChairsTable({
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-3xs font-bold ${
                   isSelected
-                    ? "border-signal-400/35 bg-signal-400/15 text-signal-400"
+                    ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                     : "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                 }`}
               >

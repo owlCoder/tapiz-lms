@@ -41,7 +41,7 @@ export function MaterialFormAttachmentsSection({
       <div className="flex items-center justify-between">
         <label className={MATERIAL_LABEL_CLASSNAME}>{t("materials.labelFiles")}</label>
         <Button
-          variant="muted-primary"
+          variant="secondary"
           size="xs"
           icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
           loading={uploadingFile}

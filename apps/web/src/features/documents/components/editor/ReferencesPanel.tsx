@@ -70,7 +70,7 @@ export function ReferencesPanel({ editor }: Props) {
                   onClick={() =>
                     editor.chain().focus().setTextSelection(h.pos).scrollIntoView().run()
                   }
-                  className="group flex h-14 w-44 items-center gap-2 rounded-xl border border-border/50 bg-ink-300/55 px-3 text-left transition-colors hover:border-primary-300/25 hover:bg-ink-400"
+                  className="group flex h-14 w-44 items-center gap-2 rounded-xl border border-border/50 bg-ink-300/55 px-3 text-left transition-colors hover:border-border-hi hover:bg-ink-400"
                 >
                   <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-ink-100/60 text-3xs font-bold text-primary-300">
                     H{h.level}

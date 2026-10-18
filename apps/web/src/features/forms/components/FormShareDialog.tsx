@@ -90,8 +90,8 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
           </div>
         ) : (
           <>
-            <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-primary-300/7 p-4">
-              <div aria-hidden className="absolute -right-5 -top-5 size-20 rotate-12 rounded-2xl border-2 border-primary-300/8" />
+            <div className="relative overflow-hidden rounded-2xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) p-4">
+              <div aria-hidden className="absolute -right-5 -top-5 size-20 rotate-12 rounded-2xl border-2 border-(--tapiz-selected-border)" />
               <div className="relative flex items-center gap-3">
                 <span className="tapiz-icon-tile grid size-11 shrink-0 place-items-center rounded-xl"><Icon.Users size={18} /></span>
                 <div>

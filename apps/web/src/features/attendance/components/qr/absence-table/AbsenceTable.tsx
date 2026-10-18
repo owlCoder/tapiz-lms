@@ -84,7 +84,7 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
               </div>
               <span
                 className={`text-2xs font-bold px-2 py-0.5 rounded-full border ${
-                  missedAll ? "border-warn/40 bg-warn/8 text-warn" : "border-signal-400/40 bg-signal-400/6 text-signal-400"
+                  missedAll ? "border-warn/40 bg-warn/8 text-warn" : "border-warning/40 bg-warning/6 text-warning"
                 }`}
               >
                 {s.attendedSessions}/{totalSessions}

@@ -87,7 +87,7 @@ export function ConnectedAppsSection() {
               return (
               <li
                 key={conn.id}
-                className="flex min-w-0 flex-col rounded-2xl border border-border-hi bg-ink-000/40 p-4 transition-[border-color,background-color] duration-150 hover:border-primary-300/25 hover:bg-ink-000/60 motion-reduce:transition-none"
+                className="flex min-w-0 flex-col rounded-2xl border border-border-hi bg-ink-000/40 p-4 transition-[border-color,background-color] duration-150 hover:border-border-hi hover:bg-ink-000/60 motion-reduce:transition-none"
               >
                 <div className="flex items-center gap-3">
                   <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-border/60 bg-ink-100 text-primary-300">

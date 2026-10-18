@@ -36,7 +36,7 @@ export default function QrConfirmPage() {
         )}
         {status === "success" && (
           <>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-success, #16a34a)" strokeWidth="2.5">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-good)" strokeWidth="2.5">
               <path d="M5 13l4 4L19 7" />
             </svg>
             <div>
@@ -48,7 +48,7 @@ export default function QrConfirmPage() {
         )}
         {status === "error" && (
           <>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2.5">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-warn)" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
             </svg>
             <div>

@@ -37,7 +37,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
 
         <Link
           to="/dashboard/grades"
-          className="group flex items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4 transition-colors hover:border-primary-300/25 hover:bg-(--tapiz-selected-soft)"
+          className="group flex items-center gap-3 rounded-2xl border border-border/50 bg-ink-100/55 p-4 transition-colors hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
         >
           <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             <Table size={17} />

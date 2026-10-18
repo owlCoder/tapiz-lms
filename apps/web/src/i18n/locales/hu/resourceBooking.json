@@ -129,7 +129,7 @@
     "prevDay": "Előző nap",
     "nextDay": "Következő nap",
     "today": "Ma",
-    "empty": "Ezen a napon nincs foglalás. Válasszon szabad idősávot a foglaláshoz.",
+    "empty": "Ezen a napon nincs foglalás",
     "free": "Szabad",
     "requestSlot": "Időpont igénylése",
     "statusPending": "Elbírálás alatt",
@@ -138,7 +138,8 @@
     "unknownRequester": "Ismeretlen",
     "assistantInfo": "Ez az ütemterv csak megtekinthető. Kattintson egy szabad időpontra a foglalás igényléséhez.",
     "selectResourceTitle": "Válasszon erőforrást",
-    "past": "Elmúlt"
+    "past": "Elmúlt",
+    "emptyDesc": "Válasszon szabad idősávot a foglaláshoz."
   },
   "request": {
     "title": "Foglalás igénylése",

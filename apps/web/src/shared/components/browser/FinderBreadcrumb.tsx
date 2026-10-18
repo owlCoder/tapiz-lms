@@ -36,7 +36,7 @@ export function FinderBreadcrumb({
   onNavigateRoot, onNavigateFolder, onDragOverCrumb, onDropCrumb, onDragLeaveCrumb,
 }: Props) {
   const dropClasses = (key: string) =>
-    dropTargetId === key ? "bg-primary-300/16 ring-1 ring-primary-300/40" : "hover:bg-ink-300/70";
+    dropTargetId === key ? "bg-(--tapiz-selected-soft) ring-1 ring-(--tapiz-selected-border)" : "hover:bg-ink-300/70";
 
   // At the root there is nothing to navigate back to, so the title is decoration. A shell that
   // already names the surface above the browser suppresses it rather than repeating itself.

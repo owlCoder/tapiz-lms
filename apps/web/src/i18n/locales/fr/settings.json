@@ -263,7 +263,8 @@
       "emailInvalid": "Saisissez une adresse e-mail valide",
       "groupRange": "Le numéro de groupe doit être compris entre 1 et 100",
       "updateError": "Erreur lors de la mise à jour des données"
-    }
+    },
+    "loadError": "Les données du compte sont indisponibles pour le moment. Réessayez."
   },
   "deactivation": {
     "title": "Désactiver le compte",

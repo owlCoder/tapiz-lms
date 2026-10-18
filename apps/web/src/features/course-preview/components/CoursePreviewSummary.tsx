@@ -5,11 +5,11 @@ import { Sparkline } from "../../dashboard/components/Sparkline";
 
 const CARDS: Array<{ status: CoursePreviewStatus; icon: typeof Eye; color: string }> = [
   { status: "visible", icon: Eye, color: "var(--color-good)" },
-  { status: "locked", icon: Lock, color: "var(--color-warn)" },
+  { status: "locked", icon: Lock, color: "var(--color-warning)" },
   { status: "scheduled", icon: Clock, color: "var(--color-primary-300)" },
   { status: "expired", icon: CheckCircle, color: "var(--color-txt-4)" },
-  { status: "hidden", icon: EyeOff, color: "var(--color-danger-300)" },
-  { status: "mixed", icon: WarningTriangle, color: "var(--color-signal-400)" },
+  { status: "hidden", icon: EyeOff, color: "var(--color-txt-3)" },
+  { status: "mixed", icon: WarningTriangle, color: "var(--color-warning)" },
 ];
 
 export function CoursePreviewSummary({ result }: { result: CoursePreviewResult }) {

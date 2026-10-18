@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function AttendanceDotGrid({ sessionsByType }: Props) {
-  const { t } = useNamespace('analytics');
+  const { t } = useNamespace(['analytics', 'attendance']);
   const sessionTypes = Object.keys(sessionsByType).sort();
   if (sessionTypes.length === 0) return null;
 
@@ -27,7 +27,7 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
           return (
             <div key={type}>
               <div className="flex items-center justify-between mb-1">
-                <span className="kicker text-primary-300">{type}</span>
+                <span className="kicker text-primary-300">{t(`attendance:sessionTypes.${type}`, { defaultValue: type })}</span>
                 <span className="text-2xs text-txt-4">
                   {typePresent}/{dots.length} · {typePct}%
                 </span>

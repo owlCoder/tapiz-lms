@@ -78,7 +78,7 @@ export function SubjectListPanel({
               {isFreePlan && orderedSubjects.length > FREE_PLAN_SUBJECT_LIMIT && (
                 <button
                   onClick={onUpgrade}
-                  className="w-full flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-border hover:border-primary-400 transition-colors group"
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-border hover:border-border-hi transition-colors group"
                   style={{ background: "color-mix(in srgb, var(--color-primary-300) 4%, var(--color-ink-200))" }}
                 >
                   <div className="flex items-center justify-center w-7 h-7 shrink-0" style={{ background: "color-mix(in srgb, var(--color-primary-300) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 30%, transparent)" }}>

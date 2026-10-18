@@ -3,8 +3,8 @@ import { Book, CheckSquare, ClipboardCheck, EmptyState, Eye, Layers, Search, Sta
 import { useTranslation } from "react-i18next";
 import type { CoursePreviewItem, CoursePreviewStatus } from "@tapizlabs/sdk/course-preview";
 
-const STATUS_VARIANTS: Record<CoursePreviewStatus, StatusBadgeVariant> = { visible: "active", locked: "warning", scheduled: "pending", expired: "inactive", hidden: "danger", mixed: "info" };
-const STATUS_COLOR: Record<CoursePreviewStatus, string> = { visible: "var(--color-good)", locked: "var(--color-warn)", scheduled: "var(--color-primary-300)", expired: "var(--color-txt-4)", hidden: "var(--color-danger-300)", mixed: "var(--color-signal-400)" };
+const STATUS_VARIANTS: Record<CoursePreviewStatus, StatusBadgeVariant> = { visible: "active", locked: "warning", scheduled: "pending", expired: "inactive", hidden: "default", mixed: "warning" };
+const STATUS_COLOR: Record<CoursePreviewStatus, string> = { visible: "var(--color-good)", locked: "var(--color-warning)", scheduled: "var(--color-primary-300)", expired: "var(--color-txt-4)", hidden: "var(--color-txt-3)", mixed: "var(--color-warning)" };
 
 function ItemIcon({ kind }: { kind: CoursePreviewItem["kind"] }) {
   if (kind === "material") return <Layers size={18} />;
@@ -33,7 +33,7 @@ export function CoursePreviewList({ items }: { items: CoursePreviewItem[] }) {
       ) : (
         <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">
           {visibleItems.map((entry, index) => (
-          <article key={`${entry.kind}-${entry.id}`} className="group relative overflow-hidden rounded-xl border border-border/50 bg-ink-100/45 p-4 transition duration-250 hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md animate-fade-in-up" style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}>
+          <article key={`${entry.kind}-${entry.id}`} className="group relative overflow-hidden rounded-xl border border-border/50 bg-ink-100/45 p-4 transition duration-250 hover:-translate-y-0.5 hover:border-border-hi hover:shadow-md animate-fade-in-up" style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}>
             <span className="absolute inset-x-0 top-0 h-0.5" style={{ background: STATUS_COLOR[entry.status] }} />
             <div className="flex items-start justify-between gap-3"><div className="flex min-w-0 gap-3"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink-300 text-primary-300 transition-transform group-hover:scale-105"><ItemIcon kind={entry.kind} /></div><div className="min-w-0"><span className="text-3xs font-semibold uppercase tracking-widest text-txt-4">{t(`kind.${entry.kind}`)}</span><h3 className="mt-1 line-clamp-2 text-sm font-semibold text-txt-1">{entry.title}</h3></div></div><StatusBadge variant={STATUS_VARIANTS[entry.status]} label={t(`status.${entry.status}`)} /></div>
             <p className="mt-4 min-h-8 text-xs leading-relaxed text-txt-4">{t(`reason.${entry.reason}`, { count: entry.affectedStudentCount })}</p>

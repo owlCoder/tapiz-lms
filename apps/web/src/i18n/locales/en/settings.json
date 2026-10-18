@@ -263,7 +263,8 @@
       "emailInvalid": "Enter a valid email address",
       "groupRange": "Group number must be between 1 and 100",
       "updateError": "Error updating data"
-    }
+    },
+    "loadError": "Account details are unavailable right now. Please try again."
   },
   "deactivation": {
     "title": "Deactivate account",

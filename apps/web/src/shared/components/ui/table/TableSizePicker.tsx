@@ -40,7 +40,7 @@ export function TableSizePicker({ anchor, onPick, onClose, formatSize }: Props) 
               type="button"
               onMouseEnter={() => setHover({ r, c })}
               onClick={() => onPick(hover.r, hover.c)}
-              className={`h-4 w-4 rounded-sm border border-border-hi ${active ? "bg-primary-300" : "bg-ink-100"}`}
+              className={`h-4 w-4 rounded-sm border border-border-hi ${active ? "bg-(--tapiz-selected)" : "bg-ink-100"}`}
             />
           );
         })}

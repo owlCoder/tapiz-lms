@@ -52,7 +52,7 @@ export function SubjectReportCard({
     <div className="card overflow-hidden animate-fade-in-up">
       <button onClick={onToggle} className="group flex w-full items-center justify-between gap-4 text-left">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender p-2">
+          <div className="flex shrink-0 items-center justify-center rounded-xl border border-(--tapiz-selected-border) bg-tint-lavender p-2">
             <span className="text-xs font-bold text-primary-300">
               {report.subjectCode}
             </span>
@@ -116,7 +116,7 @@ export function SubjectReportCard({
           </div>
 
           {activeSessionType && (
-            <div className="flex items-center gap-2 rounded-xl border border-primary-300/15 bg-tint-lavender px-3 py-2">
+            <div className="flex items-center gap-2 rounded-xl border border-(--tapiz-selected-border) bg-tint-lavender px-3 py-2">
               <span className="text-xs font-medium text-primary-300">
                 {t("reportCard.filterBanner", { type: activeSessionType, count: filteredSessionCount })}
               </span>

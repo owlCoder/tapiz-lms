@@ -89,7 +89,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="flex items-center justify-between rounded-xl border border-border/60 bg-ink-100/70 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-ink-300/70"
+                className="flex items-center justify-between rounded-xl border border-border/60 bg-ink-100/70 px-3 py-2.5 transition-colors hover:border-border-hi hover:bg-ink-300/70"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />
@@ -112,7 +112,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         </div>
       )}
 
-      <div className="-mx-4 bg-primary-300/5 px-4 py-4">
+      <div className="-mx-4 bg-(--tapiz-selected-soft) px-4 py-4">
         <p className="mb-2 text-xs font-semibold text-txt-3">{t("practical.yourSubmission")}</p>
 
         {uploadOpen && (
@@ -144,7 +144,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {submission.files.map((file) => (
               <div
                 key={file.id}
-                className="flex items-center justify-between rounded-xl border border-primary-300/20 bg-primary-300/5 px-3 py-2.5 transition-colors hover:border-primary-300/40"
+                className="flex items-center justify-between rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2.5 transition-colors hover:border-border-hi"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />

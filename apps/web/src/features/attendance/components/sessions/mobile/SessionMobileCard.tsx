@@ -42,7 +42,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <Button
-                      variant="muted-primary"
+                      variant="secondary"
                       size="md"
                       fullWidth
                       icon={<Users size={15} />}
@@ -51,7 +51,7 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
                       {t("sessionTable.viewBtn")}
                     </Button>
                     <Button
-                      variant="outline-danger"
+                      variant="ghost-danger"
                       size="md"
                       fullWidth
                       icon={deletingId === s.id ? undefined : <Trash size={15} />}

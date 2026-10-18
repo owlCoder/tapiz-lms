@@ -300,7 +300,7 @@ export default function StudentDashboard() {
           dateStr={dateStr}
           timeStr={timeStr}
           greeting={greeting}
-          firstName={profile?.firstName ?? "studente"}
+          firstName={profile?.firstName || user?.firstName || t("student.greetingFallback")}
           facultyLogoUrl={user?.facultyLogoUrl}
           facultyName={user?.facultyName}
           facultyShortName={user?.facultyShortName}

@@ -28,9 +28,9 @@ function ToolbarButton({ active, onClick, title, children }: ToolbarButtonProps)
       onClick={onClick}
       className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-medium transition-colors"
       style={{
-        color: active ? "var(--color-primary-300)" : "var(--color-txt-3)",
-        background: active ? "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" : "transparent",
-        border: active ? "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)" : "1px solid transparent",
+        color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
+        background: active ? "var(--tapiz-selected-soft)" : "transparent",
+        border: active ? "1px solid var(--tapiz-selected-border)" : "1px solid transparent",
       }}
       onMouseEnter={e => {
         if (!active) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)";
@@ -48,7 +48,7 @@ function Divider() {
   return <div className="w-px h-4 mx-0.5" style={{ background: "var(--color-border-hi)" }} />;
 }
 
-export function PostEditor({ content, onChange, readOnly = false, placeholder = "Unesite sadržaj objave..." }: PostEditorProps) {
+export function PostEditor({ content, onChange, readOnly = false, placeholder = "" }: PostEditorProps) {
   const { t } = useTranslation("subjects");
   const [isFocused, setIsFocused] = useState(false);
   const editor = useEditor({

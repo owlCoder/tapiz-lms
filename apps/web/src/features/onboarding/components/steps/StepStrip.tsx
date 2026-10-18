@@ -15,7 +15,7 @@ export function StepStrip({ current }: { current: number }) {
             key={step.id}
             className={`flex-1 flex flex-col items-center py-3 text-3xs font-medium gap-1 transition-colors ${
               isActive
-                ? "text-primary-300 border-b-2 border-primary-300"
+                ? "text-primary-300 border-b-2 border-(--tapiz-selected-border)"
                 : isDone
                   ? "text-primary-400"
                   : "text-txt-3"

@@ -156,7 +156,7 @@ export default function QRPage() {
                         value={sessionType}
                         onChange={(event) => setSessionType(event.target.value as SessionType)}
                       >
-                        {SESSION_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                        {SESSION_TYPES.map((type) => <option key={type} value={type}>{t(`sessionTypes.${type}`, { defaultValue: type })}</option>)}
                       </Select>
                     </label>
 

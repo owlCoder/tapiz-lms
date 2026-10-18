@@ -109,7 +109,7 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
             <label
               key={q.id}
               className={`flex cursor-pointer select-none items-start gap-2 px-2 py-1.5 ${
-                selected.has(q.id) ? "bg-primary-300/5" : ""
+                selected.has(q.id) ? "bg-(--tapiz-selected-soft)" : ""
               }`}
             >
               <input

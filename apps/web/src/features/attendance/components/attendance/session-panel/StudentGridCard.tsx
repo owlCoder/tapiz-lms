@@ -21,7 +21,7 @@ export function StudentGridCard({ student, attendance, isLoading, onToggle }: St
       className={`group relative flex items-center gap-2 rounded-lg border p-2 text-left transition-colors disabled:opacity-60 ${
         present
           ? "border-good/40 bg-good/10 hover:bg-good/15"
-          : "border-border-hi bg-ink-200 hover:border-primary-300/40 hover:bg-ink-100"
+          : "border-border-hi bg-ink-200 hover:border-border-hi hover:bg-ink-100"
       }`}
     >
       <Avatar name={`${student.firstName} ${student.lastName}`} size="xs" />

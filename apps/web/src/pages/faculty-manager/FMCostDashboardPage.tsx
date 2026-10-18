@@ -73,7 +73,7 @@ export default function FMCostDashboardPage() {
         <SectionHeader title={t("fm.costDashboard.overviewTitle")} />
 
         {isLoading && <PageLoadingState />}
-        {isError && <p className="mt-4 text-sm text-signal-400">{t("fm.costDashboard.errors.generic")}</p>}
+        {isError && <p className="mt-4 text-sm text-warn">{t("fm.costDashboard.errors.generic")}</p>}
 
         {data && (
           <>

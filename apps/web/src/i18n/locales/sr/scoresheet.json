@@ -6,7 +6,9 @@
     "empty": "Nema tabela za ovaj predmet",
     "emptyDesc": "Kreirajte prvu tabelu poena da biste dodali kolone i ocenjivali studente.",
     "createFirst": "Kreirajte prvu tabelu",
-    "transferDone": "Prenos završen"
+    "transferDone": "Prenos završen",
+    "selectSubject": "Izaberite predmet",
+    "selectSheet": "Izaberite tabelu"
   },
   "workspace": {
     "student": "Student",
@@ -28,8 +30,22 @@
       "exitFocus": "Izađi iz režima fokusa"
     },
     "unavailableAction": "{{action}} (trenutno nije dostupno)",
-    "tabs": { "label": "Alati tabele", "overview": "Pregled", "insert": "Umetanje", "view": "Prikaz" },
-    "groups": { "search": "Pretraga", "output": "Izvoz", "structure": "Kolone", "students": "Studenti", "transfer": "Prenos", "table": "Tabela", "insights": "Uvid", "safety": "Zaštita" }
+    "tabs": {
+      "label": "Alati tabele",
+      "overview": "Pregled",
+      "insert": "Umetanje",
+      "view": "Prikaz"
+    },
+    "groups": {
+      "search": "Pretraga",
+      "output": "Izvoz",
+      "structure": "Kolone",
+      "students": "Studenti",
+      "transfer": "Prenos",
+      "table": "Tabela",
+      "insights": "Uvid",
+      "safety": "Zaštita"
+    }
   },
   "history": {
     "title": "Istorija izmena",
@@ -221,7 +237,8 @@
     "legendChanged": "Izmenjeno",
     "legendUnchanged": "Nepromenjeno",
     "currentSheet": "Trenutna tabela",
-    "totalChanges": "Ukupno promena: {{total}}"
+    "totalChanges": "Ukupno promena: {{total}}",
+    "emptyValue": "prazno"
   },
   "versionTable": {
     "colName": "Naziv",
@@ -365,5 +382,10 @@
   "colHeader": {
     "notPublished": "Nije vidljivo studentima",
     "scheduled": "Vidljivo studentima od {{date}}"
+  },
+  "columnTypeTooltip": {
+    "formula": "Formula: vrednost se automatski izračunava",
+    "text": "Tekst: slobodan unos teksta",
+    "number": "Broj: unos bodova ili ocene"
   }
 }

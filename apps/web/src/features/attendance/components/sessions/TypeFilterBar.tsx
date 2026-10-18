@@ -7,8 +7,8 @@ const TYPE_ICON_CLS: Record<SessionType, string> = {
   "Predavanja":           "text-txt-3",
   "Računarske vežbe":     "text-primary-300",
   "Auditorne vežbe":      "text-signal-400",
-  "Laboratorijske vežbe": "text-warn",
-  "Konsultacije":         "text-good",
+  "Laboratorijske vežbe": "text-cat-violet",
+  "Konsultacije":         "text-txt-1",
 };
 
 interface TypeFilterProps {
@@ -26,9 +26,11 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
 
   return (
     <>
-      {/* Mobile: native select */}
+      {/* Mobile: native select. Visibility lives on wrappers: the DS roots set their own
+          display, which would override a `hidden` passed through className. */}
+      <div className="w-full md:hidden">
       <Select
-        className="rounded-sm md:hidden w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1"
+        className="w-full"
         value={active ?? ""}
         onChange={(e) => onChange(e.target.value === "" ? null : e.target.value as SessionType)}
       >
@@ -39,12 +41,13 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
           </option>
         ))}
       </Select>
+      </div>
 
       {/* Desktop: pill tabs */}
+      <div className="hidden md:block">
       <SegmentedTabs
         activeId={active ?? ""}
         onChange={(next) => onChange(next === "" ? null : (next as SessionType))}
-        className="hidden md:flex"
         items={[
           { id: "", label: allLabel, icon: <UserCheck size={14} /> },
           ...availableList.map((type) => ({
@@ -54,6 +57,7 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
           })),
         ]}
       />
+      </div>
     </>
   );
 }

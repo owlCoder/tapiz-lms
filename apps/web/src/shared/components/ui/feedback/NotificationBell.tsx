@@ -2,7 +2,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
-import { Bell, CheckCircle, X } from "@tapizlabs/ui";
+import { Bell, CheckCircle, WarningTriangle, X } from "@tapizlabs/ui";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { dateLocale, timeAgo } from "../../../../utils/date";
 import { notificationTargetPath } from "../../../../models/notifications/notificationTarget";
@@ -143,15 +143,19 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                     openTarget(n);
                   }}
                   className={`group flex w-full items-start gap-3 border-b border-border/60 px-4 py-3.5 text-left transition-colors hover:bg-ink-100/65 ${
-                    !n.isRead ? "bg-primary-300/3" : ""
+                    !n.isRead ? "bg-(--tapiz-selected-soft)" : ""
                   }`}
                 >
                   <span
                     className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${
-                      n.isRead ? "bg-ink-100 text-txt-4" : "bg-(--tapiz-bg-surface-muted) text-txt-2"
+                      n.type === "THRESHOLD_EXCEEDED"
+                        ? "bg-warn/10 text-warn"
+                        : n.type === "ABSENCE_WARNING"
+                          ? "bg-warning/10 text-warning"
+                          : n.isRead ? "bg-ink-100 text-txt-4" : "bg-(--tapiz-bg-surface-muted) text-txt-2"
                     }`}
                   >
-                    <Bell size={15} />
+                    {n.type === "INFO" ? <Bell size={15} /> : <WarningTriangle size={15} />}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className={`text-xs-plus leading-snug ${n.isRead ? "text-txt-3" : "font-medium text-txt-1"}`}>
@@ -195,7 +199,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                       type="button"
                       key={hours}
                       onClick={() => setSnooze(hours)}
-                      className="rounded-lg border border-border/70 bg-ink-000 px-2 py-1 text-2xs font-semibold text-txt-3 transition-colors hover:border-primary-300/50 hover:text-primary-300"
+                      className="rounded-lg border border-border/70 bg-ink-000 px-2 py-1 text-2xs font-semibold text-txt-3 transition-colors hover:border-border-hi hover:text-primary-300"
                     >
                       {t("bell.snoozeHours", { count: hours })}
                     </button>

@@ -47,10 +47,10 @@ export function VersionDiffListView({
           return (
             <div
               key={`cell-${index}`}
-              className="flex flex-col gap-2 border border-primary-500/20 bg-primary-500/5 px-2 py-2 sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2 py-2 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-primary-300/12 text-[0.5625rem] font-bold text-primary-400">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-(--tapiz-selected-soft) text-[0.5625rem] font-bold text-primary-400">
                   {getInitials(change.studentName)}
                 </div>
                 <div className="min-w-0">
@@ -116,7 +116,7 @@ export function VersionDiffListView({
         }
 
         return (
-          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-primary-300/25 bg-primary-300/8 px-2 py-1.5 text-2xs">
+          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2 py-1.5 text-2xs">
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--tapiz-bg-surface-muted) text-3xs font-bold text-txt-2">
               {change.kind === "added" ? "+" : change.kind === "removed" ? "-" : "↔"}
             </span>

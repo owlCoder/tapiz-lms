@@ -176,7 +176,7 @@ export function InlineImageLibraryPanel({
           />
 
           {actionFailed ? (
-            <div className="flex items-center gap-2 rounded-lg border border-danger-500/25 bg-danger-500/5 px-3 py-2 text-xs text-danger-300">
+            <div className="flex items-center gap-2 rounded-lg border border-warn/25 bg-warn/5 px-3 py-2 text-xs text-warn">
               <Icon.Info size={15} className="shrink-0" />
               <span>{t("common.error")}</span>
             </div>
@@ -188,7 +188,7 @@ export function InlineImageLibraryPanel({
             </div>
           ) : loadFailed ? (
             <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-center">
-              <Icon.Info size={24} className="text-danger-300" />
+              <Icon.Info size={24} className="text-warn" />
               <p className="text-sm text-txt-3">{t("common.error")}</p>
               <Button type="button" size="sm" variant="secondary" icon={<Icon.RefreshCw size={13} />} onClick={() => void reload()}>
                 {t("common.refresh")}
@@ -206,7 +206,7 @@ export function InlineImageLibraryPanel({
                 return (
                   <div
                     key={item.fileId}
-                    className="group overflow-hidden rounded-xl border border-border/70 bg-ink-200/55 transition hover:border-primary-400/60 hover:bg-ink-200"
+                    className="group overflow-hidden rounded-xl border border-border/70 bg-ink-200/55 transition hover:border-border-hi hover:bg-ink-200"
                   >
                     <button
                       type="button"
@@ -231,7 +231,7 @@ export function InlineImageLibraryPanel({
                       <div className="flex justify-end px-1.5 pb-1.5">
                         <button
                           type="button"
-                          className="rounded-md p-1.5 text-txt-4 transition hover:bg-danger-500/10 hover:text-danger-300"
+                          className="rounded-md p-1.5 text-txt-4 transition hover:bg-warn/10 hover:text-warn"
                           title={t("common.delete")}
                           aria-label={`${t("common.delete")}: ${item.name}`}
                           onClick={() => setDeleteTarget(item)}

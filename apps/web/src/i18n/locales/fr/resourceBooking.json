@@ -129,7 +129,7 @@
     "prevDay": "Jour précédent",
     "nextDay": "Jour suivant",
     "today": "Aujourd'hui",
-    "empty": "Aucune réservation pour ce jour. Sélectionnez un créneau libre pour le demander.",
+    "empty": "Aucune réservation pour ce jour",
     "free": "Libre",
     "requestSlot": "Demander ce créneau",
     "statusPending": "En attente",
@@ -138,7 +138,8 @@
     "unknownRequester": "Inconnu",
     "assistantInfo": "Ce planning est en lecture seule. Cliquez sur un créneau libre pour demander une réservation.",
     "selectResourceTitle": "Choisissez une ressource",
-    "past": "Passé"
+    "past": "Passé",
+    "emptyDesc": "Sélectionnez un créneau libre pour le demander."
   },
   "request": {
     "title": "Demande de réservation",

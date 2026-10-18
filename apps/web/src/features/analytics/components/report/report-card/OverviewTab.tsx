@@ -26,18 +26,18 @@ export function OverviewTab({
   thresholdExceeded,
   activeSessionType,
 }: OverviewTabProps) {
-  const { t } = useNamespace("analytics");
+  const { t } = useNamespace(["analytics", "attendance"]);
 
   const kpis = [
     {
       label: t("reportCard.kpiAvg"),
       value: `${derivedAvgPct}%`,
-      color: derivedAvgPct >= 50 ? "text-good" : "text-signal-400",
+      color: derivedAvgPct >= 50 ? "text-good" : "text-warning",
     },
     {
       label: t("reportCard.kpiEdge"),
       value: nearLimit,
-      color: nearLimit > 0 ? "text-signal-400" : "text-txt-3",
+      color: nearLimit > 0 ? "text-warning" : "text-txt-3",
     },
     {
       label: t("reportCard.kpiExceeded"),
@@ -91,7 +91,7 @@ export function OverviewTab({
                   {t("reportCard.sessionLabel", { number: session.sessionNumber })}
                 </span>
                 {!activeSessionType && session.sessionType && (
-                  <span className="text-xs text-warn/80">{session.sessionType}</span>
+                  <span className="text-xs text-warn/80">{t(`attendance:sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })}</span>
                 )}
                 <span className="text-xs text-warn/80">
                   {t("reportCard.sessionCount", {

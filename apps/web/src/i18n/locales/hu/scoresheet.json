@@ -6,7 +6,9 @@
     "empty": "Nincs lap ehhez a tárgyhoz",
     "emptyDesc": "Hozza létre az első pontlapot, hogy elkezdhesse az oszlopok hozzáadását és a hallgatók osztályozását.",
     "createFirst": "Első lap létrehozása",
-    "transferDone": "Átvitel kész"
+    "transferDone": "Átvitel kész",
+    "selectSubject": "Válasszon tantárgyat",
+    "selectSheet": "Válasszon táblázatot"
   },
   "workspace": {
     "student": "Hallgató",
@@ -28,8 +30,22 @@
       "exitFocus": "Kilépés a fókusz módból"
     },
     "unavailableAction": "{{action}} (jelenleg nem érhető el)",
-    "tabs": { "label": "Pontlap eszközei", "overview": "Áttekintés", "insert": "Beszúrás", "view": "Nézet" },
-    "groups": { "search": "Keresés", "output": "Export", "structure": "Oszlopok", "students": "Hallgatók", "transfer": "Átvitel", "table": "Táblázat", "insights": "Elemzés", "safety": "Védelem" }
+    "tabs": {
+      "label": "Pontlap eszközei",
+      "overview": "Áttekintés",
+      "insert": "Beszúrás",
+      "view": "Nézet"
+    },
+    "groups": {
+      "search": "Keresés",
+      "output": "Export",
+      "structure": "Oszlopok",
+      "students": "Hallgatók",
+      "transfer": "Átvitel",
+      "table": "Táblázat",
+      "insights": "Elemzés",
+      "safety": "Védelem"
+    }
   },
   "history": {
     "title": "Változástörténet",
@@ -210,7 +226,8 @@
     "legendUnchanged": "Változatlan",
     "currentSheet": "Jelenlegi táblázat",
     "totalChanges": "Összes változás: {{total}}",
-    "tableSummary": "Táblázatos diff nézet • {{rows}} sor, {{cols}} oszlop"
+    "tableSummary": "Táblázatos diff nézet • {{rows}} sor, {{cols}} oszlop",
+    "emptyValue": "üres"
   },
   "versionTable": {
     "colName": "Név",
@@ -365,5 +382,10 @@
   "colHeader": {
     "notPublished": "Nem látható a hallgatóknak",
     "scheduled": "A hallgatók számára {{date}} időponttól látható"
+  },
+  "columnTypeTooltip": {
+    "formula": "Képlet: az érték automatikusan számítódik",
+    "text": "Szöveg: szabad szöveges bevitel",
+    "number": "Szám: pontszám vagy jegy"
   }
 }

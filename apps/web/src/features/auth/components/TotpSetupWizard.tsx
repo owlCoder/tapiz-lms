@@ -68,7 +68,7 @@ export default function TotpSetupWizard({
             i === stepIndex ? "bg-ink-000 text-txt-1 shadow-sm" : "text-txt-3"
           }`}>
             <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${
-              i < stepIndex ? "bg-primary-500 text-white"
+              i < stepIndex ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
               : i === stepIndex ? "bg-(--tapiz-bg-surface-muted) text-txt-2"
               : "bg-ink-100 text-txt-3"
             }`}>

@@ -209,7 +209,7 @@ export function SubmissionsTable({
                           attemptIndex > 0 ? "border-t border-border-hi" : ""
                         }`}
                       >
-                        <span className="block h-full border-l-2 border-primary-300/35" />
+                        <span className="block h-full border-l-2 border-(--tapiz-selected-border)" />
                         <span className="flex min-w-0 items-center gap-1.5 pl-2 text-txt-3">
                           {t("quiz.attemptNumber", { n: attemptIndex + 1 })}
                           {renderFocusBadge(attempt.focusLossCount ?? 0, t)}
@@ -223,7 +223,7 @@ export function SubmissionsTable({
 
                       {/* Mobile attempt row */}
                       <div
-                        className={`${mobileRowClass} flex-col gap-1.5 border-l-2 border-primary-300/35 px-3 py-2.5 text-xs ${
+                        className={`${mobileRowClass} flex-col gap-1.5 border-l-2 border-(--tapiz-selected-border) px-3 py-2.5 text-xs ${
                           attemptIndex > 0 ? "border-t border-border-hi" : ""
                         }`}
                       >

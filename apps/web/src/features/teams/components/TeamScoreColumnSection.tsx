@@ -47,7 +47,7 @@ export function TeamScoreColumnSection({
           >
             <div
               className={`flex h-4 w-4 items-center justify-center border ${
-                scoreColumnId === null ? "border-primary-300" : "border-border-hi"
+                scoreColumnId === null ? "border-(--tapiz-selected-border)" : "border-border-hi"
               }`}
             >
               <div className={`h-2 w-2 ${scoreColumnId === null ? "bg-primary-300" : "bg-transparent"}`} />
@@ -69,7 +69,7 @@ export function TeamScoreColumnSection({
             >
               <div
                 className={`flex h-4 w-4 items-center justify-center border ${
-                  scoreColumnId === column.id ? "border-primary-300" : "border-border-hi"
+                  scoreColumnId === column.id ? "border-(--tapiz-selected-border)" : "border-border-hi"
                 }`}
               >
                 <div className={`h-2 w-2 ${scoreColumnId === column.id ? "bg-primary-300" : "bg-transparent"}`} />

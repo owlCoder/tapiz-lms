@@ -92,7 +92,7 @@ export function PasskeysSection() {
           [<Laptop size={16} />, t("passkeys.wizard.stepPlace"), t("passkeys.wizard.placeHelp")],
           [<Smartphone size={16} />, t("passkeys.wizard.stepConfirm"), t("passkeys.wizard.confirmThisDevice")],
         ].map(([icon, title, description], index) => (
-          <li key={index} className="rounded-xl border border-primary-300/12 bg-primary-300/6 px-4 py-3">
+          <li key={index} className="rounded-xl border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-4 py-3">
             <span className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-txt-1">
               <span className="text-primary-300">{icon}</span>
               {index + 1}. {title}

@@ -263,7 +263,8 @@
       "emailInvalid": "Unesite ispravnu email adresu",
       "groupRange": "Broj grupe mora biti između 1 i 100",
       "updateError": "Greška pri ažuriranju podataka"
-    }
+    },
+    "loadError": "Podaci naloga trenutno nisu dostupni. Pokušajte ponovo."
   },
   "deactivation": {
     "title": "Deaktivacija naloga",

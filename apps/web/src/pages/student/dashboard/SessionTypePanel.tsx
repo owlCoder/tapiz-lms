@@ -119,7 +119,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         <div className="border-b border-border/50 px-4 py-3 flex items-center justify-between">
           <span className="text-xs font-semibold text-txt-3">{t("student.attendance.recordedSessions")}</span>
           {attended > 0 && (
-            <span className="rounded-md text-xs font-medium text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
+            <span className="rounded-md text-xs font-medium text-primary-400 border border-(--tapiz-selected-border) px-1.5 py-0.5">
               {attended}
             </span>
           )}

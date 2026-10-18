@@ -48,7 +48,7 @@ export function VersionMobileCards({
             key={v.id}
             className={[
               "p-4 rounded-xl border transition-all duration-150",
-              isCompareBase ? "border-primary-300/50 bg-primary-300/8 ring-1 ring-primary-300/25" : "border-border/60",
+              isCompareBase ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) ring-1 ring-(--tapiz-selected-border)" : "border-border/60",
             ].join(" ")}
           >
             <div className="flex items-start justify-between gap-3">

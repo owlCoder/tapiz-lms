@@ -1,6 +1,9 @@
+import { useTranslation } from "react-i18next";
+
 export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false }: {
   name: string; code: string; terms: number; pct: number; enrolled: number; isAtRisk?: boolean;
 }) {
+  const { t } = useTranslation("dashboard");
   const barColor = isAtRisk
     ? "bg-warn"
     : pct === 0
@@ -17,8 +20,8 @@ export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false 
       <div>
         <div className="font-display text-sm font-semibold text-txt-1">{name}</div>
         <div className="text-2xs font-semibold text-txt-3 mt-0.5">
-          {code} · {enrolled} upisanih
-          {isAtRisk && <span className="text-warn ml-2">u riziku</span>}
+          {code} · {t("assistant.charts.enrolledCount", { count: enrolled })}
+          {isAtRisk && <span className="text-warn ml-2">{t("assistant.charts.atRiskTag")}</span>}
         </div>
         <div className="rounded-full h-1 bg-ink-300 mt-2.5 relative overflow-hidden">
           <div className={`absolute inset-0 rounded-full ${barColor} transition-[width_.8s_ease]`} style={{ width: pct === 0 ? "2%" : `${pct}%` }} />

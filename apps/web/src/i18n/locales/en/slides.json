@@ -346,7 +346,8 @@
     "success": "Access granted.",
     "error": "Could not grant access.",
     "removeSuccess": "Access removed.",
-    "removeError": "Could not remove access."
+    "removeError": "Could not remove access.",
+    "loadError": "Unable to load shares. Try again."
   },
   "tree": {
     "empty": "Nothing here yet."

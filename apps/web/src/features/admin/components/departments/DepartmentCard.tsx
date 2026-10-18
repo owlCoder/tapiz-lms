@@ -19,7 +19,7 @@ export function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: P
     <div
       onClick={onSelect}
       className={`cursor-pointer rounded-lg border border-border bg-ink-200 p-3 transition-colors ${
-        isSelected ? "border-primary-300 bg-primary-300/5" : "hover:border-border-hi hover:bg-ink-300/30"
+        isSelected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "hover:border-border-hi hover:bg-ink-300/30"
       } ${!d.isActive ? "opacity-50" : ""}`}
     >
       <div className="flex items-start justify-between gap-2">

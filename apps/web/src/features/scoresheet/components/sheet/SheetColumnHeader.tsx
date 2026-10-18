@@ -56,13 +56,9 @@ export const ColHeader = memo(({
   const TypeIcon =
     col.type === "formula" ? FormulaIcon :
       col.type === "text" ? TextIcon : NumberIcon;
-  const typeColor =
-    col.type === "formula" ? "text-primary-300" :
-      col.type === "text" ? "text-signal-400" : "text-good";
-  const typeTooltip =
-    col.type === "formula" ? "Formula - vrednost se automatski izračunava" :
-      col.type === "text" ? "Tekst - slobodan unos teksta" :
-        "Broj - unos bodova ili ocene";
+  // Column type is a category, not a status: only computed columns get the accent.
+  const typeColor = col.type === "formula" ? "text-primary-300" : "text-txt-3";
+  const typeTooltip = t(`columnTypeTooltip.${col.type}`);
 
   return (
     <th

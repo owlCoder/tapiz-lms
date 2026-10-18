@@ -28,7 +28,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
   const summary = row ? summarizeSheet(columns, row.computedCells) : null;
 
   return (
-    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-2xl border bg-ink-200/75 p-4 shadow-sm outline-none animate-fade-in-up sm:p-5 ${focused ? "border-primary-300 ring-2 ring-primary-300/25" : "border-border/55"}`}>
+    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-2xl border bg-ink-200/75 p-4 shadow-sm outline-none animate-fade-in-up sm:p-5 ${focused ? "border-(--tapiz-selected-border) ring-2 ring-(--tapiz-selected-border)" : "border-border/55"}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
@@ -85,7 +85,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
             const threshold = effectivePassThreshold(col);
             const passed = isNumeric && raw !== "" && threshold != null ? num >= threshold : null;
             const valueColor = !hasValue ? "text-txt-3"
-              : passed === true ? "text-primary-300"
+              : passed === true ? "text-good"
               : passed === false ? "text-warn"
               : "text-txt-1";
 
@@ -110,7 +110,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
                   {!isNumeric && raw === "" && "-"}
                 </p>
                 {passed !== null && (
-                  <span className={`mt-1 inline-block text-xs font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
+                  <span className={`mt-1 inline-block text-xs font-semibold ${passed ? "text-good" : "text-warn"}`}>
                     {passed ? t("grades.card.passed") : t("grades.card.failed")}
                   </span>
                 )}
@@ -142,7 +142,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
               return (
                 <div key={col.id} className="flex items-center gap-2">
                   <span className="text-xs">{col.name}:</span>
-                  <span className="text-sm font-bold text-primary-300">
+                  <span className="text-sm font-bold text-txt-1">
                     {displayValue}
                     {col.maxPoints && !isNaN(num) && (
                       <span className="text-xs font-normal text-txt-3 ml-0.5">/ {col.maxPoints}</span>

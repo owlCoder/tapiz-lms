@@ -49,7 +49,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
               aria-current={i === stepIndex ? "step" : undefined}
               className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors duration-300 motion-reduce:transition-none ${
                 i < stepIndex
-                  ? "bg-primary-300 text-ink-000"
+                  ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                   : i === stepIndex
                     ? "bg-(--tapiz-bg-surface-muted) text-txt-2 ring-1 ring-(--tapiz-selected-border)"
                     : "bg-ink-200/70 text-txt-3"
@@ -114,7 +114,7 @@ export function PasskeySetupWizard({ busy, error, onRegister, onErrorClear, onCa
                   onClick={() => setPlacement(option)}
                   className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/65 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-100 ${
                     active
-                      ? "border-primary-300/45 bg-primary-300/8"
+                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
                       : "border-border/55 bg-ink-200/40 hover:border-border"
                   }`}
                 >

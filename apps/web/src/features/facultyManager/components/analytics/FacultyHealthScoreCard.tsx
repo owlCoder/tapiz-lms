@@ -51,7 +51,7 @@ export function FacultyHealthScoreCard() {
 }
 
 function SubScoreCell({ label, detailLabel, sub }: { label: string; detailLabel: string; sub: HealthSubScore }) {
-  const barColor = sub.score >= 75 ? "bg-good" : sub.score >= 50 ? "bg-signal-300" : "bg-warn";
+  const barColor = sub.score >= 75 ? "bg-good" : sub.score >= 50 ? "bg-warning" : "bg-warn";
   return (
     <Surface radius="xl" padding="md" className="flex flex-col gap-1.5 border-border/60 shadow-sm">
       <div className="text-xs font-semibold text-txt-3">{label}</div>

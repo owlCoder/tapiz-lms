@@ -49,7 +49,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
           onClick={() => onToggle(todo.id, !todo.is_done)}
           className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
             todo.is_done
-              ? "border-primary-300 bg-primary-300"
+              ? "border-(--tapiz-selected) bg-(--tapiz-selected)"
               : "border-border-hi bg-ink-100"
           }`}
           aria-label={todo.is_done ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
@@ -66,7 +66,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 rounded-md border border-primary-300/40 bg-ink-100 px-2 py-1 text-sm text-txt-1 outline-none"
+                className="min-w-0 flex-1 rounded-md border border-(--tapiz-selected-border) bg-ink-100 px-2 py-1 text-sm text-txt-1 outline-none"
               />
               <Button variant="primary" size="sm" icon={<Check size={10} />} onClick={commitEdit} />
               <Button variant="ghost" size="sm" icon={<X size={10} />} onClick={cancelEdit} />
@@ -94,7 +94,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
             </button>
             <button
               onClick={() => setConfirmDelete(true)}
-              className="p-1.5 text-txt-4 transition-colors hover:text-error"
+              className="p-1.5 text-txt-4 transition-colors hover:text-warn"
               aria-label={t("todos.ariaDelete")}
             >
               <Trash size={13} />

@@ -200,7 +200,7 @@ export function FinderBrowser({
 
       <div
         className={`min-h-0 flex-1 overflow-y-auto px-1.5 py-2 transition-colors ${
-          dropTargetId === "current-level" ? "bg-primary-300/8" : ""
+          dropTargetId === "current-level" ? "bg-(--tapiz-selected-soft)" : ""
         }`}
         onDragOver={location ? handleDragOver(location.folderId, "current-level") : undefined}
         onDragLeave={(event) => {

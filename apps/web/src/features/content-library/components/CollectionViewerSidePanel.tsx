@@ -70,7 +70,7 @@ export function CollectionViewerSidePanel({
                       className="rounded-lg border border-border-1 p-3"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-2xs font-semibold text-txt-2">
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink-300 text-2xs font-semibold text-txt-2">
                           {index + 1}
                         </span>
                         <div className="min-w-0 flex-1">

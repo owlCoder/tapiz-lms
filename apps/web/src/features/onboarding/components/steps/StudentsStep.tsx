@@ -22,11 +22,11 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="p-3 rounded-xl bg-tint-lavender border border-primary-300/20">
+        <div className="p-3 rounded-xl bg-tint-lavender border border-(--tapiz-selected-border)">
           <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardRegTitle")}</p>
           <p className="text-3xs text-txt-2 font-mono">{t("students.cardRegRoute")}</p>
         </div>
-        <div className="p-3 rounded-xl bg-tint-lavender border border-primary-300/20">
+        <div className="p-3 rounded-xl bg-tint-lavender border border-(--tapiz-selected-border)">
           <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardEnrollTitle")}</p>
           <p className="text-3xs text-txt-2">{t("students.cardEnrollRoute")}</p>
         </div>

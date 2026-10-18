@@ -129,7 +129,7 @@ export default function AdminBillingUsagePage() {
 
         <div className="mt-4">
           {overview.isLoading && <p className="text-xs text-txt-4">{t("billingUsage.empty")}</p>}
-          {overview.isError && <p className="text-xs text-signal-400">{t("billingUsage.errors.generic")}</p>}
+          {overview.isError && <p className="text-xs text-warn">{t("billingUsage.errors.generic")}</p>}
           {!overview.isLoading && !overview.isError && items.length === 0 && (
             <p className="text-xs text-txt-4">{t("billingUsage.noUniversities")}</p>
           )}

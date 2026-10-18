@@ -43,7 +43,7 @@ export function FlashcardFlipCard({ card, flipped, onFlip, onPrevious, onNext }:
             </div>
           </div>
           <div
-            className="absolute inset-0 flex items-center justify-center rounded-2xl border border-primary-300/30 bg-ink-200 p-6"
+            className="absolute inset-0 flex items-center justify-center rounded-2xl border border-(--tapiz-selected-border) bg-ink-200 p-6"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
             <div className="space-y-2">

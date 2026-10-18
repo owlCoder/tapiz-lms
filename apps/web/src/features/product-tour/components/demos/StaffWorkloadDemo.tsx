@@ -29,7 +29,7 @@ export function StaffWorkloadDemo() {
             onClick={() => setSortKey(column.key)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
               sortKey === column.key
-                ? "border-primary-300/30 bg-primary-300/10 text-primary-300"
+                ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-primary-300"
                 : "border-border/55 bg-ink-200/70 text-txt-3 hover:bg-ink-100/40"
             }`}
           >

@@ -50,7 +50,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
           <Link
             key={to}
             to={to}
-            className="group flex items-center justify-between rounded-lg border border-border/60 bg-ink-300/30 px-3.5 py-3 transition-colors hover:border-primary-300/25 hover:bg-ink-300/70 no-underline"
+            className="group flex items-center justify-between rounded-lg border border-border/60 bg-ink-300/30 px-3.5 py-3 transition-colors hover:border-border-hi hover:bg-ink-300/70 no-underline"
           >
             <span className="text-xs text-txt-2 group-hover:text-txt-1 transition-colors">{t(`appInfo.${key}`)}</span>
             <span className="text-txt-4 group-hover:text-txt-1 group-hover:translate-x-0.5 transition-all">

@@ -24,11 +24,11 @@ export function CoursePreviewControls({ viewers, target, targetValue, asOf, onTa
 
   return (
     <section className="tapiz-card relative overflow-visible p-5 sm:p-6">
-      <div aria-hidden className="absolute right-0 top-0 h-32 w-48 rounded-bl-full bg-primary-300/5" />
+      <div aria-hidden className="absolute right-0 top-0 h-32 w-48 rounded-bl-full bg-(--tapiz-selected-soft)" />
       <div className="relative flex items-start gap-3"><div className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><SlidersHorizontal size={19} /></div><div><h2 className="text-sm font-semibold text-txt-1">{t("controls.title")}</h2><p className="mt-1 text-xs text-txt-4">{t("controls.description")}</p></div></div>
 
       <div className="relative mt-5 grid gap-3 sm:grid-cols-3">
-        {targetCards.map(({ id, icon: Icon, count }) => <button key={id} type="button" onClick={() => onTargetChange(id)} className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition duration-200 ${target === id ? "border-primary-300/50 bg-primary-300/10 shadow-sm" : "border-border/60 bg-ink-100/45 hover:-translate-y-0.5 hover:border-primary-300/25"}`}><span className={`grid size-9 place-items-center rounded-lg ${target === id ? "bg-primary-300 text-white" : "bg-ink-300 text-txt-3 group-hover:text-txt-1"}`}><Icon size={16} /></span><span className="min-w-0"><span className="block text-xs-plus font-semibold text-txt-1">{t(`target.${id}`)}</span><span className="text-2xs text-txt-4">{t("controls.availableCount", { count })}</span></span></button>)}
+        {targetCards.map(({ id, icon: Icon, count }) => <button key={id} type="button" onClick={() => onTargetChange(id)} className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition duration-200 ${target === id ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) shadow-sm" : "border-border/60 bg-ink-100/45 hover:-translate-y-0.5 hover:border-border-hi"}`}><span className={`grid size-9 place-items-center rounded-lg ${target === id ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "bg-ink-300 text-txt-3 group-hover:text-txt-1"}`}><Icon size={16} /></span><span className="min-w-0"><span className="block text-xs-plus font-semibold text-txt-1">{t(`target.${id}`)}</span><span className="text-2xs text-txt-4">{t("controls.availableCount", { count })}</span></span></button>)}
       </div>
 
       <div className="relative mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,.45fr)]">
@@ -40,7 +40,7 @@ export function CoursePreviewControls({ viewers, target, targetValue, asOf, onTa
                 {target === "direction" && viewers.directions.map((direction) => <option key={direction.value} value={direction.value}>{direction.label}</option>)}
               </Select>
               {target === "group" && subjectDirection ? (
-                <span className="mt-2 flex items-center gap-2 rounded-lg border border-primary-300/15 bg-primary-300/6 px-3 py-2 text-2xs text-txt-3">
+                <span className="mt-2 flex items-center gap-2 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2 text-2xs text-txt-3">
                   <GraduationCap size={13} className="shrink-0 text-primary-300" />
                   {t("controls.automaticDirection", { direction: subjectDirection.label })}
                 </span>

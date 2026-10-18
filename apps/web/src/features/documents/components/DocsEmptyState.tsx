@@ -38,7 +38,7 @@ function DocumentPreview() {
       />
       <div
         aria-hidden
-        className="absolute inset-x-2 inset-y-6 -rotate-2 rounded-2xl bg-primary-300/7"
+        className="absolute inset-x-2 inset-y-6 -rotate-2 rounded-2xl bg-(--tapiz-selected-soft)"
       />
       {/* An illustration, not the editor page: it follows the theme instead of forcing white paper (`tapiz-doc-paper`). */}
       <div className="relative aspect-[0.72] overflow-hidden rounded-2xl border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-raised) p-[10%] shadow-(--tapiz-card-shadow-hover)">
@@ -54,7 +54,7 @@ function DocumentPreview() {
         <div className="mt-[13%] overflow-hidden rounded-lg border border-border">
           <div className="grid grid-cols-3 gap-px bg-border">
             {[0, 1, 2].map((cell) => (
-              <span key={cell} className="h-5 bg-primary-300/12" />
+              <span key={cell} className="h-5 bg-(--tapiz-selected-soft)" />
             ))}
             {[0, 1, 2, 3, 4, 5].map((cell) => (
               <span key={cell} className="h-5 bg-(--tapiz-bg-surface-raised)" />
@@ -190,7 +190,7 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
                 key={template.id}
                 type="button"
                 onClick={onCreate}
-                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-border/55 bg-ink-200/65 p-3 text-left transition hover:-translate-y-0.5 hover:border-primary-300/25 hover:bg-ink-300/70"
+                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-border/55 bg-ink-200/65 p-3 text-left transition hover:-translate-y-0.5 hover:border-border-hi hover:bg-ink-300/70"
               >
                 <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
                   {TEMPLATE_ICONS[template.icon]}

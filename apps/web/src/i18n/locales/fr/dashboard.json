@@ -83,7 +83,8 @@
       "noSessions": "Aucune séance pour cette matière."
     },
     "heroScanMeta": "Pointez votre présence en cours",
-    "heroMyQrMeta": "Montrez votre code à l'enseignant"
+    "heroMyQrMeta": "Montrez votre code à l'enseignant",
+    "greetingFallback": "étudiant"
   },
   "atRiskCard": {
     "title": "Étudiants à risque",
@@ -140,7 +141,10 @@
       "avgCol": "Moyenne",
       "monthlyHeadline": "Aperçu mensuel des matières",
       "monthlyKicker": "Présence par matière",
-      "noMonthly": "Aucune donnée mensuelle."
+      "noMonthly": "Aucune donnée mensuelle.",
+      "enrolledCount_one": "{{count}} inscrit",
+      "enrolledCount_other": "{{count}} inscrits",
+      "atRiskTag": "à risque"
     },
     "institutionCard": {
       "departmentLabel": "Département",

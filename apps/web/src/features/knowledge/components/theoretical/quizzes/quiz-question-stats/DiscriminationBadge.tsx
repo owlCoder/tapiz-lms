@@ -14,7 +14,7 @@ export function DiscriminationBadge({ value, label }: DiscriminationBadgeProps) 
   return (
     <span
       className="text-2xs px-1.5 py-0.5 shrink-0"
-      style={{ color, border: `1px solid ${color}`, background: `${color}14` }}
+      style={{ color, border: `1px solid ${color}`, background: `color-mix(in srgb, ${color} 8%, transparent)` }}
       title={`${t(DISCRIMINATION_LABEL_KEYS[label])} (${value.toFixed(2)})`}
     >
       {value.toFixed(2)}

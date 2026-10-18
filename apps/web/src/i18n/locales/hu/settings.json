@@ -263,7 +263,8 @@
       "emailInvalid": "Adjon meg érvényes e-mail-címet",
       "groupRange": "A csoportszámnak 1 és 100 közé kell esnie",
       "updateError": "Hiba az adatok frissítésekor"
-    }
+    },
+    "loadError": "A fiókadatok jelenleg nem érhetők el. Próbálja újra."
   },
   "deactivation": {
     "title": "Fiók deaktiválása",

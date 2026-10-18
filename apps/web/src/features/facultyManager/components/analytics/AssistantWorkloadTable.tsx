@@ -83,7 +83,7 @@ export function AssistantWorkloadTable() {
                           <div className="h-1.5 w-24 overflow-hidden rounded-full bg-ink-300">
                             <div
                               className={`h-full rounded-full ${
-                                high ? "bg-signal-400" : low ? "bg-txt-4/50" : "bg-primary-300"
+                                high ? "bg-warning" : low ? "bg-txt-4/50" : "bg-primary-300"
                               }`}
                               // Width is a runtime percentage, so it cannot be a Tailwind class.
                               style={{ width: `${Math.round((a.sessionCount / stats.max) * 100)}%` }}
@@ -91,7 +91,7 @@ export function AssistantWorkloadTable() {
                           </div>
                           <span
                             className={`text-2xs ${
-                              high ? "text-signal-400" : low ? "text-txt-4" : "text-txt-3"
+                              high ? "text-warning" : low ? "text-txt-4" : "text-txt-3"
                             }`}
                           >
                             {high

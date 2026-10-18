@@ -142,7 +142,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="rounded-md flex items-center justify-between border border-border-hi px-2.5 py-2 transition-colors hover:border-primary-300/40 hover:bg-ink-300"
+                className="rounded-md flex items-center justify-between border border-border-hi px-2.5 py-2 transition-colors hover:border-border-hi hover:bg-ink-300"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />

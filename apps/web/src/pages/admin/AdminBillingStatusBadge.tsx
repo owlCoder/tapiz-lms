@@ -8,7 +8,7 @@ export function AdminBillingStatusBadge({ status }: { status: InvoiceStatus }) {
     : status === "issued"
       ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
       : status === "void"
-        ? "border-danger/40 bg-danger/10 text-danger"
+        ? "border-warn/40 bg-warn/10 text-warn"
         : "border-border/60 text-txt-3";
 
   return (

@@ -28,7 +28,7 @@ function PlanOption({ plan, selected, onSelect }: PlanOptionProps) {
       onClick={onSelect}
       className={`relative min-w-0 overflow-hidden rounded-xl border p-3 text-left outline-none transition-[border-color,background-color,box-shadow,transform] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary-300/45 sm:p-4 ${
         selected
-          ? "border-primary-300/55 bg-primary-300/7 shadow-sm"
+          ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) shadow-sm"
           : "border-border/60 bg-ink-100/45 hover:border-border-hi hover:bg-ink-300/55"
       }`}
     >

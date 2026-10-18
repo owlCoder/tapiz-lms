@@ -386,7 +386,8 @@
       "deleteConfirmDescription": "\"{{name}}\" sera supprimé. Les messages déjà créés à partir de ce modèle restent inchangés."
     },
     "emptyAssistantTitle": "Aucune annonce pour l'instant",
-    "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web et dans l'application Android."
+    "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web et dans l'application Android.",
+    "contentPlaceholder": "Rédigez l'annonce..."
   },
   "selfEnrollment": {
     "title": "Inscription aux cours",

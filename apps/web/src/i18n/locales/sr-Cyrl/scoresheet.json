@@ -6,7 +6,9 @@
     "empty": "Нема табела за овај предмет",
     "emptyDesc": "Креирајте прву табелу поена да бисте додали колоне и оцењивали студенте.",
     "createFirst": "Креирајте прву табелу",
-    "transferDone": "Пренос завршен"
+    "transferDone": "Пренос завршен",
+    "selectSubject": "Изаберите предмет",
+    "selectSheet": "Изаберите табелу"
   },
   "workspace": {
     "student": "Студент",
@@ -28,8 +30,22 @@
       "exitFocus": "Изађи из режима фокуса"
     },
     "unavailableAction": "{{action}} (тренутно није доступно)",
-    "tabs": { "label": "Алати табеле", "overview": "Преглед", "insert": "Уметање", "view": "Приказ" },
-    "groups": { "search": "Претрага", "output": "Извоз", "structure": "Колоне", "students": "Студенти", "transfer": "Пренос", "table": "Табела", "insights": "Увид", "safety": "Заштита" }
+    "tabs": {
+      "label": "Алати табеле",
+      "overview": "Преглед",
+      "insert": "Уметање",
+      "view": "Приказ"
+    },
+    "groups": {
+      "search": "Претрага",
+      "output": "Извоз",
+      "structure": "Колоне",
+      "students": "Студенти",
+      "transfer": "Пренос",
+      "table": "Табела",
+      "insights": "Увид",
+      "safety": "Заштита"
+    }
   },
   "history": {
     "title": "Историја измена",
@@ -221,7 +237,8 @@
     "legendUnchanged": "Непромењено",
     "currentSheet": "Тренутна табела",
     "totalChanges": "Укупно промена: {{total}}",
-    "tableSummary": "Табеларни приказ разлика • {{rows}} редова, {{cols}} колона"
+    "tableSummary": "Табеларни приказ разлика • {{rows}} редова, {{cols}} колона",
+    "emptyValue": "празно"
   },
   "versionTable": {
     "colName": "Назив",
@@ -365,5 +382,10 @@
   "colHeader": {
     "notPublished": "Није видљиво студентима",
     "scheduled": "Видљиво студентима од {{date}}"
+  },
+  "columnTypeTooltip": {
+    "formula": "Формула: вредност се аутоматски израчунава",
+    "text": "Текст: слободан унос текста",
+    "number": "Број: унос бодова или оцене"
   }
 }

@@ -18,7 +18,7 @@ export function AttemptQuestionNav({ questions, currentQ, answers, onSelect }: A
             onClick={() => onSelect(index)}
             className={`h-8 w-8 shrink-0 rounded-lg border text-xs font-bold transition-colors duration-150 ${
               current
-                ? "border-primary-300 bg-primary-300 text-black"
+                ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                 : answered
                   ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
                   : "border-border/60 bg-ink-400 text-txt-3"

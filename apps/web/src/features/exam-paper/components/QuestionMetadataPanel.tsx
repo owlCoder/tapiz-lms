@@ -78,7 +78,7 @@ export function QuestionMetadataPanel({
       }
     >
       <div className="space-y-5">
-        <div className="rounded-xl border border-border/55 bg-surface-subtle/55 p-3">
+        <div className="rounded-xl border border-border/55 bg-ink-300/55 p-3">
           <p className="text-sm font-medium leading-6 text-txt-1">
             {questionText}
           </p>

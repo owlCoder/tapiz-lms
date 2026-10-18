@@ -494,7 +494,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
                 onChange={(e) => setTitleDraft(e.target.value)}
                 onBlur={() => { void commitTitleRename(); }}
                 onKeyDown={onTitleKeyDown}
-                className="w-56 min-w-0 rounded-lg border border-primary-300/35 bg-ink-200/70 px-2 py-1 text-sm text-txt-1 outline-none"
+                className="w-56 min-w-0 rounded-lg border border-(--tapiz-selected-border) bg-ink-200/70 px-2 py-1 text-sm text-txt-1 outline-none"
               />
             ) : (
               <div className="flex min-w-0 items-center gap-2">

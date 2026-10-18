@@ -303,7 +303,7 @@ export function ExamPaperWorkspace({
 
       <Surface padding="md" className="space-y-5 overflow-hidden">
         <div className="flex items-start gap-3 border-b border-border/50 pb-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl tapiz-icon-tile">
             <FileText size={18} />
           </span>
           <div>
@@ -414,7 +414,7 @@ export function ExamPaperWorkspace({
               {[1, 2, 3, 4].map((item) => (
                 <div
                   key={item}
-                  className="h-[74px] animate-pulse rounded-xl bg-surface-subtle"
+                  className="h-[74px] animate-pulse rounded-xl bg-ink-300"
                 />
               ))}
             </div>
@@ -431,10 +431,10 @@ export function ExamPaperWorkspace({
                       fullWidth
                       aria-pressed={selected}
                       onClick={() => toggleQuestion(question)}
-                      className={`flex h-auto items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${selected ? "border-primary/60 bg-primary/8" : "border-border/55 bg-surface hover:bg-surface-subtle"}`}
+                      className={`flex h-auto items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${selected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border/55 bg-ink-200 hover:bg-ink-300"}`}
                     >
                       <span
-                        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${selected ? "bg-primary text-white" : "border border-border text-transparent"}`}
+                        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${selected ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "border border-border text-transparent"}`}
                         aria-hidden="true"
                       >
                         <Check size={14} />
@@ -507,10 +507,10 @@ export function ExamPaperWorkspace({
               {selectedQuestions.map((question, index) => (
                 <div
                   key={question.id}
-                  className="rounded-xl border border-border/55 bg-surface-subtle/45 p-3"
+                  className="rounded-xl border border-border/55 bg-ink-300/45 p-3"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-(--tapiz-selected-soft) text-xs font-semibold text-txt-1">
                       {index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -559,11 +559,11 @@ export function ExamPaperWorkspace({
           ) : (
             <EmptyState glyph="knowledge" message={labels.selectedEmpty} />
           )}
-          <div className="flex items-center justify-between rounded-xl bg-primary/8 px-3 py-2.5 text-sm">
+          <div className="flex items-center justify-between rounded-xl bg-(--tapiz-selected-soft) px-3 py-2.5 text-sm">
             <span className="font-medium text-txt-2">
               {labels.selectedCount(selectedQuestions.length)}
             </span>
-            <span className="font-semibold text-primary">
+            <span className="font-semibold text-txt-1">
               {labels.selectedPoints(selectedPoints)}
             </span>
           </div>
@@ -582,7 +582,7 @@ export function ExamPaperWorkspace({
 
       <Surface padding="md" className="space-y-4">
         <div className="flex items-start gap-3 border-b border-border/50 pb-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl tapiz-icon-tile">
             <Lock size={18} />
           </span>
           <div>
@@ -595,7 +595,7 @@ export function ExamPaperWorkspace({
           </div>
         </div>
         {packagesLoading ? (
-          <div className="h-28 animate-pulse rounded-xl bg-surface-subtle" />
+          <div className="h-28 animate-pulse rounded-xl bg-ink-300" />
         ) : packages.length === 0 ? (
           <EmptyState glyph="knowledge" message={labels.emptyPackages} />
         ) : (
@@ -608,7 +608,7 @@ export function ExamPaperWorkspace({
                   variant="ghost"
                   aria-pressed={activePackageId === paper.id}
                   onClick={() => setSelectedPackageId(paper.id)}
-                  className={`flex h-auto w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left ${activePackageId === paper.id ? "border-primary/60 bg-primary/8" : "border-border/55 hover:bg-surface-subtle"}`}
+                  className={`flex h-auto w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left ${activePackageId === paper.id ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border/55 hover:bg-ink-300"}`}
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-txt-1">

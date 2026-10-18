@@ -140,7 +140,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onEditResponse && (
                 <button
                   onClick={() => onEditResponse(i)}
-                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-primary-300/24 hover:text-txt-1"
+                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1"
                 >
                   <Icon.Edit size={12} />
                 </button>

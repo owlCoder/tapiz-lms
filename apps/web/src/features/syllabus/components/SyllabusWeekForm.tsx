@@ -128,7 +128,7 @@ export function SyllabusWeekForm({ subjectId, week, suggestedWeekNumber, isOpen,
                   <label
                     key={m.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors ${
-                      isSelected ? "border-primary-300/40 bg-primary-300/8" : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-(--tapiz-selected-soft)"
+                      isSelected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border bg-ink-200 hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
                     }`}
                   >
                     <Icon.Checkbox checked={isSelected} onChange={() => toggleMaterial(m.id)} size="md" />

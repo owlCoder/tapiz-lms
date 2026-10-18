@@ -28,8 +28,8 @@ export const SubjectCard = memo(function SubjectCard({
         subject.isActive ? "bg-ink-200" : "bg-ink-100 opacity-65"
       } ${
         highlighted
-          ? "border-2 border-primary-300"
-          : "border border-border hover:border-primary-300"
+          ? "border-2 border-(--tapiz-selected-border)"
+          : "border border-border hover:border-border-hi"
       }`}
     >
       <div className="flex items-center gap-2">

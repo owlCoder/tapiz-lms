@@ -124,7 +124,7 @@ export function ResourceDayTimeline({
       )}
 
       {!isLoading && segments.length === 0 && (
-        <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} message={t("timeline.empty")} />
+        <EmptyState glyph="schedule" icon={<Icon.CalendarMonth size={22} />} title={t("timeline.empty")} description={t("timeline.emptyDesc")} />
       )}
 
       {!isLoading && segments.length > 0 && (
@@ -140,7 +140,7 @@ export function ResourceDayTimeline({
                     <button
                       type="button"
                       onClick={() => onSelectEmptySlot(suggested)}
-                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-primary-300/50 hover:bg-(--tapiz-selected-soft)"
+                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
                     >
                       <span className="text-sm text-txt-4">
                         {formatTime(seg.start, locale)} – {formatTime(seg.end, locale, true)}

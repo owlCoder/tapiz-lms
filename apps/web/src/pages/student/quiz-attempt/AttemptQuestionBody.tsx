@@ -58,7 +58,7 @@ export function AttemptQuestionBody({
                 onClick={() => onToggleOption(question.id, option.id, question.type)}
                 className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 ${
                   selected
-                    ? "border-primary-300/60 bg-primary-300/8"
+                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
                     : "border-border/60 bg-ink-300"
                 }`}
               >
@@ -67,7 +67,7 @@ export function AttemptQuestionBody({
                     radioLike ? "rounded-full" : "rounded-sm"
                   } ${
                     selected
-                      ? "border-primary-300 bg-primary-300"
+                      ? "border-(--tapiz-selected) bg-(--tapiz-selected)"
                       : "border-border/60 bg-transparent"
                   }`}
                 >

@@ -20,7 +20,7 @@ export function CalendarHeader({
   year, month, sessionCount, typesThisMonth, showAttendance,
   loading, isCurrentMonthView, onPrev, onNext, onGoToday,
 }: CalendarHeaderProps) {
-  const { t } = useNamespace('calendar');
+  const { t } = useNamespace(['calendar', 'attendance']);
 
   const sessionLabel = loading
     ? t("shared.loading")
@@ -46,10 +46,10 @@ export function CalendarHeader({
               {t("shared.today")}
             </button>
           )}
-          <button onClick={onPrev} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-primary-300/20 hover:text-txt-1">
+          <button onClick={onPrev} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
             <ChevronLeft size={15} />
           </button>
-          <button onClick={onNext} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-primary-300/20 hover:text-txt-1">
+          <button onClick={onNext} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
             <ChevronRight size={15} />
           </button>
         </div>
@@ -59,10 +59,10 @@ export function CalendarHeader({
         <span className="rounded-full border border-border/50 bg-ink-100/45 px-2.5 py-1 text-xs text-txt-3">{sessionLabel}</span>
         {!loading && typesThisMonth.length > 0 && (
           <div className="flex items-center gap-2 flex-wrap">
-            {typesThisMonth.map((t) => (
-              <span key={t} className="flex items-center gap-1 text-xs text-txt-2">
-                <span className={`w-1.5 h-1.5 rounded-full ${TYPE_DOT_LEGEND[t] ?? "bg-gray-400"}`} />
-                {t}
+            {typesThisMonth.map((type) => (
+              <span key={type} className="flex items-center gap-1 text-xs text-txt-2">
+                <span className={`w-1.5 h-1.5 rounded-full ${TYPE_DOT_LEGEND[type] ?? "bg-txt-4"}`} />
+                {t(`attendance:sessionTypes.${type}`, { defaultValue: type })}
               </span>
             ))}
           </div>

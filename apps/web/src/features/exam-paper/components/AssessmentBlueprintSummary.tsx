@@ -22,7 +22,7 @@ export function AssessmentBlueprintSummary({ blueprint, title, labels }: Assessm
   return (
     <Surface padding="md" className="space-y-4">
       <div className="flex items-center gap-2">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <span className="flex size-8 items-center justify-center rounded-lg tapiz-icon-tile">
           <BarChart size={16} />
         </span>
         <div>
@@ -39,7 +39,7 @@ export function AssessmentBlueprintSummary({ blueprint, title, labels }: Assessm
           [labels.topics, blueprint.topics],
           [labels.difficulty, blueprint.difficulties],
         ].map(([label, buckets]) => (
-          <div key={label as string} className="rounded-xl border border-border/55 bg-surface-subtle p-3">
+          <div key={label as string} className="rounded-xl border border-border/55 bg-ink-300 p-3">
             <p className="text-xs font-semibold text-txt-2">{label as string}</p>
             <div className="mt-2 space-y-2">
               {(buckets as AssessmentBlueprint["outcomes"]).map((bucket) => (
@@ -55,7 +55,7 @@ export function AssessmentBlueprintSummary({ blueprint, title, labels }: Assessm
 
       <div className="overflow-x-auto rounded-xl border border-border/55">
         <table className="min-w-full text-left text-xs">
-          <thead className="bg-surface-subtle text-txt-3">
+          <thead className="bg-ink-300 text-txt-3">
             <tr>
               <th className="px-3 py-2 font-medium">{labels.outcome}</th>
               <th className="px-3 py-2 font-medium">{labels.topic}</th>

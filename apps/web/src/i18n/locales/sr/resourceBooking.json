@@ -129,7 +129,7 @@
     "prevDay": "Prethodni dan",
     "nextDay": "Sledeći dan",
     "today": "Danas",
-    "empty": "Nema rezervacija za ovaj dan. Kliknite na slobodan termin da ga zatražite.",
+    "empty": "Nema rezervacija za ovaj dan",
     "free": "Slobodno",
     "requestSlot": "Zatraži ovaj termin",
     "statusPending": "Na čekanju",
@@ -138,7 +138,8 @@
     "unknownRequester": "Nepoznato",
     "assistantInfo": "Ovo je raspored samo za pregled. Kliknite na slobodan termin da zatražite rezervaciju.",
     "selectResourceTitle": "Izaberite resurs",
-    "past": "Prošlo"
+    "past": "Prošlo",
+    "emptyDesc": "Kliknite na slobodan termin da ga zatražite."
   },
   "request": {
     "title": "Zahtev za rezervaciju",

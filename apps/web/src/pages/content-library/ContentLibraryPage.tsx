@@ -209,28 +209,28 @@ export default function ContentLibraryPage() {
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Surface className="flex items-center gap-3 p-4" radius="lg">
-          <div className="rounded-lg bg-surface-2 p-2"><Folder size={18} /></div>
+          <div className="rounded-lg bg-ink-300 p-2"><Folder size={18} /></div>
           <div>
             <p className="text-2xl font-semibold text-txt-1">{stats.total}</p>
             <p className="text-xs text-txt-3">{t("contentLibrary.stats.collections")}</p>
           </div>
         </Surface>
         <Surface className="flex items-center gap-3 p-4" radius="lg">
-          <div className="rounded-lg bg-surface-2 p-2"><Edit size={18} /></div>
+          <div className="rounded-lg bg-ink-300 p-2"><Edit size={18} /></div>
           <div>
             <p className="text-2xl font-semibold text-txt-1">{stats.draft}</p>
             <p className="text-xs text-txt-3">{t("contentLibrary.stats.draft")}</p>
           </div>
         </Surface>
         <Surface className="flex items-center gap-3 p-4" radius="lg">
-          <div className="rounded-lg bg-surface-2 p-2"><Eye size={18} /></div>
+          <div className="rounded-lg bg-ink-300 p-2"><Eye size={18} /></div>
           <div>
             <p className="text-2xl font-semibold text-txt-1">{stats.published}</p>
             <p className="text-xs text-txt-3">{t("contentLibrary.stats.published")}</p>
           </div>
         </Surface>
         <Surface className="flex items-center gap-3 p-4" radius="lg">
-          <div className="rounded-lg bg-surface-2 p-2"><FileText size={18} /></div>
+          <div className="rounded-lg bg-ink-300 p-2"><FileText size={18} /></div>
           <div>
             <p className="text-2xl font-semibold text-txt-1">{stats.references}</p>
             <p className="text-xs text-txt-3">{t("contentLibrary.stats.references")}</p>

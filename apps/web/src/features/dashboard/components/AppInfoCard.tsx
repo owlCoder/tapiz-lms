@@ -10,7 +10,7 @@ export function AppInfoCard({ live = false }: { live?: boolean }) {
 
   const overallConfig: StatusConfig = healthy
     ? { label: t("appInfo.svcOperational"), color: "text-good", dot: "bg-good" }
-    : { label: t("appInfo.svcOutage"), color: "text-bad", dot: "bg-bad" };
+    : { label: t("appInfo.svcOutage"), color: "text-warn", dot: "bg-warn" };
 
   return (
     <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">

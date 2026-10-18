@@ -10,7 +10,7 @@ export function EmptyResponses({ onCopyLink }: EmptyResponsesProps) {
   const { t } = useNamespace('forms');
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border/55 bg-ink-100/45 px-6 py-16 text-center text-txt-3">
-      <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-primary-300/7" />
+      <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-(--tapiz-selected-border)" />
       <div className="mb-4 flex justify-center">
         <span className="tapiz-icon-tile grid size-14 place-items-center rounded-2xl"><Icon.FormIcon size={24} /></span>
       </div>

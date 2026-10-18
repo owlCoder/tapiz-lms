@@ -49,14 +49,14 @@ export function StudentPicker({
                 onClick={() => onSelectStudent(enrolledStudent.student.id)}
                 className={`flex items-center gap-3 border px-3 py-2 text-left text-xs text-txt-1 transition-colors duration-150 ${
                   isSelected
-                    ? "border-primary-300 bg-primary-300/6"
+                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
                     : "border-border-hi bg-ink-300 hover:border-border"
                 }`}
               >
                 <span
                   className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${
                     isSelected
-                      ? "border-primary-300 bg-primary-300"
+                      ? "border-(--tapiz-selected) bg-(--tapiz-selected)"
                       : "border-border-hi bg-transparent"
                   }`}
                 >

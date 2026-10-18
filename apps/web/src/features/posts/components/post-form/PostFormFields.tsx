@@ -32,7 +32,7 @@ export function PostFormFields({
 
       <div className="flex flex-col gap-1.5">
         <label className={POST_LABEL_CLASSNAME}>{t("posts.contentLabel")} *</label>
-        <PostEditor content={content} onChange={onContentChange} />
+        <PostEditor content={content} onChange={onContentChange} placeholder={t("posts.contentPlaceholder")} />
       </div>
     </>
   );

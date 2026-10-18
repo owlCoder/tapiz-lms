@@ -181,7 +181,8 @@
       "description": "La page n'a pas pu s'afficher correctement. L'actualisation restaure généralement la session.",
       "refresh": "Actualiser la page"
     },
-    "preparingData": "Préparation des données"
+    "preparingData": "Préparation des données",
+    "actions": "Actions"
   },
   "language": {
     "label": "Langue",

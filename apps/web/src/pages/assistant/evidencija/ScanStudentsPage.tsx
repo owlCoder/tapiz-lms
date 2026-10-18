@@ -227,7 +227,7 @@ export default function ScanStudentsPage() {
                 </option>
                 {sortedSessions.map((session) => (
                   <option key={session.id} value={session.id}>
-                    {session.sessionType} #{session.sessionNumber}
+                    {t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })} #{session.sessionNumber}
                   </option>
                 ))}
               </Select>

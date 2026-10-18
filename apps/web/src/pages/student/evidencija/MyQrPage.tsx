@@ -55,7 +55,7 @@ export default function MyQrPage() {
         </div>
 
         <section className="tapiz-card relative isolate w-full overflow-hidden animate-scale-in [animation-delay:80ms]">
-          <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
+          <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-(--tapiz-selected-soft) blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
             <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 tapiz-glyph" />
             <QrCode className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 tapiz-glyph" />

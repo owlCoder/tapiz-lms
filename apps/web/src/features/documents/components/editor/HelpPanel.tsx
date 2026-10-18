@@ -21,7 +21,7 @@ function InfoRow({ label, value }: InfoRowProps) {
 function FeatureCard({ eyebrow, title, body }: { eyebrow: string; title: string; body: string }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-ink-200/72 p-4">
-      <div aria-hidden className="absolute -right-5 -top-5 size-14 rounded-full bg-primary-300/6" />
+      <div aria-hidden className="absolute -right-5 -top-5 size-14 rounded-full bg-(--tapiz-selected-soft)" />
       <div className="mb-2 text-3xs font-bold uppercase tracking-[0.1em] text-primary-300">{eyebrow}</div>
       <div className="mb-1.5 text-sm font-semibold text-txt-1">{title}</div>
       <div className="text-xs-plus leading-6 text-txt-3">{body}</div>
@@ -34,11 +34,11 @@ export function HelpPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative overflow-hidden rounded-3xl border border-primary-300/20 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_11%,var(--color-ink-200)),var(--color-ink-200)_68%)] p-5">
-        <div aria-hidden className="absolute -right-14 -top-16 size-44 rounded-full border border-primary-300/10" />
-        <div aria-hidden className="absolute -bottom-20 right-10 size-36 rounded-full bg-primary-300/5 blur-2xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-(--tapiz-selected-border) bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_11%,var(--color-ink-200)),var(--color-ink-200)_68%)] p-5">
+        <div aria-hidden className="absolute -right-14 -top-16 size-44 rounded-full border border-(--tapiz-selected-border)" />
+        <div aria-hidden className="absolute -bottom-20 right-10 size-36 rounded-full bg-(--tapiz-selected-soft) blur-2xl" />
         <div className="relative flex items-center gap-4.5">
-          <div className="grid size-16 shrink-0 place-items-center rounded-[1.35rem] border border-primary-300/25 bg-ink-100/55 text-txt-1 shadow-sm">
+          <div className="grid size-16 shrink-0 place-items-center rounded-[1.35rem] border border-(--tapiz-selected-border) bg-ink-100/55 text-txt-1 shadow-sm">
             <DocsLogoMark size={38} />
           </div>
           <div className="min-w-0">

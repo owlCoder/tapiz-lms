@@ -21,7 +21,7 @@ export const DashboardBento = React.memo(function DashboardBento({
 
   const atRisk = perTypeDataList.filter((d) => !d.meetsRequirement).length;
   const pct = attendancePct ?? 0;
-  const barColor = pct >= 80 ? "bg-primary-300" : pct >= 50 ? "bg-signal-400" : "bg-warn";
+  const barColor = pct >= 80 ? "bg-primary-300" : pct >= 50 ? "bg-warning" : "bg-warn";
 
   return (
     <div className="grid overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm md:grid-cols-2">

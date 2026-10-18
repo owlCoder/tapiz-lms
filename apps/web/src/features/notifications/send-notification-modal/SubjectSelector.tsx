@@ -35,7 +35,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
                 <span className="text-xs">{subject.name}</span>
                 <span
                   className={`mt-0.5 text-2xs opacity-80 ${
-                    isActive ? "text-primary-300" : "text-txt-4"
+                    isActive ? "text-txt-1" : "text-txt-4"
                   }`}
                 >
                   {subject.academicYear}

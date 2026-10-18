@@ -173,8 +173,8 @@ export default function SubjectComparisonPage() {
         />
 
         {subjectA && subjectB && ready && kpiData && (
-          <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_7%,var(--color-ink-200)),var(--color-ink-200))] p-5">
-            <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-primary-300/7" />
+          <div className="relative overflow-hidden rounded-2xl border border-(--tapiz-card-border) bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-txt-1)_3%,var(--color-ink-200)),var(--color-ink-200))] p-5">
+            <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
             <div className="relative flex gap-3">
               <div className="tapiz-icon-tile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                 <Info size={16} />

@@ -129,7 +129,7 @@
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",
-    "empty": "No bookings for this day. Select a free slot to request it.",
+    "empty": "No bookings for this day",
     "free": "Free",
     "requestSlot": "Request this slot",
     "statusPending": "Pending",
@@ -138,7 +138,8 @@
     "unknownRequester": "Unknown",
     "assistantInfo": "This is a read-only schedule. Click an empty slot to request a booking.",
     "selectResourceTitle": "Choose a resource",
-    "past": "Past"
+    "past": "Past",
+    "emptyDesc": "Select a free slot to request it."
   },
   "request": {
     "title": "Request booking",

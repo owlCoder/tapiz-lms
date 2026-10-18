@@ -9,7 +9,7 @@ export function PasswordStrength({ password }: { password: string }) {
     /[^A-Za-z0-9]/.test(password),
   ];
   const score = checks.filter(Boolean).length;
-  const colors = ["bg-warn", "bg-signal-500", "bg-signal-400", "bg-good"];
+  const colors = ["bg-warn", "bg-warning", "bg-good/70", "bg-good"];
   const labels = [
     t("resetPassword.strength.weak", "Weak"),
     t("resetPassword.strength.fair", "Fair"),

@@ -350,7 +350,8 @@
     "success": "Pristup je dodeljen.",
     "error": "Dodeljivanje pristupa nije uspelo.",
     "removeSuccess": "Pristup je uklonjen.",
-    "removeError": "Uklanjanje pristupa nije uspelo."
+    "removeError": "Uklanjanje pristupa nije uspelo.",
+    "loadError": "Deljenja trenutno ne mogu da se učitaju. Pokušajte ponovo."
   },
   "tree": {
     "empty": "Ovde još nema ničega."

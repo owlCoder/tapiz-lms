@@ -65,7 +65,7 @@ export function FMDepartmentsTable({
             key={dept.id}
             onClick={() => onSelectDepartment(dept.id)}
             className={`${COMPACT_CARD_CLASSNAME} cursor-pointer ${
-              isSelected ? "border-primary-300/45 bg-primary-300/5" : ""
+              isSelected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : ""
             }`}
           >
             <Grid aria-hidden="true" className={COMPACT_CARD_EDGE_GLYPH_CLASSNAME} />

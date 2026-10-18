@@ -6,7 +6,9 @@
     "empty": "Aucune feuille pour cette matière",
     "emptyDesc": "Créez votre première feuille de notes pour commencer à ajouter des colonnes et noter les étudiants.",
     "createFirst": "Créer la première feuille",
-    "transferDone": "Transfert terminé"
+    "transferDone": "Transfert terminé",
+    "selectSubject": "Sélectionnez une matière",
+    "selectSheet": "Sélectionnez une feuille"
   },
   "workspace": {
     "student": "Étudiant",
@@ -28,8 +30,22 @@
       "exitFocus": "Quitter le mode concentration"
     },
     "unavailableAction": "{{action}} (actuellement indisponible)",
-    "tabs": { "label": "Outils de feuille", "overview": "Révision", "insert": "Insertion", "view": "Affichage" },
-    "groups": { "search": "Recherche", "output": "Export", "structure": "Colonnes", "students": "Étudiants", "transfer": "Transfert", "table": "Tableau", "insights": "Analyse", "safety": "Protection" }
+    "tabs": {
+      "label": "Outils de feuille",
+      "overview": "Révision",
+      "insert": "Insertion",
+      "view": "Affichage"
+    },
+    "groups": {
+      "search": "Recherche",
+      "output": "Export",
+      "structure": "Colonnes",
+      "students": "Étudiants",
+      "transfer": "Transfert",
+      "table": "Tableau",
+      "insights": "Analyse",
+      "safety": "Protection"
+    }
   },
   "history": {
     "title": "Historique des modifications",
@@ -210,7 +226,8 @@
     "legendUnchanged": "Inchangé",
     "currentSheet": "Feuille actuelle",
     "totalChanges": "Total des modifications : {{total}}",
-    "tableSummary": "Vue diff tabulaire • {{rows}} lignes, {{cols}} colonnes"
+    "tableSummary": "Vue diff tabulaire • {{rows}} lignes, {{cols}} colonnes",
+    "emptyValue": "vide"
   },
   "versionTable": {
     "colName": "Nom",
@@ -365,5 +382,10 @@
   "colHeader": {
     "notPublished": "Non visible par les étudiants",
     "scheduled": "Visible par les étudiants à partir du {{date}}"
+  },
+  "columnTypeTooltip": {
+    "formula": "Formule : la valeur est calculée automatiquement",
+    "text": "Texte : saisie libre",
+    "number": "Nombre : points ou note"
   }
 }

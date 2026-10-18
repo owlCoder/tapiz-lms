@@ -83,7 +83,8 @@
       "noSessions": "No sessions for this subject."
     },
     "heroScanMeta": "Check in to class",
-    "heroMyQrMeta": "Show your code to staff"
+    "heroMyQrMeta": "Show your code to staff",
+    "greetingFallback": "student"
   },
   "atRiskCard": {
     "title": "At-risk students",
@@ -140,7 +141,10 @@
       "avgCol": "Average",
       "monthlyHeadline": "Monthly subject overview",
       "monthlyKicker": "Attendance by subjects",
-      "noMonthly": "No monthly data."
+      "noMonthly": "No monthly data.",
+      "enrolledCount_one": "{{count}} enrolled",
+      "enrolledCount_other": "{{count}} enrolled",
+      "atRiskTag": "at risk"
     },
     "institutionCard": {
       "departmentLabel": "Department",

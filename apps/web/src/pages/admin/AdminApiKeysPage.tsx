@@ -179,7 +179,7 @@ Authorization: Bearer &lt;api_key&gt;
                   <tr key={k.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-3 text-xs text-txt-1">{k.name}</td>
                     <td className="px-3 py-3 font-mono text-xs text-txt-3">{k.keyPrefix}...</td>
-                    <td className="px-3 py-3 text-xs text-txt-3"><div className="flex flex-wrap gap-1">{k.scopes.map((scope) => <span key={scope} className="rounded-md border border-primary-300/20 bg-primary-300/5 px-1.5 py-0.5 font-mono text-2xs text-primary-200">{scope}</span>)}</div></td>
+                    <td className="px-3 py-3 text-xs text-txt-3"><div className="flex flex-wrap gap-1">{k.scopes.map((scope) => <span key={scope} className="rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-1.5 py-0.5 font-mono text-2xs text-primary-200">{scope}</span>)}</div></td>
                     <td className="px-3 py-3 text-xs text-txt-3">{k.requestCount.toLocaleString()}</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{formatDate(k.lastUsedAt)}</td>
                     <td className="px-3 py-3 text-xs">
@@ -272,7 +272,7 @@ Authorization: Bearer &lt;api_key&gt;
                 return (
                   <div
                     key={scope}
-                    className={`rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-primary-300 bg-primary-300/5" : "border-border bg-ink-200"}`}
+                    className={`rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border bg-ink-200"}`}
                   >
                     <Switch
                       checked={checked}
