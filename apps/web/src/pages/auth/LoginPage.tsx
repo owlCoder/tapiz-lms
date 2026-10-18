@@ -24,6 +24,7 @@ export default function LoginPage() {
   const [error, setError]     = useState("");
   const [view, setView]       = useState<View>("login");
 
+  const [challengeToken, setChallengeToken] = useState("");
   const [twoFactorEmail, setTwoFactorEmail]   = useState("");
   const [twoFactorMethod, setTwoFactorMethod] = useState<"email" | "totp">("email");
 
@@ -109,6 +110,7 @@ export default function LoginPage() {
       }
 
       if (res.data.twoFactorRequired) {
+        setChallengeToken(res.data.challengeToken ?? "");
         setTwoFactorEmail(res.data.email!);
         setTwoFactorMethod(res.data.twoFactorMethod ?? "email");
         setView("2fa");
@@ -142,7 +144,7 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
     try {
-      const res = await authService.verify2FA(twoFactorEmail, code);
+      const res = await authService.verify2FA(twoFactorEmail, code, challengeToken);
       if (!applyLogin(res.data)) setLoading(false);
     } catch {
       triggerShake(t("login.errors.wrongCode"));

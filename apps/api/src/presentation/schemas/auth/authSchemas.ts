@@ -16,6 +16,7 @@ export const loginSchema = z.object({
 });
 
 export const verify2faSchema = z.object({
+  challengeToken: z.string().regex(/^[a-f0-9]{64}$/),
   email: z.string().email(),
   // Either a 6-digit email/TOTP code or a 10-character hex recovery code.
   code: z.string().trim().regex(/^(\d{6}|[0-9A-Fa-f]{10})$/),

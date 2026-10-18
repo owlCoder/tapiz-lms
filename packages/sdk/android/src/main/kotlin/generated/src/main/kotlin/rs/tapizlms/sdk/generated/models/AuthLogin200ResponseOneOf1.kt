@@ -29,11 +29,12 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param twoFactorRequired 
- * @param twoFactorMethod 
- * @param email 
+ *
+ * @param twoFactorRequired
+ * @param challengeToken
+ * @param twoFactorMethod
+ * @param email
  */
 @Serializable
 
@@ -41,6 +42,9 @@ data class AuthLogin200ResponseOneOf1 (
 
     @SerialName(value = "twoFactorRequired")
     val twoFactorRequired: kotlin.Boolean,
+
+    @SerialName(value = "challengeToken")
+    val challengeToken: kotlin.String,
 
     @SerialName(value = "twoFactorMethod")
     val twoFactorMethod: AuthLogin200ResponseOneOf1.TwoFactorMethod,
@@ -51,7 +55,7 @@ data class AuthLogin200ResponseOneOf1 (
 ) {
 
     /**
-     * 
+     *
      *
      * Values: email,totp
      */
@@ -62,4 +66,3 @@ data class AuthLogin200ResponseOneOf1 (
     }
 
 }
-

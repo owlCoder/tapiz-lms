@@ -1,4 +1,8 @@
 {
+  "v2_181026_editor_save": "Les documents et présentations conservent les modifications pendant un enregistrement lent et confirment la sauvegarde avant de quitter",
+  "v2_181026_sign_in": "La connexion à deux facteurs est liée à votre propre vérification du mot de passe",
+  "v2_181026_analytics": "Les statistiques de présence incluent les archives et les séances rouvertes, et les catégories de contenu sont enregistrées correctement",
+  "v2_181026_startup": "Démarrage plus rapide grâce à moins de chargements SDK inutiles",
   "v2_161026_fresh_look": "Un style plus apaisé pour l'accueil, la connexion, le chargement et les pages publiques, selon votre thème et votre palette",
   "v2_161026_mobile_qr": "Le scan du QR code et votre QR code personnel sont toujours à portée de main dans la barre du téléphone",
   "v2_161026_settings": "Les paramètres sont réorganisés par groupes, avec une recherche et des cartes claires",

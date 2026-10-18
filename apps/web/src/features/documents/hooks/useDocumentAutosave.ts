@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { documentService } from "@tapizlabs/sdk/documents";
 import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
@@ -73,6 +73,14 @@ export function useDocumentAutosave(
   const revisionRef = useRef(0);
   const generationRef = useRef(0);
   const inflightRef = useRef<Promise<SaveOutcome> | null>(null);
+  // A queued callback belongs to the entity and lease that created it. Never let it read a
+  // replacement draft after awaiting a request from the previous editor.
+  const operation = useMemo(() => ({ documentId, draftRef, sessionId, editable }), [documentId, draftRef, sessionId, editable]);
+  const activeOperationRef = useRef<typeof operation | null>(null);
+  useEffect(() => {
+    activeOperationRef.current = operation;
+    return () => { activeOperationRef.current = null; };
+  }, [operation]);
 
   const markDirty = useCallback(() => {
     revisionRef.current++;
@@ -81,6 +89,7 @@ export function useDocumentAutosave(
   }, []);
 
   const saveOnce = useCallback(async (): Promise<SaveOutcome> => {
+    if (activeOperationRef.current !== operation) return "failed";
     if (!dirtyRef.current) return "saved";
     if (documentId == null || !editable || !sessionId) return "failed";
 
@@ -103,7 +112,7 @@ export function useDocumentAutosave(
         pageConfig: draft.pageConfig,
         editingSessionId: sessionId,
       });
-      if (generation !== generationRef.current) return "failed";
+      if (activeOperationRef.current !== operation || generation !== generationRef.current) return "failed";
       lastSavedRef.current = snapshot;
       if (revisionRef.current !== revision) {
         setStatus("dirty");
@@ -113,7 +122,7 @@ export function useDocumentAutosave(
       setStatus("saved");
       return "saved";
     } catch (e) {
-      if (generation !== generationRef.current) return "failed";
+      if (activeOperationRef.current !== operation || generation !== generationRef.current) return "failed";
       // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
       // does not survive that, so both shapes are read or a lost lease would look like a plain
       // network hiccup and the editor would keep pretending it can save.
@@ -122,11 +131,16 @@ export function useDocumentAutosave(
       setStatus(httpStatus === 409 ? "conflict" : "dirty");
       return "failed";
     }
-  }, [documentId, editable, sessionId, draftRef]);
+  }, [documentId, editable, sessionId, draftRef, operation]);
 
   const flush = useCallback(async (): Promise<boolean> => {
     // Wait for a save already on the wire instead of reporting success before it lands.
-    while (inflightRef.current) await inflightRef.current;
+    const generation = generationRef.current;
+    while (inflightRef.current) {
+      await inflightRef.current;
+      if (activeOperationRef.current !== operation || generation !== generationRef.current) return false;
+    }
+    if (activeOperationRef.current !== operation || generation !== generationRef.current) return false;
     // A second pass sends edits made during the first; if even that is overtaken the user is still
     // editing, and the next tick continues.
     for (let pass = 0; pass < 2; pass++) {
@@ -136,12 +150,12 @@ export function useDocumentAutosave(
       try {
         outcome = await run;
       } finally {
-        inflightRef.current = null;
+        if (inflightRef.current === run) inflightRef.current = null;
       }
       if (outcome !== "stale") return outcome === "saved";
     }
     return false;
-  }, [saveOnce]);
+  }, [saveOnce, operation]);
 
   // Seed last-saved snapshot whenever a fresh document loads.
   useEffect(() => {

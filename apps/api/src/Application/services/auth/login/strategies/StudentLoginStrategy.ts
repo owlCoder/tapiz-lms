@@ -39,7 +39,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
         ? await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "student" })
         : await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "student" });
       if (!challenge.ok) return challenge;
-      return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
+      return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email, challengeToken: challenge.value });
     }
 
     const fullResult = await this.studentRepo.findByIdFull(candidate.id);

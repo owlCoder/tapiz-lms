@@ -8,6 +8,7 @@
 | **role** | **kotlin.String** |  |  |
 | **email** | **kotlin.String** |  |  |
 | **twoFactorRequired** | **kotlin.Boolean** |  |  |
+| **challengeToken** | **kotlin.String** |  |  |
 | **twoFactorMethod** | [**inline**](#TwoFactorMethod) |  |  |
 | **requiresTotpSetup** | **kotlin.Boolean** |  |  |
 | **tempToken** | **kotlin.String** |  |  |

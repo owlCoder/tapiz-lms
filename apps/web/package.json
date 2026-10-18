@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "2.161026-w",
+  "version": "2.181026-w",
   "type": "module",
   "scripts": {
     "predev": "npm run build --workspace=@tapizlabs/ui",
@@ -23,7 +23,8 @@
     "audit:font-scale": "node scripts/audit-font-scale.mjs",
     "audit:dead": "node scripts/audit-dead.mjs",
     "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs",
-    "audit:bundle": "node scripts/audit-bundle.mjs"
+    "audit:bundle": "node scripts/audit-bundle.mjs",
+    "audit:login": "node scripts/audit-login.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -99,7 +100,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8.67.0",
     "vite": "^8.2.1",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.11"
   },
   "overrides": {
     "@tiptap/core": "3.32.0",

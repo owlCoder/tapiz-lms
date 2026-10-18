@@ -1,4 +1,8 @@
 {
+  "v2_181026_editor_save": "A dokumentumok és prezentációk lassú mentés közben is megőrzik a módosításokat, és kilépés előtt megerősítik a mentést",
+  "v2_181026_sign_in": "A kétlépcsős bejelentkezés a saját jelszóellenőrzéséhez kapcsolódik",
+  "v2_181026_analytics": "A jelenléti statisztikák az archív adatokat és az újranyitott alkalmakat is figyelembe veszik, a tartalomkategóriák mentése pedig javult",
+  "v2_181026_startup": "Gyorsabb indulás kevesebb szükségtelen SDK-betöltéssel",
   "v2_161026_fresh_look": "Nyugodtabb megjelenés a kezdőlapon, a bejelentkezésnél, a betöltésnél és a nyilvános oldalakon, a választott téma és színséma szerint",
   "v2_161026_mobile_qr": "A QR-kód beolvasása és a saját QR-kód a telefon alsó sávjában mindig kéznél van",
   "v2_161026_settings": "A beállítások csoportokba rendezve, kereséssel és áttekinthető kártyákkal",

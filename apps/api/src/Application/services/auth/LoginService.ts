@@ -87,8 +87,8 @@ export class LoginService implements ILoginService {
     return ErrCode(MessageCode.INVALID_CREDENTIALS);
   }
 
-  async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
-    const verifyResult = await this.twoFactorService.verifyCode(email, code);
+  async verify2FA(email: string, code: string, challengeToken: string): Promise<Result<LoginResult>> {
+    const verifyResult = await this.twoFactorService.verifyCode(email, code, challengeToken);
     if (!verifyResult.ok) return verifyResult;
 
     const identity = verifyResult.value;

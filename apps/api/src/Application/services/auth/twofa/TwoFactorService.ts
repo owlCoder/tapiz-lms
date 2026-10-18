@@ -41,13 +41,13 @@ export class TwoFactorService implements ITwoFactorService {
 
   // ── Email OTP ────────────────────────────────────────────────────────────
 
-  async sendCode(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
+  async sendCode(email: string, identity: TwoFaIdentity): Promise<Result<string>> {
     const code = generateCode();
     const stored = await this._storeEntry(email, { code, id: identity.id, role: identity.role });
     if (!stored.ok) return stored;
     try {
       await this.emailService.send2FACode(email, code);
-      return Ok(undefined);
+      return stored;
     } catch (e) {
       this.logger.error("2FA email delivery failed", e);
       return ErrCode(MessageCode.TWO_FA_DELIVERY_ERROR);
@@ -56,17 +56,18 @@ export class TwoFactorService implements ITwoFactorService {
 
   // ── TOTP identity store (no email) ───────────────────────────────────────
 
-  async storeIdentity(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
+  async storeIdentity(email: string, identity: TwoFaIdentity): Promise<Result<string>> {
     return this._storeEntry(email, { code: "__totp__", id: identity.id, role: identity.role });
   }
 
-  private async _storeEntry(email: string, entry: TwoFaEntry): Promise<Result<void>> {
+  private async _storeEntry(email: string, entry: TwoFaEntry): Promise<Result<string>> {
     try {
       const c = await getReadyValkeyClient();
-      // A fresh password step starts a fresh challenge with a full attempt budget.
-      await c.del(cacheKey("2fa-attempts", email));
-      await c.setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
-      return Ok(undefined);
+      // Only the client that completed the password step receives this random credential.
+      // Each attempt has an immutable key and independent expiry/budget, even for the same email.
+      const challengeToken = crypto.randomBytes(32).toString("hex");
+      await c.setex(this._challengeKey(email, challengeToken), TWO_FA_TTL, JSON.stringify(entry));
+      return Ok(challengeToken);
     } catch (e) {
       this.logger.error("Greška pri upisu 2FA koda u Valkey", e);
       return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
@@ -81,9 +82,10 @@ export class TwoFactorService implements ITwoFactorService {
    * TOTP or recovery code alone must never sign anyone in. Each challenge allows
    * `MAX_TWO_FA_ATTEMPTS` guesses and is consumed atomically on success.
    */
-  async verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
-    const challengeKey = cacheKey("2fa", email);
-    const attemptsKey = cacheKey("2fa-attempts", email);
+  async verifyCode(email: string, code: string, challengeToken: string): Promise<Result<TwoFaIdentity | null>> {
+    if (!/^[a-f0-9]{64}$/.test(challengeToken)) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
+    const challengeKey = this._challengeKey(email, challengeToken);
+    const attemptsKey = `${challengeKey}:attempts`;
     let entry: TwoFaEntry | null = null;
     let valkey: Awaited<ReturnType<typeof getReadyValkeyClient>>;
     try {
@@ -128,10 +130,14 @@ export class TwoFactorService implements ITwoFactorService {
     return Ok(identity);
   }
 
+  private _challengeKey(email: string, challengeToken: string): string {
+    // Cache diagnostics must not reveal a usable first-step credential.
+    return cacheKey("2fa", email, crypto.createHash("sha256").update(challengeToken).digest("hex"));
+  }
+
   private _matchesEmailCode(expectedCode: string, code: string): boolean {
-    const expected = Buffer.from(expectedCode);
-    const provided = Buffer.from(code.padEnd(expectedCode.length, "\0").slice(0, expectedCode.length));
-    return expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
+    if (code.length !== expectedCode.length) return false;
+    return crypto.timingSafeEqual(Buffer.from(expectedCode), Buffer.from(code));
   }
 
   // ── Toggle / status ──────────────────────────────────────────────────────
@@ -191,6 +197,22 @@ export class TwoFactorService implements ITwoFactorService {
   // ── Private: TOTP/recovery verification ──────────────────────────────────
 
   private async _verifyTotpCode(identity: TwoFaIdentity, code: string): Promise<"ok" | "invalid" | "no_secret"> {
+    if (!RECOVERY_CODE.test(code.toUpperCase())) return this._verifyTotpOrRecoveryCode(identity, code);
+    // Serialize recovery-list read/modify/write per account, including independent login challenges.
+    // Without this, simultaneous uses of different codes could overwrite the other's removal.
+    const lockKey = cacheKey("2fa-recovery-lock", identity.role, identity.id);
+    const lockToken = crypto.randomBytes(16).toString("hex");
+    const client = await getReadyValkeyClient();
+    if (await client.set(lockKey, lockToken, "EX", 30, "NX") !== "OK") return "invalid";
+    try {
+      return await this._verifyTotpOrRecoveryCode(identity, code);
+    } finally {
+      await client.eval("if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end", 1, lockKey, lockToken)
+        .catch(e => this.logger.error("2FA recovery lock cleanup failed", e));
+    }
+  }
+
+  private async _verifyTotpOrRecoveryCode(identity: TwoFaIdentity, code: string): Promise<"ok" | "invalid" | "no_secret"> {
     let totpSecret: string | null = null;
     let totpRecoveryCodes: string | null = null;
     // Retain fetched record to avoid a second findById inside the recovery-code branch.
@@ -244,6 +266,9 @@ export class TwoFactorService implements ITwoFactorService {
       const matches = await Promise.all(hashed.map(h => bcrypt.compare(recoveryCode, h)));
       const matchIdx = matches.indexOf(true);
       if (matchIdx !== -1) {
+        // Two independent password challenges can verify concurrently. Claim before updating a
+        // snapshot of the recovery list, so the same recovery code cannot win both requests.
+        if (!(await this._claimTotpCode(identity, recoveryCode))) return "invalid";
         hashed.splice(matchIdx, 1);
         // Fail closed: the consumed recovery code must be invalidated in the DB
         // before we accept it. If the write fails (or throws), do NOT return "ok"

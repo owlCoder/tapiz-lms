@@ -15,6 +15,7 @@
 
 
 export interface AuthVerify2faRequest {
+    'challengeToken': string;
     'email': string;
     'code': string;
 }

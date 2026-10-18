@@ -17,6 +17,7 @@ data class AdminLoginResult(
     val email: String? = null,
     val twoFactorRequired: Boolean? = null,
     val twoFactorMethod: String? = null,
+    val challengeToken: String? = null,
     val requiresTotpSetup: Boolean? = null,
     val tempToken: String? = null,
     /** Issued only because every request carries `x-tapiz-client: android-admin`. */
@@ -30,6 +31,7 @@ data class AdminRefreshRequest(
 
 @Serializable
 data class AdminVerify2faRequest(
+    val challengeToken: String,
     val email: String,
     val code: String,
 )

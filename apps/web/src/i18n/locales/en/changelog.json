@@ -1,4 +1,8 @@
 {
+  "v2_181026_editor_save": "Documents and presentations keep pending edits during slow saves and confirm saving before leaving",
+  "v2_181026_sign_in": "Two-factor sign-in is tied to your own password verification",
+  "v2_181026_analytics": "Attendance analytics include archived records and reopened sessions, and content categories save correctly",
+  "v2_181026_startup": "Faster startup with fewer unnecessary SDK imports",
   "v2_161026_fresh_look": "A calmer look for the home page, sign-in, loading and public pages, following your theme and color skin",
   "v2_161026_mobile_qr": "QR scan and your personal QR code are always within reach in the phone bottom bar",
   "v2_161026_settings": "Settings are reorganized into groups, with search and clear cards",

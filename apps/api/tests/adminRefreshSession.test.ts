@@ -78,14 +78,14 @@ async function makeAuth(refreshCalls: string[] = []) {
 
 test("web sign-in of a super admin carries no refresh token", async () => {
   const { auth } = await makeAuth();
-  const result = await auth.verify2FA("superadmin@example.com", "123456", "Web browser");
+  const result = await auth.verify2FA("superadmin@example.com", "123456", "a".repeat(64), "Web browser");
   assert.ok(result.ok);
   assert.equal(result.value.refreshToken, undefined);
 });
 
 test("Android admin app sign-in gets a refresh session bound to the access token", async () => {
   const { auth, ANDROID_ADMIN_CLIENT } = await makeAuth();
-  const result = await auth.verify2FA("superadmin@example.com", "123456", ANDROID_ADMIN_CLIENT);
+  const result = await auth.verify2FA("superadmin@example.com", "123456", "a".repeat(64), ANDROID_ADMIN_CLIENT);
   assert.ok(result.ok);
   assert.ok(result.value.refreshToken, "the admin app must receive a refresh token");
   const claims = jwt.decode(result.value.token!) as { sessionFamilyId?: string };
@@ -95,7 +95,7 @@ test("Android admin app sign-in gets a refresh session bound to the access token
 test("the admin refresh token rotates and renews through the super admin strategy", async () => {
   const calls: string[] = [];
   const { auth, ANDROID_ADMIN_CLIENT } = await makeAuth(calls);
-  const signedIn = await auth.verify2FA("superadmin@example.com", "123456", ANDROID_ADMIN_CLIENT);
+  const signedIn = await auth.verify2FA("superadmin@example.com", "123456", "a".repeat(64), ANDROID_ADMIN_CLIENT);
   assert.ok(signedIn.ok && signedIn.value.refreshToken);
 
   const renewed = await auth.refreshSession(signedIn.value.refreshToken, ANDROID_ADMIN_CLIENT);

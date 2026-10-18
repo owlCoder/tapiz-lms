@@ -35,7 +35,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
         ? await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "assistant" })
         : await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "assistant" });
       if (!challenge.ok) return challenge;
-      return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
+      return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email, challengeToken: challenge.value });
     }
 
     const fullResult = await this.assistantRepo.findById(candidate.id);

@@ -1,4 +1,8 @@
 {
+  "v2_181026_editor_save": "Dokumenti i prezentacije čuvaju izmene tokom sporog snimanja i potvrđuju snimanje pre izlaska",
+  "v2_181026_sign_in": "Dvofaktorska prijava vezana je za vašu proveru lozinke",
+  "v2_181026_analytics": "Analitika prisustva obuhvata arhivu i ponovo otvorene sesije, a kategorije sadržaja se ispravno čuvaju",
+  "v2_181026_startup": "Brže pokretanje uz manje nepotrebnih SDK uvoza",
   "v2_161026_fresh_look": "Novi, smireniji izgled početne strane, prijave, učitavanja i javnih stranica, koji prati izabranu temu i paletu boja",
   "v2_161026_mobile_qr": "Skeniranje QR koda i lični QR kod su na telefonu uvek pri ruci, u donjoj traci",
   "v2_161026_settings": "Podešavanja su preuređena po grupama, sa pretragom i preglednim karticama",

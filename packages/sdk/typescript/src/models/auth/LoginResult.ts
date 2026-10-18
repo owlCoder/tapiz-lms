@@ -6,6 +6,7 @@ export interface LoginResult {
   firstName?: string;
   lastName?: string;
   twoFactorRequired?: boolean;
+  challengeToken?: string;
   twoFactorMethod?: "email" | "totp";
   email?: string;
   requiresTotpSetup?: boolean;

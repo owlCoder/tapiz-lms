@@ -80,7 +80,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .from(sessions)
         .where(and(
           sql`${sessions.subject_id} = ANY(${subjectIdsSql})`,
-          gte(sessions.createdAt, sinceDate),
+          sql`COALESCE(${sessions.lastOpenedAt}, ${sessions.createdAt}) >= ${sinceDate}`,
         ))
         .groupBy(sessions.subject_id);
 
@@ -101,7 +101,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           SELECT s.subject_id, COUNT(DISTINCT s.id)::int AS session_count, COUNT(a.id)::int AS attended
           FROM sessions s
           LEFT JOIN attendances a ON a.session_id = s.id
-          WHERE s.subject_id = ANY(${subjectIdsSql}) AND s."createdAt" >= ${sinceDate}
+          WHERE s.subject_id = ANY(${subjectIdsSql}) AND COALESCE(s."lastOpenedAt", s."createdAt") >= ${sinceDate}
           GROUP BY s.subject_id
         ) se ON se.subject_id = sub.id
       `);
@@ -124,15 +124,17 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         SELECT st.id AS "studentId",
                st."firstName", st."lastName",
                sub.id AS "subjectId", sub.name AS "subjectName",
-               GREATEST(t.total_sessions - COALESCE(p.attended, 0), 0)::int AS "absences",
+               GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0)::int AS "absences",
                t.total_sessions AS "totalSessions"
         FROM student_subjects ss
         JOIN subjects sub ON sub.id = ss.subject_id
         JOIN totals t     ON t.subject_id = ss.subject_id
         JOIN students st  ON st.id = ss.student_id AND st."isActive" = true
         LEFT JOIN present p ON p.subject_id = ss.subject_id AND p.student_id = ss.student_id
+        LEFT JOIN attendance_summaries summary
+          ON summary.subject_id = ss.subject_id AND summary.student_id = ss.student_id
         WHERE ss.subject_id = ANY(${subjectIdsSql})
-          AND sub."absenceThreshold" - GREATEST(t.total_sessions - COALESCE(p.attended, 0), 0) <= 1
+          AND sub."absenceThreshold" - GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0) <= 1
         ORDER BY "absences" DESC, st."lastName", st."firstName"
       `);
 

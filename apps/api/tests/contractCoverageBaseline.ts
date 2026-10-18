@@ -57,7 +57,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "authToggle2fa",
   "authUpdateAssistantProfile",
   "authUpdateStudentProfile",
-  "authVerify2fa",
 
   // exam (13)
   "examAssignSlot",

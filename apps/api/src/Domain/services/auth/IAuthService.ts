@@ -46,7 +46,7 @@ export interface IAuthService {
   updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 
   login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>>;
-  verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
   refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;
   refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
   listActiveSessions(userId: number, role: SessionRefreshRole, currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>>;

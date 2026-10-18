@@ -1,5 +1,28 @@
 [
   {
+    "version": "2.181026-w",
+    "date": "2026-10-18",
+    "tag": "release",
+    "changes": [
+      {
+        "key": "v2_181026_editor_save",
+        "type": "fix"
+      },
+      {
+        "key": "v2_181026_sign_in",
+        "type": "fix"
+      },
+      {
+        "key": "v2_181026_analytics",
+        "type": "fix"
+      },
+      {
+        "key": "v2_181026_startup",
+        "type": "improved"
+      }
+    ]
+  },
+  {
     "version": "2.161026-w",
     "date": "2026-10-16",
     "tag": "release",

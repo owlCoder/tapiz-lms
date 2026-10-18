@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node dist/api/index.js",
     "start:server": "node dist/src/index.js",
-    "dev": "nodemon --exec tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src api",
@@ -19,12 +19,6 @@
     "seed:demo:reset": "tsx scripts/seed-demo.ts --reset",
     "seed:course-insights": "tsx scripts/seed-course-insights-demo.ts",
     "generate:openapi": "tsx scripts/generate-openapi.ts"
-  },
-  "nodemonConfig": {
-    "watch": [
-      "src"
-    ],
-    "ext": "ts,json"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.1",
@@ -58,13 +52,9 @@
     "eslint": "^9.39.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.12",
     "typescript": "^5.8.0"
-  },
-  "overrides": {
-    "esbuild": "^0.25.0"
   },
   "description": "Hono REST API for Tapiz LMS, runnable as a standalone Node service or a Vercel-compatible function.",
   "directories": {

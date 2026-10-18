@@ -1,8 +1,8 @@
-import { createTapizSdk } from "@tapizlabs/sdk";
+import { configureTapizSdk } from "@tapizlabs/sdk/config";
 import { env } from "./env";
 
-export function createAppSdk(appEnv: typeof env) {
-  return createTapizSdk({
+export function configureAppSdk(appEnv: typeof env) {
+  return configureTapizSdk({
     baseUrls: {
       restApi: appEnv.restApiUrl,
       excelApi: appEnv.excelApiUrl,
@@ -14,4 +14,4 @@ export function createAppSdk(appEnv: typeof env) {
   });
 }
 
-export const tapiz = createAppSdk(env);
+configureAppSdk(env);

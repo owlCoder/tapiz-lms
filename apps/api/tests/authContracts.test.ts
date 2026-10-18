@@ -19,6 +19,24 @@ async function buildApp(authService: Partial<IAuthService>) {
   return app;
 }
 
+test("authVerify2fa: requires and forwards the password challenge credential", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({
+    verify2FA: async (...args) => {
+      received = args;
+      return { ok: true, value: { token: "jwt", role: "student" } };
+    },
+  });
+  const request = (body: unknown) => app.request("/auth/verify-2fa", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+  });
+  assert.equal((await request({ email: "ana@example.com", code: "123456" })).status, 400);
+  assert.deepEqual(received, []);
+  const challengeToken = "a".repeat(64);
+  assert.equal((await request({ email: "ana@example.com", code: "123456", challengeToken })).status, 200);
+  assert.deepEqual(received.slice(0, 3), ["ana@example.com", "123456", challengeToken]);
+});
+
 test("authLogin: success response satisfies loginResultSchema (token+role present)", async () => {
   const app = await buildApp({
     login: async () => ({
@@ -64,7 +82,7 @@ test("authLogin: 2FA-challenge response satisfies the discriminated union (no to
   const app = await buildApp({
     login: async () => ({
       ok: true,
-      value: { twoFactorRequired: true, twoFactorMethod: "email", email: "ana@example.com" },
+      value: { twoFactorRequired: true, twoFactorMethod: "email", challengeToken: "a".repeat(64), email: "ana@example.com" },
     }),
   });
 

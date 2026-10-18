@@ -43,6 +43,7 @@ data class LoginUiState(
     val error: String? = null,
     // TOTP verify step
     val verifyCode: String = "",
+    val challengeToken: String? = null,
     val verifyError: String? = null,
     val isVerifying: Boolean = false,
     // TOTP setup wizard (forced first-time setup)
@@ -174,7 +175,7 @@ class LoginViewModel @Inject constructor(
                 startTotpSetup(result.tempToken)
             }
             result.twoFactorRequired == true -> {
-                _uiState.update { it.copy(isLoading = false, step = AuthStep.TOTP_VERIFY, error = null) }
+                _uiState.update { it.copy(isLoading = false, step = AuthStep.TOTP_VERIFY, challengeToken = result.challengeToken, error = null) }
             }
             else -> {
                 _uiState.update { it.copy(isLoading = false, error = string(R.string.auth_error_unexpected_response)) }
@@ -238,10 +239,15 @@ class LoginViewModel @Inject constructor(
             _uiState.update { it.copy(verifyError = string(R.string.auth_error_missing_totp_code)) }
             return
         }
+        val challengeToken = state.challengeToken
+        if (challengeToken == null) {
+            _uiState.update { it.copy(step = AuthStep.CREDENTIALS, isVerifying = false, error = string(R.string.auth_error_unexpected_response)) }
+            return
+        }
         _uiState.update { it.copy(isVerifying = true, verifyError = null) }
         viewModelScope.launch {
             try {
-                val response = authApi.verify2fa(AdminVerify2faRequest(email = state.email, code = state.verifyCode))
+                val response = authApi.verify2fa(AdminVerify2faRequest(email = state.email, code = state.verifyCode, challengeToken = challengeToken))
                 if (!response.isSuccessful) {
                     _uiState.update { it.copy(isVerifying = false, verifyError = friendlyAuthError(response)) }
                     return@launch

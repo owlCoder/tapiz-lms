@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **twoFactorRequired** | **boolean** |  | [default to undefined]
+**challengeToken** | **string** |  | [default to undefined]
 **twoFactorMethod** | **string** |  | [default to undefined]
 **email** | **string** |  | [default to undefined]
 
@@ -16,6 +17,7 @@ import { AuthLogin200ResponseOneOf1 } from '@tapizlabs/sdk-generated-ts';
 
 const instance: AuthLogin200ResponseOneOf1 = {
     twoFactorRequired,
+    challengeToken,
     twoFactorMethod,
     email,
 };

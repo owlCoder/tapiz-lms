@@ -5,3 +5,7 @@ packages/sdk/android
 .git
 .claude
 *.tsbuildinfo
+
+# Workspace build products are rebuilt with the target environment on Vercel.
+**/dist
+**/node_modules

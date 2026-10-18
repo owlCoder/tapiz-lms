@@ -121,7 +121,7 @@ export class ContentLibraryRepository implements IContentLibraryRepository {
   async taxonomyIdsInFaculty(tenant: TenantContext, ids: number[]): Promise<Result<{ id: number; archivedAt: Date | null }[]>> {
     if (ids.length === 0) return Ok([]);
     try {
-      const rows = (await this.dbResolver(tenant).execute(sql`SELECT id, archived_at FROM faculty_content_taxonomies WHERE faculty_id = ${tenant.facultyId} AND id = ANY(${ids})`)).rows as Array<{ id: number; archived_at: Date | null }>;
+      const rows = (await this.dbResolver(tenant).execute(sql`SELECT id, archived_at FROM faculty_content_taxonomies WHERE faculty_id = ${tenant.facultyId} AND id = ANY(${sql.param(ids)}::int[])`)).rows as Array<{ id: number; archived_at: Date | null }>;
       return Ok(rows.map((row) => ({ id: Number(row.id), archivedAt: row.archived_at })));
     } catch (cause) { return ErrCodeFrom("INTERNAL_ERROR", cause); }
   }

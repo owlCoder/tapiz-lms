@@ -40,8 +40,8 @@ export class AuthService implements IAuthService {
   async login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>> {
     return await this.withRefreshToken(await this.loginService.login(email, password), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
-  async verify2FA(email: string, code: string, clientName?: string | null): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.verify2FA(email, code), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
+  async verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.verify2FA(email, code, challengeToken), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
   async refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>> {
     return await this.withRefreshToken(await this.loginService.refreshToken(userId, role), { familyId: sessionFamilyId, clientName });

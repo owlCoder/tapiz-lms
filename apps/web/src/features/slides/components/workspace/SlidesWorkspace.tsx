@@ -420,7 +420,7 @@ export function SlidesWorkspace({
           <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
         </div>
       ) : (
-        <div className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
+        <div inert={leavingEditor} className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
           <DeckPrintLayer slides={slides} />
           <SlideToolbar
             deckTitle={deck.title}
@@ -431,12 +431,15 @@ export function SlidesWorkspace({
             selected={editor.selectedElement}
             selectedElements={editor.selectedElements}
             onBack={() => {
-              void editor.flush();
-              setLeavingEditor(true);
-              window.setTimeout(() => {
-                setDeckId(null);
-                setLeavingEditor(false);
-              }, EDITOR_EXIT_MS);
+              if (leavingEditor) return;
+              void editor.flush().then((saved) => {
+                if (!saved) { showToast(t("save.conflict"), false); return; }
+                setLeavingEditor(true);
+                window.setTimeout(() => {
+                  setDeckId(null);
+                  setLeavingEditor(false);
+                }, EDITOR_EXIT_MS);
+              });
             }}
             onAddText={() => editor.addText()}
             onAddShape={editor.addShape}

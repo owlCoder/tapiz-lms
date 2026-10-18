@@ -1,0 +1,114 @@
+import { useRef } from "react";
+import { act, renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useDeckAutosave, type DeckDraft } from "./useDeckAutosave";
+
+// A plain function rather than a `vi.fn` spy: the spy tracks a rejected promise's settlement on its
+// own, which vitest then reports as an unhandled rejection even though the hook handled it.
+let impl: (...args: unknown[]) => Promise<void> = async () => {};
+const calls: unknown[][] = [];
+const update = {
+  mockReset() { impl = async () => {}; calls.length = 0; },
+  mockImplementation(next: typeof impl) { impl = next; return update; },
+};
+vi.mock("@tapizlabs/sdk/decks", () => ({
+  deckService: { update: (...args: unknown[]) => { calls.push(args); return impl(...args); } },
+}));
+vi.mock("@tapizlabs/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
+
+const draftWith = (text: string) => ({ slides: { slides: [{ id: text }] }, deckConfig: {} }) as unknown as DeckDraft;
+
+function setup() {
+  return renderHook(() => {
+    const draftRef = useRef<DeckDraft>(draftWith("initial"));
+    return { draftRef, ...useDeckAutosave(1, draftRef, "session-1", true) };
+  });
+}
+
+function deferred() {
+  let resolve!: () => void;
+  let reject!: (e: unknown) => void;
+  const promise = new Promise<void>((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+
+describe("useDeckAutosave", () => {
+  beforeEach(() => update.mockReset());
+
+  it("keeps edits made while a save is in flight and sends them next", async () => {
+    const first = deferred();
+    update.mockImplementation(() => { update.mockImplementation(async () => {}); return first.promise; });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    let flushing!: Promise<boolean>;
+    act(() => { flushing = result.current.flush(); });
+    act(() => { result.current.draftRef.current = draftWith("B"); result.current.markDirty(); });
+    await act(async () => { first.resolve(); expect(await flushing).toBe(true); });
+
+    expect(calls).toHaveLength(2);
+    expect(calls[1][1]).toMatchObject({ slides: draftWith("B").slides });
+    expect(result.current.status).toBe("saved");
+  });
+
+  it("reports a failed save to the caller instead of resolving as if it succeeded", async () => {
+    update.mockImplementation(async () => { throw new Error("offline"); });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    await act(async () => { expect(await result.current.flush()).toBe(false); });
+    expect(result.current.status).toBe("dirty");
+  });
+
+  it("marks a lost lease as a conflict and reports failure", async () => {
+    update.mockImplementation(async () => { throw { status: 409 }; });
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    await act(async () => { expect(await result.current.flush()).toBe(false); });
+    expect(result.current.status).toBe("conflict");
+  });
+
+  it("waits for a save already in flight instead of returning early", async () => {
+    const first = deferred();
+    update.mockImplementation(() => first.promise);
+    const { result } = setup();
+
+    act(() => { result.current.draftRef.current = draftWith("A"); result.current.markDirty(); });
+    let interval!: Promise<boolean>;
+    let leave!: Promise<boolean>;
+    act(() => { interval = result.current.flush(); leave = result.current.flush(); });
+
+    let leaveSettled = false;
+    void leave.then(() => { leaveSettled = true; });
+    await act(async () => { await Promise.resolve(); });
+    expect(leaveSettled).toBe(false);
+
+    update.mockImplementation(async () => {});
+    await act(async () => { first.reject(new Error("offline")); await interval; });
+    expect(await leave).toBe(true);
+    expect(calls).toHaveLength(2);
+  });
+});
+
+// Deliberately reuse the hook instance: Decks switches the selected entity without remounting.
+it("does not run a queued flush against the previous entity after selection changes", async () => {
+  const first = deferred();
+  update.mockReset();
+  update.mockImplementation(() => first.promise);
+  const draftRef = { current: draftWith("initial A") };
+  const { result, rerender } = renderHook(({ id }) => useDeckAutosave(id, draftRef, `session-${id}`, true), { initialProps: { id: 1 } });
+  act(() => { draftRef.current = draftWith("A"); result.current.markDirty(); });
+  let saving!: Promise<boolean>;
+  let queued!: Promise<boolean>;
+  act(() => { saving = result.current.flush(); queued = result.current.flush(); });
+  act(() => { draftRef.current = draftWith("initial B"); rerender({ id: 2 }); });
+  act(() => { draftRef.current = draftWith("B"); result.current.markDirty(); });
+  await act(async () => { first.resolve(); expect(await saving).toBe(false); expect(await queued).toBe(false); });
+  expect(calls).toHaveLength(1);
+  expect(result.current.status).toBe("dirty");
+  update.mockImplementation(async () => {});
+  await act(async () => { expect(await result.current.flush()).toBe(true); });
+  expect(calls[1]).toEqual([2, expect.objectContaining({ editingSessionId: "session-2" })]);
+});
+

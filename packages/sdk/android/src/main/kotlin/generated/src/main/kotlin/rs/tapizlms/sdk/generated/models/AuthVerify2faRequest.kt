@@ -29,14 +29,18 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Contextual
 
 /**
- * 
  *
- * @param email 
- * @param code 
+ *
+ * @param challengeToken
+ * @param email
+ * @param code
  */
 @Serializable
 
 data class AuthVerify2faRequest (
+
+    @SerialName(value = "challengeToken")
+    val challengeToken: kotlin.String,
 
     @SerialName(value = "email")
     val email: kotlin.String,
@@ -48,4 +52,3 @@ data class AuthVerify2faRequest (
 
 
 }
-

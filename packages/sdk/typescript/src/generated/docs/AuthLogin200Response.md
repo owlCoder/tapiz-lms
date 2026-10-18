@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **createdAt** | **string** |  | [optional] [default to undefined]
 **facultyLogoUrl** | **string** |  | [optional] [default to undefined]
 **twoFactorRequired** | **boolean** |  | [default to undefined]
+**challengeToken** | **string** |  | [default to undefined]
 **twoFactorMethod** | **string** |  | [default to undefined]
 **requiresTotpSetup** | **boolean** |  | [default to undefined]
 **tempToken** | **string** |  | [default to undefined]
@@ -33,6 +34,7 @@ const instance: AuthLogin200Response = {
     createdAt,
     facultyLogoUrl,
     twoFactorRequired,
+    challengeToken,
     twoFactorMethod,
     requiresTotpSetup,
     tempToken,

@@ -33,6 +33,7 @@ const loginSuccessSchema = z.object({
 
 const loginTwoFactorChallengeSchema = z.object({
   twoFactorRequired: z.literal(true),
+  challengeToken: z.string().regex(/^[a-f0-9]{64}$/),
   twoFactorMethod: z.enum(["email", "totp"]),
   email: z.string(),
 });

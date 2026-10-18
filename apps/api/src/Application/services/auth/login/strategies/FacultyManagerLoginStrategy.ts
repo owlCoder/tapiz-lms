@@ -44,7 +44,7 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     void this.facultyManagerRepo.updateLastLogin(manager.id, new Date());
     const challenge = await this.twoFactorService.storeIdentity(input.email, { id: manager.id, role: this.role });
     if (!challenge.ok) return challenge;
-    return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email });
+    return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email, challengeToken: challenge.value });
   }
 
   async verifyIdentity(identity: TwoFaIdentity): Promise<Result<LoginResult> | null> {

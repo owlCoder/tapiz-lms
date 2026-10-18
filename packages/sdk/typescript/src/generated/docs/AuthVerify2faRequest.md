@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**challengeToken** | **string** |  | [default to undefined]
 **email** | **string** |  | [default to undefined]
 **code** | **string** |  | [default to undefined]
 
@@ -14,6 +15,7 @@ Name | Type | Description | Notes
 import { AuthVerify2faRequest } from '@tapizlabs/sdk-generated-ts';
 
 const instance: AuthVerify2faRequest = {
+    challengeToken,
     email,
     code,
 };

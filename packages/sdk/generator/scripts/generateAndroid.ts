@@ -69,7 +69,8 @@ if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
   // regeneration stays clean without rewriting unchanged generated sources.
   for (const file of walk(SOURCE_ROOT).filter((candidate) => {
     const normalizedPath = candidate.replaceAll("\\", "/");
-    return normalizedPath.endsWith("models/AuthRegister400Response.kt");
+    return ["AuthRegister400Response.kt", "AuthLogin200Response.kt", "AuthLogin200ResponseOneOf1.kt", "AuthVerify2faRequest.kt"]
+      .some(name => normalizedPath.endsWith(`models/${name}`));
   })) {
     const source = readFileSync(file, "utf8");
     const normalized = source.replace(/[ \t]+$/gm, "").replace(/\n+$/u, "\n");

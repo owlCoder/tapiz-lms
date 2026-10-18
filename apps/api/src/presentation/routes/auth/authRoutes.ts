@@ -93,7 +93,7 @@ export function createAuthRouter(
     },
 
     authVerify2fa: async (c, { body }) => {
-      const result = await svc.verify2FA(body.email, body.code, clientName(c));
+      const result = await svc.verify2FA(body.email, body.code, body.challengeToken, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       await recordSignIn(c, loginAnomalyService, result.value, "two_factor");
       setTokenResponseNoStore(c);

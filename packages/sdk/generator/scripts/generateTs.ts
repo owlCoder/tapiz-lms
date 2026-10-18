@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalizeFilesManifest } from "./canonicalizeFiles.js";
 
@@ -8,6 +8,9 @@ const SPEC = path.join(ROOT, "apps", "api", "openapi", "openapi.json");
 const OUT_DIR = path.join(ROOT, "packages", "sdk", "typescript", "src", "generated");
 const CONFIG = path.join(import.meta.dirname, "..", "config", "typescript-axios.config.json");
 const CLI = path.join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "openapi-generator-cli.cmd" : "openapi-generator-cli");
+
+// This directory contains generated files only. The generator does not remove obsolete models.
+rmSync(OUT_DIR, { recursive: true, force: true });
 
 execFileSync(
   CLI,

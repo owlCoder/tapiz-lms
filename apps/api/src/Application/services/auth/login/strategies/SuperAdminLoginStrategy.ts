@@ -44,7 +44,7 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
     void this.superAdminRepo.updateLastLogin(admin.id, new Date());
     const challenge = await this.twoFactorService.storeIdentity(input.email, { id: admin.id, role: this.role });
     if (!challenge.ok) return challenge;
-    return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email });
+    return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email, challengeToken: challenge.value });
   }
 
   async verifyIdentity(identity: TwoFaIdentity): Promise<Result<LoginResult> | null> {

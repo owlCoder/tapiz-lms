@@ -34,7 +34,7 @@ export class RetentionRepository implements IRetentionRepository {
             SELECT COUNT(*)::int AS n FROM attendances a
             JOIN sessions se ON se.id = a.session_id
             JOIN subjects s  ON s.id = se.subject_id
-            WHERE s.academic_year = ANY(${years})
+            WHERE s.academic_year = ANY(${sql.param(years)}::text[])
           `),
       this.count(sql`
         SELECT COUNT(*)::int AS n FROM notifications n
@@ -110,12 +110,14 @@ export class RetentionRepository implements IRetentionRepository {
       FROM attendances a
       JOIN sessions se ON se.id = a.session_id
       JOIN subjects s  ON s.id = se.subject_id
-      WHERE s.academic_year = ANY(${years})
+      WHERE s.academic_year = ANY(${sql.param(years)}::text[])
       GROUP BY a.student_id, se.subject_id, s.academic_year, s.id
       ON CONFLICT (student_id, subject_id) DO UPDATE SET
         academic_year  = EXCLUDED.academic_year,
-        attended_count = EXCLUDED.attended_count,
-        total_sessions = EXCLUDED.total_sessions,
+        -- A retry may see only the unpurged tail of a previous run. Preserve the complete
+        -- snapshot instead of replacing it with that smaller count.
+        attended_count = GREATEST(attendance_summaries.attended_count, EXCLUDED.attended_count),
+        total_sessions = GREATEST(attendance_summaries.total_sessions, EXCLUDED.total_sessions),
         aggregated_at  = NOW()
     `);
     return result.rowCount ?? 0;
@@ -128,7 +130,7 @@ export class RetentionRepository implements IRetentionRepository {
         SELECT a.id FROM attendances a
         JOIN sessions se ON se.id = a.session_id
         JOIN subjects s  ON s.id = se.subject_id
-        WHERE s.academic_year = ANY(${years})
+        WHERE s.academic_year = ANY(${sql.param(years)}::text[])
         LIMIT ${limit}
       )
     `);

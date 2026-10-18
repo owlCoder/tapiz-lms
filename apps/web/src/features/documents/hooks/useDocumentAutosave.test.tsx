@@ -90,3 +90,24 @@ describe("useDocumentAutosave", () => {
     expect(calls).toHaveLength(2);
   });
 });
+
+// Deliberately reuse the hook instance: Decks switches the selected entity without remounting.
+it("does not run a queued flush against the previous entity after selection changes", async () => {
+  const first = deferred();
+  update.mockReset();
+  update.mockImplementation(() => first.promise);
+  const draftRef = { current: draftWith("initial A") };
+  const { result, rerender } = renderHook(({ id }) => useDocumentAutosave(id, draftRef, `session-${id}`, true), { initialProps: { id: 1 } });
+  act(() => { draftRef.current = draftWith("A"); result.current.markDirty(); });
+  let saving!: Promise<boolean>;
+  let queued!: Promise<boolean>;
+  act(() => { saving = result.current.flush(); queued = result.current.flush(); });
+  act(() => { draftRef.current = draftWith("initial B"); rerender({ id: 2 }); });
+  act(() => { draftRef.current = draftWith("B"); result.current.markDirty(); });
+  await act(async () => { first.resolve(); expect(await saving).toBe(false); expect(await queued).toBe(false); });
+  expect(calls).toHaveLength(1);
+  expect(result.current.status).toBe("dirty");
+  update.mockImplementation(async () => {});
+  await act(async () => { expect(await result.current.flush()).toBe(true); });
+  expect(calls[1]).toEqual([2, expect.objectContaining({ editingSessionId: "session-2" })]);
+});

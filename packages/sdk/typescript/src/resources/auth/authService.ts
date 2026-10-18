@@ -71,8 +71,8 @@ export const authService = {
   login: (email: string, password: string) =>
     authApi.authLogin({ email, password }) as unknown as Promise<{ data: LoginResult }>,
 
-  verify2FA: (email: string, code: string) =>
-    authApi.authVerify2fa({ email, code }) as unknown as Promise<{ data: LoginResult }>,
+  verify2FA: (email: string, code: string, challengeToken: string) =>
+    authApi.authVerify2fa({ email, code, challengeToken }) as unknown as Promise<{ data: LoginResult }>,
 
   get2FAStatus: () =>
     authApi.authTwoFAStatus() as unknown as Promise<{ data: TwoFAStatus }>,

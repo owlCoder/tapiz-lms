@@ -16,6 +16,7 @@
 
 export interface AuthLogin200ResponseOneOf1 {
     'twoFactorRequired': boolean;
+    'challengeToken': string;
     'twoFactorMethod': AuthLogin200ResponseOneOf1TwoFactorMethodEnum;
     'email': string;
 }
