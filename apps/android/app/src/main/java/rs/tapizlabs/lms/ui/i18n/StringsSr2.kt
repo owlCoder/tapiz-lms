@@ -131,10 +131,10 @@ internal fun applySr2(s: Strings) {
         assistantQuickActionOfficeHours = "Konsultacije"
         assistantLiveSessionsEmptyTitle = "Nema aktivnih sesija"
         assistantLiveSessionsEmptySubtitle = "Kreiraj QR da pokreneš sesiju."
-        assistantSessionNumberFormat = { n -> "Sesija $n" }
+        assistantSessionNumberFormat = { n -> "Termin $n" }
         assistantLiveSessionsCountFormat = { n -> if (n == 1) "1 aktivna sesija" else "$n aktivne sesije" }
         assistantLiveSessionsHint = "QR je trenutno aktivan. Otvori prisustvo."
-        assistantStartSessionTitle = "Pokreni sesiju"
+        assistantStartSessionTitle = "Pokreni termin"
         assistantStartSessionSubtitle = "Generiši QR kod koji studenti skeniraju za prisustvo."
         assistantStatsLockedTitle = "Statistika prisustva"
         assistantStatsLockedSubtitle = "Analitika nije u tvom planu. Nadogradnja na tapiz.site."

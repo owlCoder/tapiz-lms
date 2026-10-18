@@ -4,13 +4,14 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,8 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -107,13 +106,13 @@ fun AssistantScanSheetContent(
         if (!hasPermission) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item("camera") {
         if (hasPermission) {
             Box(
                 modifier = Modifier
@@ -158,6 +157,8 @@ fun AssistantScanSheetContent(
             }
         }
 
+        }
+        item("summary") {
         state.lastResult?.let { entry ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(if (entry.success) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null,
@@ -170,7 +171,8 @@ fun AssistantScanSheetContent(
         state.rosterError?.let { ErrorBanner(it) }
         if (state.rosterLoading) Text(strings.assistantScanRosterLoading, color = AppColors.textMuted)
         else if (state.recorded.isEmpty()) Text(strings.assistantScanEmptyHint, color = AppColors.textMuted, style = MaterialTheme.typography.bodySmall)
-        state.recorded.forEach { entry ->
+        }
+        items(state.recorded, key = { it.student.id }) { entry ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.mint, modifier = Modifier.size(18.dp))
                 Column(Modifier.weight(1f)) {
