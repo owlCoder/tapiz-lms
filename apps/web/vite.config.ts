@@ -45,53 +45,5 @@ export default defineConfig(({ mode }) => ({
   ],
   build: {
     sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (!id.includes("node_modules")) return;
-
-          if (id.includes("@fontsource")) return "vendor-fonts";
-
-          if (id.includes("react-dom")) return "vendor-react-dom";
-          if (
-            id.includes("/react/") ||
-            id.includes("/react-is/") ||
-            id.includes("/scheduler/")
-          )
-            return "vendor-react-core";
-
-          if (id.includes("react-router")) return "vendor-router";
-          if (id.includes("@tiptap") || id.includes("prosemirror"))
-            return "vendor-tiptap";
-          if (id.includes("chart.js") || id.includes("react-chartjs-2"))
-            return "vendor-charts";
-          if (id.includes("jsqr") || id.includes("qrcode-generator"))
-            return "vendor-qr";
-          if (id.includes("i18next") || id.includes("react-i18next"))
-            return "vendor-i18n";
-          if (id.includes("@dnd-kit")) return "vendor-dnd";
-          if (id.includes("@tanstack")) return "vendor-tanstack";
-
-          // Keep the shared runtime below the browser's large-chunk warning threshold.
-          // These packages are used across many routes, but splitting them from the
-          // catch-all vendor chunk lets route chunks load without pulling unrelated
-          // editor/utility dependencies into the first authenticated screen.
-          // The workspace symlink resolves to its real path, packages/ui/.
-          if (id.includes("@tapizlabs/ui") || id.includes("/packages/ui/")) return "vendor-ui";
-          if (id.includes("/zod/")) return "vendor-zod";
-          if (id.includes("/axios/")) return "vendor-axios";
-          if (id.includes("/jotai/")) return "vendor-jotai";
-          if (id.includes("date-fns")) return "vendor-date";
-          if (id.includes("lucide-react")) return "vendor-icons";
-          if (id.includes("@simplewebauthn")) return "vendor-webauthn";
-          if (id.includes("@hookform") || id.includes("react-hook-form")) return "vendor-forms";
-          if (id.includes("react-helmet")) return "vendor-seo";
-          if (id.includes("@vercel")) return "vendor-vercel";
-          if (id.includes("/katex/")) return "vendor-katex";
-
-          return "vendor-other";
-        },
-      },
-    },
   },
 }));
