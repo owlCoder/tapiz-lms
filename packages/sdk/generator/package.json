@@ -10,7 +10,7 @@
     "generate:sdk:android": "npm run filter:android && tsx scripts/generateAndroid.ts"
   },
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "2.39.0",
+    "@openapitools/openapi-generator-cli": "2.41.0",
     "tsx": "^4.22.3",
     "typescript": "5.9.3"
   }

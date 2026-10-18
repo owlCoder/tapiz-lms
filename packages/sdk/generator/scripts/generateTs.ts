@@ -23,4 +23,23 @@ const readmePath = path.join(OUT_DIR, "README.md");
 const readme = readFileSync(readmePath, "utf8");
 writeFileSync(readmePath, readme.replace(/[ \t]+$/gm, ""), "utf8");
 
+// The template leaves `createRequestFunction`'s return type inferred. Since axios 1.20, that type
+// mentions axios' private `unique symbol` default for `request<T, R>`, which a declaration file
+// cannot name (TS2527), so the SDK build fails. Annotating the returned function fixes the emit.
+// Fail loudly if the template changes, rather than silently shipping an unpatched file.
+const commonPath = path.join(OUT_DIR, "common.ts");
+const common = readFileSync(commonPath, "utf8");
+const unannotated = "export const createRequestFunction = function (axiosArgs: RequestArgs, globalAxios: AxiosInstance, BASE_PATH: string, configuration?: Configuration) {";
+const unannotatedCall = "        return axios.request<T, R>(axiosRequestArgs);";
+if (!common.includes(unannotated) || !common.includes(unannotatedCall)) {
+  throw new Error("generateTs: createRequestFunction no longer matches the expected template; revisit the return-type patch.");
+}
+writeFileSync(
+  commonPath,
+  common
+    .replace(unannotated, `${unannotated.slice(0, -2)}: <T = unknown, R = AxiosResponse<T>>(axios?: AxiosInstance, basePath?: string) => Promise<R> {`)
+    .replace(unannotatedCall, "        return axios.request<T, R>(axiosRequestArgs) as Promise<R>;"),
+  "utf8",
+);
+
 console.log(`TypeScript SDK generated to ${OUT_DIR}`);
