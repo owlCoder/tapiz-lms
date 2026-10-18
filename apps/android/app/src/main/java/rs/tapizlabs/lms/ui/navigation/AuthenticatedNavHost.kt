@@ -34,11 +34,11 @@ internal fun AuthenticatedNavHost(
     onScan: () -> Unit,
     onScanLogin: () -> Unit,
     onMyQr: () -> Unit,
-    onSelectTab: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
+    onHomeOverlayVisibilityChanged: (Boolean) -> Unit,
     appLockVm: AppLockSettingsViewModel,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
@@ -59,13 +59,14 @@ internal fun AuthenticatedNavHost(
                 displayName = displayName,
                 notificationCount = unreadCount,
                 onOpenSubject = { openSubject(it.id, it.name) },
-                onGoSubjects = { onSelectTab(Routes.SUBJECTS) },
-                onGoAttendance = { onSelectTab(Routes.ATTENDANCE) },
                 onNotifications = onOpenNotifications,
                 onAvatar = onOpenProfile,
                 onGoScores = { navController.navigate(Routes.SCORES) },
                 onGoCalendar = { navController.navigate(Routes.CALENDAR) },
                 onSearch = onOpenSearch,
+                onGoWeek = { navController.navigate(Routes.WEEK) },
+                onGoNews = { navController.navigate(Routes.NEWS) },
+                onOverlayVisibilityChanged = onHomeOverlayVisibilityChanged,
             )
         }
         composable(Routes.SUBJECTS) {
@@ -76,11 +77,19 @@ internal fun AuthenticatedNavHost(
             SettingsScreen(
                 onOpenAbout = onOpenAbout,
                 onScanLogin = onScanLogin,
+                onOpenProfile = onOpenProfile,
                 appLockVm = appLockVm,
             )
         }
 
-        // Ecosystem news — opens from the Home "Novosti" section.
+        composable(Routes.WEEK, enterTransition = { detailEnter() }, exitTransition = { detailExit() }, popEnterTransition = { detailPopEnter() }, popExitTransition = { detailPopExit() }) {
+            rs.tapizlabs.lms.ui.agenda.WeekScreen(
+                onBack = { navController.popBackStack() },
+                onSubject = { navController.navigate(Routes.subjectDetail(it.id, it.name, it.tab)) },
+            )
+        }
+
+        // Ecosystem news — opens from All tools.
         composable(
             Routes.NEWS,
             enterTransition = { detailEnter() },
@@ -121,6 +130,7 @@ internal fun AuthenticatedNavHost(
             arguments = listOf(
                 navArgument("subjectId") { type = NavType.IntType },
                 navArgument("subjectName") { type = NavType.StringType },
+                navArgument("tab") { type = NavType.StringType; defaultValue = "Termini" },
             ),
             // Detail slides in from the right; back slides it out to the right.
             enterTransition = { detailEnter() },
@@ -133,6 +143,7 @@ internal fun AuthenticatedNavHost(
                 subjectName = entry.arguments?.getString("subjectName").orEmpty(),
                 onBack = { navController.popBackStack() },
                 onOpenQuiz = { quizId -> navController.navigate(Routes.quizAttempt(quizId)) },
+                initialTab = entry.arguments?.getString("tab") ?: "Termini",
             )
         }
 

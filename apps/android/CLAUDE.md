@@ -111,7 +111,9 @@ retired eight-skin / accent-chrome guidance. Canonical values are in
   clip that disc to the bar's rounded rectangle, and paint the outline behind it.
 - Auth uses a single credentials form, followed by the bound 2FA challenge when needed. Accept
   six-digit verification or ten-character recovery codes; never truncate recovery input to six.
-- Settings are searchable for both roles, preserving theme mode, language, PIN and biometric logic.
+- Both roles use the same searchable SettingsScreen, preserving theme/language/PIN/biometrics and supporting density, high contrast and home customization.
+- `DashboardTools` is lazy-list content only; hoist `FeatureHubOverlay` outside the list. Pins are role-specific, limited to three and never duplicate bottom-nav destinations.
+- Student `ui/agenda` uses generated AgendaApi. Retrofit OffsetDateTime query parameters must use `ApiQueryConverters` (required seconds), and agenda destinations accept only typed positive IDs.
 - Keep `StateFlow`, lifecycle refresh, repository caches, role gates and native QR behavior intact.
 - Follow `../../../_local/reference/standards/design-guidelines.md`; localise all new copy in SR/EN.
 

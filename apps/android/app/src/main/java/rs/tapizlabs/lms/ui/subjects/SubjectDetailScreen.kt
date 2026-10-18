@@ -71,7 +71,6 @@ import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import rs.tapizlabs.lms.ui.theme.Motion
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -80,6 +79,7 @@ fun SubjectDetailScreen(
     subjectName: String,
     onBack: () -> Unit,
     onOpenQuiz: (Int) -> Unit,
+    initialTab: String = "Termini",
     vm: SubjectDetailViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -91,7 +91,7 @@ fun SubjectDetailScreen(
         state.message?.let { toast.info(it); vm.consumeMessage() }
     }
 
-    var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
+    var tab by rememberSaveable(subjectId, initialTab) { mutableStateOf(SubjectTab.entries.find { it.name == initialTab } ?: SubjectTab.Termini) }
     var pendingQuiz by remember { mutableStateOf<QuizSummary?>(null) }
     var pendingForm by remember { mutableStateOf<StudentFormSummary?>(null) }
 

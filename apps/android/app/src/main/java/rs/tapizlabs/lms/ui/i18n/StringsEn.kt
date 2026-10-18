@@ -10,4 +10,5 @@ val EnStrings: Strings = Strings().apply {
     applyEn1(this)
     applyEn2(this)
     applyEn3(this)
+    applyEnExperience(this)
 }

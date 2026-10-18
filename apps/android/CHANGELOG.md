@@ -3,9 +3,31 @@
 All notable changes to the Tapiz LMS Student app are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
+
+## [1.181026.2-a] — 2026-10-18
+
+### Added
+- Student My week: unified API agenda with local dates, statuses, native subject tabs and explicit web destinations for exams/practical work.
+- Shared searchable All tools catalog and up to three role-specific pinned home shortcuts.
+- Device preferences for compact spacing, high contrast and resettable home section visibility.
+
+### Changed
+- Simplify assistant home, remove duplicate navigation/QR shortcuts and the redundant institution clock, and make detailed report tables optional.
+- Share one settings screen across roles, including profile/security access and useful empty search feedback.
+- Show readable, scrollable subject tab names and keep the selected agenda target visible.
+- Give sheets a close button, bounded viewport and topmost Back/keyboard handling; use standalone empty states.
+
+### Fixed
+- Encode student subject titles containing slashes in navigation.
+- Preserve required datetime seconds in Retrofit query parameters and JSON bodies.
+- Decode API numeric profile groups and scoresheet decimals instead of requiring quoted strings.
+- Load subject detail tabs concurrently with a four-request bound while keeping repository caches.
+- Refresh assistant metrics/activity with subjects and stop the expiry tick in the background.
+- Keep the tools overlay outside lazy-list measurement and preserve bottom navigation after dismissal.
+- Match Serbian search without accents and remove the last blue startup background.
 
 ## [1.181026.1-a] — 2026-10-18
 

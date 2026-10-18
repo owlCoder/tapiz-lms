@@ -44,3 +44,31 @@ rules and navigation.
 - Central assistant Scan opens `AssistantScanOverlay`: subject, session, inline create, then student “My QR” camera and full roster.
 - `GET /attendance/session-roster/:sessionId` merges committed attendance and accepted Valkey pending scans. The poll is uncached and lifecycle-bound at 10 seconds; successful local scans appear immediately.
 - Primary chrome is neutral in both themes. `link` carries the blue focus/detail color. Full-screen animated blur is removed; sheets use one coordinated transform and dim scrim.
+
+## Experience refinement (2026-10-18, 1.181026.2-a / versionCode 41)
+
+- `DashboardTools` renders only shortcut content; `FeatureHubOverlay` is hoisted outside lazy
+  items so its viewport, keyboard and back handling remain bounded. Both roles expose all tools
+  and up to three pins. No copies of Subjects/Attendance/Settings in the shortcut grid.
+- `ExperienceStore` saves device-only, role-separated pins and home section visibility; density
+  and contrast are shared display preferences. Unknown IDs are filtered and lists capped at three.
+- Both roles use one searchable SettingsScreen, including profile/security entry, empty search
+  feedback, compact spacing, stronger contrast, and resettable home customization.
+- Student `WeekScreen` consumes generated AgendaApi through AgendaRepository (60-second TTL,
+  offline fallback, registered logout cache cleanup). Times group in the device zone; native
+  subject tabs and fixed-origin web targets accept positive entity IDs only.
+- `ApiQueryConverters` formats OffsetDateTime queries with required seconds. Default toString()
+  drops `:00`, which the strict API datetime schema rejects. Generated client files stay untouched.
+- Student subject titles are URI-encoded; readable horizontal subject tabs expose every label
+  and bring the selected deep-linked tab into view. Sheets have a close button, topmost Back
+  handling and an 80% cap relative to available keyboard space. No animated full-screen blur.
+- Assistant live-session expiry tick runs only while STARTED; redundant institution clock was
+  removed. Dashboard refresh now refreshes metrics and activity alongside subjects.
+
+- Contextual number/time serializers are app-owned: numeric JSON decimals are accepted without
+  precision loss and written as numbers; datetime JSON bodies preserve required seconds. This
+  fixes student profile `grupa` and numeric scoresheet fields without editing generated sources.
+- Subject detail reads run concurrently with a four-request bound and cancel stale loads. Existing
+  repository TTLs, offline fallback, session/attendance join and mutation behavior are preserved.
+- Account/password/PIN/QR-create/form-builder sheet bodies use bounded internal scrolling; live
+  session picker is lazy. Large text and keyboard input do not push final actions off screen.

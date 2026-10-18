@@ -1,5 +1,7 @@
 package rs.tapizlabs.lms.ui.auth
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -67,7 +69,9 @@ fun ForgotPasswordOverlay(
     SheetOverlay(visible = visible, title = strings.resetPasswordTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.MarkEmailRead) {
         Column(
             modifier = Modifier
+                .weight(1f, fill = false)
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .imePadding()
                 .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

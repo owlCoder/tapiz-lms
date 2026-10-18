@@ -13,9 +13,12 @@ Debug builds use the dev API by default; release configuration uses
 
 - **Auth** — login, register (institution cascade + auto-email), optional 2FA
   challenge, password change + reset (deep link), JWT in DataStore.
-- **Dashboard** — attendance ring, quick actions (Skener / Moji poeni / Predmeti
-  / Prisustvo), week strip + month calendar marked from real attendance, agenda,
-  enrolled subjects, latest news. Command-palette **search** from the top bar.
+- **Dashboard** — neutral web styling, three pinned role-specific shortcuts and a searchable
+  **All tools** catalog. Home sections can be shown/hidden in Settings. The assistant keeps
+  live QR controls and key metrics; detailed report tables are optional.
+- **My week** (student) — unified seven-day agenda from the existing web API: teaching, quizzes,
+  forms, practical deadlines, exams and office-hours bookings. Native destinations open the
+  matching subject tab; practical/exam workflows open the fixed production web route.
 - **Subjects** — enrolled + self-enrollable lists; subject detail with attendance
   summary, **Termini** (filterable by session type / status, real recorded
   date-time), materials (download via FileProvider), quizzes, office hours.
@@ -25,7 +28,7 @@ Debug builds use the dev API by default; release configuration uses
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Notifications** — bottom-sheet overlay with unread badge + mark-read.
 - **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery, searchable settings, theme,
-  "O aplikaciji" (about + what's new).
+  compact spacing, high contrast, home customization, "O aplikaciji" (identity and build information).
 
 ## Tech stack
 

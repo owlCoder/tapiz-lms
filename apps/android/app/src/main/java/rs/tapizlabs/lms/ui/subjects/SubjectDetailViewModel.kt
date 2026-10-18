@@ -8,6 +8,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.AttachmentDownloader
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.Material
@@ -136,6 +140,7 @@ class SubjectDetailViewModel @Inject constructor(
 ) : ViewModel() {
 
     private var currentSubjectId: Int = 0
+    private var loadJob: Job? = null
 
     private val _state = MutableStateFlow(SubjectDetailUiState())
     val state: StateFlow<SubjectDetailUiState> = _state.asStateFlow()
@@ -178,56 +183,42 @@ class SubjectDetailViewModel @Inject constructor(
     }
 
     fun load(subjectId: Int) {
+        loadJob?.cancel()
         currentSubjectId = subjectId
-        // Reset filters so they don't carry over from a previously viewed subject.
-        _state.update { it.copy(loading = true, error = null, typeFilters = emptySet(), statusFilters = emptySet(), terminQuery = "") }
-        viewModelScope.launch {
-            // Resolve subject metadata (academic year, smer) from the cached
-            // enrolled list so the header can show it under the name.
-            (repo.enrolledSubjects() as? Outcome.Success)?.data
-                ?.firstOrNull { it.id == subjectId }
-                ?.let { subj ->
-                    val subtitle = listOfNotNull(
-                        subj.code.ifBlank { null },
-                        subj.academicYear.ifBlank { null },
-                        subj.smer.ifBlank { null },
-                    ).joinToString(" · ")
-                    _state.update { it.copy(subtitle = subtitle) }
-                }
-            when (val m = repo.materials(subjectId)) {
-                is Outcome.Success -> _state.update { it.copy(materials = m.data) }
-                is Outcome.Failure -> _state.update { it.copy(error = m.message) }
+        _state.value = SubjectDetailUiState()
+        loadJob = viewModelScope.launch {
+            // Independent cached reads share the same four-request bound as Home. Resolve them
+            // together so one slow optional tab doesn't create a chain of network round trips.
+            val limit = Semaphore(4)
+            val subjects = async { limit.withPermit { repo.enrolledSubjects() } }
+            val materials = async { limit.withPermit { repo.materials(subjectId) } }
+            val attendance = async { limit.withPermit { repo.attendance(subjectId) } }
+            val sessions = async { limit.withPermit { repo.sessions(subjectId) } }
+            val slots = async { limit.withPermit { officeHoursRepo.slots(subjectId) } }
+            val bookings = async { limit.withPermit { officeHoursRepo.myBookings() } }
+            val quizzes = async { limit.withPermit { quizRepo.quizzes(subjectId) } }
+            val posts = async { limit.withPermit { postRepo.posts(subjectId) } }
+            val forms = async { limit.withPermit { formRepo.openForms(subjectId) } }
+            val subject = (subjects.await() as? Outcome.Success)?.data?.firstOrNull { it.id == subjectId }
+            val materialResult = materials.await()
+            val attendanceData = (attendance.await() as? Outcome.Success)?.data
+            val recorded = attendanceData?.attendances?.mapNotNull { rec -> rec.session?.id?.let { it to rec.recordedAt } }?.toMap().orEmpty()
+            val rows = (sessions.await() as? Outcome.Success)?.data.orEmpty().map {
+                SessionRow(it.id, it.sessionNumber, it.sessionType, it.id in recorded, recorded[it.id] ?: it.createdAt)
             }
-            // Load attendance first so each session row can show the real
-            // date/time the student was recorded (recordedAt), not a placeholder.
-            val attendance = (repo.attendance(subjectId) as? Outcome.Success)?.data
-            attendance?.let { a -> _state.update { it.copy(attendance = a) } }
-            val recordedBySession = attendance?.attendances
-                ?.mapNotNull { rec -> rec.session?.id?.let { it to rec.recordedAt } }
-                ?.toMap().orEmpty()
-            (repo.sessions(subjectId) as? Outcome.Success)?.let { s ->
-                val rows = s.data.map { session ->
-                    SessionRow(
-                        sessionId = session.id,
-                        sessionNumber = session.sessionNumber,
-                        sessionType = session.sessionType,
-                        attended = session.id in recordedBySession,
-                        recordedAt = recordedBySession[session.id] ?: session.createdAt,
-                    )
-                }
-                _state.update { it.copy(sessions = rows) }
-            }
-            loadOfficeHours(subjectId)
-            (quizRepo.quizzes(subjectId) as? Outcome.Success)?.let { q ->
-                _state.update { it.copy(quizzes = q.data) }
-            }
-            (postRepo.posts(subjectId) as? Outcome.Success)?.let { p ->
-                _state.update { it.copy(posts = p.data) }
-            }
-            (formRepo.openForms(subjectId) as? Outcome.Success)?.let { f ->
-                _state.update { it.copy(forms = f.data) }
-            }
-            _state.update { it.copy(loading = false) }
+            val slotData = (slots.await() as? Outcome.Success)?.data.orEmpty()
+            val bookedIds = (bookings.await() as? Outcome.Success)?.data.orEmpty().filter { it.status == "confirmed" }.map { it.slotId }.toSet()
+            val quizData = (quizzes.await() as? Outcome.Success)?.data.orEmpty()
+            val postData = (posts.await() as? Outcome.Success)?.data.orEmpty()
+            val formData = (forms.await() as? Outcome.Success)?.data.orEmpty()
+            _state.update { it.copy(
+                loading = false,
+                subtitle = subject?.let { listOf(it.code, it.academicYear, it.smer).filter(String::isNotBlank).joinToString(" · ") }.orEmpty(),
+                materials = (materialResult as? Outcome.Success)?.data.orEmpty(),
+                error = (materialResult as? Outcome.Failure)?.message,
+                attendance = attendanceData, sessions = rows, slots = slotData, bookedSlotIds = bookedIds,
+                quizzes = quizData, posts = postData, forms = formData,
+            ) }
         }
     }
 

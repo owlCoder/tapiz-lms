@@ -5,10 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,39 +27,29 @@ import dev.chrisbanes.haze.HazeState
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import rs.tapizlabs.lms.core.rememberIsOnline
 import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.ProvideEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
-import rs.tapizlabs.lms.ui.attendance.AttendanceScreen
 import rs.tapizlabs.lms.ui.attendance.MyQrSheetContent
 import rs.tapizlabs.lms.ui.attendance.ScanSheetContent
 import rs.tapizlabs.lms.ui.auth.ChangePasswordOverlay
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
 import rs.tapizlabs.lms.ui.components.OfflineBanner
 import rs.tapizlabs.lms.ui.components.SheetOverlay
-import rs.tapizlabs.lms.ui.home.HomeScreen
-import rs.tapizlabs.lms.ui.news.NewsScreen
 import rs.tapizlabs.lms.ui.notifications.NotificationBadgeViewModel
 import rs.tapizlabs.lms.ui.notifications.NotificationsOverlay
 import rs.tapizlabs.lms.ui.profile.ProfileOverlay
 import rs.tapizlabs.lms.ui.settings.AboutOverlay
-import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
-import rs.tapizlabs.lms.ui.scores.ScoresScreen
 import rs.tapizlabs.lms.ui.search.SearchOverlay
 import rs.tapizlabs.lms.ui.settings.AppLockSettingsViewModel
 import rs.tapizlabs.lms.ui.settings.PinSetupSheet
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.settings.SettingsScreen
-import rs.tapizlabs.lms.ui.subjects.SubjectDetailScreen
-import rs.tapizlabs.lms.ui.subjects.SubjectsScreen
 import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
@@ -103,7 +90,8 @@ private fun StudentScaffold(
     val studentTabs = tabsFor(UserRole.Student)
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
-    val showBar = currentRoute in studentTabs.map { it.route }
+    var homeOverlayOpen by remember { mutableStateOf(false) }
+    val showBar = currentRoute in studentTabs.map { it.route } && !homeOverlayOpen
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
     val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
@@ -186,7 +174,6 @@ private fun StudentScaffold(
                 onScan = onScan,
                 onScanLogin = { scanLoginOpen = true },
                 onMyQr = onMyQr,
-                onSelectTab = ::selectTab,
                 onOpenNotifications = {
                     if (notificationsUnlocked) notifOpen = true
                     else upsellFeature = FeatureKeys.NOTIFICATIONS
@@ -194,6 +181,7 @@ private fun StudentScaffold(
                 onOpenSearch = { searchOpen = true },
                 onOpenProfile = { profileOpen = true },
                 onOpenAbout = { aboutOpen = true },
+                onHomeOverlayVisibilityChanged = { homeOverlayOpen = it },
                 appLockVm = appLockVm,
             )
 

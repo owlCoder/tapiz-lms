@@ -26,6 +26,60 @@ enum class AppLanguage(val code: String) {
  * on first read.
  */
 class Strings internal constructor() {
+    lateinit var settingsThemeKeyword: String
+    lateinit var settingsHomeKeyword: String
+    lateinit var toolsTitle: String
+    lateinit var toolsAll: String
+    lateinit var toolsSubtitle: String
+    lateinit var toolsSearch: String
+    lateinit var toolsPinHint: String
+    lateinit var toolsPin: String
+    lateinit var toolsUnpin: String
+    lateinit var toolsPinned: String
+    lateinit var toolsEmptyTitle: String
+    lateinit var toolsEmptySubtitle: String
+    lateinit var dashboardCustomize: String
+    lateinit var dashboardCustomizeHint: String
+    lateinit var dashboardInsights: String
+    lateinit var dashboardInsightsHint: String
+    lateinit var dashboardActivity: String
+    lateinit var dashboardActivityHint: String
+    lateinit var dashboardReset: String
+    lateinit var displayDensity: String
+    lateinit var displayDensityHint: String
+    lateinit var displayCompact: String
+    lateinit var displayContrast: String
+    lateinit var displayContrastHint: String
+    lateinit var settingsNoResults: String
+    lateinit var settingsNoResultsHint: String
+    lateinit var settingsProfile: String
+    lateinit var settingsProfileHint: String
+    lateinit var weekTitle: String
+    lateinit var weekSubtitle: String
+    lateinit var weekEmptyTitle: String
+    lateinit var weekEmptySubtitle: String
+    lateinit var weekOpenWeb: String
+    lateinit var weekLecture: String
+    lateinit var weekQuiz: String
+    lateinit var weekPractical: String
+    lateinit var weekForm: String
+    lateinit var weekExam: String
+    lateinit var weekOfficeHours: String
+    lateinit var weekUpcoming: String
+    lateinit var weekOpen: String
+    lateinit var weekClosed: String
+    lateinit var weekCompleted: String
+    lateinit var weekRegistered: String
+    lateinit var weekSubmitted: String
+    lateinit var weekResponded: String
+    lateinit var toolsNewsHint: String
+    lateinit var toolsScoresHint: String
+    lateinit var toolsCalendarHint: String
+    lateinit var toolsTodosHint: String
+    lateinit var toolsOfficeHoursHint: String
+    lateinit var toolsFormsHint: String
+    lateinit var toolsReportsHint: String
+
     // Settings — appearance
     lateinit var settingsTitle: String
     lateinit var sectionAppearance: String

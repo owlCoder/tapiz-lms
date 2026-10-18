@@ -26,9 +26,10 @@ object Routes {
     const val SECURITY = "security"
     const val SCORES = "scores"
     const val CALENDAR = "calendar"
+    const val WEEK = "week"
 
-    const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
-    fun subjectDetail(id: Int, name: String) = "subject/$id/$name"
+    const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}?tab={tab}"
+    fun subjectDetail(id: Int, name: String, tab: String = "Termini") = "subject/$id/${Uri.encode(name.ifBlank { "—" })}?tab=${Uri.encode(tab)}"
 
     const val QUIZ_ATTEMPT = "quiz/{quizId}"
     fun quizAttempt(id: Int) = "quiz/$id"

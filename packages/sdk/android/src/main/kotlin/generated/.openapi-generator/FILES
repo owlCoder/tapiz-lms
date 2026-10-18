@@ -30,6 +30,10 @@ docs/AdminUserUpdateManagerRequest.md
 docs/AdminUserUpdateStudentFacultyRequest.md
 docs/AdminUserUpdateUniversityRequest.md
 docs/AdminUserUploadFacultyLogoRequest.md
+docs/AgendaApi.md
+docs/AgendaMy200Response.md
+docs/AgendaMy200ResponseItemsInner.md
+docs/AgendaMy200ResponseItemsInnerTarget.md
 docs/AttendanceApi.md
 docs/AttendanceBySession200ResponseInner.md
 docs/AttendanceBySession200ResponseInnerStudent.md
@@ -241,6 +245,7 @@ settings.gradle
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/ActivityLogApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AdminApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AdminUserApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/AgendaApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AttendanceApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuditApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuthApi.kt
@@ -309,6 +314,9 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateManagerRequest.k
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateStudentFacultyRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateUniversityRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUploadFacultyLogoRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200ResponseItemsInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200ResponseItemsInnerTarget.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInnerStudent.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceManualBulkAdd201Response.kt
@@ -490,6 +498,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoUpdateRequest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/ActivityLogApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AdminApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AdminUserApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/AgendaApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AttendanceApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuditApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
@@ -541,6 +550,9 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateManagerRequestTe
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateStudentFacultyRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUpdateUniversityRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserUploadFacultyLogoRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200ResponseItemsInnerTargetTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200ResponseItemsInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AgendaMy200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInnerStudentTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceManualBulkAdd201ResponseTest.kt

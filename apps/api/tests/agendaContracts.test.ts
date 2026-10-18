@@ -45,3 +45,12 @@ test("agendaMy: rejects an invalid date query before the service", async () => {
   const response = await app.request("/agenda/my?start=not-a-date", { headers: { authorization: `Bearer ${studentToken()}` } });
   assert.equal(response.status, 400);
 });
+
+
+test("agendaMy: accepts Android midnight queries with seconds and preserves student-only access", async () => {
+  const app = await buildApp({ getMyAgenda: async () => ({ ok: true, value: agenda }) });
+  const dates = new URLSearchParams({ start: "2026-10-18T00:00:00+02:00", end: "2026-10-25T00:00:00+02:00" });
+  assert.equal((await app.request(`/agenda/my?${dates}`, { headers: { authorization: `Bearer ${studentToken()}` } })).status, 200);
+  const assistant = jwt.sign({ sub: 7, email: "assistant@example.com", role: "assistant" }, process.env.JWT_SECRET as string);
+  assert.equal((await app.request(`/agenda/my?${dates}`, { headers: { authorization: `Bearer ${assistant}` } })).status, 403);
+});

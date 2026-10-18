@@ -1,6 +1,8 @@
 package rs.tapizlabs.lms.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +46,7 @@ fun AboutOverlay(visible: Boolean, onDismiss: () -> Unit) {
         icon = Icons.Outlined.Info,
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            modifier = Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             IdentityCard()
@@ -85,7 +87,7 @@ private fun IdentityCard() {
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = "v${BuildConfig.VERSION_NAME} · RELEASE",
+                text = "v${BuildConfig.VERSION_NAME} · ${if (BuildConfig.DEBUG) "DEBUG" else "RELEASE"}",
                 style = MaterialTheme.typography.labelMedium,
                 color = AppColors.primary,
                 fontWeight = FontWeight.Bold,
@@ -133,7 +135,7 @@ private fun InfoLine(label: String, value: String, last: Boolean = false) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
-                modifier = Modifier.padding(start = 16.dp),
+                modifier = Modifier.weight(1f).padding(start = 16.dp),
             )
         }
         if (!last) Box(Modifier.fillMaxWidth().height(1.dp).background(AppColors.stroke.copy(alpha = 0.5f)))

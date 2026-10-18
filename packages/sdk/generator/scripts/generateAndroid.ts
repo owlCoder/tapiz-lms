@@ -69,8 +69,8 @@ if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
   // regeneration stays clean without rewriting unchanged generated sources.
   for (const file of walk(SOURCE_ROOT).filter((candidate) => {
     const normalizedPath = candidate.replaceAll("\\", "/");
-    return ["AuthRegister400Response.kt", "AuthLogin200Response.kt", "AuthLogin200ResponseOneOf1.kt", "AuthVerify2faRequest.kt"]
-      .some(name => normalizedPath.endsWith(`models/${name}`)) || normalizedPath.endsWith("apis/AttendanceApi.kt");
+    return ["AuthRegister400Response.kt", "AuthLogin200Response.kt", "AuthLogin200ResponseOneOf1.kt", "AuthVerify2faRequest.kt", "AgendaMy200Response.kt", "AgendaMy200ResponseItemsInner.kt", "AgendaMy200ResponseItemsInnerTarget.kt"]
+      .some(name => normalizedPath.endsWith(`models/${name}`)) || ["apis/AttendanceApi.kt", "apis/AgendaApi.kt"].some(suffix => normalizedPath.endsWith(suffix));
   })) {
     const source = readFileSync(file, "utf8");
     const normalized = source.replace(/[ \t]+$/gm, "").replace(/\n+$/u, "\n");
@@ -83,3 +83,8 @@ console.log(`Android SDK generated to ${OUT_DIR}`);
 
 const attendanceDocPath = path.join(OUT_DIR, "docs", "AttendanceApi.md");
 writeFileSync(attendanceDocPath, readFileSync(attendanceDocPath, "utf8").replace(/[ \t]+$/gm, ""), "utf8");
+
+for (const name of readdirSync(path.join(OUT_DIR, "docs")).filter(name => name.startsWith("Agenda") && name.endsWith(".md"))) {
+  const docPath = path.join(OUT_DIR, "docs", name);
+  writeFileSync(docPath, readFileSync(docPath, "utf8").replace(/[ \t]+$/gm, "").replace(/\n+$/u, "\n"), "utf8");
+}

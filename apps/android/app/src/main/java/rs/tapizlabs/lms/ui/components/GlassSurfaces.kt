@@ -41,7 +41,7 @@ fun GlassCard(
     strong: Boolean = false,
     withBorder: Boolean = true,
     onClick: (() -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(20.dp),
+    contentPadding: PaddingValues = PaddingValues(if (rs.tapizlabs.lms.ui.theme.LocalExperience.current.compact) 14.dp else 20.dp),
     content: @Composable () -> Unit,
 ) {
     val c = AppColors

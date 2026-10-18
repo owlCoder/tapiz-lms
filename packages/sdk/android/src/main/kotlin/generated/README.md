@@ -84,6 +84,7 @@ All URIs are relative to */api*
 | *AdminUserApi* | [**adminUserUpdateStudentFaculty**](docs/AdminUserApi.md#adminuserupdatestudentfaculty) | **PATCH** admin/students/{id}/faculty |  |
 | *AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** admin/universities/{id} |  |
 | *AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** admin/faculties/{id}/logo |  |
+| *AgendaApi* | [**agendaMy**](docs/AgendaApi.md#agendamy) | **GET** agenda/my |  |
 | *AttendanceApi* | [**attendanceBySession**](docs/AttendanceApi.md#attendancebysession) | **GET** attendance/by-session/{sessionId} |  |
 | *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** attendance/{id} |  |
 | *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** attendance/manual-bulk |  |
@@ -283,6 +284,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AdminUserUpdateStudentFacultyRequest](docs/AdminUserUpdateStudentFacultyRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminUserUpdateUniversityRequest](docs/AdminUserUpdateUniversityRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminUserUploadFacultyLogoRequest](docs/AdminUserUploadFacultyLogoRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AgendaMy200Response](docs/AgendaMy200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AgendaMy200ResponseItemsInner](docs/AgendaMy200ResponseItemsInner.md)
+ - [rs.tapizlms.sdk.generated.models.AgendaMy200ResponseItemsInnerTarget](docs/AgendaMy200ResponseItemsInnerTarget.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner](docs/AttendanceBySession200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInnerStudent](docs/AttendanceBySession200ResponseInnerStudent.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceManualBulkAdd201Response](docs/AttendanceManualBulkAdd201Response.md)

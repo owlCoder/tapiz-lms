@@ -142,16 +142,14 @@ internal fun AssistantScaffold(
                 AssistantDashboardScreen(
                     displayName = displayName,
                     onOpenSubject = { openSubject(it.id, it.name) },
-                    onOpenSubjects = { selectTab(Routes.A_SUBJECTS) },
-                    onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
                     onOpenForms = { navController.navigate(Routes.A_FORMS) },
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onOpenTodos = { navController.navigate(Routes.A_TODOS) },
                     onOpenOfficeHours = { navController.navigate(Routes.A_OFFICE_HOURS) },
                     onOpenReports = { navController.navigate(Routes.A_REPORTS) },
                     onReportsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
-                    onOpenSettings = { selectTab(Routes.A_SETTINGS) },
                     onAvatar = { profileOpen = true },
+                    onOpenNews = { navController.navigate(Routes.NEWS) },
                     onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
                 )
             }
@@ -170,6 +168,7 @@ internal fun AssistantScaffold(
                     onOpenAbout = { aboutOpen = true },
                     onScanLogin = { scanLoginOpen = true },
                     onOpenLicense = { licenseOpen = true },
+                    onOpenProfile = { profileOpen = true },
                     appLockVm = appLockVm,
                 )
             }
@@ -251,6 +250,10 @@ internal fun AssistantScaffold(
                     formTitle = entry.arguments?.getString("formTitle").orEmpty(),
                     onBack = { navController.popBackStack() },
                 )
+            }
+
+            slideComposable(Routes.NEWS) {
+                rs.tapizlabs.lms.ui.news.NewsScreen(onBack = { navController.popBackStack() })
             }
 
             slideComposable(Routes.A_TODOS) {

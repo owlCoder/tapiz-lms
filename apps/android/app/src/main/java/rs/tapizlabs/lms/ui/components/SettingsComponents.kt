@@ -45,14 +45,6 @@ import rs.tapizlabs.lms.ui.theme.Motion
  * same theme picker (icon + label), same nav rows. Keeping one source of truth means a polish tweak
  * lands on both roles at once.
  */
-val ThemePref.label: String
-    get() =
-        when (this) {
-            ThemePref.System -> "Auto"
-            ThemePref.Light -> "Svetla"
-            ThemePref.Dark -> "Tamna"
-        }
-
 val ThemePref.icon: ImageVector
     get() =
         when (this) {
@@ -144,8 +136,13 @@ fun ThemePickerCard(
     onSelect: (ThemePref) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     SegmentedPickerCard(
-        options = ThemePref.entries.map { SegmentedOption(it.icon, it.label) },
+        options = ThemePref.entries.map { SegmentedOption(it.icon, when (it) {
+            ThemePref.System -> strings.themeAuto
+            ThemePref.Light -> strings.themeLight
+            ThemePref.Dark -> strings.themeDark
+        }) },
         selectedIndex = ThemePref.entries.indexOf(selected),
         onSelect = { onSelect(ThemePref.entries[it]) },
         modifier = modifier,

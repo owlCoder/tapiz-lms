@@ -71,6 +71,7 @@ private fun rememberAnimatedColors(target: TapizColors): TapizColors {
 fun TapizStudentTheme(
     pref: ThemePref = ThemePref.System,
     skin: TapizSkin = TapizSkin.DEFAULT,
+    experience: rs.tapizlabs.lms.data.local.ExperiencePreferences = rs.tapizlabs.lms.data.local.ExperiencePreferences(),
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -79,7 +80,13 @@ fun TapizStudentTheme(
         ThemePref.Light -> false
         ThemePref.Dark -> true
     }
-    val colors = SkinPalettes.get(skin, dark)
+    val base = SkinPalettes.get(skin, dark)
+    val colors = if (experience.highContrast) base.copy(
+        textMuted = if (dark) Color(0xFFD4D4D8) else Color(0xFF3F3F46),
+        textSecondary = if (dark) Color(0xFFE4E4E7) else Color(0xFF27272A),
+        stroke = if (dark) Color(0xFF71717A) else Color(0xFF71717A),
+        strokeStrong = if (dark) Color(0xFFA1A1AA) else Color(0xFF52525B),
+    ) else base
 
     // Animate semantic tokens first, then feed those same in-flight colours to
     // Material. This keeps Material surfaces in lockstep with custom surfaces.
@@ -158,6 +165,7 @@ fun TapizStudentTheme(
     val toast = remember { ToastController() }
     CompositionLocalProvider(
         LocalTapizColors provides animatedColors,
+        LocalExperience provides experience,
         LocalToast provides toast,
     ) {
         MaterialTheme(
@@ -168,3 +176,6 @@ fun TapizStudentTheme(
         }
     }
 }
+
+/** Shared spacing preference; text and touch targets keep their native accessible size. */
+val LocalExperience = androidx.compose.runtime.staticCompositionLocalOf { rs.tapizlabs.lms.data.local.ExperiencePreferences() }

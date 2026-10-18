@@ -2,7 +2,6 @@ package rs.tapizlabs.lms.contract
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -18,17 +17,20 @@ class AndroidRestContractMockWebServerTest {
     private lateinit var server: MockWebServer
     private lateinit var subjects: SubjectsApi
     private lateinit var attendance: AttendanceApi
+    private lateinit var agenda: rs.tapizlms.sdk.generated.apis.AgendaApi
 
     @Before
     fun setUp() {
         server = MockWebServer().also { it.start() }
-        val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+        val json = rs.tapizlabs.lms.core.di.NetworkModule.provideJson()
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("api/"))
+            .addConverterFactory(rs.tapizlabs.lms.data.remote.ApiQueryConverters)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
         subjects = retrofit.create(SubjectsApi::class.java)
         attendance = retrofit.create(AttendanceApi::class.java)
+        agenda = retrofit.create(rs.tapizlms.sdk.generated.apis.AgendaApi::class.java)
     }
 
     @After
@@ -69,6 +71,27 @@ class AndroidRestContractMockWebServerTest {
         assertEquals("/api/attendance/session-roster/42", server.takeRequest().path)
         assertEquals(9, response.body()!!.single().student.id)
         assertEquals(61, response.body()!!.single().student.indexNumber)
+    }
+
+    @Test
+    fun `agenda generated client preserves nullable fields and typed targets`() = runTest {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"start":"2026-10-18T00:00:00Z","end":"2026-10-25T00:00:00Z","items":[{"id":"form:7","kind":"form","title":"Anketa","subjectId":4,"subjectName":"Predmet / 2026","startsAt":"2026-10-19T10:00:00Z","endsAt":null,"status":"open","location":null,"target":{"type":"form","entityId":7,"subjectId":4}}]}"""))
+        val response = agenda.agendaMy(java.time.OffsetDateTime.parse("2026-10-18T00:00:00+02:00"), java.time.OffsetDateTime.parse("2026-10-25T00:00:00+02:00"))
+        val request = server.takeRequest()
+        assertEquals("/api/agenda/my", request.requestUrl!!.encodedPath)
+        assertEquals("2026-10-18T00:00:00+02:00", request.requestUrl!!.queryParameter("start"))
+        assertEquals(7, response.body()!!.items.single().target.entityId)
+        assertEquals(null, response.body()!!.items.single().endsAt)
+    }
+
+    @Test
+    fun `student profile accepts the API numeric group and decimal bodies stay numeric`() = runTest {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"email":"fixture@example.test","firstName":"Ana","lastName":"Test","grupa":1,"createdAt":"2026-10-18T00:00:00Z"}"""))
+        val json = rs.tapizlabs.lms.core.di.NetworkModule.provideJson()
+        val api = Retrofit.Builder().baseUrl(server.url("api/")).addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build().create(rs.tapizlms.sdk.generated.apis.AuthApi::class.java)
+        assertEquals(java.math.BigDecimal.ONE, api.authGetStudentProfile().body()!!.grupa)
+        assertEquals("123.45", json.encodeToString(rs.tapizlabs.lms.data.remote.ApiDecimalSerializer, java.math.BigDecimal("123.45")))
+        assertEquals("\"2026-10-18T00:00:00+02:00\"", json.encodeToString(rs.tapizlabs.lms.data.remote.ApiDateTimeSerializer, java.time.OffsetDateTime.parse("2026-10-18T00:00+02:00")))
     }
 
     private companion object {

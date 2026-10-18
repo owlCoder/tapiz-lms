@@ -1,5 +1,7 @@
 package rs.tapizlabs.lms.ui.assistant.dashboard
 
+import kotlinx.coroutines.isActive
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,27 +12,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Assignment
-import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.BarChart
-import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Lock
@@ -48,22 +39,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.ui.assistant.subjects.AssistantSubjectsViewModel
-import rs.tapizlabs.lms.ui.assistant.subjects.DashboardOverview
 import rs.tapizlabs.lms.ui.assistant.subjects.SubjectTurnout
-import rs.tapizlabs.lms.ui.components.AttendanceGauge
-import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -77,12 +62,10 @@ import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
-import rs.tapizlabs.lms.ui.gating.LockBadge
 import rs.tapizlabs.lms.ui.home.greetingEyebrow
 import rs.tapizlabs.lms.ui.home.todayLabel
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
  * Assistant home — the assistant twin of the student [HomeScreen]: the same shell
@@ -94,16 +77,15 @@ import rs.tapizlabs.lms.ui.theme.Motion
 fun AssistantDashboardScreen(
     displayName: String,
     onOpenSubject: (Subject) -> Unit,
-    onOpenSubjects: () -> Unit,
-    onOpenAttendance: () -> Unit,
     onOpenForms: () -> Unit,
     onFormsLocked: () -> Unit,
     onOpenTodos: () -> Unit,
     onOpenOfficeHours: () -> Unit,
     onOpenReports: () -> Unit,
     onReportsLocked: () -> Unit,
-    onOpenSettings: () -> Unit,
     onAvatar: () -> Unit,
+    onOpenNews: () -> Unit,
+    experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     onOverlayVisibilityChanged: (Boolean) -> Unit = {},
     vm: AssistantSubjectsViewModel = hiltViewModel(),
     dashboardVm: AssistantDashboardViewModel = hiltViewModel(),
@@ -111,6 +93,7 @@ fun AssistantDashboardScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val dashboardState by dashboardVm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
+    val experience by experienceVm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     val formsUnlocked = rs.tapizlabs.lms.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlabs.lms.data.model.FeatureKeys.FORMS)
@@ -119,25 +102,37 @@ fun AssistantDashboardScreen(
 
     androidx.activity.compose.BackHandler(enabled = searchOpen) { searchOpen = false }
 
-    val anyOverlayOpen = state.qrCreateOpen || state.liveSessionsOpen || searchOpen
+    var toolsOpen by remember { mutableStateOf(false) }
+    val lockedTools = buildSet { if (!formsUnlocked) add("forms"); if (!analyticsUnlocked) add("reports") }
+    val openTool: (String) -> Unit = { id -> when (id) {
+        "todos" -> onOpenTodos()
+        "office_hours" -> onOpenOfficeHours()
+        "forms" -> if (formsUnlocked) onOpenForms() else onFormsLocked()
+        "reports" -> if (analyticsUnlocked) onOpenReports() else onReportsLocked()
+        "news" -> onOpenNews()
+    } }
+    val anyOverlayOpen = state.qrCreateOpen || state.liveSessionsOpen || searchOpen || toolsOpen
     LaunchedEffect(anyOverlayOpen) {
         onOverlayVisibilityChanged(anyOverlayOpen)
     }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
-    // While any session is live, tick once a second and drop expired ones so the
-    // "Aktivne sesije" count/strip/list update the moment a QR window elapses.
-    LaunchedEffect(state.liveSessionCount > 0) {
-        while (state.liveSessionCount > 0) {
-            kotlinx.coroutines.delay(1000)
-            vm.pruneExpiredLiveSessions()
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    LaunchedEffect(state.liveSessionCount > 0, lifecycleOwner) {
+        if (state.liveSessionCount > 0) {
+            lifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                while (kotlinx.coroutines.currentCoroutineContext().isActive) {
+                    vm.pruneExpiredLiveSessions()
+                    kotlinx.coroutines.delay(1000)
+                }
+            }
         }
     }
-
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { onOverlayVisibilityChanged(false) } }
 
     Refreshable(
         refreshing = state.refreshing,
-        onRefresh = vm::refresh,
+        onRefresh = { vm.refresh(); dashboardVm.load(); dashboardVm.setActivityPage(1) },
         modifier = Modifier,
     ) {
         // A real Scaffold measures topBar itself and hands the content the exact
@@ -206,17 +201,6 @@ fun AssistantDashboardScreen(
                 return@LazyColumn
             }
 
-            // Identity strip — assistant's institution (university/faculty) + a live
-            // clock, replacing a redundant occupancy/session-count readout (both
-            // numbers are already shown elsewhere: turnout in the Pregled gauge below,
-            // live sessions in the CTA/live strip right under this).
-            item {
-                InstitutionClockStrip(
-                    universityName = dashboardState.universityName,
-                    facultyName = dashboardState.facultyName,
-                )
-            }
-
             // Live QR sessions strip when something is happening right now; otherwise
             // a "start a session" CTA so the dashboard always offers the next action
             // instead of leaving an empty gap below the KPIs.
@@ -226,29 +210,10 @@ fun AssistantDashboardScreen(
                 item { StartSessionCta(onClick = vm::openQrCreate) }
             }
 
-            // Quick actions grid — assistant's main tools, right after the CTA/live strip.
-            item { SectionHeader(strings.homeSectionQuickActions, Icons.Outlined.Bolt, modifier = Modifier.fillMaxWidth()) }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onOpenSubjects)
-                        CompactQuickAction(strings.assistantQuickActionTodos, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onOpenTodos)
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction(strings.assistantQuickActionOfficeHours, Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onClick = onOpenOfficeHours)
-                        CompactQuickAction(
-                            strings.subjectTabForms, Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f),
-                            locked = !formsUnlocked,
-                        ) { if (formsUnlocked) onOpenForms() else onFormsLocked() }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction(strings.assistantQuickActionCreateQr, Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
-                        CompactQuickAction(
-                            strings.assistantQuickActionReports, Icons.Outlined.Insights, Modifier.weight(1f),
-                            locked = !analyticsUnlocked,
-                        ) { if (analyticsUnlocked) onOpenReports() else onReportsLocked() }
-                    }
-                }
+            item(key = "tools") {
+                rs.tapizlabs.lms.ui.personalization.DashboardTools(
+                    assistant = true, locked = lockedTools, onOpenCatalog = { toolsOpen = true }, onOpen = openTool,
+                )
             }
 
             // 01 — KPI grid + sparklines, gated behind the same 'analytics' feature
@@ -275,7 +240,7 @@ fun AssistantDashboardScreen(
             }
 
             // 02 — session-type-tabbed bar chart + paginated subjects-by-attendance table.
-            if (!dashboardState.analyticsLocked) {
+            if (!dashboardState.analyticsLocked && experience.assistantInsights) {
                 item { SectionHeader(strings.assistantAttendanceSubjectsSectionTitle, Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
                 item {
                     AttendanceSubjectsSection(
@@ -298,6 +263,7 @@ fun AssistantDashboardScreen(
                 }
             }
 
+            if (experience.assistantActivity) {
             // 04 — recent activity feed (server-paginated, ungated — activity-log
             // isn't an analytics surface).
             item { SectionHeader(strings.assistantActivitySectionTitle, Icons.Outlined.History, modifier = Modifier.fillMaxWidth()) }
@@ -309,11 +275,17 @@ fun AssistantDashboardScreen(
                     onPageChange = dashboardVm::setActivityPage,
                 )
             }
+            }
 
             }
         }
         }
     }
+
+    rs.tapizlabs.lms.ui.personalization.FeatureHubOverlay(
+        visible = toolsOpen, assistant = true, locked = lockedTools,
+        onDismiss = { toolsOpen = false }, onOpen = { toolsOpen = false; openTool(it) },
+    )
 
     // "Kreiraj QR" quick-create overlay: pick subject + type + number → QR.
     CreateQrOverlay(
@@ -360,14 +332,14 @@ private fun LiveSessionsOverlay(
         onDismiss = onDismiss,
         heightFraction = null,
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        LazyColumn(
+            modifier = Modifier.weight(1f, fill = false).fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (sessions.isEmpty()) {
-                EmptyState(strings.assistantLiveSessionsEmptyTitle, strings.assistantLiveSessionsEmptySubtitle, icon = Icons.Outlined.QrCode2)
+                item { EmptyState(strings.assistantLiveSessionsEmptyTitle, strings.assistantLiveSessionsEmptySubtitle, icon = Icons.Outlined.QrCode2) }
             } else {
-                sessions.forEach { session ->
+                items(sessions, key = { "${it.subject.id}:${it.qr.sessionId}" }) { session ->
                     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = { onPick(session) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
@@ -398,58 +370,6 @@ private fun LiveSessionsOverlay(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CompactQuickAction(
-    label: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-    locked: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val iconTint = if (locked) AppColors.textMuted else AppColors.primary
-    val iconBg = if (locked) AppColors.cardSubtle else AppColors.accentSoft
-    val labelColor = if (locked) AppColors.textMuted else AppColors.textPrimary
-    GlassCard(
-        modifier = modifier,
-        onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-    ) {
-        Box(Modifier.fillMaxSize()) {
-            // Mini decorative doodle bleeding off the bottom-right corner — low-alpha,
-            // clipped to the card, well behind the Row content. Skipped when locked:
-            // the lock badge already occupies that corner's visual weight.
-            if (!locked) {
-                Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.20f else 0.10f),
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .offset(x = 16.dp, y = 12.dp)
-                        .size(34.dp)
-                        .rotate(-10f),
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
-                }
-                Text(
-                    text = label,
-                    modifier = Modifier.padding(start = 10.dp).weight(1f),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = labelColor,
-                    maxLines = 1,
-                )
-                if (locked) LockBadge()
             }
         }
     }
@@ -556,54 +476,6 @@ private fun StartSessionCta(onClick: () -> Unit) {
                 Text(strings.assistantStartSessionSubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
-        }
-    }
-}
-
-/**
- * Identity strip: the assistant's university + faculty name (from the assistant
- * profile endpoint) beside a live clock — replaces a redundant occupancy/session
- * readout (both already shown elsewhere on this screen) with information that's
- * actually new: who/where, and a ticking wall clock.
- */
-@Composable
-private fun InstitutionClockStrip(universityName: String?, facultyName: String?, modifier: Modifier = Modifier) {
-    val strings = LocalStrings.current
-    val c = AppColors
-    var now by remember { mutableStateOf(java.util.Date()) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            now = java.util.Date()
-            kotlinx.coroutines.delay(30_000)
-        }
-    }
-    val timeText = remember(now) {
-        java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(now)
-    }
-
-    GlassCard(modifier = modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Group, contentDescription = null, tint = c.primary, modifier = Modifier.size(20.dp)) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(
-                    universityName ?: strings.assistantInstitutionUnknown,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (universityName != null) c.textPrimary else c.textMuted,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                )
-                if (facultyName != null) {
-                    Text(facultyName, style = MaterialTheme.typography.bodySmall, color = c.textMuted, maxLines = 1)
-                }
-            }
-            Spacer(Modifier.size(12.dp))
-            Column(horizontalAlignment = Alignment.End) {
-                Text(strings.assistantClockLabel, style = MaterialTheme.typography.labelSmall, color = c.textMuted)
-                Text(timeText, style = MaterialTheme.typography.titleMedium, color = c.textPrimary, fontWeight = FontWeight.Bold)
-            }
         }
     }
 }

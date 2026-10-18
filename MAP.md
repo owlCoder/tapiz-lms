@@ -46,6 +46,8 @@ npm run generate:contracts:check
 Never hand-edit `packages/sdk/*/src/generated/`; edit contracts or SDK
 facades, regenerate, then inspect the diff.
 
+Android experience additions (2026-10-18): `ui/agenda` consumes the existing student agenda contract, now Android-targeted; `ui/personalization` and `ExperienceStore` share role-specific shortcuts/home layout and display preferences. See `apps/android/MAP.md`.
+
 ## Where to look
 
 | Task | Start here |

@@ -18,6 +18,7 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 interface CacheModule {
+    @Binds @IntoSet fun agendaRepo(impl: AgendaRepository): ClearableCache
     @Binds @IntoSet fun studentRepo(impl: StudentRepository): ClearableCache
     @Binds @IntoSet fun notificationRepo(impl: NotificationRepository): ClearableCache
     @Binds @IntoSet fun newsRepo(impl: NewsRepository): ClearableCache

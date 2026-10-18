@@ -2,17 +2,12 @@
 
 package rs.tapizlabs.lms.ui.subjects
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,68 +15,35 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.EventNote
-import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Quiz
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import rs.tapizlabs.lms.core.DateFormat
-import rs.tapizlabs.lms.data.model.Material
-import rs.tapizlabs.lms.data.model.MaterialAttachment
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.AttendanceDonut
-import rs.tapizlabs.lms.ui.components.ChartLegendRow
-import rs.tapizlabs.lms.ui.components.ChipTone
-import rs.tapizlabs.lms.ui.components.EmptyState
-import rs.tapizlabs.lms.ui.components.ErrorBanner
-import rs.tapizlabs.lms.ui.components.GlassCard
-import rs.tapizlabs.lms.ui.components.LocalToast
-import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import rs.tapizlabs.lms.ui.theme.Motion
 
 /** Localized display label for a [SubjectTab]. */
 private fun subjectTabLabel(tab: SubjectTab, strings: Strings): String = when (tab) {
@@ -106,75 +68,38 @@ internal fun SubjectTabBar(
     val strings = LocalStrings.current
     val tabs = SubjectTab.entries.filter {
         when (it) {
-            SubjectTab.Kvizovi -> showQuizzes
-            SubjectTab.Forme -> showForms
-            SubjectTab.Konsultacije -> showSlots
+            SubjectTab.Kvizovi -> showQuizzes || selected == it
+            SubjectTab.Forme -> showForms || selected == it
+            SubjectTab.Konsultacije -> showSlots || selected == it
             else -> true
         }
     }
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        tabs.forEach { t ->
-            val active = t == selected
-            val content = if (active) AppColors.primary else AppColors.textSecondary
-            // The active tab expands to show its label; inactive tabs are icon-only.
-            // This is the same pattern as the bottom nav pill, and it guarantees the
-            // label never clips regardless of tab count or screen density (the old
-            // "icon + label in every cell" overflowed "Materijali"/"Konsultacije" on
-            // narrow / high-dpi devices).
-            val weight by animateFloatAsState(
-                targetValue = if (active) 1.7f else 1f,
-                animationSpec = Motion.tabPillSpring(),
-                label = "subjectTabWeight",
-            )
+        tabs.forEach { tab ->
+            val bringIntoView = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+            LaunchedEffect(selected) { if (tab == selected) bringIntoView.bringIntoView() }
+            val active = tab == selected
             Row(
-                modifier = Modifier
-                    .weight(weight)
+                Modifier.bringIntoViewRequester(bringIntoView).heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (active) AppColors.accentSoft else Color.Transparent)
-                    .border(
-                        width = if (active) 1.dp else 0.dp,
-                        color = if (active) AppColors.primary.copy(alpha = 0.25f) else Color.Transparent,
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                    .clickableNoRipple { onSelect(t) }
-                    .padding(vertical = 9.dp, horizontal = 6.dp),
-                horizontalArrangement = Arrangement.Center,
+                    .background(if (active) AppColors.surfaceInverse else AppColors.card)
+                    .border(1.dp, if (active) AppColors.surfaceInverse else AppColors.stroke, RoundedCornerShape(12.dp))
+                    .selectable(selected = active, onClick = { onSelect(tab) }, role = androidx.compose.ui.semantics.Role.Tab)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                val tabLabel = subjectTabLabel(t, strings)
-                Icon(
-                    t.icon,
-                    contentDescription = tabLabel,
-                    tint = content,
-                    modifier = Modifier.size(16.dp),
-                )
-                AnimatedVisibility(visible = active) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Spacer(Modifier.size(6.dp))
-                        Text(
-                            tabLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = content,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            softWrap = false,
-                        )
-                    }
-                }
+                val tint = if (active) AppColors.textInverse else AppColors.textSecondary
+                Icon(tab.icon, null, tint = tint, modifier = Modifier.size(18.dp))
+                Text(subjectTabLabel(tab, strings), style = MaterialTheme.typography.labelLarge, color = tint)
             }
         }
     }
 }
 
-/** A month group header inside the Termini timeline. */
 @Composable
 internal fun MonthHeader(month: String, count: Int, modifier: Modifier = Modifier) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.padding(top = 2.dp, bottom = 2.dp)) {

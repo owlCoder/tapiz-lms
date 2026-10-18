@@ -1,6 +1,8 @@
 package rs.tapizlabs.lms.ui.settings
 
 import androidx.biometric.BiometricManager
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +16,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
@@ -61,18 +65,29 @@ import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onScanLogin: () -> Unit,
+    onOpenProfile: () -> Unit,
+    assistant: Boolean = false,
+    onOpenLicense: (() -> Unit)? = null,
+    experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     appLockVm: AppLockSettingsViewModel,
     themeVm: ThemeViewModel = hiltViewModel(),
     languageVm: LanguageViewModel = hiltViewModel(),
 ) {
+    val experience by experienceVm.state.collectAsStateWithLifecycle()
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val language by languageVm.language.collectAsStateWithLifecycle()
     val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     var settingsQuery by rememberSaveable { mutableStateOf("") }
     fun matches(vararg labels: String) =
-        settingsQuery.isBlank() ||
-            labels.any { it.contains(settingsQuery.trim(), ignoreCase = true) }
+        rs.tapizlabs.lms.core.matchesSearch(settingsQuery, *labels)
+
+    val appearance = matches(strings.settingsThemeKeyword, strings.sectionAppearance, strings.sectionLanguage, strings.themeAuto, strings.themeLight, strings.themeDark, strings.displayDensity, strings.displayCompact, strings.displayContrast)
+    val account = matches(strings.sectionAccount, strings.scanQrLoginTitle, strings.scanQrLoginSubtitle, strings.settingsProfile, strings.settingsProfileHint)
+    val lock = matches(strings.appLockSectionTitle, strings.appLockSectionSubtitle, strings.appLockBiometricSwitchLabel, "PIN")
+    val home = matches(strings.settingsHomeKeyword, strings.dashboardCustomize, strings.dashboardCustomizeHint, strings.toolsPinned)
+    val license = assistant && matches(strings.sectionLicense)
+    val about = matches(strings.sectionMore, strings.aboutAppTitle, strings.aboutAppSubtitle)
 
     val toast = LocalToast.current
     val context = LocalContext.current
@@ -92,7 +107,7 @@ fun SettingsScreen(
 
     GradientBackground {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().statusBarsPadding(),
+            modifier = Modifier.fillMaxSize().statusBarsPadding().imePadding(),
             contentPadding =
                 PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -100,7 +115,7 @@ fun SettingsScreen(
             item {
                 StatusStylePageHeader(
                     strings.navSettingsTitle,
-                    strings.navSettingsSubtitle,
+                    if (assistant) strings.navSettingsSubtitleAssistant else strings.navSettingsSubtitle,
                     icon = Icons.Outlined.Settings,
                 )
             }
@@ -112,10 +127,21 @@ fun SettingsScreen(
                     strings.settingsSearchPlaceholder,
                 )
             }
-            if (matches(strings.sectionAppearance, strings.sectionLanguage)) {
+            if (!appearance && !account && !lock && !home && !license && !about) {
+                item { rs.tapizlabs.lms.ui.components.EmptyState(strings.settingsNoResults, strings.settingsNoResultsHint, Icons.Outlined.Settings) }
+            }
+            if (appearance) {
                 // Appearance / theme
                 item { SectionHeader(strings.sectionAppearance, Icons.Outlined.Palette) }
                 item { ThemePickerCard(selected = theme, onSelect = themeVm::setTheme) }
+                item {
+                    GlassCard {
+                        Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                            rs.tapizlabs.lms.ui.personalization.ExperienceToggle(strings.displayCompact, strings.displayDensityHint, experience.compact, experienceVm::setCompact)
+                            rs.tapizlabs.lms.ui.personalization.ExperienceToggle(strings.displayContrast, strings.displayContrastHint, experience.highContrast, experienceVm::setHighContrast)
+                        }
+                    }
+                }
 
                 // Language — wired end-to-end but hidden until the English dictionary is
                 // complete (LANGUAGE_SELECTION_ENABLED).
@@ -126,13 +152,7 @@ fun SettingsScreen(
                     }
                 }
             }
-            if (
-                matches(
-                    strings.sectionAccount,
-                    strings.scanQrLoginTitle,
-                    strings.scanQrLoginSubtitle,
-                )
-            ) {
+            if (account) {
                 // Account — login via QR (scan the code shown on tapiz.site to log the
                 // web session in with this account).
                 item { SectionHeader(strings.sectionAccount, Icons.Outlined.AccountCircle) }
@@ -145,16 +165,20 @@ fun SettingsScreen(
                     )
                 }
 
-                // (Security — password / 2FA / deactivate — now lives in the Profile sheet.)
+                item {
+                    SettingsNavRow(Icons.Outlined.AccountCircle, strings.settingsProfile, strings.settingsProfileHint, onOpenProfile)
+                }
 
             }
-            if (
-                matches(
-                    strings.appLockSectionTitle,
-                    strings.appLockSectionSubtitle,
-                    strings.appLockBiometricSwitchLabel,
-                )
-            ) {
+            if (home) {
+                item { SectionHeader(strings.dashboardCustomize, androidx.compose.material.icons.Icons.Outlined.Home) }
+                item { rs.tapizlabs.lms.ui.personalization.CustomizeHomeCard(assistant, experienceVm) }
+            }
+            if (license && onOpenLicense != null) {
+                item { SectionHeader(strings.sectionLicense, androidx.compose.material.icons.Icons.Outlined.WorkspacePremium) }
+                item { rs.tapizlabs.lms.ui.assistant.settings.LicenseSummaryCard(rs.tapizlabs.lms.ui.gating.LocalEntitlements.current, onOpenLicense) }
+            }
+            if (lock) {
                 // App lock — device-level PIN/biometric gate, independent of login.
                 item { SectionHeader(strings.appLockSectionTitle, Icons.Outlined.Lock) }
                 item {
@@ -225,7 +249,7 @@ fun SettingsScreen(
                     }
                 }
             }
-            if (matches(strings.sectionMore, strings.aboutAppTitle, strings.aboutAppSubtitle)) {
+            if (about) {
                 // About
                 item { SectionHeader(strings.sectionMore, Icons.Outlined.Info) }
                 item {
@@ -265,7 +289,8 @@ fun PinSetupSheet(
     ) {
         Column(
             modifier =
-                Modifier.fillMaxWidth()
+                Modifier.weight(1f, fill = false).fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .imePadding()
                     .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),

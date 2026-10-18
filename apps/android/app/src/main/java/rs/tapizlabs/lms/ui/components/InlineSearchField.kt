@@ -68,12 +68,9 @@ fun InlineSearchField(
             )
         }
         if (value.isNotEmpty()) {
-            Icon(
-                Icons.Outlined.Close,
-                contentDescription = LocalStrings.current.searchClearDescription,
-                tint = AppColors.textMuted,
-                modifier = Modifier.size(20.dp).clip(RoundedCornerShape(50)).clickableNoRipple { onValueChange("") },
-            )
+            androidx.compose.material3.IconButton(onClick = { onValueChange("") }, modifier = Modifier.size(44.dp)) {
+                Icon(Icons.Outlined.Close, LocalStrings.current.searchClearDescription, tint = AppColors.textMuted, modifier = Modifier.size(20.dp))
+            }
         }
     }
 }

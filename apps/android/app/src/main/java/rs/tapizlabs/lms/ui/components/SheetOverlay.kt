@@ -8,19 +8,21 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.DarkColors
 import rs.tapizlabs.lms.ui.theme.Motion
@@ -60,14 +61,16 @@ fun SheetOverlay(
     icon: ImageVector? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    androidx.activity.compose.BackHandler(enabled = visible, onBack = onDismiss)
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(Motion.enterTween(Motion.Normal)),
         exit = fadeOut(Motion.exitTween(Motion.Normal)),
     ) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 // Web scrim: ink-000 at 45% (dark) — always the dark-mode ink
                 // canvas colour regardless of the active theme, so a scrim stays
                 // dark in both light and dark mode. Read from DarkColors (not
@@ -87,7 +90,7 @@ fun SheetOverlay(
                         .fillMaxWidth()
                         // Fixed fraction, or wrap to content (e.g. the compact QR
                         // scanner sheet) when heightFraction is null.
-                        .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction.coerceAtMost(0.80f)) else Modifier)
+                        .then(if (heightFraction != null) Modifier.height(maxHeight * heightFraction.coerceIn(0.2f, 0.80f)) else Modifier.heightIn(max = maxHeight * 0.80f))
                         .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                         .background(AppColors.card)
                         // Web modal/side-panel: flat opaque surface, no shadow —
@@ -156,6 +159,9 @@ fun SheetOverlay(
                                     color = AppColors.textMuted,
                                 )
                             }
+                        }
+                        androidx.compose.material3.IconButton(onClick = onDismiss, modifier = Modifier.size(44.dp)) {
+                            Icon(androidx.compose.material.icons.Icons.Outlined.Close, rs.tapizlabs.lms.ui.i18n.LocalStrings.current.actionClose, tint = AppColors.textSecondary)
                         }
                     }
                     content()

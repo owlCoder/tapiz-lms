@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.remote.AssistantApi
 import rs.tapizlabs.lms.data.remote.AuthInterceptor
 import rs.tapizlabs.lms.data.remote.SessionAuthenticator
 import rs.tapizlabs.lms.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.AgendaApi
 import rs.tapizlms.sdk.generated.apis.ActivityLogApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.AuthApi
@@ -36,8 +37,8 @@ import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.StudentsApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import rs.tapizlms.sdk.generated.apis.TodosApi
-import rs.tapizlms.sdk.generated.infrastructure.BigDecimalAdapter
-import rs.tapizlms.sdk.generated.infrastructure.OffsetDateTimeAdapter
+import rs.tapizlabs.lms.data.remote.ApiDecimalSerializer
+import rs.tapizlabs.lms.data.remote.ApiDateTimeSerializer
 import java.math.BigDecimal
 import java.time.OffsetDateTime
 import java.util.concurrent.TimeUnit
@@ -46,6 +47,9 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+    @Provides @Singleton
+    fun provideAgendaApi(retrofit: Retrofit): AgendaApi = retrofit.create(AgendaApi::class.java)
+
 
     @Provides
     @Singleton
@@ -58,8 +62,8 @@ object NetworkModule {
         // scoresheet maxPoints/passThreshold/absenceThreshold. OffsetDateTime: office-hours
         // create/update slot request bodies (startsAt/endsAt).
         serializersModule = SerializersModule {
-            contextual(BigDecimal::class, BigDecimalAdapter)
-            contextual(OffsetDateTime::class, OffsetDateTimeAdapter)
+            contextual(BigDecimal::class, ApiDecimalSerializer)
+            contextual(OffsetDateTime::class, ApiDateTimeSerializer)
         }
     }
 
@@ -99,6 +103,7 @@ object NetworkModule {
         Retrofit.Builder()
             .baseUrl(BuildConfig.API_BASE_URL)
             .client(client)
+            .addConverterFactory(rs.tapizlabs.lms.data.remote.ApiQueryConverters)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
 

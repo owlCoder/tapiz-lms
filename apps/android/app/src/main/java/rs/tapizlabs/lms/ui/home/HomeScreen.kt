@@ -4,9 +4,6 @@ package rs.tapizlabs.lms.ui.home
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -14,9 +11,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,23 +19,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.EmojiEvents
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,12 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -63,7 +44,6 @@ import rs.tapizlabs.lms.core.DateFormat
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.ChipTone
-import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.NoticeBanner
@@ -81,17 +61,29 @@ fun HomeScreen(
     displayName: String,
     notificationCount: Int,
     onOpenSubject: (Subject) -> Unit,
-    onGoSubjects: () -> Unit,
-    onGoAttendance: () -> Unit,
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
     onGoScores: () -> Unit,
     onGoCalendar: () -> Unit,
     onSearch: () -> Unit,
+    onGoWeek: () -> Unit,
+    onGoNews: () -> Unit,
+    onOverlayVisibilityChanged: (Boolean) -> Unit,
+    experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     vm: HomeViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
+    val experience by experienceVm.state.collectAsStateWithLifecycle()
+    var toolsOpen by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(toolsOpen) { onOverlayVisibilityChanged(toolsOpen) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { onOverlayVisibilityChanged(false) } }
+    val openTool: (String) -> Unit = { id -> when (id) {
+        "week" -> onGoWeek()
+        "scores" -> onGoScores()
+        "calendar" -> onGoCalendar()
+        "news" -> onGoNews()
+    } }
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
@@ -158,9 +150,13 @@ fun HomeScreen(
             return@LazyColumn
         }
 
+        item(key = "tools") {
+            rs.tapizlabs.lms.ui.personalization.DashboardTools(assistant = false, onOpenCatalog = { toolsOpen = true }, onOpen = openTool)
+        }
+
         // Recent activity — the most recent session, with a relative day
         // ("danas" / "pre 3 dana") so the dashboard always shows what just happened.
-        state.latestActivity?.let { latest ->
+        state.latestActivity?.takeIf { experience.studentActivity }?.let { latest ->
             item { SectionHeader(strings.homeSectionActivity, Icons.Outlined.History) }
             item { LatestActivityCard(latest) { onOpenSubject(latest.subject) } }
         }
@@ -169,7 +165,7 @@ fun HomeScreen(
         // chart (the donut overview lives on the Prisustvo tab, so the two screens
         // don't repeat the same graphic).
         val withData = state.perSubjectAttendance.filter { it.total > 0 }
-        if (withData.isNotEmpty()) {
+        if (experience.studentInsights && withData.isNotEmpty()) {
             item {
                 SectionHeader(strings.homeSectionAttendanceBySubject, Icons.Outlined.CheckCircle, modifier = Modifier.fillMaxWidth()) {
                     if (state.atRiskCount > 0) {
@@ -178,23 +174,6 @@ fun HomeScreen(
                 }
             }
             item { AttendanceBars(withData) { onOpenSubject(it) } }
-        }
-
-        // Quick shortcuts — Moji poeni / Predmeti / Prisustvo. "Skener" was dropped
-        // (2026-07-10 design audit): it duplicated the Prisustvo tab's own Skener
-        // sub-tab, the same scan flow one tap away via the bottom nav.
-        item { SectionHeader(strings.homeSectionQuickActions, Icons.Outlined.QrCodeScanner) }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction(strings.homeQuickActionMyScores, Icons.Outlined.EmojiEvents, Modifier.weight(1f), onClick = onGoScores)
-                    QuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction(strings.homeQuickActionAttendance, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
-                    QuickAction(strings.homeQuickActionCalendar, Icons.Outlined.CalendarMonth, Modifier.weight(1f), onClick = onGoCalendar)
-                }
-            }
         }
 
         // Calendar + agenda
@@ -211,8 +190,8 @@ fun HomeScreen(
             AnimatedContent(
                 targetState = monthExpanded,
                 transitionSpec = {
-                    (fadeIn(tween(220)) + expandVertically(tween(260)))
-                        .togetherWith(fadeOut(tween(160)) + shrinkVertically(tween(220)))
+                    (fadeIn(Motion.enterTween(Motion.Normal)) + expandVertically(Motion.enterTween(Motion.Slow)))
+                        .togetherWith(fadeOut(Motion.exitTween(Motion.Fast)) + shrinkVertically(Motion.enterTween(Motion.Normal)))
                 },
                 label = "calendarExpand",
             ) { expanded ->
@@ -251,4 +230,9 @@ fun HomeScreen(
     }
     }
     }
+    rs.tapizlabs.lms.ui.personalization.FeatureHubOverlay(
+        visible = toolsOpen, assistant = false, onDismiss = { toolsOpen = false },
+        onOpen = { toolsOpen = false; openTool(it) },
+    )
+
 }

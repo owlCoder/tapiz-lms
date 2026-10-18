@@ -9,4 +9,5 @@ val SrStrings: Strings = Strings().apply {
     applySr1(this)
     applySr2(this)
     applySr3(this)
+    applySrExperience(this)
 }

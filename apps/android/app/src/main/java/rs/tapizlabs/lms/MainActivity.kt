@@ -57,7 +57,7 @@ class MainActivity : FragmentActivity() {
                     android.content.res.Configuration.UI_MODE_NIGHT_YES
         }
         window.setBackgroundDrawable(
-            ColorDrawable(if (dark) AndroidColor.parseColor("#0A0E14") else AndroidColor.parseColor("#E8F4F8")),
+            ColorDrawable(if (dark) AndroidColor.parseColor("#0C0C0E") else AndroidColor.parseColor("#F7F7F8")),
         )
         enableEdgeToEdge()
         // Request the highest available refresh rate on 90/120 Hz displays.
@@ -81,7 +81,9 @@ class MainActivity : FragmentActivity() {
             // Keep the non-composable snapshot (ViewModel/repository/core error
             // messages) in sync with the active language.
             CurrentStrings.value = stringsFor(language)
-            TapizStudentTheme(pref = pref, skin = skin) {
+            val experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel()
+            val experience by experienceVm.state.collectAsStateWithLifecycle()
+            TapizStudentTheme(pref = pref, skin = skin, experience = experience) {
                 CompositionLocalProvider(LocalStrings provides stringsFor(language)) {
                     RootNavigation(appNavController = appNavController)
                 }
