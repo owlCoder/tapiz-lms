@@ -31,7 +31,7 @@ export function Timeline({ items, className = "" }: TimelineProps) {
           <span className="min-w-0 flex-1 pb-2">
             <span className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-semibold text-(--tapiz-text-primary)">{item.title}</span>
-              {item.time ? <span className="text-[11px] font-medium text-(--tapiz-text-muted)">{item.time}</span> : null}
+              {item.time ? <span className="text-[0.6875rem] font-medium text-(--tapiz-text-muted)">{item.time}</span> : null}
             </span>
             {item.description ? <span className="mt-1 block text-sm text-(--tapiz-text-secondary)">{item.description}</span> : null}
           </span>

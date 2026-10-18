@@ -114,7 +114,10 @@ export function SidePanel({
 
   // Transform/transition applied inline (not Tailwind) so the GPU-composited slide works
   // in any consumer regardless of its Tailwind `@source` scan; reduced-motion disables it.
-  const hiddenOffset = side === "right" ? "100%" : "-100%";
+  // On desktop the panel floats inside the viewport like the app sheet, so it has to
+  // travel its own width plus the inset to leave the screen completely.
+  const inset = isMobile ? "0px" : "0.75rem";
+  const hiddenOffset = side === "right" ? `calc(100% + ${inset})` : `calc(-100% - ${inset})`;
   const panelStyle: React.CSSProperties = {
     maxWidth: isMobile ? "100%" : `${widthRem[width]}rem`,
     transform: shown ? "translateX(0)" : `translateX(${hiddenOffset})`,
@@ -127,11 +130,11 @@ export function SidePanel({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className={`fixed inset-0 z-50 flex backdrop-blur-xs ${
+      className={`tapiz-backdrop fixed inset-0 z-50 flex ${
         side === "right" ? "justify-end" : "justify-start"
       } ${shown ? "opacity-100" : "opacity-0"}`}
       style={{
-        background: "color-mix(in srgb, var(--color-ink-000) 45%, transparent)",
+        padding: inset,
         transition: reduceMotion ? "none" : `opacity ${TRANSITION_MS}ms ${TRANSITION_EASE}`,
         // Chromium insets fixed elements by the root's reserved scrollbar gutter
         // (scrollbar-gutter: stable in theme.css) — extend past it so the panel
@@ -143,35 +146,31 @@ export function SidePanel({
       onTouchMove={(e) => e.preventDefault()}
     >
       <div
-        className={`relative isolate flex h-full max-sm:h-dvh w-full flex-col overflow-hidden bg-ink-200 ${
-          side === "right"
-            ? "rounded-l-2xl border-l border-border-hi max-sm:rounded-none max-sm:border-l-0"
-            : "rounded-r-2xl border-r border-border-hi max-sm:rounded-none max-sm:border-r-0"
-        }`}
+        className="tapiz-dialog relative isolate flex h-full max-sm:h-dvh w-full flex-col overflow-hidden max-sm:rounded-none max-sm:border-0"
         style={panelStyle}
       >
         {icon ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <span className="absolute -right-8 top-28 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
-            <span className="absolute -bottom-9 -left-8 h-24 w-24 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <span className="absolute -right-8 bottom-24 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
+            <span className="absolute -right-6 -top-9 h-20 w-20 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
           </div>
         ) : (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <span className="absolute -right-8 top-28 h-24 w-24 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
-            <span className="absolute -bottom-9 -left-8 h-24 w-24 rounded-full border-2 border-current tapiz-glyph-soft" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <span className="absolute -right-8 bottom-24 h-24 w-24 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
+            <span className="absolute -right-6 -top-9 h-20 w-20 rounded-full border-2 border-current tapiz-glyph-soft" />
           </div>
         )}
-        <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-4 py-3.5 sm:px-5">
+        <div className="tapiz-dialog-head relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center tapiz-icon-tile rounded-2xl">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center tapiz-icon-tile rounded-xl">
                 {icon}
               </div>
             )}
             <div className="min-w-0">
-              <h3 id={titleId} className="truncate font-display text-base font-semibold text-txt-1">{title}</h3>
+              <h3 id={titleId} className="truncate font-display text-base font-semibold tracking-tight text-txt-1">{title}</h3>
               {subtitle && (
-                <p className="mt-0.5 truncate text-[13px] text-txt-3">{subtitle}</p>
+                <p className="mt-0.5 truncate text-[0.8125rem] text-txt-3">{subtitle}</p>
               )}
             </div>
           </div>
@@ -181,20 +180,20 @@ export function SidePanel({
               onClick={onClose}
               aria-label={closeLabel}
               title={closeLabel}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border-hi hover:bg-ink-300 hover:text-txt-1"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border hover:bg-ink-300 hover:text-txt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/45"
             >
               <X size={16} />
             </button>
           )}
         </div>
         <div
-          className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5"
+          className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5"
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
         >
           {children}
         </div>
-        {footer && <div className="relative z-10 shrink-0 border-t border-border/60 bg-ink-200/92 px-4 py-3 sm:px-5">{footer}</div>}
+        {footer && <div className="tapiz-dialog-foot relative z-10 shrink-0 px-4 py-3.5 sm:px-5">{footer}</div>}
       </div>
     </div>,
     document.body,

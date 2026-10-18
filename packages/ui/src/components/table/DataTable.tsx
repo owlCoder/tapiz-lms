@@ -126,7 +126,7 @@ export function DataTable<T>({
         <thead>
           <tr className="tapiz-table-head">
             {columns.map((column) => {
-              const baseClass = `${densityHeaderClass} ${stickyHeader ? "sticky top-0 z-10" : ""} ${ALIGN_CLASS[column.align ?? "left"]} text-[11px] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap`;
+              const baseClass = `${densityHeaderClass} ${stickyHeader ? "sticky top-0 z-10" : ""} ${ALIGN_CLASS[column.align ?? "left"]} text-[0.6875rem] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap`;
 
               if (!column.sortable || !column.sortAccessor) {
                 return (
@@ -166,7 +166,7 @@ export function DataTable<T>({
               );
             })}
             {hasActions && (
-              <th scope="col" className="px-3 py-2.5 text-right text-[11px] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap" />
+              <th scope="col" className="px-3 py-2.5 text-right text-[0.6875rem] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap" />
             )}
           </tr>
         </thead>

@@ -26,7 +26,7 @@ export function ToggleGroup({ options, value, onChange, className = "", fullWidt
             type="button"
             disabled={option.disabled}
             onClick={() => onChange?.(option.value)}
-            className={`rounded-md px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${fullWidth ? "flex-1" : ""} ${selected ? "bg-(--tapiz-bg-surface) text-(--tapiz-text-primary) shadow-[inset_0_-2px_0_var(--tapiz-accent)]" : "text-(--tapiz-text-muted) hover:text-(--tapiz-text-primary)"}`}
+            className={`rounded-md px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${fullWidth ? "flex-1" : ""} ${selected ? "bg-(--tapiz-bg-surface) text-(--tapiz-text-primary) shadow-[inset_0_-2px_0_var(--tapiz-selected)]" : "text-(--tapiz-text-muted) hover:text-(--tapiz-text-primary)"}`}
           >
             {option.label}
           </button>

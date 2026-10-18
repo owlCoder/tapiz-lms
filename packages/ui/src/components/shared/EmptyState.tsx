@@ -99,7 +99,7 @@ export function ErrorState({
   return (
     <div className="relative overflow-hidden rounded-2xl border border-warn/40 bg-ink-200/80 px-5 py-10 text-center shadow-sm">
       <div className="mb-4 flex justify-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-warn/30 bg-tint-peach text-warn">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-warn/30 bg-warn/10 text-warn">
           <Info size={20} />
         </span>
       </div>

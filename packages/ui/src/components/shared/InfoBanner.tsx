@@ -23,9 +23,9 @@ export function InfoBanner(props: InfoBannerProps) {
     const { text, variant = "info", className = "" } = props;
     const styles =
       variant === "warn"
-        ? "bg-tint-peach border-signal-400/25 text-signal-500"
+        ? "bg-(--tapiz-warning-soft) border-(--tapiz-warning)/30 text-(--tapiz-warning)"
         : variant === "lock"
-          ? "bg-tint-peach border-signal-400/30 text-signal-500"
+          ? "bg-(--tapiz-warning-soft) border-(--tapiz-warning)/30 text-(--tapiz-warning)"
           : "bg-(--tapiz-bg-surface-muted) border-(--tapiz-card-border) text-txt-2";
 
     // Info stays neutral (secondary text and icon) so it never competes with the page's primary action.

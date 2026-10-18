@@ -16,7 +16,7 @@ export function MockupFrame({ children, title, toolbar, className = "" }: Mockup
           <span className="h-2.5 w-2.5 rounded-full border border-(--tapiz-border-strong) bg-(--tapiz-warning)" />
           <span className="h-2.5 w-2.5 rounded-full border border-(--tapiz-border-strong) bg-(--tapiz-success)" />
         </div>
-        {title ? <div className="text-[11px] font-medium text-(--tapiz-text-muted)">{title}</div> : null}
+        {title ? <div className="text-[0.6875rem] font-medium text-(--tapiz-text-muted)">{title}</div> : null}
         <div>{toolbar}</div>
       </div>
       <div className="p-4">{children}</div>

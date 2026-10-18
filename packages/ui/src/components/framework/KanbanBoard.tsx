@@ -45,7 +45,7 @@ export function KanbanBoard({ columns, className = "" }: KanbanBoardProps) {
               <article key={item.id} className={`rounded-md border-l-2 bg-(--tapiz-bg-surface) p-3 shadow-(--tapiz-shadow-sm) ${toneClasses[item.tone ?? "default"]}`}>
                 <h4 className="text-sm font-medium text-(--tapiz-text-primary)">{item.title}</h4>
                 {item.description ? <p className="mt-1 text-xs leading-5 text-(--tapiz-text-muted)">{item.description}</p> : null}
-                {item.meta ? <div className="mt-3 font-mono text-[11px] text-(--tapiz-text-muted)">{item.meta}</div> : null}
+                {item.meta ? <div className="mt-3 font-mono text-[0.6875rem] text-(--tapiz-text-muted)">{item.meta}</div> : null}
               </article>
             ))}
           </div>

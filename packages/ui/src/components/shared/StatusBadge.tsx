@@ -17,7 +17,7 @@ export interface StatusBadgeProps extends BaseProps {
 }
 
 const BASE =
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold";
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-semibold";
 
 const variantStyles: Record<StatusBadgeVariant, string> = {
   default: "border-(--tapiz-border-strong) text-(--tapiz-text-secondary) bg-(--tapiz-bg-surface-muted)",

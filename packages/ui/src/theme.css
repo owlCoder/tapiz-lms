@@ -36,6 +36,12 @@
 
   --color-warn: #f24f63;
   --color-good: #48a651;
+  /* Amber caution tone (between good and warn). The signal ramp is a brand accent, not a
+     status color, so caution states must not borrow it. */
+  --color-warning: #ffb800;
+  /* Categorical hue for data that needs a fourth series color (e.g. session types) without
+     borrowing a status color. Not for interface chrome. */
+  --color-cat-violet: #b49cf7;
 
   /* Pastel tint pair — soft brand-tinted fills for banners, empty states,
      illustration backdrops. Dark theme: ink-based tints; light theme
@@ -274,12 +280,13 @@
 
   --tapiz-success: var(--color-good);
   --tapiz-success-soft: color-mix(in srgb, var(--color-good) 12%, transparent);
-  --tapiz-warning: #ffb800;
+  --tapiz-warning: var(--color-warning);
   --tapiz-warning-soft: rgba(255, 184, 0, 0.12);
   --tapiz-danger: var(--color-warn);
   --tapiz-danger-soft: rgba(242, 79, 99, 0.12);
-  --tapiz-info: var(--color-primary-300);
-  --tapiz-info-soft: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+  /* Info is neutral (monochrome chrome); the accent stays for links, focus and data. */
+  --tapiz-info: var(--color-txt-2);
+  --tapiz-info-soft: color-mix(in srgb, var(--color-txt-1) 7%, transparent);
 
   --tapiz-shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
   --tapiz-shadow-md: 0 16px 44px rgba(0,0,0,0.28);
@@ -326,7 +333,7 @@
   --tapiz-card-border: color-mix(in srgb, var(--color-border) 85%, transparent);
   --tapiz-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 36px -26px rgba(0, 0, 0, 0.55);
   --tapiz-card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.3), 0 26px 48px -26px rgba(0, 0, 0, 0.7);
-  --tapiz-card-border-hover: color-mix(in srgb, var(--color-primary-300) 35%, var(--color-border));
+  --tapiz-card-border-hover: color-mix(in srgb, var(--color-txt-1) 16%, var(--color-border));
   --tapiz-icon-tile-bg: var(--color-txt-1);
   --tapiz-icon-tile-fg: var(--color-ink-200);
   /* Selected/on state of controls (switches, checkboxes, active menu items, pagination).
@@ -334,7 +341,7 @@
   --tapiz-selected: var(--color-txt-1);
   --tapiz-selected-fg: var(--color-ink-200);
   --tapiz-selected-soft: color-mix(in srgb, var(--color-txt-1) 7%, transparent);
-  --tapiz-selected-border: color-mix(in srgb, var(--color-txt-1) 22%, transparent);
+  --tapiz-selected-border: color-mix(in srgb, var(--color-txt-1) 15%, transparent);
   /* Decorative icon tiles (`tapiz-icon-tile`). On dark a solid white square is the brightest
      thing on screen, so tiles are a raised ink surface with a light glyph; the strong
      inverse pair above stays for active tabs, chips and the scan button. */
@@ -347,20 +354,24 @@
   --tapiz-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
   --tapiz-btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 4px rgba(0, 0, 0, 0.32), 0 10px 22px -10px rgba(0, 0, 0, 0.6);
   --tapiz-btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  /* Secondary controls sit one step above the surface they are on: on dark the plain
+     surface fill read as a hole in raised dialog footers. */
+  --tapiz-btn-secondary-bg: color-mix(in srgb, var(--color-txt-1) 4%, var(--color-ink-200));
+  --tapiz-btn-secondary-bg-hover: color-mix(in srgb, var(--color-txt-1) 8%, var(--color-ink-200));
 
   /* PageHeader: the card surface with a quiet accent/signal glow in the corners. */
   --tapiz-header-bg:
-    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--tapiz-accent) 16%, transparent) 0%, transparent 52%),
-    radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--tapiz-signal) 7%, transparent) 0%, transparent 60%),
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--tapiz-accent) 8%, transparent) 0%, transparent 52%),
+    radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--color-txt-1) 2.5%, transparent) 0%, transparent 60%),
     var(--tapiz-card-bg);
 
-  /* Decorative edge glyphs (PageHeader, EmptyState, SidePanel, dialogs). The
-     light theme needs an ink tone and a higher opacity: the accent at 7% on a
-     white surface is practically invisible, while on dark ink it reads fine. */
-  --tapiz-glyph-color: var(--tapiz-accent);
+  /* Decorative edge glyphs (PageHeader, EmptyState, SidePanel, dialogs) are
+     monochrome ink in both themes; the light theme needs a higher opacity
+     because ink at 6% on a white surface is practically invisible. */
+  --tapiz-glyph-color: var(--color-txt-1);
   --tapiz-empty-glyph-opacity: 0.7;
-  --tapiz-glyph-opacity: 0.08;
-  --tapiz-glyph-opacity-soft: 0.05;
+  --tapiz-glyph-opacity: 0.06;
+  --tapiz-glyph-opacity-soft: 0.04;
 
   --color-icon-bg: var(--color-primary-950);
   --btn-primary-color: var(--tapiz-accent-contrast);
@@ -390,6 +401,8 @@ html:not(.dark) {
   --color-signal-500: #c93a20;
   --color-warn: #cb3446;
   --color-good: #327338;
+  --color-warning: #b45309;
+  --color-cat-violet: #6d4fc2;
 
   --color-tint-lavender: #f3effc;
   --color-tint-peach: #fef0e7;
@@ -418,12 +431,12 @@ html:not(.dark) {
 
   --tapiz-success: var(--color-good);
   --tapiz-success-soft: rgba(50, 115, 56, 0.10);
-  --tapiz-warning: #b45309;
+  --tapiz-warning: var(--color-warning);
   --tapiz-warning-soft: rgba(180, 83, 9, 0.10);
   --tapiz-danger: var(--color-warn);
   --tapiz-danger-soft: rgba(203, 52, 70, 0.10);
-  --tapiz-info: var(--color-primary-300);
-  --tapiz-info-soft: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
+  --tapiz-info: var(--color-txt-2);
+  --tapiz-info-soft: color-mix(in srgb, var(--color-txt-1) 6%, transparent);
 
   --tapiz-shadow-sm: 0 1px 2px rgba(23,19,33,0.06);
   --tapiz-shadow-md: 0 18px 42px rgba(23,19,33,0.08);
@@ -451,6 +464,8 @@ html:not(.dark) {
   --tapiz-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(23, 19, 33, 0.16), 0 6px 14px -8px rgba(23, 19, 33, 0.45);
   --tapiz-btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 4px rgba(23, 19, 33, 0.18), 0 10px 20px -10px rgba(23, 19, 33, 0.5);
   --tapiz-btn-shadow: 0 1px 2px rgba(23, 19, 33, 0.06);
+  --tapiz-btn-secondary-bg: var(--tapiz-bg-surface);
+  --tapiz-btn-secondary-bg-hover: var(--tapiz-bg-surface-muted);
   --tapiz-header-bg:
     radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--tapiz-accent) 10%, transparent) 0%, transparent 52%),
     radial-gradient(80% 140% at 0% 100%, color-mix(in srgb, var(--tapiz-signal) 6%, transparent) 0%, transparent 60%),
@@ -466,7 +481,7 @@ html:not(.dark) {
 }
 
 /* ---------------------------------------------------------------------------
-   Brand palette (blue ink, sky-blue accent, teal signal)
+   Brand palette (neutral ink in dark, slate ink in light, sky-blue accent, teal signal)
    ---------------------------------------------------------------------------
    The app has one palette in light and dark; the former color skins were
    removed (2026-10-16). These blocks re-color the primitive ramps declared in
@@ -474,18 +489,20 @@ html:not(.dark) {
    specificity (`html:root`) is deliberate: the ramps above are the 2.x
    Ink & Ember defaults and must not win. Status colors stay as declared above. */
 
+/* Dark ink is neutral black/graphite (no blue cast, since 2026-10-18): the
+   interface is black and white, the blue accent is reserved for details. */
 html:root {
-  --color-ink-000: #0a0d15;
-  --color-ink-100: #0d111c;
-  --color-ink-200: #121724;
-  --color-ink-300: #1a2030;
-  --color-ink-400: #242b3c;
-  --color-ink-500: #2c3446;
-  --color-border: #242b3c;
-  --color-border-hi: #3a4256;
-  --color-txt-2: #d0d3da;
-  --color-txt-3: #a0a6b2;
-  --color-txt-4: #707786;
+  --color-ink-000: #08080a;
+  --color-ink-100: #0c0c0e;
+  --color-ink-200: #121214;
+  --color-ink-300: #19191c;
+  --color-ink-400: #232327;
+  --color-ink-500: #2d2d32;
+  --color-border: #242428;
+  --color-border-hi: #36363c;
+  --color-txt-2: #d4d4d8;
+  --color-txt-3: #a1a1aa;
+  --color-txt-4: #71717a;
 
   --color-primary-50: #eff6ff;
   --color-primary-100: #e0edfe;
@@ -503,8 +520,11 @@ html:root {
   --color-signal-400: #17b3a3;
   --color-signal-500: #0f9184;
 
-  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-200));
+  --color-tint-lavender: color-mix(in srgb, var(--color-txt-1) 4%, var(--color-ink-200));
   --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+  /* Neutral icon chip (MetricCard, FeatureCard); tailwind-theme.css still declares the
+     2.x purple value later in the cascade, so the palette block has to own it. */
+  --color-icon-bg: color-mix(in srgb, var(--color-txt-1) 6%, var(--color-ink-300));
 }
 
 html:root:not(.dark) {
@@ -530,6 +550,7 @@ html:root:not(.dark) {
 
   --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
   --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+  --color-icon-bg: var(--color-ink-300);
 }
 
 @layer base {
@@ -622,7 +643,7 @@ html:root:not(.dark) {
     color: var(--tapiz-text-muted) !important;
     border-color: var(--tapiz-border-subtle) !important;
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     font-weight: 600;
@@ -652,7 +673,7 @@ html:root:not(.dark) {
 /* 2.0: kickers are plain muted labels — no uppercase, no letterspacing. */
 .kicker {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0;
   text-transform: none;
   font-weight: 500;
@@ -775,6 +796,34 @@ html:root:not(.dark) {
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
+/* Overlay surfaces (BaseModal, ConfirmDialog, SidePanel, command palette): the card
+   recipe raised one step, with the PageHeader glow on the header band and a muted
+   footer band, so dialogs read as the same editorial cards as the page below. */
+@utility tapiz-backdrop {
+  background: color-mix(in srgb, var(--color-ink-000) 62%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@utility tapiz-dialog {
+  background: var(--color-ink-200);
+  border: 1px solid var(--tapiz-card-border);
+  border-radius: var(--tapiz-radius-card);
+  box-shadow: var(--tapiz-card-shadow), var(--tapiz-shadow-lg);
+}
+
+@utility tapiz-dialog-head {
+  background:
+    radial-gradient(120% 220% at 100% 0%, color-mix(in srgb, var(--tapiz-accent) 7%, transparent) 0%, transparent 55%),
+    transparent;
+  border-bottom: 1px solid var(--tapiz-card-border);
+}
+
+@utility tapiz-dialog-foot {
+  background: color-mix(in srgb, var(--color-ink-300) 45%, var(--color-ink-200));
+  border-top: 1px solid var(--tapiz-card-border);
+}
+
 /* App frame + sheet: the authenticated shell mirrors the landing frame. */
 @utility tapiz-app-frame {
   background: var(--tapiz-bg-frame);
@@ -831,7 +880,7 @@ html:root:not(.dark) {
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: var(--tapiz-bg-surface);
+  background: var(--tapiz-btn-secondary-bg);
   color: var(--tapiz-text-primary);
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -841,7 +890,7 @@ html:root:not(.dark) {
   box-shadow: var(--tapiz-btn-shadow);
   cursor: pointer;
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
-  &:hover { background: var(--tapiz-bg-surface-muted); border-color: var(--tapiz-border-strong); }
+  &:hover { background: var(--tapiz-btn-secondary-bg-hover); border-color: var(--tapiz-border-strong); }
   &:active { transform: scale(0.98); }
   &:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-accent) 30%, transparent); }
   &:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }

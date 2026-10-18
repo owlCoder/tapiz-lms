@@ -16,7 +16,7 @@ export function Tooltip({ text, children, position = "top", align = "center", wi
       {children}
       <span
         className={`pointer-events-none absolute ${alignClass} ${width} w-max px-2.5 py-1.5
-          text-center text-[11px] leading-snug
+          text-center text-[0.6875rem] leading-snug
           opacity-0 group-hover:opacity-100 transition-opacity duration-150
           ${position === "top" ? "bottom-full mb-2" : "top-full mt-2"}`}
         style={{

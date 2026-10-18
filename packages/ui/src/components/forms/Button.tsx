@@ -8,6 +8,7 @@ type Variant =
   | "secondary"
   | "danger"
   | "ghost"
+  | "ghost-danger"
   | "success"
   | "warning"
   | "info"
@@ -57,13 +58,16 @@ const variantClasses: Record<Variant, string> = {
   danger: "btn-danger gap-2",
 
   ghost: `${TOKEN_BASE} border-transparent bg-transparent text-txt-2 hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1`,
+  // Repeated destructive row actions (one per table row): neutral at rest so a column of them
+  // does not turn the table red, the warn tone appears on hover/focus.
+  "ghost-danger": `${TOKEN_BASE} border-(--tapiz-card-border) bg-transparent text-txt-3 hover:border-warn/40 hover:bg-warn/10 hover:text-warn focus-visible:text-warn`,
 
   success: TINT_GOOD,
   warning: TINT_WARN,
   info: TINT_ACCENT,
   "muted-primary": TINT_ACCENT,
   "outline-primary": `${TOKEN_BASE} border-primary-300/35 bg-transparent text-primary-300 hover:bg-primary-300/10`,
-  "outline-secondary": `${TOKEN_BASE} border-(--tapiz-card-border) bg-(--tapiz-bg-surface) text-txt-2 shadow-(--tapiz-btn-shadow) hover:border-(--tapiz-border-strong) hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1`,
+  "outline-secondary": `${TOKEN_BASE} border-(--tapiz-card-border) bg-(--tapiz-btn-secondary-bg) text-txt-2 shadow-(--tapiz-btn-shadow) hover:border-(--tapiz-border-strong) hover:bg-(--tapiz-btn-secondary-bg-hover) hover:text-txt-1`,
   "outline-danger": TINT_WARN,
   "outline-success": TINT_GOOD,
 

@@ -23,7 +23,7 @@ export function NotificationList({ items, className = "" }: NotificationListProp
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm font-medium text-(--tapiz-text-primary)">{item.title}</h3>
-              {item.time ? <span className="font-mono text-[11px] text-(--tapiz-text-muted)">{item.time}</span> : null}
+              {item.time ? <span className="font-mono text-[0.6875rem] text-(--tapiz-text-muted)">{item.time}</span> : null}
             </div>
             {item.description ? <p className="mt-1 text-sm leading-5 text-(--tapiz-text-muted)">{item.description}</p> : null}
             {item.action ? <div className="mt-3">{item.action}</div> : null}

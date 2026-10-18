@@ -23,7 +23,7 @@ export function AuditLog({ items, className = "" }: AuditLogProps) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-(--tapiz-text-secondary)"><strong className="text-(--tapiz-text-primary)">{item.actor}</strong> {item.action}</p>
-              <span className="font-mono text-[11px] text-(--tapiz-text-muted)">{item.timestamp}</span>
+              <span className="font-mono text-[0.6875rem] text-(--tapiz-text-muted)">{item.timestamp}</span>
             </div>
             {item.detail ? <div className="mt-1 text-xs leading-5 text-(--tapiz-text-muted)">{item.detail}</div> : null}
           </div>

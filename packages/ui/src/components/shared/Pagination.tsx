@@ -48,11 +48,11 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
   return (
     <div className="flex flex-col items-center justify-between gap-3 border-t border-border pt-3 sm:flex-row">
       {totalItems != null && from != null && to != null ? (
-        <span className="order-2 text-[12px] text-txt-4 sm:order-1">
+        <span className="order-2 text-xs text-txt-4 sm:order-1">
           {copy.showing({ from, to, total: totalItems })}
         </span>
       ) : (
-        <span className="order-2 text-[12px] text-txt-4 sm:order-1">
+        <span className="order-2 text-xs text-txt-4 sm:order-1">
           {copy.page({ page, totalPages })}
         </span>
       )}
@@ -72,7 +72,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
         <div className="flex items-center gap-1">
           {pageNumbers.map((entry, index) =>
             entry === "…" ? (
-              <span key={`ellipsis-${index}`} className="w-7 text-center text-[12px] text-txt-4">
+              <span key={`ellipsis-${index}`} className="w-7 text-center text-xs text-txt-4">
                 …
               </span>
             ) : (
@@ -80,7 +80,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
                 key={entry}
                 type="button"
                 onClick={() => onChange(entry)}
-                className={`h-7 w-7 rounded-sm border text-[12px] font-medium transition-colors ${
+                className={`h-7 w-7 rounded-sm border text-xs font-medium transition-colors ${
                   page === entry
                     ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                     : "border-border text-txt-3 hover:border-border-hi hover:text-txt-1"

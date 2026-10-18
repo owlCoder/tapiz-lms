@@ -5,7 +5,7 @@ export interface AvatarProps extends BaseProps {
   size?: "xs" | "sm" | "md" | "lg";
 }
 
-const sizes = { xs: "size-6 text-[10px]", sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-base" };
+const sizes = { xs: "size-6 text-[0.625rem]", sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-base" };
 
 export function Avatar({ src, name = "?", size = "md", className = "" }: AvatarProps) {
   const initials = name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "?";

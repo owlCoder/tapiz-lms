@@ -13,7 +13,7 @@ export function Divider({ orientation = "horizontal", label, className = "" }: D
     return (
       <div className={`flex items-center gap-3 ${className}`}>
         <div className="h-px flex-1 bg-(--tapiz-border-subtle)" />
-        <span className="text-[11px] font-medium text-(--tapiz-text-muted)">{label}</span>
+        <span className="text-[0.6875rem] font-medium text-(--tapiz-text-muted)">{label}</span>
         <div className="h-px flex-1 bg-(--tapiz-border-subtle)" />
       </div>
     );

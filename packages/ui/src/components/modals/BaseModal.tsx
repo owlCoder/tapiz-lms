@@ -57,39 +57,38 @@ export function BaseModal({
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={subtitle ? subtitleId : undefined}
-      className="fixed inset-0 z-300 flex items-center justify-center p-4 backdrop-blur-sm"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 58%, transparent)" }}
+      className="tapiz-backdrop fixed inset-0 z-300 flex items-center justify-center p-4"
       onClick={(e) => closeOnBackdrop && e.target === e.currentTarget && onClose()}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`relative isolate flex max-h-[min(80vh,48rem)] w-full ${sizeClass[size]} flex-col overflow-hidden rounded-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) outline-none animate-scale-in`}
+        className={`tapiz-dialog relative isolate flex max-h-[min(80vh,48rem)] w-full ${sizeClass[size]} flex-col overflow-hidden outline-none animate-scale-in`}
         onClick={(event) => event.stopPropagation()}
       >
         {icon ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <span className="absolute -right-8 -top-7 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
             <span className="absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
           </div>
         ) : (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <span className="absolute -right-8 -top-8 h-24 w-24 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
             <span className="absolute -bottom-10 -left-8 h-24 w-24 rounded-full border-2 border-current tapiz-glyph-soft" />
           </div>
         )}
 
-        <div className="relative z-10 flex min-h-18 shrink-0 items-center justify-between gap-3 border-b border-border/60 px-5 py-4">
+        <div className="tapiz-dialog-head relative z-10 flex min-h-18 shrink-0 items-center justify-between gap-3 px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center tapiz-icon-tile rounded-2xl">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center tapiz-icon-tile rounded-xl">
                 {icon}
               </div>
             )}
             <div className="min-w-0">
-              <h3 id={titleId} className="font-display text-base font-semibold text-txt-1">{title}</h3>
+              <h3 id={titleId} className="font-display text-base font-semibold tracking-tight text-txt-1">{title}</h3>
               {subtitle && (
-                <p id={subtitleId} className="mt-0.5 text-[13px] leading-relaxed text-txt-3">
+                <p id={subtitleId} className="mt-0.5 text-[0.8125rem] leading-relaxed text-txt-3">
                   {subtitle}
                 </p>
               )}
@@ -99,7 +98,7 @@ export function BaseModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border-hi hover:bg-ink-300 hover:text-txt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/45"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border hover:bg-ink-300 hover:text-txt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/45"
               aria-label={closeLabel}
               title={closeLabel}
             >
@@ -111,7 +110,7 @@ export function BaseModal({
           {children}
         </div>
         {footer ? (
-          <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/60 bg-ink-200 px-5 py-4">
+          <div className="tapiz-dialog-foot relative z-10 flex shrink-0 flex-wrap items-center justify-end gap-2 px-5 py-3.5">
             {footer}
           </div>
         ) : null}

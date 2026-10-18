@@ -348,7 +348,7 @@ export function Select({
                       option.disabled
                         ? "cursor-not-allowed text-txt-4 opacity-60"
                         : isSelected
-                          ? "bg-primary-300/10 text-primary-300"
+                          ? "bg-(--tapiz-selected-soft) font-medium text-txt-1"
                           : isActive
                             ? "bg-ink-300 text-txt-1"
                             : "text-txt-2",

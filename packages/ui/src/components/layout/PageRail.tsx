@@ -22,7 +22,7 @@ export function PageRail({ title, items, actions, className = "", style }: PageR
       {title ? <div className="kicker mb-3 px-2">{title}</div> : null}
       <nav className="flex flex-col gap-1">
         {items.map((item, index) => {
-          const content = <><span className="truncate">{item.label}</span>{item.meta ? <span className="font-mono text-[10px] text-txt-3">{item.meta}</span> : null}</>;
+          const content = <><span className="truncate">{item.label}</span>{item.meta ? <span className="font-mono text-[0.625rem] text-txt-3">{item.meta}</span> : null}</>;
           const classes = ["flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm transition", item.active ? "border-border-hi bg-primary-300/12 text-txt-1" : "border-transparent text-txt-3 hover:border-border hover:text-txt-1"].join(" ");
           return item.href ? <a key={index} href={item.href} className={classes}>{content}</a> : <div key={index} className={classes}>{content}</div>;
         })}

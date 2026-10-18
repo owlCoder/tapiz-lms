@@ -57,12 +57,12 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
       <div
         role="status"
         aria-live="polite"
-        className={`${transform} pointer-events-auto relative flex w-full max-w-sm items-center gap-3 overflow-hidden rounded-xl border border-(--tapiz-border-subtle) bg-(--tapiz-bg-surface) px-4 py-3 text-sm shadow-(--tapiz-shadow-md) transition-all duration-300 sm:w-auto sm:max-w-xs`}
+        className={`${transform} pointer-events-auto relative flex w-full max-w-sm items-center gap-3 overflow-hidden rounded-xl border border-(--tapiz-card-border) bg-ink-200 px-4 py-3 text-sm shadow-(--tapiz-shadow-md) transition-all duration-300 sm:w-auto sm:max-w-xs`}
       >
         <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${tone.chipBg} ${tone.chipText}`}>
           {ok ? <Check size={14} /> : <X size={14} />}
         </span>
-        <span className="flex-1 text-[12px] leading-snug font-medium text-(--tapiz-text-primary) sm:text-[13px]">
+        <span className="flex-1 text-xs leading-snug font-medium text-(--tapiz-text-primary) sm:text-[0.8125rem]">
           {message}
         </span>
         <div className="absolute bottom-0 left-0 h-0.5 w-full bg-(--tapiz-border-subtle)">

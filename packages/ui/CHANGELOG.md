@@ -6,6 +6,26 @@ The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is
 
 ## [Unreleased]
 
+### Added
+- `Button variant="ghost-danger"`: neutral at rest, warn tone on hover/focus. For destructive actions repeated on every row of a table or card list, where a full red button per row turns the whole column red.
+- `--color-cat-violet`: a categorical data hue (fourth series color) so categories such as session types do not borrow status colors. Not for interface chrome.
+- `--color-warning` (amber caution tone; dark `#ffb800`, light `#b45309`), so `bg-warning`/`text-warning`/`border-warning` utilities exist. `--tapiz-warning` now derives from it. Several app screens already used these classes and rendered nothing.
+- Overlay surface utilities `tapiz-backdrop`, `tapiz-dialog`, `tapiz-dialog-head` and `tapiz-dialog-foot`: the card recipe (card radius, hairline card border, card shadow) for dialogs and panels, a quiet accent glow on the header band and a muted footer band.
+
+### Changed
+- Dark palette: the ink ramp, borders and secondary text are neutral black/graphite instead of blue navy. The blue accent stays for links, focus, charts and small highlights.
+- Dark theme: the PageHeader/hero glow is halved (accent 8%, signal 4%), edge glyphs are monochrome ink (6% / 4%) instead of the accent, and the interactive card hover border is ink instead of accent.
+- `btn-secondary` and `Button variant="outline-secondary"` use new `--tapiz-btn-secondary-bg` / `--tapiz-btn-secondary-bg-hover` tokens: on dark they sit one step above the surface (they read as holes in dialog footers before); light is unchanged.
+- Dark `--color-tint-lavender` is a neutral ink tint and `--color-icon-bg` is set in the palette blocks (the 2.x purple value from `tailwind-theme.css` was winning).
+- `SidePanel` edge glyphs moved to the empty bottom-right of the body and the header corner, so they no longer peek out beside list rows.
+- `InfoBanner` `warn`/`lock` and `MetricCard` `warning` use the amber warning tokens; the `EmptyState` error tile uses a red tint. They borrowed the signal ramp, which is teal in the current palette, so warnings read as success.
+- Dark PageHeader/hero glow: the bottom-left signal (teal) glow is replaced by a faint neutral light.
+- `--tapiz-info` / `--tapiz-info-soft` are neutral (secondary text and an ink tint) in both themes, so `Badge`, `StatusBadge`, `Alert`, `Callout`, `Timeline` and `InlineStatus` info variants read as interface labels instead of blue accents. `Badge` text size is rem-based (follows the accessibility font scale).
+- Font sizes in components and `theme.css` (table headers, `.kicker`) are rem instead of px (`text-[11px]` → `text-[0.6875rem]`, 12px → `text-xs`), so they follow the accessibility font-scale setting.
+- `Toast` sits on the raised dialog surface (`ink-200` + card border); on dark the plain surface token was the darkest layer and read as a hole over the page.
+- Selected states are monochrome: `Select`'s chosen option uses `--tapiz-selected-soft` instead of the accent tint, the active `Tabs`/`ToggleGroup` underline uses `--tapiz-selected`, and `ThemeIconButton` hovers to ink. Dark `--tapiz-selected-border` is softer (15% instead of 22%).
+- `BaseModal`, `ConfirmDialog` and `SidePanel` use the overlay utilities; icon tiles match `PageHeader` (44px, `rounded-xl`). `SidePanel` floats inside the viewport with a 12px inset and full card radius on desktop (full-bleed below `sm`).
+
 ## [3.2.0] - 2026-10-16
 
 ### Added

@@ -14,7 +14,7 @@ export interface BreadcrumbsProps extends BaseProps {
 
 export function Breadcrumbs({ items, separator = "/", className = "" }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className={`text-[11px] font-medium text-(--tapiz-text-muted) ${className}`}>
+    <nav aria-label="Breadcrumb" className={`text-[0.6875rem] font-medium text-(--tapiz-text-muted) ${className}`}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
           <li key={index} className="flex items-center gap-2">

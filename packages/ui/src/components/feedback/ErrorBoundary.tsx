@@ -73,7 +73,7 @@ export function DefaultErrorFallback({
         </div>
 
         <div
-          className="text-[9px] font-semibold uppercase px-2.5 py-1"
+          className="text-[0.5625rem] font-semibold uppercase px-2.5 py-1"
           style={{
             letterSpacing: ".2em",
             color: "rgba(255,80,80,0.9)",
