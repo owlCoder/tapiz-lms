@@ -5,6 +5,7 @@ import { type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type {
   AssistantWorkloadKpi,
+  AtRiskStudentKpi,
   DepartmentComparisonRow,
   FacultyHealthScore,
   FacultyKpiSummary,
@@ -26,8 +27,22 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(assistants.facultyId, facultyId));
 
+      // Accounts exist before subjects do, so the head counts are taken either way.
+      const [assistantCountRow, studentCountRow] = await Promise.all([
+        this.db
+          .select({ cnt: count() })
+          .from(assistants)
+          .where(and(eq(assistants.facultyId, facultyId), eq(assistants.isActive, true))),
+        this.db
+          .select({ cnt: count() })
+          .from(students)
+          .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true))),
+      ]);
+      const totalActiveAssistants = Number(assistantCountRow[0]?.cnt ?? 0);
+      const totalActiveStudents = Number(studentCountRow[0]?.cnt ?? 0);
+
       if (subjectRows.length === 0) {
-        return { subjectActivity: [], atRiskStudents: [], totalActiveAssistants: 0, totalActiveStudents: 0 };
+        return { subjectActivity: [], atRiskStudents: [], totalActiveAssistants, totalActiveStudents };
       }
 
       const subjectIds = subjectRows.map(s => s.id);
@@ -69,17 +84,76 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         ))
         .groupBy(sessions.subject_id);
 
-      // 5. Active assistants in faculty
-      const assistantCountRow = await this.db
-        .select({ cnt: count() })
-        .from(assistants)
-        .where(and(eq(assistants.facultyId, facultyId), eq(assistants.isActive, true)));
+      // 5. Attendance rate per subject over the period: attended / (enrolled × sessions held).
+      const attendanceRows = await this.db.execute(sql`
+        SELECT sub.id AS "subjectId",
+               COALESCE(ss.enrolled, 0)::int      AS "enrolled",
+               COALESCE(se.session_count, 0)::int AS "sessionCount",
+               COALESCE(se.attended, 0)::int      AS "attended"
+        FROM unnest(${subjectIdsSql}) AS sub(id)
+        LEFT JOIN (
+          SELECT subject_id, COUNT(*)::int AS enrolled
+          FROM student_subjects
+          WHERE subject_id = ANY(${subjectIdsSql})
+          GROUP BY subject_id
+        ) ss ON ss.subject_id = sub.id
+        LEFT JOIN (
+          SELECT s.subject_id, COUNT(DISTINCT s.id)::int AS session_count, COUNT(a.id)::int AS attended
+          FROM sessions s
+          LEFT JOIN attendances a ON a.session_id = s.id
+          WHERE s.subject_id = ANY(${subjectIdsSql}) AND s."createdAt" >= ${sinceDate}
+          GROUP BY s.subject_id
+        ) se ON se.subject_id = sub.id
+      `);
 
-      // 6. Active students in faculty
-      const studentCountRow = await this.db
-        .select({ cnt: count() })
-        .from(students)
-        .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true)));
+      // 6. At-risk enrollments, by the rule the assistant attendance report uses: at most one more
+      //    absence allowed before the subject's threshold (absences counted over all its sessions).
+      const atRiskRows = await this.db.execute(sql`
+        WITH totals AS (
+          SELECT subject_id, COUNT(*)::int AS total_sessions
+          FROM sessions
+          WHERE subject_id = ANY(${subjectIdsSql})
+          GROUP BY subject_id
+        ), present AS (
+          SELECT se.subject_id, a.student_id, COUNT(*)::int AS attended
+          FROM attendances a
+          JOIN sessions se ON se.id = a.session_id
+          WHERE se.subject_id = ANY(${subjectIdsSql})
+          GROUP BY se.subject_id, a.student_id
+        )
+        SELECT st.id AS "studentId",
+               st."firstName", st."lastName",
+               sub.id AS "subjectId", sub.name AS "subjectName",
+               GREATEST(t.total_sessions - COALESCE(p.attended, 0), 0)::int AS "absences",
+               t.total_sessions AS "totalSessions"
+        FROM student_subjects ss
+        JOIN subjects sub ON sub.id = ss.subject_id
+        JOIN totals t     ON t.subject_id = ss.subject_id
+        JOIN students st  ON st.id = ss.student_id AND st."isActive" = true
+        LEFT JOIN present p ON p.subject_id = ss.subject_id AND p.student_id = ss.student_id
+        WHERE ss.subject_id = ANY(${subjectIdsSql})
+          AND sub."absenceThreshold" - GREATEST(t.total_sessions - COALESCE(p.attended, 0), 0) <= 1
+        ORDER BY "absences" DESC, st."lastName", st."firstName"
+      `);
+
+      const attendanceMap = new Map(
+        (attendanceRows.rows as Array<Record<string, unknown>>).map((r) => {
+          const enrolled = toNumberSafe(r.enrolled);
+          const held = toNumberSafe(r.sessionCount);
+          const possible = enrolled * held;
+          // No sessions or no enrollments means there is nothing to measure, not a 0% rate.
+          const rate = possible > 0 ? Math.min(100, Math.round((toNumberSafe(r.attended) / possible) * 1000) / 10) : null;
+          return [toNumberSafe(r.subjectId), rate] as const;
+        }),
+      );
+      const atRiskStudents: AtRiskStudentKpi[] = (atRiskRows.rows as Array<Record<string, unknown>>).map((r) => ({
+        studentId:     toNumberSafe(r.studentId),
+        studentName:   `${String(r.firstName ?? "")} ${String(r.lastName ?? "")}`.trim(),
+        subjectId:     toNumberSafe(r.subjectId),
+        subjectName:   String(r.subjectName ?? ""),
+        absences:      toNumberSafe(r.absences),
+        totalSessions: toNumberSafe(r.totalSessions),
+      }));
 
       const quizMap    = new Map(quizCounts.map(q    => [q.subject_id, q.cnt]));
       const postMap    = new Map(postCounts.map(p    => [p.subject_id, p.cnt]));
@@ -91,15 +165,10 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         activeQuizCount:  Number(quizMap.get(s.id) ?? 0),
         postCount:        Number(postMap.get(s.id) ?? 0),
         sessionCount:     Number(sessionMap.get(s.id) ?? 0),
-        avgAttendanceRate: null,
+        avgAttendanceRate: attendanceMap.get(s.id) ?? null,
       }));
 
-      return {
-        subjectActivity,
-        atRiskStudents:        [],
-        totalActiveAssistants: Number(assistantCountRow[0]?.cnt ?? 0),
-        totalActiveStudents:   Number(studentCountRow[0]?.cnt ?? 0),
-      };
+      return { subjectActivity, atRiskStudents, totalActiveAssistants, totalActiveStudents };
     });
   }
 

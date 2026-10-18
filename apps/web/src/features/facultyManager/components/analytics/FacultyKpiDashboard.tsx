@@ -13,6 +13,8 @@ export function FacultyKpiDashboard() {
     return <PageLoadingState />;
   }
   if (!data) return null;
+  // The list has one row per student and subject; the card counts people.
+  const atRiskStudentCount = new Set(data.atRiskStudents.map((s) => s.studentId)).size;
 
   return (
     <div className="space-y-6">
@@ -20,7 +22,7 @@ export function FacultyKpiDashboard() {
         <KpiCard label={t("fm.kpiDashboard.activeAssistants")} value={data.totalActiveAssistants} icon={<Users />} />
         <KpiCard label={t("fm.kpiDashboard.activeStudents")}  value={data.totalActiveStudents}   icon={<UserCheck />} />
         <KpiCard label={t("fm.kpiDashboard.subjects")}            value={data.subjectActivity.length} icon={<Book />} />
-        <KpiCard label={t("fm.kpiDashboard.atRiskStudents")}  value={data.atRiskStudents.length}  icon={<WarningTriangle />} />
+        <KpiCard label={t("fm.kpiDashboard.atRiskStudents")}  value={atRiskStudentCount}  icon={<WarningTriangle />} />
       </div>
 
       {data.subjectActivity.length > 0 && (
