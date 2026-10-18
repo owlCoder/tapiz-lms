@@ -69,8 +69,8 @@ has no bottom rule at rest inside a framed page.
 - Floating cards: white pill chips with a colored check, and glass cards
   (`--lp-glass`, `backdrop-filter`), always decorative (`aria-hidden`).
 - No decorative doodles: the thematic background glyphs and hand-drawn marks
-  were removed from the landing sections. (`HandDrawnMark` and
-  `ThematicBgGlyphs` remain only for the auth side panel and legal pages.)
+  were removed from the landing sections. (`ThematicBgGlyphs` remains only
+  for the auth side panel and legal pages; `HandDrawnMark` was deleted.)
 
 ## 5. Hero (`components/hero/`)
 

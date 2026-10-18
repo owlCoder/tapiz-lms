@@ -18,7 +18,7 @@ workspace map before exploring its source tree.
 
 ## Contract boundary
 
-`apps/api/src/Presentation/contracts/` contains 41 domains (verified 2026-08-09). Each manifest is
+`apps/api/src/Presentation/contracts/` contains 52 domains (verified 2026-10-18). Each manifest is
 the source of truth for live Hono routing, OpenAPI and SDK generation. New
 endpoints start there; the few deliberate exceptions are documented in
 [`apps/api/CLAUDE.md`](apps/api/CLAUDE.md).

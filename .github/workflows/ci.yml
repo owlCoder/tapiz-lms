@@ -69,6 +69,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Lint
+        run: npm run lint --workspace=apps/api
+
       - name: Typecheck
         run: npm run typecheck --workspace=apps/api
 
@@ -80,6 +83,10 @@ jobs:
       # fully passing run; trust the exit code, not the presence of "error".
       - name: Tests
         run: npm test --workspace=apps/api
+
+      # The hand-written SDK facade the web and other products call.
+      - name: SDK tests
+        run: npm test --workspace=@tapizlabs/sdk
 
   web:
     name: Web
@@ -115,11 +122,18 @@ jobs:
       - name: Plan catalog parity
         run: npm run audit:plan-catalog --workspace=apps/web
 
+      - name: Dead code
+        run: npm run audit:dead --workspace=apps/web
+
       # `build` runs `tsc -b && vite build` and depends on the SDK being built
       # first (its own prebuild handles that). Kept last: it is the slowest step
       # and the least likely to fail on its own once typecheck is green.
       - name: Build
         run: npm run build --workspace=apps/web
+
+      # Initial-load budget for the boot shell every cold visit (including /login) downloads.
+      - name: Bundle budget
+        run: npm run audit:bundle --workspace=apps/web
 
   cross-domain:
     name: Web/Android contract harness
