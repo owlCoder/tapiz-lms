@@ -29,6 +29,9 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
     },
 
     studentList: async (c, { query }) => {
+      // Without a faculty the repository would drop its faculty filter and list every student.
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
       const queryData = query;
       const pageQuery = { page: queryData.page, limit: queryData.limit };
       const search = queryData.search || undefined;
@@ -36,7 +39,7 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
       const enrollmentYear = queryData.enrollmentYear;
       const sortField = queryData.sortField;
       const sortDir = queryData.sortDir;
-      const result = await svc.getAllStudentsPaged(pageQuery, search, smer, enrollmentYear, sortField, sortDir, c.get("user").facultyId);
+      const result = await svc.getAllStudentsPaged(pageQuery, search, smer, enrollmentYear, sortField, sortDir, facultyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, studentListContract, 200, result.value);
     },

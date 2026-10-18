@@ -42,26 +42,35 @@ declare module "hono" {
   }
 }
 
+/**
+ * The one definition of "this Bearer token identifies a live session": signature, access-token
+ * shape and session revocation. Returns null when any check fails, so `authenticate` and
+ * `optionalAuthenticate` cannot drift apart again (the optional variant once skipped revocation,
+ * letting a signed-out session keep its privileges on registration).
+ */
+async function resolveAccessToken(token: string): Promise<JwtPayload | null> {
+  let payload: JwtPayload;
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
+    if (!jwtPayloadShape.safeParse(decoded).success) return null;
+    payload = decoded as unknown as JwtPayload;
+  } catch {
+    return null;
+  }
+  if (isSessionRefreshRole(payload.role) && payload.sessionFamilyId && await isSessionFamilyAccessRevoked(payload.sub, payload.role, payload.sessionFamilyId)) {
+    return null;
+  }
+  return payload;
+}
+
 export const authenticate = createMiddleware(async (c, next) => {
   const header = c.req.header("authorization");
   if (!header?.startsWith("Bearer ")) {
     throw unauthorized("SESSION_EXPIRED");
   }
-  const token = header.slice(7);
-  let payload: JwtPayload;
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
-    if (!jwtPayloadShape.safeParse(decoded).success) {
-      throw new Error("malformed payload");
-    }
-    payload = decoded as unknown as JwtPayload;
-  } catch {
-    throw unauthorized("SESSION_EXPIRED");
-  }
+  const payload = await resolveAccessToken(header.slice(7));
+  if (!payload) throw unauthorized("SESSION_EXPIRED");
   c.set("user", payload);
-  if (isSessionRefreshRole(payload.role) && payload.sessionFamilyId && await isSessionFamilyAccessRevoked(payload.sub, payload.role, payload.sessionFamilyId)) {
-    throw unauthorized("SESSION_EXPIRED");
-  }
   c.set("tenant", tenantFromJwt(payload));
   await next();
 });
@@ -73,15 +82,11 @@ export const authenticate = createMiddleware(async (c, next) => {
 export const optionalAuthenticate = createMiddleware(async (c, next) => {
   const header = c.req.header("authorization");
   if (header?.startsWith("Bearer ")) {
-    try {
-      const decoded = jwt.verify(header.slice(7), JWT_SECRET, { algorithms: ["HS256"] });
-      if (jwtPayloadShape.safeParse(decoded).success) {
-        const payload = decoded as unknown as JwtPayload;
-        c.set("user", payload);
-        c.set("tenant", tenantFromJwt(payload));
-      }
-    } catch {
-      // Ignore — fall through as an anonymous request.
+    // An invalid, malformed or revoked token falls through as an anonymous request.
+    const payload = await resolveAccessToken(header.slice(7));
+    if (payload) {
+      c.set("user", payload);
+      c.set("tenant", tenantFromJwt(payload));
     }
   }
   await next();

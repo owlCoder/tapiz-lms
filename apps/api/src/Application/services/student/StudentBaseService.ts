@@ -18,8 +18,10 @@ export class StudentBaseService implements IStudentBaseService {
     return this.studentRepo.findFilterOptions(facultyId);
   }
 
-  async getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", facultyId?: number | null): Promise<Result<PageResult<Student>>> {
-    return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear, sortField, sortDir, undefined, facultyId ?? undefined);
+  async getAllStudentsPaged(query: PageQuery, search: string | undefined, smer: string | undefined, enrollmentYear: number | undefined, sortField: string | undefined, sortDir: "asc" | "desc" | undefined, facultyId: number): Promise<Result<PageResult<Student>>> {
+    // The repository treats a missing faculty as "no filter"; a faculty-scoped listing must never reach it without one.
+    if (!(facultyId > 0)) return ErrCode(MessageCode.NO_FACULTY_ASSIGNED);
+    return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear, sortField, sortDir, undefined, facultyId);
   }
 
   async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }

@@ -87,3 +87,25 @@ test("sign-out publishes the family revocation to the shared store", async () =>
   await service.revoke(session.token);
   assert.deepEqual(marked, [session.familyId]);
 });
+
+test("optional auth drops a revoked session to anonymous instead of keeping its privileges", async () => {
+  process.env.JWT_SECRET = "access-test-secret";
+  const [{ configureSessionFamilyAccess }, { optionalAuthenticate }] = await Promise.all([
+    import("../src/Application/services/auth/token/sessionFamilyAccess"), import("../src/presentation/middleware/auth"),
+  ]);
+  const revoked = "88888888-8888-4888-8888-888888888888";
+  const current = "99999999-9999-4999-8999-999999999999";
+  configureSessionFamilyAccess(async (_userId, _role, familyId) => familyId === revoked, {
+    async isRevoked(_userId, _role, familyId) { return familyId === revoked; },
+    async markRevoked() {},
+  });
+  const app = new Hono();
+  app.post("/register", optionalAuthenticate, (context) => context.json({ role: context.get("user")?.role ?? null }));
+  const call = async (familyId: string) => {
+    const token = jwt.sign({ sub: 8, role: "assistant", facultyId: 3, sessionFamilyId: familyId }, process.env.JWT_SECRET!);
+    const res = await app.request("/register", { method: "POST", headers: { authorization: `Bearer ${token}` } });
+    return ((await res.json()) as { role: string | null }).role;
+  };
+  assert.equal(await call(current), "assistant");
+  assert.equal(await call(revoked), null);
+});

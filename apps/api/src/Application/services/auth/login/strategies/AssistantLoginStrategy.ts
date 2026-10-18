@@ -30,11 +30,11 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
 
     if (candidate.twoFactorEnabled) {
       const method = (candidate.twoFactorMethod as "email" | "totp") ?? "email";
-      if (method === "email") {
-        await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "assistant" });
-      } else {
-        await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "assistant" });
-      }
+      // The stored challenge is what lets the second step complete, so a failed store fails the login.
+      const challenge = method === "email"
+        ? await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "assistant" })
+        : await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "assistant" });
+      if (!challenge.ok) return challenge;
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
     }
 

@@ -1,9 +1,14 @@
 import { z } from "zod";
 import { DIGEST_CADENCES } from "../../../Domain/models/DigestCadence";
 
-// Shared password rule. max(72) is the bcrypt byte limit — inputs beyond it are
-// silently truncated by bcrypt, so it must be enforced everywhere a password is set.
-export const passwordSchema = z.string().min(8).max(72);
+// Shared password rule. bcrypt reads only the first 72 *bytes* and silently ignores the rest, so the
+// limit is checked on the UTF-8 length: "ž" or Cyrillic letters take 2 bytes, emoji 4. max(72) stays
+// as the character bound advertised in the OpenAPI doc.
+export const PASSWORD_MAX_BYTES = 72;
+export const passwordSchema = z.string().min(8).max(PASSWORD_MAX_BYTES)
+  .refine((v) => Buffer.byteLength(v, "utf8") <= PASSWORD_MAX_BYTES, {
+    message: `Lozinka može imati najviše ${PASSWORD_MAX_BYTES} bajta (slova sa kvačicama i ćirilica zauzimaju po 2)`,
+  });
 
 export const loginSchema = z.object({
   email: z.string().min(1).email(),
@@ -12,7 +17,8 @@ export const loginSchema = z.object({
 
 export const verify2faSchema = z.object({
   email: z.string().email(),
-  code: z.string().length(6),
+  // Either a 6-digit email/TOTP code or a 10-character hex recovery code.
+  code: z.string().trim().regex(/^(\d{6}|[0-9A-Fa-f]{10})$/),
 });
 
 export const refreshSessionSchema = z.object({

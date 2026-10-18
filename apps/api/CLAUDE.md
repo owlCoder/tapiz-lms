@@ -8,7 +8,7 @@ for navigation.
 
 ## Structure
 
-- `src/presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (41 contract-first domains, verified 2026-08-09), middleware, OpenAPI and request schemas.
+- `src/presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (52 contract-first domains, verified 2026-10-18), middleware, OpenAPI and request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
@@ -80,6 +80,7 @@ completed. Code must remain valid in both entrypoints during that transition.
 **Rate limiting**
 - Do NOT implement rate limiting anywhere — not on login, not on any endpoint, not by IP and not by user. On university WiFi hundreds of students share the same public IP, so IP-based limiting is meaningless and harmful (blocks legitimate users), and user-based limiting adds complexity without protecting the shared-IP scenario.
 - If a future task asks for rate limiting, push back and reference this rule instead of adding it.
+- Not rate limiting, and must stay: `/auth/verify-2fa` only completes a challenge stored by a correct password, and each challenge allows 5 guesses before it is discarded (`TwoFactorService`). Without both, a 6-digit code with no attempt bound is brute-forceable from an email address alone.
 
 **Background work**
 - There is no persistent background worker. Interval-based workers (`setInterval`) may run on warm instances but will not run on cold starts or after the instance is recycled.

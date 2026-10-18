@@ -130,6 +130,22 @@ test("studentList: without a bearer token is rejected with 401", async () => {
   assert.equal(res.status, 401);
 });
 
+test("studentList: an assistant without a facultyId gets the NO_FACULTY_ASSIGNED 400 guard and never reaches the service", async () => {
+  let called = false;
+  const app = await buildApp({
+    getAllStudentsPaged: async () => { called = true; return { ok: true, value: samplePage }; },
+  });
+
+  const res = await app.request("/students", {
+    headers: { authorization: `Bearer ${assistantToken(null)}` },
+  });
+
+  assert.equal(res.status, 400);
+  const body = (await res.json()) as { code?: string };
+  assert.equal(body.code, "NO_FACULTY_ASSIGNED");
+  assert.equal(called, false);
+});
+
 test("studentList: a non-assistant role is rejected with 403", async () => {
   const app = await buildApp({ getAllStudentsPaged: async () => ({ ok: true, value: samplePage }) });
 

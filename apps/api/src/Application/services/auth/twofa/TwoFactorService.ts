@@ -21,6 +21,12 @@ import { cacheKey } from "../../../../shared/cacheKey";
 import { buildTotp } from "../../../../Infrastructure/utils/totpHelper";
 
 const TWO_FA_TTL = 15 * 60;  // 15 min
+/** Wrong guesses one challenge tolerates before it is discarded and the password step must be repeated. */
+const MAX_TWO_FA_ATTEMPTS = 5;
+/** A TOTP code is accepted for ±1 step (~90 s); remembering it that long makes it single-use. */
+const TOTP_REPLAY_TTL = 90;
+const TOTP_CODE = /^\d{6}$/;
+const RECOVERY_CODE = /^[0-9A-F]{10}$/;
 
 export class TwoFactorService implements ITwoFactorService {
   constructor(
@@ -57,6 +63,8 @@ export class TwoFactorService implements ITwoFactorService {
   private async _storeEntry(email: string, entry: TwoFaEntry): Promise<Result<void>> {
     try {
       const c = await getReadyValkeyClient();
+      // A fresh password step starts a fresh challenge with a full attempt budget.
+      await c.del(cacheKey("2fa-attempts", email));
       await c.setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
       return Ok(undefined);
     } catch (e) {
@@ -67,40 +75,63 @@ export class TwoFactorService implements ITwoFactorService {
 
   // ── Code verification ────────────────────────────────────────────────────
 
+  /**
+   * Completes a sign-in started by a correct password. The challenge stored by `sendCode` /
+   * `storeIdentity` is the only proof of that first step, so without one nothing is accepted: a
+   * TOTP or recovery code alone must never sign anyone in. Each challenge allows
+   * `MAX_TWO_FA_ATTEMPTS` guesses and is consumed atomically on success.
+   */
   async verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
-    let cachedEntry: TwoFaEntry | null = null;
+    const challengeKey = cacheKey("2fa", email);
+    const attemptsKey = cacheKey("2fa-attempts", email);
+    let entry: TwoFaEntry | null = null;
     let valkey: Awaited<ReturnType<typeof getReadyValkeyClient>>;
     try {
       valkey = await getReadyValkeyClient();
-      const raw = await valkey.get(cacheKey("2fa", email));
-      if (raw) cachedEntry = JSON.parse(raw);
+      const raw = await valkey.get(challengeKey);
+      if (raw) entry = JSON.parse(raw);
     } catch (e) {
       this.logger.error("Greška pri čitanju 2FA koda iz Valkey-a", e);
       return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
+    if (!entry) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
 
-    if (cachedEntry && cachedEntry.code !== "__totp__") {
-      const expected = Buffer.from(cachedEntry.code);
-      const provided = Buffer.from(code.padEnd(cachedEntry.code.length, "\0").slice(0, cachedEntry.code.length));
-      const match = expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
-      if (!match)
+    try {
+      // INCR is atomic, so parallel guesses cannot share one slot of the budget.
+      const attempts = await valkey.incr(attemptsKey);
+      if (attempts === 1) await valkey.expire(attemptsKey, TWO_FA_TTL);
+      if (attempts > MAX_TWO_FA_ATTEMPTS) {
+        await valkey.del(challengeKey, attemptsKey);
         return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
-      await valkey.del(cacheKey("2fa", email));
-      return Ok({ id: cachedEntry.id, role: cachedEntry.role });
-    }
-
-    if (cachedEntry && cachedEntry.code === "__totp__") {
-      const identity = { id: cachedEntry.id, role: cachedEntry.role };
-      const totpResult = await this._verifyTotpCode(identity, code);
-      if (totpResult === "ok") {
-        await valkey.del(cacheKey("2fa", email));
-        return Ok(identity);
       }
-      if (totpResult === "invalid")
-        return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
+    } catch (e) {
+      this.logger.error("Greška pri brojanju 2FA pokušaja u Valkey-u", e);
+      return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
 
-    return this._verifyTotpOrRecoveryFromDB(email, code);
+    const identity: TwoFaIdentity = { id: entry.id, role: entry.role };
+    const verified = entry.code === "__totp__"
+      ? (await this._verifyTotpCode(identity, code)) === "ok"
+      : this._matchesEmailCode(entry.code, code);
+    if (!verified) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
+
+    try {
+      // Of two concurrent requests carrying the right code, only the one whose DEL removed the
+      // challenge signs in.
+      const removed = await valkey.del(challengeKey);
+      await valkey.del(attemptsKey);
+      if (removed !== 1) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
+    } catch (e) {
+      this.logger.error("Greška pri brisanju 2FA izazova iz Valkey-a", e);
+      return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
+    }
+    return Ok(identity);
+  }
+
+  private _matchesEmailCode(expectedCode: string, code: string): boolean {
+    const expected = Buffer.from(expectedCode);
+    const provided = Buffer.from(code.padEnd(expectedCode.length, "\0").slice(0, expectedCode.length));
+    return expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
   }
 
   // ── Toggle / status ──────────────────────────────────────────────────────
@@ -192,22 +223,25 @@ export class TwoFactorService implements ITwoFactorService {
       totpRecoveryCodes = r.value.totpRecoveryCodes;
     }
 
-    if (totpSecret) {
+    if (totpSecret && TOTP_CODE.test(code)) {
+      let valid = false;
       try {
-        const totp = buildTotp(totpSecret);
-        const delta = totp.validate({ token: code, window: 1 });
-        if (delta !== null) return "ok";
+        valid = buildTotp(totpSecret).validate({ token: code, window: 1 }) !== null;
       } catch { /* otpauth not available */ }
+      if (valid) return (await this._claimTotpCode(identity, code)) ? "ok" : "invalid";
     }
 
-    if (totpRecoveryCodes) {
+    // Recovery codes are 10 hex chars. Only that shape reaches bcrypt, so a wrong 6-digit guess
+    // never costs one bcrypt comparison per stored recovery code.
+    const recoveryCode = code.trim().toUpperCase();
+    if (totpRecoveryCodes && RECOVERY_CODE.test(recoveryCode)) {
       let hashed: string[];
       try {
         hashed = JSON.parse(totpRecoveryCodes) as string[];
       } catch {
         return "invalid";
       }
-      const matches = await Promise.all(hashed.map(h => bcrypt.compare(code, h)));
+      const matches = await Promise.all(hashed.map(h => bcrypt.compare(recoveryCode, h)));
       const matchIdx = matches.indexOf(true);
       if (matchIdx !== -1) {
         hashed.splice(matchIdx, 1);
@@ -242,34 +276,15 @@ export class TwoFactorService implements ITwoFactorService {
     return totpSecret || totpRecoveryCodes ? "invalid" : "no_secret";
   }
 
-  private async _verifyTotpOrRecoveryFromDB(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
-    const [saResult, fmResult, aResult, sResult] = await Promise.all([
-      this.superAdminRepo ? this.superAdminRepo.findByEmail(email).catch(() => null) : Promise.resolve(null),
-      this.facultyManagerRepo ? this.facultyManagerRepo.findByEmail(email).catch(() => null) : Promise.resolve(null),
-      this.assistantRepo.findByEmail(email).catch(() => null),
-      this.studentRepo.findByEmail(email).catch(() => null),
-    ]);
-
-    if (saResult?.ok && saResult.value) {
-      const sa = saResult.value;
-      const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] }, code);
-      if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] });
+  /** Marks a TOTP code as used for this user; false when it was already used (replay). Fails closed. */
+  private async _claimTotpCode(identity: TwoFaIdentity, code: string): Promise<boolean> {
+    try {
+      const valkey = await getReadyValkeyClient();
+      const set = await valkey.set(cacheKey("totp-used", identity.role, identity.id, code), "1", "EX", TOTP_REPLAY_TTL, "NX");
+      return set === "OK";
+    } catch (e) {
+      this.logger.error("Greška pri beleženju iskorišćenog TOTP koda", e);
+      return false;
     }
-
-    if (fmResult?.ok && fmResult.value) {
-      const fm = fmResult.value;
-      const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] }, code);
-      if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] });
-    }
-
-    const assistant = aResult?.ok ? aResult.value : null;
-    const student   = sResult?.ok ? sResult.value : null;
-    const user      = assistant ?? student;
-    if (!user) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
-    const role: "assistant" | "student" = assistant ? "assistant" : "student";
-
-    const result = await this._verifyTotpCode({ id: user.id, role }, code);
-    if (result === "ok") return Ok({ id: user.id, role });
-    return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
   }
 }

@@ -42,7 +42,8 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
 
     // Best-effort, non-critical write — never block/fail login on it (hot path).
     void this.facultyManagerRepo.updateLastLogin(manager.id, new Date());
-    await this.twoFactorService.storeIdentity(input.email, { id: manager.id, role: this.role });
+    const challenge = await this.twoFactorService.storeIdentity(input.email, { id: manager.id, role: this.role });
+    if (!challenge.ok) return challenge;
     return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email });
   }
 

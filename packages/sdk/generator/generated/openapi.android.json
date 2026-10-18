@@ -492,8 +492,7 @@
                   },
                   "code": {
                     "type": "string",
-                    "minLength": 6,
-                    "maxLength": 6
+                    "pattern": "^(\\d{6}|[0-9A-Fa-f]{10})$"
                   }
                 },
                 "required": [

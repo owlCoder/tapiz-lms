@@ -5,7 +5,7 @@ import type { StudentFilterOptions } from "../../repositories/student/IStudentBa
 
 export interface IStudentBaseService {
   getAllStudents(): Promise<Result<Student[]>>;
-  getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", facultyId?: number | null): Promise<Result<PageResult<Student>>>
+  getAllStudentsPaged(query: PageQuery, search: string | undefined, smer: string | undefined, enrollmentYear: number | undefined, sortField: string | undefined, sortDir: "asc" | "desc" | undefined, facultyId: number): Promise<Result<PageResult<Student>>>
   getFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>>;
   getPendingStudents(facultyId: number): Promise<Result<Student[]>>;
   getProfile(studentId: number): Promise<Result<Student>>;

@@ -42,7 +42,8 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
 
     // Best-effort, non-critical write — never block/fail login on it (hot path).
     void this.superAdminRepo.updateLastLogin(admin.id, new Date());
-    await this.twoFactorService.storeIdentity(input.email, { id: admin.id, role: this.role });
+    const challenge = await this.twoFactorService.storeIdentity(input.email, { id: admin.id, role: this.role });
+    if (!challenge.ok) return challenge;
     return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email });
   }
 
