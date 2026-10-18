@@ -54,8 +54,8 @@ class AuthRepository @Inject constructor(
         return result
     }
 
-    suspend fun verify2fa(email: String, code: String): Outcome<LoginResponse> {
-        val result = apiCall { api.verify2fa(Verify2faRequest(email.trim(), code.trim())) }
+    suspend fun verify2fa(email: String, code: String, challengeToken: String): Outcome<LoginResponse> {
+        val result = apiCall { api.verify2fa(Verify2faRequest(challengeToken = challengeToken, email = email.trim(), code = code.trim())) }
         if (result is Outcome.Success) persistSession(result.data)?.let { return it }
         return result
     }
@@ -70,7 +70,10 @@ class AuthRepository @Inject constructor(
      * with a clear message. The role is stored so navigation can branch on it.
      */
     private suspend fun persistSession(data: LoginResponse): Outcome.Failure? {
-        if (data.twoFactorRequired) return null // caller handles the 2FA step
+        if (data.twoFactorRequired) {
+            return if (data.challengeToken?.matches(Regex("[a-f0-9]{64}")) == true) null
+            else Outcome.Failure(CurrentStrings.value.authNoLoginTokenError)
+        }
         val token = data.token ?: return Outcome.Failure(CurrentStrings.value.authNoLoginTokenError)
         if (data.role != null && data.role !in SUPPORTED_ROLES) {
             return Outcome.Failure(CurrentStrings.value.authRoleNotSupportedError)

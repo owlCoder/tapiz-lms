@@ -162,13 +162,13 @@ fun AssistantDashboardScreen(
                         .statusBarsPadding()
                         .padding(horizontal = 20.dp, vertical = 8.dp),
                 ) {
-                    Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                    Text("TAPIZ LMS", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(3.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            displayName,
+                            strings.assistantDashboardTab,
                             modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = AppColors.textPrimary,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -178,7 +178,7 @@ fun AssistantDashboardScreen(
                         Spacer(Modifier.size(10.dp))
                         InitialsAvatar(name = displayName, onClick = onAvatar, size = 44.dp)
                     }
-                    Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+
                 }
                 }
             },
@@ -194,6 +194,12 @@ fun AssistantDashboardScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
 
+            item {
+                rs.tapizlabs.lms.ui.components.DashboardHero(
+                    greeting = greetingEyebrow(), name = displayName, date = todayLabel(),
+                    institution = listOfNotNull(dashboardState.facultyName, dashboardState.universityName).joinToString(" · "),
+                )
+            }
             state.error?.let { item { ErrorBanner(it) } }
 
             // While the dashboard loads, show one full-page skeleton (not a

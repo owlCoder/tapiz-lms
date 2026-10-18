@@ -1,17 +1,15 @@
 package rs.tapizlabs.lms.ui.components
 
-import rs.tapizlabs.lms.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
@@ -25,9 +23,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -36,52 +32,31 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.theme.AppColors
 
 val LocalChromeHazeState = staticCompositionLocalOf<HazeState?> { null }
 
 /**
- * Frosted container for a Scaffold `topBar` slot: blurs the content scrolling
- * beneath it (same haze recipe as [rs.tapizlabs.lms.ui.navigation.GlassBottomBar],
- * which is proven to render) with a canvas tint so the header is never see-through.
- * No mask/fade tail — the frost ends exactly at the topBar's measured bottom edge,
- * so it can't cast a band over the content below.
+ * Frosted container for a Scaffold `topBar` slot: blurs the content scrolling beneath it (same haze
+ * recipe as [rs.tapizlabs.lms.ui.navigation.GlassBottomBar], which is proven to render) with a
+ * canvas tint so the header is never see-through. No mask/fade tail — the frost ends exactly at the
+ * topBar's measured bottom edge, so it can't cast a band over the content below.
  */
 @Composable
 fun FrostedTopBar(
-    hazeState: HazeState?,
+    @Suppress("UNUSED_PARAMETER") hazeState: HazeState?,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    val c = AppColors
-    val tintAlpha = if (c.isDark) 0.52f else 0.62f
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (hazeState != null) {
-                    Modifier.hazeEffect(hazeState) {
-                        backgroundColor = c.canvasTop
-                        blurRadius = 20.dp
-                        noiseFactor = 0.035f
-                        tints = listOf(HazeTint(c.canvasTop.copy(alpha = tintAlpha)))
-                        fallbackTint = HazeTint(c.canvasTop.copy(alpha = 0.96f))
-                    }
-                } else {
-                    Modifier.background(c.canvasTop)
-                },
-            ),
-    ) { content() }
+    // The web shell uses an opaque surface. Avoid a blur render pass on every scrolling frame.
+    Box(modifier = modifier.fillMaxWidth().background(AppColors.canvasTop)) { content() }
 }
 
-
 /**
- * Top-bar back button — same chip recipe as [CircleIconButton] (cardSubtle
- * fill, hairline border, soft shadow) so it reads as one button family with
- * the search/notifications/avatar buttons it shares a row with, instead of a
- * bare unstyled arrow next to fully-chipped icons.
+ * Top-bar back button — same chip recipe as [CircleIconButton] (cardSubtle fill, hairline border,
+ * soft shadow) so it reads as one button family with the search/notifications/avatar buttons it
+ * shares a row with, instead of a bare unstyled arrow next to fully-chipped icons.
  */
 @Composable
 fun BackArrowButton(
@@ -90,17 +65,14 @@ fun BackArrowButton(
     tint: Color = AppColors.textPrimary,
 ) {
     Box(
-        modifier = modifier
-            .size(42.dp)
-            .pressScale()
-            .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
-            .clip(CircleShape)
-            .background(AppColors.cardSubtle)
-            .border(1.dp, AppColors.stroke, CircleShape)
-            .clickableNoRipple(onClick),
+        modifier = modifier.size(44.dp).pressScale().clip(CircleShape).clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = LocalStrings.current.navBackDescription, tint = tint)
+        Icon(
+            Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
+            contentDescription = LocalStrings.current.navBackDescription,
+            tint = tint,
+        )
     }
 }
 
@@ -114,28 +86,27 @@ fun CircleIconButton(
     badgeCount: Int? = null,
     contentDescription: String? = null,
 ) {
-    Box(modifier = modifier.size(42.dp), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.size(44.dp), contentAlignment = Alignment.Center) {
         Box(
-            modifier = Modifier
-                .size(42.dp)
-                .pressScale()
-                .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
-                .clip(CircleShape)
-                .background(AppColors.cardSubtle)
-                .border(1.dp, AppColors.stroke, CircleShape)
-                .clickableNoRipple(onClick),
+            modifier =
+                Modifier.size(44.dp)
+                    .pressScale()
+                    .clip(CircleShape)
+                    .background(AppColors.card)
+                    .border(1.dp, AppColors.stroke, CircleShape)
+                    .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = contentDescription, tint = tint)
         }
         if (badgeCount != null && badgeCount > 0) {
             Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 4.dp, y = (-4).dp)
-                    .size(17.dp)
-                    .clip(CircleShape)
-                    .background(AppColors.coral),
+                modifier =
+                    Modifier.align(Alignment.TopEnd)
+                        .offset(x = 4.dp, y = (-4).dp)
+                        .size(17.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.coral),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -157,30 +128,29 @@ fun InitialsAvatar(
     size: androidx.compose.ui.unit.Dp = 42.dp,
     modifier: Modifier = Modifier,
 ) {
-    val initials = name.split(" ", ".", "@")
-        .filter { it.isNotBlank() }
-        .mapNotNull { it.firstOrNull()?.uppercaseChar() }
-        .take(2)
-        .joinToString("")
-        .ifBlank { "?" }
+    val initials =
+        name
+            .split(" ", ".", "@")
+            .filter { it.isNotBlank() }
+            .mapNotNull { it.firstOrNull()?.uppercaseChar() }
+            .take(2)
+            .joinToString("")
+            .ifBlank { "?" }
 
     Box(
-        modifier = modifier
-            .size(size)
-            .pressScale()
-            .clip(CircleShape)
-            .background(
-                androidx.compose.ui.graphics.Brush.linearGradient(
-                    listOf(AppColors.primaryBright, AppColors.primary)
-                )
-            )
-            .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
-            .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier),
+        modifier =
+            modifier
+                .size(size)
+                .pressScale()
+                .clip(CircleShape)
+                .background(AppColors.selectedSoft)
+                .border(1.dp, AppColors.stroke, CircleShape)
+                .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             initials,
-            color = AppColors.onPrimary,
+            color = AppColors.textPrimary,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
         )
@@ -188,13 +158,12 @@ fun InitialsAvatar(
 }
 
 /**
- * Standard top bar. Optional circular back button on the left, optional title in
- * the middle, and (when [userName] is given) a notifications bell + initials
- * avatar on the right.
+ * Standard top bar. Optional circular back button on the left, optional title in the middle, and
+ * (when [userName] is given) a notifications bell + initials avatar on the right.
  *
- * [insetTop] applies status-bar padding so an *overlaid* bar (drawn in a Box over
- * the content, not as a `LazyColumn` item) clears the system clock. In-list bars
- * leave it off because their list `contentPadding` already reserves that space.
+ * [insetTop] applies status-bar padding so an *overlaid* bar (drawn in a Box over the content, not
+ * as a `LazyColumn` item) clears the system clock. In-list bars leave it off because their list
+ * `contentPadding` already reserves that space.
  */
 @Composable
 fun AppTopBar(
@@ -210,11 +179,12 @@ fun AppTopBar(
     onAvatar: (() -> Unit)? = null,
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (insetTop) Modifier.statusBarsPadding() else Modifier)
-            .zIndex(2f)
-            .heightIn(min = 48.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .then(if (insetTop) Modifier.statusBarsPadding() else Modifier)
+                .zIndex(2f)
+                .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
@@ -226,16 +196,18 @@ fun AppTopBar(
                 Text(
                     title,
                     // Boards top-bar title scale (titleLarge, 22sp SemiBold).
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontSize = 22.sp,
-                        lineHeight = 28.sp,
-                        // Keep descenders (g, p, j) from being clipped on this
-                        // single-line title: don't trim the last line's bottom.
-                        lineHeightStyle = LineHeightStyle(
-                            alignment = LineHeightStyle.Alignment.Center,
-                            trim = LineHeightStyle.Trim.None,
+                    style =
+                        MaterialTheme.typography.titleLarge.copy(
+                            fontSize = 22.sp,
+                            lineHeight = 28.sp,
+                            // Keep descenders (g, p, j) from being clipped on this
+                            // single-line title: don't trim the last line's bottom.
+                            lineHeightStyle =
+                                LineHeightStyle(
+                                    alignment = LineHeightStyle.Alignment.Center,
+                                    trim = LineHeightStyle.Trim.None,
+                                ),
                         ),
-                    ),
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                     // Single line; ellipsize long subject names instead of clipping.
@@ -258,7 +230,11 @@ fun AppTopBar(
         if (userName != null) {
             val strings = LocalStrings.current
             if (onSearch != null) {
-                CircleIconButton(Icons.Outlined.Search, onSearch, contentDescription = strings.searchDescription)
+                CircleIconButton(
+                    Icons.Outlined.Search,
+                    onSearch,
+                    contentDescription = strings.searchDescription,
+                )
                 Spacer(Modifier.size(10.dp))
             }
             if (onNotifications != null) {

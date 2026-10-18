@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -32,20 +33,9 @@ fun StatusStylePageHeader(
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
 ) {
-    Column(modifier = modifier) {
-        Text(
-            title,
-            style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp),
-            fontWeight = FontWeight.Bold,
-            color = AppColors.textPrimary,
-        )
-        Text(
-            subtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppColors.textSecondary,
-        )
-    }
+    EditorialHeader(title = title, subtitle = subtitle, modifier = modifier, icon = icon)
 }
 
 /**
@@ -80,8 +70,8 @@ fun StatusStylePageHeaderRow(
         Column(Modifier.weight(1f)) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp),
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Normal,
                 color = AppColors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

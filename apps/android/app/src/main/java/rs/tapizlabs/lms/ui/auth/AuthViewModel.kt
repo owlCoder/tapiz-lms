@@ -18,6 +18,7 @@ data class AuthUiState(
     val error: String? = null,
     val twoFactorRequired: Boolean = false,
     val twoFactorEmail: String? = null,
+    val challengeToken: String? = null,
 )
 
 @HiltViewModel
@@ -27,6 +28,8 @@ class AuthViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(AuthUiState())
     val state: StateFlow<AuthUiState> = _state.asStateFlow()
+
+    fun cancelTwoFactor() { _state.value = AuthUiState() }
 
     fun clearError() = _state.update { it.copy(error = null) }
 
@@ -43,7 +46,7 @@ class AuthViewModel @Inject constructor(
                 is Outcome.Success -> {
                     if (r.data.twoFactorRequired) {
                         _state.update {
-                            it.copy(loading = false, twoFactorRequired = true, twoFactorEmail = email)
+                            it.copy(loading = false, twoFactorRequired = true, twoFactorEmail = r.data.email ?: email.trim(), challengeToken = r.data.challengeToken)
                         }
                     } else {
                         _state.update { it.copy(loading = false) }
@@ -57,11 +60,12 @@ class AuthViewModel @Inject constructor(
 
     fun verify2fa(code: String, onLoggedIn: () -> Unit) {
         val email = _state.value.twoFactorEmail ?: return
+        val challengeToken = _state.value.challengeToken ?: return
         _state.update { it.copy(loading = true, error = null) }
         viewModelScope.launch {
-            when (val r = repo.verify2fa(email, code)) {
+            when (val r = repo.verify2fa(email, code, challengeToken)) {
                 is Outcome.Success -> {
-                    _state.update { it.copy(loading = false, twoFactorRequired = false) }
+                    _state.update { it.copy(loading = false, twoFactorRequired = false, challengeToken = null) }
                     onLoggedIn()
                 }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }

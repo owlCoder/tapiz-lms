@@ -10,7 +10,7 @@
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
   - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
   - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
-  - `ui/<feature>/` — `auth`, `home`, `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`).
+  - `ui/<feature>/` — `auth`, `home`, `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
 - `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md` and historical decision notes.
 - `gradle/` + `gradle/wrapper/` — this app's own Gradle wrapper.
 - `play-store-assets/`
@@ -27,7 +27,7 @@
 | Add/change an API call (unmigrated/fallback domain) | `data/remote/TapizApi.kt` + matching `data/model/` DTO; wrap in `apiCall { }` in the repository |
 | Use the generated SDK instead | `:sdk-android` module (`packages/sdk/android/MAP.md`) — covers every contract with `"android"` in `clientTargets`; see `NewsRepository.kt`/`NotificationRepository.kt`/`EntitlementsRepository.kt`/`OfficeHoursRepository.kt` for the consumption pattern |
 | Feature gating / entitlements | `ui/gating/` (`LocalEntitlements`, `LockableNavRow`, `UpsellSheet`), `EntitlementsRepository` |
-| Design language (Ink & Ember 2.0, solid surfaces — `Glass*` names are historical) | `ui/components/` (`GlassCard`, `GradientBackground`, etc.) + `CLAUDE.md` "Design language" section |
+| Design language (current LMS web palette, Inter + serif headings, solid surfaces — `Glass*` names are historical) | `ui/components/` (`GlassCard`, `GradientBackground`, etc.) + `CLAUDE.md` "Design language" section |
 | Build/run gotchas (Windows) | `CLAUDE.md` "Build & run" section — `local.properties` forward slashes, `unset ANDROID_HOME` |
 
 This map is intentionally hand-maintained. The retired `scripts/gen-map.mjs`

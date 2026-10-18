@@ -5,7 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,11 +41,11 @@ fun InlineSearchField(
     // Web input-field geometry: radius-sm (4dp) + border-strong, so the field
     // reads as a distinct input instead of melting into the canvas — the
     // subtle `stroke` border used here previously was too faint to read.
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(8.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(AppColors.card)
             .border(1.dp, AppColors.strokeStrong, shape)

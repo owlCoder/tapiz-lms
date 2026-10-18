@@ -121,8 +121,8 @@ fun HomeScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp),
             ) {
                 AppTopBar(
-                    title = displayName,
-                    subtitle = todayLabel(),
+                    title = "Tapiz LMS",
+                    subtitle = null,
                     userName = displayName,
                     notificationCount = notificationCount,
                     onSearch = onSearch,
@@ -143,6 +143,11 @@ fun HomeScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        item {
+            rs.tapizlabs.lms.ui.components.DashboardHero(
+                greeting = greetingEyebrow(), name = displayName, date = todayLabel(),
+            )
+        }
         state.error?.let { message -> item { ErrorBanner(message) } }
         state.notice?.let { message -> item { NoticeBanner(message) } }
 

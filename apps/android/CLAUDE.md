@@ -95,103 +95,25 @@ Rules:
   session management, etc.) — see the intro paragraph above for the
   Todos/Documents/Office Hours/Forms role split and Tapiz Mail exception.
 
-## Design language — **Ink & Ember** (follow this exactly)
+## Design language — current LMS web parity (2026-10-18)
 
-Repalette to `@tapizlabs/ui` "Ink & Ember" (introduced in `2.0.0`; check root
-`CLAUDE.md`/`npm view @tapizlabs/ui version` for the current published number,
-it drifts) landed 2026-07-10 — see
-`../../../_local/reference/standards/design-guidelines.md` and `tapiz-design-system/src/theme.css` for the
-canonical web tokens this maps from. **Not** glassmorphism/liquid-glass (that
-was tried and rejected — translucent surfaces drowned into content). Component
-names keep the `Glass*` prefix for history but are solid. Build every new
-screen in this style:
+The user explicitly requested the Android UI to match the current LMS web. This supersedes the
+retired eight-skin / accent-chrome guidance. Canonical values are in
+`../../packages/ui/src/theme.css`, especially `html:root` and `html:root:not(.dark)`.
 
-- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(12.dp)`
-  ≈ web `--radius-lg`), **`card` fill**, hairline `stroke` border, elevation
-  dark 4 / light 8, light press-scale when tappable. Overlay panels (sheet/
-  search/notifications/toast) also use `card`; inner chips/inputs/buttons use
-  `cardSubtle`. Never hardcode card colours.
-- **Colour:** read everything from `AppColors.*` (semantic, theme-aware). Accent
-  is **primary (purple)** — `#7759C2` light / `#A989F5` dark, pulled
-  byte-for-byte from `@tapizlabs/ui`'s `--color-primary-300/500`; `coral` now
-  carries the **ember-orange/signal** role (`#E24329` light / `#FC6D26` dark)
-  for danger, `mint` for success. Dark canvas is near-black purple ink
-  (`#110E1A → #171321`, not navy, not pitch black); light canvas is
-  white/near-white (`#F7F6F9 → #F2F1F5`). Don't introduce new hex literals in
-  screens — add a token to `TapizColors` if you truly need one.
-- **Skins:** same 8-skin system as the other ecosystem Android apps —
-  `TapizSkin` enum (`ui/theme/TapizColors.kt`), persisted via `ThemeStore`
-  (DataStore), applied through `ThemeViewModel`/`colorsFor(skin, isDark)`,
-  picker in `SettingsComponents.kt` (student + assistant Settings both use
-  it). **Fallback default is `TapizSkin.OCEAN`** (`DarkColors`/`LightColors`) —
-  differs from Boards (`Default`/purple), cloud-status/android-admin
-  (`Graphite`), and Vault (`Crimson`); check this file before assuming a
-  shared default across apps. **No theme flash on launch:** `ThemeViewModel`
-  seeds the `theme`/`skin` `StateFlow` with a synchronous blocking `ThemeStore`
-  read (`themeBlocking()`/`skinBlocking()`, `SharingStarted.Eagerly`), so the
-  first Compose frame already has the persisted theme/skin. Same pattern in
-  Boards/cloud-status/Vault — keep it when adding a new persisted DataStore
-  value that affects first render.
-- **Background:** `GradientBackground` = canvas gradient + two primary (purple)
-  radial corner glows with Boards' geometry (radius 700/600), visible in
-  **both** themes (dark 0.09/0.05, light 0.14/0.10). The dark-mode glow is what
-  keeps the canvas from reading as flat ink — don't zero it out.
-- **Auth:** `AuthScaffold` is the shared boards-style centered-card layout —
-  `GradientBackground` + a vertically-centered logo/title/subtitle above an
-  `AuthFormCard`. (This replaced the previous animated hero + drifting
-  ambient-glow auth scaffold; don't reintroduce that.)
-- **Buttons/actions:** icon + label always; loading = small spinner + label
-  ("Prijavljivanje…"). `GlassButton` (primary) is flat — no offset/glow shadow
-  behind the active fill, matching web `btn-primary`'s no-offset-shadow rule;
-  don't reintroduce the old cyan-glow shadow.
-- **Radius:** everything is on the 2.0 scale now — 12dp for cards/buttons/pills/
-  icon chips/banners (`--radius-lg`), 8dp for text fields (`--radius-md`), 16dp
-  for large overlay panels (search/dropdown sheets, `--radius-xl`), 20dp for
-  the biggest surfaces (toast, QR plates, camera preview, `--radius-2xl`).
-  Two deliberate exceptions stay off-scale: the QR scanner reticle border
-  (28dp, a decorative frame, not a themed surface) and `GlassBottomBar`'s
-  outer floating-pill shape (30dp, a fully-rounded pill by design, not a card
-  radius). Don't introduce new off-scale radii — pick from 12/16/20 (or 8 for
-  inputs) based on role.
-- **Icons:** every primary action and stat has a tinted icon chip
-  (`accentSoft`/colour-soft rounded square). `EmptyState(icon = ...)` for empty
-  screens. Top-bar *actions* (search/add/edit/delete) use `CircleIconButton`;
-  the **back button is `BackArrowButton`** — a plain Boards-style arrow with no
-  chip (shared by `AppTopBar`, `SheetOverlay`, `NotificationsOverlay`).
-- **Calendar selection:** selected day = soft `accentSoft` fill + primary text,
-  **no border**; today keeps a thin primary ring *only when not selected*.
-  Attendance markers are small primary dots driven by real `recordedAt`.
-- **Lists:** `SkeletonList` while loading, `EmptyState` when empty, `ErrorBanner`
-  on failure; `Refreshable` (pull-to-refresh) bypasses the cache.
-- **Text:** `PageHeader`/`SectionHeader`. Page/top-bar headers are Boards-style:
-  compact 52dp bar, single-line 22sp SemiBold title, **no subtitle**, and
-  **transparent over the canvas** — `TopBarScrim` paints the canvas colour
-  (no frosted/lighter band, no haze); `AboutScreen` is a direct port of the
-  Boards `Scaffold`+`TopAppBar` structure. Long titles ellipsize
-  (`TextOverflow.Ellipsis`, e.g. subject name in `AppTopBar`).
-  The in-app changelog was removed from "O aplikaciji" (2026-07-01) — release
-  notes live on the Play listing + `CHANGELOG.md`; don't reintroduce it.
-
-### Overlays over full routes (the command-palette pattern)
-
-Lightweight, frequently-opened surfaces are **overlays with a blurred backdrop**,
-not new nav destinations:
-- **Search** = command palette (`SearchOverlay`): dimmed scrim, panel drops in
-  from the top, inline input, live debounced results. Opens from the Home
-  top-bar search icon.
-- **Notifications** = bottom-sheet (`NotificationsOverlay`): slides up, back
-  arrow + title header (no drag handle), tap-outside to dismiss.
-- Both are driven by `var open by rememberSaveable` in `MainScaffold`, and the
-  content behind them gets an animated `Modifier.blur(backdropBlur)` (≈14.dp,
-  no-op below API 31). Reuse this pattern for any new quick-access surface.
-
-Localisation: UI strings are Serbian (Latin, `sr-Latn`) by default, with a full
-English translation available. i18n lives in `ui/i18n/` (`AppLanguage` SR/EN,
-`Strings` + `SrStrings`/`EnStrings`, `LocalStrings`, `stringsFor`, `const
-LANGUAGE_SELECTION_ENABLED = true`), a `LanguageStore` pref (DataStore), and
-`LocalStrings` is provided in `MainActivity`. The language picker in both
-student & assistant Settings is live. `EnStrings` is fully translated — keep it
-in sync whenever a new field is added to `Strings`.
+- One neutral light/dark palette; legacy skin preferences resolve to it without resetting user data.
+- Bundled Inter for body/controls, serif `Editorial` for page titles and dashboard greetings.
+- `GlassCard` is a solid 16dp surface, primary buttons use inverse ink/white, and selections use
+  `selectedSoft`. Blue is for links, focus and charts, status colors keep their meaning.
+- Shared `EditorialHeader`, `DashboardHero`, neutral tabs/forms/rows, large standalone empty-state
+  glyphs and consistent 80% sheets. No page-local alternative control geometry.
+- Bottom navigation keeps all labels visible and features a complete raised QR scan disc. Do not
+  clip that disc to the bar's rounded rectangle, and paint the outline behind it.
+- Auth uses a single credentials form, followed by the bound 2FA challenge when needed. Accept
+  six-digit verification or ten-character recovery codes; never truncate recovery input to six.
+- Settings are searchable for both roles, preserving theme mode, language, PIN and biometric logic.
+- Keep `StateFlow`, lifecycle refresh, repository caches, role gates and native QR behavior intact.
+- Follow `../../../_local/reference/standards/design-guidelines.md`; localise all new copy in SR/EN.
 
 ## Navigation
 

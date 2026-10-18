@@ -55,6 +55,9 @@ private fun rememberAnimatedColors(target: TapizColors): TapizColors {
         textSecondary = c(target.textSecondary),
         textMuted = c(target.textMuted),
         mint = c(target.mint),
+        selectedSoft = c(target.selectedSoft),
+        warning = c(target.warning),
+        signal = c(target.signal),
     )
 }
 
@@ -66,7 +69,7 @@ private fun rememberAnimatedColors(target: TapizColors): TapizColors {
 @Composable
 fun TapizStudentTheme(
     pref: ThemePref = ThemePref.System,
-    skin: TapizSkin = TapizSkin.OCEAN,
+    skin: TapizSkin = TapizSkin.DEFAULT,
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -83,8 +86,12 @@ fun TapizStudentTheme(
 
     val materialScheme = if (dark) {
         darkColorScheme(
-            primary = animatedColors.primary,
-            onPrimary = animatedColors.onPrimary,
+            primary = animatedColors.surfaceInverse,
+            secondary = animatedColors.primary,
+            outline = animatedColors.strokeStrong,
+            surfaceVariant = animatedColors.cardSubtle,
+            onSurfaceVariant = animatedColors.textSecondary,
+            onPrimary = animatedColors.textInverse,
             background = animatedColors.canvasTop,
             onBackground = animatedColors.textPrimary,
             surface = animatedColors.card,
@@ -93,8 +100,12 @@ fun TapizStudentTheme(
         )
     } else {
         lightColorScheme(
-            primary = animatedColors.primary,
-            onPrimary = animatedColors.onPrimary,
+            primary = animatedColors.surfaceInverse,
+            secondary = animatedColors.primary,
+            outline = animatedColors.strokeStrong,
+            surfaceVariant = animatedColors.cardSubtle,
+            onSurfaceVariant = animatedColors.textSecondary,
+            onPrimary = animatedColors.textInverse,
             background = animatedColors.canvasTop,
             onBackground = animatedColors.textPrimary,
             surface = animatedColors.card,

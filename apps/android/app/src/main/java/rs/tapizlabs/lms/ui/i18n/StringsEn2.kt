@@ -83,6 +83,7 @@ internal fun applyEn2(s: Strings) {
         calendarTodayAction = "Today"
         calendarDayDetailTitleFormat = { date -> "Sessions: $date" }
         calendarSessionNumberFormat = { n -> "Session #$n" }
+        settingsSearchPlaceholder = "Search settings"
         searchPlaceholder = "Search subjects and materials"
         searchPromptEmpty = "Type a subject or material name."
         searchNoResultsTitle = "No results"

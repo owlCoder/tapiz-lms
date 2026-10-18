@@ -26,33 +26,33 @@ object Motion {
     const val Emphasis = 480
 
     /** Emphasized "decelerate" — quick out, soft settle. Good for entering content. */
-    val EmphasizedEasing: Easing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
+    val EmphasizedEasing: Easing = CubicBezierEasing(0.22f, 1.0f, 0.36f, 1.0f)
 
     /** Emphasized "accelerate" — gentle start, quick exit. Good for leaving content. */
     val EmphasizedAccelEasing: Easing = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
 
     /** Standard Material-ish ease for small, frequent state changes. */
-    val StandardEasing: Easing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
+    val StandardEasing: Easing = CubicBezierEasing(0.22f, 1.0f, 0.36f, 1.0f)
 
     /** A soft, lightly-damped spring for offset/size changes (panels, scale). */
     fun <T> spatialSpring(): FiniteAnimationSpec<T> =
-        spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
+        tween(durationMillis = Normal, easing = EmphasizedEasing)
 
     /** A snappier spring for press feedback / small affordances. */
     fun <T> snappySpring(): FiniteAnimationSpec<T> =
-        spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium)
+        tween(durationMillis = Fast, easing = EmphasizedEasing)
 
     /** Lively press-feedback spring — low damping, high stiffness for a quick scale pop. */
     fun <T> pressSpring(): FiniteAnimationSpec<T> =
-        spring(dampingRatio = 0.45f, stiffness = 700f)
+        tween(durationMillis = Fast, easing = EmphasizedEasing)
 
     /** Weighty spring for the bottom-bar active pill growing/shrinking its row share. */
     fun <T> tabPillSpring(): FiniteAnimationSpec<T> =
-        spring(dampingRatio = 0.78f, stiffness = 420f)
+        tween(durationMillis = Normal, easing = EmphasizedEasing)
 
     /** Spring tuned for IntOffset slides (panels, sheets). */
     val offsetSpring: FiniteAnimationSpec<IntOffset> =
-        spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
+        tween(durationMillis = Normal, easing = EmphasizedEasing)
 
     // Convenience tweens with the emphasized curve baked in.
     fun <T> enterTween(durationMillis: Int = Normal): FiniteAnimationSpec<T> =

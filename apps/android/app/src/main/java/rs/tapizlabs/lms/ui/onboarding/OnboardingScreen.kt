@@ -216,10 +216,10 @@ private fun LanguageOptionRow(label: String, selected: Boolean, onClick: () -> U
             .clip(RoundedCornerShape(12.dp))
             .border(
                 width = if (selected) 2.dp else 1.dp,
-                color = if (selected) AppColors.primary else AppColors.stroke,
+                color = if (selected) AppColors.textPrimary else AppColors.stroke,
                 shape = RoundedCornerShape(12.dp),
             )
-            .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
+            .background(if (selected) AppColors.selectedSoft else AppColors.cardSubtle)
             .clickableNoRipple(onClick)
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -227,12 +227,12 @@ private fun LanguageOptionRow(label: String, selected: Boolean, onClick: () -> U
         Text(
             label,
             style = MaterialTheme.typography.titleMedium,
-            color = if (selected) AppColors.primary else AppColors.textPrimary,
+            color = if (selected) AppColors.textPrimary else AppColors.textPrimary,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.weight(1f),
         )
         if (selected) {
-            Icon(Icons.Outlined.Check, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Check, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -355,7 +355,7 @@ private fun PagesStep(
                     modifier = Modifier
                         .size(if (active) 22.dp else 7.dp, 7.dp)
                         .clip(RoundedCornerShape(999.dp))
-                        .background(if (active) AppColors.primary else AppColors.stroke),
+                        .background(if (active) AppColors.textPrimary else AppColors.stroke),
                 )
             }
         }
@@ -406,10 +406,10 @@ private fun StepIconChip(
         modifier = Modifier
             .size(size)
             .clip(RoundedCornerShape(12.dp))
-            .background(AppColors.accentSoft),
+            .background(AppColors.selectedSoft),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(iconSize))
+        Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(iconSize))
     }
 }
 

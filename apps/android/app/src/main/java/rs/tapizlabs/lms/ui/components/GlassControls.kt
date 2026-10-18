@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -74,7 +75,7 @@ fun GlassButton(
     // Radius bumped to 8dp/--radius-md on Android only (rounder than web's 4dp
     // per product feedback 2026-07-10) — never pill-shaped, everything else
     // (flat fill, no offset/glow shadow) still matches @tapizlabs/ui exactly.
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     // Web btn-primary fill is the inverse-surface pair (ink on light, white on
     // dark) — NOT the purple `primary` accent, which is reserved for smaller
     // accents (icons, links, chips). Confirmed against theme.css's
@@ -90,7 +91,7 @@ fun GlassButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .heightIn(min = 44.dp)
             .pressScale(0.985f)
             // 2.0 btn-primary is flat — no offset/glow shadow, even active.
             .clip(shape)
@@ -128,7 +129,7 @@ fun GlassGhostButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     // Match GlassButton's geometry for a consistent button language.
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
     // Web btn-secondary: `card` fill (not `cardSubtle`, which reads as a flat grey
     // box against the mostly-white screens this button sits on) + a subtle
@@ -136,7 +137,7 @@ fun GlassGhostButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .heightIn(min = 44.dp)
             .alpha(if (enabled) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
@@ -205,13 +206,13 @@ fun GlassDangerButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     val active = enabled && !loading
     val clickable = if (active) Modifier.clickableNoRipple(onClick) else Modifier
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .heightIn(min = 44.dp)
             .alpha(if (active) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
@@ -241,8 +242,8 @@ fun GlassDangerButton(
 fun tapizSwitchColors(): androidx.compose.material3.SwitchColors {
     val c = AppColors
     return SwitchDefaults.colors(
-        checkedThumbColor = c.onPrimary,
-        checkedTrackColor = c.primary,
+        checkedThumbColor = c.textInverse,
+        checkedTrackColor = c.surfaceInverse,
         checkedBorderColor = c.primary,
         uncheckedThumbColor = c.card,
         uncheckedTrackColor = c.cardSubtle,
@@ -325,7 +326,7 @@ fun GlassTextField(
     var focused by remember { mutableStateOf(false) }
     // Web input-field: radius-sm (4dp), border-strong at rest — inputs read
     // one contrast step higher than cards, which use the subtle border.
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(8.dp)
     val focus = LocalFocusManager.current
     val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
 
@@ -352,7 +353,7 @@ fun GlassTextField(
         modifier = modifier
             .fillMaxWidth()
             .border(borderWidth, borderColor, shape)
-            .onFocusChanged { focused = it.isFocused },
+            .onFocusChanged { focused = it.hasFocus },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.foundation.text.BasicTextField(

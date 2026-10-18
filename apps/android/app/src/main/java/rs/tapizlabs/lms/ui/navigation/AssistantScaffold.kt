@@ -276,6 +276,7 @@ internal fun AssistantScaffold(
             GlassBottomBar(
                 current = currentRoute ?: Routes.A_DASHBOARD,
                 tabs = tabs,
+                onScan = { scanOpen = true },
                 hazeState = chromeHazeState,
                 onSelect = { route -> selectTab(route) },
                 modifier = Modifier

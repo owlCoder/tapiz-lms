@@ -53,7 +53,7 @@ fun SheetOverlay(
     /** Optional secondary line under the title (e.g. session type · number). */
     subtitle: String? = null,
     /** Fixed sheet height as a fraction of the screen, or null to wrap content. */
-    heightFraction: Float? = 0.82f,
+    heightFraction: Float? = 0.80f,
     /** Show a back arrow next to the title, for sheets that are a drill-down step (e.g. list → detail). */
     showBackArrow: Boolean = false,
     /** Round icon chip shown before the title, matching the Tapiz Boards sheet header. */
@@ -90,7 +90,7 @@ fun SheetOverlay(
                         .fillMaxWidth()
                         // Fixed fraction, or wrap to content (e.g. the compact QR
                         // scanner sheet) when heightFraction is null.
-                        .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction) else Modifier)
+                        .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction.coerceAtMost(0.80f)) else Modifier)
                         .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                         .background(AppColors.card)
                         // Web modal/side-panel: flat opaque surface, no shadow —
@@ -132,14 +132,14 @@ fun SheetOverlay(
                             Box(
                                 modifier = Modifier
                                     .size(44.dp)
-                                    .clip(CircleShape)
-                                    .background(AppColors.accentSoft),
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(AppColors.surfaceInverse),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
                                     imageVector = icon,
                                     contentDescription = null,
-                                    tint = AppColors.primary,
+                                    tint = AppColors.textInverse,
                                     modifier = Modifier.size(22.dp),
                                 )
                             }
@@ -148,9 +148,9 @@ fun SheetOverlay(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 title,
-                                style = MaterialTheme.typography.titleLarge,
+                                style = MaterialTheme.typography.headlineMedium,
                                 color = AppColors.textPrimary,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Normal,
                             )
                             if (subtitle != null) {
                                 Text(

@@ -24,6 +24,7 @@ data class LoginResponse(
     val email: String? = null,
     val twoFactorRequired: Boolean = false,
     val twoFactorMethod: String? = null,
+    val challengeToken: String? = null,
     val requiresTotpSetup: Boolean = false,
     val tempToken: String? = null,
     val createdAt: String? = null,
@@ -54,6 +55,7 @@ data class RegisterRequest(
 
 @Serializable
 data class Verify2faRequest(
+    val challengeToken: String,
     val email: String,
     val code: String,
 )

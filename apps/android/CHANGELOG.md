@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.181026-a] — 2026-10-18
+
+### Changed
+- Align student and assistant UI with the LMS web: one light/dark palette, Inter and serif headings, neutral controls, editorial cards, searchable settings and raised QR navigation.
+- Put email and password in the same login form and preserve full recovery codes.
+
+### Fixed
+- Keep the QR scan button visible above the navigation bar.
+- Bind two-factor verification to the password challenge issued to this device.
+- Release builds use the production API, with signing, shrinking and endpoint checks enabled.
+
 ## [1.200726-a] — 2026-07-20
 
 ### Changed

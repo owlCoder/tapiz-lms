@@ -83,6 +83,7 @@ internal fun applySr2(s: Strings) {
         calendarTodayAction = "Danas"
         calendarDayDetailTitleFormat = { date -> "Termini: $date" }
         calendarSessionNumberFormat = { n -> "Termin #$n" }
+        settingsSearchPlaceholder = "Pretraži podešavanja"
         searchPlaceholder = "Pretraži predmete i materijale"
         searchPromptEmpty = "Upiši naziv predmeta ili materijala."
         searchNoResultsTitle = "Nema rezultata"

@@ -41,18 +41,18 @@ fun SectionHeader(
 ) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(
-            modifier = Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(AppColors.accentSoft),
+            modifier = Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(AppColors.selectedSoft),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(10.dp))
         Text(
-            title.uppercase(),
+            title,
             style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.8.sp,
-            color = AppColors.primary,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.sp,
+            color = AppColors.textPrimary,
         )
         if (trailing != null) {
             Spacer(Modifier.width(10.dp))

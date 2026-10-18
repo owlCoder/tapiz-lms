@@ -24,7 +24,7 @@ Debug builds use the dev API by default; release configuration uses
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Notifications** — bottom-sheet overlay with unread badge + mark-read.
-- **Profile & settings** — inline profile edit, 2FA/TOTP/deactivate, theme,
+- **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery, searchable settings, theme,
   "O aplikaciji" (about + what's new).
 
 ## Tech stack
@@ -49,7 +49,7 @@ app/src/main/java/rs/tapizlabs/lms/
 │  ├─ remote/       TapizApi (Retrofit), AuthInterceptor
 │  └─ repository/   AuthRepository, StudentRepository
 └─ ui/
-   ├─ theme/        Color / Type / Theme (indigo→violet gradient)
+   ├─ theme/        LMS web palette, bundled Inter, editorial headings
    ├─ components/   GradientBackground, GlassCard, GlassButton, GlassTextField …
    ├─ auth/         Login + Register + AuthViewModel
    ├─ home/         Home tab

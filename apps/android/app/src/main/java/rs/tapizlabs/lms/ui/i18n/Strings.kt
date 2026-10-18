@@ -413,6 +413,7 @@ class Strings internal constructor() {
     lateinit var calendarDayDetailTitleFormat: (String) -> String
     lateinit var calendarSessionNumberFormat: (Int) -> String
     // Search overlay
+    lateinit var settingsSearchPlaceholder: String
     lateinit var searchPlaceholder: String
     lateinit var searchPromptEmpty: String
     lateinit var searchNoResultsTitle: String

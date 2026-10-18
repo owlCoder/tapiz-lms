@@ -84,7 +84,7 @@ internal fun AuthScaffold(
                     Text(
                         title,
                         style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Normal,
                         color = AppColors.textPrimary,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
@@ -114,6 +114,7 @@ internal fun AuthScaffold(
 internal fun AuthFormCard(content: @Composable () -> Unit) {
     GlassCard(
         modifier = Modifier.fillMaxWidth(),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         strong = true,
         contentPadding = PaddingValues(24.dp),
     ) {

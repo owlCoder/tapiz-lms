@@ -17,12 +17,8 @@ val keystoreProps = Properties().also { props ->
 /**
  * API base URL.
  *
- * The app is still in Google's *closed testing* track (not yet approved for public
- * listing), so builds deliberately target the dev API — that is the correct endpoint for
- * the current stage, not an oversight. Once the app is approved and promoted to the
- * Debug builds use dev; release builds use production, and the release guard refuses to
- * produce a signed release against
- * anything else.
+ * Debug builds use dev; signed release builds use production. The release guard rejects
+ * accidental non-production endpoints unless explicitly enabled for controlled QA.
  *
  * Override per-invocation when needed:
  *     ./gradlew :app:installDebug -PapiBaseUrl=https://<other>/api/
@@ -53,14 +49,14 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 36
-        versionCode = 38
+        versionCode = 39
         // Versioning scheme: major is always 1, followed by build date DDMMYY,
         // plus a platform suffix — "-a" for Android, "-w" for web — e.g.
         // "1.120726-a" for 2026-07-12. An optional ".N" same-day build counter
         // is added for a same-day re-release, e.g. "1.120726.1-a". versionCode
         // still increments normally (Play Store requires a monotonically
         // increasing integer regardless of versionName format).
-        versionName = "1.090826-a"
+        versionName = "1.181026-a"
 
     }
 

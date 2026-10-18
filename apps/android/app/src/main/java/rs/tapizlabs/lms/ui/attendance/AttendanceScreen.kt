@@ -216,10 +216,10 @@ private fun ScanHero(onScan: () -> Unit, onMyQr: () -> Unit) {
                 modifier = Modifier
                     .size(88.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Brush.linearGradient(listOf(c.primaryBright, c.primary))),
+                    .background(c.surfaceInverse),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = Color.White, modifier = Modifier.size(44.dp))
+                Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(44.dp))
             }
 
             Spacer(Modifier.height(22.dp))

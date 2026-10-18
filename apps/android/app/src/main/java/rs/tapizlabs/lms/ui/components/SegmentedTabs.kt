@@ -66,14 +66,14 @@ private fun Segment(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val content = if (selected) AppColors.primary else AppColors.textSecondary
+    val content = if (selected) AppColors.textPrimary else AppColors.textMuted
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) AppColors.accentSoft else Color.Transparent)
+            .background(if (selected) AppColors.selectedSoft else Color.Transparent)
             .border(
                 width = if (selected) 1.dp else 0.dp,
-                color = if (selected) AppColors.primary.copy(alpha = 0.25f) else Color.Transparent,
+                color = if (selected) AppColors.strokeStrong else Color.Transparent,
                 shape = RoundedCornerShape(12.dp),
             )
             .clickableNoRipple(onClick)
@@ -95,13 +95,13 @@ private fun Segment(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(if (selected) AppColors.primary else AppColors.stroke)
+                    .background(if (selected) AppColors.surfaceInverse else AppColors.stroke)
                     .padding(horizontal = 8.dp, vertical = 1.dp),
             ) {
                 Text(
                     tab.count.toString(),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) AppColors.onPrimary else AppColors.textMuted,
+                    color = if (selected) AppColors.textInverse else AppColors.textMuted,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     softWrap = false,

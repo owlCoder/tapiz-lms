@@ -28,9 +28,9 @@ fun FilterChip(
     onClick: () -> Unit,
 ) {
     val c = AppColors
-    val bg = if (selected) c.primary else c.cardSubtle
+    val bg = if (selected) c.selectedSoft else c.cardSubtle
     val fg = when {
-        selected -> c.onPrimary
+        selected -> c.textPrimary
         else -> c.textSecondary
     }
     Text(
@@ -57,7 +57,7 @@ fun StatusChip(text: String, tone: ChipTone = ChipTone.Neutral, modifier: Modifi
     val c = AppColors
     val (bg, fg) = when (tone) {
         ChipTone.Success -> c.mint.copy(alpha = 0.16f) to c.mint
-        ChipTone.Info -> c.primary.copy(alpha = 0.16f) to c.primary
+        ChipTone.Info -> c.selectedSoft to c.textSecondary
         ChipTone.Danger -> c.coral.copy(alpha = 0.16f) to c.coral
         // Muted = inactive: dim, low-contrast pill that recedes vs. a coloured one.
         ChipTone.Muted -> c.cardSubtle to c.textMuted

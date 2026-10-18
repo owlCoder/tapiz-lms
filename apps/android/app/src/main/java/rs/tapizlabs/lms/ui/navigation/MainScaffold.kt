@@ -206,6 +206,7 @@ private fun StudentScaffold(
                 GlassBottomBar(
                     current = currentRoute ?: Routes.HOME,
                     tabs = studentTabs,
+                    onScan = onScan,
                     hazeState = chromeHazeState,
                     onSelect = { route -> selectTab(route) },
                     modifier = Modifier

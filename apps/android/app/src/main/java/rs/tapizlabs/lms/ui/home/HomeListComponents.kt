@@ -86,8 +86,8 @@ internal fun QuickAction(
     locked: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val iconTint = if (locked) AppColors.textMuted else AppColors.primary
-    val iconBg = if (locked) AppColors.cardSubtle else AppColors.accentSoft
+    val iconTint = if (locked) AppColors.textMuted else AppColors.textPrimary
+    val iconBg = if (locked) AppColors.cardSubtle else AppColors.selectedSoft
     val labelColor = if (locked) AppColors.textMuted else AppColors.textPrimary
     GlassCard(
         modifier = modifier,
@@ -102,7 +102,7 @@ internal fun QuickAction(
                 Icon(
                     icon,
                     contentDescription = null,
-                    tint = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.20f else 0.10f),
+                    tint = AppColors.textPrimary.copy(alpha = if (AppColors.isDark) 0.20f else 0.10f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = 16.dp, y = 12.dp)
@@ -135,10 +135,10 @@ internal fun AgendaCard(item: AgendaItem, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.selectedSoft),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("#${item.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text("#${item.sessionNumber}", color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
@@ -204,7 +204,7 @@ internal fun ExpandToggle(expanded: Boolean, onToggle: () -> Unit) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(AppColors.accentSoft)
+            .background(AppColors.selectedSoft)
             .clickableNoRipple(onToggle)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -212,13 +212,13 @@ internal fun ExpandToggle(expanded: Boolean, onToggle: () -> Unit) {
         Text(
             if (expanded) strings.calendarCollapseAction else strings.calendarExpandAction,
             style = MaterialTheme.typography.labelSmall,
-            color = AppColors.primary,
+            color = AppColors.textPrimary,
             fontWeight = FontWeight.SemiBold,
         )
         Icon(
             if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
             contentDescription = null,
-            tint = AppColors.primary,
+            tint = AppColors.textPrimary,
             modifier = Modifier.size(16.dp),
         )
     }

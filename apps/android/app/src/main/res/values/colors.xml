@@ -3,11 +3,11 @@
     <!-- Native window background, used only for the brief moment before Compose
          draws. Mirrors AppColors.canvasTop so there is no flash on launch.
          Light here; values-night overrides to the pitch-black dark canvas. -->
-    <color name="window_background">#F6F4FA</color>
+    <color name="window_background">#F5F7FA</color>
 
     <!-- Splash follows the system light/dark theme (values-night overrides):
          light = brand icon tile fill + ink/blue glyph, dark = ink canvas + light blue glyph. -->
-    <color name="splash_background">#F6F4FA</color>
-    <color name="splash_glyph">#5B74E8</color>
-    <color name="splash_ink">#221C30</color>
+    <color name="splash_background">#F5F7FA</color>
+    <color name="splash_glyph">#101725</color>
+    <color name="splash_ink">#101725</color>
 </resources>
