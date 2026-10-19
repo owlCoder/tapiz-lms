@@ -46,6 +46,10 @@ export function getApiErrorStatus(error: unknown): number | undefined {
   return (error as ApiErrorLike).response?.status;
 }
 
+export function getApiErrorCode(error: unknown): string | undefined {
+  return readBody(error)?.code;
+}
+
 /**
  * Maps a Tapiz API error to localized text (plan 07 error i18n).
  *

@@ -1,5 +1,10 @@
 // Fast manual attendance entry for a single session: one unified student list, toggle to mark present/absent.
 import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { qk } from "../../../../shared/queryKeys";
+import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useSessionRoster } from "../../hooks/useAttendanceQueries";
 import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
@@ -10,13 +15,12 @@ import { StudentGridCard } from "./session-panel/StudentGridCard";
 import { BulkAddButton } from "./session-panel/BulkAddButton";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
-import { FieldLabel } from "@tapizlabs/ui";
+import { Button, FieldLabel, Spinner } from "@tapizlabs/ui";
 
 const STUDENTS_PER_PAGE = 20;
 
 interface SessionAttendancePanelProps {
   sessions: Session[];
-  attendances: Attendance[];
   enrolledStudents: Student[];
   onAdd: (studentId: number, sessionId: number) => Promise<void>;
   onAddBulk: (studentIds: number[], sessionId: number) => Promise<void>;
@@ -25,7 +29,6 @@ interface SessionAttendancePanelProps {
 
 export function SessionAttendancePanel({
   sessions,
-  attendances,
   enrolledStudents,
   onAdd,
   onAddBulk,
@@ -34,19 +37,30 @@ export function SessionAttendancePanel({
   const { t } = useTranslation("attendance");
   const [selectedSessionId, setSelectedSessionId] = useState<number | "">("");
   const [search, setSearch] = useState("");
-  const [loadingId, setLoadingId] = useState<number | null>(null);
+  const [loadingIds, setLoadingIds] = useState<Set<number>>(() => new Set());
   const [bulkLoading, setBulkLoading] = useState(false);
   const [page, setPage] = useState(1);
 
-  const sessionAttendances = useMemo(
-    () => (selectedSessionId ? attendances.filter((a) => a.session.id === selectedSessionId) : []),
-    [attendances, selectedSessionId]
-  );
+  const { resolveApiError } = useApiError();
+  const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
+  const sessionQuery = useQuery({
+    queryKey: qk.attendanceBySession(Number(selectedSessionId)),
+    queryFn: () => attendanceService.getBySession(Number(selectedSessionId)).then(r => r.data),
+    enabled: selectedSession !== null,
+    staleTime: 0,
+    refetchInterval: 10_000,
+  });
+  // Accepted QR scans are visible before the batch reaches Postgres. Only committed rows
+  // have attendance IDs and can be passed to the existing delete endpoint.
+  const rosterQuery = useSessionRoster(selectedSession?.id ?? null);
 
   const attendanceByStudentId = useMemo(
-    () => new Map(sessionAttendances.map((a) => [a.student.id, a])),
-    [sessionAttendances]
+    () => new Map((sessionQuery.data ?? []).map((a) => [a.student.id, a])),
+    [sessionQuery.data]
   );
+  const presentIds = useMemo(() => new Set([
+    ...attendanceByStudentId.keys(), ...(rosterQuery.data?.rows ?? []).map(row => row.student.id),
+  ]), [attendanceByStudentId, rosterQuery.data]);
 
   const sortedEnrolledStudents = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.indexNumber - b.indexNumber),
@@ -65,23 +79,23 @@ export function SessionAttendancePanel({
   }, [sortedEnrolledStudents, search]);
 
   const presentCount = useMemo(
-    () => filteredStudents.filter((s) => attendanceByStudentId.has(s.id)).length,
-    [filteredStudents, attendanceByStudentId]
+    () => filteredStudents.filter((s) => presentIds.has(s.id)).length,
+    [filteredStudents, presentIds]
   );
   const absentCount = filteredStudents.length - presentCount;
 
   const totalPages = Math.max(1, Math.ceil(filteredStudents.length / STUDENTS_PER_PAGE));
   const paginatedStudents = filteredStudents.slice((page - 1) * STUDENTS_PER_PAGE, page * STUDENTS_PER_PAGE);
-  const absentOnPage = paginatedStudents.filter((s) => !attendanceByStudentId.has(s.id));
+  const absentOnPage = paginatedStudents.filter((s) => !presentIds.has(s.id));
 
   const handleToggle = async (student: Student, attendance: Attendance | undefined) => {
     if (!selectedSessionId) return;
-    setLoadingId(student.id);
+    setLoadingIds(previous => new Set(previous).add(student.id));
     try {
       if (attendance) onDeleteRequest(attendance);
       else await onAdd(student.id, Number(selectedSessionId));
     } finally {
-      setLoadingId(null);
+      setLoadingIds(previous => { const next = new Set(previous); next.delete(student.id); return next; });
     }
   };
 
@@ -110,7 +124,8 @@ export function SessionAttendancePanel({
 
   if (sessions.length === 0) return null;
 
-  const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
+  const recordsLoading = sessionQuery.isPending || rosterQuery.isPending;
+  const recordsError = sessionQuery.error ?? rosterQuery.error;
 
   return (
     <div className="rounded-lg border border-border-hi bg-ink-200 p-4 space-y-4">
@@ -129,7 +144,12 @@ export function SessionAttendancePanel({
         </div>
       </div>
 
-      {selectedSession && (
+      {selectedSession && recordsLoading && <div role="status" className="flex items-center gap-2 text-sm text-txt-3"><Spinner />{t("scanStudents.page.rosterLoading")}</div>}
+      {selectedSession && !recordsLoading && recordsError && <div role="alert" className="space-y-2 text-sm text-warn">
+        <p>{resolveApiError(recordsError, t("scanStudents.page.rosterError"))}</p>
+        <Button variant="secondary" onClick={() => { void sessionQuery.refetch(); void rosterQuery.refetch(); }}>{t("panel.retry")}</Button>
+      </div>}
+      {selectedSession && !recordsLoading && !recordsError && (
         <div className="rounded-xl border border-border-hi bg-tint-lavender p-3 space-y-3">
           {/* Toolbar: counts, view toggle, bulk add */}
           <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
@@ -139,7 +159,7 @@ export function SessionAttendancePanel({
               <span className="text-txt-3">{t("panel.absentHeader", { count: absentCount })}</span>
             </div>
             <div className="flex items-center gap-2">
-              <BulkAddButton count={absentOnPage.length} onAddAll={handleAddAllAbsent} isLoading={bulkLoading} />
+              <BulkAddButton count={absentOnPage.length} onAddAll={handleAddAllAbsent} isLoading={bulkLoading || loadingIds.size > 0} />
             </div>
           </div>
 
@@ -153,7 +173,8 @@ export function SessionAttendancePanel({
                   key={student.id}
                   student={student}
                   attendance={attendanceByStudentId.get(student.id)}
-                  isLoading={loadingId === student.id}
+                  present={presentIds.has(student.id)}
+                  isLoading={loadingIds.has(student.id) || bulkLoading}
                   onToggle={handleToggle}
                 />
               ))}

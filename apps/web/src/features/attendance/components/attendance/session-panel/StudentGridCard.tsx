@@ -7,17 +7,17 @@ import type { Attendance } from "../../../../../shared/models/Attendance";
 interface StudentGridCardProps {
   student: Student;
   attendance: Attendance | undefined;
+  present?: boolean;
   isLoading: boolean;
   onToggle: (student: Student, attendance: Attendance | undefined) => void;
 }
 
-export function StudentGridCard({ student, attendance, isLoading, onToggle }: StudentGridCardProps) {
-  const present = !!attendance;
+export function StudentGridCard({ student, attendance, present = !!attendance, isLoading, onToggle }: StudentGridCardProps) {
   return (
     <button
       type="button"
       onClick={() => onToggle(student, attendance)}
-      disabled={isLoading}
+      disabled={isLoading || (present && !attendance)}
       className={`group relative flex items-center gap-2 rounded-lg border p-2 text-left transition-colors disabled:opacity-60 ${
         present
           ? "border-good/40 bg-good/10 hover:bg-good/15"

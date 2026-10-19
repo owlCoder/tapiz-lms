@@ -114,7 +114,7 @@ export default function AttendancesPage() {
   const handleDelete = async () => {
     if (!confirmDelete) return;
     setDeleting(true);
-    try { await handleDeleteById(confirmDelete.id); }
+    try { await handleDeleteById(confirmDelete.id, confirmDelete.session.id); }
     finally { setDeleting(false); setConfirmDelete(null); }
   };
 
@@ -250,8 +250,8 @@ export default function AttendancesPage() {
         {/* Session attendance panel */}
         {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && (
           <SessionAttendancePanel
+            key={resolvedId}
             sessions={sessions}
-            attendances={attendances}
             enrolledStudents={enrolledStudents}
             onAdd={handleManualAdd}
             onAddBulk={handleManualAddBulk}

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button, InfoBanner, Select, SidePanel } from "@tapizlabs/ui";
 import { Printer, X } from "@tapizlabs/ui";
 import type { Session } from "../../../../shared/models/Session";
+import { sessionOptionDetails } from "../../sessionOptionLabel";
 
 interface Props {
   sessions: Session[];
@@ -61,7 +62,7 @@ export function PrintRosterDialog({ sessions, studentCount, loading, onConfirm, 
             <option value="">{t("rosterDialog.noSession")}</option>
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>
-                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })}
+                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })} · {sessionOptionDetails(s)}
               </option>
             ))}
           </Select>

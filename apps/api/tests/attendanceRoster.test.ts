@@ -57,3 +57,31 @@ test("live roster: a cache outage is reported instead of silently showing an inc
   try { assert.equal((await service.getSessionRoster(1, 7)).ok, false); }
   finally { setValkeyClient(null); }
 });
+
+test("session attendance: a co-assistant reads the complete session after subject authorization", async () => {
+  const { AttendanceBaseService } = await import("../src/Application/services/attendance/AttendanceCoreService");
+  let allowed = false;
+  const calls: number[][] = [];
+  const rows = Array.from({ length: 131 }, (_, id) => ({ id: id + 1 }));
+  const service = new AttendanceBaseService({ findBySession: async (...args: number[]) => {
+    calls.push(args); return Ok(rows);
+  } } as never, {} as never,
+  { findById: async () => Ok({ subject: { id: 4, assistant: { id: 99 } } }) } as never,
+  {} as never, { info() {}, warn() {}, error() {} },
+  { hasAccess: async (assistantId: number, subjectId: number) => {
+    assert.deepEqual([assistantId, subjectId], [7, 4]); return Ok(allowed);
+  } } as never, {} as never);
+  assert.equal((await service.getBySession(1, 7)).ok, false);
+  assert.equal(calls.length, 0, "unauthorized callers cannot query the roster");
+  allowed = true;
+  assert.deepEqual(await service.getBySession(1, 7), Ok(rows));
+  assert.deepEqual(calls, [[1]], "the subject owner must not filter out co-assistants' reads");
+});
+
+test("session attendance: a missing session never reaches the attendance repository", async () => {
+  const { AttendanceBaseService } = await import("../src/Application/services/attendance/AttendanceCoreService");
+  const service = new AttendanceBaseService({} as never, {} as never,
+    { findById: async () => Ok(null) } as never, {} as never,
+    { info() {}, warn() {}, error() {} }, {} as never, {} as never);
+  assert.equal((await service.getBySession(404, 7)).ok, false);
+});

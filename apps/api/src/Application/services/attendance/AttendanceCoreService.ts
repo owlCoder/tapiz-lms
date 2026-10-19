@@ -151,7 +151,12 @@ export class AttendanceBaseService implements IAttendanceBaseService {
   }
 
   async getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {
-    return this.attendanceBaseRepo.findBySession(sessionId, assistantId);
+    const session = await this.sessionRepo.findById(sessionId);
+    if (!session.ok) return session;
+    if (!session.value?.subject?.id) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+    const access = await this.accessService.ensureAssistantSubjectAccess(assistantId, session.value.subject.id);
+    if (!access.ok) return access;
+    return this.attendanceBaseRepo.findBySession(sessionId);
   }
 
 }

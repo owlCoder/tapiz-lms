@@ -61,7 +61,7 @@ function buildService(opts: {
   const attendanceBaseRepo = {
     findByStudentAndSession: async () => ({ ok: true, value: opts.existingAttendance ? { id: 1 } : null }),
     findConflictingAssistantAttendance: async () => ({ ok: true, value: null }),
-    save: async () => {
+    saveOrSkipDuplicate: async () => {
       calls.saved += 1;
       return { ok: true, value: { recordedAt: new Date() } };
     },

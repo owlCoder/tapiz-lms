@@ -1,9 +1,7 @@
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Check, FormError } from "@tapizlabs/ui";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
-import { qk } from "../../../../shared/queryKeys";
+import { useSessionRoster } from "../../../../features/attendance/hooks/useAttendanceQueries";
 import { dateLocale } from "../../../../utils/date";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 
@@ -13,9 +11,7 @@ interface Props { sessionId: number | null; recent: RecordedScan[] }
 export function ScanRoster({ sessionId, recent }: Props) {
   const { t } = useTranslation("attendance");
   const { resolveApiError } = useApiError();
-  const query = useQuery({ queryKey: qk.attendanceSessionRoster(sessionId!),
-    queryFn: async () => { const startedAt = Date.now(); const response = await attendanceService.getSessionRoster(sessionId!); return { rows: response.data, startedAt }; },
-    enabled: sessionId !== null, staleTime: 0, refetchInterval: 10_000 });
+  const query = useSessionRoster(sessionId);
   const rows = useMemo(() => {
     const byId = new Map<number, RecordedScan>(recent.filter(row => (row.receivedAt ?? Infinity) >= (query.data?.startedAt ?? 0)).map(row => [row.student.id, row]));
     for (const row of query.data?.rows ?? []) byId.set(row.student.id, row);

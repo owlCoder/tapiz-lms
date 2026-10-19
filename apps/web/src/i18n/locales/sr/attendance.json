@@ -66,7 +66,8 @@
     "panelSubtitle": "Pregled i dodavanje prisustva po terminu i tipu",
     "selectSession": "- Izaberite termin -",
     "viewList": "Lista",
-    "viewGrid": "Mreža"
+    "viewGrid": "Mreža",
+    "retry": "Pokušaj ponovo"
   },
   "filters": {
     "allSessions": "Svi termini",
@@ -247,7 +248,8 @@
       "createAndSelect": "Kreiraj i izaberi",
       "rosterTitle": "Evidentirani za termin",
       "rosterError": "Lista prisustva trenutno nije dostupna.",
-      "rosterLoading": "Učitavanje evidentiranih…"
+      "rosterLoading": "Učitavanje evidentiranih…",
+      "alreadyRecorded": "Već evidentirano"
     },
     "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
   },

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Session } from "../../../../../shared/models/Session";
 import type { SessionType } from "../../../../../constants/SessionTypes";
 import { Select, FieldLabel } from "@tapizlabs/ui";
+import { sessionOptionDetails } from "../../../sessionOptionLabel";
 
 interface SessionSelectorProps {
   sessions: Session[];
@@ -27,20 +28,20 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
   const [selectedType, setSelectedType] = useState<string>(defaultType);
 
   useEffect(() => {
-    if (defaultType && !selectedType) {
+    if (defaultType && !sessionTypes.includes(selectedType)) {
       setSelectedType(defaultType); // eslint-disable-line react-hooks/set-state-in-effect
     }
-  }, [defaultType, selectedType]);
+  }, [defaultType, selectedType, sessionTypes]);
 
   const filteredSessions = useMemo(() => {
     if (!selectedType) return [];
-    return sessions.filter(s => s.sessionType === selectedType);
+    return sessions.filter(s => s.sessionType === selectedType).sort((a, b) => a.sessionNumber - b.sessionNumber || a.id - b.id);
   }, [sessions, selectedType]);
 
   const handleTypeChange = (type: string) => {
     setSelectedType(type);
     if (selectedSessionId !== "") {
-      const stillValid = filteredSessions.some(s => s.id === selectedSessionId);
+      const stillValid = sessions.some(s => s.sessionType === type && s.id === selectedSessionId);
       if (!stillValid) onSelect("");
     }
   };
@@ -75,7 +76,7 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
           <option value="">{t("panel.selectSession", { defaultValue: "- Izaberite termin -" })}</option>
           {filteredSessions.map(s => (
             <option key={s.id} value={s.id}>
-              {t("filters.sessionNumber", { number: s.sessionNumber })}
+              {t("filters.sessionNumber", { number: s.sessionNumber })} · {sessionOptionDetails(s)}
             </option>
           ))}
         </Select>

@@ -31,11 +31,13 @@ export default function ScanPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
+  const generationRef = useRef(0);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const subjectId = searchParams.get("subjectId");
 
-  const stopCamera = () => {
+  const stopCamera = (invalidate = true) => {
+    if (invalidate) generationRef.current += 1;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -43,12 +45,15 @@ export default function ScanPage() {
   };
 
   const startScan = async () => {
+    stopCamera();
+    const generation = generationRef.current;
     setScanState("scanning");
     setMessage("");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
       });
+      if (generationRef.current !== generation) { stream.getTracks().forEach(track => track.stop()); return; }
       streamRef.current = stream;
       const video = videoRef.current!;
       video.srcObject = stream;
@@ -56,18 +61,21 @@ export default function ScanPage() {
 
       const tick = async () => {
         // The camera may have been stopped while a decode was in flight.
-        if (!streamRef.current) return;
+        if (!streamRef.current || generationRef.current !== generation) return;
         const result = await readQRFrame(video, canvasRef.current!);
+        if (!streamRef.current || generationRef.current !== generation) return;
         // A QR that is not an attendance code (a poster, a link) keeps the camera scanning
         // instead of ending the attempt with an error.
         const data = result ? parseScanPayload(result) : null;
         if (data) {
-          stopCamera();
+          stopCamera(false);
           try {
             const res = await attendanceService.scan(data.sessionId, data.token);
+            if (generationRef.current !== generation) return;
             setScanState("success");
             setMessage(res.data.message);
           } catch (e: unknown) {
+            if (generationRef.current !== generation) return;
             setScanState("error");
             setMessage(resolveApiError(e, t("scan.camera.scanFailed")));
           }
@@ -77,6 +85,8 @@ export default function ScanPage() {
       };
       rafRef.current = requestAnimationFrame(() => { void tick(); });
     } catch { void 0;
+      if (generationRef.current !== generation) return;
+      stopCamera();
       setScanState("error");
       setMessage(t("scan.camera.noAccess"));
     }

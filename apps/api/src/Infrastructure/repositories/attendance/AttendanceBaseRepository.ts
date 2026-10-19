@@ -83,19 +83,17 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
     });
   }
 
-  findBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {
+  findBySession(sessionId: number): Promise<Result<Attendance[]>> {
     return repoTry("AttendanceBaseRepository.findBySession", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
-        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, assistant: assistants })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions,
+          assistant: { id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName } })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
-        .where(and(
-          eq(sessions.id, sessionId),
-          eq(subjects.assistant_id, assistantId),
-        ))
+        .where(eq(sessions.id, sessionId))
         .orderBy(desc(attendances.recordedAt));
       return rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined));
     });
@@ -205,16 +203,16 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   saveBulk(studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[] }>> {
     return repoTry("AttendanceBaseRepository.saveBulk", MessageCode.INTERNAL_ERROR, async () => {
-      const existing = await this.db
-        .select({ student_id: attendances.student_id })
-        .from(attendances)
-        .where(and(eq(attendances.session_id, sessionId), inArray(attendances.student_id, studentIds)));
-      const duplicates = new Set(existing.map(r => r.student_id));
-      const toInsert = studentIds.filter(id => !duplicates.has(id));
-      if (toInsert.length > 0) {
-        await this.db.insert(attendances).values(toInsert.map(id => ({ student_id: id, session_id: sessionId })));
-      }
-      return { added: toInsert, duplicates: [...duplicates] };
+      const ids = [...new Set(studentIds)];
+      if (ids.length === 0) return { added: [], duplicates: [] };
+      // A QR batch can commit between a pre-check and INSERT. Let the unique index
+      // arbitrate so one concurrent duplicate never rejects the whole manual batch.
+      const inserted = await this.db.insert(attendances)
+        .values(ids.map(id => ({ student_id: id, session_id: sessionId })))
+        .onConflictDoNothing({ target: [attendances.student_id, attendances.session_id] })
+        .returning({ studentId: attendances.student_id });
+      const added = new Set(inserted.map(row => row.studentId));
+      return { added: ids.filter(id => added.has(id)), duplicates: ids.filter(id => !added.has(id)) };
     });
   }
 

@@ -10,8 +10,15 @@ jobs:
   flush-production:
     name: Flush Production
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: POST /attendance/flush
+        env:
+          LMS_API_BASE_URL: ${{ vars.LMS_API_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET_PROD }}
         run: |
-          curl -sf --retry 3 --retry-delay 5 -X POST ${{ vars.LMS_API_BASE_URL }}/api/attendance/flush \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"
+          test -n "$LMS_API_BASE_URL" || { echo "LMS_API_BASE_URL is missing"; exit 1; }
+          test -n "$CRON_SECRET" || { echo "CRON_SECRET_PROD is missing"; exit 1; }
+          curl --silent --show-error --fail-with-body --retry 3 --retry-delay 5 \
+            --connect-timeout 10 --max-time 60 -X POST "${LMS_API_BASE_URL%/}/api/attendance/flush" \
+            -H "Authorization: Bearer $CRON_SECRET"

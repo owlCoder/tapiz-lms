@@ -4,6 +4,22 @@ import { attendanceService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../shared/queryKeys";
 import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 
+// Share the same cache shape with the scanner: request start time protects scans
+// accepted while an older roster request was in flight.
+export function useSessionRoster(sessionId: number | null) {
+  return useQuery({
+    queryKey: qk.attendanceSessionRoster(sessionId!),
+    queryFn: async () => {
+      const startedAt = Date.now();
+      const response = await attendanceService.getSessionRoster(sessionId!);
+      return { rows: response.data, startedAt };
+    },
+    enabled: sessionId !== null,
+    staleTime: 0,
+    refetchInterval: 10_000,
+  });
+}
+
 export function useAttendances(subjectId: number | null, page = 1, limit = 50) {
   return useQuery({
     queryKey: qk.attendances(subjectId!, page, limit),

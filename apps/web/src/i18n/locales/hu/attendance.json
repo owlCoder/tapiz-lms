@@ -66,7 +66,8 @@
     "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
     "selectSession": "- Válasszon foglalkozást -",
     "viewList": "Lista",
-    "viewGrid": "Rács"
+    "viewGrid": "Rács",
+    "retry": "Újra"
   },
   "filters": {
     "allSessions": "Összes foglalkozás",
@@ -247,7 +248,8 @@
       "createAndSelect": "Létrehozás és kiválasztás",
       "rosterTitle": "Rögzített jelenlétek",
       "rosterError": "A jelenléti lista jelenleg nem érhető el.",
-      "rosterLoading": "Jelenlétek betöltése…"
+      "rosterLoading": "Jelenlétek betöltése…",
+      "alreadyRecorded": "Már rögzítve"
     },
     "scanFailed": "A beolvasás nem sikerült. Próbálja újra."
   },

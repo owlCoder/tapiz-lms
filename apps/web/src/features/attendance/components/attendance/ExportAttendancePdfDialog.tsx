@@ -4,6 +4,7 @@ import { Button, Select } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Pdf, X, Download } from "@tapizlabs/ui";
 import type { Session } from "../../../../shared/models/Session";
+import { sessionOptionDetails } from "../../sessionOptionLabel";
 
 const scopeCardCls = (active: boolean) =>
   `flex cursor-pointer select-none items-start gap-2.5 border px-3 py-2.5 ${
@@ -89,7 +90,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
           >
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>
-                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })}
+                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })} · {sessionOptionDetails(s)}
               </option>
             ))}
           </Select>

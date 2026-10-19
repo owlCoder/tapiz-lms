@@ -156,7 +156,10 @@ export class AttendanceScanService {
         // hit `no_session` because the session key was not cached, which the DB read above fixed.
         const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, { subjectId, sessionType, assistantId });
         if (scanned && "refusal" in scanned) return scanned.refusal;
-        if (scanned) return this.handleAtomicResult(scanned.result, sessionNumber);
+        if (scanned) {
+          if (scanned.result === "ok") flushWhenThresholdReached(dto.sessionId);
+          return this.handleAtomicResult(scanned.result, sessionNumber);
+        }
       } catch (e) {
         this.logger.warn("[AttendanceBaseService.scan] atomicScan retry failed, falling through to DB enrollment check", { sessionId: dto.sessionId, studentId, error: e });
       }
@@ -195,7 +198,7 @@ export class AttendanceScanService {
     if (!conflictResult.ok) return conflictResult;
     if (conflictResult.value) return attendanceLockedToOtherAssistant();
 
-    const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionFallback.value);
+    const saveResult = await this.attendanceBaseRepo.saveOrSkipDuplicate(studentResult.value, sessionFallback.value);
     if (!saveResult.ok) return saveResult;
     return successScan(sessionFallback.value.sessionNumber, saveResult.value.recordedAt);
   }
@@ -280,7 +283,7 @@ export class AttendanceScanService {
     if (!conflictResult.ok) return conflictResult;
     if (conflictResult.value) return attendanceLockedToOtherAssistant();
 
-    const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
+    const saveResult = await this.attendanceBaseRepo.saveOrSkipDuplicate(studentResult.value, sessionResult.value);
     if (!saveResult.ok) return saveResult;
     return successStudentScan(sessionResult.value.sessionNumber, saveResult.value.recordedAt, student);
   }

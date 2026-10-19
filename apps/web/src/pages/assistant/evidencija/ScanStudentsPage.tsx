@@ -23,10 +23,11 @@ import {
 } from "@tapizlabs/ui";
 import { primeScanAudio, readScanSoundPref, signalScanResult, writeScanSoundPref } from "./scan/scanFeedback";
 import { qk } from "../../../shared/queryKeys";
-import { useApiError } from "../../../shared/hooks/useApiError";
+import { getApiErrorCode, useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
 import { ScanSessionCreate } from "./scan/ScanSessionCreate";
 import { ScanRoster, type RecordedScan } from "./scan/ScanRoster";
+import { sessionOptionDetails } from "../../../features/attendance/sessionOptionLabel";
 
 // Ignore repeat reads of the same QR payload for this long (student still holding the phone up).
 const REPEAT_SCAN_COOLDOWN_MS = 4000;
@@ -38,7 +39,7 @@ const SCAN_STEP_ICONS = [Scan, QrCode, CheckCircle] as const;
 
 interface ScanFeedEntry {
   id: number;
-  status: "success" | "error";
+  status: "success" | "duplicate" | "error";
   label: string;
 }
 
@@ -100,7 +101,7 @@ export default function ScanStudentsPage() {
     feedIdRef.current += 1;
     const entry = { id: feedIdRef.current, status, label };
     setLastResult(entry);
-    signalScanResult(status, soundOnRef.current);
+    signalScanResult(status === "error" ? "error" : "success", soundOnRef.current);
     if (resultTimeoutRef.current !== null) clearTimeout(resultTimeoutRef.current);
     resultTimeoutRef.current = setTimeout(() => setLastResult(null), RESULT_VISIBLE_MS);
   };
@@ -117,9 +118,12 @@ export default function ScanStudentsPage() {
       setRecorded(previous => [{ student, recordedAt, receivedAt: Date.now() }, ...previous.filter(row => row.student.id !== student.id)]);
       pushFeed("success", `${student.firstName} ${student.lastName}`);
       qc.invalidateQueries({ queryKey: qk.attendanceBySession(forSessionId) });
+      qc.invalidateQueries({ queryKey: ["attendances", effectiveSubjectId] });
+      qc.invalidateQueries({ queryKey: qk.attendanceSessionRoster(forSessionId) });
     } catch (e: unknown) {
       if (generationRef.current !== generation) return false;
-      pushFeed("error", resolveApiError(e, t("scanStudents.scanFailed")));
+      pushFeed(getApiErrorCode(e) === "ATTENDANCE_ALREADY_RECORDED" ? "duplicate" : "error", resolveApiError(e, t("scanStudents.scanFailed")));
+      void qc.invalidateQueries({ queryKey: qk.attendanceSessionRoster(forSessionId) });
     }
     return true;
   };
@@ -239,7 +243,7 @@ export default function ScanStudentsPage() {
                 </option>
                 {sortedSessions.map((session) => (
                   <option key={session.id} value={session.id}>
-                    {t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })} #{session.sessionNumber}
+                    {t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })} #{session.sessionNumber} · {sessionOptionDetails(session)}
                   </option>
                 ))}
               </Select>
@@ -300,14 +304,14 @@ export default function ScanStudentsPage() {
                 <div className="pointer-events-none absolute inset-0 bg-black/10">
                   <div
                     className={`absolute inset-[12%] rounded-2xl border shadow-[0_0_0_999px_rgba(0,0,0,0.18)] transition-colors duration-200 ${
-                      lastResult?.status === "success" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white/30"
+                      lastResult && lastResult.status !== "error" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white/30"
                     }`}
                   >
                     {(["left-0 top-0 rounded-tl-xl border-l-4 border-t-4", "right-0 top-0 rounded-tr-xl border-r-4 border-t-4", "bottom-0 left-0 rounded-bl-xl border-b-4 border-l-4", "bottom-0 right-0 rounded-br-xl border-b-4 border-r-4"] as const).map((corner) => (
                       <div
                         key={corner}
                         className={`absolute size-10 transition-colors duration-200 ${corner} ${
-                          lastResult?.status === "success" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white"
+                          lastResult && lastResult.status !== "error" ? "border-good" : lastResult?.status === "error" ? "border-warn" : "border-white"
                         }`}
                       />
                     ))}
@@ -335,15 +339,15 @@ export default function ScanStudentsPage() {
                   <div
                     key={lastResult.id}
                     className={`flex w-full max-w-sm items-center gap-3 rounded-2xl px-4 py-3 text-white shadow-lg animate-scale-in ${
-                      lastResult.status === "success" ? "bg-good" : "bg-warn"
+                      lastResult.status !== "error" ? "bg-good" : "bg-warn"
                     }`}
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20">
-                      {lastResult.status === "success" ? <Check size={20} /> : <X size={20} />}
+                      {lastResult.status !== "error" ? <Check size={20} /> : <X size={20} />}
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-white/80">
-                        {lastResult.status === "success" ? t("scanStudents.page.recorded") : t("scanStudents.page.notRecorded")}
+                        {lastResult.status === "duplicate" ? t("scanStudents.page.alreadyRecorded") : lastResult.status === "success" ? t("scanStudents.page.recorded") : t("scanStudents.page.notRecorded")}
                       </span>
                       <span className="block truncate text-base font-semibold">{lastResult.label}</span>
                     </span>

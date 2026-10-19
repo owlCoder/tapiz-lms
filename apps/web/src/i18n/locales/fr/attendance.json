@@ -66,7 +66,8 @@
     "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
     "selectSession": "- Sélectionner une séance -",
     "viewList": "Liste",
-    "viewGrid": "Grille"
+    "viewGrid": "Grille",
+    "retry": "Réessayer"
   },
   "filters": {
     "allSessions": "Toutes les séances",
@@ -247,7 +248,8 @@
       "createAndSelect": "Créer et sélectionner",
       "rosterTitle": "Présences enregistrées",
       "rosterError": "La liste des présences est indisponible.",
-      "rosterLoading": "Chargement des présences…"
+      "rosterLoading": "Chargement des présences…",
+      "alreadyRecorded": "Déjà enregistré"
     },
     "scanFailed": "Échec du scan. Veuillez réessayer."
   },
