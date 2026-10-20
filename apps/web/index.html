@@ -3,235 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Primary Meta Tags -->
-    <title>Tapiz LMS — platforma za savremenu nastavu</title>
-    <meta data-static-seo name="description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, materijale, kvizove i komunikaciju za obrazovne ustanove." />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="color-scheme" content="light dark" />
-    <script>
-      // Theme must be resolved before the inline splash styles and body are
-      // parsed. React's ThemeProvider intentionally starts later, after the
-      // application bundles have loaded, which is too late for first paint.
-      (function () {
-        var root = document.documentElement;
-        var dark = false;
-        try {
-          var mode = localStorage.getItem("ev-theme");
-          dark = mode === "dark" || (
-            mode === "auto" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-          );
-        } catch (_) {
-          dark = false;
-        }
-
-        root.classList.toggle("dark", dark);
-        root.style.colorScheme = dark ? "dark" : "light";
-        var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute("content", dark ? "#08080a" : "#ffffff");
-      })();
-    </script>
-    <meta data-static-seo name="robots" content="index, follow, max-image-preview:large" />
-    <link data-static-seo rel="canonical" href="https://tapiz.site/" />
-
-    <meta name="google-site-verification" content="UIMI2OJNr9VMbco_pVhgWHzdpjt4_4SvpVR4iRKSP5s" />
-
-    <!-- Open Graph -->
-    <meta data-static-seo property="og:type" content="website" />
-    <meta data-static-seo property="og:url" content="https://tapiz.site/" />
-    <meta data-static-seo property="og:title" content="Tapiz LMS — platforma za savremenu nastavu" />
-    <meta data-static-seo property="og:description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, materijale, kvizove i komunikaciju za obrazovne ustanove." />
-    <meta data-static-seo property="og:image" content="https://tapiz.site/og-image.png" />
-    <meta data-static-seo property="og:image:width" content="1200" />
-    <meta data-static-seo property="og:image:height" content="630" />
-    <meta data-static-seo property="og:image:alt" content="Tapiz LMS platforma za obrazovne ustanove" />
-    <meta data-static-seo property="og:locale" content="sr_RS" />
-    <meta data-static-seo property="og:site_name" content="Tapiz" />
-
-    <!-- Twitter Card -->
-    <meta data-static-seo name="twitter:card" content="summary_large_image" />
-    <meta data-static-seo name="twitter:title" content="Tapiz LMS — platforma za savremenu nastavu" />
-    <meta data-static-seo name="twitter:description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, materijale, kvizove i komunikaciju za obrazovne ustanove." />
-    <meta data-static-seo name="twitter:image" content="https://tapiz.site/og-image.png" />
-    <meta data-static-seo name="twitter:image:alt" content="Tapiz LMS platforma za obrazovne ustanove" />
-
-    <style>
-      /* Splash colors mirror the app canvas (--color-ink-100) of the brand palette in
-         @tapizlabs/ui theme.css, so the pre-React frames match the first real paint. */
-      html {
-        --boot-bg: #f5f7fa;
-        --boot-ink: #101725;
-        background: var(--boot-bg);
-        color: var(--boot-ink);
-      }
-
-      html.dark {
-        --boot-bg: #0c0c0e;
-        --boot-ink: #fafafa;
-      }
-
-      body,
-      #root {
-        min-height: 100vh;
-        margin: 0;
-        background: inherit;
-        color: inherit;
-      }
-
-      body {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-
-      /* Boot splash, "editorial frame" language (see
-         features/landing/DESIGN.md). Runs before any bundle CSS, so every
-         color derives from currentColor and --boot-bg, which already follow
-         the light/dark theme. */
-      .boot-splash {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background: var(--boot-bg);
-        color: inherit;
-      }
-
-      .boot-splash__panel {
-        position: absolute;
-        inset: clamp(8px, 1.1vw, 16px);
-        border-radius: clamp(20px, 2.4vw, 32px);
-        background: linear-gradient(180deg,
-          color-mix(in srgb, currentColor 15%, transparent) 0%,
-          color-mix(in srgb, currentColor 7%, transparent) 45%,
-          color-mix(in srgb, currentColor 2%, transparent) 100%);
-        animation: boot-fade .5s ease both;
-      }
-
-      .boot-splash__content {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        justify-items: center;
-        gap: 22px;
-        padding: 32px;
-      }
-
-      .boot-splash__brandrow {
-        display: grid;
-        justify-items: center;
-        gap: 18px;
-        animation: boot-rise .6s cubic-bezier(.22, 1, .36, 1) both;
-      }
-
-      /* The LMS mark traces itself: each stroke draws in, holds and leaves, in ink. */
-      .boot-splash__mark {
-        display: block;
-        width: 64px;
-        height: 64px;
-        color: var(--boot-ink);
-      }
-
-      .boot-splash__mark path {
-        stroke-dasharray: 100;
-        stroke-dashoffset: 100;
-        animation: boot-trace 2.4s cubic-bezier(.65, 0, .35, 1) infinite;
-      }
-
-      .boot-splash__mark path + path {
-        animation-delay: .18s;
-      }
-
-      .boot-splash__word {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-        font-size: 34px;
-        font-weight: 400;
-        line-height: 1;
-        letter-spacing: -.04em;
-      }
-
-      .boot-splash__word span {
-        padding: 3px 9px;
-        border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-        border-radius: 999px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 11px;
-        font-weight: 650;
-        letter-spacing: .08em;
-      }
-
-      .boot-splash__label {
-        margin: 0;
-        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-        font-size: 17px;
-        font-style: italic;
-        letter-spacing: -.01em;
-        opacity: .7;
-        animation: boot-rise .6s .12s cubic-bezier(.22, 1, .36, 1) both;
-      }
-
-      .boot-splash__bar {
-        position: relative;
-        width: 160px;
-        height: 1px;
-        overflow: hidden;
-        background: color-mix(in srgb, currentColor 16%, transparent);
-        animation: boot-rise .6s .2s cubic-bezier(.22, 1, .36, 1) both;
-      }
-
-      .boot-splash__bar > span {
-        display: block;
-        width: 34%;
-        height: 100%;
-        background: currentColor;
-        animation: boot-progress 1.8s cubic-bezier(.65, 0, .35, 1) infinite;
-      }
-
-      @keyframes boot-trace {
-        0% { stroke-dashoffset: 100; }
-        42%, 62% { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -100; }
-      }
-      @keyframes boot-progress {
-        0% { transform: translateX(-105%); }
-        100% { transform: translateX(300%); }
-      }
-      @keyframes boot-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-      @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) {
-        .boot-splash__panel, .boot-splash__brandrow, .boot-splash__label, .boot-splash__bar { animation: none; }
-        .boot-splash__mark path { animation: none; stroke-dashoffset: 0; }
-        .boot-splash__bar > span { animation: none; transform: translateX(100%); }
-      }
-    </style>
-    <script>
-      // Color skins were removed: drop the stored choice so nothing re-applies it.
-      try { localStorage.removeItem("ev-skin"); } catch (_) {}
-    </script>
-
-    <!-- Icons -->
+    <title>Tapiz — migracija u toku</title>
+    <meta name="description" content="Tapiz je u fazi migracije. Pristup će biti dostupan do kraja nedelje." />
+    <meta name="theme-color" content="#f5f7fa" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.svg" />
-    <link rel="manifest" href="/site.webmanifest" />
-
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #101725;
+        background: #f5f7fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(ellipse at top, #e5edf5, transparent 65%);
+      }
+      main {
+        width: 100%;
+        max-width: 600px;
+        padding: clamp(28px, 7vw, 60px);
+        border: 1px solid #dce3ec;
+        border-radius: 28px;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 18px 60px #10172508;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 36px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 30px;
+      }
+      .brand svg { width: 42px; height: 42px; }
+      .status {
+        display: inline-block;
+        margin: 0 0 18px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        color: #445570;
+        background: #edf2f8;
+        font-size: 13px;
+      }
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(28px, 6vw, 38px);
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+      .message { margin: 22px 0 0; font-size: 18px; line-height: 1.65; }
+      .thanks { margin: 20px 0 0; color: #647089; font-size: 14px; line-height: 1.6; }
+    </style>
   </head>
   <body>
-    <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-label="Tapiz LMS se učitava">
-      <div class="boot-splash__panel" aria-hidden="true"></div>
-      <div class="boot-splash__content">
-        <div class="boot-splash__brandrow" aria-hidden="true">
-          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path pathLength="100" d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path pathLength="100" d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></svg>
-          <span class="boot-splash__word">Tapiz <span>LMS</span></span>
-        </div>
-        <p class="boot-splash__label">Pripremamo vaš radni prostor</p>
-        <div class="boot-splash__bar" aria-hidden="true"><span></span></div>
+    <!-- Temporary migration notice: intentionally does not bootstrap the LMS.
+         All SPA routes serve this document via vercel.json. Restore the normal
+         application entry point when migration is complete. -->
+    <main aria-labelledby="migration-title">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></svg>
+        <span>Tapiz</span>
       </div>
-    </div>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+      <p class="status">Migracija u toku</p>
+      <h1 id="migration-title">Tapiz je u fazi migracije.</h1>
+      <p class="message">Pristup će biti dostupan do kraja nedelje.</p>
+      <p class="thanks">Hvala na strpljenju i razumevanju.</p>
+    </main>
   </body>
 </html>
