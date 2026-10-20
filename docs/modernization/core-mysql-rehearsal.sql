@@ -350,4 +350,3 @@ CREATE TABLE `score_cells` (
   CONSTRAINT `score_cells_column_id_score_columns_id_fk` FOREIGN KEY (`column_id`) REFERENCES `score_columns` (`id`) ON DELETE CASCADE,
   CONSTRAINT `score_cells_row_id_score_rows_id_fk` FOREIGN KEY (`row_id`) REFERENCES `score_rows` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_bin;
-

@@ -173,7 +173,7 @@ export function compileCoreMysqlDdl(inventory: SchemaInventory = loadSourceInven
     "SET time_zone = '+00:00';",
     ...statements,
     "",
-  ].join("\n\n");
+  ].join("\n\n").trimEnd() + "\n";
 }
 
 if (require.main === module) process.stdout.write(compileCoreMysqlDdl());
