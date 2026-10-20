@@ -7,11 +7,12 @@ Storage database as a separate empty local service; it is not shared with LMS.
 The Compose stack does not start or configure the LMS API, web app, or Tapiz
 Storage service.
 
-The planned local architecture keeps LMS data on MySQL and gives Tapiz Storage
-its own PostgreSQL metadata database. The LMS API code still uses PostgreSQL
-through `pg` and PostgreSQL-specific Drizzle schemas, so it is not yet wired to
-or compatible with this MySQL target. No database migrations or application
-startup run automatically. MySQL server defaults are set to
+LMS data lives on MySQL (`tapiz_local` = verified production snapshot,
+`tapiz_app` = runtime database built from the reviewed migrations); Tapiz
+Storage gets its own PostgreSQL metadata database. Run the API and web with
+`init-api-env.mjs` + `npm run local:seed` / `npm run dev:local` (see
+`CURRENT-PROGRESS.md` at the repo root). No migrations or application startup
+run automatically. MySQL server defaults are set to
 `utf8mb4_0900_bin` and UTC. That collation is case- and accent-sensitive and
 uses NO PAD behavior, so trailing spaces are significant in string comparisons.
 The already-existing `tapiz_local` database volume retains its earlier default

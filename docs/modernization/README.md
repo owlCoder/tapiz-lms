@@ -2,7 +2,7 @@
 
 Baseline: `dev` at `5d18e20988cf9773d1f3f8b62ef81a7c3af9a8f5` (use `git rev-parse 5d18e2098` for the authoritative full hash). Analysis date: 2026-10-20, Europe/Belgrade.
 
-This work targets a **local rehearsal**, not a production cutover. The API is still PostgreSQL-backed. The current web entrypoint is a pre-existing static migration notice, so a passing default Vite build is not evidence that the LMS UI runs. No production DDL, writes, storage changes, deployments or DNS operations are authorized or performed. Android source and generated SDK must remain unchanged. Significant finished steps are committed and pushed to `dev` only; do not merge `main` under the older workspace convention.
+This work targets a **local rehearsal**, not a production cutover. The API now runs only on MySQL 8.4 (see `CURRENT-PROGRESS.md` at the repo root for the live status). The default web entrypoint is still the production migration notice; `npm run dev:local --workspace=apps/web` serves the real LMS against the local stack. No production DDL, writes, storage changes, deployments or DNS operations are authorized or performed. Android source and generated SDK must remain unchanged. Significant finished steps are committed and pushed to `dev` only; do not merge `main` under the older workspace convention.
 
 ## Decisions and safeguards
 
