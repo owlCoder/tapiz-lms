@@ -15,8 +15,9 @@
  *    writes fake students with known passwords, and the cost of getting that wrong once is
  *    far higher than the cost of an extra check on every run.
  * 3. **Bounded fan-out.** Rows are inserted in grouped statements rather than one query per
- *    entity. The connection pool is `max: 1` (Aiven free tier, 20 connections total), so a
- *    per-student round trip would serialize into hundreds of sequential queries.
+ *    entity. The connection pool defaults to a single connection (`DB_POOL_MAX`), so a
+ *    per-student round trip would serialize into hundreds of sequential queries. MySQL has no
+ *    `RETURNING`, so grouped inserts are followed by one re-read keyed on the natural identifier.
  *
  * Everything it creates is tagged with the DEMO_TAG marker so `--reset` can remove exactly
  * what this script added and nothing a developer created by hand alongside it.
@@ -24,7 +25,8 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import { and, eq, inArray, like } from "drizzle-orm";
-import { db, pool } from "../src/Infrastructure/db";
+import { closeDb, db } from "../src/Infrastructure/db";
+import { insertAndReturn } from "../src/Infrastructure/repositories/shared/mysqlWrites";
 import {
   assistants,
   students,
@@ -76,55 +78,6 @@ const BCRYPT_ROUNDS = 10;
 
 type SeedCounts = Record<string, number>;
 
-/**
- * Tables this script inserts into, for the sequence repair below.
- */
-const SEQUENCE_TABLES = [
-  "universities", "faculties", "departments", "study_programs",
-  "assistants", "students", "faculty_managers",
-  "subjects", "sessions", "student_subjects", "attendances",
-  "score_sheets", "score_columns", "score_rows", "score_cells",
-] as const;
-
-/**
- * Realigns each identity sequence with the table's actual max id.
- *
- * Dev databases drift: rows get inserted with explicit ids by other seeds, restored from a
- * dump, or copied in by hand, none of which advance the sequence. The next `DEFAULT` insert
- * then collides with an existing primary key. `assistants` on the dev instance is in exactly
- * that state (max id 2, sequence at 1).
- *
- * Repairing it here rather than leaving it to the operator is deliberate: this is a
- * dev/local-only script that has already refused to run against production, the operation is
- * idempotent, and it only ever moves a sequence forward — `setval` to `MAX(id)` can never
- * cause an existing row to be overwritten.
- */
-async function repairSequences(): Promise<string[]> {
-  const repaired: string[] = [];
-  for (const table of SEQUENCE_TABLES) {
-    // Read the current sequence value before touching it — comparing against `last_value`
-    // after the setval would always report "unchanged", since setval has already moved it.
-    const { rows } = await pool.query<{ max_id: string; seq: string | null }>(
-      `SELECT COALESCE((SELECT MAX(id) FROM ${table}), 0)::text AS max_id,
-              (SELECT last_value::text FROM pg_sequences
-                WHERE schemaname = 'public' AND sequencename = $1) AS seq`,
-      [`${table}_id_seq`],
-    );
-    const row = rows[0];
-    if (!row || row.seq === null) continue;
-
-    const maxId = Number(row.max_id);
-    if (maxId <= Number(row.seq)) continue;
-
-    await pool.query(`SELECT setval(pg_get_serial_sequence($1, 'id'), $2, true)`, [
-      table,
-      maxId,
-    ]);
-    repaired.push(`${table} (${row.seq} -> ${maxId})`);
-  }
-  return repaired;
-}
-
 function assertNotProduction(): void {
   const verdict = checkSeedTarget({
     databaseUrl: process.env.DATABASE_URL,
@@ -162,18 +115,15 @@ async function seedInstitution(counts: SeedCounts) {
     .where(eq(universities.name, uniName));
 
   if (!university) {
-    [university] = await db
-      .insert(universities)
-      .values({
-        name: uniName,
-        shortName: "DEMO-UNI",
-        city: "Novi Sad",
-        contactEmail: `kontakt@${DEMO_DOMAIN}`,
-        plan: "institution",
-        licenseActive: true,
-        isActive: true,
-      })
-      .returning();
+    university = await insertAndReturn(db, universities, {
+      name: uniName,
+      shortName: "DEMO-UNI",
+      city: "Novi Sad",
+      contactEmail: `kontakt@${DEMO_DOMAIN}`,
+      plan: "institution",
+      licenseActive: true,
+      isActive: true,
+    });
     counts.universities = 1;
   }
 
@@ -184,19 +134,16 @@ async function seedInstitution(counts: SeedCounts) {
     .where(eq(faculties.name, facName));
 
   if (!faculty) {
-    [faculty] = await db
-      .insert(faculties)
-      .values({
-        universityId: university.id,
-        name: facName,
-        shortName: "DEMO-FTN",
-        city: "Novi Sad",
-        contactEmail: `fakultet@${DEMO_DOMAIN}`,
-        plan: "institution",
-        licenseActive: true,
-        isActive: true,
-      })
-      .returning();
+    faculty = await insertAndReturn(db, faculties, {
+      universityId: university.id,
+      name: facName,
+      shortName: "DEMO-FTN",
+      city: "Novi Sad",
+      contactEmail: `fakultet@${DEMO_DOMAIN}`,
+      plan: "institution",
+      licenseActive: true,
+      isActive: true,
+    });
     counts.faculties = 1;
   }
 
@@ -207,10 +154,12 @@ async function seedInstitution(counts: SeedCounts) {
     .where(and(eq(departments.facultyId, faculty.id), eq(departments.name, depName)));
 
   if (!department) {
-    [department] = await db
-      .insert(departments)
-      .values({ facultyId: faculty.id, name: depName, shortName: "DEMO-RA", isActive: true })
-      .returning();
+    department = await insertAndReturn(db, departments, {
+      facultyId: faculty.id,
+      name: depName,
+      shortName: "DEMO-RA",
+      isActive: true,
+    });
     counts.departments = 1;
   }
 
@@ -221,16 +170,13 @@ async function seedInstitution(counts: SeedCounts) {
     .where(and(eq(studyPrograms.facultyId, faculty.id), eq(studyPrograms.name, progName)));
 
   if (!program) {
-    [program] = await db
-      .insert(studyPrograms)
-      .values({
-        facultyId: faculty.id,
-        name: progName,
-        shortName: "DEMO-SI",
-        fullName: progName,
-        isActive: true,
-      })
-      .returning();
+    program = await insertAndReturn(db, studyPrograms, {
+      facultyId: faculty.id,
+      name: progName,
+      shortName: "DEMO-SI",
+      fullName: progName,
+      isActive: true,
+    });
     counts.studyPrograms = 1;
   }
 
@@ -259,23 +205,25 @@ async function seedPeople(
     existingAssistants,
     assistantDefs,
     (r) => String(r.email),
-    (missing) =>
-      db
-        .insert(assistants)
-        .values(
-          missing.map((a) => ({
-            ...a,
-            passwordHash,
-            isActive: true,
-            universityId,
-            facultyId,
-            departmentId,
-            // 2FA off on purpose: an E2E login flow cannot solve a TOTP challenge, and a
-            // demo account that cannot be logged into defeats the point of seeding it.
-            twoFactorEnabled: false,
-          })),
-        )
-        .returning(),
+    async (missing) => {
+      await db.insert(assistants).values(
+        missing.map((a) => ({
+          ...a,
+          passwordHash,
+          isActive: true,
+          universityId,
+          facultyId,
+          departmentId,
+          // 2FA off on purpose: an E2E login flow cannot solve a TOTP challenge, and a
+          // demo account that cannot be logged into defeats the point of seeding it.
+          twoFactorEnabled: false,
+        })),
+      );
+      return db
+        .select()
+        .from(assistants)
+        .where(inArray(assistants.email, missing.map((a) => a.email)));
+    },
     counts,
   );
 
@@ -341,7 +289,13 @@ async function seedPeople(
     existingStudents,
     studentDefs,
     (r) => String(r.email),
-    (missing) => db.insert(students).values(missing).returning(),
+    async (missing) => {
+      await db.insert(students).values(missing);
+      return db
+        .select()
+        .from(students)
+        .where(inArray(students.email, missing.map((s) => s.email)));
+    },
     counts,
   );
 
@@ -380,24 +334,26 @@ async function seedSubjects(
     existing,
     subjectDefs,
     (r) => String(r.code),
-    (missing) =>
-      db
-        .insert(subjects)
-        .values(
-          missing.map((s, i) => ({
-            ...s,
-            academicYear: ACADEMIC_YEAR,
-            sortOrder: i,
-            assistant_id: ownerId,
-            departmentId,
-            studyProgramId,
-            smer: "SI",
-            isActive: true,
-            allowSelfEnrollment: true,
-            weeklyHours: { lecture: 2, exercise_auditory: 0, exercise_computer: 2 },
-          })),
-        )
-        .returning(),
+    async (missing) => {
+      await db.insert(subjects).values(
+        missing.map((s, i) => ({
+          ...s,
+          academicYear: ACADEMIC_YEAR,
+          sortOrder: i,
+          assistant_id: ownerId,
+          departmentId,
+          studyProgramId,
+          smer: "SI",
+          isActive: true,
+          allowSelfEnrollment: true,
+          weeklyHours: { lecture: 2, exercise_auditory: 0, exercise_computer: 2 },
+        })),
+      );
+      return db
+        .select()
+        .from(subjects)
+        .where(inArray(subjects.code, missing.map((s) => s.code)));
+    },
     counts,
   );
 }
@@ -423,8 +379,8 @@ async function seedEnrollments(
     counts.enrollments = 0;
     return;
   }
-  // One statement for every enrollment rather than one per student: `max: 1` on the pool
-  // means each round trip is strictly sequential.
+  // One statement for every enrollment rather than one per student: a single-connection
+  // pool means each round trip is strictly sequential.
   await db.insert(studentSubjects).values(rows);
   counts.enrollments = rows.length;
 }
@@ -482,7 +438,11 @@ async function seedSessions(
     counts.sessions = 0;
     return [...existing];
   }
-  const inserted = await db.insert(sessions).values(missing).returning();
+  await db.insert(sessions).values(missing);
+  const inserted = await db
+    .select()
+    .from(sessions)
+    .where(inArray(sessions.qrToken, missing.map((m) => m.qrToken)));
   counts.sessions = inserted.length;
   return [...existing, ...inserted];
 }
@@ -555,17 +515,14 @@ async function seedScoreSheets(
 
     if (existingSheets.length > 0) continue;
 
-    const [sheet] = await db
-      .insert(scoreSheets)
-      .values({
-        name: `${subject.name} — evidencija`,
-        academicYear: ACADEMIC_YEAR,
-        subject_id: subject.id,
-        assistant_id: assistantId,
-        isActive: true,
-        isLocked: false,
-      })
-      .returning();
+    const sheet = await insertAndReturn(db, scoreSheets, {
+      name: `${subject.name} — evidencija`,
+      academicYear: ACADEMIC_YEAR,
+      subject_id: subject.id,
+      assistant_id: assistantId,
+      isActive: true,
+      isLocked: false,
+    });
     sheetsCreated += 1;
 
     const columnDefs = [
@@ -575,24 +532,29 @@ async function seedScoreSheets(
       { name: "Završni ispit", type: "number", maxPoints: 40, passThreshold: 20, position: 3 },
     ];
 
-    const insertedColumns = await db
+    await db
       .insert(scoreColumns)
-      .values(columnDefs.map((c) => ({ ...c, sheet_id: sheet.id, studentVisible: true })))
-      .returning();
+      .values(columnDefs.map((c) => ({ ...c, sheet_id: sheet.id, studentVisible: true })));
+    const insertedColumns = await db
+      .select()
+      .from(scoreColumns)
+      .where(eq(scoreColumns.sheet_id, sheet.id));
     columnsCreated += insertedColumns.length;
 
+    await db.insert(scoreRows).values(
+      studentRows.map((s, i) => ({
+        position: i,
+        studentId: s.id,
+        studentName: `${s.lastName} ${s.firstName}`,
+        indexNumber: String(s.indexNumber),
+        sheet_id: sheet.id,
+      })),
+    );
     const insertedRows = await db
-      .insert(scoreRows)
-      .values(
-        studentRows.map((s, i) => ({
-          position: i,
-          studentId: s.id,
-          studentName: `${s.lastName} ${s.firstName}`,
-          indexNumber: String(s.indexNumber),
-          sheet_id: sheet.id,
-        })),
-      )
-      .returning();
+      .select()
+      .from(scoreRows)
+      .where(eq(scoreRows.sheet_id, sheet.id))
+      .orderBy(scoreRows.position);
     rowsCreated += insertedRows.length;
 
     // Every column except the last. See the doc comment: the final column is the one the
@@ -697,14 +659,6 @@ async function main() {
     return;
   }
 
-  // Before any insert: a drifted sequence turns the first `DEFAULT` id into a primary-key
-  // collision, and the resulting error looks like a bug in this script rather than in the
-  // state of the database.
-  const repaired = await repairSequences();
-  if (repaired.length > 0) {
-    logger.info(`Realigned drifted id sequences: ${repaired.join(", ")}`);
-  }
-
   const passwordHash = await bcrypt.hash(demoCredential, BCRYPT_ROUNDS);
 
   const { university, faculty, department, program } = await seedInstitution(counts);
@@ -760,4 +714,4 @@ main()
     logger.error("Seed demo failed", err);
     process.exitCode = 1;
   })
-  .finally(() => pool.end());
+  .finally(() => closeDb());

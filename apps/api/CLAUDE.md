@@ -60,10 +60,10 @@ completed. Code must remain valid in both entrypoints during that transition.
 - Fire-and-forget is acceptable only when launched *before* the response and the consequence of it not completing is non-critical (e.g. best-effort expiration, threshold-based cache flush). Document why it is safe in a comment.
 
 **Database connections**
-- Aiven free tier: max 20 connections. Each warm Vercel instance holds one `pg` Pool with `max: 1`. Under concurrent load, instances compete for connections.
+- Database: Aiven MySQL 8.4 through `mysql2` + `drizzle-orm/mysql2` (`Infrastructure/db/index.ts`). Each warm Vercel instance holds one pool with `DB_POOL_MAX=1` (default); instances compete for the provider's connection limit under load. Every pooled connection is pinned to `time_zone = '+00:00'`: DATETIME columns hold UTC instants.
 - `api/index.ts` closes idle pooled connections before writing every response (`releaseIdleDbConnections`). A frozen Vercel instance otherwise keeps its connection for minutes, and a 100-scan burst exhausted the 20 slots this way. Do not remove it or replace it with `attachDatabasePool` without re-running `ops/vps/loadtest/k6-scan-burst.js`: the explicit close is what was verified under load. `runInBackground` does the same after a background task settles.
 - Do not add extra DB queries to hot paths (scan, quiz start, login). Prefer Valkey cache reads.
-- Use `connectionTimeoutMillis` and `query_timeout` — already configured. Do not remove them.
+- `connectTimeout` and the per-query `timeout` (`DB_QUERY_TIMEOUT_MS`, default 8 s) are already configured. Do not remove them.
 - Do not use transactions spanning multiple round-trips on hot paths; they hold connections longer.
 
 **Valkey / Redis cache**
@@ -84,7 +84,7 @@ completed. Code must remain valid in both entrypoints during that transition.
 
 **Background work**
 - There is no persistent background worker. Interval-based workers (`setInterval`) may run on warm instances but will not run on cold starts or after the instance is recycled.
-- Scheduled/periodic work (flush, cleanup) must be driven by an external cron (GitHub Actions or pg_cron), not `setInterval` alone.
+- Scheduled/periodic work (flush, cleanup) must be driven by an external cron (GitHub Actions or the VPS scheduler), not `setInterval` alone.
 - The attendance flush worker (`startAttendanceFlushWorker`) is a best-effort optimization on warm instances; the external cron is the authoritative flush trigger.
 
 ### Standalone VPS target
@@ -92,13 +92,13 @@ completed. Code must remain valid in both entrypoints during that transition.
 - Deployment assets and the cutover runbook live in `ops/vps/`. The baseline is
   one Node process with `DB_POOL_MAX=10`; do not add replicas or PM2 cluster mode
   without dividing the connection budget per process and measuring pool waiters.
-- PostgreSQL and Valkey stay private on the Docker network. Valkey uses AOF and
+- Valkey stays private on the Docker network; the database is the managed Aiven MySQL service over verified TLS. Valkey uses AOF and
   `noeviction`: attendance/quiz pending data and assistant-lock keys make it more
   than an expendable cache (required settings and how to verify
   them on Aiven or a VPS: `ops/vps/VALKEY-CONFIG.md`).
 - On SIGTERM/SIGINT the server stops accepting requests, lets in-flight requests
   finish, stops/flushes workers, drains accepted background tasks, then closes
-  PostgreSQL and Valkey. Preserve this order.
+  MySQL and Valkey. Preserve this order.
 - In-process attendance and quiz flush timers are reliable while the process is
   healthy. Keep authenticated external cron endpoints as a recovery path and for
   jobs that do not have an in-process scheduler.
@@ -106,23 +106,25 @@ completed. Code must remain valid in both entrypoints during that transition.
   remain valid performance and correctness properties on a VPS. Do not expand
   fan-out or turn bounded requests into unbounded work merely because the hard
   60-second function ceiling is gone.
-- PgBouncer is not part of the single-process baseline. Add it only after measured
+- A connection proxy is not part of the single-process baseline. Add one only after measured
   pool saturation or before introducing multiple API replicas.
 
 ## Data retention
 
 Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touching `attendances`, `attendance_summaries`, `notifications`, `activity_logs`, `audit_logs`, or `content_drafts`. Key facts: raw attendance rows exist only for the current + previous academic year (older years live in `attendance_summaries` per student+subject); notifications/activity logs/audit logs purge at 12 months. Grades/scoresheets/knowledge/forms/documents are **never** purged. The job is `POST /retention/run` (CRON_SECRET, `?dryRun=1` supported), implemented in `Application/services/maintenance/RetentionService.ts` with batched deletes.
 
-## Migrations / prod schema state
+## Migrations / schema state
 
-Schema is Drizzle-first: `src/Infrastructure/db/schema/*.ts` is the single source of truth, applied with `npm run db:push` (`drizzle.config.ts` reads `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`/`DB_SSL` from `.env`). The old hand-numbered `sql/00_bootstrap.sql`/`01_create.sql`/`02_indexes.sql`/`migrations/` files were retired **2026-08-16** after verifying (via `drizzle-kit push` against a disposable local Postgres container, diffed table-by-table/column-by-column/index-by-index against the live production catalog) that the Drizzle schema fully reproduces production's 131 `public`-schema tables. Only `sql/cron/03_pg_cron.sql` survives — it is not part of the app schema (pg_cron jobs, applied by hand, requires the `pg_cron` extension).
+The API runs only on MySQL 8.4 (`utf8mb4_0900_bin`, case- and accent-sensitive like the old PostgreSQL text equality; DATETIME(6) in UTC). Drizzle schema files `src/Infrastructure/db/schema/*.ts` are the source of truth; **versioned migrations** in `drizzle/` are how schema reaches any shared database.
 
-**Prod can carry constraints the Drizzle schema never declared.** `subjects_name_code_year_unique` lived there for months with no schema counterpart; adding a replacement index does not retire it. Diff `pg_indexes` against the schema when changing a uniqueness rule, and note that a UNIQUE *constraint* needs `ALTER TABLE ... DROP CONSTRAINT` — `DROP INDEX` is refused.
+- Change the schema, then `npm run db:generate -- --name <change>` and review the generated SQL before committing it. Apply with `npm run db:migrate` (or Drizzle's `migrate()`); `__drizzle_migrations` records what ran.
+- `npm run db:push` is refused unless `DRIZZLE_PUSH=true` **and** the target is the local stack (`drizzle.config.ts`). Never use push against a shared database.
+- Production schema changes are a reviewed, separately approved step. No migration is destructive by default; a drop/rename needs an explicit decision and a data plan.
+- MySQL specifics the repositories rely on: no `RETURNING` (use `insertAndReturn`/`updateAndReturn`/`deleteAndReturn` in `repositories/shared/mysqlWrites.ts`); no `ILIKE` (use `ilike` from `repositories/shared/mysqlSearch.ts`); raw `db.execute()` returns `[rows, fields]` (`mysqlRows`, `mysqlAffectedRows`) and DATETIME strings (`mysqlDate`); identifiers are unquoted or backticked, never PostgreSQL double quotes; conditional/partial uniques are generated guard columns.
+- The old PostgreSQL production database is a read-only migration source only. `scripts/modernization/` holds the guarded selective copy (`pg` is a dev dependency for that tool alone). See `docs/modernization/` and `ops/local-mysql/README.md`.
+- Cleanup jobs run through `POST /retention/run` (see `RETENTION.md`). The former pg_cron jobs were removed with PostgreSQL; their stricter deletion windows were not reimplemented (open decision in `docs/modernization/`).
 
-- **`drizzle.config.ts` refuses to run against `DB_HOST=***REMOVED***` (production) — it throws before drizzle-kit even connects.** `db:push` only works against dev/local. If production schema ever needs to change, that is a deliberate, reviewed one-off: temporarily comment out the guard, run the single intended command, then revert — never make production push part of a routine flow.
-- **`drizzle-kit push` prompts interactively for destructive changes** (column type change, drop) — never run it unattended even against dev/local; review the printed diff first.
-- **Dev (`pg-tapiz-dev-…`) is a separate Aiven instance and can retain historical type, default or index-name drift even after `drizzle-kit push`.** Neither database is authoritative by itself: compare the Drizzle declarations against the live production catalog before changing production.
-- The `billing` schema (`invoices`, `invoice_lines`, `invoice_number_seq`) is **not** in `public` — prod has three schemas: `public`, `billing`, `cron`. Any schema-drift check that scans only `table_schema = 'public'` will report those three as missing; they exist.
+Checks for MySQL-specific behaviour: `TAPIZ_MYSQL_TEST=1` runs `tests/*.integration.test.ts` against the disposable `tapiz_runtime_test` database (CI starts one).
 
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 

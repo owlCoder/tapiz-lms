@@ -210,7 +210,7 @@ docker run --rm -i -v "$PWD:/s" grafana/k6 run /s/k6-scan-burst.js \
   -e LOADTEST_SCAN_COUNT=100 -e LOADTEST_SUBJECT_CODE=DEMO-BP -e LOADTEST_QR_TOKEN=demo-bp-live
 ```
 
-Needs `SEED_STUDENT_COUNT=100 npm run seed:demo` against the dev database first. Each demo
+Needs `SEED_STUDENT_COUNT=100 npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset` against the dev database first. Each demo
 subject has its own live session (`demo-p1-live`, `demo-bp-live`); a repeat run on the same
 session returns 409 duplicates, which still exercises the full hot path.
 
@@ -293,7 +293,7 @@ DB_HOST=localhost DB_PORT=55432 DB_USER=tapiz DB_PASSWORD=<same as .env> DB_NAME
   npm run db:push
 
 DB_HOST=localhost DB_PORT=55432 DB_USER=tapiz DB_PASSWORD=<same as .env> DB_NAME=tapiz \
-  SEED_STUDENT_COUNT=500 npm run seed:demo
+  SEED_STUDENT_COUNT=500 npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset
 ```
 
 `SEED_STUDENT_COUNT` defaults to 24 everywhere else (dev, E2E) — only this load test overrides

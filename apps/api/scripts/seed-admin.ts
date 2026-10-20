@@ -1,12 +1,10 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { closeDb, db } from "../src/Infrastructure/db";
 import { superAdmins } from "../src/Infrastructure/db/schema";
 import { createLogger } from "../src/Infrastructure/logging/logger";
+import { isDuplicateKeyError } from "../src/shared/databaseErrors";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-const db = drizzle(pool);
 const logger = createLogger();
 
 async function main() {
@@ -34,14 +32,14 @@ async function main() {
     });
     logger.info(`Super admin kreiran: ${email}`);
     logger.info("Pri prvom loginu sistem će forsirati TOTP setup.");
-  } catch (e: any) {
-    if (e.code === "23505") {
+  } catch (e: unknown) {
+    if (isDuplicateKeyError(e)) {
       logger.info("Super admin sa ovim emailom već postoji.");
     } else {
       throw e;
     }
   } finally {
-    await pool.end();
+    await closeDb();
   }
 }
 

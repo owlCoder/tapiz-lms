@@ -22,7 +22,7 @@ import { Counter, Trend } from "k6/metrics";
 const BASE_URL = __ENV.LOADTEST_API_BASE_URL || "http://localhost:58081";
 const DEMO_PASSWORD = __ENV.LOADTEST_DEMO_PASSWORD || "DemoLozinka123!";
 const DEMO_DOMAIN = "demo.tapiz.local";
-// Matches seed-demo.ts's fixed live-session QR token for the first demo subject.
+// Matches the fixed live-session QR token of the first demo subject in the local seed data.
 const QR_TOKEN = __ENV.LOADTEST_QR_TOKEN || "demo-p1-live";
 const SESSION_ID = parseInt(__ENV.LOADTEST_SESSION_ID || "0", 10);
 

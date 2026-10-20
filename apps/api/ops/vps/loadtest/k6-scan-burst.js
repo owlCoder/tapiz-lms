@@ -7,7 +7,7 @@
 //     -e LOADTEST_API_BASE_URL=https://tapiz-rest-api-git-dev-<team>.vercel.app \
 //     -e LOADTEST_SCAN_COUNT=100
 //
-// Data: the demo dataset from `npm run seed:demo` (SEED_STUDENT_COUNT >= LOADTEST_SCAN_COUNT).
+// Data: the local seed data from `npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset` (SEED_STUDENT_COUNT >= LOADTEST_SCAN_COUNT).
 // NEVER point this at production: it signs in demo accounts and records real attendance rows.
 // A student can be recorded once per session, so a repeat run reports "duplicate" (409) for
 // already-recorded students — still the full hot path, but no new writes.
@@ -19,7 +19,7 @@ const BASE_URL = __ENV.LOADTEST_API_BASE_URL || "http://localhost:58081";
 const PASSWORD = __ENV.LOADTEST_DEMO_PASSWORD || "DemoLozinka123!";
 const DOMAIN = "demo.tapiz.local";
 const SUBJECT_CODE = __ENV.LOADTEST_SUBJECT_CODE || "DEMO-P1";
-// seed-demo.ts gives the live session of the first demo subject this fixed token.
+// The seeded live session of the first demo subject uses this fixed token.
 const QR_TOKEN = __ENV.LOADTEST_QR_TOKEN || "demo-p1-live";
 const SCAN_COUNT = parseInt(__ENV.LOADTEST_SCAN_COUNT || "50", 10);
 const LOGIN_BATCH = 10;
@@ -75,7 +75,7 @@ export function setup() {
   if (!subject) throw new Error(`student01 is not enrolled in ${SUBJECT_CODE}`);
   const sessions = http.get(`${BASE_URL}/api/sessions/student?subjectId=${subject.id}`, auth).json();
   const live = sessions.find((s) => s.isActive);
-  if (!live) throw new Error(`no active session for ${SUBJECT_CODE} — rerun seed:demo`);
+  if (!live) throw new Error(`no active session for ${SUBJECT_CODE} — re-seed local data (apps/api/scripts/modernization/seedLocalApp.ts --reset)`);
 
   return { tokens, sessionId: live.id };
 }

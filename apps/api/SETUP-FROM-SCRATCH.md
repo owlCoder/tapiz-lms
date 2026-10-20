@@ -67,29 +67,21 @@ Ovo kreira prvi `super_admin` nalog — bez njega nema ko da kreira univerzitete
 ### 2.4 Demo podaci (opciono, ali preporučeno za razvoj)
 
 `seed:admin` pravi samo super admin nalog. Da bi imao na čemu da radiš — predmete, studente,
-prisustvo, evidenciju bodova — pokreni i:
+prisustvo, evidenciju bodova — učitaj sintetičke demo podatke u lokalnu/dev MySQL bazu:
 
 ```bash
-npm run seed:demo
+npm run seed:demo          # idempotentno; npm run seed:demo:reset uklanja samo demo redove
 ```
 
-Kreira kompletan lanac: univerzitet → fakultet → katedra → studijski program → 2 nastavnika,
-1 upravnik fakulteta, 24 studenta, 2 predmeta sa upisanim studentima, 5 termina po predmetu
-(4 zatvorena sa prisustvom + 1 aktivan za testiranje QR skeniranja) i evidenciju bodova sa
-popunjenim kolonama osim završnog ispita.
-
-Svi demo nalozi imaju istu lozinku, koja se ispisuje na kraju seed-a. Nalozi su oblika
-`student01@demo.tapiz.local`, `nastavnik@demo.tapiz.local`, `uprava@demo.tapiz.local`.
-
-Skripta je idempotentna — ponovno pokretanje ne duplira ništa. Za brisanje demo podataka:
+`seed:demo` odbija da radi nad bazom koja nije prepoznata kao lokalna ili dev. Pravi, migrirani
+podaci se učitavaju odvojeno, iz root-a repozitorijuma:
 
 ```bash
-npm run seed:demo:reset
+npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset
 ```
 
-> Skripta odbija da se pokrene ako baza nije lokalna ili eksplicitno dev/staging, i ako je
-> `NODE_ENV=production`. Piše naloge sa poznatom lozinkom i briše redove pri `--reset`, pa
-> nikada ne sme da dodirne produkciju.
+`--reset` ponovo gradi lokalnu bazu `tapiz_app` od nule. Smoke test (2.5) koristi demo podatke iz
+`seed:demo`, ne migriranu bazu `tapiz_app`.
 
 ### 2.5 Smoke test (opciono)
 
@@ -100,7 +92,7 @@ skeniranje QR koda i upis ocene — kroz pravi HTTP:
 npm run test:e2e
 ```
 
-Zahteva pokrenut server i `seed:demo`. Namerno nije deo `npm test`, koji mora da radi bez
+Zahteva pokrenut server i učitane demo podatke (`npm run seed:demo`, vidi 2.4). Namerno nije deo `npm test`, koji mora da radi bez
 servera i baze. Ako API sluša na drugom portu, prosledi `E2E_BASE_URL`.
 
 ### 2.6 Pokretanje
