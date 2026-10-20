@@ -1,17 +1,21 @@
 # Tapiz LMS — setup baze i servisa od nule
 
-Uputstvo za podizanje kompletnog sistema (LMS API + baza + storage servis) na potpuno praznoj Postgres instanci — npr. nova dev instanca, novi lokalni Docker, ili nov Aiven/Neon projekat. Ne pretpostavlja da bilo šta već postoji.
+Uputstvo za podizanje kompletnog sistema (LMS API + baza + storage servis) na potpuno praznoj MySQL 8.4 bazi — npr. nova dev instanca, lokalni Docker (`ops/local-mysql`) ili nov Aiven MySQL servis. Ne pretpostavlja da bilo šta već postoji.
 
 ## 1. Preduslovi
 
 - Node.js 20+ i npm
-- PostgreSQL instanca (Aiven/Neon/lokalni Docker) — prazna, samo `CREATE DATABASE` urađen
+- MySQL 8.4 instanca (Aiven/lokalni Docker) — prazna baza, samo `CREATE DATABASE` urađen sa `utf8mb4` / `utf8mb4_0900_bin` (razlikuje velika/mala slova i akcente, kao nekadašnji PostgreSQL)
 - Redis/Valkey instanca (može i lokalni Docker) — opciono, API radi i bez cache-a ali sporije
-- (Opciono, samo ako uključuješ storage servis) druga Postgres instanca za `tapiz-services/storage` — **odvojena baza od LMS-a**, storage servis ima svoju šemu
+- (Opciono, samo ako uključuješ storage servis) druga (PostgreSQL) baza za `tapiz-services/storage` — **odvojena baza od LMS-a**, storage servis ima svoju šemu
 
 ## 2. LMS API — baza od nule
 
 Sve u `tapiz-lms/apps/api/`.
+
+### 2.0 Lokalni razvoj (najbrži put)
+
+Za lokalni razvoj ne treba ručno podešavanje: `ops/local-mysql` (u korenu `tapiz-lms`) podiže MySQL 8.4, Valkey i MinIO u Dockeru, vidi `ops/local-mysql/README.md`. Zatim `npm run dev:local` u `apps/api` i `apps/web` pokreće API i web sa lokalnim env fajlovima. Env fajl za taj put priprema README u `ops/local-mysql` (preskoči 2.1); šemu i dalje primenjuješ migracijama (2.2), a zatim nastavi od 2.3.
 
 ### 2.1 Env fajl
 
@@ -23,8 +27,8 @@ Popuni bar ove obavezne varijable pre prvog pokretanja:
 
 | Varijabla | Šta staviti |
 |---|---|
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | konekcija ka praznoj Postgres bazi |
-| `DB_SSL` | `true` ako je Aiven/Neon (skoro uvek), `false` za lokalni Docker bez TLS |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | konekcija ka praznoj MySQL bazi |
+| `DB_SSL`, `DB_SSL_CA` | za svaki ne-lokalni host (Aiven) obavezno `DB_SSL=true` i `DB_SSL_CA` (PEM CA sertifikat servisa; novi redovi mogu biti `\n`); bez toga API ne startuje. Za `localhost` / lokalni Docker TLS nije potreban |
 | `JWT_SECRET`, `JWT_REFRESH_SECRET` | dva različita nasumična stringa (npr. `openssl rand -base64 32`) |
 | `SALT_ROUNDS` | `10` je razuman default |
 | `PORT` | npr. `4000` |
@@ -32,21 +36,15 @@ Popuni bar ove obavezne varijable pre prvog pokretanja:
 
 Sve ostalo (`MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, itd.) može ostati prazno dok se ti servisi ne povežu — API radi bez njih, samo te funkcionalnosti (email, file upload) neće raditi dok se ne popune.
 
-### 2.2 Kreiranje šeme — Drizzle push
+### 2.2 Kreiranje šeme — verzionisane migracije
 
 ```bash
-npm run db:push   # drizzle-kit push — čita src/Infrastructure/db/schema/index.ts, kreira sve tabele odjednom
+npm run db:migrate   # drizzle-kit migrate — primenjuje SQL iz apps/api/drizzle, redom, i beleži ih u __drizzle_migrations
 ```
 
-Jedna komanda kreira kompletnu šemu (sve tabele, kolone, indekse, constraint-e) iz `src/Infrastructure/db/schema/*.ts`. `drizzle.config.ts` čita `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`/`DB_SSL` iz `.env` (isti fajl iz koraka 2.1).
+Šema se na deljenu bazu uvek primenjuje migracijama (izvor istine su `src/Infrastructure/db/schema/*.ts`; nove migracije: `npm run db:generate -- --name <izmena>` i pregled generisanog SQL-a pre commit-a). `drizzle.config.ts` čita `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`/`DB_SSL`/`DB_SSL_CA` iz `.env` (isti fajl iz koraka 2.1).
 
-Opciono, samo za produkciju (cleanup cron poslovi):
-
-```bash
-psql "$CONNSTRING" -f sql/cron/03_pg_cron.sql
-```
-
-> Zahteva `pg_cron` ekstenziju uključenu na Aiven-u pre pokretanja (Aiven konzola → Services → tvoj Postgres servis → Extensions → uključi `pg_cron`). Za lokalni razvoj preskoči ovaj fajl — cleanup cron poslovi nisu neophodni za razvoj, samo za produkciju.
+`npm run db:push` je odbijen osim ako je `DRIZZLE_PUSH=true` **i** meta je lokalni stack; nikad ga ne koristi nad deljenom bazom. Nema `pg_cron` koraka: čišćenje podataka radi `POST /retention/run` (vidi `RETENTION.md`). Primena migracija na produkcionu bazu je zaseban, odobren korak.
 
 ### 2.3 Seed super admin naloga
 
@@ -99,7 +97,7 @@ servera i baze. Ako API sluša na drugom portu, prosledi `E2E_BASE_URL`.
 
 ```bash
 npm install   # ako već nije
-npm run dev
+npm run dev        # ili: npm run dev:local (lokalni MySQL iz ops/local-mysql)
 ```
 
 API treba da startuje na `PORT` iz `.env` bez grešaka o konekciji na bazu. Prijavi se kao super admin, kreiraj bar jedan univerzitet + fakultet kroz admin panel da imaš gde da testiraš ostatak sistema (licenca, predmeti, itd.).

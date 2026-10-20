@@ -18,17 +18,17 @@
 # Allocation approach, iteration 2 (iteration 1 measured, then corrected — see below):
 # distribute a 2 vCPU / 4096 MB budget with priority weighted toward the two login lanes,
 # since password hashing is the actual measured CPU-heavy path (GENERAL-API-AUDIT.md), not
-# toward postgres/scan-api/general-api/worker, which iteration 1 showed running at near-zero
-# CPU throughout a 50-login burst.
+# toward scan-api/general-api/worker, which iteration 1 showed running at near-zero CPU
+# throughout a 50-login burst. The database is the managed Aiven MySQL service and takes no
+# budget on this host (the postgres and pgbouncer services this history mentions were removed).
 #
-# Iteration 1 (0.40/0.40 auth-api-1/2, 0.50 postgres, 0.20 scan-api, 0.30 general-api, 0.10
-# worker, 0.10 pgbouncer, 0.05 caddy — summing to ~2.05 vCPU) was actually run against a
+# Iteration 1 (0.40/0.40 auth-api-1/2, 0.20 scan-api, 0.30 general-api, 0.10 worker, 0.05
+# caddy, plus a local PostgreSQL and PgBouncer that no longer exist) was actually run against a
 # disposable local stack (see loadtest/README.md) with a 50-login burst: 100% of logins timed
 # out at the client's 30s ceiling. `docker stats` during the run showed auth-api-1/2 pinned at
-# a sustained ~40% CPU (exactly their 0.4 cap) for the full 30s, while postgres stayed under 1%
-# CPU and PgBouncer's `SHOW POOLS` showed `cl_waiting=0` throughout (confirmed via the
-# ADMIN_USERS fix in ../docker-compose.yml) — i.e. the DB connection pool was never the
-# bottleneck; this was pure CPU starvation on the login lanes. This run predated the
+# a sustained ~40% CPU (exactly their 0.4 cap) for the full 30s while the database and its pool
+# stayed idle — i.e. the DB connection pool was never the bottleneck; this was pure CPU
+# starvation on the login lanes. This run predated the
 # bcryptjs -> native bcrypt migration (see GENERAL-API-AUDIT.md); 0.4 vCPU was not enough
 # to run bcryptjs at any real login rate, and password hashing remains the CPU-heavy path
 # under native bcrypt too, so the same budget-shifting rationale still applies.
@@ -40,14 +40,6 @@
 # Status section for the actual latest run result) before being trusted as a starting profile.
 
 services:
-  postgres:
-    cpus: "0.30"
-    mem_limit: 640m
-
-  pgbouncer:
-    cpus: "0.05"
-    mem_limit: 64m
-
   auth-api-1:
     cpus: "0.70"
     mem_limit: 512m

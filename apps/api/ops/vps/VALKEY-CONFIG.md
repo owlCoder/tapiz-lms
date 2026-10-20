@@ -1,7 +1,7 @@
 # Valkey configuration requirements
 
 Valkey is **not an expendable cache** for the LMS API. It holds data that exists nowhere else
-until a flush writes it to PostgreSQL, plus security state. Any Valkey instance the API points at
+until a flush writes it to MySQL, plus security state. Any Valkey instance the API points at
 (Aiven today, a self-hosted container on a future VPS) must be configured as below.
 
 ## What lives only in Valkey
@@ -12,13 +12,13 @@ until a flush writes it to PostgreSQL, plus security state. Any Valkey instance 
 | Buffered quiz submissions (before flush) | quiz submit buffer (`quizSubmitBuffer.ts`) | Submitted answers/scores lost |
 | Assistant lock per student/subject/type | `attendance:assistant-lock:*` | A student can be recorded under two assistants |
 | Revoked session families | `auth:revoked-family:*` | A signed-out or revoked session keeps working until its access token expires (up to `JWT_EXPIRY`, 8h) |
-| Enrollment sets, session scan data, plan/institution caches | various | Only slower: falls back to PostgreSQL |
+| Enrollment sets, session scan data, plan/institution caches | various | Only slower: falls back to MySQL |
 
 ## Required server settings
 
 | Setting | Required value | Why |
 |---|---|---|
-| `maxmemory-policy` | **`noeviction`** | Any `allkeys-*` policy can silently delete the rows above. `volatile-*` is tolerable only because every critical key has a TTL, but `noeviction` is the safe choice. With `noeviction` a full instance rejects writes, and every hot path then falls back to PostgreSQL instead of losing data. |
+| `maxmemory-policy` | **`noeviction`** | Any `allkeys-*` policy can silently delete the rows above. `volatile-*` is tolerable only because every critical key has a TTL, but `noeviction` is the safe choice. With `noeviction` a full instance rejects writes, and every hot path then falls back to MySQL instead of losing data. |
 | `maxmemory` | at least 256 MB | Real usage is a few MB (dev measured ~5 MB on 2026-10-15). Size for a whole faculty scanning at once with headroom. |
 | Persistence | AOF `appendfsync everysec` (self-hosted) / RDB + `frequent_snapshots` (Aiven) | A restart must not lose pending attendance. RDB alone can lose writes since the last snapshot; the external flush crons (`CRONS.md`) shrink that window but do not remove it. |
 | `timeout` (server idle timeout) | `300` (Aiven default) or `0` | Either works. The client queues commands across a reconnect after an idle drop (see below), so a closed idle connection does not push scans onto the DB path. |
@@ -70,15 +70,15 @@ valkey:
   # Private Docker network only: never publish 6379 on the host.
 ```
 
-Back the `valkey_data` volume up together with the PostgreSQL dump, after the final attendance
-and quiz flushes (`BACKUP-RESTORE-RUNBOOK.md`).
+If Valkey is ever self-hosted, back up the `valkey_data` volume after the final attendance and
+quiz flushes (`BACKUP-RESTORE-RUNBOOK.md`). With Aiven Valkey, durability is the managed plan's.
 
 ## Client-side settings that depend on this (`src/Infrastructure/cache/valkeyClient.ts`)
 
 - `enableOfflineQueue` is switched at runtime. Commands queue while the client (re)connects from
   a healthy state: the first connect of a cold instance, and the reconnect after the server
   drops an idle connection. After a failed connect attempt they fail fast, so callers fall back
-  to PostgreSQL immediately. Do not hard-code `enableOfflineQueue: false`: that made every
+  to MySQL immediately. Do not hard-code `enableOfflineQueue: false`: that made every
   command sent during a cold instance's TLS handshake fail, and the first burst of QR scans on
   each new instance went to the multi-query DB fallback.
 - `commandTimeout` 3500 ms and `connectTimeout` 4000 ms bound any queued command.

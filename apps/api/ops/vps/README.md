@@ -1,23 +1,25 @@
 # Tapiz LMS API — VPS deployment
 
 This stack is one of two **permanent, seasonal** production runtimes for the
-LMS API and PostgreSQL — see [ARCHITECTURE.md](ARCHITECTURE.md)'s "Seasonal
+LMS API — see [ARCHITECTURE.md](ARCHITECTURE.md)'s "Seasonal
 dual-runtime model" and [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md)
 for the full model. It is authoritative during the active semester; Vercel
-Functions + Aiven PostgreSQL are authoritative during the low-traffic period,
-with the VPS fully shut down. Neither is a temporary bridge to the other. The
+Functions are authoritative during the low-traffic period, with the VPS fully
+shut down. Both runtimes use the **same managed Aiven MySQL database**, so a
+season switch moves API traffic only; no data is copied. Neither is a temporary bridge to the other. The
 web application always calls whichever runtime is currently authoritative via
 the `LMS_API_BASE_URL`/`VITE_TAPIZ_REST_API_URL` values set for that season —
 never a hardcoded `api.tapiz.site` assumption in new code (see `CRONS.md`).
-PostgreSQL has no host port and is reachable only on the private Compose
-network; Valkey is **not** run locally by this stack at all in production —
-VPS and Vercel share one external Aiven Valkey instance (see
-ARCHITECTURE.md).
+This stack runs **no database and no Valkey**: the database is Aiven MySQL 8.4
+(`DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`, `DB_SSL=true` and the
+service CA in `DB_SSL_CA`; TLS is mandatory for any non-local host), and VPS and
+Vercel share one external Aiven Valkey instance (see ARCHITECTURE.md). Schema
+changes go through `npm run db:migrate` from `apps/api`, never from this stack.
 
 ## Capacity baseline
 
-Use a VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for the database,
-temporary logical dumps and growth. A properly sized host may run both Tapiz and
+Use a VPS with at least 4 vCPU, 8 GB RAM and enough SSD space for images, logs and
+growth (no database or dump lives on the VPS). A properly sized host may run both Tapiz and
 Aura Beats, but they need separate Compose projects, explicit container resource
 limits and **exactly one shared Caddy ingress**. The existing Aura Beats host was
 measured on 2026-09-06 at 2 vCPU/4 GB and is too small for both production
@@ -27,27 +29,27 @@ systems.
 Aura Beats, no second Caddy instance may bind ports 80/443 — there is one shared
 ingress for the whole host, not one per product. The shared configuration lives
 in the separate `vps-gateway` project. Tapiz's four HTTP lanes join its dedicated
-external `tapiz-edge` network under product-prefixed aliases; PostgreSQL, Valkey,
-PgBouncer and worker remain private. The product `caddy` service is
+external `tapiz-edge` network under product-prefixed aliases; the worker remains private. The product `caddy` service is
 an optional `standalone-ingress` profile for isolated rollback/local use only.
 
 `docker-compose.yml` implements two capacity modes:
 
-- **Initial** (single API process, `DB_POOL_MAX=10`, direct private PostgreSQL,
-  no PgBouncer) — described in ARCHITECTURE.md's capacity table, not the
+- **Initial** (single API process, `DB_POOL_MAX=10`, direct to Aiven MySQL)
+  — described in ARCHITECTURE.md's capacity table, not the
   topology currently checked into `docker-compose.yml`.
 - **Burst, traffic-isolated by path** (`auth-api-1` + `auth-api-2` for
   `/api/auth/login` only, `scan-api` for `/api/attendance/scan(-student)` only,
-  `general-api` for everything else, one `worker`, PgBouncer)
+  `general-api` for everything else, one `worker`)
   — what `docker-compose.yml` actually defines today, and what an actual k6
   burst test measured passing (0 failures) on 2026-09-06. An earlier
   undifferentiated `api1`/`api2` design was tried first and measured causing a
   brief total outage under the same load — see ARCHITECTURE.md's Status
-  section and `loadtest/README.md` for the full topology diagram, PgBouncer
-  pool-sizing math, and why the split exists.
+  section and `loadtest/README.md` for the topology and why the split exists.
+  Pool budget: `ARCHITECTURE.md` "Connection budget" (shared with the Vercel
+  runtime, limited by the Aiven plan's `max_connections`).
 
 Valkey stays in the architecture regardless of mode. Attendance and quiz
-submissions are buffered there before PostgreSQL flush, and several
+submissions are buffered there before the MySQL flush, and several
 security/coordination flows require atomic commands. The container uses AOF
 persistence and `noeviction`; it is not an expendable cache. Required server
 settings, the current Aiven state and how to verify them: [VALKEY-CONFIG.md](VALKEY-CONFIG.md).
@@ -71,9 +73,8 @@ activation, create `tapiz-edge` and follow the integration contract in the
 gateway repository; do not attach private data services to it.
 
 For the full burst-mode load test (traffic-isolated auth-api-1/auth-api-2/
-scan-api/general-api lanes + PgBouncer + worker against fresh,
-disposable local Postgres/Valkey volumes — never the AD Sistem production
-database, never the Aiven dev database, never the named production volumes),
+scan-api/general-api lanes + worker against a fresh, disposable local
+MySQL/Valkey — never the Aiven MySQL or Valkey services),
 see [`loadtest/README.md`](loadtest/README.md). That harness never binds
 80/443 (its Caddy listener uses a separate plain-HTTP `:8090` port instead)
 and is safe to run alongside another local Caddy/Aura Beats instance. It has
@@ -82,53 +83,18 @@ an undifferentiated two-replica design measured causing a brief total outage
 under the target 500-login + 50-QR-scan scenario, and the traffic-isolated
 topology currently checked in measured passing it with 0 failures.
 
-## Initial migration off AD Sistem (one-time, not the seasonal switch)
+## Moving the API onto the VPS
 
-This section describes the one-time move of production off the legacy AD
-Sistem host onto this VPS stack — a different, one-way event from the
-recurring seasonal VPS ⇄ Vercel/Aiven switching described above and in
-`SEASONAL-RUNTIME-SWITCHING.md`. It happens once; seasonal switching then
-happens every semester after.
-
-**This section describes a future, separately-approved cutover. None of it has
-been executed, and nothing in this repository connects to the AD Sistem
-production database or the Aiven dev database automatically.** Do not run any
-step below against either database without Danijel's explicit approval at
-cutover time.
-
-The short version: provision the host, validate the VPS stack against a
-disposable copy of real production data first (no write-freeze needed for
-this), then run the actual cutover as a second, final pass taken after a
-write-freeze. **The full step-by-step procedure — including why this is two
-separate dump passes, not one, and the explicit list of what must be
-hard-blocked (mail/billing/storage side-effects) during the first,
-non-authoritative pass — lives in
-[BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).** This section is
-kept only as a short pointer so it doesn't drift out of sync with that file;
-edit the runbook, not this list, when the procedure changes.
-
-1. Provision the dedicated host, firewall it to SSH and HTTP/HTTPS, and install
-   Docker. Keep database/cache ports private.
-2. Run `BACKUP-RESTORE-RUNBOOK.md`'s Pass 1 (staging/compatibility test): dump
-   production without a write-freeze, restore into an isolated, side-effect-
-   blocked VPS staging environment, and validate schema/data/burst-test
-   behavior at real production scale. Throw the staging copy away after.
-3. Run the runbook's Pass 2 (final maintenance-window dump): announce the
-   window, stop writes to the old API, flush `/api/attendance/flush` and
-   `/api/knowledge/flush`, then take the dump and Valkey export that actually
-   become the new production data.
-4. Restore Pass 2's dump into the real production VPS, verify schema/row
-   counts/sequences, populate `.env` with production secrets preserved
-   verbatim (JWT, OAuth, WebAuthn), and smoke-test every critical flow on a
-   temporary hostname before DNS moves.
-5. Lower DNS TTL, cut over `api.tapiz.site`, and monitor through the rollback
-   window exactly as the runbook describes — keep the AD Sistem production
-   database intact and write-blocked until the new VPS is observed stable
-   through at least one full GitHub Actions cadence cycle (see `CRONS.md`).
-
-Do not perform the dump/restore while the old API can still accept writes. Do
-not treat a same-disk Docker volume or dump as a backup; copy and restore-test
-an encrypted artifact off-host.
+There is no data migration step. The data already lives in Aiven MySQL and both
+runtimes connect to it. Activation is the seasonal switch in
+[RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md): provision the host (firewall
+to SSH and HTTP/HTTPS, Docker), fill `.env` from `env.example` with the **same
+secrets as the current runtime** (JWT, OAuth, WebAuthn, `CRON_SECRET`) plus the
+`DB_*`/`DB_SSL_CA`/`VALKEY_URL` values, allow the VPS egress IP in Aiven's allowed
+IP list, validate on a temporary hostname, then hand over write authority.
+Backups and restore verification: [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).
+The former AD Sistem PostgreSQL host is only a read-only migration source
+(`docs/modernization/`); this stack never connects to it.
 
 ## What remains external initially
 

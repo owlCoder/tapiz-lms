@@ -1,4 +1,12 @@
 -- ============================================================================
+-- HISTORICAL, POSTGRESQL-ONLY. NOT APPLICABLE TO MYSQL.
+-- The API now runs on MySQL 8.4 and its schema has none of the 8 timetable
+-- tables this script drops; they exist only in the old PostgreSQL production
+-- database (a read-only migration source, see docs/modernization/). Kept for
+-- the record only: do not run it against MySQL or any other database.
+-- ============================================================================
+
+-- ============================================================================
 -- Timetable/Raspored module removal — MANUAL, DESTRUCTIVE, NOT YET EXECUTED
 -- ============================================================================
 --

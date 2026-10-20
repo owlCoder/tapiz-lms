@@ -22,119 +22,6 @@ x-api-base: &api-base
   logging: *logging
 
 services:
-  postgres:
-    image: postgres:18.4
-    env_file: ${TAPIZ_ENV_FILE:-.env}
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-    command:
-      - postgres
-      - -c
-      - max_connections=60
-      - -c
-      - shared_buffers=512MB
-      - -c
-      - effective_cache_size=2GB
-      - -c
-      - work_mem=8MB
-      - -c
-      - maintenance_work_mem=128MB
-      # Logical replication publisher config for the seasonal VPS->Aiven warm-replica setup
-      # (apps/api/ops/vps/replication/). Small slot/sender counts on purpose: this is a single
-      # seasonal subscriber (Aiven), not a fan-out design — 4 leaves headroom for one manual
-      # debugging connection alongside the real subscription. max_slot_wal_keep_size starts
-      # conservative (1GB) rather than defaulting to something large: on this host's 40GB disk
-      # with a database of a few hundred MB, an oversized keep-size is an unnecessary failure
-      # budget. Too small means the subscriber falls behind and needs a full reseed sooner if
-      # Aiven disconnects for an extended period; too large risks filling the VPS disk during
-      # that same outage. This value is a starting point — Part 4's constrained-load-test
-      # iteration should replace it with a number derived from measured WAL generation rate,
-      # not this placeholder. If the slot is ever invalidated by exceeding this limit, the
-      # documented recovery is STOP -> reseed the subscriber from a fresh consistent snapshot
-      # -> recreate replication. Never "resume from the old LSN".
-      - -c
-      - wal_level=logical
-      - -c
-      - max_replication_slots=4
-      - -c
-      - max_wal_senders=4
-      - -c
-      - max_slot_wal_keep_size=1GB
-    volumes:
-      - postgres_data:/var/lib/postgresql
-    # Replication (same port 5432 as normal Postgres traffic — logical replication needs no
-    # separate port) stays on this private Docker network only, never published to a host port
-    # or the tapiz_edge network. Any real Aiven subscriber connection requires an explicit,
-    # narrowly-scoped, separately-reviewed exposure — never a default 0.0.0.0:5432 open-to-world.
-    # See ops/vps/replication/subscriber-aiven.md's preflight section.
-    networks: [private]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 5s
-      timeout: 5s
-      retries: 12
-    restart: unless-stopped
-    stop_grace_period: 60s
-    cpus: "1.50"
-    mem_limit: 2g
-    pids_limit: 128
-    logging: *logging
-
-  # Transaction-pool front for Postgres. Only relevant in burst mode (2 API replicas +
-  # 1 worker); the single-process baseline in README.md's "Initial" capacity
-  # mode connects straight to `postgres`. Never exposes a host port — private network only,
-  # same as postgres/valkey. See ARCHITECTURE.md "Burst" row and README.md's PgBouncer section
-  # for the pool-size math and transaction-mode limitations (no session state, no temp tables,
-  # no session-level SET between statements).
-  pgbouncer:
-    # edoburu/pgbouncer only publishes a floating `latest` tag on Docker Hub (no matching
-    # numbered tag for the pgbouncer version it actually ships, confirmed 2026-09-06); pinned
-    # by digest instead so this doesn't silently drift. Currently resolves to PgBouncer 1.25.2.
-    image: edoburu/pgbouncer@sha256:4c1ca296ef525f108f5d3552cc337c0c09587cf8dae7f0067fd93349e47dc1cd
-    env_file: ${TAPIZ_ENV_FILE:-.env}
-    environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_USER: ${POSTGRES_USER:?set POSTGRES_USER}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-      DB_NAME: ${POSTGRES_DB:?set POSTGRES_DB}
-      POOL_MODE: transaction
-      MAX_CLIENT_CONN: "200"
-      # Measured 2026-09-06 (GENERAL-API-AUDIT.md "Third pass"): the previous hardcoded 12/3
-      # (no ${VAR:-default} — env.example's documentation of these as tunable had no actual
-      # effect) queued out under real load: 100% of a 300-login burst failed on
-      # connectionTimeoutMillis waiting for a pool slot, despite Postgres itself being idle.
-      # Now real env vars, defaulting to the values that measurement validated (50 total real
-      # Postgres connections, still under this stack's max_connections=60 with headroom for
-      # the worker).
-      DEFAULT_POOL_SIZE: "${PGBOUNCER_DEFAULT_POOL_SIZE:-40}"
-      RESERVE_POOL_SIZE: "${PGBOUNCER_RESERVE_POOL_SIZE:-10}"
-      AUTH_TYPE: scram-sha-256
-      # This image (edoburu/pgbouncer) hardcodes admin_users=postgres unless ADMIN_USERS is set
-      # explicitly — but userlist.txt only ever contains DB_USER (tapiz), never a "postgres"
-      # entry, so `SHOW POOLS`/`SHOW STATS` always failed with "not allowed" (confirmed by
-      # running the actual load test — see GENERAL-API-AUDIT.md). Grant admin on the real
-      # configured user instead so pool/waiter observability during a burst actually works.
-      ADMIN_USERS: ${POSTGRES_USER:?set POSTGRES_USER}
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks: [private]
-    healthcheck:
-      test: ["CMD-SHELL", "psql -h 127.0.0.1 -p 5432 -U $$DB_USER -d pgbouncer -c 'SHOW POOLS;' > /dev/null 2>&1 || pg_isready -h 127.0.0.1 -p 5432 -U $$DB_USER"]
-      interval: 5s
-      timeout: 5s
-      retries: 12
-      start_period: 10s
-    restart: unless-stopped
-    stop_grace_period: 20s
-    cpus: "0.50"
-    mem_limit: 256m
-    pids_limit: 64
-    logging: *logging
-
   # Traffic-isolated API lanes (2026-09-06, replacing an undifferentiated api1/api2 pair after
   # a real k6 burst test proved it insufficient — see ARCHITECTURE.md's Status section). All
   # three lanes run the exact same image; only the container identity and Caddy's path-based
@@ -147,8 +34,9 @@ services:
   # budget entirely.
   #
   # DISABLE_BACKGROUND_WORKERS keeps flush timers out of every lane — `worker` below is the only
-  # process that runs them. All lanes connect through PgBouncer (DATABASE_URL), not directly to
-  # postgres — see the `pgbouncer` service above.
+  # process that runs them. All lanes connect directly to the managed Aiven MySQL service over
+  # verified TLS (DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME, DB_SSL=true, DB_SSL_CA); there is
+  # no database container and no connection proxy on this host.
 
   # Login lane: serves ONLY POST /api/auth/login (see Caddyfile). This is deliberately the
   # narrowest possible surface — the one route the burst test actually measured saturating a
@@ -161,14 +49,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_SSL: "true"
+      DB_SSL_CA: ${DB_SSL_CA:?set DB_SSL_CA}
       DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
       VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
     expose: ["3001"]
     networks:
       private:
@@ -191,14 +81,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_SSL: "true"
+      DB_SSL_CA: ${DB_SSL_CA:?set DB_SSL_CA}
       DB_POOL_MAX: ${AUTH_API_DB_POOL_MAX:-5}
       VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
     expose: ["3001"]
     networks:
       private:
@@ -227,14 +119,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_SSL: "true"
+      DB_SSL_CA: ${DB_SSL_CA:?set DB_SSL_CA}
       DB_POOL_MAX: ${SCAN_API_DB_POOL_MAX:-5}
       VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
     expose: ["3001"]
     networks:
       private:
@@ -262,14 +156,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_SSL: "true"
+      DB_SSL_CA: ${DB_SSL_CA:?set DB_SSL_CA}
       DB_POOL_MAX: ${GENERAL_API_DB_POOL_MAX:-5}
       VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
       DISABLE_BACKGROUND_WORKERS: "true"
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
     expose: ["3001"]
     networks:
       private:
@@ -297,13 +193,15 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@pgbouncer:5432/${POSTGRES_DB:?set POSTGRES_DB}
-      DB_SSL: "false"
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_SSL: "true"
+      DB_SSL_CA: ${DB_SSL_CA:?set DB_SSL_CA}
       DB_POOL_MAX: ${WORKER_DB_POOL_MAX:-5}
       VALKEY_URL: ${VALKEY_URL:?set VALKEY_URL}
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
     networks: [private]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -360,7 +258,6 @@ services:
     logging: *logging
 
 volumes:
-  postgres_data:
   caddy_data:
   caddy_config:
 

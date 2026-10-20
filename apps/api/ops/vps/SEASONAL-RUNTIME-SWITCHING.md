@@ -1,20 +1,22 @@
-# Seasonal runtime switching (VPS ⇄ Vercel/Aiven)
+# Seasonal runtime switching (VPS ⇄ Vercel)
 
 **This file replaces `SERVERLESS-REVERSION.md`.** That file's framing assumed
 the VPS would eventually become the sole permanent production target, with the
 Vercel serverless path retired once cutover succeeded ("post-cutover cleanup
 plan"). That assumption is now retired: **both runtimes are permanent**. VPS is
-authoritative during the active semester; Vercel + Aiven PostgreSQL is
-authoritative during low-traffic periods, when the VPS can be fully shut down.
+authoritative during the active semester; Vercel is authoritative during
+low-traffic periods, when the VPS can be fully shut down. **Both talk to the
+same Aiven MySQL database and the same Aiven Valkey**, so switching only moves
+API traffic and write authority; nothing is replicated, dumped or restored.
 Switching between them is a recurring seasonal operation with a documented
 procedure in each direction, not a one-way migration with an eventual cleanup
 step.
 
 The two directional procedures are their own documents:
 
-- [RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md) — Aiven/serverless →
+- [RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md) — Vercel →
   VPS. Run at the start of the active semester.
-- [RUNBOOK-SEASON-END.md](RUNBOOK-SEASON-END.md) — VPS → Aiven/serverless.
+- [RUNBOOK-SEASON-END.md](RUNBOOK-SEASON-END.md) — VPS → Vercel.
   Run at the end of the active semester.
 
 Both are manual procedures. Neither is automated, and neither has been
@@ -28,7 +30,7 @@ original document — this section's content survives the reframing intact:
 
 - Atomic Valkey Lua scan/dedup logic and bounded batch flushes.
 - Idempotent cron endpoints protected by `CRON_SECRET`.
-- PostgreSQL timeouts, short transactions and indexed hot paths.
+- Database timeouts, short transactions and indexed hot paths.
 - No reliance on process memory or an interval as the only durable scheduler
   — GitHub Actions is the cross-season scheduler of record (see
   `CRONS.md`/`ARCHITECTURE.md`'s "Schedulers and GitHub Actions").
@@ -47,7 +49,9 @@ original document — this section's content survives the reframing intact:
 
 Unlike the original one-way-migration framing, this is now a standing
 production concern every season, not a single event: **exactly one runtime
-must be write-authoritative at any time.** This is enforced by
+must be write-authoritative at any time.** Because both runtimes share one
+database and one Valkey, a second writer would race on the same rows, not on a
+separate copy. This is enforced by
 `apps/api/src/presentation/middleware/runtimeOwnershipGate.ts` (`RUNTIME_KIND`/
 `ACTIVE_WRITE_RUNTIME` env vars, deny-by-default standby, `RUNTIME_STANDBY`
 503) plus `cutoverFreezeGate.ts` (`CUTOVER_WRITE_FREEZE`, used only during an
@@ -56,7 +60,13 @@ dual-runtime model" section for the full design rationale, and Part 11 of the
 implementation plan (or the two gate files' own code comments) for the
 fail-closed semantics.
 
-## Shared Aiven Valkey
+## Shared Aiven MySQL and Valkey
+
+Both runtimes use the same Aiven MySQL service (`DB_*`, `DB_SSL=true`,
+`DB_SSL_CA`). Schema changes (`npm run db:migrate`) are a separate, approved step
+done before either runtime needs them; keep both runtimes' code compatible with
+the one schema. Their connection pools share the plan's `max_connections` (budget:
+`ARCHITECTURE.md`).
 
 Both runtimes point at the same external Aiven Valkey instance
 (`VALKEY_URL=rediss://...`). VPS no longer runs a local Valkey container in
@@ -75,9 +85,8 @@ claim to have satisfied:
 - `LMS_API_BASE_URL` GitHub variable actually set, and every scheduled
   workflow confirmed to have run successfully against it at least once,
   before a real VPS cutover is attempted.
-- The Aiven logical replication preflight
-  ([replication/subscriber-aiven.md](replication/subscriber-aiven.md)) fully
-  passed against the real Aiven service.
+- The VPS egress IP is in the Aiven MySQL and Valkey allowed-IP lists, and the
+  VPS can open TLS connections to both with the service CA.
 - A stable VPS API hostname with valid TLS provisioned (DNS/certificate work,
   entirely manual, outside any code task).
 - The real OVH load test passed — see `loadtest/README.md`'s distinction

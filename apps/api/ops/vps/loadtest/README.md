@@ -1,12 +1,18 @@
 # Burst-mode local load test
 
-Simulates the target scenario from `../ARCHITECTURE.md`'s "Burst" capacity mode — 2 API
-replicas, PgBouncer, one dedicated worker — against a **completely disposable local Docker
-stack**: fresh Postgres/Valkey volumes only. This never connects to the AD Sistem production
-PostgreSQL, never the Aiven-hosted dev PostgreSQL, and never the named production
-`postgres_data`/`valkey_data` volumes. Safe to run alongside another local Caddy or Aura Beats
+Simulates the target scenario from `../ARCHITECTURE.md`'s "Burst" capacity mode — traffic-isolated
+API lanes plus one dedicated worker — against a **completely disposable local Docker stack**: a
+fresh local MySQL 8.4 container and Valkey volumes only. This never connects to the Aiven MySQL
+or Aiven Valkey services, and never any named production volume. Safe to run alongside another local Caddy or Aura Beats
 instance — this stack never binds port 80/443 (the load-balanced Caddy listener used by this
 harness runs on `:8090` instead — see step 3).
+
+> **Historical record.** The Status sections below (up to "Serverless scan-burst run") were
+> measured on 2026-09-06/07 against the former PostgreSQL + PgBouncer stack. Those services
+> were removed when the API moved to managed Aiven MySQL: the application-tier findings (login
+> CPU ceiling, lane isolation) still apply, the PostgreSQL/PgBouncer details do not. Re-run this
+> harness against the MySQL stack before quoting any number. The local MySQL container's
+> connection limits are not the Aiven plan's (verify on the Aiven plan).
 
 ## Status: run on 2026-09-06 — shared-lane outage found, then fixed by traffic isolation
 
@@ -167,15 +173,8 @@ using the parameterized `K6_BURST_SIZES` support added to `k6-burst.js`.
 toward postgres/login lanes but still giving scan-api/general-api/worker real allocations):
 a 50-login burst **failed completely — 100% of logins timed out at k6's 30s ceiling**.
 `docker stats` showed both auth-api lanes pinned at a sustained ~40% CPU (exactly their 0.4
-vCPU cap) for the full 30 seconds. PgBouncer's `SHOW POOLS` (see below — this run is also what
-fixed that admin-console gap) showed `cl_waiting=0` throughout: the connection pool was never
+vCPU cap) for the full 30 seconds. PgBouncer's `SHOW POOLS` showed `cl_waiting=0` throughout: the connection pool was never
 the bottleneck, this was pure CPU starvation on bcryptjs.
-
-**Fixed a real, separate bug found in the process**: `SHOW POOLS`/`SHOW STATS` were
-unreachable (`FATAL: not allowed`) because the auto-generated `pgbouncer.ini` hardcodes
-`admin_users = postgres` while `userlist.txt` only ever has a credential for the real `DB_USER`
-(`tapiz`). Fixed by setting `ADMIN_USERS: ${POSTGRES_USER:?set POSTGRES_USER}` in
-`../docker-compose.yml`; re-verified `SHOW POOLS` now returns real pool rows.
 
 **Iteration 2** (reallocated the same 2 vCPU budget away from the near-idle services observed
 in iteration 1 — postgres stayed under 1% CPU, scan-api/general-api/worker saw negligible load
@@ -201,8 +200,9 @@ the real OVH VPS before relying on any of these numbers operationally.
 
 `k6-scan-burst.js` measures the scan path alone: N demo students sign in during `setup()` (not
 measured), then all scan the same live session at once. Unlike the rest of this document it ran
-against the **Vercel dev preview** (separate Aiven dev Postgres, 20 connections, and dev Valkey),
-never production:
+against the **Vercel dev preview** (then a separate Aiven dev PostgreSQL with 20 connections, and
+dev Valkey), never production; the connection-exhaustion findings below were measured on that
+former database:
 
 ```bash
 docker run --rm -i -v "$PWD:/s" grafana/k6 run /s/k6-scan-burst.js \
@@ -210,7 +210,7 @@ docker run --rm -i -v "$PWD:/s" grafana/k6 run /s/k6-scan-burst.js \
   -e LOADTEST_SCAN_COUNT=100 -e LOADTEST_SUBJECT_CODE=DEMO-BP -e LOADTEST_QR_TOKEN=demo-bp-live
 ```
 
-Needs `SEED_STUDENT_COUNT=100 npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset` against the dev database first. Each demo
+Needs `SEED_STUDENT_COUNT=100 npm run seed:demo` (from `apps/api`) against the dev database first. Each demo
 subject has its own live session (`demo-p1-live`, `demo-bp-live`); a repeat run on the same
 session returns 409 duplicates, which still exercises the full hot path.
 
@@ -239,7 +239,8 @@ written to match:
 ```bash
 cd apps/api/ops/vps
 cp env.example .env.loadtest
-# Fill POSTGRES_PASSWORD, JWT_SECRET, JWT_REFRESH_SECRET, CRON_SECRET with disposable
+# Fill DB_HOST=mysql, DB_USER, DB_PASSWORD, DB_NAME (the overlay's mysql container is created
+# with these), DB_SSL_CA (any non-empty dummy; unused with DB_SSL=false), JWT_SECRET, JWT_REFRESH_SECRET, CRON_SECRET with disposable
 # local-only values — never copy real dev/production secrets into this file, and never reuse
 # an .env you already use against a real environment.
 # Set VALKEY_URL=redis://valkey:6379 — this overlay's own disposable Valkey container
@@ -252,7 +253,7 @@ cp env.example .env.loadtest
 # IMPORTANT: docker-compose.yml reads each container's actual env from
 # TAPIZ_ENV_FILE (default plain ".env"), NOT from whatever --env-file you pass to `docker
 # compose` (that only affects variable substitution inside the compose YAML itself, e.g.
-# ${POSTGRES_USER}). Both must point at the same file or the containers silently boot with an
+# ${DB_USER}). Both must point at the same file or the containers silently boot with an
 # empty/wrong env (this bit an earlier run of this harness: RUNTIME_KIND/ACTIVE_WRITE_RUNTIME
 # never reached the containers and every login 503'd until TAPIZ_ENV_FILE was set to match).
 export TAPIZ_ENV_FILE=.env.loadtest
@@ -262,7 +263,7 @@ export TAPIZ_ENV_FILE=.env.loadtest
 # unconstrained per-service limits in docker-compose.yml instead.
 docker compose --env-file .env.loadtest \
   -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
-  up -d --build postgres valkey pgbouncer auth-api-1 auth-api-2 scan-api general-api worker caddy
+  up -d --build mysql valkey auth-api-1 auth-api-2 scan-api general-api worker caddy
 
 # Wait for every service to report healthy:
 docker compose --env-file .env.loadtest \
@@ -274,26 +275,25 @@ gateway in real deployments) — create a throwaway one locally first if it does
 exist: `docker network create tapiz-edge`.
 
 Host ports (override via `.env` if any collide with something else already running):
-`LOADTEST_POSTGRES_PORT` (default 55432), `LOADTEST_PGBOUNCER_PORT` (56432),
+`LOADTEST_MYSQL_PORT` (default 53306),
 `LOADTEST_AUTH_API1_PORT` (58081), `LOADTEST_AUTH_API2_PORT` (58082),
 `LOADTEST_SCAN_API_PORT` (58084), `LOADTEST_GENERAL_API_PORT` (58085),
 `LOADTEST_WORKER_PORT` (58083), `LOADTEST_CADDY_PORT` (8090 — plain HTTP, path-routed across
 the isolated lanes exactly like production, never 80/443).
 
-## 2. Push schema and seed fixture data
+## 2. Apply migrations and seed fixture data
 
-Run from `apps/api` (one level up from this file), against the disposable Postgres on its
-mapped host port — **not** through the containers, and **not** with `NODE_ENV=production`
-(the schema push guard and the seed script's own `checkSeedTarget` guard both refuse a
-production-looking target on purpose):
+Run from `apps/api`, against the disposable MySQL on its mapped host port — **not** through the
+containers, and **not** with `NODE_ENV=production` (the seed script's `checkSeedTarget` guard
+refuses a production-looking target on purpose; `drizzle.config.ts` treats `localhost` as local):
 
 ```bash
 cd apps/api
-DB_HOST=localhost DB_PORT=55432 DB_USER=tapiz DB_PASSWORD=<same as .env> DB_NAME=tapiz \
-  npm run db:push
+DB_HOST=localhost DB_PORT=53306 DB_USER=<DB_USER> DB_PASSWORD=<same as .env> DB_NAME=<DB_NAME> \
+  npm run db:migrate
 
-DB_HOST=localhost DB_PORT=55432 DB_USER=tapiz DB_PASSWORD=<same as .env> DB_NAME=tapiz \
-  SEED_STUDENT_COUNT=500 npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset
+DB_HOST=localhost DB_PORT=53306 DB_USER=<DB_USER> DB_PASSWORD=<same as .env> DB_NAME=<DB_NAME> \
+  SEED_STUDENT_COUNT=500 npm run seed:demo
 ```
 
 `SEED_STUDENT_COUNT` defaults to 24 everywhere else (dev, E2E) — only this load test overrides
@@ -302,7 +302,7 @@ it, to 500, matching the target burst scenario. The seeded live session's fixed 
 
 ```bash
 cd apps/api/ops/vps/loadtest
-DATABASE_URL="postgres://tapiz:<password>@localhost:55432/tapiz" \
+DB_HOST=localhost DB_PORT=53306 DB_USER=<DB_USER> DB_PASSWORD=<password> DB_NAME=<DB_NAME> \
   node resolve-session-id.mjs
 # prints the session id — pass it as LOADTEST_SESSION_ID below
 ```
@@ -343,16 +343,9 @@ Run these **while the k6 run from step 3 is in flight** (open a second terminal,
 # Container CPU/RAM
 docker stats --no-stream
 
-# PgBouncer pool/waiter state (working, non-interactively, since the ADMIN_USERS fix in
-# ../docker-compose.yml — PGPASSWORD is required or psql prompts and blocks; use the same
-# POSTGRES_PASSWORD value that's in .env.loadtest):
+# MySQL connections by state (the container's own limits, not the Aiven plan's)
 docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
-  exec -e PGPASSWORD=<POSTGRES_PASSWORD from .env.loadtest> pgbouncer \
-  psql -h 127.0.0.1 -p 5432 -U tapiz -d pgbouncer -c "SHOW POOLS;" -c "SHOW STATS;"
-
-# PostgreSQL active connections
-docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
-  exec postgres psql -U tapiz -d tapiz -c "SELECT count(*), state FROM pg_stat_activity GROUP BY state;"
+  exec mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "SHOW STATUS LIKE \"Threads_%\"; SHOW FULL PROCESSLIST;"'
 
 # Valkey memory/stats
 docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.constrained-override.yml -f loadtest/docker-compose.loadtest.yml \
@@ -389,10 +382,10 @@ docker compose --env-file .env.loadtest -f docker-compose.yml -f docker-compose.
 ## What this harness DID prove (2026-09-06 runs)
 
 - The burst-mode Compose stack actually builds and starts healthy end-to-end, including
-  PgBouncer and the scheduler — this was previously unverified only because of a sandbox Docker
+  the then-present database proxy and scheduler — this was previously unverified only because of a sandbox Docker
   Hub restriction, not a code problem (see git history for that earlier state).
 - Two real bugs in `../docker-compose.yml`, both now fixed (see Status above): a build-context
-  path that was one directory short, and a PgBouncer image tag that never existed.
+  path that was one directory short, and a (since removed) database-proxy image tag that never existed.
 - A shared login+scan lane (Runs 1-2) does not pass the 500-login + 50-QR-scan target scenario:
   it causes a real, reproducible ~5-second total outage (`503 no upstreams available` from Caddy,
   both replicas simultaneously) for any traffic in flight during the login burst, because
