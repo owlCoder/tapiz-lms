@@ -55,14 +55,8 @@ export const sessions = mysqlTable("sessions", {
   sessionType:   varchar("sessionType", { length: 50 }).notNull().default("Računarske vežbe"),
   createdAt:     datetime("createdAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   /**
-   * When this session's QR was last opened — the "when class actually happened" signal.
-   *
-   * Distinct from `createdAt` because `uq_sessions_subject_assistant_number_type` keys a session on
-   * (subject, assistant, number, type) with NO date, so re-opening the same numbered session on a
-   * later day REUSES this row and `createdAt` keeps pointing at the first open. Bucketing the
-   * attendance heatmap (#14) on `createdAt` therefore filed a re-opened session under the wrong
-   * weekday/hour. Nullable so existing rows keep their meaning: readers `COALESCE` to `createdAt`,
-   * which for a never-re-opened session is the same instant.
+   * When this session's QR was last opened the same day (heatmap bucketing, #14). Nullable for old
+   * rows; readers `COALESCE` to `createdAt`.
    */
   lastOpenedAt:  datetime("lastOpenedAt", { mode: "date", fsp: 6 }),
   /**

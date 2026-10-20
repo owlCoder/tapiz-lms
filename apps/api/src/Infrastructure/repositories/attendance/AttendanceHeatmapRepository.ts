@@ -82,11 +82,8 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
           FROM student_subjects WHERE subject_id = ${subjectId}
         ),
         local_sessions AS (
-          -- lastOpenedAt is the "when class happened" signal, not createdAt: the sessions unique
-          -- key (subject, assistant, number, type) has no date, so re-opening the same numbered
-          -- session on a later day reuses the row and createdAt stays at the FIRST open, which
-          -- filed a re-opened session under the wrong weekday and hour. COALESCE keeps rows
-          -- written before the column existed bucketing exactly as they did.
+          -- lastOpenedAt is the "when class happened" signal (a same-day re-open refreshes it);
+          -- COALESCE keeps rows written before the column existed bucketing on createdAt.
           SELECT se.id,
                  CONVERT_TZ(COALESCE(se.lastOpenedAt, se.createdAt), '+00:00', ${DISPLAY_TIMEZONE}) AS localTs
           FROM sessions se, subj
