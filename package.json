@@ -14,7 +14,10 @@
     "generate:sdk:android": "npm run generate:sdk:android --workspace=packages/sdk/generator",
     "generate:sdk": "npm run generate:sdk:ts && npm run generate:sdk:android",
     "generate:contracts": "npm run generate:openapi && npm run generate:sdk",
-    "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs"
+    "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs",
+    "generate:contracts:ts": "npm run generate:openapi && npm run generate:sdk:ts",
+    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only",
+    "check:android-unchanged": "node scripts/checkAndroidUnchanged.mjs"
   },
   "overrides": {
     "@tiptap/core": "3.32.0",

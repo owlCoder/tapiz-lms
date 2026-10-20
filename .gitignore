@@ -41,3 +41,6 @@ apps/web/.tmp-*.json
 apps/web/playwright-report/
 apps/web/test-results/
 apps/web/e2e/*-snapshots/
+
+# Local modernization templates contain placeholders only.
+!ops/local-mysql/.env.example
