@@ -6,6 +6,7 @@
   "scripts": {
     "predev": "npm run build --workspace=@tapizlabs/ui",
     "dev": "vite",
+    "dev:local": "vite --mode mysql-local",
     "prebuild": "npm run build --workspace=@tapizlabs/sdk && npm run build --workspace=@tapizlabs/ui",
     "build": "tsc -b && vite build",
     "build:analyze": "tsc -b && vite build --mode analyze",

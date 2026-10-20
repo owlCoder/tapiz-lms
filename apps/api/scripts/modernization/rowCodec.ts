@@ -202,8 +202,8 @@ export function digestRows(table: CodecTable, rows: Array<Record<string, unknown
 }
 
 /** Converts a validated PostgreSQL value into a MySQL bind value without type coercion loss. */
-export function prepareMysqlValue(column: CodecColumn, value: unknown): unknown {
-  const canonical = taggedValue(column, value, "postgres");
+export function prepareMysqlValue(column: CodecColumn, value: unknown, backend: RowBackend = "postgres"): unknown {
+  const canonical = taggedValue(column, value, backend);
   switch (canonical[0]) {
     case "null": return null;
     case "timestamp":
@@ -223,8 +223,9 @@ export function compareRows(
   table: CodecTable,
   sourceRows: Array<Record<string, unknown>>,
   targetRows: Array<Record<string, unknown>>,
+  sourceBackend: RowBackend = "postgres",
 ): TableComparison {
-  const sourceDigest = digestRows(table, sourceRows, "postgres");
+  const sourceDigest = digestRows(table, sourceRows, sourceBackend);
   const targetDigest = digestRows(table, targetRows, "mysql");
   return {
     schema: table.schema,

@@ -34,22 +34,33 @@ export interface LocalMysqlTarget {
   rows(sql: string): Promise<Array<Record<string, unknown>>>;
 }
 
-export async function openLocalMysqlTarget(): Promise<LocalMysqlTarget> {
+/** `tapiz_local` holds the verified production snapshot; `tapiz_app` is the runtime database. */
+export type LocalDatabase = "tapiz_local" | "tapiz_app";
+export const LOCAL_APP_MARKER = "tapiz-mysql-local-app-v1";
+
+async function verifiedContainerId(): Promise<string> {
   const id = (await exec("docker", ["compose", "--env-file", `${directory}/.env`, "-f", `${directory}/compose.yaml`, "ps", "-q", "mysql"], { timeout: 10000 })).stdout.trim();
   if (!id || !/^[a-f0-9]{64}$/.test(id)) throw new Error("Dedicated local MySQL container is not running.");
   const inspect = JSON.parse((await exec("docker", ["inspect", id], { timeout: 10000 })).stdout) as unknown[];
   const verifiedId = validateLocalContainer(inspect[0]);
   const network = JSON.parse((await exec("docker", ["network", "inspect", "tapiz-mysql-local_internal"], { timeout: 10000 })).stdout) as Array<{ Internal?: boolean }>;
   if (network[0]?.Internal !== true) throw new Error("Target network must be internal.");
-  const run = (sql: string): Promise<string> => new Promise((resolveOutput, reject) => {
+  return verifiedId;
+}
+
+function mysqlClient(containerId: string, account: "app" | "root", database: LocalDatabase | null) {
+  return (sql: string): Promise<string> => new Promise((resolveOutput, reject) => {
     // Credentials expand only inside the positively identified local container.
     // Row data is stdin, never process arguments, logs or temporary SQL files.
-    const child = spawn("docker", ["exec", "-i", verifiedId, "sh", "-c",
-      'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql --user="$MYSQL_USER" --database="$MYSQL_DATABASE" --batch --raw --skip-column-names --binary-mode --default-character-set=utf8mb4'],
+    const login = account === "root"
+      ? 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --user=root'
+      : 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql --user="$MYSQL_USER"';
+    const child = spawn("docker", ["exec", "-i", containerId, "sh", "-c",
+      `${login} ${database ? `--database=${database}` : ""} --batch --raw --skip-column-names --binary-mode --default-character-set=utf8mb4`],
     { stdio: ["pipe", "pipe", "pipe"] });
     const chunks: Buffer[] = [];
     let size = 0;
-    const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+    const timer = setTimeout(() => child.kill("SIGKILL"), 60000);
     child.stdout.on("data", (chunk: Buffer) => {
       size += chunk.length;
       if (size > 32 * 1024 * 1024) child.kill("SIGKILL");
@@ -65,12 +76,23 @@ export async function openLocalMysqlTarget(): Promise<LocalMysqlTarget> {
     });
     child.stdin.end(sql + "\n");
   });
+}
+
+/** Creates the empty local runtime database once and grants it to the local app account. */
+export async function ensureLocalAppDatabase(): Promise<void> {
+  const root = mysqlClient(await verifiedContainerId(), "root", null);
+  await root("CREATE DATABASE IF NOT EXISTS `tapiz_app` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n"
+    + "GRANT ALL PRIVILEGES ON `tapiz_app`.* TO 'tapiz_local'@'%';");
+}
+
+export async function openLocalMysqlTarget(database: LocalDatabase = "tapiz_local"): Promise<LocalMysqlTarget> {
+  const run = mysqlClient(await verifiedContainerId(), "app", database);
   const rows = async (sql: string): Promise<Array<Record<string, unknown>>> => {
     const output = await run(sql);
     return output.split("\n").filter(Boolean).map(line => JSON.parse(line) as Record<string, unknown>);
   };
   const [identity] = await rows("SELECT JSON_OBJECT('database',DATABASE(),'version',VERSION(),'fk',@@foreign_key_checks,'mode',@@sql_mode);");
-  if (identity?.database !== "tapiz_local" || !String(identity.version).startsWith("8.4.") || identity.fk !== 1
+  if (identity?.database !== database || !String(identity.version).startsWith("8.4.") || identity.fk !== 1
     || String(identity.mode).includes("NO_BACKSLASH_ESCAPES") || !String(identity.mode).includes("STRICT_TRANS_TABLES")) {
     throw new Error("Local target identity, SQL mode or FK validation failed.");
   }

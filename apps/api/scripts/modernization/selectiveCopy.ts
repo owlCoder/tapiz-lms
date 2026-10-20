@@ -4,7 +4,7 @@ import { escape } from "mysql2";
 import { loadSourceInventory } from "./sourceInventory";
 import { compileCoreMysqlDdl, coreTableOrder } from "./coreMysqlDdl";
 import { assertEmptyTarget, LOCAL_MARKER, openLocalMysqlTarget, type LocalMysqlTarget } from "./localMysqlTarget";
-import { compareRows, prepareMysqlValue } from "./rowCodec";
+import { compareRows, prepareMysqlValue, type RowBackend } from "./rowCodec";
 import { readSourceSnapshot, type SnapshotRows } from "./sourceSnapshot";
 import { parseSafeJson } from "./rowCodec";
 import { verifyFormulas, type GradeSnapshot } from "./formulaVerification";
@@ -26,7 +26,7 @@ function sortedLicenses(rows: Array<Record<string, unknown>>) {
   return ordered;
 }
 
-export function buildInsertStatements(snapshot: SnapshotRows): string {
+export function buildInsertStatements(snapshot: SnapshotRows, backend: RowBackend = "postgres", markerState = "copied"): string {
   const tables = new Map(loadSourceInventory().tables.filter(table => table.disposition === "migrate").map(table => [table.name, table]));
   const statements = ["SET time_zone = '+00:00';", "START TRANSACTION;"];
   for (const name of coreTableOrder()) {
@@ -37,19 +37,19 @@ export function buildInsertStatements(snapshot: SnapshotRows): string {
       for (const column of table.columns) {
         const value = row[column.name];
         if (["faculty_managers", "super_admins"].includes(name) && column.name === "email" && typeof value === "string" && [...value].length > 320) throw new Error("Email exceeds reviewed target bound.");
-        if (name === "webauthn_credentials" && column.name === "credential_id" && (typeof value !== "string" || !/^[A-Za-z0-9_-]{1,1024}$/.test(value))) throw new Error("Credential ID exceeds reviewed target representation.");
+        if (name === "webauthn_credentials" && column.name === "credential_id" && (typeof value !== "string" || !/^[A-Za-z0-9_-]{1,768}$/.test(value))) throw new Error("Credential ID exceeds reviewed target representation.");
       }
     }
     for (let offset = 0; offset < rows.length; offset += 100) {
-      const values = rows.slice(offset, offset + 100).map(row => `(${table.columns.map(column => literal(prepareMysqlValue(column, row[column.name]))).join(",")})`);
+      const values = rows.slice(offset, offset + 100).map(row => `(${table.columns.map(column => literal(prepareMysqlValue(column, row[column.name], backend))).join(",")})`);
       statements.push(`INSERT INTO ${quote(name)} (${table.columns.map(column => quote(column.name)).join(",")}) VALUES ${values.join(",")};`);
     }
   }
-  statements.push("UPDATE `_tapiz_local_migration` SET state='copied' WHERE id=1;", "COMMIT;");
+  statements.push(`UPDATE \`_tapiz_local_migration\` SET state=${escape(markerState)} WHERE id=1;`, "COMMIT;");
   return statements.join("\n");
 }
 
-async function readTarget(target: LocalMysqlTarget): Promise<SnapshotRows> {
+export async function readTarget(target: LocalMysqlTarget): Promise<SnapshotRows> {
   const rows: SnapshotRows = {};
   for (const table of loadSourceInventory().tables.filter(table => table.disposition === "migrate")) {
     const fields = table.columns.flatMap(column => {
@@ -66,7 +66,7 @@ async function readTarget(target: LocalMysqlTarget): Promise<SnapshotRows> {
   return rows;
 }
 
-function gradeSnapshot(rows: SnapshotRows): GradeSnapshot {
+export function gradeSnapshot(rows: SnapshotRows): GradeSnapshot {
   return { score_sheets: rows.score_sheets, score_columns: rows.score_columns, score_rows: rows.score_rows, score_cells: rows.score_cells };
 }
 
