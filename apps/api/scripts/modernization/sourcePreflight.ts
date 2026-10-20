@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { parse } from "dotenv";
 import { Client, type ClientConfig } from "pg";
 import { z } from "zod";
-import { buildSchemaInventory } from "./schemaInventory";
+import { loadSourceInventory } from "./sourceInventory";
 
 const sourceEnv = z.object({
   SOURCE_PG_HOST: z.string().min(1),
@@ -102,7 +102,7 @@ export async function inspectSource(
     if (excessive && !allowPrivilegedReadOnly) {
       throw new Error("Source role has write/DDL privileges. A SELECT-only role or explicit authorized read-only override is required.");
     }
-    const inventory = buildSchemaInventory();
+    const inventory = loadSourceInventory();
     const expectedTables = inventory.tables.filter(table => table.disposition === "migrate");
     const catalog = (await client.query(`SELECT n.nspname AS schema, c.relname AS name
       FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace

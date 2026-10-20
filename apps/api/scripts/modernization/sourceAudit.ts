@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { Client } from "pg";
-import { buildSchemaInventory } from "./schemaInventory";
+import { loadSourceInventory } from "./sourceInventory";
 import { inspectSource, readSourceConfig } from "./sourcePreflight";
 import { sourceRowPredicate } from "./sourceSelection";
 
@@ -49,7 +49,7 @@ async function main(): Promise<void> {
         WHERE co.contype='f' AND n.nspname IN ('public','billing') ORDER BY 1,2,3`)).rows;
       const counts: Record<string, string> = {};
       const textBounds: Record<string, Record<string, number | null>> = {};
-      for (const table of buildSchemaInventory().tables.filter(table => table.disposition === "migrate")) {
+      for (const table of loadSourceInventory().tables.filter(table => table.disposition === "migrate")) {
         if (Date.now() - started > 30000) throw new Error("Source metadata snapshot exceeded budget.");
         const relation = `${quote(table.schema)}.${quote(table.name)}`;
         const predicate = sourceRowPredicate(table);
