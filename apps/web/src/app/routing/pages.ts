@@ -30,7 +30,6 @@ export const MaterialsPage = lazyWithNs(() => import("../../pages/assistant/nast
 export const DocumentsPage = lazyWithNs(() => import("../../pages/assistant/nastava/DocumentsPage"), ["documents"]);
 export const SlidesPage = lazyWithNs(() => import("../../pages/assistant/nastava/SlidesPage"), ["slides"]);
 export const OfficeHoursPage = lazyWithNs(() => import("../../pages/assistant/nastava/OfficeHoursPage"), ["subjects"]);
-export const ResourceBookingPage = lazyWithNs(() => import("../../pages/assistant/nastava/ResourceBookingPage"), ["resourceBooking"]);
 export const ExamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/ExamsPage"), ["subjects"]);
 export const TeamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/TeamsPage"), ["subjects"]);
 export const SyllabusPage = lazyWithNs(() => import("../../pages/assistant/nastava/SyllabusPage"), ["subjects"]);
@@ -78,7 +77,6 @@ export const AdminNewsPage = lazyWithNs(() => import("../../pages/admin/AdminNew
 export const AdminAuditPage = lazyWithNs(() => import("../../pages/admin/AdminAuditPage"), ["audit", "admin", "common"]);
 export const AdminLicensesPage = lazyWithNs(() => import("../../pages/admin/AdminLicensesPage"), ["admin", "common"]);
 export const AdminApiKeysPage = lazyWithNs(() => import("../../pages/admin/AdminApiKeysPage"), ["admin", "common"]);
-export const ApiLifecyclePage = lazyWithNs(() => import("../../pages/admin/ApiLifecyclePage"), ["admin", "common"]);
 export const DataQualityPage = lazyWithNs(() => import("../../pages/faculty-manager/DataQualityPage"), ["admin", "common"]);
 export const AdminPlansPage = lazyWithNs(() => import("../../pages/admin/AdminPlansPage"), ["admin", "common"]);
 export const AdminBillingPage = lazyWithNs(() => import("../../pages/admin/AdminBillingPage"), ["admin", "common"]);
@@ -99,4 +97,3 @@ export const FMDepartmentsPage = lazyWithNs(() => import("../../pages/faculty-ma
 export const FMDepartmentUsagePage = lazyWithNs(() => import("../../pages/faculty-manager/FMDepartmentUsagePage"), ["admin", "common", "storageAdmin"]);
 export const FMCostDashboardPage = lazyWithNs(() => import("../../pages/faculty-manager/FMCostDashboardPage"), ["admin", "common", "storageAdmin"]);
 export const FMStudyProgramsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMStudyProgramsPage"), ["admin"]);
-export const FMResourcesPage = lazyWithNs(() => import("../../pages/faculty-manager/FMResourcesPage"), ["resourceBooking"]);

@@ -38,9 +38,15 @@ test("native runtime covers reviewed source domains and source constraints stay 
   const inventory = buildSchemaInventory();
   const runtimeNames = Object.values(runtimeSchema).filter((table) => is(table, MySqlTable))
     .map((table) => getTableConfig(table as MySqlTable).name);
-  const reviewedRuntimeNames = inventory.tables.map((table) =>
+  // Source tables of modules retired after the inventory was frozen (resource booking, API
+  // lifecycle subscriptions). They stay in the frozen PostgreSQL inventory but have no runtime table.
+  const retiredSourceTables = new Set([
+    "rooms", "room_equipment", "resources", "resource_bookings", "resource_booking_equipment", "api_change_subscriptions",
+  ]);
+  assert.ok([...retiredSourceTables].every((name) => inventory.tables.some((table) => table.name === name)), "retired tables come from the frozen source inventory");
+  const reviewedRuntimeNames = inventory.tables.filter((table) => !retiredSourceTables.has(table.name)).map((table) =>
     table.schema === "billing" ? `billing_${table.name}` : table.name);
-  assert.deepEqual(runtimeNames.sort(), reviewedRuntimeNames.sort(), "every reviewed source domain retains a native runtime table");
+  assert.deepEqual(runtimeNames.sort(), reviewedRuntimeNames.sort(), "every reviewed source domain except retired modules retains a native runtime table");
   const referenceTaxonomies = inventory.tables.find((table) => table.name === "faculty_content_reference_taxonomies");
   assert.deepEqual(referenceTaxonomies?.primaryKey, ["reference_id", "taxonomy_id"]);
   const uniqueReference = inventory.tables.find((table) => table.name === "faculty_content_references")?.uniqueConstraints;

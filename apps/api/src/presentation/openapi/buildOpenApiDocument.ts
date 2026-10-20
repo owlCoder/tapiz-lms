@@ -1,7 +1,6 @@
 import { z } from "zod";
 import type { ZodTypeAny } from "zod";
 import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
-import { errorEnvelopeSchema } from "../contracts/envelopes";
 import { authContractManifest } from "../contracts/auth/authContracts";
 import { webauthnContractManifest } from "../contracts/auth/webauthnContracts";
 import { loginEventContractManifest } from "../contracts/auth/loginEventContracts";
@@ -63,9 +62,7 @@ import { integrationContractManifest } from "../contracts/integration/integratio
 import { departmentQuotaContractManifest } from "../contracts/admin/departmentQuotaContracts";
 import { studentImportContractManifest } from "../contracts/admin/studentImportContracts";
 import { departmentUsageContractManifest } from "../contracts/admin/departmentUsageContracts";
-import { resourceBookingContractManifest } from "../contracts/resourceBooking/resourceBookingContracts";
 import { agendaContractManifest } from "../contracts/agenda/agendaContracts";
-import { apiContractVersionContractManifest, apiSubscriptionContractManifest } from "../contracts/apiContract/apiContractContracts";
 import { dataQualityContractManifest } from "../contracts/dataQuality/dataQualityContracts";
 import { apiUsageContractManifest } from "../contracts/apiUsage/apiUsageContracts";
 import { webhookContractManifest } from "../contracts/webhook/webhookContracts";
@@ -150,10 +147,7 @@ const MANIFESTS: readonly ContractManifest[] = [
   departmentQuotaContractManifest,
   studentImportContractManifest,
   departmentUsageContractManifest,
-  resourceBookingContractManifest,
   agendaContractManifest,
-  apiContractVersionContractManifest,
-  apiSubscriptionContractManifest,
   dataQualityContractManifest,
   apiUsageContractManifest,
   webhookContractManifest,
@@ -308,16 +302,6 @@ function buildResponses(contract: RouteContract): Record<string, unknown> {
     } else if ("empty" in descriptor) {
       responses[status] = { description: "No content", headers: correlationResponseHeaders };
     }
-  }
-
-  // This router is runtime-gated while its database migration is unavailable.
-  // Keep the generated contract honest without changing the enabled-route response baseline.
-  if (contract.tags.includes("resourceBooking") && !responses["503"]) {
-    responses["503"] = {
-      description: "Feature temporarily unavailable",
-      headers: correlationResponseHeaders,
-      content: { "application/json": { schema: toJsonSchema(errorEnvelopeSchema) } },
-    };
   }
 
   return responses;

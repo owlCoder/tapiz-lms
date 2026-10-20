@@ -88,7 +88,7 @@ export const quizTeamWindowParamSchema = z.object({ quizId: id, teamId: id });
 
 /**
  * `{ offset: true }` follows the established convention in this repo (`formSchemas`,
- * `materialSchemas`, `officeHoursSchemas`, `postSchemas`, `resourceBookingSchemas` all define the
+ * `materialSchemas`, `officeHoursSchemas`, `postSchemas` all define the
  * same local `isoDateTime`). It matters here because the web client builds these values with
  * `localDatetimeToIso`, which emits a local offset (`...+01:00`) rather than `Z` — plain
  * `.datetime()` rejects offsets and would 400 every save from a non-UTC browser.

@@ -31,14 +31,3 @@ export interface ApiContractChange {
   migrationNotes: string | null;
   createdAt: Date;
 }
-
-export interface ApiChangeSubscription {
-  id: number;
-  apiKeyId: number;
-  apiKeyName: string;
-  keyPrefix: string;
-  channel: "in_app" | "email";
-  active: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}

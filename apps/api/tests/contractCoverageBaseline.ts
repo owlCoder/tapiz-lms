@@ -10,37 +10,10 @@
  * exact thing the gate exists to prevent; write the test instead. When you cover a route, delete
  * its line — the gate then guards it forever.
  *
- * Counts by domain are in the comments below. resourceBooking, exam and mailbox have no
+ * Counts by domain are in the comments below. exam and mailbox have no
  * contract tests at all, so they are the highest-value places to start paying this down.
  */
 export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
-  // resourceBooking (26)
-  "resourceBookingAddRoomEquipment",
-  "resourceBookingApprove",
-  "resourceBookingCancel",
-  "resourceBookingCreate",
-  "resourceBookingCreateResource",
-  "resourceBookingCreateRoom",
-  "resourceBookingDeleteResource",
-  "resourceBookingDeleteRoom",
-  "resourceBookingGetRoomEquipmentForBooking",
-  "resourceBookingListBookable",
-  "resourceBookingListBookableRooms",
-  "resourceBookingListForResource",
-  "resourceBookingListForResourceOnDate",
-  "resourceBookingListForRoom",
-  "resourceBookingListForRoomOnDate",
-  "resourceBookingListPending",
-  "resourceBookingListResources",
-  "resourceBookingListRoomEquipment",
-  "resourceBookingMyBookings",
-  "resourceBookingReject",
-  "resourceBookingRemoveRoomEquipment",
-  "resourceBookingRequest",
-  "resourceBookingUpdateResource",
-  "resourceBookingUpdateRoom",
-  "resourceBookingUpdateRoomEquipment",
-
   // auth (17)
   "authApproveStudent",
   "authChangePassword",

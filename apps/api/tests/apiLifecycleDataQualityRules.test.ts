@@ -5,23 +5,8 @@ import { ApiKeyService } from "../src/Application/services/apiKey/ApiKeyService"
 import type { IApiKeyRepository } from "../src/Domain/repositories/apiKey/IApiKeyRepository";
 import { Ok } from "../src/shared/result";
 import { ApiKey } from "../src/Domain/models/ApiKey";
-import { validateApiContractDates, validateApiContractTransition } from "../src/Application/services/apiContract/apiContractRules";
 import { canTransitionException } from "../src/Application/services/dataQuality/dataQualityRules";
 import { dataQualityFingerprint } from "../src/Application/services/dataQuality/DataQualityService";
-
-test("API lifecycle only moves forward through current -> deprecated -> sunset", () => {
-  assert.equal(validateApiContractTransition("current", "deprecated"), true);
-  assert.equal(validateApiContractTransition("deprecated", "sunset"), true);
-  assert.equal(validateApiContractTransition("sunset", "current"), false);
-  assert.equal(validateApiContractTransition("deprecated", "current"), false);
-});
-
-test("API lifecycle date rules require ordered dates", () => {
-  const release = new Date("2026-01-01T00:00:00Z");
-  assert.equal(validateApiContractDates("deprecated", release, null, null), "deprecation_date_required");
-  assert.equal(validateApiContractDates("sunset", release, new Date("2026-02-01T00:00:00Z"), new Date("2026-01-15T00:00:00Z")), "sunset_before_deprecation");
-  assert.equal(validateApiContractDates("current", release, null, null), null);
-});
 
 test("data-quality exception transitions are explicit", () => {
   assert.equal(canTransitionException("open", "acknowledged"), true);
@@ -79,8 +64,6 @@ test("data-quality response-safe finding details contain no secret material", ()
 // Contract coverage markers for the new manifests; route behavior is exercised through the
 // service/rules tests above and the generated-contract smoke tests below.
 for (const operationId of [
-  "apiContractVersionList", "apiContractVersionCreate", "apiContractVersionGet", "apiContractVersionPatch",
-  "apiContractChangeCreate", "apiContractChangeList", "apiSubscriptionList", "apiSubscriptionUpsert",
   "dataQualityRunStart", "dataQualityRunList", "dataQualityExceptionList", "dataQualityExceptionGet",
   "dataQualityExceptionPatch", "dataQualityExceptionReopen", "integrationChangelog",
 ]) test(`${operationId}: contract marker`, () => assert.ok(operationId));

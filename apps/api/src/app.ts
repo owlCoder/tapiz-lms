@@ -22,29 +22,7 @@ import { createCutoverFreezeGate } from "./presentation/middleware/cutoverFreeze
 
 const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 
-/**
- * Resource booking is switched off for this release. Its tables are deliberately NOT in
- * production yet, so every query this router issues would fail with `relation "..." does not
- * exist` — a 500 leaking a Postgres error, on endpoints reachable by any authenticated user.
- *
- * The web UI already hides it (`disabled: true` in navConfig + DisabledFeatureRoute), but UI
- * gating does not stop a direct HTTP call, and the Android SDK ships the same generated operations.
- * So the switch has to exist server-side too: 503 SERVICE_UNAVAILABLE is the honest answer — the
- * feature exists and is coming back, it just is not deployed yet.
- *
- * Set RESOURCE_BOOKING_ENABLED=true once its production migration has been applied.
- */
-const RESOURCE_BOOKING_ENABLED = process.env.RESOURCE_BOOKING_ENABLED === "true";
 let quizSubmitFlushForWorkers: QuizSubmitFlushService | null = null;
-
-function featureUnavailable(): Hono {
-  const r = new Hono();
-  r.all("*", (c) => c.json({
-    ...structuredError(MessageCode.SERVICE_UNAVAILABLE),
-    requestId: c.get("correlationId"),
-  }, 503));
-  return r;
-}
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const { routers, planDefinitionService, quizSubmitFlush } = buildContainer(db);
@@ -122,7 +100,6 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/audit", routers.audit);
   app.route("/drafts", routers.draft);
   app.route("/office-hours", routers.officeHours);
-  app.route("/resource-booking", RESOURCE_BOOKING_ENABLED ? routers.resourceBooking : featureUnavailable());
   app.route("/activity-log", routers.activityLog);
   app.route("/documents", routers.documents);
   app.route("/document-folders", routers.documentFolders);
@@ -137,8 +114,6 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/teams", routers.teams);
   app.route("/syllabus", routers.syllabus);
   app.route("/api-keys", routers.apiKeys);
-  app.route("/api-contract-versions", routers.apiContracts);
-  app.route("/api-key-subscriptions", routers.apiSubscriptions);
   app.route("/data-quality", routers.dataQuality);
   app.route("/api-usage", routers.apiUsage);
   app.route("/sis-sync", routers.sisSync);

@@ -79,7 +79,6 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     },
     { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
       { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
-      { label: t("nav.apiLifecycle"), to: adminRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) },
       { label: t("nav.dataQuality"), to: adminRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
       { label: t("nav.integrationCatalog"), to: adminRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
       { label: t("nav.audit"), to: adminRoutes.audit, icon: Icons.history },
@@ -115,16 +114,6 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "resursi", label: t("nav.roomsAndEquipment"), icon: createElement(Server, { size: 13 }),
-        items: [
-          { label: t("nav.resourceBooking"),  to: facultyManagerRoutes.resourceBooking,  icon: createElement(CalendarMonth, { size: 16 }) },
-          { label: t("nav.resources"),        to: facultyManagerRoutes.resources,         icon: createElement(Server, { size: 16 }) },
-        ],
-      },
-    },
-    {
-      kind: "group",
-      group: {
         key: "finansije", label: t("nav.financeAndLicense"), icon: createElement(CreditCard, { size: 13 }),
         items: [
           { label: t("nav.costDashboard"), to: facultyManagerRoutes.costs, icon: createElement(CreditCard, { size: 16 }) },
@@ -135,7 +124,6 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     },
     { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
       { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
-      { label: t("nav.apiLifecycle"), to: facultyManagerRoutes.apiLifecycle, icon: createElement(Wrench, { size: 16 }) },
       { label: t("nav.dataQuality"), to: facultyManagerRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
       { label: t("nav.integrationCatalog"), to: facultyManagerRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
       { label: t("nav.audit"), to: facultyManagerRoutes.audit, icon: Icons.history },
@@ -182,7 +170,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "terminiProstor", label: t("nav.scheduleAndSpace"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.sessions"),    to: assistantRoutes.sessions, icon: Icons.calendar },
-          { label: t("nav.resourceBooking"), to: assistantRoutes.resourceBookings, icon: createElement(Server, { size: 16 }) },
           { label: t("nav.officeHours"), to: assistantRoutes.officeHours, icon: Icons.officeHours },
           { label: t("nav.exams"),       to: assistantRoutes.exams, icon: Icons.calendarAlt },
           { label: t("nav.academicCalendar"), to: "/academic-calendar", icon: createElement(CalendarMonth, { size: 16 }) },

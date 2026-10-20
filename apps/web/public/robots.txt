@@ -15,7 +15,6 @@ Disallow: /analytics
 Disallow: /reports
 Disallow: /audit
 Disallow: /api-keys
-Disallow: /api-lifecycle
 Disallow: /data-quality
 Disallow: /super-admin
 Disallow: /faculty-manager

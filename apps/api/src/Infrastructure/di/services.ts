@@ -85,8 +85,6 @@ import type { IApiUsageService } from "../../Domain/services/apiUsage/IApiUsageS
 import type { IApiContractService } from "../../Domain/services/apiContract/IApiContractService";
 import type { IDataQualityService } from "../../Domain/services/dataQuality/IDataQualityService";
 import type { IDataQualityRemediationService } from "../../Domain/services/dataQuality/IDataQualityRemediationService";
-import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
-import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
 import { WebhookService } from "../../Application/services/webhook/WebhookService";
 import type { IWebhookService } from "../../Domain/services/webhook/IWebhookService";
 import { SisSyncService } from "../../Application/services/sisSync/SisSyncService";
@@ -152,7 +150,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   tapizTransferService:    TapizTransferService;
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
-  resourceBookingService:  IResourceBookingService;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
   dataQualityRemediationService: IDataQualityRemediationService;
@@ -211,9 +208,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildCourseHealthServices(r),
     ...buildCourseDesignServices(r),
     ...buildApiKeyServices(r, infra.integrationHealthService),
-    ...buildResourceBookingServices(r, logger),
     agendaService: new AgendaService(r.agendaRepo),
-    apiContractService: new ApiContractService(r.apiContractRepo, content.auditService),
+    apiContractService: new ApiContractService(r.apiContractRepo),
     dataQualityService: new DataQualityService(r.dataQualityRepo, content.auditService),
     dataQualityRemediationService: new DataQualityRemediationService(r.dataQualityRepo, r.dataQualityRemediationRepo, content.auditService),
     apiUsageService: new ApiUsageService(r.apiUsageRepo, apiUsageCounters),

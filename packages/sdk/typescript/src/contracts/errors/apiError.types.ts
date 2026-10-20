@@ -183,12 +183,9 @@ export type ApiMessageCode =
   | "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE"
   | "PROGRAM_REPOSITORY_UNAVAILABLE"
   | "PLAN_SUBJECTS_LIMIT_REACHED"
-  // Resource booking
+  // Shared resource / calendar codes
   | "RESOURCE_NOT_FOUND"
-  | "RESOURCE_NOT_ACTIVE"
-  | "RESOURCE_BOOKING_NOT_FOUND"
-  | "RESOURCE_BOOKING_CONFLICT"
-  | "RESOURCE_BOOKING_ALREADY_PAST";
+  | "RESOURCE_BOOKING_CONFLICT";
 
 /**
  * Shape of a Tapiz API error response body. `code`/`params` are present once an

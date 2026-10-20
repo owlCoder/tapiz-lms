@@ -112,14 +112,6 @@ Class | Method | HTTP request | Description
 *AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** /admin/universities/{id} |
 *AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo |
 *AgendaApi* | [**agendaMy**](docs/AgendaApi.md#agendamy) | **GET** /agenda/my |
-*ApiContractApi* | [**apiContractChangeCreate**](docs/ApiContractApi.md#apicontractchangecreate) | **POST** /api-contract-versions/{id}/changes |
-*ApiContractApi* | [**apiContractChangeList**](docs/ApiContractApi.md#apicontractchangelist) | **GET** /api-contract-versions/{id}/changes |
-*ApiContractApi* | [**apiContractVersionCreate**](docs/ApiContractApi.md#apicontractversioncreate) | **POST** /api-contract-versions |
-*ApiContractApi* | [**apiContractVersionGet**](docs/ApiContractApi.md#apicontractversionget) | **GET** /api-contract-versions/{id} |
-*ApiContractApi* | [**apiContractVersionList**](docs/ApiContractApi.md#apicontractversionlist) | **GET** /api-contract-versions |
-*ApiContractApi* | [**apiContractVersionPatch**](docs/ApiContractApi.md#apicontractversionpatch) | **PATCH** /api-contract-versions/{id} |
-*ApiContractApi* | [**apiSubscriptionList**](docs/ApiContractApi.md#apisubscriptionlist) | **GET** /api-key-subscriptions |
-*ApiContractApi* | [**apiSubscriptionUpsert**](docs/ApiContractApi.md#apisubscriptionupsert) | **PUT** /api-key-subscriptions |
 *ApiKeyApi* | [**apiKeyCreate**](docs/ApiKeyApi.md#apikeycreate) | **POST** /api-keys |
 *ApiKeyApi* | [**apiKeyList**](docs/ApiKeyApi.md#apikeylist) | **GET** /api-keys |
 *ApiKeyApi* | [**apiKeyRevoke**](docs/ApiKeyApi.md#apikeyrevoke) | **PATCH** /api-keys/{id}/revoke |
@@ -541,32 +533,6 @@ Class | Method | HTTP request | Description
 *ReleaseCalendarApi* | [**releaseContentCatalog**](docs/ReleaseCalendarApi.md#releasecontentcatalog) | **GET** /release-calendar/catalog |
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly |
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly |
-*ResourceBookingApi* | [**resourceBookingAddRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingaddroomequipment) | **POST** /resource-booking/rooms/{roomId}/equipment |
-*ResourceBookingApi* | [**resourceBookingApprove**](docs/ResourceBookingApi.md#resourcebookingapprove) | **POST** /resource-booking/bookings/{bookingId}/approve |
-*ResourceBookingApi* | [**resourceBookingCancel**](docs/ResourceBookingApi.md#resourcebookingcancel) | **DELETE** /resource-booking/bookings/{bookingId} |
-*ResourceBookingApi* | [**resourceBookingCreate**](docs/ResourceBookingApi.md#resourcebookingcreate) | **POST** /resource-booking/bookings |
-*ResourceBookingApi* | [**resourceBookingCreateResource**](docs/ResourceBookingApi.md#resourcebookingcreateresource) | **POST** /resource-booking/resources |
-*ResourceBookingApi* | [**resourceBookingCreateRoom**](docs/ResourceBookingApi.md#resourcebookingcreateroom) | **POST** /resource-booking/rooms |
-*ResourceBookingApi* | [**resourceBookingDeleteResource**](docs/ResourceBookingApi.md#resourcebookingdeleteresource) | **DELETE** /resource-booking/resources/{resourceId} |
-*ResourceBookingApi* | [**resourceBookingDeleteRoom**](docs/ResourceBookingApi.md#resourcebookingdeleteroom) | **DELETE** /resource-booking/rooms/{roomId} |
-*ResourceBookingApi* | [**resourceBookingGetRoomEquipmentForBooking**](docs/ResourceBookingApi.md#resourcebookinggetroomequipmentforbooking) | **GET** /resource-booking/bookable-rooms/{roomId}/equipment |
-*ResourceBookingApi* | [**resourceBookingListBookable**](docs/ResourceBookingApi.md#resourcebookinglistbookable) | **GET** /resource-booking/bookable-resources |
-*ResourceBookingApi* | [**resourceBookingListBookableRooms**](docs/ResourceBookingApi.md#resourcebookinglistbookablerooms) | **GET** /resource-booking/bookable-rooms |
-*ResourceBookingApi* | [**resourceBookingListForResource**](docs/ResourceBookingApi.md#resourcebookinglistforresource) | **GET** /resource-booking/resources/{resourceId}/bookings |
-*ResourceBookingApi* | [**resourceBookingListForResourceOnDate**](docs/ResourceBookingApi.md#resourcebookinglistforresourceondate) | **GET** /resource-booking/resources/{resourceId}/bookings/day |
-*ResourceBookingApi* | [**resourceBookingListForRoom**](docs/ResourceBookingApi.md#resourcebookinglistforroom) | **GET** /resource-booking/rooms/{roomId}/bookings |
-*ResourceBookingApi* | [**resourceBookingListForRoomOnDate**](docs/ResourceBookingApi.md#resourcebookinglistforroomondate) | **GET** /resource-booking/rooms/{roomId}/bookings/day |
-*ResourceBookingApi* | [**resourceBookingListPending**](docs/ResourceBookingApi.md#resourcebookinglistpending) | **GET** /resource-booking/pending-bookings |
-*ResourceBookingApi* | [**resourceBookingListResources**](docs/ResourceBookingApi.md#resourcebookinglistresources) | **GET** /resource-booking/resources |
-*ResourceBookingApi* | [**resourceBookingListRoomEquipment**](docs/ResourceBookingApi.md#resourcebookinglistroomequipment) | **GET** /resource-booking/rooms/{roomId}/equipment |
-*ResourceBookingApi* | [**resourceBookingListRooms**](docs/ResourceBookingApi.md#resourcebookinglistrooms) | **GET** /resource-booking/rooms |
-*ResourceBookingApi* | [**resourceBookingMyBookings**](docs/ResourceBookingApi.md#resourcebookingmybookings) | **GET** /resource-booking/my-bookings |
-*ResourceBookingApi* | [**resourceBookingReject**](docs/ResourceBookingApi.md#resourcebookingreject) | **POST** /resource-booking/bookings/{bookingId}/reject |
-*ResourceBookingApi* | [**resourceBookingRemoveRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingremoveroomequipment) | **DELETE** /resource-booking/rooms/{roomId}/equipment/{equipmentId} |
-*ResourceBookingApi* | [**resourceBookingRequest**](docs/ResourceBookingApi.md#resourcebookingrequest) | **POST** /resource-booking/booking-requests |
-*ResourceBookingApi* | [**resourceBookingUpdateResource**](docs/ResourceBookingApi.md#resourcebookingupdateresource) | **PATCH** /resource-booking/resources/{resourceId} |
-*ResourceBookingApi* | [**resourceBookingUpdateRoom**](docs/ResourceBookingApi.md#resourcebookingupdateroom) | **PATCH** /resource-booking/rooms/{roomId} |
-*ResourceBookingApi* | [**resourceBookingUpdateRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingupdateroomequipment) | **PATCH** /resource-booking/rooms/{roomId}/equipment/{equipmentId} |
 *ScoresheetApi* | [**bulkGradeImportCommit**](docs/ScoresheetApi.md#bulkgradeimportcommit) | **POST** /score-sheets/bulk-grade-import/commit |
 *ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview |
 *ScoresheetApi* | [**scoreSheetAddColumn**](docs/ScoresheetApi.md#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns |
@@ -728,15 +694,9 @@ Class | Method | HTTP request | Description
  - [AgendaMy200Response](docs/AgendaMy200Response.md)
  - [AgendaMy200ResponseItemsInner](docs/AgendaMy200ResponseItemsInner.md)
  - [AgendaMy200ResponseItemsInnerTarget](docs/AgendaMy200ResponseItemsInnerTarget.md)
- - [ApiContractChangeCreateRequest](docs/ApiContractChangeCreateRequest.md)
- - [ApiContractVersionCreateRequest](docs/ApiContractVersionCreateRequest.md)
- - [ApiContractVersionList200ResponseInner](docs/ApiContractVersionList200ResponseInner.md)
- - [ApiContractVersionPatchRequest](docs/ApiContractVersionPatchRequest.md)
  - [ApiKeyCreate201Response](docs/ApiKeyCreate201Response.md)
  - [ApiKeyCreateRequest](docs/ApiKeyCreateRequest.md)
  - [ApiKeyList200ResponseInner](docs/ApiKeyList200ResponseInner.md)
- - [ApiSubscriptionList200ResponseInner](docs/ApiSubscriptionList200ResponseInner.md)
- - [ApiSubscriptionUpsertRequest](docs/ApiSubscriptionUpsertRequest.md)
  - [ApiUsageAlerts200ResponseInner](docs/ApiUsageAlerts200ResponseInner.md)
  - [ApiUsageQuotaUpdate200Response](docs/ApiUsageQuotaUpdate200Response.md)
  - [ApiUsageQuotaUpdateRequest](docs/ApiUsageQuotaUpdateRequest.md)
@@ -1218,20 +1178,6 @@ Class | Method | HTTP request | Description
  - [ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
- - [ResourceBookingAddRoomEquipmentRequest](docs/ResourceBookingAddRoomEquipmentRequest.md)
- - [ResourceBookingApproveRequest](docs/ResourceBookingApproveRequest.md)
- - [ResourceBookingCreateRequest](docs/ResourceBookingCreateRequest.md)
- - [ResourceBookingCreateRequestExtraEquipmentInner](docs/ResourceBookingCreateRequestExtraEquipmentInner.md)
- - [ResourceBookingCreateResourceRequest](docs/ResourceBookingCreateResourceRequest.md)
- - [ResourceBookingCreateRoomRequest](docs/ResourceBookingCreateRoomRequest.md)
- - [ResourceBookingListForRoom200ResponseInner](docs/ResourceBookingListForRoom200ResponseInner.md)
- - [ResourceBookingListForRoom200ResponseInnerExtraEquipmentInner](docs/ResourceBookingListForRoom200ResponseInnerExtraEquipmentInner.md)
- - [ResourceBookingListResources200ResponseInner](docs/ResourceBookingListResources200ResponseInner.md)
- - [ResourceBookingListRoomEquipment200ResponseInner](docs/ResourceBookingListRoomEquipment200ResponseInner.md)
- - [ResourceBookingListRooms200ResponseInner](docs/ResourceBookingListRooms200ResponseInner.md)
- - [ResourceBookingRequestRequest](docs/ResourceBookingRequestRequest.md)
- - [ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
- - [ResourceBookingUpdateRoomRequest](docs/ResourceBookingUpdateRoomRequest.md)
  - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
  - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)
  - [ScoreSheetAddRowRequest](docs/ScoreSheetAddRowRequest.md)

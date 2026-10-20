@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
 import { mysqlTable, int, varchar, longtext, boolean, datetime, index, uniqueIndex } from "drizzle-orm/mysql-core";
-import { apiKeys } from "./apiKey.schema";
 
 export const apiContractVersions = mysqlTable("api_contract_versions", {
   id: int("id").autoincrement().primaryKey(),
@@ -33,16 +32,5 @@ export const apiContractChanges = mysqlTable("api_contract_changes", {
   createdAt: datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [index("idx_api_contract_changes_version").on(t.versionId)]);
 
-export const apiChangeSubscriptions = mysqlTable("api_change_subscriptions", {
-  id: int("id").autoincrement().primaryKey(),
-  apiKeyId: int("api_key_id").notNull().references(() => apiKeys.id, { onDelete: "cascade" }),
-  channel: varchar("channel", { length: 16 }).notNull(),
-  active: boolean("active").notNull().default(true),
-  createdBy: int("created_by").notNull(),
-  createdAt: datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
-  updatedAt: datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
-}, (t) => [uniqueIndex("uq_api_change_subscriptions_key_channel").on(t.apiKeyId, t.channel)]);
-
 export type ApiContractVersionRow = typeof apiContractVersions.$inferSelect;
 export type ApiContractChangeRow = typeof apiContractChanges.$inferSelect;
-export type ApiChangeSubscriptionRow = typeof apiChangeSubscriptions.$inferSelect;

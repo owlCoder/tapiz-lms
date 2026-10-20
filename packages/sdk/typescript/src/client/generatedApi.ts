@@ -17,7 +17,6 @@ import { OfficeHoursApi } from "../generated/api/office-hours-api";
 import { PlanAdminApi } from "../generated/api/plan-admin-api";
 import { PlanApi } from "../generated/api/plan-api";
 import { ReportsApi } from "../generated/api/reports-api";
-import { ResourceBookingApi } from "../generated/api/resource-booking-api";
 import { SessionApi } from "../generated/api/session-api";
 import { StudentsApi } from "../generated/api/students-api";
 import { StorageSettingsApi } from "../generated/api/storage-settings-api";
@@ -71,4 +70,3 @@ export const syllabusApi = /* @__PURE__ */ new SyllabusApi(undefined, "", apiCli
 export const apiKeyApi = /* @__PURE__ */ new ApiKeyApi(undefined, "", apiClient);
 export const facultyManagerApi = /* @__PURE__ */ new FacultyManagerApi(undefined, "", apiClient);
 export const departmentsApi = /* @__PURE__ */ new DepartmentsApi(undefined, "", apiClient);
-export const resourceBookingApi = /* @__PURE__ */ new ResourceBookingApi(undefined, "", apiClient);

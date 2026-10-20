@@ -31,7 +31,6 @@ import { examService } from "./exams";
 import { teamService } from "./teams";
 import { syllabusService } from "./syllabus";
 import { agendaService } from "./agenda";
-import { apiLifecycleService } from "./api-lifecycle";
 import { dataQualityService } from "./data-quality";
 import { coursePreviewService } from "./course-preview";
 import { courseHealthService } from "./course-health";
@@ -73,7 +72,6 @@ export * from "./exams";
 export * from "./teams";
 export * from "./syllabus";
 export * from "./agenda";
-export * from "./api-lifecycle";
 export * from "./data-quality";
 export * from "./course-preview";
 export * from "./course-health";
@@ -122,7 +120,6 @@ export const resources = {
   teams: teamService,
   syllabus: syllabusService,
   agenda: agendaService,
-  apiLifecycle: apiLifecycleService,
   dataQuality: dataQualityService,
   coursePreview: coursePreviewService,
   courseHealth: courseHealthService,

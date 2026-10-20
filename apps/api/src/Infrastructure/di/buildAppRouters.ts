@@ -38,7 +38,6 @@ import { createNewsRouter } from "../../presentation/routes/news/newsRoutes";
 import { createAuditRouter } from "../../presentation/routes/audit/auditRoutes";
 import { createDraftRouter } from "../../presentation/routes/draft/draftRoutes";
 import { createOfficeHoursRouter } from "../../presentation/routes/officeHours/officeHoursRoutes";
-import { createResourceBookingRouter } from "../../presentation/routes/resourceBooking/resourceBookingRoutes";
 import { createActivityLogRouter } from "../../presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter } from "../../presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../presentation/routes/documents/documentFolderRoutes";
@@ -59,10 +58,6 @@ import { createApiKeyRouter } from "../../presentation/routes/apiKey/apiKeyRoute
 import { createIntegrationRouter } from "../../presentation/routes/integration/integrationRoutes";
 import { createIntegrationCatalogRouter } from "../../presentation/routes/integration/integrationCatalogRoutes";
 import { createAgendaRouter } from "../../presentation/routes/agenda/agendaRoutes";
-import {
-  createApiContractRouter,
-  createApiSubscriptionRouter,
-} from "../../presentation/routes/apiContract/apiContractRoutes";
 import { createDataQualityRouter } from "../../presentation/routes/dataQuality/dataQualityRoutes";
 import { createApiUsageRouter } from "../../presentation/routes/apiUsage/apiUsageRoutes";
 import { createSisSyncRouter } from "../../presentation/routes/sisSync/sisSyncRoutes";
@@ -172,9 +167,6 @@ export function buildAppRouters(
     audit: createAuditRouter(services.auditService),
     draft: createDraftRouter(services.draftService),
     officeHours: createOfficeHoursRouter(services.officeHoursService),
-    resourceBooking: createResourceBookingRouter(
-      services.resourceBookingService,
-    ),
     activityLog: createActivityLogRouter(services.activityLogService),
     documents: createDocumentRouter(
       services.documentService,
@@ -219,8 +211,6 @@ export function buildAppRouters(
       services.integrationService,
     ),
     agenda: createAgendaRouter(services.agendaService),
-    apiContracts: createApiContractRouter(services.apiContractService),
-    apiSubscriptions: createApiSubscriptionRouter(services.apiContractService),
     dataQuality: createDataQualityRouter(
       services.dataQualityService,
       services.dataQualityRemediationService,

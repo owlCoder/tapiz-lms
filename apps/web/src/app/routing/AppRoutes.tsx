@@ -24,7 +24,6 @@ import {
   AdminNewsPage,
   AdminLicensesPage,
   AdminApiKeysPage,
-  ApiLifecyclePage,
   DataQualityPage,
   AdminPlansPage,
   AdminBillingPage,
@@ -72,8 +71,6 @@ import {
   MaterialsPage,
   MyQrPage,
   OfficeHoursPage,
-  ResourceBookingPage,
-  FMResourcesPage,
   ExamsPage,
   TeamsPage,
   SyllabusPage,
@@ -224,10 +221,6 @@ export function AppRoutes() {
           super_admin: <AdminApiKeysPage />,
           faculty_manager: <AdminApiKeysPage />,
         }} />} />
-        <Route path="api-lifecycle" element={<RoleAwarePage views={{
-          super_admin: <ApiLifecyclePage />,
-          faculty_manager: <ApiLifecyclePage />,
-        }} />} />
         <Route path="data-quality" element={<RoleAwarePage views={{
           super_admin: <DataQualityPage />,
           faculty_manager: <DataQualityPage />,
@@ -253,8 +246,6 @@ export function AppRoutes() {
         <Route path="department-usage" element={<RoleAwarePage views={{ faculty_manager: <FMDepartmentUsagePage /> }} />} />
         <Route path="costs" element={<RoleAwarePage views={{ faculty_manager: <FMCostDashboardPage /> }} />} />
         <Route path="study-programs" element={<RoleAwarePage views={{ faculty_manager: <FMStudyProgramsPage /> }} />} />
-        <Route path="resources" element={<RoleAwarePage views={{ faculty_manager: <FMResourcesPage /> }} />} />
-        <Route path="resource-booking" element={<RoleAwarePage views={{ faculty_manager: <ResourceBookingPage /> }} />} />
         <Route path="license" element={<RoleAwarePage views={{ faculty_manager: <FMLicensePage /> }} />} />
       </Route>
 
@@ -282,7 +273,6 @@ export function AppRoutes() {
         <Route path={assistantRouteSegments.docs} element={<DocumentsPage />} />
         <Route path={assistantRouteSegments.decks} element={<SlidesPage />} />
         <Route path={assistantRouteSegments.officeHours} element={<OfficeHoursPage />} />
-        <Route path={assistantRouteSegments.resourceBookings} element={<ResourceBookingPage />} />
         <Route path={assistantRouteSegments.exams} element={<ExamsPage />} />
         <Route path={assistantRouteSegments.teams} element={<TeamsPage />} />
         <Route path={assistantRouteSegments.syllabus} element={<SyllabusPage />} />
@@ -315,7 +305,6 @@ export function AppRoutes() {
         <Route path="audit" element={<LegacyRouteRedirect to={adminRoutes.audit} />} />
         <Route path="licenses" element={<LegacyRouteRedirect to={adminRoutes.licenses} />} />
         <Route path="api-keys" element={<LegacyRouteRedirect to={adminRoutes.apiKeys} />} />
-        <Route path="api-lifecycle" element={<LegacyRouteRedirect to={adminRoutes.apiLifecycle} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={adminRoutes.dataQuality} />} />
         <Route path="integrations/catalog" element={<LegacyRouteRedirect to={adminRoutes.integrationCatalog} />} />
         <Route path="plans" element={<LegacyRouteRedirect to={adminRoutes.plans} />} />
@@ -338,12 +327,9 @@ export function AppRoutes() {
         <Route path="cost-dashboard" element={<LegacyRouteRedirect to={facultyManagerRoutes.costs} />} />
         <Route path="costs" element={<LegacyRouteRedirect to={facultyManagerRoutes.costs} />} />
         <Route path="study-programs" element={<LegacyRouteRedirect to={facultyManagerRoutes.studyPrograms} />} />
-        <Route path="resources" element={<LegacyRouteRedirect to={facultyManagerRoutes.resources} />} />
-        <Route path="resource-booking" element={<LegacyRouteRedirect to={facultyManagerRoutes.resourceBooking} />} />
         <Route path="audit" element={<LegacyRouteRedirect to={facultyManagerRoutes.audit} />} />
         <Route path="license" element={<LegacyRouteRedirect to={facultyManagerRoutes.license} />} />
         <Route path="api-keys" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiKeys} />} />
-        <Route path="api-lifecycle" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiLifecycle} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={facultyManagerRoutes.dataQuality} />} />
         <Route path="integrations/catalog" element={<LegacyRouteRedirect to={facultyManagerRoutes.integrationCatalog} />} />
       </Route>

@@ -127,10 +127,6 @@
       "types": "./dist/resources/api-keys/index.d.ts",
       "import": "./dist/resources/api-keys/index.js"
     },
-    "./api-lifecycle": {
-      "types": "./dist/resources/api-lifecycle/index.d.ts",
-      "import": "./dist/resources/api-lifecycle/index.js"
-    },
     "./data-quality": {
       "types": "./dist/resources/data-quality/index.d.ts",
       "import": "./dist/resources/data-quality/index.js"
@@ -174,10 +170,6 @@
     "./office-hours": {
       "types": "./dist/resources/office-hours/index.d.ts",
       "import": "./dist/resources/office-hours/index.js"
-    },
-    "./resource-booking": {
-      "types": "./dist/resources/resource-booking/index.d.ts",
-      "import": "./dist/resources/resource-booking/index.js"
     },
     "./plan": {
       "types": "./dist/resources/plan/index.d.ts",

@@ -87,8 +87,6 @@ import { buildPlanningRepositories, type PlanningRepositories } from "./reposito
 import { buildCalendarRepositories, type CalendarRepositories } from "./repositories/buildCalendarRepositories";
 import { buildContentLibraryRepositories, type ContentLibraryRepositories } from "./repositories/buildContentLibraryRepositories";
 import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
-import { buildResourceBookingRepositories } from "./repositories/buildResourceBookingRepositories";
-import type { IResourceBookingRepository } from "../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import type { IAgendaRepository } from "../../Domain/repositories/agenda/IAgendaRepository";
 import { AgendaRepository } from "../repositories/agenda/AgendaRepository";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
@@ -185,7 +183,6 @@ export interface AppRepositories extends PlanningRepositories, CalendarRepositor
   apiUsageRepo:           ApiUsageRepository;
   webhookRepo:            IWebhookRepository;
   sisSyncRepo:            ISisSyncRepository;
-  resourceBookingRepo:    IResourceBookingRepository;
   agendaRepo:             IAgendaRepository;
   courseHealthRepo:       ICourseHealthRepository;
 }
@@ -218,7 +215,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     apiUsageRepo: new ApiUsageRepository(repoDb("ApiUsageRepository")),
     webhookRepo: new WebhookRepository(repoDb("WebhookRepository")),
     sisSyncRepo: new SisSyncRepository(repoDb("SisSyncRepository")),
-    ...buildResourceBookingRepositories(repoDb),
     agendaRepo: new AgendaRepository(repoDb("AgendaRepository")),
   };
 }
