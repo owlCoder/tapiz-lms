@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Surface } from "@tapizlabs/ui";
+import { Checkbox, Surface } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { UserCheck, UserMinus, Clock, Trash, FileUpload } from "@tapizlabs/ui";
@@ -18,11 +18,13 @@ import { useToast } from "../../shared/hooks/useToast";
 import { useApiError } from "../../shared/hooks/useApiError";
 import { SegmentedTabs } from "../../shared/components/ui/segmentedTabs";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
+import { BulkApproveStudents, usePendingSelection } from "../../features/students";
 
 type Tab = "active" | "pending";
 
 export default function FMStudentsPage() {
   const { t } = useTranslation("admin");
+  const { t: tCommon } = useTranslation("common");
   const qc = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
@@ -83,6 +85,9 @@ export default function FMStudentsPage() {
         `${s.firstName} ${s.lastName} ${s.email}`.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : source;
+  // Only rows visible on the pending tab can be selected, so a search filter also narrows approval.
+  const visiblePendingIds = useMemo(() => (tab === "pending" ? filtered.map((s) => s.id) : []), [tab, filtered]);
+  const selection = usePendingSelection(visiblePendingIds);
 
   const tabs: { key: Tab; label: string; count: number }[] = [
     { key: "active",  label: t("fm.students.pending.tabActive"), count: students.length },
@@ -133,6 +138,11 @@ export default function FMStudentsPage() {
 
         <section>
           <SectionHeader title={t("students.section")} />
+          {tab === "pending" && (
+            <div className="mt-4">
+              <BulkApproveStudents students={filtered} selection={selection} />
+            </div>
+          )}
           <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
@@ -148,7 +158,12 @@ export default function FMStudentsPage() {
                       key={h}
                       className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold"
                     >
-                      {h}
+                      {tab === "pending" && h === t("fm.students.columns.name") ? (
+                        <span className="flex items-center gap-3">
+                          <Checkbox size="sm" checked={selection.allSelected} onChange={selection.toggleAll} aria-label={tCommon("bulkApproval.selectAll")} />
+                          {h}
+                        </span>
+                      ) : h}
                     </th>
                   ))}
                 </tr>
@@ -181,6 +196,8 @@ export default function FMStudentsPage() {
                       s={s}
                       onApprove={setConfirmApprove}
                       onDelete={setConfirmDelete}
+                      selected={selection.isSelected(s.id)}
+                      onToggleSelect={(row) => selection.toggle(row.id)}
                     />
                   ))
                 )}

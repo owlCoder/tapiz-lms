@@ -142,6 +142,7 @@ Class | Method | HTTP request | Description
 *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** /audit |
 *AuditApi* | [**auditGetForFaculty**](docs/AuditApi.md#auditgetforfaculty) | **GET** /audit/my-faculty |
 *AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} |
+*AuthApi* | [**authApproveStudents**](docs/AuthApi.md#authapprovestudents) | **POST** /auth/approve-students |
 *AuthApi* | [**authChangePassword**](docs/AuthApi.md#authchangepassword) | **POST** /auth/change-password |
 *AuthApi* | [**authChangePasswordAssistant**](docs/AuthApi.md#authchangepasswordassistant) | **POST** /auth/change-password-assistant |
 *AuthApi* | [**authConfirmPasswordReset**](docs/AuthApi.md#authconfirmpasswordreset) | **POST** /auth/confirm-password-reset |
@@ -738,6 +739,8 @@ Class | Method | HTTP request | Description
  - [AttendanceWeeklyTrend200ResponseWeeksInner](docs/AttendanceWeeklyTrend200ResponseWeeksInner.md)
  - [AuditGetAll200Response](docs/AuditGetAll200Response.md)
  - [AuditGetAll200ResponseDataInner](docs/AuditGetAll200ResponseDataInner.md)
+ - [AuthApproveStudents200Response](docs/AuthApproveStudents200Response.md)
+ - [AuthApproveStudentsRequest](docs/AuthApproveStudentsRequest.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
  - [AuthConfirmPasswordResetRequest](docs/AuthConfirmPasswordResetRequest.md)
  - [AuthDeactivateAccountRequest](docs/AuthDeactivateAccountRequest.md)

@@ -797,5 +797,20 @@
         "custom": "Custom"
       }
     }
+  },
+  "bulkApproval": {
+    "selected_one": "{{count}} student selected",
+    "selected_other": "{{count}} students selected",
+    "clear": "Clear selection",
+    "approve": "Approve selected ({{count}})",
+    "confirmTitle_one": "Approve {{count}} selected account?",
+    "confirmTitle_other": "Approve {{count}} selected accounts?",
+    "confirmDesc": "Only these accounts will be approved: {{names}}.",
+    "confirmDescMore": "Only the selected accounts will be approved: {{names}} and {{count}} more.",
+    "success_one": "{{count}} account approved",
+    "success_other": "{{count}} accounts approved",
+    "error": "The accounts were not approved. Please try again.",
+    "selectAll": "Select all shown",
+    "selectRow": "Select {{name}}"
   }
 }

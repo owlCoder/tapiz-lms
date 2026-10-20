@@ -15,6 +15,9 @@ export const studentService = {
   getMe: () => studentsApi.studentMe() as Promise<AxiosResponse<Student>>,
   getPending: () => studentsApi.studentPending() as Promise<AxiosResponse<Student[]>>,
   approve: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),
+  /** Approves exactly these pending students of the caller's faculty (max 500); nothing changes if one is out of scope. */
+  approveMany: (studentIds: number[]) =>
+    apiClient.post<{ message: string; approved: number[]; alreadyApproved: number[] }>("/auth/approve-students", { studentIds }),
   update: (id: number, data: Partial<Student>) => studentsApi.studentUpdate(id, data) as Promise<AxiosResponse<Student>>,
   create: (data: RegisterDto) => apiClient.post<{ message: string }>("/auth/register", data),
   remove: (id: number) => studentsApi.studentDelete(id),

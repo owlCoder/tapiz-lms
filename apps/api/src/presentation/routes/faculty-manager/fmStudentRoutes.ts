@@ -4,6 +4,7 @@ import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import type { IStudentApprovalService } from "../../../Domain/services/student/IStudentApprovalService";
 import { logRouteAudit } from "../shared/auditRouteHelper";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
@@ -16,7 +17,7 @@ import {
   fmStudentContractManifest,
 } from "../../contracts/facultyManager/facultyManagerContracts";
 
-export function createFmStudentRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
+export function createFmStudentRouter(fmService: IFacultyManagerService, auditService?: IAuditService, studentApprovalService?: IStudentApprovalService): Hono {
   const r = new Hono();
 
   mountContractRouter(r, fmStudentContractManifest, {
@@ -61,9 +62,10 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     fmApproveStudent: async (c, { params }) => {
       const facultyId = c.get("user").facultyId;
       if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-      const result = await fmService.approveStudent(params.id, facultyId);
+      if (!studentApprovalService) return sendError(c, structuredError(MessageCode.INTERNAL_ERROR), 500);
+      // Idempotent: approving an already approved student succeeds. The service writes the audit entry.
+      const result = await studentApprovalService.approve({ id: c.get("user").sub, role: "faculty_manager", facultyId }, [params.id]);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      await logRouteAudit(c, auditService, { facultyId, action: "student_approved", entityType: "student", entityId: params.id });
       return respond(c, fmApproveStudentContract, 200, { message: "Nalog studenta je odobren" });
     },
   });

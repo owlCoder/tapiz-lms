@@ -143,18 +143,6 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
-  async approveByFaculty(studentId: number, actorFacultyId: number): Promise<Result<void>> {
-    const result = await this.studentRepo.findByIdFull(studentId);
-    if (!result.ok) return result;
-    const student = result.value;
-    if (!student) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
-    if (student.facultyId !== actorFacultyId) {
-      return ErrCode(MessageCode.STUDENT_NOT_IN_FACULTY);
-    }
-    if (student.isApproved) return ErrCode(MessageCode.ACCOUNT_ALREADY_APPROVED);
-    return this.studentRepo.setApproved(studentId, true);
-  }
-
   async deactivate(studentId: number, password: string): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;

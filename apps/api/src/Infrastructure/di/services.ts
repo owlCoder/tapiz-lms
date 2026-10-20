@@ -93,6 +93,8 @@ import { buildCoursePreviewServices, type CoursePreviewServices } from "./servic
 import type { ICourseHealthService } from "../../Domain/services/courseHealth/ICourseHealthService";
 import { buildCourseHealthServices } from "./services/buildCourseHealthServices";
 import { buildCourseDesignServices, type CourseDesignServices } from "./services/buildCourseDesignServices";
+import type { IStudentApprovalService } from "../../Domain/services/student/IStudentApprovalService";
+import { StudentApprovalService } from "../../Application/services/student/StudentApprovalService";
 
 export interface AppServices extends PlanningServices, CalendarServices, ContentLibraryServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices {
   logger:                  ILogger;
@@ -136,6 +138,7 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   studentImportService:    IStudentImportService;
   newsService:             INewsService;
   auditService:            IAuditService;
+  studentApprovalService:  IStudentApprovalService;
   draftService:            IDraftService;
   officeHoursService:      IOfficeHoursService;
   facultyAnalyticsService: IFacultyAnalyticsService;
@@ -185,10 +188,12 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService, db);
   const apiUsageCounters = new ApiUsageCounterStore();
+  const studentApprovalService = new StudentApprovalService(r.studentRepo, content.auditService);
 
   return {
     logger,
     ...auth,
+    studentApprovalService,
     ...subject,
     subjectTemplateService,
     ...academic,

@@ -152,6 +152,8 @@ docs/AuditApi.md
 docs/AuditGetAll200Response.md
 docs/AuditGetAll200ResponseDataInner.md
 docs/AuthApi.md
+docs/AuthApproveStudents200Response.md
+docs/AuthApproveStudentsRequest.md
 docs/AuthChangePasswordRequest.md
 docs/AuthConfirmPasswordResetRequest.md
 docs/AuthDeactivateAccountRequest.md
@@ -837,6 +839,8 @@ model/attendance-weekly-trend200-response-weeks-inner.ts
 model/attendance-weekly-trend200-response.ts
 model/audit-get-all200-response-data-inner.ts
 model/audit-get-all200-response.ts
+model/auth-approve-students-request.ts
+model/auth-approve-students200-response.ts
 model/auth-change-password-request.ts
 model/auth-confirm-password-reset-request.ts
 model/auth-deactivate-account-request.ts

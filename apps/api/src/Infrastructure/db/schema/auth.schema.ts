@@ -50,6 +50,11 @@ export const students = mysqlTable("students", {
   grupa:             smallint("grupa"),
   isActive:          boolean("isActive").notNull().default(true),
   isApproved:        boolean("isApproved").notNull().default(false),
+  // Who approved a pending self-registration, written in the same UPDATE as isApproved. Null for
+  // rows approved before this was recorded and for accounts created already approved by staff.
+  approvedAt:        datetime("approvedAt", { mode: "date", fsp: 6 }),
+  approvedById:      int("approvedById"),
+  approvedByRole:    varchar("approvedByRole", { length: 20 }),
   twoFactorEnabled:  boolean("twoFactorEnabled").notNull().default(false),
   twoFactorMethod:   varchar("twoFactorMethod", { length: 10 }).notNull().default("email"),
   totpSecret:        longtext("totpSecret"),

@@ -141,10 +141,6 @@ export class FacultyManagerService implements IFacultyManagerService {
     return this.studentService.activateStudent(id, facultyId, isActive);
   }
 
-  async approveStudent(id: number, facultyId: number): Promise<Result<void>> {
-    return this.studentService.approveStudent(id, facultyId);
-  }
-
   // ── Study Programs ───────────────────────────────────────────────────────────
 
   async getStudyPrograms(facultyId: number): Promise<Result<StudyProgram[]>> {

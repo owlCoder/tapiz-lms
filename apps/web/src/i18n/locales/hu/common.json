@@ -796,5 +796,20 @@
         "custom": "Egyéni"
       }
     }
+  },
+  "bulkApproval": {
+    "selected_one": "{{count}} hallgató kiválasztva",
+    "selected_other": "{{count}} hallgató kiválasztva",
+    "clear": "Kijelölés törlése",
+    "approve": "Kiválasztottak jóváhagyása ({{count}})",
+    "confirmTitle_one": "Jóváhagyod a(z) {{count}} kiválasztott fiókot?",
+    "confirmTitle_other": "Jóváhagyod a(z) {{count}} kiválasztott fiókot?",
+    "confirmDesc": "Csak ezek a fiókok lesznek jóváhagyva: {{names}}.",
+    "confirmDescMore": "Csak a kiválasztott fiókok lesznek jóváhagyva: {{names}} és még {{count}}.",
+    "success_one": "{{count}} fiók jóváhagyva",
+    "success_other": "{{count}} fiók jóváhagyva",
+    "error": "A fiókok jóváhagyása nem sikerült. Próbáld újra.",
+    "selectAll": "Az összes megjelenített kijelölése",
+    "selectRow": "{{name}} kijelölése"
   }
 }

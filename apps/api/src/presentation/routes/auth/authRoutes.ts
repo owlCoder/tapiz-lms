@@ -28,6 +28,8 @@ import { recordSignIn } from "./recordSignIn";
 import { createLoginEventRouter } from "./loginEventRoutes";
 import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
 import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
+import type { IStudentApprovalService } from "../../../Domain/services/student/IStudentApprovalService";
+import type { JwtPayload } from "../../../Domain/types";
 import { setTokenResponseNoStore } from "./tokenResponseHeaders";
 import { ANDROID_ADMIN_CLIENT, isSessionRefreshRole } from "../../../Domain/types";
 
@@ -36,6 +38,7 @@ export function createAuthRouter(
   twoFactorService?: ITwoFactorService,
   webauthnService?: IWebauthnService,
   loginAnomalyService?: ILoginAnomalyService,
+  studentApprovalService?: IStudentApprovalService,
 ): Hono {
   const r = new Hono();
   const svc = authService;
@@ -129,9 +132,21 @@ export function createAuthRouter(
     authApproveStudent: async (c, { params }) => {
       const user = c.get("user");
       if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-      const result = await svc.approveStudent(params.id, user.facultyId);
+      if (!studentApprovalService) return sendError(c, structuredError(MessageCode.INTERNAL_ERROR), 500);
+      const result = await studentApprovalService.approve(approvalActor(user, user.facultyId), [params.id]);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      // The single endpoint keeps its original contract: approving twice is a 409.
+      if (result.value.alreadyApproved.length > 0) return sendError(c, structuredError(MessageCode.ACCOUNT_ALREADY_APPROVED), 409);
       return sendSuccess(c, SuccessCode.STUDENT_APPROVED);
+    },
+
+    authApproveStudents: async (c, { body }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      if (!studentApprovalService) return sendError(c, structuredError(MessageCode.INTERNAL_ERROR), 500);
+      const result = await studentApprovalService.approve(approvalActor(user, user.facultyId), body.studentIds);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return sendSuccess(c, SuccessCode.STUDENT_APPROVED, { extra: result.value });
     },
 
     authChangePassword: async (c, { body }) => {
@@ -283,4 +298,9 @@ function clientName(c: { req: { header(name: string): string | undefined } }): s
   if (declared === "android-admin") return ANDROID_ADMIN_CLIENT;
   const userAgent = c.req.header("user-agent")?.toLowerCase() ?? "";
   return /mobile|android|iphone|ipad/.test(userAgent) ? "Mobile browser" : "Web browser";
+}
+
+/** Contract security already limits approvals to assistants and faculty managers. */
+function approvalActor(user: JwtPayload, facultyId: number) {
+  return { id: user.sub, role: user.role as "assistant" | "faculty_manager", facultyId };
 }

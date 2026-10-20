@@ -57,7 +57,11 @@ export interface IStudentBaseRepository {
    */
   countActiveByDepartmentsGroupedBySmer(departmentIds: number[]): Promise<Result<Map<number, Map<string, number>>>>;
   setActive(id: number, isActive: boolean): Promise<Result<void>>;
-  setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
+  /**
+   * Approves exactly the given pending students of one faculty, atomically. If any id is unknown
+   * or belongs to another faculty nothing is changed and those ids are returned as `outOfScope`.
+   */
+  approvePending(ids: number[], facultyId: number, approver: StudentApprover): Promise<Result<StudentApprovalOutcome>>;
   deleteStudent(id: number): Promise<Result<void>>;
   updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>>;
   findByFaculty(facultyId: number): Promise<Result<Student[]>>;
@@ -65,4 +69,15 @@ export interface IStudentBaseRepository {
   /** Digest cadence (#71) — the student's only email preference. `null` when the student is gone. */
   getDigestCadence(id: number): Promise<Result<DigestCadence | null>>;
   setDigestCadence(id: number, cadence: DigestCadence): Promise<Result<void>>;
+}
+
+export interface StudentApprover {
+  id: number;
+  role: "assistant" | "faculty_manager";
+}
+
+export interface StudentApprovalOutcome {
+  approved: number[];
+  alreadyApproved: number[];
+  outOfScope: number[];
 }

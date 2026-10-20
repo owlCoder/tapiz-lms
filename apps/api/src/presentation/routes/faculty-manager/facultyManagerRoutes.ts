@@ -12,11 +12,13 @@ import { createFmStudyProgramRouter } from "./fmStudyProgramRoutes";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import { facultyManagerCoreContractManifest, fmGetAnalyticsKpiContract, fmGetAssistantWorkloadContract, fmGetDepartmentAnalyticsContract, fmGetHealthScoreContract, fmGetProfileContract } from "../../contracts/facultyManager/facultyManagerContracts";
+import type { IStudentApprovalService } from "../../../Domain/services/student/IStudentApprovalService";
 
 export function createFacultyManagerRouter(
   fmService: IFacultyManagerService,
   auditService?: IAuditService,
   facultyAnalyticsService?: IFacultyAnalyticsService,
+  studentApprovalService?: IStudentApprovalService,
 ): Hono {
   const r = new Hono();
 
@@ -96,7 +98,7 @@ export function createFacultyManagerRouter(
 
   r.route("/", createFmDepartmentRouter(fmService, auditService));
   r.route("/", createFmAssistantRouter(fmService, auditService));
-  r.route("/", createFmStudentRouter(fmService, auditService));
+  r.route("/", createFmStudentRouter(fmService, auditService, studentApprovalService));
   r.route("/", createFmStudyProgramRouter(fmService));
 
   return r;

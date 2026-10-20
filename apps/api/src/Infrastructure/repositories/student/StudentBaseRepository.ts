@@ -4,7 +4,7 @@ import type { Db } from "../../db/index";
 import { students, studentSubjects, subjectAssistants, assistants } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
 import { DigestCadence, toDigestCadence } from "../../../Domain/models/DigestCadence";
-import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import { IStudentBaseRepository, StudentFilterOptions, type StudentApprovalOutcome, type StudentApprover } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { MessageCode } from "../../../shared/errorCode";
 import { isForeignKeyError } from "../../../shared/databaseErrors";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
@@ -331,11 +331,23 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     });
   }
 
-  setApproved(id: number, isApproved: boolean): Promise<Result<void>> {
-    return repoTry("StudentBaseRepository.setApproved", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(students).set({ isApproved }).where(eq(students.id, id));
-      return;
-    });
+  approvePending(ids: number[], facultyId: number, approver: StudentApprover): Promise<Result<StudentApprovalOutcome>> {
+    return repoTry("StudentBaseRepository.approvePending", MessageCode.INTERNAL_ERROR, () => this.db.transaction(async (tx) => {
+      // Lock the selected rows first so a concurrent approval or faculty move cannot slip between
+      // the scope check and the update; the update repeats both predicates anyway.
+      const rows = await tx.select({ id: students.id, facultyId: students.facultyId, isApproved: students.isApproved })
+        .from(students).where(inArray(students.id, ids)).for("update");
+      const inScope = new Map(rows.filter((row) => row.facultyId === facultyId).map((row) => [row.id, row.isApproved]));
+      const outOfScope = ids.filter((id) => !inScope.has(id));
+      if (outOfScope.length > 0) return { approved: [], alreadyApproved: [], outOfScope };
+      const approved = ids.filter((id) => !inScope.get(id));
+      if (approved.length > 0) {
+        await tx.update(students)
+          .set({ isApproved: true, approvedAt: new Date(), approvedById: approver.id, approvedByRole: approver.role })
+          .where(and(inArray(students.id, approved), eq(students.facultyId, facultyId), eq(students.isApproved, false)));
+      }
+      return { approved, alreadyApproved: ids.filter((id) => inScope.get(id)), outOfScope: [] };
+    }));
   }
 
   async deleteStudent(id: number): Promise<Result<void>> {

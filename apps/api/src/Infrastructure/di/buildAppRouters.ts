@@ -86,6 +86,7 @@ export function buildAppRouters(
       services.twoFactorService,
       services.webauthnService,
       services.loginAnomalyService,
+      services.studentApprovalService,
     ),
     attendance: createAttendanceRouter(services.attendanceService),
     assistant: createAssistantRouter(services.assistantService),
@@ -158,6 +159,7 @@ export function buildAppRouters(
       services.fmService,
       services.auditService,
       services.facultyAnalyticsService,
+      services.studentApprovalService,
     ),
     oauth: createOAuthRouter(
       new OAuthApplicationService(repos.oauthProfileRepo, repos.oauthGrantRepo),

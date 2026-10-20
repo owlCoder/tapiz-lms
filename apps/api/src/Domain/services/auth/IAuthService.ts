@@ -30,7 +30,6 @@ export interface AdminTotpConfirmResult {
 export interface IAuthService {
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>>;
   resetStudentPassword(studentId: number, actorFacultyId: number): Promise<Result<{ temporaryPassword: string }>>;
-  approveStudent(studentId: number, actorFacultyId: number): Promise<Result<void>>;
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>>;
   updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>>;

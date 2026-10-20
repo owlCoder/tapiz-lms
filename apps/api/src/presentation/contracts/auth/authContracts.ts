@@ -19,6 +19,7 @@ import {
 } from "../../schemas/auth/authSchemas";
 import { entityIdParamSchema } from "../../schemas/institution/institutionSchemas";
 import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, activeSessionSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+import { MAX_STUDENT_APPROVAL_BATCH } from "../../../Domain/services/student/IStudentApprovalService";
 
 const sessionFamilyParamSchema = z.object({ id: z.string().uuid() });
 
@@ -118,6 +119,26 @@ export const approveStudentContract = defineContract({
   request: { params: entityIdParamSchema },
   responses: withErrors({
     200: { json: successEnvelopeSchema() },
+  }, [400, 401, 403]),
+});
+
+export const approveStudentsContract = defineContract({
+  operationId: "authApproveStudents",
+  tags: ["auth"],
+  method: "post",
+  path: "/approve-students",
+  security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {
+    body: z.object({
+      studentIds: z.array(z.number().int().positive()).min(1).max(MAX_STUDENT_APPROVAL_BATCH)
+        .describe("Pending students of the caller's faculty to approve; nothing changes if one is out of scope."),
+    }),
+    contentType: "application/json",
+  },
+  responses: withErrors({
+    200: { json: successEnvelopeSchema({ approved: z.array(z.number().int()), alreadyApproved: z.array(z.number().int()) }) },
   }, [400, 401, 403]),
 });
 
@@ -398,6 +419,7 @@ export const authContractManifest = defineContractRouter({
     toggle2faContract,
     resetStudentPasswordContract,
     approveStudentContract,
+    approveStudentsContract,
     changePasswordContract,
     changePasswordAssistantContract,
     getAssistantProfileContract,

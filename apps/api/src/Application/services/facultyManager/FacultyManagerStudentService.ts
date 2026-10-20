@@ -33,14 +33,4 @@ export class FacultyManagerStudentService {
     if (!student.ok) return student;
     return this.studentRepo.setActive(id, isActive);
   }
-
-  async approveStudent(id: number, facultyId: number): Promise<Result<void>> {
-    const student = await ensureFacultyStudent(
-      this.studentRepo,
-      id,
-      facultyId,
-    );
-    if (!student.ok) return student;
-    return this.studentRepo.setApproved(id, true);
-  }
 }

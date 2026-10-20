@@ -80,6 +80,8 @@ export * from './attendance-weekly-trend200-response';
 export * from './attendance-weekly-trend200-response-weeks-inner';
 export * from './audit-get-all200-response';
 export * from './audit-get-all200-response-data-inner';
+export * from './auth-approve-students200-response';
+export * from './auth-approve-students-request';
 export * from './auth-change-password-request';
 export * from './auth-confirm-password-reset-request';
 export * from './auth-deactivate-account-request';

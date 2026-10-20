@@ -5,6 +5,7 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**authApproveStudent**](#authapprovestudent) | **PATCH** /auth/approve-student/{id} | |
+|[**authApproveStudents**](#authapprovestudents) | **POST** /auth/approve-students | |
 |[**authChangePassword**](#authchangepassword) | **POST** /auth/change-password | |
 |[**authChangePasswordAssistant**](#authchangepasswordassistant) | **POST** /auth/change-password-assistant | |
 |[**authConfirmPasswordReset**](#authconfirmpasswordreset) | **POST** /auth/confirm-password-reset | |
@@ -78,6 +79,60 @@ const { status, data } = await apiInstance.authApproveStudent(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authApproveStudents**
+> AuthApproveStudents200Response authApproveStudents(authApproveStudentsRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthApproveStudentsRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authApproveStudentsRequest: AuthApproveStudentsRequest; //
+
+const { status, data } = await apiInstance.authApproveStudents(
+    authApproveStudentsRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authApproveStudentsRequest** | **AuthApproveStudentsRequest**|  | |
+
+
+### Return type
+
+**AuthApproveStudents200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

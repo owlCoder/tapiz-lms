@@ -5,6 +5,7 @@ import { Hono } from "hono";
 import type { IFacultyManagerService } from "../src/Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../src/Domain/services/audit/IAuditService";
 import type { IFacultyAnalyticsService } from "../src/Domain/services/analytics/IFacultyAnalyticsService";
+import type { IStudentApprovalService } from "../src/Domain/services/student/IStudentApprovalService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -16,6 +17,7 @@ async function buildApp(
   fmService: Partial<IFacultyManagerService>,
   auditService?: Partial<IAuditService>,
   facultyAnalyticsService?: Partial<IFacultyAnalyticsService>,
+  studentApprovalService?: Partial<IStudentApprovalService>,
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createFacultyManagerRouter } = await import("../src/presentation/routes/faculty-manager/facultyManagerRoutes");
@@ -27,6 +29,7 @@ async function buildApp(
       fmService as IFacultyManagerService,
       auditService as IAuditService | undefined,
       facultyAnalyticsService as IFacultyAnalyticsService | undefined,
+      studentApprovalService as IStudentApprovalService | undefined,
     ),
   );
   return app;
@@ -478,12 +481,10 @@ test("fmActivateStudent: activating triggers a 'student_activated' audit action"
   assert.equal((auditCalled as { action: string }).action, "student_activated");
 });
 
-test("fmApproveStudent: approving triggers a 'student_approved' audit action", async () => {
-  let auditCalled: unknown;
-  const app = await buildApp({ approveStudent: async () => ({ ok: true, value: undefined }) }, {
-    log: async (dto) => {
-      auditCalled = dto;
-    },
+test("fmApproveStudent: approves exactly the path id as this faculty manager", async () => {
+  let call: unknown;
+  const app = await buildApp({}, undefined, undefined, {
+    approve: async (actor, ids) => { call = { actor, ids }; return { ok: true, value: { approved: ids, alreadyApproved: [] } }; },
   });
   const res = await app.request("/faculty-manager/students/40/approve", {
     method: "PATCH",
@@ -491,7 +492,7 @@ test("fmApproveStudent: approving triggers a 'student_approved' audit action", a
   });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { message: "Nalog studenta je odobren" });
-  assert.equal((auditCalled as { action: string }).action, "student_approved");
+  assert.deepEqual(call, { actor: { id: 1, role: "faculty_manager", facultyId: 3 }, ids: [40] });
 });
 
 // ── Study programs ────────────────────────────────────────────────────────────

@@ -796,5 +796,20 @@
         "custom": "Personnalisé"
       }
     }
+  },
+  "bulkApproval": {
+    "selected_one": "{{count}} étudiant sélectionné",
+    "selected_other": "{{count}} étudiants sélectionnés",
+    "clear": "Effacer la sélection",
+    "approve": "Approuver la sélection ({{count}})",
+    "confirmTitle_one": "Approuver {{count}} compte sélectionné ?",
+    "confirmTitle_other": "Approuver {{count}} comptes sélectionnés ?",
+    "confirmDesc": "Seuls ces comptes seront approuvés : {{names}}.",
+    "confirmDescMore": "Seuls les comptes sélectionnés seront approuvés : {{names}} et {{count}} de plus.",
+    "success_one": "{{count}} compte approuvé",
+    "success_other": "{{count}} comptes approuvés",
+    "error": "Les comptes n'ont pas été approuvés. Veuillez réessayer.",
+    "selectAll": "Tout sélectionner",
+    "selectRow": "Sélectionner {{name}}"
   }
 }

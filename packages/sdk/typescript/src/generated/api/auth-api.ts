@@ -22,6 +22,10 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AuthApproveStudents200Response } from '../model';
+// @ts-ignore
+import type { AuthApproveStudentsRequest } from '../model';
+// @ts-ignore
 import type { AuthChangePasswordRequest } from '../model';
 // @ts-ignore
 import type { AuthConfirmPasswordResetRequest } from '../model';
@@ -117,6 +121,44 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {AuthApproveStudentsRequest} authApproveStudentsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authApproveStudents: async (authApproveStudentsRequest: AuthApproveStudentsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'authApproveStudentsRequest' is not null or undefined
+            assertParamExists('authApproveStudents', 'authApproveStudentsRequest', authApproveStudentsRequest)
+            const localVarPath = `/auth/approve-students`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(authApproveStudentsRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1286,6 +1328,18 @@ export const AuthApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {AuthApproveStudentsRequest} authApproveStudentsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authApproveStudents(authApproveStudentsRequest: AuthApproveStudentsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthApproveStudents200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authApproveStudents(authApproveStudentsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authApproveStudents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AuthChangePasswordRequest} authChangePasswordRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1678,6 +1732,15 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
         },
         /**
          * 
+         * @param {AuthApproveStudentsRequest} authApproveStudentsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authApproveStudents(authApproveStudentsRequest: AuthApproveStudentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthApproveStudents200Response> {
+            return localVarFp.authApproveStudents(authApproveStudentsRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AuthChangePasswordRequest} authChangePasswordRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1971,6 +2034,14 @@ export interface AuthApiInterface {
 
     /**
      * 
+     * @param {AuthApproveStudentsRequest} authApproveStudentsRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authApproveStudents(authApproveStudentsRequest: AuthApproveStudentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthApproveStudents200Response>;
+
+    /**
+     * 
      * @param {AuthChangePasswordRequest} authChangePasswordRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2229,6 +2300,16 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      */
     public authApproveStudent(id: number, options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authApproveStudent(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {AuthApproveStudentsRequest} authApproveStudentsRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authApproveStudents(authApproveStudentsRequest: AuthApproveStudentsRequest, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authApproveStudents(authApproveStudentsRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

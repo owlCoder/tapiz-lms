@@ -1,5 +1,5 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { InfoBanner, Surface } from "@tapizlabs/ui";
@@ -11,7 +11,7 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 import { qk } from "../../../shared/queryKeys";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { AddStudentModal, useStudents, usePendingStudents, StudentTable } from "../../../features/students";
+import { AddStudentModal, BulkApproveStudents, useStudents, usePendingStudents, usePendingSelection, StudentTable } from "../../../features/students";
 import type { FMStudentRow } from "../../../features/facultyManager";
 import {
   useStudentsPageActions,
@@ -41,6 +41,8 @@ export default function StudentsPage() {
   const totalPages = pageResult?.totalPages ?? 1;
   const total = pageResult?.total ?? 0;
   const pendingRows = pendingStudents as FMStudentRow[];
+  const pendingIds = useMemo(() => pendingRows.map((row) => row.id), [pendingRows]);
+  const selection = usePendingSelection(pendingIds);
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -146,7 +148,10 @@ export default function StudentsPage() {
                   <TableEmptyState surface={false} glyph="people" message={t("studentsPage.pendingEmpty")} />
                 </Surface>
               ) : (
-                <PendingStudentsTable students={pendingRows} onApprove={actions.setConfirmApprove} onDelete={actions.setConfirmDelete} />
+                <div className="flex flex-col gap-3">
+                  <BulkApproveStudents students={pendingRows} selection={selection} />
+                  <PendingStudentsTable students={pendingRows} selection={selection} onApprove={actions.setConfirmApprove} onDelete={actions.setConfirmDelete} />
+                </div>
               )
             ) : students.length === 0 ? (
               <Surface padding="none" className="overflow-hidden">

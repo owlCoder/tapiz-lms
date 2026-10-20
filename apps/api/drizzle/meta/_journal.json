@@ -15,6 +15,13 @@
       "when": 1792529760165,
       "tag": "0001_remove_retired_modules",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1792530389068,
+      "tag": "0002_student_approver",
+      "breakpoints": true
     }
   ]
 }

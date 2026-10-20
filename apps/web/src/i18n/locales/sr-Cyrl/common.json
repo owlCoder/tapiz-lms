@@ -796,5 +796,23 @@
         "custom": "Прилагођено"
       }
     }
+  },
+  "bulkApproval": {
+    "selected_one": "Изабран је {{count}} студент",
+    "selected_few": "Изабрана су {{count}} студента",
+    "selected_other": "Изабрано је {{count}} студената",
+    "clear": "Поништи избор",
+    "approve": "Одобри изабране ({{count}})",
+    "confirmTitle_one": "Одобрити {{count}} изабрани налог?",
+    "confirmTitle_few": "Одобрити {{count}} изабрана налога?",
+    "confirmTitle_other": "Одобрити {{count}} изабраних налога?",
+    "confirmDesc": "Биће одобрени само ови налози: {{names}}.",
+    "confirmDescMore": "Биће одобрени само изабрани налози: {{names}} и још {{count}}.",
+    "success_one": "Одобрен је {{count}} налог",
+    "success_few": "Одобрена су {{count}} налога",
+    "success_other": "Одобрено је {{count}} налога",
+    "error": "Налози нису одобрени. Покушајте поново.",
+    "selectAll": "Изабери све приказане",
+    "selectRow": "Изабери {{name}}"
   }
 }

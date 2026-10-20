@@ -84,6 +84,19 @@ export function useApproveStudent() {
   });
 }
 
+export function useApproveStudents() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (studentIds: number[]) => studentService.approveMany(studentIds).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.studentsPending() });
+      qc.invalidateQueries({ queryKey: qk.students() });
+      // The faculty-manager pages cache the same lists under their own keys.
+      qc.invalidateQueries({ queryKey: ["fm", "students"] });
+    },
+  });
+}
+
 export function useDeleteStudent() {
   const qc = useQueryClient();
   return useMutation({
