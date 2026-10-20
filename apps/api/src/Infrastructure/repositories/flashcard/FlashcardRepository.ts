@@ -7,6 +7,7 @@ import { ErrCode } from "../../../shared/result";
 import type { IFlashcardRepository } from "../../../Domain/repositories/flashcard/IFlashcardRepository";
 import type { CreateFlashcardDto, FlashcardDto, UpdateFlashcardDto } from "../../../Domain/dto/flashcard/FlashcardDto";
 import { repoTry } from "../repoTry";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function toDto(row: typeof flashcards.$inferSelect): FlashcardDto {
   return {
@@ -37,9 +38,7 @@ export class FlashcardRepository implements IFlashcardRepository {
         .select({ next: sql<number>`COALESCE(MAX(${flashcards.position}), -1) + 1` })
         .from(flashcards)
         .where(eq(flashcards.set_id, setId));
-      const [row] = await this.db.insert(flashcards)
-        .values({ set_id: setId, question: dto.question, answer: dto.answer, position: next })
-        .returning();
+      const row = await insertAndReturn(this.db, flashcards, { set_id: setId, question: dto.question, answer: dto.answer, position: next });
       return toDto(row);
     });
   }
@@ -49,10 +48,7 @@ export class FlashcardRepository implements IFlashcardRepository {
       const updates: Partial<typeof flashcards.$inferInsert> = {};
       if (dto.question !== undefined) updates.question = dto.question;
       if (dto.answer !== undefined) updates.answer = dto.answer;
-      const [row] = await this.db.update(flashcards)
-        .set(updates)
-        .where(and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, flashcards, updates, and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId))!);
       if (!row) return ErrCode(MessageCode.FLASHCARD_NOT_FOUND);
       return toDto(row);
     });
@@ -60,9 +56,7 @@ export class FlashcardRepository implements IFlashcardRepository {
 
   delete(cardId: number, setId: number): Promise<Result<boolean>> {
     return repoTry("FlashcardRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
-      const deleted = await this.db.delete(flashcards)
-        .where(and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId)))
-        .returning({ id: flashcards.id });
+      const deleted = await deleteAndReturn(this.db, flashcards, and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId))!);
       return deleted.length > 0;
     });
   }

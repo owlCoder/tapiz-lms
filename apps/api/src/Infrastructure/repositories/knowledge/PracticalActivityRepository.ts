@@ -20,6 +20,7 @@ import type { IActivitySubmissionRepository } from "../../../Domain/repositories
 import {
   buildCreatePracticalActivityInsert, buildPracticalActivityUpdateValues, hasPracticalActivityAccess, loadPracticalActivityDetail, loadPracticalActivitySummaries
 } from "./practicalActivityRepositoryHelpers";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class PracticalActivityRepository implements IPracticalActivityRepository {
   constructor(
@@ -51,10 +52,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
   async create(assistantId: number, subjectId: number, dto: CreatePracticalActivityDto): Promise<Result<PracticalActivity>> {
     try {
-      const [row] = await this.db
-        .insert(practicalActivities)
-        .values(buildCreatePracticalActivityInsert(assistantId, subjectId, dto))
-        .returning();
+      const row = await insertAndReturn(this.db, practicalActivities, buildCreatePracticalActivityInsert(assistantId, subjectId, dto));
       return Ok(rowToActivity(row));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.create]", err);
@@ -64,8 +62,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
   async update(id: number, assistantId: number, dto: UpdatePracticalActivityDto): Promise<Result<PracticalActivity>> {
     try {
-      const [row] = await this.db.update(practicalActivities).set(buildPracticalActivityUpdateValues(dto))
-        .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId))).returning();
+      const [row] = await updateAndReturn(this.db, practicalActivities, buildPracticalActivityUpdateValues(dto),
+        and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId))!);
       if (!row) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToActivity(row));
     } catch (err) {
@@ -76,9 +74,9 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
   async delete(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const result = await this.db.delete(practicalActivities)
-        .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
+      const result = await deleteAndReturn(this.db, practicalActivities,
+        and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId))!);
+      return Ok(result.length > 0);
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.delete]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);

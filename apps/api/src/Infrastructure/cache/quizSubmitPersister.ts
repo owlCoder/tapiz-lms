@@ -49,19 +49,22 @@ export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlu
 
   await db.execute(sql`
     UPDATE quiz_attempts AS qa
-    SET
-      "submittedAt"  = v.submitted_at::timestamptz,
-      score          = v.score::double precision,
-      "maxScore"     = v.max_score::double precision,
-      "draftAnswers" = NULL
-    FROM jsonb_to_recordset(${JSON.stringify(entries.map((entry) => ({
+    JOIN JSON_TABLE(${JSON.stringify(entries.map((entry) => ({
       attempt_id: entry.attemptId,
       submitted_at: entry.submittedAt,
       score: entry.score,
       max_score: entry.maxScore,
-    })))}::jsonb) AS v(attempt_id int, submitted_at text, score double precision, max_score double precision)
-    WHERE qa.id = v.attempt_id
-      AND qa."submittedAt" IS NULL
+    })))}, '$[*]' COLUMNS (
+      attempt_id INT PATH '$.attempt_id',
+      submitted_at DATETIME(6) PATH '$.submitted_at',
+      score DOUBLE PATH '$.score',
+      max_score DOUBLE PATH '$.max_score'
+    )) AS v ON qa.id = v.attempt_id
+    SET qa.submittedAt = v.submitted_at,
+        qa.score = v.score,
+        qa.maxScore = v.max_score,
+        qa.draftAnswers = NULL
+    WHERE qa.submittedAt IS NULL
   `);
 
   const allAnswers = entries.flatMap((entry) =>
@@ -74,11 +77,14 @@ export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlu
 
   if (allAnswers.length > 0) {
     await db.execute(sql`
-      INSERT INTO attempt_answers (attempt_id, question_id, "selectedOptions")
-      SELECT v.attempt_id::int, v.question_id::int, v.selected_options::jsonb
-      FROM jsonb_to_recordset(${JSON.stringify(allAnswers)}::jsonb)
-        AS v(attempt_id int, question_id int, selected_options jsonb)
-      ON CONFLICT DO NOTHING
+      INSERT INTO attempt_answers (attempt_id, question_id, selectedOptions)
+      SELECT v.attempt_id, v.question_id, v.selected_options
+      FROM JSON_TABLE(${JSON.stringify(allAnswers)}, '$[*]' COLUMNS (
+        attempt_id INT PATH '$.attempt_id',
+        question_id INT PATH '$.question_id',
+        selected_options JSON PATH '$.selected_options'
+      )) AS v
+      ON DUPLICATE KEY UPDATE selectedOptions = attempt_answers.selectedOptions
     `);
   }
 

@@ -8,6 +8,7 @@ import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 type FolderRow = typeof documentFolders.$inferSelect;
 
@@ -38,13 +39,13 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
     name: string; subjectId: number; parentId: number | null; assistantId: number; sortOrder: number;
   }): Promise<Result<DocumentFolder>> {
     try {
-      const [row] = await this.db.insert(documentFolders).values({
+      const row = await insertAndReturn(this.db, documentFolders, {
         name: params.name,
         subject_id: params.subjectId,
         parent_id: params.parentId,
         assistant_id: params.assistantId,
         sort_order: params.sortOrder,
-      }).returning();
+      });
       return Ok(this.map(row));
     } catch (e) {
       getAppLogger().error("[DocumentFolderRepository.create]", e);
@@ -57,7 +58,7 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
       const updates: Partial<typeof documentFolders.$inferInsert> = { updatedAt: new Date() };
       if (fields.name !== undefined) updates.name = fields.name;
       if (fields.sortOrder !== undefined) updates.sort_order = fields.sortOrder;
-      const [row] = await this.db.update(documentFolders).set(updates).where(eq(documentFolders.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, documentFolders, updates, eq(documentFolders.id, id));
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return this.map(row);
     });
@@ -65,12 +66,12 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
 
   move(id: number, params: { subjectId: number; parentId: number | null; sortOrder: number }): Promise<Result<DocumentFolder>> {
     return repoTry("DocumentFolderRepository.move", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(documentFolders).set({
+      const [row] = await updateAndReturn(this.db, documentFolders, {
         subject_id: params.subjectId,
         parent_id: params.parentId,
         sort_order: params.sortOrder,
         updatedAt: new Date(),
-      }).where(eq(documentFolders.id, id)).returning();
+      }, eq(documentFolders.id, id));
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return this.map(row);
     });
@@ -103,10 +104,7 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
     return repoTry("DocumentFolderRepository.upsertFolderShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(documentShares)
         .values({ folder_id: folderId, assistant_id: assistantId, permission, shared_by: sharedBy })
-        .onConflictDoUpdate({
-          target: [documentShares.folder_id, documentShares.assistant_id],
-          set: { permission, shared_by: sharedBy },
-        });
+        .onDuplicateKeyUpdate({ set: { permission, shared_by: sharedBy } });
       return;
     });
   }

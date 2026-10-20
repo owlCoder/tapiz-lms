@@ -12,6 +12,7 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import { cacheWithFallback } from "../../cache/cacheWithFallback";
 import { invalidate } from "../../cache/cacheHelper";
 import { quizHasTeamWindowsKey } from "../../cache/quizCacheKeys";
+import { deleteAndReturn } from "../shared/mysqlWrites";
 
 // Short on purpose: if an invalidation is ever lost, a stale "no overrides" marker fails open for at
 // most this long. One count query per quiz per minute is still negligible next to one per student.
@@ -48,16 +49,16 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
     closesAt: Date | null,
   ): Promise<Result<QuizTeamWindowDto>> {
     try {
-      // ON CONFLICT against uq_quiz_team_windows_quiz_team: one round trip, and safe when two
+      // Atomic last-write-wins upsert against uq_quiz_team_windows_quiz_team, safe when two
       // assistants save the same team at once (last write wins rather than a unique violation).
-      const [row] = await this.db
+      await this.db
         .insert(quizTeamWindows)
         .values({ quiz_id: quizId, team_id: teamId, opensAt, closesAt })
-        .onConflictDoUpdate({
-          target: [quizTeamWindows.quiz_id, quizTeamWindows.team_id],
-          set: { opensAt, closesAt, updatedAt: new Date() },
-        })
-        .returning();
+        .onDuplicateKeyUpdate({ set: { opensAt, closesAt, updatedAt: new Date() } });
+      const [row] = await this.db.select().from(quizTeamWindows).where(and(
+        eq(quizTeamWindows.quiz_id, quizId), eq(quizTeamWindows.team_id, teamId),
+      )!).limit(1);
+      if (!row) throw new Error("Quiz team window upsert returned no row");
       // Awaited before returning: a stale "no overrides" marker would let students of this team
       // through on the global window, i.e. fail open on exactly the gate the override exists for.
       await invalidate(quizHasTeamWindowsKey(quizId));
@@ -82,10 +83,8 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
 
   async remove(quizId: number, teamId: number): Promise<Result<boolean>> {
     try {
-      const deleted = await this.db
-        .delete(quizTeamWindows)
-        .where(and(eq(quizTeamWindows.quiz_id, quizId), eq(quizTeamWindows.team_id, teamId)))
-        .returning({ id: quizTeamWindows.id });
+      const deleted = await deleteAndReturn(this.db, quizTeamWindows,
+        and(eq(quizTeamWindows.quiz_id, quizId), eq(quizTeamWindows.team_id, teamId))!);
       await invalidate(quizHasTeamWindowsKey(quizId));
       return Ok(deleted.length > 0);
     } catch (err) {

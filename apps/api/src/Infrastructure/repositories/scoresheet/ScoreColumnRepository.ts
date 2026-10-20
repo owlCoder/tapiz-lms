@@ -9,6 +9,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}
@@ -18,13 +19,13 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
     if (!sheetId) return ErrCode(MessageCode.SHEET_ID_REQUIRED);
 
     try {
-      const [row] = await this.db.insert(scoreColumns).values({
+      const row = await insertAndReturn(this.db, scoreColumns, {
         name: data.name!, type: (data.type ?? "number") as typeof scoreColumns.$inferInsert["type"],
         formula: data.formula ?? null, position: data.position ?? 0,
         maxPoints: data.maxPoints ?? null, passThreshold: data.passThreshold ?? null,
         isHidden: data.isHidden ?? false,
         sheet_id: sheetId,
-      }).returning();
+      });
       return Ok(Object.assign(new ScoreColumn(), row));
     } catch (e) {
       getAppLogger().error("[ScoreColumnRepository.addColumn]", e);
@@ -35,18 +36,25 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   async addColumns(sheetId: number, cols: NewColumnRow[]): Promise<Result<ScoreColumn[]>> {
     if (cols.length === 0) return Ok([]);
     try {
-      // Single multi-row INSERT; Postgres RETURNING preserves VALUES order, so the result
-      // array lines up index-for-index with `cols` (the template-clone idMap relies on this).
-      const rows = await this.db.insert(scoreColumns).values(
-        cols.map((c) => ({
+      // Capture each generated id directly in one transaction. The caller relies on order when it
+      // binds newly inserted columns to source columns; MySQL doesn't return rows per VALUES item.
+      const rows = await this.db.transaction(async (tx) => {
+        const insertedRows: Array<typeof scoreColumns.$inferSelect> = [];
+        for (const c of cols) {
+          const ids = await tx.insert(scoreColumns).values({
           name: c.name, type: c.type as typeof scoreColumns.$inferInsert["type"],
           formula: c.formula, position: c.position,
           maxPoints: c.maxPoints, passThreshold: c.passThreshold,
           isHidden: c.isHidden,
           studentVisible: c.studentVisible ?? true, releaseAt: c.releaseAt ?? null,
           sheet_id: sheetId,
-        })),
-      ).returning();
+          }).$returningId();
+          const [row] = await tx.select().from(scoreColumns).where(eq(scoreColumns.id, ids[0]!.id)).limit(1);
+          if (!row) throw new Error("Inserted score column could not be read back");
+          insertedRows.push(row);
+        }
+        return insertedRows;
+      });
       return Ok(rows.map((row) => Object.assign(new ScoreColumn(), row)));
     } catch (e) {
       getAppLogger().error("[ScoreColumnRepository.addColumns]", e);
@@ -82,7 +90,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
     if (orderedIds.length === 0) return Ok(undefined);
     try {
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}::int`),
+        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}`),
         sql` `,
       )} END`;
       await this.db.update(scoreColumns)

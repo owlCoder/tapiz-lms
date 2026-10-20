@@ -22,6 +22,7 @@ import type { IAcademicCalendarRepository } from "../../../Domain/repositories/a
 import type { AcademicCalendarImportSnapshot } from "../../../Domain/dto/academicCalendar/AcademicCalendarImportDto";
 import { ErrCodeFrom, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 const periodScope = (scope: AcademicCalendarScope) =>
   and(
@@ -233,9 +234,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
     input: AcademicCalendarPeriodInput,
   ) {
     return dbTry("AcademicCalendarRepository.createPeriod", async () => {
-      const [row] = await getDb(tenant)
-        .insert(academicCalendarPeriods)
-        .values({
+      const row = await insertAndReturn(getDb(tenant), academicCalendarPeriods, {
           scopeType: input.scope.type,
           scopeId: input.scope.id,
           academicYear: input.academicYear,
@@ -246,8 +245,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
           endsAt: input.endsAt,
           createdByUserId: input.actorId,
           updatedByUserId: input.actorId,
-        })
-        .returning();
+        });
       return periodModel(row);
     });
   }
@@ -259,9 +257,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
     },
   ) {
     return dbTry("AcademicCalendarRepository.updatePeriod", async () => {
-      const [row] = await getDb(tenant)
-        .update(academicCalendarPeriods)
-        .set({
+      const [row] = await updateAndReturn(getDb(tenant), academicCalendarPeriods, {
           ...(input.academicYear !== undefined
             ? { academicYear: input.academicYear }
             : {}),
@@ -274,9 +270,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
           ...(input.endsAt !== undefined ? { endsAt: input.endsAt } : {}),
           updatedByUserId: input.actorId,
           updatedAt: new Date(),
-        })
-        .where(eq(academicCalendarPeriods.id, id))
-        .returning();
+        }, eq(academicCalendarPeriods.id, id));
       return row ? periodModel(row) : null;
     });
   }
@@ -285,10 +279,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
       "AcademicCalendarRepository.deletePeriod",
       async () =>
         (
-          await getDb(tenant)
-            .delete(academicCalendarPeriods)
-            .where(eq(academicCalendarPeriods.id, id))
-            .returning({ id: academicCalendarPeriods.id })
+          await deleteAndReturn(getDb(tenant), academicCalendarPeriods, eq(academicCalendarPeriods.id, id))
         ).length > 0,
     );
   }
@@ -297,9 +288,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
     input: AcademicCalendarBlackoutInput,
   ) {
     return dbTry("AcademicCalendarRepository.createBlackout", async () => {
-      const [row] = await getDb(tenant)
-        .insert(academicCalendarBlackouts)
-        .values({
+      const row = await insertAndReturn(getDb(tenant), academicCalendarBlackouts, {
           scopeType: input.scope.type,
           scopeId: input.scope.id,
           name: input.name.trim(),
@@ -308,8 +297,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
           endsAt: input.endsAt,
           createdByUserId: input.actorId,
           updatedByUserId: input.actorId,
-        })
-        .returning();
+        });
       return blackoutModel(row);
     });
   }
@@ -321,9 +309,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
     },
   ) {
     return dbTry("AcademicCalendarRepository.updateBlackout", async () => {
-      const [row] = await getDb(tenant)
-        .update(academicCalendarBlackouts)
-        .set({
+      const [row] = await updateAndReturn(getDb(tenant), academicCalendarBlackouts, {
           ...(input.name !== undefined ? { name: input.name.trim() } : {}),
           ...(input.reason !== undefined
             ? { reason: input.reason?.trim() || null }
@@ -332,9 +318,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
           ...(input.endsAt !== undefined ? { endsAt: input.endsAt } : {}),
           updatedByUserId: input.actorId,
           updatedAt: new Date(),
-        })
-        .where(eq(academicCalendarBlackouts.id, id))
-        .returning();
+        }, eq(academicCalendarBlackouts.id, id));
       return row ? blackoutModel(row) : null;
     });
   }
@@ -343,10 +327,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
       "AcademicCalendarRepository.deleteBlackout",
       async () =>
         (
-          await getDb(tenant)
-            .delete(academicCalendarBlackouts)
-            .where(eq(academicCalendarBlackouts.id, id))
-            .returning({ id: academicCalendarBlackouts.id })
+          await deleteAndReturn(getDb(tenant), academicCalendarBlackouts, eq(academicCalendarBlackouts.id, id))
         ).length > 0,
     );
   }
@@ -370,9 +351,8 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
     input: AcademicCalendarCategoryInput,
   ) {
     return dbTry("AcademicCalendarRepository.upsertCategory", async () => {
-      const [row] = await getDb(tenant)
-        .insert(academicCalendarCategories)
-        .values({
+      const row = await getDb(tenant).transaction(async (tx) => {
+        await tx.insert(academicCalendarCategories).values({
           facultyId: input.facultyId,
           key: input.key,
           label: input.label.trim(),
@@ -380,12 +360,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
           sortOrder: input.sortOrder,
           createdByUserId: input.actorId,
           updatedByUserId: input.actorId,
-        })
-        .onConflictDoUpdate({
-          target: [
-            academicCalendarCategories.facultyId,
-            academicCalendarCategories.key,
-          ],
+        }).onDuplicateKeyUpdate({
           set: {
             label: input.label.trim(),
             color: input.color.toUpperCase(),
@@ -393,8 +368,14 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
             updatedByUserId: input.actorId,
             updatedAt: new Date(),
           },
-        })
-        .returning();
+        });
+        const [stored] = await tx.select().from(academicCalendarCategories).where(and(
+          eq(academicCalendarCategories.facultyId, input.facultyId),
+          eq(academicCalendarCategories.key, input.key),
+        )).limit(1).for("update");
+        if (!stored) throw new Error("Could not read saved academic calendar category");
+        return stored;
+      });
       return categoryModel(row);
     });
   }
@@ -403,15 +384,11 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
       "AcademicCalendarRepository.deleteCategory",
       async () =>
         (
-          await getDb(tenant)
-            .delete(academicCalendarCategories)
-            .where(
+          await deleteAndReturn(getDb(tenant), academicCalendarCategories,
               and(
                 eq(academicCalendarCategories.facultyId, facultyId),
                 eq(academicCalendarCategories.key, key),
-              ),
-            )
-            .returning({ id: academicCalendarCategories.id })
+              )!)
         ).length > 0,
     );
   }
@@ -489,11 +466,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
               createdByUserId: actorId,
               updatedByUserId: actorId,
             })
-            .onConflictDoUpdate({
-              target: [
-                academicCalendarCategories.facultyId,
-                academicCalendarCategories.key,
-              ],
+            .onDuplicateKeyUpdate({
               set: {
                 label: category.label,
                 color: category.color,
@@ -575,11 +548,7 @@ export class AcademicCalendarRepository implements IAcademicCalendarRepository {
               createdByUserId: actorId,
               updatedByUserId: actorId,
             })
-            .onConflictDoUpdate({
-              target: [
-                academicCalendarCategories.facultyId,
-                academicCalendarCategories.key,
-              ],
+            .onDuplicateKeyUpdate({
               set: {
                 label: category.label,
                 color: category.color,

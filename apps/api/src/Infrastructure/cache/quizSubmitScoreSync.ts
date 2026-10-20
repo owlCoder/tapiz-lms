@@ -81,32 +81,32 @@ export async function writeScoreCellsForColumn(
 
   const db = deps.db;
   const studentIds = scores.map((score) => score.studentId);
-  const studentIdArray = sql`ARRAY[${sql.join(studentIds.map((id) => sql`${id}`), sql`, `)}]::int[]`;
+  const studentIdList = sql.join(studentIds.map((id) => sql`${id}`), sql`, `);
 
   await db.execute(sql`
     INSERT INTO score_rows (sheet_id, "studentId", "studentName", "indexNumber", position)
     SELECT ${sheetId}, s.id,
-           s."firstName" || ' ' || s."lastName",
-           s."indexNumber"::text,
+           CONCAT(s.firstName, ' ', s.lastName),
+           CAST(s.indexNumber AS CHAR),
            COALESCE((SELECT MAX(position) FROM score_rows WHERE sheet_id = ${sheetId}), -1)
              + ROW_NUMBER() OVER (ORDER BY s.id)
     FROM students s
-    WHERE s.id = ANY(${studentIdArray})
+    WHERE s.id IN (${studentIdList})
       AND NOT EXISTS (
         SELECT 1 FROM score_rows r
-        WHERE r.sheet_id = ${sheetId} AND r."studentId" = s.id
+        WHERE r.sheet_id = ${sheetId} AND r.studentId = s.id
       )
   `);
 
-  const rowsResult = await db.execute(sql`
-    SELECT id AS row_id, "studentId" AS student_id
+  const [rowsResult] = await db.execute(sql`
+    SELECT id AS row_id, studentId AS student_id
     FROM score_rows
     WHERE sheet_id = ${sheetId}
-      AND "studentId" = ANY(${studentIdArray})
+      AND studentId IN (${studentIdList})
   `);
 
   const rowMap = new Map<number, number>();
-  for (const row of rowsResult.rows as Array<{ row_id: number; student_id: number }>) {
+  for (const row of rowsResult as unknown as Array<{ row_id: number; student_id: number }>) {
     rowMap.set(Number(row.student_id), Number(row.row_id));
   }
 
@@ -144,10 +144,10 @@ export async function backfillScoreCellsForQuiz(quizId: number, deps: QuizSubmit
     rowsResolved: 0,
   };
 
-  const quizRows = await db.execute(sql`
-    SELECT "scoreColumnId" AS column_id FROM quizzes WHERE id = ${quizId}
+  const [quizRows] = await db.execute(sql`
+    SELECT scoreColumnId AS column_id FROM quizzes WHERE id = ${quizId}
   `);
-  const columnId = (quizRows.rows[0] as { column_id: number | null } | undefined)?.column_id ?? null;
+  const columnId = (quizRows as unknown as Array<{ column_id: number | null }>)[0]?.column_id ?? null;
   base.columnId = columnId;
   if (columnId === null) {
     base.reason = "quiz has no scoreColumnId (not linked to a sheet column)";
@@ -168,13 +168,17 @@ export async function backfillScoreCellsForQuiz(quizId: number, deps: QuizSubmit
     return base;
   }
 
-  const subRows = await db.execute(sql`
-    SELECT DISTINCT ON (student_id) student_id, score
-    FROM quiz_attempts
-    WHERE quiz_id = ${quizId} AND "submittedAt" IS NOT NULL
-    ORDER BY student_id, "submittedAt" DESC
+  const [subRows] = await db.execute(sql`
+    SELECT student_id, score
+    FROM (
+      SELECT student_id, score,
+             ROW_NUMBER() OVER (PARTITION BY student_id ORDER BY submittedAt DESC) AS rn
+      FROM quiz_attempts
+      WHERE quiz_id = ${quizId} AND submittedAt IS NOT NULL
+    ) latest
+    WHERE rn = 1
   `);
-  const scores = (subRows.rows as Array<{ student_id: number; score: number | null }>)
+  const scores = (subRows as unknown as Array<{ student_id: number; score: number | null }>)
     .map((row) => ({ studentId: Number(row.student_id), score: Number(row.score ?? 0) }));
   base.submittedAttempts = scores.length;
   if (scores.length === 0) {

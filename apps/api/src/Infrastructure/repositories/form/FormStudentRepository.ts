@@ -10,6 +10,8 @@ import { StudentFormResponseDto } from "../../../Domain/dto/forms/StudentFormRes
 import { StudentFormSummaryDto } from "../../../Domain/dto/forms/StudentFormSummaryDto";
 import { IFormStudentRepository } from "../../../Domain/repositories/form/IFormStudentRepository";
 import { repoTry } from "../repoTry";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 function normalizeAnswers(input: unknown): Record<string, string | string[]> {
   if (!input || typeof input !== "object") return {};
@@ -120,14 +122,11 @@ export class FormStudentRepository implements IFormStudentRepository {
     ip: string | null,
   ): Promise<Result<{ id: number }>> {
     try {
-      const inserted = await this.db.insert(formResponses)
-        .values({ formId, studentId, answers, ip })
-        .returning({ id: formResponses.id });
-      return Ok({ id: inserted[0].id });
+      const inserted = await insertAndReturn(this.db, formResponses, { formId, studentId, answers, ip });
+      return Ok({ id: inserted.id });
     } catch (e) {
-      // Partial unique index (form_id, student_id) → already responded.
-      // Postgres unique_violation = 23505 (same check the other repos use).
-      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
+      // The unique (form_id, student_id) constraint means the student already responded.
+      if (isDuplicateKeyError(e)) {
         return ErrCode(MessageCode.FORM_ALREADY_RESPONDED);
       }
       getAppLogger().error("[FormStudentRepository.insertStudentResponse]", e);

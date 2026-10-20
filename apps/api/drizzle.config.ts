@@ -1,28 +1,32 @@
-import "dotenv/config";
 import { defineConfig } from "drizzle-kit";
 
-// Hard guard: this repo's schema DDL is applied by hand-run `drizzle-kit push` (no
-// migration-state table, no CI gate), so a wrong .env is the only thing standing
-// between a laptop and dropping/altering columns on the production database.
-// Production host is ***REMOVED*** — push against it only via a
-// reviewed, deliberate one-off (temporarily edit this file), never as a default flow.
-const PROD_DB_HOST = "***REMOVED***";
-if (process.env.DB_HOST === PROD_DB_HOST) {
-  throw new Error(
-    `Refusing to run drizzle-kit against production (DB_HOST=${PROD_DB_HOST}). ` +
-      "Point .env at dev or a local database. See CLAUDE.md 'Migrations / prod schema state'.",
-  );
+const databaseUrl = process.env.DATABASE_URL ? new URL(process.env.DATABASE_URL) : undefined;
+if (databaseUrl && !["mysql:", "mysql2:"].includes(databaseUrl.protocol)) {
+  throw new Error("DATABASE_URL must use the mysql:// protocol.");
+}
+const host = databaseUrl?.hostname ?? process.env.DB_HOST;
+const isLocalHost = !!host && (["localhost", "127.0.0.1", "::1"].includes(host)
+  || (host === "mysql" && process.env.NODE_ENV !== "production" && process.env.TAPIZ_LOCAL_STACK === "tapiz-mysql-local"));
+
+// Push is an explicit local development workflow only. A remote hostname can
+// never be enabled through an environment variable or a production credential.
+const isPushCommand = process.argv.some((arg) => arg === "push");
+if (isPushCommand && (process.env.DRIZZLE_PUSH !== "true" || !isLocalHost)) {
+  throw new Error("Refusing drizzle-kit push: explicitly set DRIZZLE_PUSH=true and target the local MySQL stack.");
 }
 
 export default defineConfig({
   schema: "./src/Infrastructure/db/schema/index.ts",
-  dialect: "postgresql",
+  dialect: "mysql",
+  out: "./drizzle",
   dbCredentials: {
-    host: process.env.DB_HOST!,
-    port: Number(process.env.DB_PORT ?? 5432),
-    user: process.env.DB_USER!,
-    password: process.env.DB_PASSWORD!,
-    database: process.env.DB_NAME!,
-    ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
+    host: host ?? "127.0.0.1",
+    port: Number(databaseUrl?.port || process.env.DB_PORT || 3306),
+    user: databaseUrl ? decodeURIComponent(databaseUrl.username) : process.env.DB_USER ?? "",
+    password: databaseUrl ? decodeURIComponent(databaseUrl.password) : process.env.DB_PASSWORD ?? "",
+    database: databaseUrl ? decodeURIComponent(databaseUrl.pathname.slice(1)) : process.env.DB_NAME ?? "",
+    ssl: process.env.DB_SSL === "true"
+      ? { ca: process.env.DB_SSL_CA?.replace(/\\n/g, "\n"), rejectUnauthorized: true }
+      : undefined,
   },
 });

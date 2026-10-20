@@ -19,13 +19,13 @@ export class ScoreDistributionRepository implements IScoreDistributionRepository
 
   getColumnsBySheet(sheetId: number): Promise<Result<ScoreColumnDefinition[]>> {
     return repoTry("ScoreDistributionRepository.getColumnsBySheet", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(
-        sql`SELECT id AS "columnId", name AS "columnName", "maxPoints", "passThreshold"
+      const [result] = await this.db.execute(
+        sql`SELECT id AS columnId, name AS columnName, maxPoints, passThreshold
             FROM score_columns
             WHERE sheet_id = ${sheetId} AND type IN ('number', 'formula')
             ORDER BY position ASC`,
       );
-      const columns = (result.rows as Array<Record<string, unknown>>).map((r) => ({
+      const columns = (result as unknown as Array<Record<string, unknown>>).map((r) => ({
         columnId: toNumberSafe(r.columnId),
         columnName: String(r.columnName ?? ""),
         maxPoints: r.maxPoints == null ? null : Number(r.maxPoints),
@@ -38,18 +38,16 @@ export class ScoreDistributionRepository implements IScoreDistributionRepository
   async getNumericCellValues(sheetId: number, columnIds: number[]): Promise<Result<ScoreCellValueRow[]>> {
     if (columnIds.length === 0) return Ok([]);
     try {
-      // Plain JS arrays aren't auto-serialized as Postgres arrays by drizzle's `sql` tag — build an
-      // explicit ARRAY[...] literal (same pattern as FacultyAnalyticsRepository.ts) for ANY() to work.
-      const columnIdsSql = sql`ARRAY[${sql.join(columnIds.map((id) => sql`${id}`), sql`, `)}]::int[]`;
-      const result = await this.db.execute(
-        sql`SELECT sc.column_id AS "columnId", sc.value AS "value"
+      const columnIdsSql = sql.join(columnIds.map((id) => sql`${id}`), sql`, `);
+      const [result] = await this.db.execute(
+        sql`SELECT sc.column_id AS columnId, sc.value AS value
             FROM score_cells sc
             JOIN score_rows sr ON sr.id = sc.row_id
             WHERE sr.sheet_id = ${sheetId}
-              AND sc.column_id = ANY(${columnIdsSql})
-              AND sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$'`,
+              AND sc.column_id IN (${columnIdsSql})
+              AND sc.value REGEXP '^-?[0-9]+(\\.[0-9]+)?$'`,
       );
-      const rows = (result.rows as Array<Record<string, unknown>>).map((r) => ({
+      const rows = (result as unknown as Array<Record<string, unknown>>).map((r) => ({
         columnId: toNumberSafe(r.columnId),
         value: String(r.value ?? ""),
       }));
@@ -62,10 +60,10 @@ export class ScoreDistributionRepository implements IScoreDistributionRepository
 
   getRowCount(sheetId: number): Promise<Result<number>> {
     return repoTry("ScoreDistributionRepository.getRowCount", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(
-        sql`SELECT COUNT(*)::int AS "rowCount" FROM score_rows WHERE sheet_id = ${sheetId}`,
+      const [result] = await this.db.execute(
+        sql`SELECT COUNT(*) AS rowCount FROM score_rows WHERE sheet_id = ${sheetId}`,
       );
-      const row = result.rows[0] as { rowCount: number } | undefined;
+      const row = (result as unknown as Array<{ rowCount: number }>)[0];
       return toNumberSafe(row?.rowCount);
     });
   }

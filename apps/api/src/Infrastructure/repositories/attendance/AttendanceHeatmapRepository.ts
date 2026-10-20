@@ -5,20 +5,21 @@ import { AttendanceHeatmap, AttendanceHeatmapCell } from "../../../Domain/dto/at
 import { MessageCode } from "../../../shared/errorCode";
 import { Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { mysqlRows } from "../shared/mysqlWrites";
 
 /**
  * Fixed display timezone for weekday/hour bucketing.
  *
  * WHY A CONSTANT AND NOT UTC / NOT THE CALLER'S ZONE: the session open timestamp is a
- * `timestamptz`, so bucketing it without an explicit `AT TIME ZONE` would use the server's
+ * UTC timestamp, so bucketing it without an explicit timezone conversion would use the server's
  * zone (UTC on Vercel). A 19:00 CEST class stored as 17:00Z would then be reported in the
  * 17:00 bucket, and — worse — a Monday 00:30 CET class would land in Sunday. The product is
  * Serbian and every university timetable in scope is published in local time, so the zone is
- * pinned to Europe/Belgrade. Postgres resolves DST from the tz database, so sessions from
- * CET and CEST halves of the year both bucket to their real local wall-clock hour.
+ * pinned to Europe/Belgrade. MySQL `CONVERT_TZ` resolves DST when its timezone tables are loaded,
+ * so sessions from CET and CEST halves of the year use their local wall-clock hour.
  *
- * If Tapiz ever onboards a university outside this zone, this becomes a per-university
- * setting; it is deliberately NOT a request parameter, because a client-supplied zone would
+ * If Tapiz ever onboards a university outside this zone, this becomes a per-university setting;
+ * it is deliberately NOT a request parameter, because a client-supplied zone would
  * let two assistants see contradictory "facts" about the same timetable.
  */
 const DISPLAY_TIMEZONE = "Europe/Belgrade";
@@ -64,20 +65,20 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
       // previous academic year (RETENTION.md) — older years exist only as per-subject totals in
       // `attendance_summaries` with no time-of-day detail, so a heatmap can never cover them.
       //
-      // `isodow` gives 1=Mon..7=Sun (unlike `dow`, which is 0=Sun) so the grid renders
+      // `WEEKDAY` gives 0=Mon..6=Sun; adding one makes the grid render
       // Monday-first without remapping in JS.
       const result = await this.db.execute(sql`
         WITH subj AS (
-          SELECT "academic_year" AS "academicYear",
+          SELECT academic_year AS academicYear,
                  CASE
-                   WHEN "academic_year" ~ '^[0-9]{4}'
-                   THEN (substring("academic_year" from 1 for 4) || '-10-01')::date
-                   ELSE '1970-01-01'::date
-                 END AS "windowFrom"
+                   WHEN academic_year REGEXP '^[0-9]{4}'
+                   THEN STR_TO_DATE(CONCAT(LEFT(academic_year, 4), '-10-01'), '%Y-%m-%d')
+                   ELSE CAST('1970-01-01' AS DATE)
+                 END AS windowFrom
           FROM subjects WHERE id = ${subjectId}
         ),
         enrolled AS (
-          SELECT COUNT(*)::int AS "enrolledCount"
+          SELECT COUNT(*) AS enrolledCount
           FROM student_subjects WHERE subject_id = ${subjectId}
         ),
         local_sessions AS (
@@ -87,26 +88,26 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
           -- filed a re-opened session under the wrong weekday and hour. COALESCE keeps rows
           -- written before the column existed bucketing exactly as they did.
           SELECT se.id,
-                 (COALESCE(se."lastOpenedAt", se."createdAt") AT TIME ZONE ${DISPLAY_TIMEZONE}) AS "localTs"
+                 CONVERT_TZ(COALESCE(se.lastOpenedAt, se.createdAt), '+00:00', ${DISPLAY_TIMEZONE}) AS localTs
           FROM sessions se, subj
           WHERE se.subject_id = ${subjectId}
-            AND COALESCE(se."lastOpenedAt", se."createdAt") >= subj."windowFrom"
+            AND COALESCE(se.lastOpenedAt, se.createdAt) >= subj.windowFrom
         )
-        SELECT EXTRACT(ISODOW FROM ls."localTs")::int AS "dayOfWeek",
-               EXTRACT(HOUR  FROM ls."localTs")::int AS "hour",
-               COUNT(DISTINCT ls.id)::int            AS "sessionCount",
-               COUNT(a.id)::int                      AS "attendanceCount",
-               (SELECT "enrolledCount" FROM enrolled) AS "enrolledCount",
-               (SELECT "academicYear"  FROM subj)     AS "academicYear",
-               MIN(ls."localTs")::date::text          AS "windowStart",
-               MAX(ls."localTs")::date::text          AS "windowEnd"
+        SELECT WEEKDAY(ls.localTs) + 1 AS dayOfWeek,
+               HOUR(ls.localTs) AS hour,
+               COUNT(DISTINCT ls.id) AS sessionCount,
+               COUNT(a.id) AS attendanceCount,
+               (SELECT enrolledCount FROM enrolled) AS enrolledCount,
+               (SELECT academicYear FROM subj) AS academicYear,
+               DATE_FORMAT(MIN(ls.localTs), '%Y-%m-%d') AS windowStart,
+               DATE_FORMAT(MAX(ls.localTs), '%Y-%m-%d') AS windowEnd
         FROM local_sessions ls
         LEFT JOIN attendances a ON a.session_id = ls.id
         GROUP BY 1, 2
         ORDER BY 1, 2
       `);
 
-      const rows = result.rows as unknown as HeatmapRow[];
+      const rows = mysqlRows<HeatmapRow>(result);
 
       // `academicYear`/`enrolledCount` are constant across rows; read them off the first row and
       // fall back to a second lookup only when the subject has no sessions at all in the window.
@@ -115,10 +116,10 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
 
       if (rows.length === 0) {
         const meta = await this.db.execute(sql`
-          SELECT (SELECT "academic_year" FROM subjects WHERE id = ${subjectId}) AS "academicYear",
-                 (SELECT COUNT(*)::int FROM student_subjects WHERE subject_id = ${subjectId}) AS "enrolledCount"
+          SELECT (SELECT academic_year FROM subjects WHERE id = ${subjectId}) AS academicYear,
+                 (SELECT COUNT(*) FROM student_subjects WHERE subject_id = ${subjectId}) AS enrolledCount
         `);
-        const metaRow = meta.rows[0] as { academicYear: unknown; enrolledCount: unknown } | undefined;
+        const metaRow = mysqlRows<{ academicYear: unknown; enrolledCount: unknown }>(meta)[0];
         academicYear = String(metaRow?.academicYear ?? "");
         enrolledCount = toNumberSafe(metaRow?.enrolledCount);
       }

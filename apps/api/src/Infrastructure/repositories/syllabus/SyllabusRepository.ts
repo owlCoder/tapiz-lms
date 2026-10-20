@@ -6,10 +6,12 @@ import type { CreateSyllabusWeekDto, SyllabusWeekDto, UpdateSyllabusWeekDto } fr
 import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function isUniqueViolation(e: unknown): boolean {
-  return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
+  return isDuplicateKeyError(e);
 }
 
 export class SyllabusRepository implements ISyllabusRepository {
@@ -39,15 +41,13 @@ export class SyllabusRepository implements ISyllabusRepository {
 
   async create(subjectId: number, dto: CreateSyllabusWeekDto): Promise<Result<SyllabusWeekDto>> {
     try {
-      const [row] = await this.db.insert(syllabusWeeks)
-        .values({
+      const row = await insertAndReturn(this.db, syllabusWeeks, {
           subject_id: subjectId,
           weekNumber: dto.weekNumber,
           title: dto.title,
           description: dto.description ?? "",
           materialIds: dto.materialIds ?? [],
-        })
-        .returning();
+        });
       return Ok(this.map(row));
     } catch (e) {
       if (isUniqueViolation(e)) return ErrCode(MessageCode.SYLLABUS_WEEK_EXISTS);
@@ -71,10 +71,7 @@ export class SyllabusRepository implements ISyllabusRepository {
       if (dto.title !== undefined) updates.title = dto.title;
       if (dto.description !== undefined) updates.description = dto.description;
       if (dto.materialIds !== undefined) updates.materialIds = dto.materialIds;
-      const [row] = await this.db.update(syllabusWeeks)
-        .set(updates)
-        .where(eq(syllabusWeeks.id, id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, syllabusWeeks, updates, eq(syllabusWeeks.id, id));
       if (!row) return ErrCode(MessageCode.SYLLABUS_WEEK_NOT_FOUND);
       return Ok(this.map(row));
     } catch (e) {

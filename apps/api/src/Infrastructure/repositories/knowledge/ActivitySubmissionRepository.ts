@@ -10,6 +10,7 @@ import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToSubmission, rowToFile } from "./practicalActivityRowMappers";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class ActivitySubmissionRepository implements IActivitySubmissionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -20,7 +21,11 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
         .where(and(eq(activitySubmissions.activity_id, activityId), eq(activitySubmissions.student_id, studentId)))
         .limit(1);
       if (existing[0]) return Ok(rowToSubmission(existing[0]));
-      const [row] = await this.db.insert(activitySubmissions).values({ activity_id: activityId, student_id: studentId }).returning();
+      await this.db.insert(activitySubmissions).values({ activity_id: activityId, student_id: studentId })
+        .onDuplicateKeyUpdate({ set: { student_id: sql`${activitySubmissions.student_id}` } });
+      const [row] = await this.db.select().from(activitySubmissions)
+        .where(and(eq(activitySubmissions.activity_id, activityId), eq(activitySubmissions.student_id, studentId))).limit(1);
+      if (!row) throw new Error("Submission upsert returned no row");
       return Ok(rowToSubmission(row));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findOrCreateSubmission]", err);
@@ -52,7 +57,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
 
   async addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number, contentHash: string): Promise<Result<SubmissionFile>> {
     try {
-      const [row] = await this.db.insert(submissionFiles).values({ submission_id: submissionId, fileId, fileName, mimeType, size, contentHash }).returning();
+      const row = await insertAndReturn(this.db, submissionFiles, { submission_id: submissionId, fileId, fileName, mimeType, size, contentHash });
       return Ok(rowToFile(row));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.addSubmissionFile]", err);

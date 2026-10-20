@@ -139,7 +139,7 @@ export async function hasPracticalActivityAccess(
   id: number,
   assistantId: number,
 ): Promise<boolean> {
-  const rows = await db.execute(sql`
+  const result = await db.execute(sql`
     SELECT 1 FROM practical_activities pa
     WHERE pa.id = ${id}
       AND (
@@ -148,5 +148,6 @@ export async function hasPracticalActivityAccess(
       )
     LIMIT 1
   `);
-  return rows.rows.length > 0;
+  const [rows] = result as unknown as [unknown[], unknown];
+  return rows.length > 0;
 }

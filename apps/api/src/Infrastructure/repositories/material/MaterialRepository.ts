@@ -12,6 +12,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { repoTry } from "../repoTry";
+import { deleteAndReturn, insertAndReturn, mysqlRows, updateAndReturn } from "../shared/mysqlWrites";
 
 /**
  * What a student is allowed to see of a subject's materials.
@@ -53,7 +54,7 @@ async function loadAttachmentsByMaterial(
     ? await db
         .select()
         .from(materialAttachments)
-        .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
+        .where(inArray(materialAttachments.material_id, materialIds))
     : [];
 
   const map = new Map<number, (typeof materialAttachments.$inferSelect)[]>();
@@ -89,7 +90,7 @@ export class MaterialRepository implements IMaterialRepository {
             expiresAt:       materials.expiresAt,
             lockAfter:       materials.lockAfter,
             notifyOnPublish: materials.notifyOnPublish,
-            attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
+            attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})`,
             createdAt:       materials.createdAt,
             updatedAt:       materials.updatedAt,
           })
@@ -130,7 +131,7 @@ export class MaterialRepository implements IMaterialRepository {
           expiresAt:       materials.expiresAt,
           lockAfter:       materials.lockAfter,
           notifyOnPublish: materials.notifyOnPublish,
-          attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
+          attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})`,
           createdAt:       materials.createdAt,
           updatedAt:       materials.updatedAt,
         })
@@ -188,9 +189,7 @@ export class MaterialRepository implements IMaterialRepository {
 
   create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
     return repoTry("MaterialRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(materials)
-        .values({
+      const row = await insertAndReturn(this.db, materials, {
           title:           dto.title,
           description:     dto.description ?? "",
           folder:          dto.folder ?? "",
@@ -201,8 +200,7 @@ export class MaterialRepository implements IMaterialRepository {
           expiresAt:       dto.expiresAt ?? null,
           lockAfter:       dto.lockAfter ?? null,
           notifyOnPublish: dto.notifyOnPublish ?? false,
-        })
-        .returning();
+        });
       return rowToMaterial(row);
     });
   }
@@ -221,11 +219,7 @@ export class MaterialRepository implements IMaterialRepository {
       if (dto.lockAfter       !== undefined) values.lockAfter       = dto.lockAfter;
       if (dto.notifyOnPublish !== undefined) values.notifyOnPublish = dto.notifyOnPublish;
 
-      const [row] = await this.db
-        .update(materials)
-        .set(values)
-        .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, materials, values, and(eq(materials.id, id), eq(materials.assistant_id, assistantId)));
 
       if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
       return rowToMaterial(row);
@@ -238,7 +232,7 @@ export class MaterialRepository implements IMaterialRepository {
       // Ordinals bind as untyped params (Postgres infers `text`), which fails against the integer
       // `sortOrder` column with 42804 — cast so the CASE resolves to integer.
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}::integer`),
+        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}`),
         sql` `,
       )} END`;
       await this.db
@@ -254,10 +248,8 @@ export class MaterialRepository implements IMaterialRepository {
 
   delete(id: number, assistantId: number): Promise<Result<boolean>> {
     return repoTry("MaterialRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db
-        .delete(materials)
-        .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)));
-      return (result.rowCount ?? 0) > 0;
+      const deleted = await deleteAndReturn(this.db, materials, and(eq(materials.id, id), eq(materials.assistant_id, assistantId)));
+      return deleted.length > 0;
     });
   }
 
@@ -274,17 +266,13 @@ export class MaterialRepository implements IMaterialRepository {
           )
         LIMIT 1
       `);
-      return rows.rows.length > 0;
+      return mysqlRows<unknown>(rows).length > 0;
     });
   }
 
   schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
     return repoTry("MaterialRepository.schedule", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(materials)
-        .set({ publishAt, notifyOnPublish, updatedAt: new Date() })
-        .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, materials, { publishAt, notifyOnPublish, updatedAt: new Date() }, and(eq(materials.id, id), eq(materials.assistant_id, assistantId)));
       if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
       return rowToMaterial(row);
     });

@@ -1,15 +1,18 @@
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
+import { apiKeys, apiUsageAlerts, apiUsageQuotas } from "../../db/schema";
 import type { IApiUsageRepository, ApiUsageApiKeyBinding } from "../../../Domain/repositories/apiUsage/IApiUsageRepository";
 import type { ApiUsageAlert, ApiUsageBucket, ApiUsageFilter, ApiUsageQuota, ApiUsageScope, ApiUsageSeriesPoint, ApiUsageSummary } from "../../../Domain/models/ApiUsage";
 import { MessageCode } from "../../../shared/errorCode";
 import { type Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { updateAndReturn } from "../shared/mysqlWrites";
+import { mysqlDate } from "../shared/mysqlDates";
 
 const scopeWhere = (scope: ApiUsageScope, alias = "ak") => {
   const clauses = [];
-  if (scope.facultyId !== undefined) clauses.push(sql`${sql.raw(alias)}."facultyId" = ${scope.facultyId}`);
-  if (scope.universityId !== undefined) clauses.push(sql`${sql.raw(alias)}."universityId" = ${scope.universityId}`);
+  if (scope.facultyId !== undefined) clauses.push(sql`${sql.raw(alias)}.faculty_id = ${scope.facultyId}`);
+  if (scope.universityId !== undefined) clauses.push(sql`${sql.raw(alias)}.university_id = ${scope.universityId}`);
   return clauses.length ? sql`AND ${sql.join(clauses, sql` AND `)}` : sql``;
 };
 
@@ -19,6 +22,17 @@ function totals(row: Record<string, unknown>) {
   return { requests, success: Number(row.success ?? 0), redirects: Number(row.redirects ?? 0), clientErrors: Number(row.client_errors ?? 0), serverErrors: Number(row.server_errors ?? 0), latencySumMs, latencyMaxMs: Number(row.latency_max_ms ?? 0), averageLatencyMs: requests ? Math.round((latencySumMs / requests) * 100) / 100 : 0 };
 }
 
+function alertModel(row: typeof apiUsageAlerts.$inferSelect): ApiUsageAlert {
+  return { id: row.id, apiKeyId: row.apiKeyId, periodStart: String(row.periodStart), threshold: row.threshold,
+    observedRequests: row.observedRequests, budget: row.budget, createdAt: row.createdAt,
+    acknowledgedAt: row.acknowledgedAt, acknowledgedBy: row.acknowledgedBy };
+}
+
+function mysqlRows<T>(result: unknown): T[] {
+  const [rows] = result as [T[], unknown];
+  return rows;
+}
+
 export class ApiUsageRepository implements IApiUsageRepository {
   constructor(private readonly db: Db) {}
 
@@ -26,20 +40,22 @@ export class ApiUsageRepository implements IApiUsageRepository {
     return repoTry("ApiUsageRepository.upsertHourly", MessageCode.INTERNAL_ERROR, async () => {
       if (buckets.length === 0) return 0;
       const values = sql.join(buckets.map((bucket) => sql`(${bucket.apiKeyId}, ${bucket.universityId}, ${bucket.facultyId}, ${bucket.bucketStart}, ${bucket.operationId}, ${bucket.statusClass}, ${bucket.requestCount}, ${bucket.latencySumMs}, ${bucket.latencyMaxMs})`), sql`, `);
-      const result = await this.db.execute(sql`
+      await this.db.execute(sql`
         INSERT INTO api_usage_hourly (api_key_id, university_id, faculty_id, bucket_start, operation_id, status_class, request_count, latency_sum_ms, latency_max_ms)
         VALUES ${values}
-        ON CONFLICT (bucket_start, api_key_id, operation_id, status_class) DO UPDATE SET
+        ON DUPLICATE KEY UPDATE
           -- Valkey holds an absolute snapshot for this closed bucket. Replays must replace,
           -- not add, otherwise a DB-success/Valkey-delete-timeout would double count usage.
-          request_count = EXCLUDED.request_count,
-          latency_sum_ms = EXCLUDED.latency_sum_ms,
-          latency_max_ms = GREATEST(api_usage_hourly.latency_max_ms, EXCLUDED.latency_max_ms),
-          university_id = COALESCE(EXCLUDED.university_id, api_usage_hourly.university_id),
-          faculty_id = COALESCE(EXCLUDED.faculty_id, api_usage_hourly.faculty_id),
-          flushed_at = NOW()
+          request_count = VALUES(request_count),
+          latency_sum_ms = VALUES(latency_sum_ms),
+          latency_max_ms = GREATEST(api_usage_hourly.latency_max_ms, VALUES(latency_max_ms)),
+          university_id = COALESCE(VALUES(university_id), api_usage_hourly.university_id),
+          faculty_id = COALESCE(VALUES(faculty_id), api_usage_hourly.faculty_id),
+          flushed_at = CURRENT_TIMESTAMP(6)
       `);
-      return result.rowCount ?? buckets.length;
+      // PostgreSQL rowCount counted each inserted/upserted tuple once; MySQL's changed-row
+      // count is 0/1/2 depending on duplicate status, so report accepted input buckets.
+      return buckets.length;
     });
   }
 
@@ -48,32 +64,32 @@ export class ApiUsageRepository implements IApiUsageRepository {
       const optionalKey = filter.apiKeyId === undefined ? sql`` : sql`AND h.api_key_id = ${filter.apiKeyId}`;
       const operation = filter.operationId ? sql`AND h.operation_id = ${filter.operationId}` : sql``;
       const status = filter.statusClass ? sql`AND h.status_class = ${filter.statusClass}` : sql``;
-      const totalsResult = await this.db.execute(sql`
+      const totalsRows = mysqlRows<Record<string, unknown>>(await this.db.execute(sql`
         SELECT COALESCE(SUM(h.request_count), 0) AS requests,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '2xx'), 0) AS success,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '3xx'), 0) AS redirects,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '4xx'), 0) AS client_errors,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '5xx'), 0) AS server_errors,
+          COALESCE(SUM(CASE WHEN h.status_class = '2xx' THEN h.request_count ELSE 0 END), 0) AS success,
+          COALESCE(SUM(CASE WHEN h.status_class = '3xx' THEN h.request_count ELSE 0 END), 0) AS redirects,
+          COALESCE(SUM(CASE WHEN h.status_class = '4xx' THEN h.request_count ELSE 0 END), 0) AS client_errors,
+          COALESCE(SUM(CASE WHEN h.status_class = '5xx' THEN h.request_count ELSE 0 END), 0) AS server_errors,
           COALESCE(SUM(h.latency_sum_ms), 0) AS latency_sum_ms,
           COALESCE(MAX(h.latency_max_ms), 0) AS latency_max_ms
         FROM api_usage_hourly h JOIN api_keys ak ON ak.id = h.api_key_id
         WHERE h.bucket_start >= ${filter.from} AND h.bucket_start < ${filter.to}
           ${scopeWhere(filter)} ${optionalKey} ${operation} ${status}
-      `);
+      `));
       let quota: ApiUsageSummary["quota"] = null;
       if (filter.apiKeyId !== undefined) {
-        const quotaResult = await this.db.execute(sql`
+        const quotaRows = mysqlRows<Record<string, unknown>>(await this.db.execute(sql`
           SELECT q.api_key_id, q.monthly_request_budget, q.enabled,
-            COALESCE((SELECT SUM(h.request_count) FROM api_usage_hourly h WHERE h.api_key_id = q.api_key_id AND h.bucket_start >= date_trunc('month', NOW()) AND h.bucket_start < NOW()), 0) AS used
+            COALESCE((SELECT SUM(h.request_count) FROM api_usage_hourly h WHERE h.api_key_id = q.api_key_id AND h.bucket_start >= CAST(DATE_FORMAT(NOW(), '%Y-%m-01') AS DATETIME) AND h.bucket_start < NOW()), 0) AS used
           FROM api_usage_quotas q WHERE q.api_key_id = ${filter.apiKeyId}
-        `);
-        const row = quotaResult.rows[0] as Record<string, unknown> | undefined;
+        `));
+        const row = quotaRows[0];
         if (row) {
           const used = Number(row.used ?? 0); const budget = Number(row.monthly_request_budget);
           quota = { apiKeyId: Number(row.api_key_id), budget, used, percentage: Math.round((used / budget) * 10000) / 100, enabled: Boolean(row.enabled) };
         }
       }
-      return { from: filter.from, to: filter.to, totals: totals((totalsResult.rows[0] ?? {}) as Record<string, unknown>), quota };
+      return { from: filter.from, to: filter.to, totals: totals(totalsRows[0] ?? {}), quota };
     });
   }
 
@@ -82,82 +98,96 @@ export class ApiUsageRepository implements IApiUsageRepository {
       const optionalKey = filter.apiKeyId === undefined ? sql`` : sql`AND h.api_key_id = ${filter.apiKeyId}`;
       const operation = filter.operationId ? sql`AND h.operation_id = ${filter.operationId}` : sql``;
       const status = filter.statusClass ? sql`AND h.status_class = ${filter.statusClass}` : sql``;
-      const result = await this.db.execute(sql`
+      const rows = mysqlRows<Record<string, unknown>>(await this.db.execute(sql`
         SELECT h.bucket_start, COALESCE(SUM(h.request_count), 0) requests,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '2xx'), 0) success,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '3xx'), 0) redirects,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '4xx'), 0) client_errors,
-          COALESCE(SUM(h.request_count) FILTER (WHERE h.status_class = '5xx'), 0) server_errors,
+          COALESCE(SUM(CASE WHEN h.status_class = '2xx' THEN h.request_count ELSE 0 END), 0) success,
+          COALESCE(SUM(CASE WHEN h.status_class = '3xx' THEN h.request_count ELSE 0 END), 0) redirects,
+          COALESCE(SUM(CASE WHEN h.status_class = '4xx' THEN h.request_count ELSE 0 END), 0) client_errors,
+          COALESCE(SUM(CASE WHEN h.status_class = '5xx' THEN h.request_count ELSE 0 END), 0) server_errors,
           COALESCE(SUM(h.latency_sum_ms), 0) latency_sum_ms, COALESCE(MAX(h.latency_max_ms), 0) latency_max_ms
         FROM api_usage_hourly h JOIN api_keys ak ON ak.id = h.api_key_id
         WHERE h.bucket_start >= ${filter.from} AND h.bucket_start < ${filter.to}
           ${scopeWhere(filter)} ${optionalKey} ${operation} ${status}
         GROUP BY h.bucket_start ORDER BY h.bucket_start
-      `);
-      return (result.rows as Array<Record<string, unknown>>).map((row) => ({ bucketStart: new Date(String(row.bucket_start)), ...totals(row) }));
+      `));
+      return rows.map((row) => ({ bucketStart: mysqlDate(String(row.bucket_start)), ...totals(row) }));
     });
   }
 
   getApiKeyBinding(id: number): Promise<Result<ApiUsageApiKeyBinding | null>> {
     return repoTry("ApiUsageRepository.getApiKeyBinding", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(sql`SELECT id, "universityId" AS university_id, "facultyId" AS faculty_id, "revokedAt" AS revoked_at FROM api_keys WHERE id = ${id}`);
-      const row = result.rows[0] as Record<string, unknown> | undefined;
-      return row ? { id: Number(row.id), universityId: row.university_id == null ? null : Number(row.university_id), facultyId: row.faculty_id == null ? null : Number(row.faculty_id), revokedAt: row.revoked_at == null ? null : new Date(String(row.revoked_at)) } : null;
+      const [row] = await this.db.select({ id: apiKeys.id, universityId: apiKeys.universityId, facultyId: apiKeys.facultyId, revokedAt: apiKeys.revokedAt })
+        .from(apiKeys).where(eq(apiKeys.id, id)).limit(1);
+      return row ?? null;
     });
   }
 
   getQuota(apiKeyId: number): Promise<Result<ApiUsageQuota | null>> {
     return repoTry("ApiUsageRepository.getQuota", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(sql`SELECT * FROM api_usage_quotas WHERE api_key_id = ${apiKeyId}`);
-      const row = result.rows[0] as Record<string, unknown> | undefined;
-      return row ? { apiKeyId: Number(row.api_key_id), monthlyRequestBudget: Number(row.monthly_request_budget), warningThresholds: (row.warning_thresholds as number[]).map(Number), enabled: Boolean(row.enabled), createdBy: Number(row.created_by), createdAt: new Date(String(row.created_at)), updatedAt: new Date(String(row.updated_at)) } : null;
+      const [row] = await this.db.select().from(apiUsageQuotas).where(eq(apiUsageQuotas.apiKeyId, apiKeyId)).limit(1);
+      return row ? { apiKeyId: row.apiKeyId, monthlyRequestBudget: row.monthlyRequestBudget, warningThresholds: row.warningThresholds, enabled: row.enabled, createdBy: row.createdBy, createdAt: row.createdAt, updatedAt: row.updatedAt } : null;
     });
   }
 
   upsertQuota(apiKeyId: number, budget: number, thresholds: number[], enabled: boolean, actorId: number): Promise<Result<ApiUsageQuota>> {
     return repoTry("ApiUsageRepository.upsertQuota", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(sql`
-        INSERT INTO api_usage_quotas (api_key_id, monthly_request_budget, warning_thresholds, enabled, created_by)
-        VALUES (${apiKeyId}, ${budget}, ${thresholds}::smallint[], ${enabled}, ${actorId})
-        ON CONFLICT (api_key_id) DO UPDATE SET monthly_request_budget = EXCLUDED.monthly_request_budget, warning_thresholds = EXCLUDED.warning_thresholds, enabled = EXCLUDED.enabled, updated_at = NOW()
-        RETURNING *
-      `);
-      const row = result.rows[0] as Record<string, unknown>;
-      return { apiKeyId: Number(row.api_key_id), monthlyRequestBudget: Number(row.monthly_request_budget), warningThresholds: (row.warning_thresholds as number[]).map(Number), enabled: Boolean(row.enabled), createdBy: Number(row.created_by), createdAt: new Date(String(row.created_at)), updatedAt: new Date(String(row.updated_at)) };
+      return this.db.transaction(async (tx) => {
+        await tx.insert(apiUsageQuotas).values({ apiKeyId, monthlyRequestBudget: budget, warningThresholds: thresholds, enabled, createdBy: actorId })
+          .onDuplicateKeyUpdate({ set: { monthlyRequestBudget: budget, warningThresholds: thresholds, enabled, updatedAt: new Date() } });
+        const [row] = await tx.select().from(apiUsageQuotas).where(eq(apiUsageQuotas.apiKeyId, apiKeyId)).for("update");
+        if (!row) throw new Error(`Could not read API usage quota for key ${apiKeyId}`);
+        return { apiKeyId: row.apiKeyId, monthlyRequestBudget: row.monthlyRequestBudget, warningThresholds: row.warningThresholds, enabled: row.enabled, createdBy: row.createdBy, createdAt: row.createdAt, updatedAt: row.updatedAt };
+      });
     });
   }
 
   listAlerts(scope: ApiUsageScope, apiKeyId?: number, includeAcknowledged = false): Promise<Result<ApiUsageAlert[]>> {
     return repoTry("ApiUsageRepository.listAlerts", MessageCode.INTERNAL_ERROR, async () => {
-      const key = apiKeyId === undefined ? sql`` : sql`AND a.api_key_id = ${apiKeyId}`;
-      const acknowledged = includeAcknowledged ? sql`` : sql`AND a.acknowledged_at IS NULL`;
-      const result = await this.db.execute(sql`SELECT a.* FROM api_usage_alerts a JOIN api_keys ak ON ak.id = a.api_key_id WHERE TRUE ${scopeWhere(scope)} ${key} ${acknowledged} ORDER BY a.created_at DESC LIMIT 500`);
-      return (result.rows as Array<Record<string, unknown>>).map((row) => ({ id: Number(row.id), apiKeyId: Number(row.api_key_id), periodStart: String(row.period_start), threshold: Number(row.threshold), observedRequests: Number(row.observed_requests), budget: Number(row.budget), createdAt: new Date(String(row.created_at)), acknowledgedAt: row.acknowledged_at == null ? null : new Date(String(row.acknowledged_at)), acknowledgedBy: row.acknowledged_by == null ? null : Number(row.acknowledged_by) }));
+      const conditions = [];
+      if (apiKeyId !== undefined) conditions.push(eq(apiUsageAlerts.apiKeyId, apiKeyId));
+      if (!includeAcknowledged) conditions.push(sql`${apiUsageAlerts.acknowledgedAt} IS NULL`);
+      if (scope.facultyId !== undefined) conditions.push(eq(apiKeys.facultyId, scope.facultyId));
+      if (scope.universityId !== undefined) conditions.push(eq(apiKeys.universityId, scope.universityId));
+      const rows = await this.db.select({ alert: apiUsageAlerts }).from(apiUsageAlerts)
+        .innerJoin(apiKeys, eq(apiKeys.id, apiUsageAlerts.apiKeyId))
+        .where(conditions.length ? and(...conditions) : undefined)
+        .orderBy(sql`${apiUsageAlerts.createdAt} DESC`).limit(500);
+      return rows.map(({ alert }) => alertModel(alert));
     });
   }
 
   acknowledgeAlert(id: number, scope: ApiUsageScope, actorId: number): Promise<Result<ApiUsageAlert | null>> {
     return repoTry("ApiUsageRepository.acknowledgeAlert", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(sql`UPDATE api_usage_alerts a SET acknowledged_at = COALESCE(a.acknowledged_at, NOW()), acknowledged_by = COALESCE(a.acknowledged_by, ${actorId}) WHERE a.id = ${id} AND EXISTS (SELECT 1 FROM api_keys ak WHERE ak.id = a.api_key_id ${scopeWhere(scope)}) RETURNING a.*`);
-      const row = result.rows[0] as Record<string, unknown> | undefined;
-      return row ? { id: Number(row.id), apiKeyId: Number(row.api_key_id), periodStart: String(row.period_start), threshold: Number(row.threshold), observedRequests: Number(row.observed_requests), budget: Number(row.budget), createdAt: new Date(String(row.created_at)), acknowledgedAt: row.acknowledged_at == null ? null : new Date(String(row.acknowledged_at)), acknowledgedBy: row.acknowledged_by == null ? null : Number(row.acknowledged_by) } : null;
+      return this.db.transaction(async (tx) => {
+        const conditions = [eq(apiUsageAlerts.id, id)];
+        if (scope.facultyId !== undefined) conditions.push(eq(apiKeys.facultyId, scope.facultyId));
+        if (scope.universityId !== undefined) conditions.push(eq(apiKeys.universityId, scope.universityId));
+        const [binding] = await tx.select({ id: apiUsageAlerts.id }).from(apiUsageAlerts)
+          .innerJoin(apiKeys, eq(apiKeys.id, apiUsageAlerts.apiKeyId))
+          .where(and(...conditions)).limit(1).for("update");
+        if (!binding) return null;
+        const [row] = await updateAndReturn(tx, apiUsageAlerts, {
+          acknowledgedAt: sql`COALESCE(${apiUsageAlerts.acknowledgedAt}, CURRENT_TIMESTAMP(6))`,
+          acknowledgedBy: sql`COALESCE(${apiUsageAlerts.acknowledgedBy}, ${actorId})`,
+        }, eq(apiUsageAlerts.id, id));
+        return row ? alertModel(row) : null;
+      });
     });
   }
 
   createCrossedThresholdAlerts(apiKeyIds: number[], periodStart: string): Promise<Result<number>> {
     return repoTry("ApiUsageRepository.createCrossedThresholdAlerts", MessageCode.INTERNAL_ERROR, async () => {
       if (apiKeyIds.length === 0) return 0;
-      const ids = sql.join(apiKeyIds.map((id) => sql`${id}`), sql`, `);
       const result = await this.db.execute(sql`
         INSERT INTO api_usage_alerts (api_key_id, period_start, threshold, observed_requests, budget)
-        SELECT q.api_key_id, ${periodStart}::date, threshold, u.observed_requests, q.monthly_request_budget
+        SELECT q.api_key_id, CAST(${periodStart} AS DATE), threshold.threshold, u.observed_requests, q.monthly_request_budget
         FROM api_usage_quotas q
-        JOIN (SELECT api_key_id, SUM(request_count)::bigint observed_requests FROM api_usage_hourly WHERE bucket_start >= ${periodStart}::date AND bucket_start < ${periodStart}::date + INTERVAL '1 month' AND api_key_id IN (${ids}) GROUP BY api_key_id) u ON u.api_key_id = q.api_key_id
-        CROSS JOIN LATERAL unnest(q.warning_thresholds) threshold
-        WHERE q.enabled AND u.observed_requests >= CEIL(q.monthly_request_budget * threshold / 100.0)
-        ON CONFLICT (api_key_id, period_start, threshold) DO NOTHING
+        JOIN (SELECT api_key_id, SUM(request_count) observed_requests FROM api_usage_hourly WHERE bucket_start >= CAST(${periodStart} AS DATE) AND bucket_start < DATE_ADD(CAST(${periodStart} AS DATE), INTERVAL 1 MONTH) AND api_key_id IN (${sql.join(apiKeyIds.map((id) => sql`${id}`), sql`, `)}) GROUP BY api_key_id) u ON u.api_key_id = q.api_key_id
+        CROSS JOIN JSON_TABLE(q.warning_thresholds, '$[*]' COLUMNS (threshold INT PATH '$')) AS threshold
+        WHERE q.enabled AND u.observed_requests >= CEIL(q.monthly_request_budget * threshold.threshold / 100.0)
+        ON DUPLICATE KEY UPDATE api_key_id = VALUES(api_key_id)
       `);
-      return result.rowCount ?? 0;
+      return (result as unknown as [{ affectedRows: number }, unknown])[0].affectedRows;
     });
   }
 }

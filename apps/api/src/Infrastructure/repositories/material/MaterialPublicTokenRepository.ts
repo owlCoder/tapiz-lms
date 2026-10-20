@@ -6,6 +6,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
 import { MaterialPublicToken } from "../../../Domain/models/MaterialPublicToken";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class MaterialPublicTokenRepository implements IMaterialPublicTokenRepository {
   constructor(private readonly db: Db) {}
@@ -22,10 +23,10 @@ export class MaterialPublicTokenRepository implements IMaterialPublicTokenReposi
 
   upsert(materialId: number, expiresAt: Date | null): Promise<Result<MaterialPublicToken>> {
     return repoTry("MaterialPublicTokenRepository.upsert", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.delete(materialPublicTokens).where(eq(materialPublicTokens.material_id, materialId));
-      const [row] = await this.db.insert(materialPublicTokens)
-        .values({ material_id: materialId, expires_at: expiresAt })
-        .returning();
+      const row = await this.db.transaction(async (tx) => {
+        await tx.delete(materialPublicTokens).where(eq(materialPublicTokens.material_id, materialId));
+        return insertAndReturn(tx, materialPublicTokens, { material_id: materialId, expires_at: expiresAt });
+      });
       return this.toModel(row);
     });
   }

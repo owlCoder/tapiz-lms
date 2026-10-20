@@ -9,6 +9,7 @@ import type { Result } from "../../../shared/result";
 import { ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function toModel(row: typeof newsPosts.$inferSelect): NewsPost {
   return Object.assign(new NewsPost(), {
@@ -52,9 +53,7 @@ export class NewsRepository implements INewsRepository {
     return repoTry("NewsRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const now = new Date();
       const isPublished = dto.published ?? false;
-      const [row] = await this.db
-        .insert(newsPosts)
-        .values({
+      const row = await insertAndReturn(this.db, newsPosts, {
           title: dto.title,
           summary: dto.summary,
           content_markdown: dto.contentMarkdown,
@@ -65,8 +64,7 @@ export class NewsRepository implements INewsRepository {
           created_at: now,
           updated_at: now,
           published_at: isPublished ? now : null,
-        })
-        .returning();
+        });
       return toModel(row);
     });
   }
@@ -79,9 +77,7 @@ export class NewsRepository implements INewsRepository {
       const nextPublished = dto.published ?? existing.is_published;
       const publishTransition = !existing.is_published && nextPublished;
 
-      const [row] = await this.db
-        .update(newsPosts)
-        .set({
+      const [row] = await updateAndReturn(this.db, newsPosts, {
           title: dto.title ?? existing.title,
           summary: dto.summary ?? existing.summary,
           content_markdown: dto.contentMarkdown ?? existing.content_markdown,
@@ -91,9 +87,7 @@ export class NewsRepository implements INewsRepository {
             ? existing.published_at
             : (nextPublished ? (publishTransition ? new Date() : existing.published_at ?? new Date()) : null),
           updated_at: new Date(),
-        })
-        .where(eq(newsPosts.id, id))
-        .returning();
+        }, eq(newsPosts.id, id));
 
       return toModel(row);
     });
@@ -102,7 +96,7 @@ export class NewsRepository implements INewsRepository {
   delete(id: number): Promise<Result<boolean>> {
     return repoTry("NewsRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(newsPosts).where(eq(newsPosts.id, id));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 }

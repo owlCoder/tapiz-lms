@@ -46,7 +46,7 @@ export async function findConfirmedBookingCounts(
   const rows = await db
     .select({
       slotId: officeHoursBookings.slotId,
-      bookingCount: sql<number>`count(*)::int`,
+      bookingCount: sql<number>`count(*)`,
     })
     .from(officeHoursBookings)
     .where(and(

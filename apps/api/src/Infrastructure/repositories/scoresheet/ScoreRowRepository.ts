@@ -9,6 +9,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}
@@ -18,14 +19,14 @@ export class ScoreRowRepository implements IScoreRowRepository {
     if (!sheetId) return ErrCode(MessageCode.SHEET_ID_REQUIRED);
 
     try {
-      const [row] = await this.db.insert(scoreRows).values({
+      const row = await insertAndReturn(this.db, scoreRows, {
         position: data.position ?? 0,
         studentId: data.studentId ?? null,
         studentName: data.studentName ?? null,
         indexNumber: data.indexNumber ?? null,
         transferredFromYear: data.transferredFromYear ?? null,
         sheet_id: sheetId,
-      }).returning();
+      });
       return Ok(Object.assign(new ScoreRow(), row));
     } catch (e) {
       getAppLogger().error("[ScoreRowRepository.addRow]", e);
@@ -44,7 +45,18 @@ export class ScoreRowRepository implements IScoreRowRepository {
       sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id ?? 0,
     }));
     try {
-      const inserted = await this.db.insert(scoreRows).values(values).returning();
+      // Capture each generated id directly inside one transaction. MySQL doesn't provide a row
+      // per bulk value, and insertId + offset can mis-map rows after gaps/triggers.
+      const inserted = await this.db.transaction(async (tx) => {
+        const rows: Array<typeof scoreRows.$inferSelect> = [];
+        for (const value of values) {
+          const ids = await tx.insert(scoreRows).values(value).$returningId();
+          const [row] = await tx.select().from(scoreRows).where(eq(scoreRows.id, ids[0]!.id)).limit(1);
+          if (!row) throw new Error("Inserted score row could not be read back");
+          rows.push(row);
+        }
+        return rows;
+      });
       return Ok(inserted.map((r) => Object.assign(new ScoreRow(), r)));
     } catch (e) {
       getAppLogger().error("[ScoreRowRepository.addRows]", e);

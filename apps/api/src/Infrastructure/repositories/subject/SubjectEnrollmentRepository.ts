@@ -1,4 +1,5 @@
-import { eq, and, or, asc, ilike, count, not, inArray, SQL } from "drizzle-orm";
+import { eq, and, or, asc, count, not, inArray, SQL } from "drizzle-orm";
+import { ilike } from "../shared/mysqlSearch";
 import type { Db } from "../../db/index";
 import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -7,10 +8,12 @@ import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import { MessageCode } from "../../../shared/errorCode";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
   constructor(private readonly db: Db) {}
@@ -216,11 +219,11 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
 
   async enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>> {
     try {
-      const [row] = await this.db.insert(studentSubjects).values({ student_id: studentId, subject_id: subjectId }).returning();
+      const row = await insertAndReturn(this.db, studentSubjects, { student_id: studentId, subject_id: subjectId });
       const ss = Object.assign(new StudentSubject(), row);
       return Ok(ss);
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
+      if (isDuplicateKeyError(e)) {
         return ErrCode(MessageCode.STUDENT_ALREADY_ENROLLED);
       }
       return ErrCode(MessageCode.INTERNAL_ERROR);

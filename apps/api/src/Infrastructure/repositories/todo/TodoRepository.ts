@@ -7,6 +7,7 @@ import type { CreateTodoDto, UpdateTodoDto } from "../../../Domain/dto/todos/Tod
 import { type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class TodoRepository implements ITodoRepository {
   constructor(private readonly db: Db) {}
@@ -39,9 +40,7 @@ export class TodoRepository implements ITodoRepository {
         .from(assistantTodos)
         .where(eq(assistantTodos.assistant_id, assistantId));
       const position = (maxPos?.pos ?? -1) + 1;
-      const [row] = await this.db.insert(assistantTodos)
-        .values({ assistant_id: assistantId, content: dto.content, position })
-        .returning();
+      const row = await insertAndReturn(this.db, assistantTodos, { assistant_id: assistantId, content: dto.content, position });
       return this.map(row);
     });
   }
@@ -52,10 +51,7 @@ export class TodoRepository implements ITodoRepository {
       if (dto.content !== undefined) updates.content = dto.content;
       if (dto.is_done !== undefined) updates.is_done = dto.is_done;
       if (dto.position !== undefined) updates.position = dto.position;
-      const [row] = await this.db.update(assistantTodos)
-        .set(updates)
-        .where(and(eq(assistantTodos.id, id), eq(assistantTodos.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, assistantTodos, updates, and(eq(assistantTodos.id, id), eq(assistantTodos.assistant_id, assistantId))!);
       if (!row) return ErrCode(MessageCode.TASK_NOT_FOUND);
       return this.map(row);
     });

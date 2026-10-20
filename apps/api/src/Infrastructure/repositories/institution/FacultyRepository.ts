@@ -8,6 +8,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { repoTry } from "../repoTry";
 import { invalidateFacultyRow } from "../../cache/institutionRowCache";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {
@@ -60,7 +61,7 @@ export class FacultyRepository implements IFacultyRepository {
 
   create(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>> {
     return repoTry("FacultyRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(faculties).values({
+      const row = await insertAndReturn(this.db, faculties, {
         universityId: data.universityId,
         name: data.name,
         shortName: data.shortName,
@@ -73,14 +74,14 @@ export class FacultyRepository implements IFacultyRepository {
         isActive: data.isActive ?? true,
         byosStorageEnabled: data.byosStorageEnabled ?? false,
         byosStorageProviderId: data.byosStorageProviderId ?? null,
-      }).returning();
+      });
       return rowToFaculty(row);
     });
   }
 
   async update(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
     try {
-      const [row] = await this.db.update(faculties).set(data).where(eq(faculties.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, faculties, data, eq(faculties.id, id));
       await invalidateFacultyRow(id);
       if (!row) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
       return Ok(rowToFaculty(row));

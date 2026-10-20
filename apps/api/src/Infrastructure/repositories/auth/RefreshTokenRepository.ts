@@ -5,6 +5,7 @@ import type { UserRole } from "../../../Domain/types";
 import type {
   IRefreshTokenRepository, NewRefreshToken, RevokedSessionFamily, StoredRefreshToken,
 } from "../../../Domain/repositories/auth/IRefreshTokenRepository";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 type RefreshTokenDbRow = typeof refreshTokens.$inferSelect;
 
@@ -34,7 +35,7 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
     // default for newly inserted timestamps. Set both explicitly so a warm deployment against an
     // already-migrated table cannot insert NULL; rotation keeps the family's original start.
     const now = new Date();
-    const [row] = await this.db.insert(refreshTokens).values({
+    const row = await insertAndReturn(this.db, refreshTokens, {
       jti: token.jti,
       userId: token.userId,
       role: token.role,
@@ -43,7 +44,7 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
       clientName: token.clientName ?? null,
       familyCreatedAt: token.familyCreatedAt ?? now,
       lastSeenAt: now,
-    }).returning();
+    });
     return rowToToken(row);
   }
 
@@ -58,30 +59,21 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
 
   async markUsed(jti: string, replacedBy: string, usedAt: Date): Promise<boolean> {
     // The `usedAt IS NULL AND revokedAt IS NULL` guard is the concurrency control, not a
-    // convenience: two requests presenting the same token both reach here, and Postgres lets
-    // exactly one of them match. Reading first and then updating would let both through.
-    const updated = await this.db
-      .update(refreshTokens)
-      .set({ usedAt, replacedBy })
-      .where(and(
+    // Lock and update the matching token in one transaction so concurrent uses cannot both win.
+    const updated = await updateAndReturn(this.db, refreshTokens, { usedAt, replacedBy }, and(
         eq(refreshTokens.jti, jti),
         isNull(refreshTokens.usedAt),
         isNull(refreshTokens.revokedAt),
-      ))
-      .returning({ id: refreshTokens.id });
+      )!);
     return updated.length > 0;
   }
 
   async revokeAllForUser(userId: number, role: UserRole, revokedAt: Date): Promise<number> {
-    const revoked = await this.db
-      .update(refreshTokens)
-      .set({ revokedAt })
-      .where(and(
+    const revoked = await updateAndReturn(this.db, refreshTokens, { revokedAt }, and(
         eq(refreshTokens.userId, userId),
         eq(refreshTokens.role, role),
         isNull(refreshTokens.revokedAt),
-      ))
-      .returning({ id: refreshTokens.id });
+      )!);
     return revoked.length;
   }
 
@@ -93,10 +85,11 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
   }
 
   async listActiveFamilies(userId: number, role: UserRole, now: Date) {
-    // A bearer-only refresh can coexist briefly with its predecessor, so select the most recently
-    // seen live token for each family instead of assuming exactly one row. PostgreSQL DISTINCT ON
-    // keeps this set-based and prevents duplicate session cards.
-    const rows = await this.db.selectDistinctOn([refreshTokens.familyId], {
+    // A bearer-only refresh can coexist briefly with its predecessor, so keep the most recently
+    // seen live token per family instead of assuming exactly one row. A user has a handful of live
+    // tokens at most, so ordering them and keeping the first row per family is cheaper and clearer
+    // than a grouped self-join.
+    const live = await this.db.select({
       id: refreshTokens.familyId,
       clientName: refreshTokens.clientName,
       createdAt: refreshTokens.familyCreatedAt,
@@ -105,23 +98,25 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
     }).from(refreshTokens).where(and(
       eq(refreshTokens.userId, userId), eq(refreshTokens.role, role), isNull(refreshTokens.usedAt),
       isNull(refreshTokens.revokedAt), gt(refreshTokens.expiresAt, now),
-    )).orderBy(asc(refreshTokens.familyId), desc(refreshTokens.lastSeenAt));
+    )).orderBy(asc(refreshTokens.familyId), desc(refreshTokens.lastSeenAt), desc(refreshTokens.id));
+    const seen = new Set<string>();
+    const rows = live.filter((row) => !seen.has(row.id) && seen.add(row.id));
     return rows.map((row) => ({ ...row, clientName: row.clientName ?? null }));
   }
 
   async revokeFamily(userId: number, role: UserRole, familyId: string, revokedAt: Date): Promise<boolean> {
-    const revoked = await this.db.update(refreshTokens).set({ revokedAt }).where(and(
+    const revoked = await updateAndReturn(this.db, refreshTokens, { revokedAt }, and(
       eq(refreshTokens.userId, userId), eq(refreshTokens.role, role), eq(refreshTokens.familyId, familyId),
       isNull(refreshTokens.revokedAt),
-    )).returning({ id: refreshTokens.id });
+    )!);
     return revoked.length > 0;
   }
 
   async revokeOtherFamilies(userId: number, role: UserRole, currentFamilyId: string, revokedAt: Date): Promise<number> {
-    const revoked = await this.db.update(refreshTokens).set({ revokedAt }).where(and(
+    const revoked = await updateAndReturn(this.db, refreshTokens, { revokedAt }, and(
       eq(refreshTokens.userId, userId), eq(refreshTokens.role, role), ne(refreshTokens.familyId, currentFamilyId),
       isNull(refreshTokens.revokedAt),
-    )).returning({ id: refreshTokens.id });
+    )!);
     return revoked.length;
   }
 
@@ -149,18 +144,12 @@ export class RefreshTokenRepository implements IRefreshTokenRepository {
   }
 
   async deleteExpiredBefore(cutoff: Date): Promise<number> {
-    const deleted = await this.db
-      .delete(refreshTokens)
-      .where(lt(refreshTokens.expiresAt, cutoff))
-      .returning({ id: refreshTokens.id });
+    const deleted = await deleteAndReturn(this.db, refreshTokens, lt(refreshTokens.expiresAt, cutoff));
     return deleted.length;
   }
 
   async deleteForUser(userId: number, role: UserRole): Promise<number> {
-    const deleted = await this.db
-      .delete(refreshTokens)
-      .where(and(eq(refreshTokens.userId, userId), eq(refreshTokens.role, role)))
-      .returning({ id: refreshTokens.id });
+    const deleted = await deleteAndReturn(this.db, refreshTokens, and(eq(refreshTokens.userId, userId), eq(refreshTokens.role, role))!);
     return deleted.length;
   }
 }

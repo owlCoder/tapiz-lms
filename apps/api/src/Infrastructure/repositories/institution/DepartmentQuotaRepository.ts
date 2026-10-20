@@ -46,19 +46,20 @@ export class DepartmentQuotaRepository implements IDepartmentQuotaRepository {
 
   upsert(departmentId: number, data: UpsertDepartmentQuotaData): Promise<Result<DepartmentQuotaAllocation>> {
     return repoTry("DepartmentQuotaRepository.upsert", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(departmentQuotaAllocations)
+      return this.db.transaction(async (tx) => {
+        await tx.insert(departmentQuotaAllocations)
         .values({
           departmentId,
           maxStorageBytes: data.maxStorageBytes,
           maxLicenseSeats: data.maxLicenseSeats,
           createdBy: data.createdBy,
         })
-        .onConflictDoUpdate({
-          target: departmentQuotaAllocations.departmentId,
-          set: { maxStorageBytes: data.maxStorageBytes, maxLicenseSeats: data.maxLicenseSeats, updatedAt: new Date() },
-        })
-        .returning();
-      return rowToAllocation(row);
+        .onDuplicateKeyUpdate({ set: { maxStorageBytes: data.maxStorageBytes, maxLicenseSeats: data.maxLicenseSeats, updatedAt: new Date() } });
+        const [row] = await tx.select().from(departmentQuotaAllocations)
+          .where(eq(departmentQuotaAllocations.departmentId, departmentId)).for("update");
+        if (!row) throw new Error(`Could not read quota for department ${departmentId}`);
+        return rowToAllocation(row);
+      });
     });
   }
 
@@ -84,18 +85,17 @@ export class DepartmentQuotaRepository implements IDepartmentQuotaRepository {
         const validated = validate(siblings);
         if (!validated.ok) return validated as Result<DepartmentQuotaAllocation>;
 
-        const [row] = await tx.insert(departmentQuotaAllocations)
+        await tx.insert(departmentQuotaAllocations)
           .values({
             departmentId,
             maxStorageBytes: data.maxStorageBytes,
             maxLicenseSeats: data.maxLicenseSeats,
             createdBy: data.createdBy,
           })
-          .onConflictDoUpdate({
-            target: departmentQuotaAllocations.departmentId,
-            set: { maxStorageBytes: data.maxStorageBytes, maxLicenseSeats: data.maxLicenseSeats, updatedAt: new Date() },
-          })
-          .returning();
+          .onDuplicateKeyUpdate({ set: { maxStorageBytes: data.maxStorageBytes, maxLicenseSeats: data.maxLicenseSeats, updatedAt: new Date() } });
+        const [row] = await tx.select().from(departmentQuotaAllocations)
+          .where(eq(departmentQuotaAllocations.departmentId, departmentId)).for("update");
+        if (!row) throw new Error(`Could not read quota for department ${departmentId}`);
         return Ok(rowToAllocation(row));
       });
     } catch (e) {

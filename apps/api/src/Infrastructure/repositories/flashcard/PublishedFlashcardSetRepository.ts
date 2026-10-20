@@ -12,10 +12,11 @@ import type {
   StudentPublishedFlashcardSetDto,
 } from "../../../Domain/dto/flashcard/PublishedFlashcardDto";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 const cardCountSql = sql<number>`(
-  SELECT COUNT(*)::int FROM published_flashcards pfc
-  WHERE pfc.set_id = "published_flashcard_sets"."id"
+  SELECT COUNT(*) FROM published_flashcards pfc
+  WHERE pfc.set_id = ${publishedFlashcardSets.id}
 )`;
 
 export class PublishedFlashcardSetRepository implements IPublishedFlashcardSetRepository {
@@ -116,10 +117,9 @@ export class PublishedFlashcardSetRepository implements IPublishedFlashcardSetRe
     cards: PublishedFlashcardInput[],
   ): Promise<Result<PublishedFlashcardSetDto>> {
     try {
-      const [setRow] = await this.db.insert(publishedFlashcardSets)
+      const setRow = await insertAndReturn(this.db, publishedFlashcardSets,
         // `published_at` is left at NULL: a new set is a draft until explicitly published.
-        .values({ name, subject_id: subjectId, assistant_id: assistantId })
-        .returning();
+        { name, subject_id: subjectId, assistant_id: assistantId });
 
       if (cards.length > 0) {
         // ONE bulk insert for every card, never one statement per card -- this runs on a
@@ -146,10 +146,8 @@ export class PublishedFlashcardSetRepository implements IPublishedFlashcardSetRe
 
   setPublished(setId: number, publishedAt: Date | null): Promise<Result<PublishedFlashcardSetDto>> {
     return repoTry("PublishedFlashcardSetRepository.setPublished", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(publishedFlashcardSets)
-        .set({ published_at: publishedAt, updatedAt: new Date() })
-        .where(eq(publishedFlashcardSets.id, setId))
-        .returning();
+      const [row] = await updateAndReturn(this.db, publishedFlashcardSets,
+        { published_at: publishedAt, updatedAt: new Date() }, eq(publishedFlashcardSets.id, setId));
       if (!row) return ErrCode(MessageCode.PUBLISHED_FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN);
       const found = await this.findById(row.id);
       if (!found.ok) return found;

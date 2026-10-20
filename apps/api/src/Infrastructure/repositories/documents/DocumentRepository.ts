@@ -13,6 +13,7 @@ import {
   buildDocumentTree, buildDocumentUpdates, mapDocumentRow, toLeaseRow
 } from "./documentRepositoryHelpers";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class DocumentRepository implements IDocumentRepository {
   constructor(private readonly db: Db) {}
@@ -75,14 +76,14 @@ export class DocumentRepository implements IDocumentRepository {
     content?: unknown;
   }): Promise<Result<Document>> {
     try {
-      const [row] = await this.db.insert(documents).values({
+      const row = await insertAndReturn(this.db, documents, {
         title: params.title,
         subject_id: params.subjectId,
         folder_id: params.folderId,
         owner_assistant_id: params.ownerAssistantId,
         sort_order: params.sortOrder,
         ...(params.content !== undefined ? { content: params.content } : {}),
-      }).returning();
+      });
       return Ok(mapDocumentRow(row));
     } catch (e) {
       getAppLogger().error("[DocumentRepository.create]", e);
@@ -95,7 +96,7 @@ export class DocumentRepository implements IDocumentRepository {
   }>): Promise<Result<Document>> {
     try {
       const updates = buildDocumentUpdates(fields);
-      const [row] = await this.db.update(documents).set(updates).where(eq(documents.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, documents, updates as never, eq(documents.id, id));
       if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
       return Ok(mapDocumentRow(row));
     } catch (e) {
@@ -109,11 +110,11 @@ export class DocumentRepository implements IDocumentRepository {
   }>): Promise<Result<Document | null>> {
     try {
       const updates = buildDocumentUpdates(fields);
-      const [row] = await this.db.update(documents).set(updates).where(and(
+      const [row] = await updateAndReturn(this.db, documents, updates as never, and(
         eq(documents.id, id),
         eq(documents.editing_session_id, sessionId),
-        sql`${documents.editing_expires_at} > now()`,
-      )).returning();
+        sql`${documents.editing_expires_at} > CURRENT_TIMESTAMP(6)`,
+      )!);
       return Ok(row ? mapDocumentRow(row) : null);
     } catch (e) {
       getAppLogger().error("[DocumentRepository.updateWithLease]", e);
@@ -132,7 +133,7 @@ export class DocumentRepository implements IDocumentRepository {
     title: string; ownerAssistantId: number; folderId: number | null; sortOrder: number;
   }): Promise<Result<Document>> {
     try {
-      const [row] = await this.db.insert(documents).values({
+      const row = await insertAndReturn(this.db, documents, {
         title: params.title,
         subject_id: source.subject_id,
         folder_id: params.folderId,
@@ -142,7 +143,7 @@ export class DocumentRepository implements IDocumentRepository {
         footer_config: source.footer_config,
         page_config: source.page_config,
         sort_order: params.sortOrder,
-      }).returning();
+      });
       return Ok(mapDocumentRow(row));
     } catch (e) {
       getAppLogger().error("[DocumentRepository.duplicate]", e);
@@ -152,12 +153,12 @@ export class DocumentRepository implements IDocumentRepository {
 
   move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>> {
     return repoTry("DocumentRepository.move", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(documents).set({
+      const [row] = await updateAndReturn(this.db, documents, {
         subject_id: params.subjectId,
         folder_id: params.folderId,
         sort_order: params.sortOrder,
         updatedAt: new Date(),
-      }).where(eq(documents.id, id)).returning();
+      }, eq(documents.id, id));
       if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
       return mapDocumentRow(row);
     });
@@ -184,32 +185,32 @@ export class DocumentRepository implements IDocumentRepository {
       // lease instead of being told "edited on another device" — the holder is the same human, so
       // last-write-wins between their own sessions is acceptable. A *different* assistant must still
       // wait for expiry (their session id and assistant id both differ), preventing cross-user clobber.
-      const [row] = await this.db.update(documents).set({
+      const [row] = await updateAndReturn(this.db, documents, {
         editing_session_id: sessionId,
         editing_by_assistant_id: assistantId,
-        editing_expires_at: sql`now() + (${ttlSeconds} * interval '1 second')`,
-      }).where(and(
+        editing_expires_at: sql`DATE_ADD(CURRENT_TIMESTAMP(6), INTERVAL ${ttlSeconds} SECOND)`,
+      }, and(
         eq(documents.id, id),
         or(
           isNull(documents.editing_expires_at),
-          lt(documents.editing_expires_at, sql`now()`),
+          lt(documents.editing_expires_at, sql`CURRENT_TIMESTAMP(6)`),
           eq(documents.editing_session_id, sessionId),
           eq(documents.editing_by_assistant_id, assistantId),
         ),
-      )).returning();
+      )!);
       return row ? toLeaseRow(row) : null;
     });
   }
 
   refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<LeaseRow | null>> {
     return repoTry("DocumentRepository.refreshLease", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(documents).set({
-        editing_expires_at: sql`now() + (${ttlSeconds} * interval '1 second')`,
-      }).where(and(
+      const [row] = await updateAndReturn(this.db, documents, {
+        editing_expires_at: sql`DATE_ADD(CURRENT_TIMESTAMP(6), INTERVAL ${ttlSeconds} SECOND)`,
+      }, and(
         eq(documents.id, id),
         eq(documents.editing_session_id, sessionId),
-        sql`${documents.editing_expires_at} > now()`,
-      )).returning();
+        sql`${documents.editing_expires_at} > CURRENT_TIMESTAMP(6)`,
+      )!);
       return row ? toLeaseRow(row) : null;
     });
   }
@@ -264,10 +265,7 @@ export class DocumentRepository implements IDocumentRepository {
     return repoTry("DocumentRepository.upsertDocumentShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(documentShares)
         .values({ document_id: documentId, assistant_id: assistantId, permission, shared_by: sharedBy })
-        .onConflictDoUpdate({
-          target: [documentShares.document_id, documentShares.assistant_id],
-          set: { permission, shared_by: sharedBy },
-        });
+        .onDuplicateKeyUpdate({ set: { permission, shared_by: sharedBy } });
       return;
     });
   }

@@ -11,14 +11,14 @@ export class EnrollmentQueryRepository implements IEnrollmentQueryRepository {
 
   findEnrolledStudents(subjectId: number): Promise<Result<EnrolledStudentRow[]>> {
     return repoTry("EnrollmentQueryRepository.findEnrolledStudents", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(
-        sql`SELECT st.id, st."firstName", st."lastName", st."indexNumber", st.smer, st."enrollmentYear"
+      const [result] = await this.db.execute(
+        sql`SELECT st.id, st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear
             FROM student_subjects ss
             JOIN students st ON st.id = ss.student_id
-            WHERE ss.subject_id = ${subjectId} AND st."isActive" = true
-            ORDER BY st."lastName", st."firstName"`,
+            WHERE ss.subject_id = ${subjectId} AND st.isActive = true
+            ORDER BY st.lastName, st.firstName`,
       );
-      return result.rows as unknown as EnrolledStudentRow[];
+      return result as unknown as EnrolledStudentRow[];
     });
   }
 }

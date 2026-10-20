@@ -8,6 +8,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 // Safe subset — never read passwordHash / totpSecret for display
 //
@@ -113,9 +114,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   setEnrollCode(subjectId: number, enrollCode: string): Promise<Result<Subject>> {
     return repoTry("SubjectBaseRepository.setEnrollCode", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(subjects)
-        .set({ enrollCode })
-        .where(eq(subjects.id, subjectId)).returning();
+      const [row] = await updateAndReturn(this.db, subjects, { enrollCode }, eq(subjects.id, subjectId));
       return rowToSubject(row);
     });
   }
@@ -141,7 +140,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         weeklyHours: data.weeklyHours ?? {},
         studyProgramId: data.studyProgramId ?? null,
       };
-      const [row] = await this.db.insert(subjects).values(insert).returning();
+      const row = await insertAndReturn(this.db, subjects, insert);
       const result = rowToSubject(row);
       if (data.assistant) result.assistant = data.assistant;
       return Ok(result);
@@ -153,7 +152,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   update(subject: Subject): Promise<Result<Subject>> {
     return repoTry("SubjectBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(subjects).set({
+      const [row] = await updateAndReturn(this.db, subjects, {
         name: subject.name, code: subject.code,
         academicYear: subject.academicYear, sortOrder: subject.sortOrder,
         absenceThreshold: subject.absenceThreshold,
@@ -166,7 +165,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         weeklyHours: subject.weeklyHours,
         studyProgramId: subject.studyProgramId,
         // smer intentionally excluded — immutable after creation
-      }).where(eq(subjects.id, subject.id)).returning();
+      }, eq(subjects.id, subject.id));
       const result = rowToSubject(row);
       result.assistant = subject.assistant;
       return result;
@@ -222,11 +221,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
     if (orderedIds.length === 0) return Ok(undefined);
     try {
-      // The THEN ordinals are bound as untyped parameters, which Postgres infers as `text` — writing
-      // that straight into the integer `sort_order` fails with 42804 ("column is of type integer but
-      // expression is of type text"). Cast each ordinal so the CASE resolves to integer.
+      // The THEN ordinals are integer parameters in MySQL, so this CASE remains numeric.
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}::integer`),
+        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}`),
         sql` `,
       )} END`;
       await this.db.update(subjects)

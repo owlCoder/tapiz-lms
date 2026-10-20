@@ -16,15 +16,18 @@ export class CourseDesignRepository implements ICourseDesignRepository {
 
   async saveDraft(subjectId: number, assistantId: number, baseVersion: number, plan: CourseDesignPlan): Promise<CourseDesignStoredState | null> {
     return this.db.transaction(async (tx) => {
-      await tx.insert(courseDesigns).values({ subjectId }).onConflictDoNothing();
+      await tx.insert(courseDesigns).values({ subjectId }).onDuplicateKeyUpdate({ set: { subjectId } });
       const now = new Date();
-      const [row] = await tx.update(courseDesigns).set({
+      const [current] = await tx.select().from(courseDesigns).where(eq(courseDesigns.subjectId, subjectId)).for("update");
+      if (!current || current.version !== baseVersion) return null;
+      await tx.update(courseDesigns).set({
         draftPlan: plan,
         draftBaseVersion: baseVersion,
         draftAssistantId: assistantId,
         draftUpdatedAt: now,
         updatedAt: now,
-      }).where(and(eq(courseDesigns.subjectId, subjectId), eq(courseDesigns.version, baseVersion))).returning();
+      }).where(and(eq(courseDesigns.subjectId, subjectId), eq(courseDesigns.version, baseVersion)));
+      const [row] = await tx.select().from(courseDesigns).where(eq(courseDesigns.subjectId, subjectId)).limit(1);
       return row ? mapState(row) : null;
     });
   }
@@ -56,7 +59,7 @@ export class CourseDesignRepository implements ICourseDesignRepository {
         scheduleChanges: [],
       };
       const now = new Date();
-      const [updated] = await tx.update(courseDesigns).set({
+      await tx.update(courseDesigns).set({
         publishedPlan,
         draftPlan: null,
         draftBaseVersion: null,
@@ -65,14 +68,15 @@ export class CourseDesignRepository implements ICourseDesignRepository {
         version: row.version + 1,
         publishedAt: now,
         updatedAt: now,
-      }).where(and(eq(courseDesigns.subjectId, subjectId), eq(courseDesigns.version, row.version))).returning();
+      }).where(and(eq(courseDesigns.subjectId, subjectId), eq(courseDesigns.version, row.version)));
+      const [updated] = await tx.select().from(courseDesigns).where(eq(courseDesigns.subjectId, subjectId)).limit(1);
       void assistantId;
       return updated ? mapState(updated) : null;
     });
   }
 }
 
-async function applyScheduleChange(db: Pick<Db, "update">, subjectId: number, change: CourseDesignScheduleChange): Promise<boolean> {
+async function applyScheduleChange(db: Db | Parameters<Parameters<Db["transaction"]>[0]>[0], subjectId: number, change: CourseDesignScheduleChange): Promise<boolean> {
   const [kind, rawId] = change.nodeKey.split(":");
   const id = Number(rawId);
   const availableFrom = change.availableFrom === undefined ? undefined : toDate(change.availableFrom);
@@ -82,25 +86,28 @@ async function applyScheduleChange(db: Pick<Db, "update">, subjectId: number, ch
     const values: Partial<typeof materials.$inferInsert> = {};
     if (availableFrom !== undefined) values.publishAt = availableFrom;
     if (availableUntil !== undefined) values.expiresAt = availableUntil;
-    const rows = await db.update(materials).set({ ...values, updatedAt: new Date() })
-      .where(and(eq(materials.id, id), eq(materials.subject_id, subjectId))).returning({ id: materials.id });
-    return rows.length === 1;
+    const [existing] = await db.select({ id: materials.id }).from(materials).where(and(eq(materials.id, id), eq(materials.subject_id, subjectId))).for("update").limit(1);
+    if (!existing) return false;
+    await db.update(materials).set({ ...values, updatedAt: new Date() }).where(and(eq(materials.id, id), eq(materials.subject_id, subjectId)));
+    return true;
   }
   if (kind === "quiz") {
     const values: Partial<typeof quizzes.$inferInsert> = {};
     if (availableFrom !== undefined) values.opensAt = availableFrom;
     if (availableUntil !== undefined) values.closesAt = availableUntil;
-    const rows = await db.update(quizzes).set({ ...values, updatedAt: new Date() })
-      .where(and(eq(quizzes.id, id), eq(quizzes.subject_id, subjectId))).returning({ id: quizzes.id });
-    return rows.length === 1;
+    const [existing] = await db.select({ id: quizzes.id }).from(quizzes).where(and(eq(quizzes.id, id), eq(quizzes.subject_id, subjectId))).for("update").limit(1);
+    if (!existing) return false;
+    await db.update(quizzes).set({ ...values, updatedAt: new Date() }).where(and(eq(quizzes.id, id), eq(quizzes.subject_id, subjectId)));
+    return true;
   }
   if (kind === "activity") {
     const values: Partial<typeof practicalActivities.$inferInsert> = {};
     if (availableFrom !== undefined) values.visibleFrom = availableFrom;
     if (availableUntil !== undefined) values.uploadsCloseAt = availableUntil;
-    const rows = await db.update(practicalActivities).set({ ...values, updatedAt: new Date() })
-      .where(and(eq(practicalActivities.id, id), eq(practicalActivities.subject_id, subjectId))).returning({ id: practicalActivities.id });
-    return rows.length === 1;
+    const [existing] = await db.select({ id: practicalActivities.id }).from(practicalActivities).where(and(eq(practicalActivities.id, id), eq(practicalActivities.subject_id, subjectId))).for("update").limit(1);
+    if (!existing) return false;
+    await db.update(practicalActivities).set({ ...values, updatedAt: new Date() }).where(and(eq(practicalActivities.id, id), eq(practicalActivities.subject_id, subjectId)));
+    return true;
   }
   return kind === "syllabus" && change.availableFrom === undefined && change.availableUntil === undefined;
 }

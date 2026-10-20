@@ -8,6 +8,7 @@ import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
 import { repoTry } from "../repoTry";
+import { mysqlRows } from "../shared/mysqlWrites";
 
 function toStringSafe(value: unknown): string {
   return value == null ? "" : String(value);
@@ -27,39 +28,39 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       const [totals, perSession, perStudent] = await Promise.all([
         this.db.execute(
           sql`SELECT
-                (SELECT COUNT(*)::int FROM student_subjects WHERE subject_id = ${subjectId}) AS students,
-                (SELECT COUNT(*)::int FROM sessions         WHERE subject_id = ${subjectId}) AS sessions,
-                (SELECT COUNT(a.id)::int FROM attendances a
+                (SELECT COUNT(*) FROM student_subjects WHERE subject_id = ${subjectId}) AS students,
+                (SELECT COUNT(*) FROM sessions         WHERE subject_id = ${subjectId}) AS sessions,
+                (SELECT COUNT(a.id) FROM attendances a
                    INNER JOIN sessions s ON a.session_id = s.id
                    WHERE s.subject_id = ${subjectId})                                        AS attendances`,
         ),
         this.db.execute(
-          sql`SELECT s.id AS "sessionId", s."sessionNumber", s."sessionType", COUNT(a.id)::int AS count
+          sql`SELECT s.id AS sessionId, s.sessionNumber, s.sessionType, COUNT(a.id) AS count
               FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
               WHERE s.subject_id = ${subjectId}
-              GROUP BY s.id, s."sessionNumber", s."sessionType"
-              ORDER BY s."sessionNumber" ASC`,
+              GROUP BY s.id, s.sessionNumber, s.sessionType
+              ORDER BY s.sessionNumber ASC`,
         ),
         this.db.execute(
-          sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
-                     COALESCE(COUNT(a.id),0)::text AS count
+          sql`SELECT st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear,
+                     CAST(COALESCE(COUNT(a.id),0) AS CHAR) AS count
               FROM student_subjects ss
               JOIN students st ON st.id = ss.student_id
               LEFT JOIN sessions s ON s.subject_id = ss.subject_id
               LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
               WHERE ss.subject_id = ${subjectId}
-              GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-              ORDER BY st."indexNumber" ASC`,
+              GROUP BY st.id, st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear
+              ORDER BY st.indexNumber ASC`,
         ),
       ]);
-      const t = totals.rows[0] as { students: number; sessions: number; attendances: number } | undefined;
-      const perSessionRows = (perSession.rows as Array<Record<string, unknown>>).map(r => ({
+      const t = mysqlRows<{ students: number; sessions: number; attendances: number }>(totals)[0];
+      const perSessionRows = mysqlRows<Record<string, unknown>>(perSession).map(r => ({
         sessionId: toStringSafe(r.sessionId),
         sessionNumber: toStringSafe(r.sessionNumber),
         sessionType: toStringSafe(r.sessionType),
         count: toStringSafe(r.count),
       }));
-      const perStudentRows = (perStudent.rows as Array<Record<string, unknown>>).map(r => ({
+      const perStudentRows = mysqlRows<Record<string, unknown>>(perStudent).map(r => ({
         firstName: toStringSafe(r.firstName),
         lastName: toStringSafe(r.lastName),
         indexNumber: toStringSafe(r.indexNumber),
@@ -90,21 +91,21 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       const orderExpr = (() => {
         const dir = sortDir === "desc" ? sql`DESC` : sql`ASC`;
         switch (sortKey) {
-          case "student": return sql`st."lastName" ${dir}, st."firstName" ${dir}`;
-          case "index":   return sql`st."indexNumber"::int ${dir}, st."smer" ASC`;
+          case "student": return sql`st.lastName ${dir}, st.firstName ${dir}`;
+          case "index":   return sql`CAST(st.indexNumber AS UNSIGNED) ${dir}, st.smer ASC`;
           case "count":
           case "ratio":   return sql`att_count ${dir}`;
           case "status": {
             // sort by absences ascending maps to status order Ispunio→Rizik→Nedovoljno
             const statusDir = sortDir === "asc" ? sql`ASC` : sql`DESC`;
-            return sql`((SELECT COUNT(*)::int FROM sessions WHERE subject_id = ${subjectId}) - att_count) ${statusDir}`;
+            return sql`((SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId}) - att_count) ${statusDir}`;
           }
-          default:        return sql`st."indexNumber"::int ASC`;
+          default:        return sql`CAST(st.indexNumber AS UNSIGNED) ASC`;
         }
       })();
 
       const searchCond = search
-        ? sql`AND (st."lastName" ILIKE ${"%" + search + "%"} OR st."firstName" ILIKE ${"%" + search + "%"} OR st."indexNumber"::text ILIKE ${"%" + search + "%"})`
+        ? sql`AND (LOWER(st.lastName) LIKE LOWER(${"%" + search + "%"}) OR LOWER(st.firstName) LIKE LOWER(${"%" + search + "%"}) OR CAST(st.indexNumber AS CHAR) LIKE ${"%" + search + "%"})`
         : sql``;
 
       const metaResult = await this.db.execute(
@@ -114,25 +115,25 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
                WHERE ss.subject_id = ${subjectId} ${searchCond}) AS cnt,
               (SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId})  AS sessions`,
       );
-      const meta = metaResult.rows[0] as { cnt?: string; sessions?: string } | undefined;
+      const meta = mysqlRows<{ cnt?: string; sessions?: string }>(metaResult)[0];
       const total         = parseInt(meta?.cnt      ?? "0");
       const totalSessions = parseInt(meta?.sessions ?? "0");
 
       const offset = (query.page - 1) * query.limit;
       const rows = await this.db.execute(
-        sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
+            sql`SELECT st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear,
                    COALESCE(COUNT(a.id), 0) AS att_count
             FROM student_subjects ss
             JOIN students st ON st.id = ss.student_id
             LEFT JOIN sessions s ON s.subject_id = ss.subject_id
             LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
             WHERE ss.subject_id = ${subjectId} ${searchCond}
-            GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+            GROUP BY st.id, st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear
             ORDER BY ${orderExpr}
             LIMIT ${query.limit} OFFSET ${offset}`,
       );
 
-      const data: StudentStatsRow[] = (rows.rows as Array<Record<string, unknown>>).map((r) => {
+      const data: StudentStatsRow[] = mysqlRows<Record<string, unknown>>(rows).map((r) => {
         const count = toNumberSafe(r.att_count);
         const absences = totalSessions - count;
         const ratio = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
@@ -173,32 +174,29 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       // and fetch session list in a lateral subquery — avoids 3 round-trips + JS set-building.
       const [sessionResult, matrixResult] = await Promise.all([
         this.db.execute(
-          sql`SELECT id, "sessionNumber" FROM sessions WHERE subject_id = ${subjectId} ORDER BY "sessionNumber" ASC`,
+          sql`SELECT id, sessionNumber FROM sessions WHERE subject_id = ${subjectId} ORDER BY sessionNumber ASC`,
         ),
         this.db.execute(
-          sql`SELECT
-                st.id                                                   AS "studentId",
-                st."firstName", st."lastName", st."indexNumber",
-                st."smer", st."enrollmentYear",
-                COALESCE(
-                  json_object_agg(s.id::text, TRUE) FILTER (WHERE a.id IS NOT NULL),
-                  '{}'::json
-                )                                                       AS sessions,
-                COUNT(a.id)::int                                        AS "totalCount"
+          sql`SELECT st.id AS studentId, st.firstName, st.lastName, st.indexNumber,
+                     st.smer, st.enrollmentYear, COALESCE(att.sessions, JSON_OBJECT()) AS sessions,
+                     COALESCE(att.totalCount, 0) AS totalCount
               FROM student_subjects ss
               JOIN students st ON st.id = ss.student_id
-              LEFT JOIN sessions s  ON s.subject_id = ${subjectId}
-              LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+              LEFT JOIN (
+                SELECT a.student_id, JSON_OBJECTAGG(a.session_id, TRUE) AS sessions, COUNT(*) AS totalCount
+                FROM attendances a JOIN sessions s ON s.id = a.session_id
+                WHERE s.subject_id = ${subjectId}
+                GROUP BY a.student_id
+              ) att ON att.student_id = st.id
               WHERE ss.subject_id = ${subjectId}
-              GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-              ORDER BY st."lastName" ASC, st."firstName" ASC`,
+              ORDER BY st.lastName ASC, st.firstName ASC`,
         ),
       ]);
 
-      const sessionList = sessionResult.rows as { id: number; sessionNumber: number }[];
+      const sessionList = mysqlRows<{ id: number; sessionNumber: number }>(sessionResult);
       const sessionNumbers = sessionList.map(s => s.sessionNumber);
 
-      const rows = (matrixResult.rows as Array<Record<string, unknown>>).map(r => ({
+      const rows = mysqlRows<Record<string, unknown>>(matrixResult).map(r => ({
         studentId:      toNumberSafe(r.studentId),
         firstName:      toStringSafe(r.firstName),
         lastName:       toStringSafe(r.lastName),

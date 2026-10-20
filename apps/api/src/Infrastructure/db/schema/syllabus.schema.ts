@@ -1,19 +1,18 @@
-import {
-  pgTable, serial, varchar, integer, text, timestamp, jsonb, index, uniqueIndex,
-} from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { mysqlTable, int, varchar, longtext, datetime, json, index, uniqueIndex } from "drizzle-orm/mysql-core";
 import { subjects } from "./subject.schema";
 
-export const syllabusWeeks = pgTable("syllabus_weeks", {
-  id:          serial("id").primaryKey(),
-  subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
-  weekNumber:  integer("week_number").notNull(),
+export const syllabusWeeks = mysqlTable("syllabus_weeks", {
+  id:          int("id").autoincrement().primaryKey(),
+  subject_id:  int("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  weekNumber:  int("week_number").notNull(),
   title:       varchar("title", { length: 200 }).notNull(),
-  description: text("description").notNull().default(""),
+  description: longtext("description").notNull().default(sql`('')`),
   // Ids of `materials` rows linked to this week (soft links — a deleted material
   // id is simply skipped when the week is rendered).
-  materialIds: jsonb("material_ids").notNull().default([]),
-  createdAt:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt:   timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  materialIds: json("material_ids").notNull().default([]),
+  createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  updatedAt:   datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   uniqueIndex("uq_syllabus_weeks_subject_week").on(t.subject_id, t.weekNumber),
   index("idx_syllabus_weeks_subject").on(t.subject_id),

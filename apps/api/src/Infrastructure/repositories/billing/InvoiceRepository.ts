@@ -1,6 +1,6 @@
-import { and, desc, eq, ilike, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, lte, like, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { invoices, invoiceLines, invoiceNumberSeq } from "../../db/schema";
+import { invoices, invoiceLines, invoiceNumberSeq, subjects, assistants, licenses } from "../../db/schema";
 import type { Invoice, InvoiceLine, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
 import type {
   IInvoiceRepository, CreateInvoiceData, IssueInvoiceData, CreditNoteData,
@@ -10,11 +10,13 @@ import type { InvoiceListQueryDto } from "../../../Domain/dto/billing/invoiceDto
 import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 type InvoiceRow = typeof invoices.$inferSelect;
 type LineRow = typeof invoiceLines.$inferSelect;
 
 function rowToInvoice(row: InvoiceRow): Invoice {
+  const dateOnly = (value: Date | null) => value ? value.toISOString().slice(0, 10) : null;
   return {
     id: row.id,
     number: row.number ?? null,
@@ -39,9 +41,9 @@ function rowToInvoice(row: InvoiceRow): Invoice {
     vatRateBps: row.vatRateBps,
     vatMinor: row.vatMinor,
     totalMinor: row.totalMinor,
-    issueDate: row.issueDate ?? null,
-    supplyDate: row.supplyDate ?? null,
-    dueDate: row.dueDate ?? null,
+    issueDate: dateOnly(row.issueDate),
+    supplyDate: dateOnly(row.supplyDate),
+    dueDate: dateOnly(row.dueDate),
     pdfStorageKey: row.pdfStorageKey ?? null,
     paidAt: row.paidAt ?? null,
     paymentRef: row.paymentRef ?? null,
@@ -56,6 +58,9 @@ function rowToInvoice(row: InvoiceRow): Invoice {
     updatedAt: row.updatedAt,
   };
 }
+
+const dateOnlyInput = (value: string | null | undefined): Date | null | undefined =>
+  value == null ? value : new Date(`${value}T00:00:00.000Z`);
 
 function rowToLine(row: LineRow): InvoiceLine {
   return {
@@ -108,10 +113,11 @@ export class InvoiceRepository implements IInvoiceRepository {
       if (query.licenseId) filters.push(eq(invoices.licenseId, query.licenseId));
       if (query.boundType) filters.push(eq(invoices.boundType, query.boundType));
       if (typeof query.boundId === "number") filters.push(eq(invoices.boundId, query.boundId));
-      if (query.year) filters.push(ilike(invoices.number, `${query.year}-%`));
+      if (query.year) filters.push(like(invoices.number, `${query.year}-%`));
       if (query.search) {
         const pattern = `%${query.search}%`;
-        filters.push(or(ilike(invoices.number, pattern), ilike(invoices.buyerLegalName, pattern), ilike(invoices.buyerName, pattern))!);
+        const lowered = pattern.toLowerCase();
+        filters.push(or(sql`lower(${invoices.number}) like ${lowered}`, sql`lower(${invoices.buyerLegalName}) like ${lowered}`, sql`lower(${invoices.buyerName}) like ${lowered}`)!);
       }
       const rows = await this.db.select().from(invoices)
         .where(filters.length ? and(...filters) : undefined)
@@ -126,23 +132,29 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async getRevenueAnalytics(fromMonth: string, recentLimit: number): Promise<Result<RevenueAnalyticsRaw>> {
     try {
-      const monthResult = await this.db.execute<{
+      type MonthRow = {
         month: string; paid_total_minor: string | null; paid_count: string;
         issued_total_minor: string | null; issued_count: string;
-      }>(sql`
+      };
+      const [monthRows] = await this.db.execute<MonthRow>(sql`
+        WITH RECURSIVE months (month_start) AS (
+          SELECT CAST(CONCAT(${fromMonth}, '-01') AS DATE)
+          UNION ALL SELECT DATE_ADD(month_start, INTERVAL 1 MONTH) FROM months
+          WHERE month_start < DATE_FORMAT(CURRENT_DATE, '%Y-%m-01')
+        )
         select
-          to_char(m.month, 'YYYY-MM') as month,
-          sum(case when i.status = 'paid' and date_trunc('month', i.paid_at) = m.month then i.total_minor else 0 end)::bigint as paid_total_minor,
-          count(*) filter (where i.status = 'paid' and date_trunc('month', i.paid_at) = m.month) as paid_count,
-          sum(case when i.status in ('issued', 'paid') and date_trunc('month', i.issue_date) = m.month then i.total_minor else 0 end)::bigint as issued_total_minor,
-          count(*) filter (where i.status in ('issued', 'paid') and date_trunc('month', i.issue_date) = m.month) as issued_count
-        from generate_series(date_trunc('month', ${fromMonth}::date), date_trunc('month', now()), interval '1 month') as m(month)
+          DATE_FORMAT(m.month_start, '%Y-%m') as month,
+          SUM(CASE WHEN i.status = 'paid' AND DATE_FORMAT(i.paid_at, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m') THEN i.total_minor ELSE 0 END) as paid_total_minor,
+          SUM(CASE WHEN i.status = 'paid' AND DATE_FORMAT(i.paid_at, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m') THEN 1 ELSE 0 END) as paid_count,
+          SUM(CASE WHEN i.status IN ('issued', 'paid') AND DATE_FORMAT(i.issue_date, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m') THEN i.total_minor ELSE 0 END) as issued_total_minor,
+          SUM(CASE WHEN i.status IN ('issued', 'paid') AND DATE_FORMAT(i.issue_date, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m') THEN 1 ELSE 0 END) as issued_count
+        from months as m
         left join ${invoices} as i
-          on date_trunc('month', i.paid_at) = m.month or date_trunc('month', i.issue_date) = m.month
-        group by m.month
-        order by m.month asc
-      `);
-      const months: MonthlyRevenueBucket[] = monthResult.rows.map((r) => ({
+          on DATE_FORMAT(i.paid_at, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m') OR DATE_FORMAT(i.issue_date, '%Y-%m') = DATE_FORMAT(m.month_start, '%Y-%m')
+        group by m.month_start
+        order by m.month_start asc
+      `) as unknown as [MonthRow[], unknown];
+      const months: MonthlyRevenueBucket[] = monthRows.map((r) => ({
         month: r.month,
         paidTotalMinor: Number(r.paid_total_minor ?? 0),
         paidCount: Number(r.paid_count),
@@ -150,42 +162,50 @@ export class InvoiceRepository implements IInvoiceRepository {
         issuedCount: Number(r.issued_count),
       }));
 
-      const [planResult, boundResult, outstandingResult, overdueResult, allTimeResult, recentRows] = await Promise.all([
+      const [planExec, boundExec, outstandingExec, overdueExec, allTimeExec, recentRows] = await Promise.all([
         this.db.execute<{ plan: string | null; paid_total_minor: string; paid_count: string }>(sql`
-          select plan, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
-          from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+          select plan, sum(total_minor) as paid_total_minor, count(*) as paid_count
+          from ${invoices} where status = 'paid' and paid_at >= CAST(CONCAT(${fromMonth}, '-01') AS DATE)
           group by plan
         `),
         this.db.execute<{ bound_type: string | null; paid_total_minor: string; paid_count: string }>(sql`
-          select bound_type, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
-          from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+          select bound_type, sum(total_minor) as paid_total_minor, count(*) as paid_count
+          from ${invoices} where status = 'paid' and paid_at >= CAST(CONCAT(${fromMonth}, '-01') AS DATE)
           group by bound_type
         `),
         this.db.execute<{ total_minor: string; cnt: string }>(sql`
-          select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
+          select coalesce(sum(total_minor), 0) as total_minor, count(*) as cnt
           from ${invoices} where status = 'issued' and paid_at is null
         `),
         this.db.execute<{ total_minor: string; cnt: string }>(sql`
-          select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
-          from ${invoices} where status = 'issued' and paid_at is null and due_date < current_date
+          select coalesce(sum(total_minor), 0) as total_minor, count(*) as cnt
+          from ${invoices} where status = 'issued' and paid_at is null and due_date < CURRENT_DATE
         `),
         this.db.execute<{ total_minor: string }>(sql`
-          select coalesce(sum(total_minor), 0)::bigint as total_minor from ${invoices} where status = 'paid'
+          select coalesce(sum(total_minor), 0) as total_minor from ${invoices} where status = 'paid'
         `),
         this.db.select().from(invoices)
           .where(eq(invoices.status, "paid"))
           .orderBy(desc(invoices.paidAt))
           .limit(recentLimit),
       ]);
-      const byPlan: RevenueBreakdownRow[] = planResult.rows.map((r) => ({
+      type PlanRow = { plan: string | null; paid_total_minor: string; paid_count: string };
+      type BoundRow = { bound_type: string | null; paid_total_minor: string; paid_count: string };
+      type TotalCountRow = { total_minor: string; cnt: string };
+      const [planRowsResult] = planExec as unknown as [PlanRow[], unknown];
+      const [boundRowsResult] = boundExec as unknown as [BoundRow[], unknown];
+      const [outstandingRowsResult] = outstandingExec as unknown as [TotalCountRow[], unknown];
+      const [overdueRowsResult] = overdueExec as unknown as [TotalCountRow[], unknown];
+      const [allTimeRowsResult] = allTimeExec as unknown as [{ total_minor: string }[], unknown];
+      const byPlan: RevenueBreakdownRow[] = planRowsResult.map((r) => ({
         key: r.plan, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
       }));
-      const byBoundType: RevenueBreakdownRow[] = boundResult.rows.map((r) => ({
+      const byBoundType: RevenueBreakdownRow[] = boundRowsResult.map((r) => ({
         key: r.bound_type, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
       }));
-      const outstandingRow = outstandingResult.rows[0];
-      const overdueRow = overdueResult.rows[0];
-      const allTimeRow = allTimeResult.rows[0];
+      const outstandingRow = outstandingRowsResult[0]!;
+      const overdueRow = overdueRowsResult[0]!;
+      const allTimeRow = allTimeRowsResult[0]!;
 
       return Ok({
         months,
@@ -212,15 +232,15 @@ export class InvoiceRepository implements IInvoiceRepository {
    */
   async getFacultySeatUsage(facultyId: number): Promise<Result<SeatUsageRow>> {
     try {
-      const result = await this.db.execute<{ subjects_used: number; max_subjects: number | null }>(sql`
+      const [rows] = await this.db.execute<{ subjects_used: number; max_subjects: number | null }>(sql`
         select
-          (select count(*)::int from subjects sub join assistants a on a.id = sub.assistant_id
-            where a."facultyId" = ${facultyId}) as subjects_used,
-          (select max_subjects from licenses
+          (select count(*) from ${subjects} sub join ${assistants} a on a.id = sub.assistant_id
+            where a.facultyId = ${facultyId}) as subjects_used,
+          (select max_subjects from ${licenses}
             where bound_type = 'faculty' and bound_id = ${facultyId} and status = 'active'
-            order by activated_at desc nulls last limit 1) as max_subjects
-      `);
-      const row = result.rows[0];
+            order by activated_at desc limit 1) as max_subjects
+      `) as unknown as [Array<{ subjects_used: number; max_subjects: number | null }>, unknown];
+      const row = rows[0];
       return Ok({ subjectsUsed: row?.subjects_used ?? 0, maxSubjects: row?.max_subjects ?? null });
     } catch (err) {
       this.logger.error("[InvoiceRepository.getFacultySeatUsage]", err);
@@ -254,11 +274,11 @@ export class InvoiceRepository implements IInvoiceRepository {
   async createDraft(data: CreateInvoiceData): Promise<Result<InvoiceWithLines>> {
     try {
       const result = await this.db.transaction(async (tx) => {
-        const [inv] = await tx.insert(invoices).values({
+        const inv = await insertAndReturn(tx, invoices, {
           ...buyerAndMoneyFields(data),
           status: "draft",
           issuedBy: data.issuedBy ?? null,
-        }).returning();
+        });
         const lineRows = await this.insertLines(tx, inv.id, data);
         return { ...rowToInvoice(inv), lines: lineRows.map(rowToLine) };
       });
@@ -273,10 +293,10 @@ export class InvoiceRepository implements IInvoiceRepository {
     try {
       const result = await this.db.transaction(async (tx) => {
         // Update polja nacrta (number/status/sellerSnapshot ostaju netaknuti).
-        const [inv] = await tx.update(invoices).set({
+        const [inv] = await updateAndReturn(tx, invoices, {
           ...buyerAndMoneyFields(data),
           updatedAt: new Date(),
-        }).where(eq(invoices.id, id)).returning();
+        }, eq(invoices.id, id));
         if (!inv) return null;
         // Zameni stavke: obriši stare → ubaci nove (isti helper kao createDraft).
         await tx.delete(invoiceLines).where(eq(invoiceLines.invoiceId, id));
@@ -299,15 +319,15 @@ export class InvoiceRepository implements IInvoiceRepository {
         // Conditional on status still being "draft" — guards against a concurrent issueInvoice
         // call for the same draft winning the race and overwriting this transaction's write
         // (which would silently burn/orphan a legally-sequential invoice number).
-        const [inv] = await tx.update(invoices).set({
+        const [inv] = await updateAndReturn(tx, invoices, {
           number,
           status: "issued",
-          issueDate: data.issueDate,
-          supplyDate: data.supplyDate,
-          dueDate: data.dueDate,
+          issueDate: dateOnlyInput(data.issueDate),
+          supplyDate: dateOnlyInput(data.supplyDate),
+          dueDate: dateOnlyInput(data.dueDate),
           sellerSnapshot: data.sellerSnapshot,
           updatedAt: new Date(),
-        }).where(and(eq(invoices.id, data.invoiceId), eq(invoices.status, "draft"))).returning();
+        }, and(eq(invoices.id, data.invoiceId), eq(invoices.status, "draft"))!);
         return inv;
       });
       if (!row) return Ok(null);
@@ -320,9 +340,7 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async setPdfStorageKey(id: number, key: string): Promise<Result<Invoice>> {
     try {
-      const [row] = await this.db.update(invoices)
-        .set({ pdfStorageKey: key, updatedAt: new Date() })
-        .where(eq(invoices.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, invoices, { pdfStorageKey: key, updatedAt: new Date() }, eq(invoices.id, id));
       if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       return Ok(rowToInvoice(row));
     } catch (err) {
@@ -333,9 +351,7 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async setLicenseId(id: number, licenseId: number): Promise<Result<Invoice>> {
     try {
-      const [row] = await this.db.update(invoices)
-        .set({ licenseId, updatedAt: new Date() })
-        .where(eq(invoices.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, invoices, { licenseId, updatedAt: new Date() }, eq(invoices.id, id));
       if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       return Ok(rowToInvoice(row));
     } catch (err) {
@@ -346,9 +362,7 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice | null>> {
     try {
-      const [row] = await this.db.update(invoices)
-        .set({ status: "paid", paidAt, paymentRef, updatedAt: new Date() })
-        .where(and(eq(invoices.id, id), eq(invoices.status, "issued"))).returning();
+      const [row] = await updateAndReturn(this.db, invoices, { status: "paid", paidAt, paymentRef, updatedAt: new Date() }, and(eq(invoices.id, id), eq(invoices.status, "issued"))!);
       return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
       this.logger.error("[InvoiceRepository.markPaid]", err);
@@ -363,7 +377,7 @@ export class InvoiceRepository implements IInvoiceRepository {
           eq(invoices.status, "issued"),
           isNull(invoices.paidAt),
           isNotNull(invoices.dueDate),
-          lte(invoices.dueDate, onOrBefore),
+          lte(invoices.dueDate, dateOnlyInput(onOrBefore)!),
         ))
         // Oldest first: the most overdue invoice is the one that matters if the limit truncates.
         .orderBy(invoices.dueDate)
@@ -377,17 +391,16 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async advanceDunningStage(id: number, fromStage: number, sentAt: Date): Promise<Result<boolean>> {
     try {
-      const [row] = await this.db.update(invoices)
-        .set({ dunningStage: fromStage + 1, dunningLastSentAt: sentAt, updatedAt: new Date() })
+      const [row] = await updateAndReturn(this.db, invoices,
+        { dunningStage: fromStage + 1, dunningLastSentAt: sentAt, updatedAt: new Date() },
         // Conditional on the stage AND on still being unpaid — a payment that lands mid-send
         // must not be followed by a stage bump that implies another reminder went out.
-        .where(and(
+        and(
           eq(invoices.id, id),
           eq(invoices.dunningStage, fromStage),
           eq(invoices.status, "issued"),
           isNull(invoices.paidAt),
-        ))
-        .returning({ id: invoices.id });
+        )!);
       return Ok(Boolean(row));
     } catch (err) {
       this.logger.error("[InvoiceRepository.advanceDunningStage]", err);
@@ -397,9 +410,9 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   async markVoid(id: number, reason: string): Promise<Result<Invoice | null>> {
     try {
-      const [row] = await this.db.update(invoices)
-        .set({ status: "void", voidReason: reason, voidedAt: new Date(), updatedAt: new Date() })
-        .where(and(eq(invoices.id, id), inArray(invoices.status, ["draft", "issued", "paid"]))).returning();
+      const [row] = await updateAndReturn(this.db, invoices,
+        { status: "void", voidReason: reason, voidedAt: new Date(), updatedAt: new Date() },
+        and(eq(invoices.id, id), inArray(invoices.status, ["draft", "issued", "paid"]))!);
       return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
       this.logger.error("[InvoiceRepository.markVoid]", err);
@@ -413,17 +426,17 @@ export class InvoiceRepository implements IInvoiceRepository {
         const seq = await this.nextSeq(tx, year);
         const number = `${year}-${String(seq).padStart(6, "0")}`;
         const issueDate = new Date().toISOString().slice(0, 10);
-        const [inv] = await tx.insert(invoices).values({
+        const inv = await insertAndReturn(tx, invoices, {
           ...buyerAndMoneyFields(data),
           number,
           status: "issued",
           sellerSnapshot: data.sellerSnapshot,
-          issueDate,
-          supplyDate: issueDate,
-          dueDate: issueDate,
+          issueDate: dateOnlyInput(issueDate),
+          supplyDate: dateOnlyInput(issueDate),
+          dueDate: dateOnlyInput(issueDate),
           issuedBy: data.issuedBy ?? null,
           creditNoteOfId: data.creditNoteOfId,
-        }).returning();
+        });
         const lineRows = await this.insertLines(tx, inv.id, data);
         return { ...rowToInvoice(inv), lines: lineRows.map(rowToLine) };
       });
@@ -438,14 +451,13 @@ export class InvoiceRepository implements IInvoiceRepository {
 
   /** Gap-free, concurrency-safe sledeći redni broj za godinu (upsert lock serijalizuje). */
   private async nextSeq(tx: Parameters<Parameters<Db["transaction"]>[0]>[0], year: number): Promise<number> {
-    const [seqRow] = await tx
+    await tx
       .insert(invoiceNumberSeq)
       .values({ year, lastSeq: 1 })
-      .onConflictDoUpdate({
-        target: invoiceNumberSeq.year,
-        set: { lastSeq: sql`${invoiceNumberSeq.lastSeq} + 1` },
-      })
-      .returning({ lastSeq: invoiceNumberSeq.lastSeq });
+      .onDuplicateKeyUpdate({ set: { lastSeq: sql`${invoiceNumberSeq.lastSeq} + 1` } });
+    const [seqRow] = await tx.select().from(invoiceNumberSeq)
+      .where(eq(invoiceNumberSeq.year, year)).for("update");
+    if (!seqRow) throw new Error(`Could not lock invoice sequence for year ${year}`);
     return seqRow.lastSeq;
   }
 
@@ -455,8 +467,8 @@ export class InvoiceRepository implements IInvoiceRepository {
     data: CreateInvoiceData,
   ): Promise<LineRow[]> {
     if (!data.lines.length) return [];
-    return tx.insert(invoiceLines).values(
-      data.lines.map((l, idx) => ({
+    const rows: LineRow[] = [];
+    for (const [idx, l] of data.lines.entries()) rows.push(await insertAndReturn(tx, invoiceLines, {
         invoiceId,
         description: l.description,
         quantity: l.quantity,
@@ -466,7 +478,7 @@ export class InvoiceRepository implements IInvoiceRepository {
         lineVatMinor: l.lineVatMinor,
         lineTotalMinor: l.lineTotalMinor,
         sortOrder: idx,
-      })),
-    ).returning();
+      }));
+    return rows;
   }
 }

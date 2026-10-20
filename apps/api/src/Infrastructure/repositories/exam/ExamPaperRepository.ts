@@ -22,6 +22,7 @@ import { ErrCode, ErrCodeFrom, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
 import { finalizeExamPaperStatus } from "../../../Domain/services/exam/examPaperAssembly";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function mapExportMetadata(value: StoredExamPaperExportMetadata): ExamPaperExportMetadata {
   return {
@@ -99,8 +100,8 @@ export class ExamPaperRepository implements IExamPaperRepository {
       const rows = await this.db
         .select({
           pkg: examPaperPackages,
-          questionCount: sql<number>`COUNT(${examPaperQuestions.id})::int`,
-          totalPoints: sql<number>`COALESCE(SUM(${examPaperQuestions.points}), 0)::float8`,
+          questionCount: sql<number>`COUNT(${examPaperQuestions.id})`,
+          totalPoints: sql<number>`COALESCE(SUM(${examPaperQuestions.points}), 0)`,
         })
         .from(examPaperPackages)
         .leftJoin(examPaperQuestions, eq(examPaperQuestions.package_id, examPaperPackages.id))
@@ -136,7 +137,7 @@ export class ExamPaperRepository implements IExamPaperRepository {
   async createSnapshot(createdBy: number, input: ExamPaperSnapshotInput): Promise<Result<ExamPaperPackageDto>> {
     try {
       return Ok(await this.db.transaction(async (tx) => {
-        const [packageRow] = await tx.insert(examPaperPackages).values({
+        const packageRow = await insertAndReturn(tx, examPaperPackages, {
           subject_id: input.subjectId,
           exam_term_id: input.examTermId,
           title: input.title,
@@ -148,7 +149,7 @@ export class ExamPaperRepository implements IExamPaperRepository {
           snapshot_hash: input.snapshotHash,
           export_metadata: input.exportMetadata as StoredExamPaperExportMetadata,
           created_by: createdBy,
-        }).returning();
+        });
 
         await tx.insert(examPaperQuestions).values(input.questions.map((question) => ({
           package_id: packageRow.id,
@@ -211,13 +212,13 @@ export class ExamPaperRepository implements IExamPaperRepository {
         answerKey: { ...current.export_metadata.answerKey, status: "ready", generatedAt: finalizedAt.toISOString() },
         printPackage: { ...current.export_metadata.printPackage, status: "ready", generatedAt: finalizedAt.toISOString() },
       };
-      const [updated] = await this.db.update(examPaperPackages).set({
+      const [updated] = await updateAndReturn(this.db, examPaperPackages, {
         status: "finalized",
         version: sql`${examPaperPackages.version} + ${transition.versionDelta}`,
         finalized_by: finalizedBy,
         finalized_at: finalizedAt,
         export_metadata: readyMetadata,
-      }).where(and(eq(examPaperPackages.id, packageId), eq(examPaperPackages.status, "draft"))).returning();
+      }, and(eq(examPaperPackages.id, packageId), eq(examPaperPackages.status, "draft"))!);
 
       if (!updated) return this.getById(packageId);
       return this.getById(updated.id);

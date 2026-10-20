@@ -9,6 +9,7 @@ import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { invalidate } from "../../cache/cacheHelper";
 import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToQuiz(row: typeof quizzes.$inferSelect): Quiz {
   return Object.assign(new Quiz(), row);
@@ -19,9 +20,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
 
   async create(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
     try {
-      const [row] = await this.db
-        .insert(quizzes)
-        .values({
+      const row = await insertAndReturn(this.db, quizzes, {
           title:            dto.title,
           subject_id:       subjectId,
           assistant_id:     assistantId,
@@ -41,8 +40,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
           lockdownMode:     dto.lockdownMode ?? false,
           drawBankId:       dto.drawBankId ?? null,
           drawTagIds:       dto.drawTagIds ?? null,
-        })
-        .returning();
+        });
 
       if (dto.questionIds && dto.questionIds.length > 0) {
         await this.db.insert(quizQuestions).values(
@@ -78,11 +76,8 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       if (dto.drawBankId       !== undefined) values.drawBankId       = dto.drawBankId;
       if (dto.drawTagIds       !== undefined) values.drawTagIds       = dto.drawTagIds;
 
-      const [row] = await this.db
-        .update(quizzes)
-        .set(values)
-        .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, quizzes, values,
+        and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId))!);
 
       if (!row) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
 
@@ -106,11 +101,9 @@ export class QuizWriteRepository implements IQuizWriteRepository {
 
   async delete(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const result = await this.db
-        .delete(quizzes)
-        .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
+      const result = await deleteAndReturn(this.db, quizzes, and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId))!);
       await Promise.all([invalidate(quizQuestionsKey(id)), invalidate(quizDetailKey(id))]);
-      return Ok((result.rowCount ?? 0) > 0);
+      return Ok(result.length > 0);
     } catch (err) {
       this.logger.error("[QuizWriteRepository.delete]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);

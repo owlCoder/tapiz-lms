@@ -21,10 +21,10 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
 
   listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>> {
     return repoTry("StudentSheetQueryRepository.listSubjectsWithSheetsByStudentId", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.execute(
+      const [result] = await this.db.execute(
         sql`SELECT
-              s.id as subject_id, s.name as subject_name, s.code, s."absenceThreshold",
-              sh.id as sheet_id, sh.name as sheet_name, sh."academicYear"
+              s.id as subject_id, s.name as subject_name, s.code, s.absenceThreshold,
+              sh.id as sheet_id, sh.name as sheet_name, sh.academicYear
             FROM student_subjects ss
             JOIN subjects s ON s.id = ss.subject_id
             JOIN score_sheets sh ON sh.subject_id = s.id
@@ -32,7 +32,7 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
             ORDER BY s.name, sh.id`,
       );
       const map = new Map<number, SubjectWithSheets>();
-      for (const row of result.rows as Array<Record<string, unknown>>) {
+      for (const row of result as unknown as Array<Record<string, unknown>>) {
         const subjectId = toNumber(row.subject_id);
         if (!map.has(subjectId)) {
           map.set(subjectId, {

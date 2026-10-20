@@ -7,6 +7,7 @@ import type { ApiChangeSubscription, ApiContractChange, ApiContractVersion } fro
 import { MessageCode } from "../../../shared/errorCode";
 import { type Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 const versionModel = (r: typeof apiContractVersions.$inferSelect): ApiContractVersion => ({
   id: r.id, slug: r.slug, version: r.version, status: r.status as ApiContractVersion["status"],
@@ -38,11 +39,11 @@ export class ApiContractRepository implements IApiContractRepository {
 
   async createVersion(actorId: number, input: ApiContractVersionInput, dates: { releaseAt: Date; deprecationAt: Date | null; sunsetAt: Date | null }): Promise<Result<ApiContractVersion>> {
     return repoTry("ApiContractRepository.createVersion", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
-      const [row] = await tx.insert(apiContractVersions).values({
+      const row = await insertAndReturn(tx, apiContractVersions, {
         slug: input.slug, version: input.version, status: input.status, releaseAt: dates.releaseAt,
         deprecationAt: dates.deprecationAt, sunsetAt: dates.sunsetAt, migrationUrl: input.migrationUrl ?? null,
         notes: input.notes ?? null, createdBy: actorId, updatedBy: actorId,
-      }).returning();
+      });
       await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_version", aggregateId: String(row.id), payload: { versionId: row.id, slug: row.slug, version: row.version, status: row.status, change: "created" } });
       return versionModel(row);
     }));
@@ -50,7 +51,7 @@ export class ApiContractRepository implements IApiContractRepository {
 
   async updateVersion(actorId: number, id: number, input: ApiContractVersionPatch, dates: { releaseAt?: Date; deprecationAt?: Date | null; sunsetAt?: Date | null }): Promise<Result<ApiContractVersion | null>> {
     return repoTry("ApiContractRepository.updateVersion", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
-      const [row] = await tx.update(apiContractVersions).set({
+      const [row] = await updateAndReturn(tx, apiContractVersions, {
         ...(input.status !== undefined ? { status: input.status } : {}),
         ...(dates.releaseAt !== undefined ? { releaseAt: dates.releaseAt } : {}),
         ...(dates.deprecationAt !== undefined ? { deprecationAt: dates.deprecationAt } : {}),
@@ -58,7 +59,7 @@ export class ApiContractRepository implements IApiContractRepository {
         ...(input.migrationUrl !== undefined ? { migrationUrl: input.migrationUrl } : {}),
         ...(input.notes !== undefined ? { notes: input.notes } : {}),
         updatedBy: actorId, updatedAt: new Date(),
-      }).where(eq(apiContractVersions.id, id)).returning();
+      }, eq(apiContractVersions.id, id));
       if (row) await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_version", aggregateId: String(id), payload: { versionId: row.id, slug: row.slug, version: row.version, status: row.status, change: "updated" } });
       return row ? versionModel(row) : null;
     }));
@@ -66,10 +67,10 @@ export class ApiContractRepository implements IApiContractRepository {
 
   async createChange(versionId: number, input: ApiContractChangeInput): Promise<Result<ApiContractChange>> {
     return repoTry("ApiContractRepository.createChange", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
-      const [row] = await tx.insert(apiContractChanges).values({
+      const row = await insertAndReturn(tx, apiContractChanges, {
         versionId, path: input.path, field: input.field ?? null, changeType: input.changeType,
         breaking: input.breaking, summary: input.summary, migrationNotes: input.migrationNotes ?? null,
-      }).returning();
+      });
       await tx.insert(outboxEvents).values({ eventType: "api.contract.changed", aggregateType: "api_contract_change", aggregateId: String(row.id), payload: { versionId, path: row.path, changeType: row.changeType, breaking: row.breaking } });
       return changeModel(row);
     }));
@@ -106,21 +107,23 @@ export class ApiContractRepository implements IApiContractRepository {
   }
 
   async upsertSubscription(scope: ApiContractScope, input: ApiContractSubscriptionInput): Promise<Result<ApiChangeSubscription | null>> {
-    return repoTry("ApiContractRepository.upsertSubscription", MessageCode.INTERNAL_ERROR, async () => {
+    return repoTry("ApiContractRepository.upsertSubscription", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
       const conditions = [eq(apiKeys.id, input.apiKeyId)];
       if (scope.universityId !== undefined) conditions.push(eq(apiKeys.universityId, scope.universityId));
       if (scope.facultyId !== undefined) conditions.push(eq(apiKeys.facultyId, scope.facultyId));
-      const [key] = await this.db.select().from(apiKeys).where(and(...conditions)).limit(1);
+      const [key] = await tx.select().from(apiKeys).where(and(...conditions)).limit(1).for("update");
       if (!key) return null;
-      const [row] = await this.db.insert(apiChangeSubscriptions).values({
+      await tx.insert(apiChangeSubscriptions).values({
         apiKeyId: input.apiKeyId, channel: input.channel, active: input.active, createdBy: key.createdBy,
-      }).onConflictDoUpdate({
-        target: [apiChangeSubscriptions.apiKeyId, apiChangeSubscriptions.channel],
-        set: { active: input.active, updatedAt: new Date() },
-      }).returning();
+      }).onDuplicateKeyUpdate({ set: { active: input.active, updatedAt: new Date() } });
+      const [row] = await tx.select().from(apiChangeSubscriptions).where(and(
+        eq(apiChangeSubscriptions.apiKeyId, input.apiKeyId),
+        eq(apiChangeSubscriptions.channel, input.channel),
+      )).limit(1).for("update");
+      if (!row) return null;
       return { id: row.id, apiKeyId: key.id, apiKeyName: key.name, keyPrefix: key.keyPrefix,
         channel: row.channel as ApiChangeSubscription["channel"], active: row.active,
         createdAt: row.createdAt, updatedAt: row.updatedAt };
-    });
+    }));
   }
 }

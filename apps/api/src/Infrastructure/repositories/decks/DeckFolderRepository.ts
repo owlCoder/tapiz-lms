@@ -1,4 +1,4 @@
-import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { deckFolders, decks, deckShares } from "../../db/schema";
 import { DeckFolder } from "../../../Domain/models/documents/DeckFolder";
@@ -8,6 +8,7 @@ import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 type DeckFolderRow = typeof deckFolders.$inferSelect;
 
@@ -38,13 +39,13 @@ export class DeckFolderRepository implements IDeckFolderRepository {
     name: string; subjectId: number; parentId: number | null; assistantId: number; sortOrder: number;
   }): Promise<Result<DeckFolder>> {
     try {
-      const [row] = await this.db.insert(deckFolders).values({
+      const row = await insertAndReturn(this.db, deckFolders, {
         name: params.name,
         subject_id: params.subjectId,
         parent_id: params.parentId,
         assistant_id: params.assistantId,
         sort_order: params.sortOrder,
-      }).returning();
+      });
       return Ok(this.map(row));
     } catch (e) {
       getAppLogger().error("[DeckFolderRepository.create]", e);
@@ -57,7 +58,7 @@ export class DeckFolderRepository implements IDeckFolderRepository {
       const updates: Partial<typeof deckFolders.$inferInsert> = { updatedAt: new Date() };
       if (fields.name !== undefined) updates.name = fields.name;
       if (fields.sortOrder !== undefined) updates.sort_order = fields.sortOrder;
-      const [row] = await this.db.update(deckFolders).set(updates).where(eq(deckFolders.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, deckFolders, updates, eq(deckFolders.id, id));
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return this.map(row);
     });
@@ -65,12 +66,12 @@ export class DeckFolderRepository implements IDeckFolderRepository {
 
   move(id: number, params: { subjectId: number; parentId: number | null; sortOrder: number }): Promise<Result<DeckFolder>> {
     return repoTry("DeckFolderRepository.move", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(deckFolders).set({
+      const [row] = await updateAndReturn(this.db, deckFolders, {
         subject_id: params.subjectId,
         parent_id: params.parentId,
         sort_order: params.sortOrder,
         updatedAt: new Date(),
-      }).where(eq(deckFolders.id, id)).returning();
+      }, eq(deckFolders.id, id));
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return this.map(row);
     });
@@ -115,15 +116,7 @@ export class DeckFolderRepository implements IDeckFolderRepository {
     return repoTry("DeckFolderRepository.upsertFolderShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(deckShares)
         .values({ folder_id: folderId, assistant_id: assistantId, permission, shared_by: sharedBy })
-        .onConflictDoUpdate({
-          target: [deckShares.folder_id, deckShares.assistant_id],
-          // `deck_shares_folder_assistant_unique` is a PARTIAL index (WHERE folder_id IS NOT NULL),
-          // because a deck share leaves folder_id NULL and vice versa. Postgres will not infer a
-          // partial index from a bare column list, so without this predicate every re-share raised
-          // "no unique or exclusion constraint matching the ON CONFLICT specification".
-          targetWhere: isNotNull(deckShares.folder_id),
-          set: { permission, shared_by: sharedBy },
-        });
+        .onDuplicateKeyUpdate({ set: { permission, shared_by: sharedBy } });
       return;
     });
   }

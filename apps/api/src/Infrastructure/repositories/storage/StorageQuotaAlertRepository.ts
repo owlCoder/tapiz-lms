@@ -23,8 +23,7 @@ export class StorageQuotaAlertRepository implements IStorageQuotaAlertRepository
     return repoTry("StorageQuotaAlertRepository.setLastState", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(storageQuotaAlerts)
         .values({ scope, lastState: state, lastAlertedAt: new Date() })
-        .onConflictDoUpdate({
-          target: storageQuotaAlerts.scope,
+        .onDuplicateKeyUpdate({
           set: { lastState: state, lastAlertedAt: new Date() },
         });
       return;

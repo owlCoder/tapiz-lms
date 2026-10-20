@@ -15,6 +15,7 @@ import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export function rowToNotification(
   row: typeof notifications.$inferSelect,
@@ -80,7 +81,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     return repoTry("NotificationBaseRepository.findAllByStudentPaged", MessageCode.INTERNAL_ERROR, async () => {
       const visible = visibleToStudent(studentId);
       const [{ total }] = await this.db
-        .select({ total: sql<number>`count(distinct ${notifications.id})::int` })
+        .select({ total: sql<number>`count(distinct ${notifications.id})` })
         .from(notifications)
         .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .where(and(visible, inAppEnabledForStudent(studentId)));
@@ -120,7 +121,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     return repoTry("NotificationBaseRepository.getUnreadCount", MessageCode.INTERNAL_ERROR, async () => {
       const visible = visibleToStudent(studentId);
       const [{ count }] = await this.db
-        .select({ count: sql<number>`count(distinct ${notifications.id})::int` })
+        .select({ count: sql<number>`count(distinct ${notifications.id})` })
         .from(notifications)
         .leftJoin(studentSubjects, enrollmentJoin(studentId))
         .leftJoin(
@@ -142,13 +143,13 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       // DISTINCT guards against the broadcast LEFT JOIN producing duplicate notification ids.
       await this.db.execute(sql`
         INSERT INTO notification_reads (notification_id, student_id)
-        SELECT DISTINCT n.id, ${studentId}::integer
+        SELECT DISTINCT n.id, ${studentId}
         FROM notifications n
         LEFT JOIN student_subjects ss
           ON ss.subject_id = n.subject_id AND ss.student_id = ${studentId}
         LEFT JOIN notification_reads nr
           ON nr.notification_id = n.id AND nr.student_id = ${studentId}
-        WHERE nr."readAt" IS NULL
+        WHERE nr.readAt IS NULL
           AND (
             n.target_student_id = ${studentId}
             OR (n.target_student_id IS NULL AND ss.student_id IS NOT NULL)
@@ -161,7 +162,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
               AND np.enabled = FALSE
               AND np.category = COALESCE(n.category, 'GENERAL')
           )
-        ON CONFLICT DO NOTHING
+        ON DUPLICATE KEY UPDATE notification_id = notification_id
       `);
       return;
     });
@@ -173,7 +174,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       // tightening ownership, this stops a guessed id from pre-marking a future subject broadcast.
       await this.db.execute(sql`
         INSERT INTO notification_reads (notification_id, student_id)
-        SELECT DISTINCT n.id, ${studentId}::integer
+        SELECT DISTINCT n.id, ${studentId}
         FROM notifications n
         LEFT JOIN student_subjects ss
           ON ss.subject_id = n.subject_id AND ss.student_id = ${studentId}
@@ -190,7 +191,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
               AND np.enabled = FALSE
               AND np.category = COALESCE(n.category, 'GENERAL')
           )
-        ON CONFLICT DO NOTHING
+        ON DUPLICATE KEY UPDATE notification_id = notification_id
       `);
       return;
     });
@@ -206,9 +207,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
     target?: NotificationTarget | null,
   ): Promise<Result<{ id: number }>> {
     try {
-      const [row] = await this.db
-        .insert(notifications)
-        .values({
+      const row = await insertAndReturn(this.db, notifications, {
           assistant_id: assistantId,
           subject_id: subjectId,
           type,
@@ -217,8 +216,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           target_student_id: targetStudentId ?? null,
           target_type: target?.type ?? null,
           target_id: target?.id ?? null,
-        })
-        .returning({ id: notifications.id });
+        });
       return Ok({ id: row.id });
     } catch (e) {
       getAppLogger().error("[NotificationBaseRepository.createBroadcast]", e);
@@ -279,7 +277,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
 
   countInAppRecipients(subjectId: number, category: NotificationCategory): Promise<Result<number>> {
     return repoTry("NotificationBaseRepository.countInAppRecipients", MessageCode.INTERNAL_ERROR, async () => {
-      const [{ count }] = await this.db.select({ count: sql<number>`count(*)::int` })
+      const [{ count }] = await this.db.select({ count: sql<number>`count(*)` })
         .from(studentSubjects)
         .leftJoin(notificationPreferences, and(
           eq(notificationPreferences.recipient_id, studentSubjects.student_id),
@@ -315,15 +313,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           channel: preference.channel,
           enabled: preference.enabled,
           updatedAt: new Date(),
-        }))).onConflictDoUpdate({
-          target: [
-            notificationPreferences.recipient_id,
-            notificationPreferences.recipient_role,
-            notificationPreferences.category,
-            notificationPreferences.channel,
-          ],
-          set: { enabled: sql`EXCLUDED.enabled`, updatedAt: sql`NOW()` },
-        });
+        }))).onDuplicateKeyUpdate({ set: { enabled: sql`VALUES(enabled)`, updatedAt: new Date() } });
       return;
     });
   }
@@ -331,7 +321,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
   existsUnreadForStudent(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {
     return repoTry("NotificationBaseRepository.existsUnreadForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const [{ count }] = await this.db
-        .select({ count: sql<number>`count(*)::int` })
+        .select({ count: sql<number>`count(*)` })
         .from(notifications)
         .leftJoin(
           notificationReads,

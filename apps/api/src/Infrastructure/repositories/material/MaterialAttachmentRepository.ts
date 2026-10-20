@@ -7,6 +7,7 @@ import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/Materi
 import { MessageCode } from "../../../shared/errorCode";
 import { Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { deleteAndReturn, insertAndReturn } from "../shared/mysqlWrites";
 
 function rowToModel(row: typeof materialAttachments.$inferSelect): MaterialAttachment {
   return Object.assign(new MaterialAttachment(), row);
@@ -50,20 +51,15 @@ export class MaterialAttachmentRepository implements IMaterialAttachmentReposito
 
   create(materialId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<MaterialAttachment>> {
     return repoTry("MaterialAttachmentRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(materialAttachments)
-        .values({ material_id: materialId, fileId, fileName, mimeType, size })
-        .returning();
+      const row = await insertAndReturn(this.db, materialAttachments, { material_id: materialId, fileId, fileName, mimeType, size });
       return rowToModel(row);
     });
   }
 
   delete(id: number, materialId: number): Promise<Result<boolean>> {
     return repoTry("MaterialAttachmentRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db
-        .delete(materialAttachments)
-        .where(and(eq(materialAttachments.id, id), eq(materialAttachments.material_id, materialId)));
-      return (result.rowCount ?? 0) > 0;
+      const deleted = await deleteAndReturn(this.db, materialAttachments, and(eq(materialAttachments.id, id), eq(materialAttachments.material_id, materialId)));
+      return deleted.length > 0;
     });
   }
 }

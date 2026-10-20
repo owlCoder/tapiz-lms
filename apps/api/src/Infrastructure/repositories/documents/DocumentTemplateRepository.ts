@@ -15,14 +15,9 @@ import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 
-/** Postgres unique-violation; surfaces as a friendly duplicate-name message rather than a 500. */
-const PG_UNIQUE_VIOLATION = "23505";
-
-function isUniqueViolation(error: unknown): boolean {
-  return typeof error === "object" && error !== null && "code" in error
-    && (error as { code?: unknown }).code === PG_UNIQUE_VIOLATION;
-}
 
 /** Shared by list and detail reads so both surface the author's name identically. */
 const LIST_COLUMNS = {
@@ -102,9 +97,7 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
 
   async create(row: CreateTemplateRow): Promise<Result<DocumentTemplateListItem>> {
     try {
-      const [inserted] = await this.db
-        .insert(documentTemplates)
-        .values({
+      const inserted = await insertAndReturn(this.db, documentTemplates, {
           faculty_id: row.facultyId,
           name: row.name,
           description: row.description,
@@ -113,12 +106,6 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
           footer_config: row.footerConfig,
           page_config: row.pageConfig,
           created_by: row.createdBy,
-        })
-        .returning({
-          id: documentTemplates.id,
-          name: documentTemplates.name,
-          description: documentTemplates.description,
-          createdAt: documentTemplates.createdAt,
         });
 
       return Ok({
@@ -131,7 +118,7 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
         createdAt: inserted.createdAt.toISOString(),
       });
     } catch (error) {
-      if (isUniqueViolation(error)) {
+      if (isDuplicateKeyError(error)) {
         getAppLogger().error("[DocumentTemplateRepository.create]", error);
         return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
       }
@@ -150,16 +137,8 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
       if (fields.name !== undefined) updates.name = fields.name;
       if (fields.description !== undefined) updates.description = fields.description;
 
-      const [updated] = await this.db
-        .update(documentTemplates)
-        .set(updates)
-        .where(and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId)))
-        .returning({
-          id: documentTemplates.id,
-          name: documentTemplates.name,
-          description: documentTemplates.description,
-          createdAt: documentTemplates.createdAt,
-        });
+      const [updated] = await updateAndReturn(this.db, documentTemplates, updates as never,
+        and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId))!);
 
       if (!updated) return Ok(null);
       return Ok({
@@ -170,7 +149,7 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
         createdAt: updated.createdAt.toISOString(),
       });
     } catch (error) {
-      if (isUniqueViolation(error)) {
+      if (isDuplicateKeyError(error)) {
         getAppLogger().error("[DocumentTemplateRepository.rename]", error);
         return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
       }
@@ -181,10 +160,8 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
 
   remove(id: number, facultyId: number): Promise<Result<boolean>> {
     return repoTry("DocumentTemplateRepository.remove", MessageCode.INTERNAL_ERROR, async () => {
-      const deleted = await this.db
-        .delete(documentTemplates)
-        .where(and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId)))
-        .returning({ id: documentTemplates.id });
+      const deleted = await deleteAndReturn(this.db, documentTemplates,
+        and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId))!);
       return deleted.length > 0;
     });
   }

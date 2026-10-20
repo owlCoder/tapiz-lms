@@ -5,6 +5,7 @@ import { AttendanceWeeklyTrend } from "../../../Domain/dto/attendance/Attendance
 import { MessageCode } from "../../../shared/errorCode";
 import { Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { mysqlRows } from "../shared/mysqlWrites";
 
 function toNumberSafe(value: unknown): number {
   if (typeof value === "number") return value;
@@ -18,9 +19,9 @@ export class AttendanceWeeklyTrendRepository implements IAttendanceWeeklyTrendRe
   getWeeklyTrend(subjectId: number): Promise<Result<AttendanceWeeklyTrend>> {
     return repoTry("AttendanceWeeklyTrendRepository.getWeeklyTrend", MessageCode.INTERNAL_ERROR, async () => {
       const subjectResult = await this.db.execute(
-        sql`SELECT "academic_year" AS "academicYear" FROM subjects WHERE id = ${subjectId}`,
+        sql`SELECT academic_year AS academicYear FROM subjects WHERE id = ${subjectId}`,
       );
-      const subjectRow = subjectResult.rows[0] as { academicYear: string } | undefined;
+      const subjectRow = mysqlRows<{ academicYear: string }>(subjectResult)[0];
       const academicYear = subjectRow?.academicYear ?? "";
       const startYearStr = academicYear.split("/")[0];
       const startYear = Number.parseInt(startYearStr, 10);
@@ -31,24 +32,24 @@ export class AttendanceWeeklyTrendRepository implements IAttendanceWeeklyTrendRe
 
       const [enrolledResult, weeksResult] = await Promise.all([
         this.db.execute(
-          sql`SELECT COUNT(*)::int AS "enrolledCount" FROM student_subjects WHERE subject_id = ${subjectId}`,
+          sql`SELECT COUNT(*) AS enrolledCount FROM student_subjects WHERE subject_id = ${subjectId}`,
         ),
         this.db.execute(
-          sql`SELECT date_trunc('week', se."createdAt")::date AS "weekStart",
-                     COUNT(DISTINCT se.id)::int AS "sessionCount",
-                     COUNT(a.id)::int AS "attendanceCount"
+          sql`SELECT DATE_SUB(DATE(se.createdAt), INTERVAL WEEKDAY(se.createdAt) DAY) AS weekStart,
+                     COUNT(DISTINCT se.id) AS sessionCount,
+                     COUNT(a.id) AS attendanceCount
               FROM sessions se
               LEFT JOIN attendances a ON a.session_id = se.id
-              WHERE se.subject_id = ${subjectId} AND se."createdAt" >= ${academicYearStart}::date
+              WHERE se.subject_id = ${subjectId} AND se.createdAt >= ${academicYearStart}
               GROUP BY 1
               ORDER BY 1 ASC`,
         ),
       ]);
 
-      const enrolledRow = enrolledResult.rows[0] as { enrolledCount: number } | undefined;
+      const enrolledRow = mysqlRows<{ enrolledCount: number }>(enrolledResult)[0];
       const enrolledCount = toNumberSafe(enrolledRow?.enrolledCount);
 
-      const weeks = (weeksResult.rows as Array<Record<string, unknown>>).map((r) => {
+      const weeks = mysqlRows<Record<string, unknown>>(weeksResult).map((r) => {
         const sessionCount = toNumberSafe(r.sessionCount);
         const attendanceCount = toNumberSafe(r.attendanceCount);
         const denominator = sessionCount * enrolledCount;

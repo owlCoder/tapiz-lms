@@ -34,26 +34,15 @@ export class DraftRepository implements IDraftRepository {
             isNull(contentDrafts.entityId),
           );
 
-      const existing = await this.db
-        .select()
-        .from(contentDrafts)
-        .where(existingCondition)
-        .limit(1);
-
-      if (existing[0]) {
-        const [row] = await this.db
-          .update(contentDrafts)
-          .set({ content, updatedAt: now, expiresAt })
-          .where(eq(contentDrafts.id, existing[0].id))
-          .returning();
-        return Ok(rowToDto(row));
-      } else {
-        const [row] = await this.db
-          .insert(contentDrafts)
-          .values({ entityType, entityId, assistantId, subjectId, content, expiresAt, updatedAt: now })
-          .returning();
-        return Ok(rowToDto(row));
-      }
+      // MySQL has no targeted conflict clause. The generated nullable unique guards make this
+      // one logical key atomic for both entityId values; omit subjectId on duplicate to preserve
+      // the established row's scope.
+      await this.db.insert(contentDrafts)
+        .values({ entityType, entityId, assistantId, subjectId, content, expiresAt, updatedAt: now })
+        .onDuplicateKeyUpdate({ set: { content, updatedAt: now, expiresAt } });
+      const [row] = await this.db.select().from(contentDrafts).where(existingCondition).limit(1);
+      if (!row) throw new Error("Draft upsert completed without a matching row");
+      return Ok(rowToDto(row));
     } catch (e) {
       getAppLogger().error("[DraftRepository.upsert]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);

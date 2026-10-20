@@ -10,6 +10,7 @@ import {
   buildOfficeHoursSlotInsert, buildOfficeHoursSlotUpdate, ensureAssistantCanUseSubject, getConfirmedBookingCount, isStudentEnrolledInSubject, loadAssistantSlots, loadBookingsForSlot, loadSubjectSlots, rowToBookingDto, toSlotDto
 } from "./officeHoursRepositoryHelpers";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class OfficeHoursRepository implements IOfficeHoursRepository {
   constructor(private readonly db: Db) {}
@@ -20,10 +21,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         return ErrCode(MessageCode.ACCESS_DENIED);
       }
 
-      const [row] = await this.db
-        .insert(officeHoursSlots)
-        .values(buildOfficeHoursSlotInsert(data))
-        .returning();
+      const row = await insertAndReturn(this.db, officeHoursSlots, buildOfficeHoursSlotInsert(data));
       return toSlotDto(row, 0);
     });
   }
@@ -59,11 +57,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         return ErrCode(MessageCode.ACCESS_DENIED);
       }
 
-      const [row] = await this.db
-        .update(officeHoursSlots)
-        .set(buildOfficeHoursSlotUpdate(data))
-        .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, officeHoursSlots, buildOfficeHoursSlotUpdate(data), and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId))!);
       if (!row) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       const bookingCount = await getConfirmedBookingCount(this.db, id);
       return Ok(toSlotDto(row, bookingCount));
@@ -78,7 +72,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       const result = await this.db
         .delete(officeHoursSlots)
         .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 
@@ -125,18 +119,15 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
         if (existing[0]) {
           if (existing[0].status === "confirmed") return ErrCode(MessageCode.SLOT_ALREADY_REGISTERED);
-          const [row] = await tx
-            .update(officeHoursBookings)
+          await tx.update(officeHoursBookings)
             .set({ status: "confirmed", note, cancelledAt: null })
-            .where(eq(officeHoursBookings.id, existing[0].id))
-            .returning();
+            .where(eq(officeHoursBookings.id, existing[0].id));
+          const [row] = await tx.select().from(officeHoursBookings).where(eq(officeHoursBookings.id, existing[0].id)).limit(1);
           return Ok(rowToBookingDto(row));
         }
 
-        const [row] = await tx
-          .insert(officeHoursBookings)
-          .values({ slotId, studentId, note })
-          .returning();
+        const inserted = await tx.insert(officeHoursBookings).values({ slotId, studentId, note }).$returningId();
+        const [row] = await tx.select().from(officeHoursBookings).where(eq(officeHoursBookings.id, inserted[0]!.id)).limit(1);
         return Ok(rowToBookingDto(row));
       });
     });
@@ -144,17 +135,12 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
   cancelBooking(studentId: number, slotId: number): Promise<Result<void>> {
     return repoTry("OfficeHoursRepository.cancelBooking", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(officeHoursBookings)
-        .set({ status: "cancelled", cancelledAt: new Date() })
-        .where(
+      const [row] = await updateAndReturn(this.db, officeHoursBookings, { status: "cancelled", cancelledAt: new Date() },
           and(
             eq(officeHoursBookings.slotId, slotId),
             eq(officeHoursBookings.studentId, studentId),
             eq(officeHoursBookings.status, "confirmed"),
-          ),
-        )
-        .returning();
+          )!);
       if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
       return;
     });

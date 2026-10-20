@@ -170,7 +170,7 @@ export class QuizReadRepository implements IQuizReadRepository {
   // co-assistants can read results/analytics and edit shared quizzes just like the owner.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db.execute(sql`
+      const result = await this.db.execute(sql`
         SELECT 1 FROM quizzes q
         WHERE q.id = ${id}
           AND (
@@ -179,7 +179,8 @@ export class QuizReadRepository implements IQuizReadRepository {
           )
         LIMIT 1
       `);
-      return Ok(rows.rows.length > 0);
+      const [rows] = result as unknown as [unknown[], unknown];
+      return Ok(rows.length > 0);
     } catch (err) {
       this.logger.error("[QuizReadRepository.isOwner]", err);
       return ErrCode(MessageCode.ACCESS_CHECK_FAILED);

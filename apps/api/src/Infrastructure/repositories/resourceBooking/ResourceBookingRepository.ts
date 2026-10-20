@@ -21,6 +21,7 @@ import {
   loadExtraEquipmentForBooking, loadExtraEquipmentForBookings, loadOverlappingBookings, loadResourcesByFaculty, targetConditions, toBookingDto, toResourceDto
 } from "./resourceBookingRepositoryHelpers";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 /**
  * Rooms + room-equipment CRUD is delegated to `RoomRepository` (kept in its own file per
@@ -76,16 +77,13 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
   createResource(data: ResourceInput): Promise<Result<ResourceDto>> {
     return repoTry("ResourceBookingRepository.createResource", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(resources)
-        .values({
+      const row = await insertAndReturn(this.db, resources, {
           facultyId: data.facultyId,
           name: data.name,
           equipmentType: data.equipmentType ?? "",
           capacity: data.capacity ?? null,
           description: data.description ?? "",
-        })
-        .returning();
+        });
       return toResourceDto(row);
     });
   }
@@ -114,11 +112,7 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
       };
       if (data.isActive !== undefined) updates.isActive = data.isActive;
 
-      const [row] = await this.db
-        .update(resources)
-        .set(updates)
-        .where(and(eq(resources.id, id), eq(resources.facultyId, facultyId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, resources, updates, and(eq(resources.id, id), eq(resources.facultyId, facultyId))!);
       if (!row) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
       return toResourceDto(row);
     });
@@ -134,7 +128,7 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         .update(resources)
         .set({ isActive: false })
         .where(and(eq(resources.id, id), eq(resources.facultyId, facultyId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 
@@ -198,7 +192,9 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
           .for("update");
         if (overlapping.length > 0) return ErrCode(MessageCode.RESOURCE_BOOKING_CONFLICT);
 
-        const [row] = await tx.insert(resourceBookings).values(this.buildInsertValues(data)).returning();
+        const ids = await tx.insert(resourceBookings).values(this.buildInsertValues(data)).$returningId();
+        const [row] = await tx.select().from(resourceBookings).where(eq(resourceBookings.id, ids[0]!.id)).limit(1);
+        if (!row) throw new Error("Inserted resource booking could not be read back");
         if (data.extraEquipment && data.extraEquipment.length > 0) {
           await tx.insert(resourceBookingEquipment).values(
             data.extraEquipment.map((e) => ({ bookingId: row.id, resourceId: e.resourceId, quantity: e.quantity })),
@@ -230,7 +226,9 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
       // The booking row and its equipment rows are one unit: without a transaction a failure on the
       // second insert leaves a persisted booking whose requested equipment silently vanished.
       return await this.db.transaction(async (tx): Promise<Result<ResourceBookingDto>> => {
-        const [row] = await tx.insert(resourceBookings).values(this.buildInsertValues(data)).returning();
+        const ids = await tx.insert(resourceBookings).values(this.buildInsertValues(data)).$returningId();
+        const [row] = await tx.select().from(resourceBookings).where(eq(resourceBookings.id, ids[0]!.id)).limit(1);
+        if (!row) throw new Error("Inserted resource booking could not be read back");
         if (data.extraEquipment && data.extraEquipment.length > 0) {
           await tx.insert(resourceBookingEquipment).values(
             data.extraEquipment.map((e) => ({ bookingId: row.id, resourceId: e.resourceId, quantity: e.quantity })),
@@ -285,11 +283,9 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         if (update.studyProgramId !== undefined) updates.studyProgramId = update.studyProgramId;
         if (update.purpose !== undefined) updates.purpose = update.purpose;
 
-        const [row] = await tx
-          .update(resourceBookings)
-          .set(updates)
-          .where(eq(resourceBookings.id, id))
-          .returning();
+        await tx.update(resourceBookings).set(updates).where(eq(resourceBookings.id, id));
+        const [row] = await tx.select().from(resourceBookings).where(eq(resourceBookings.id, id)).limit(1);
+        if (!row) throw new Error("Updated resource booking could not be read back");
         const extraEquipment = await loadExtraEquipmentForBooking(tx as unknown as Db, id);
         return Ok(toBookingDto(row, extraEquipment));
       });
@@ -298,11 +294,7 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
   rejectBooking(id: number): Promise<Result<ResourceBookingDto>> {
     return repoTry("ResourceBookingRepository.rejectBooking", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(resourceBookings)
-        .set({ status: "rejected", decidedAt: new Date() })
-        .where(and(eq(resourceBookings.id, id), eq(resourceBookings.status, "pending")))
-        .returning();
+      const [row] = await updateAndReturn(this.db, resourceBookings, { status: "rejected", decidedAt: new Date() }, and(eq(resourceBookings.id, id), eq(resourceBookings.status, "pending"))!);
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_PENDING);
       return toBookingDto(row);
     });
@@ -310,15 +302,11 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
   cancelBooking(id: number, userId: number): Promise<Result<ResourceBookingDto>> {
     return repoTry("ResourceBookingRepository.cancelBooking", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(resourceBookings)
-        .set({ status: "cancelled", cancelledAt: new Date() })
-        .where(and(
+      const [row] = await updateAndReturn(this.db, resourceBookings, { status: "cancelled", cancelledAt: new Date() }, and(
           eq(resourceBookings.id, id),
           eq(resourceBookings.bookedByUserId, userId),
           eq(resourceBookings.status, "confirmed"),
-        ))
-        .returning();
+        )!);
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_FOUND);
       return toBookingDto(row);
     });
@@ -326,11 +314,7 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
   cancelBookingAsManager(id: number): Promise<Result<ResourceBookingDto>> {
     return repoTry("ResourceBookingRepository.cancelBookingAsManager", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(resourceBookings)
-        .set({ status: "cancelled", cancelledAt: new Date() })
-        .where(and(eq(resourceBookings.id, id), eq(resourceBookings.status, "confirmed")))
-        .returning();
+      const [row] = await updateAndReturn(this.db, resourceBookings, { status: "cancelled", cancelledAt: new Date() }, and(eq(resourceBookings.id, id), eq(resourceBookings.status, "confirmed"))!);
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_FOUND);
       return toBookingDto(row);
     });

@@ -1,22 +1,21 @@
-import {
-  pgTable, serial, varchar, integer, boolean, text, timestamp, index, uuid,
-} from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { mysqlTable, int, varchar, boolean, longtext, datetime, index } from "drizzle-orm/mysql-core";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
 
-export const materials = pgTable("materials", {
-  id:          serial("id").primaryKey(),
+export const materials = mysqlTable("materials", {
+  id:          int("id").autoincrement().primaryKey(),
   title:       varchar("title", { length: 300 }).notNull(),
-  description: text("description").notNull().default(""),
+  description: longtext("description").notNull().default(sql`('')`),
   folder:      varchar("folder", { length: 200 }).notNull().default(""),
-  sortOrder:   integer("sortOrder").notNull().default(0),
-  subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
-  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
-  createdAt:          timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt:          timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
-  publishAt:          timestamp("publish_at", { withTimezone: true }),
-  expiresAt:          timestamp("expires_at", { withTimezone: true }),
-  lockAfter:          timestamp("lock_after", { withTimezone: true }),
+  sortOrder:   int("sortOrder").notNull().default(0),
+  subject_id:  int("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  assistant_id: int("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:          datetime("createdAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  updatedAt:          datetime("updatedAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  publishAt:          datetime("publish_at", { mode: "date", fsp: 6 }),
+  expiresAt:          datetime("expires_at", { mode: "date", fsp: 6 }),
+  lockAfter:          datetime("lock_after", { mode: "date", fsp: 6 }),
   notifyOnPublish:    boolean("notify_on_publish").notNull().default(false),
   isLocked:           boolean("is_locked").notNull().default(false),
   isPublished:        boolean("is_published").notNull().default(false),
@@ -27,24 +26,24 @@ export const materials = pgTable("materials", {
   index("idx_materials_publish_at").on(t.publishAt),
 ]);
 
-export const materialAttachments = pgTable("material_attachments", {
-  id:          serial("id").primaryKey(),
-  material_id: integer("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
+export const materialAttachments = mysqlTable("material_attachments", {
+  id:          int("id").autoincrement().primaryKey(),
+  material_id: int("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
   fileId:      varchar("fileId", { length: 512 }).notNull(),
   fileName:    varchar("fileName", { length: 300 }).notNull(),
   mimeType:    varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
-  size:        integer("size").notNull().default(0),
-  uploadedAt:  timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+  size:        int("size").notNull().default(0),
+  uploadedAt:  datetime("uploadedAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   index("idx_material_attachments_material").on(t.material_id),
 ]);
 
-export const materialPublicTokens = pgTable("material_public_tokens", {
-  id:          serial("id").primaryKey(),
-  token:       uuid("token").notNull().unique().defaultRandom(),
-  material_id: integer("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
-  expires_at:  timestamp("expires_at", { withTimezone: true }),
-  created_at:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+export const materialPublicTokens = mysqlTable("material_public_tokens", {
+  id:          int("id").autoincrement().primaryKey(),
+  token:       varchar("token", { length: 36 }).notNull().unique().$defaultFn(() => crypto.randomUUID()),
+  material_id: int("material_id").notNull().references(() => materials.id, { onDelete: "cascade" }),
+  expires_at:  datetime("expires_at", { mode: "date", fsp: 6 }),
+  created_at:  datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   index("idx_material_public_tokens_material").on(t.material_id),
   // token lookups served by the UNIQUE(token) constraint — no separate index.

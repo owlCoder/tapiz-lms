@@ -7,6 +7,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { repoTry } from "../repoTry";
 import { invalidateUniversityRow } from "../../cache/institutionRowCache";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToUniversity(row: typeof universities.$inferSelect): University {
   return {
@@ -53,7 +54,7 @@ export class UniversityRepository implements IUniversityRepository {
 
   create(data: Omit<University, "id" | "createdAt">): Promise<Result<University>> {
     return repoTry("UniversityRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(universities).values({
+      const row = await insertAndReturn(this.db, universities, {
         name: data.name,
         shortName: data.shortName,
         city: data.city,
@@ -64,14 +65,14 @@ export class UniversityRepository implements IUniversityRepository {
         licenseActive: data.licenseActive ?? false,
         licenseExpiresAt: data.licenseExpiresAt,
         isActive: data.isActive ?? true,
-      }).returning();
+      });
       return rowToUniversity(row);
     });
   }
 
   update(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
     return repoTry("UniversityRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(universities).set(data).where(eq(universities.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, universities, data, eq(universities.id, id));
       await invalidateUniversityRow(id);
       if (!row) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
       return rowToUniversity(row);

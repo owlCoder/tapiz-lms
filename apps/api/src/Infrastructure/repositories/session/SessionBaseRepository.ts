@@ -11,8 +11,10 @@ import { getAppLogger } from "../../logging/appLogger";
 import { SessionType } from "../../../Domain/types";
 import { rowToSubject, rowToAssistant } from "../shared/domainRowMappers";
 import { repoTry } from "../repoTry";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 import type { StudentSessionView } from "../../../Domain/dto/session/StudentSessionView";
 import { getSubjectSessionsCached, invalidateSubjectSessions } from "../../cache/subjectSessionsCache";
+import { mysqlDate } from "../shared/mysqlDates";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assistant?: Assistant): Session {
   const s = Object.assign(new Session(), row);
@@ -65,7 +67,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
         return rows.map((r) => ({
           id: r.id, sessionNumber: r.sessionNumber, sessionType: r.sessionType as SessionType,
-          isActive: r.isActive, createdAt: new Date(r.createdAt).toISOString(),
+          isActive: r.isActive, createdAt: mysqlDate(r.createdAt).toISOString(),
           assistant: { id: r.assistantId, firstName: r.firstName, lastName: r.lastName },
         }));
       }));
@@ -136,7 +138,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         subject_id: subjectId,
         assistant_id: assistantId,
       };
-      const [row] = await this.db.insert(sessions).values(insert).returning();
+      const row = await insertAndReturn(this.db, sessions, insert);
       await invalidateSubjectSessions(subjectId);
       const result = rowToSession(row);
       if (data.subject) result.subject = data.subject;
@@ -150,7 +152,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   update(session: Session): Promise<Result<Session>> {
     return repoTry("SessionBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const updated = await this.db.update(sessions).set({
+      const updated = await updateAndReturn(this.db, sessions, {
         qrToken: session.qrToken, qrExpiresAt: session.qrExpiresAt,
         isActive: session.isActive, sessionType: session.sessionType,
         sessionNumber: session.sessionNumber,
@@ -158,8 +160,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         // deactivation, neither of which is a re-open, and spreading `undefined` here would let
         // drizzle leave the column untouched for those two while `generateQR` advances it.
         ...(session.lastOpenedAt ? { lastOpenedAt: session.lastOpenedAt } : {}),
-      }).where(eq(sessions.id, session.id)).returning({ subjectId: sessions.subject_id });
-      if (updated[0]) await invalidateSubjectSessions(updated[0].subjectId);
+      }, eq(sessions.id, session.id));
+      if (updated[0]) await invalidateSubjectSessions(updated[0].subject_id);
       return session;
     });
   }
@@ -172,15 +174,15 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   countBySubject(subjectId: number): Promise<Result<number>> {
     return repoTry("SessionBaseRepository.countBySubject", MessageCode.INTERNAL_ERROR, async () => {
-      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(sessions).where(eq(sessions.subject_id, subjectId));
+      const [{ total }] = await this.db.select({ total: sql<number>`count(*)` }).from(sessions).where(eq(sessions.subject_id, subjectId));
       return total;
     });
   }
 
   deleteById(id: number): Promise<Result<void>> {
     return repoTry("SessionBaseRepository.deleteById", MessageCode.INTERNAL_ERROR, async () => {
-      const deleted = await this.db.delete(sessions).where(eq(sessions.id, id)).returning({ subjectId: sessions.subject_id });
-      if (deleted[0]) await invalidateSubjectSessions(deleted[0].subjectId);
+      const deleted = await deleteAndReturn(this.db, sessions, eq(sessions.id, id));
+      if (deleted[0]) await invalidateSubjectSessions(deleted[0].subject_id);
       return;
     });
   }

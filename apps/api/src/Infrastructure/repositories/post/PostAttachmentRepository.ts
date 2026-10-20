@@ -7,6 +7,7 @@ import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachment
 import { MessageCode } from "../../../shared/errorCode";
 import { Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 function rowToModel(row: typeof postAttachments.$inferSelect): PostAttachment {
   return Object.assign(new PostAttachment(), row);
@@ -50,10 +51,7 @@ export class PostAttachmentRepository implements IPostAttachmentRepository {
 
   create(postId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<PostAttachment>> {
     return repoTry("PostAttachmentRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(postAttachments)
-        .values({ post_id: postId, fileId, fileName, mimeType, size })
-        .returning();
+      const row = await insertAndReturn(this.db, postAttachments, { post_id: postId, fileId, fileName, mimeType, size });
       return rowToModel(row);
     });
   }
@@ -63,7 +61,7 @@ export class PostAttachmentRepository implements IPostAttachmentRepository {
       const result = await this.db
         .delete(postAttachments)
         .where(and(eq(postAttachments.id, id), eq(postAttachments.post_id, postId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 }

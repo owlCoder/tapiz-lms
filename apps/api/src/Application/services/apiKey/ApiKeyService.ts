@@ -1,3 +1,4 @@
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 import { randomBytes, createHash, timingSafeEqual } from "crypto";
 import type { IApiKeyService, CreatedApiKey } from "../../../Domain/services/apiKey/IApiKeyService";
 import type { IApiKeyRepository } from "../../../Domain/repositories/apiKey/IApiKeyRepository";
@@ -42,7 +43,7 @@ export class ApiKeyService implements IApiKeyService {
       const keyHash = hashKey(plaintextKey);
       const created = await this.repo.create(createdBy, dto, keyHash, keyPrefix);
       if (created.ok) return Ok({ apiKey: created.value, plaintextKey });
-      if (!isUniqueViolation(created.error.cause)) return created;
+      if (!isDuplicateKeyError(created.error.cause)) return created;
     }
     return ErrCode(MessageCode.INTERNAL_ERROR);
   }
@@ -102,8 +103,4 @@ export class ApiKeyService implements IApiKeyService {
   hasScope(context: ApiKeyContext, scope: ApiKeyScope): boolean {
     return context.scopes.includes(scope);
   }
-}
-
-function isUniqueViolation(cause: unknown): boolean {
-  return typeof cause === "object" && cause !== null && (cause as { code?: unknown }).code === "23505";
 }

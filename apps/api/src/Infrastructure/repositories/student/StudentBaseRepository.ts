@@ -1,15 +1,18 @@
-import { eq, and, asc, desc, or, ilike, sql, count, countDistinct, inArray, SQL } from "drizzle-orm";
+import { eq, and, asc, desc, or, sql, count, countDistinct, inArray, SQL } from "drizzle-orm";
+import { ilike } from "../shared/mysqlSearch";
 import type { Db } from "../../db/index";
 import { students, studentSubjects, subjectAssistants, assistants } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
 import { DigestCadence, toDigestCadence } from "../../../Domain/models/DigestCadence";
 import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { MessageCode } from "../../../shared/errorCode";
+import { isForeignKeyError } from "../../../shared/databaseErrors";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { indexKey } from "../../../shared/studentIdentity";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,
@@ -58,7 +61,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const parts = trimmed.split(/\s+/);
           const searchSmer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
           const prefix = parts.length === 2 ? parts[1] : parts[0];
-          const castCond = sql`CAST(${students.indexNumber} AS TEXT) LIKE ${prefix + "%"}`;
+          const castCond = sql`CAST(${students.indexNumber} AS CHAR) LIKE ${prefix + "%"}`;
           searchCondition = searchSmer ? and(castCond, eq(students.smer, searchSmer)) : castCond;
         } else {
           const term = `%${trimmed}%`;
@@ -178,7 +181,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   save(data: Partial<Student>): Promise<Result<Student>> {
     return repoTry("StudentBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(students).values(data as typeof students.$inferInsert).returning();
+      const row = await insertAndReturn(this.db, students, data as typeof students.$inferInsert);
       return rowToStudent(row);
     });
   }
@@ -231,10 +234,16 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   async saveMany(rows: Partial<Student>[]): Promise<Result<Student[]>> {
     if (rows.length === 0) return Ok([]);
     try {
-      const inserted = await this.db
-        .insert(students)
-        .values(rows as (typeof students.$inferInsert)[])
-        .returning();
+      const inserted = await this.db.transaction(async (tx) => {
+        const result: Array<typeof students.$inferSelect> = [];
+        for (const input of rows as (typeof students.$inferInsert)[]) {
+          const ids = await tx.insert(students).values(input).$returningId();
+          const [row] = await tx.select().from(students).where(eq(students.id, ids[0]!.id)).limit(1);
+          if (!row) throw new Error("Inserted student could not be read back");
+          result.push(row);
+        }
+        return result;
+      });
       return Ok(inserted.map(rowToStudent));
     } catch (e) {
       getAppLogger().error("[StudentBaseRepository.saveMany]", e);
@@ -244,8 +253,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   update(student: Student): Promise<Result<Student>> {
     return repoTry("StudentBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(students).set(student as Partial<typeof students.$inferInsert>)
-        .where(eq(students.id, student.id)).returning();
+      const [row] = await updateAndReturn(this.db, students, student as Partial<typeof students.$inferInsert>, eq(students.id, student.id));
       return rowToStudent(row);
     });
   }
@@ -335,12 +343,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       await this.db.delete(students).where(eq(students.id, id));
       return Ok(undefined);
     } catch (err: unknown) {
-      // Postgres foreign_key_violation: student still has related rows (e.g. subject
-      // enrollments) with no ON DELETE CASCADE — surface as a distinct, actionable error
-      // instead of a generic 500. Drizzle wraps the raw pg error in a DrizzleQueryError,
-      // so the pg error code lives on `err.cause`, not on `err` itself.
-      const pgCode = (err as { cause?: { code?: string } })?.cause?.code;
-      if (pgCode === "23503")
+      if (isForeignKeyError(err))
         return ErrCode(MessageCode.STUDENT_STILL_REFERENCED);
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

@@ -125,7 +125,11 @@ export function getValkeyClient(): Redis {
 export async function closeValkeyClient(): Promise<void> {
   if (!client) return;
   const instance = client;
+  const externallyOwned = injectedClient;
   client = null;
+  injectedClient = false;
+  // Injected clients belong to their caller; test doubles need not implement quit().
+  if (externallyOwned) return;
   if (instance.status === "wait" || instance.status === "end") instance.disconnect();
   else await instance.quit().catch(() => instance.disconnect());
 }

@@ -14,7 +14,7 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
 
   isAssistantOfStudent(assistantId: number, studentId: number): Promise<Result<boolean>> {
     return repoTry("SubjectAssistantBaseRepository.isAssistantOfStudent", MessageCode.ACCESS_CHECK_FAILED, async () => {
-      const result = await this.db.execute(sql`
+      const [result] = await this.db.execute(sql`
         SELECT 1 FROM student_subjects ss
         WHERE ss.student_id = ${studentId}
           AND (
@@ -23,19 +23,19 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
           )
         LIMIT 1
       `);
-      return result.rows.length > 0;
+      return (result as unknown as unknown[]).length > 0;
     });
   }
 
   hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
     return repoTry("SubjectAssistantBaseRepository.hasAccess", MessageCode.ACCESS_CHECK_FAILED, async () => {
-      const result = await this.db.execute(sql`
+      const [result] = await this.db.execute(sql`
         SELECT 1 FROM subjects WHERE id = ${subjectId} AND assistant_id = ${assistantId}
         UNION ALL
         SELECT 1 FROM subject_assistants WHERE subject_id = ${subjectId} AND assistant_id = ${assistantId}
         LIMIT 1
       `);
-      return result.rows.length > 0;
+      return (result as unknown as unknown[]).length > 0;
     });
   }
 

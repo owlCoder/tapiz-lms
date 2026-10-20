@@ -1,21 +1,23 @@
 import { sql } from "drizzle-orm";
-import { pgTable, integer, jsonb, timestamp, index, check } from "drizzle-orm/pg-core";
+import { mysqlTable, int, json, datetime, index, check } from "drizzle-orm/mysql-core";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
 import type { CourseDesignPlan } from "../../../Domain/dto/courseDesign/CourseDesignDto";
 
-export const courseDesigns = pgTable("course_designs", {
-  subjectId: integer("subject_id").primaryKey().references(() => subjects.id, { onDelete: "cascade" }),
-  publishedPlan: jsonb("published_plan").$type<CourseDesignPlan>().notNull().default({
+export const courseDesigns = mysqlTable("course_designs", {
+  subjectId: int("subject_id").primaryKey().references(() => subjects.id, { onDelete: "cascade" }),
+  publishedPlan: json("published_plan").$type<CourseDesignPlan>().notNull().default({
     prerequisites: [], estimates: [], scheduleChanges: [],
   }),
-  draftPlan: jsonb("draft_plan").$type<CourseDesignPlan>(),
-  draftBaseVersion: integer("draft_base_version"),
-  version: integer("version").notNull().default(1),
-  draftAssistantId: integer("draft_assistant_id").references(() => assistants.id, { onDelete: "set null" }),
-  draftUpdatedAt: timestamp("draft_updated_at", { withTimezone: true }),
-  publishedAt: timestamp("published_at", { withTimezone: true }),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  draftPlan: json("draft_plan").$type<CourseDesignPlan>(),
+  draftBaseVersion: int("draft_base_version"),
+  version: int("version").notNull().default(1),
+  // The all-or-none draft CHECK already rejected SET NULL deletion in PostgreSQL.
+  // RESTRICT preserves that behavior and is compatible with MySQL CHECK constraints.
+  draftAssistantId: int("draft_assistant_id").references(() => assistants.id, { onDelete: "restrict" }),
+  draftUpdatedAt: datetime("draft_updated_at", { mode: "date", fsp: 6 }),
+  publishedAt: datetime("published_at", { mode: "date", fsp: 6 }),
+  updatedAt: datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   index("idx_course_designs_draft_updated").on(t.draftUpdatedAt),
   check("ck_course_designs_version_positive", sql`${t.version} > 0`),

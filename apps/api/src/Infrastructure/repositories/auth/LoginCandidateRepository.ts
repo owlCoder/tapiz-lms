@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { Student } from "../../../Domain/models/Student";
@@ -9,6 +9,7 @@ import type { ILoginCandidateRepository } from "../../../Domain/repositories/aut
 import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { getAppLogger } from "../../logging/appLogger";
+import { assistants, facultyManagers, students, superAdmins } from "../../db/schema";
 
 type UnionRow = {
   role: string;
@@ -32,55 +33,26 @@ export class LoginCandidateRepository implements ILoginCandidateRepository {
 
   async findCandidatesByEmail(email: string): Promise<Result<LoginCandidates>> {
     try {
-      // Single UNION ALL query across all 4 user tables.
-      // Column names are hardcoded sql.raw() identifiers — only email is a user parameter.
-      // assistants/students use camelCase columns; super_admins/faculty_managers use snake_case.
-      const result = await this.db.execute<UnionRow>(sql`
-        SELECT ${sql.raw("'super_admin'")} AS role, id, email,
-          ${sql.raw('password_hash')} AS "passwordHash",
-          ${sql.raw('first_name')}    AS "firstName",
-          ${sql.raw('last_name')}     AS "lastName",
-          ${sql.raw('is_active')}     AS "isActive",
-          ${sql.raw('two_factor_enabled')} AS "twoFactorEnabled",
-          ${sql.raw('two_factor_method')}  AS "twoFactorMethod",
-          ${sql.raw('totp_secret')}        AS "totpSecret",
-          ${sql.raw('totp_recovery_codes')} AS "totpRecoveryCodes",
-          NULL::boolean AS "isApproved",
-          ${sql.raw('created_at')} AS "createdAt",
-          NULL::int AS "facultyId"
-        FROM ${sql.raw('super_admins')} WHERE email = ${email}
-
-        UNION ALL
-
-        SELECT ${sql.raw("'faculty_manager'")}, id, email,
-          ${sql.raw('password_hash')}, ${sql.raw('first_name')}, ${sql.raw('last_name')},
-          ${sql.raw('is_active')}, ${sql.raw('two_factor_enabled')},
-          ${sql.raw('two_factor_method')}, ${sql.raw('totp_secret')},
-          ${sql.raw('totp_recovery_codes')},
-          NULL::boolean, ${sql.raw('created_at')}, ${sql.raw('faculty_id')}
-        FROM ${sql.raw('faculty_managers')} WHERE email = ${email}
-
-        UNION ALL
-
-        SELECT ${sql.raw("'assistant'")}, id, email,
-          ${sql.raw('"passwordHash"')}, ${sql.raw('"firstName"')}, ${sql.raw('"lastName"')},
-          ${sql.raw('"isActive"')}, ${sql.raw('"twoFactorEnabled"')},
-          ${sql.raw('"twoFactorMethod"')}, ${sql.raw('"totpSecret"')},
-          ${sql.raw('"totpRecoveryCodes"')},
-          NULL::boolean, ${sql.raw('"createdAt"')}, NULL::int
-        FROM ${sql.raw('assistants')} WHERE email = ${email}
-
-        UNION ALL
-
-        SELECT ${sql.raw("'student'")}, id, email,
-          ${sql.raw('"passwordHash"')}, ${sql.raw('"firstName"')}, ${sql.raw('"lastName"')},
-          ${sql.raw('"isActive"')}, ${sql.raw('"twoFactorEnabled"')},
-          ${sql.raw('"twoFactorMethod"')}, ${sql.raw('"totpSecret"')},
-          ${sql.raw('"totpRecoveryCodes"')},
-          ${sql.raw('"isApproved"')}, ${sql.raw('"createdAt"')}, NULL::int
-        FROM ${sql.raw('students')} WHERE email = ${email}
-      `);
-      const rows = result.rows as UnionRow[];
+      // Query each role table in parallel. This preserves UNION ALL behavior (an email can
+      // legitimately identify more than one role) without PostgreSQL casts or raw SQL.
+      const [admins, managers, assistantRows, studentRows] = await Promise.all([
+        this.db.select().from(superAdmins).where(eq(superAdmins.email, email)),
+        this.db.select().from(facultyManagers).where(eq(facultyManagers.email, email)),
+        this.db.select().from(assistants).where(eq(assistants.email, email)),
+        this.db.select().from(students).where(eq(students.email, email)),
+      ]);
+      const rows: UnionRow[] = [
+        ...admins.map((r) => ({ role: "super_admin", ...r, isApproved: null, facultyId: null })),
+        ...managers.map((r) => ({ role: "faculty_manager", ...r, isApproved: null })),
+        ...assistantRows.map((r) => ({ role: "assistant", ...r, isApproved: null, facultyId: null })),
+        ...studentRows.map((r) => ({ role: "student", ...r, facultyId: null })),
+      ].map((r) => ({
+        role: r.role, id: r.id, email: r.email, passwordHash: r.passwordHash,
+        firstName: r.firstName, lastName: r.lastName, isActive: r.isActive,
+        twoFactorEnabled: r.twoFactorEnabled, twoFactorMethod: r.twoFactorMethod,
+        totpSecret: r.totpSecret, totpRecoveryCodes: r.totpRecoveryCodes,
+        isApproved: r.isApproved, createdAt: r.createdAt, facultyId: r.facultyId,
+      }));
 
       const candidates: LoginCandidates = {
         superAdmin: null,

@@ -1,5 +1,6 @@
 import { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
 import { cacheKey } from "../../../shared/cacheKey";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 
 // Attempt questions are fixed at creation time — safe to cache until submit/expire.
 export const ATTEMPT_QUESTIONS_TTL_S = 24 * 3600;
@@ -36,9 +37,4 @@ export function metaToAttempt(meta: AttemptMeta, attemptId: number): QuizAttempt
   return attempt;
 }
 
-export function isDuplicateKeyError(err: unknown): boolean {
-  if (typeof err !== "object" || err === null) return false;
-  if ("code" in err && (err as { code: string }).code === "23505") return true;
-  if ("cause" in err) return isDuplicateKeyError((err as { cause: unknown }).cause);
-  return false;
-}
+export { isDuplicateKeyError };

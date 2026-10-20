@@ -8,6 +8,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { getOrSet, invalidate as valkeyInvalidate } from "../../cache/cacheHelper";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToModel(row: typeof studyPrograms.$inferSelect): StudyProgram {
   return {
@@ -63,14 +64,14 @@ export class StudyProgramRepository implements IStudyProgramRepository {
 
   create(data: Omit<StudyProgram, "id" | "createdAt">): Promise<Result<StudyProgram>> {
     return repoTry("StudyProgramRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(studyPrograms).values({
+      const row = await insertAndReturn(this.db, studyPrograms, {
         facultyId: data.facultyId,
         name: data.name,
         shortName: data.shortName,
         fullName: data.fullName ?? null,
         englishName: data.englishName ?? null,
         isActive: data.isActive ?? true,
-      }).returning();
+      });
       await valkeyInvalidate(studyProgramsKey(data.facultyId));
       return rowToModel(row);
     });
@@ -81,10 +82,7 @@ export class StudyProgramRepository implements IStudyProgramRepository {
     data: Partial<Pick<StudyProgram, "name" | "shortName" | "fullName" | "englishName">>,
   ): Promise<Result<StudyProgram>> {
     try {
-      const [row] = await this.db.update(studyPrograms)
-        .set(data)
-        .where(eq(studyPrograms.id, id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, studyPrograms, data, eq(studyPrograms.id, id));
       if (!row) return ErrCode(MessageCode.PROGRAM_NOT_FOUND);
       await valkeyInvalidate(studyProgramsKey(row.facultyId));
       return Ok(rowToModel(row));
@@ -96,10 +94,7 @@ export class StudyProgramRepository implements IStudyProgramRepository {
 
   setActive(id: number, isActive: boolean): Promise<Result<StudyProgram>> {
     return repoTry("StudyProgramRepository.setActive", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(studyPrograms)
-        .set({ isActive })
-        .where(eq(studyPrograms.id, id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, studyPrograms, { isActive }, eq(studyPrograms.id, id));
       if (!row) return ErrCode(MessageCode.PROGRAM_NOT_FOUND);
       await valkeyInvalidate(studyProgramsKey(row.facultyId));
       return rowToModel(row);

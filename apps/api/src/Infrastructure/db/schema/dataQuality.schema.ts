@@ -1,45 +1,47 @@
 import { sql } from "drizzle-orm";
-import { pgTable, serial, integer, varchar, text, timestamp, jsonb, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { mysqlTable, int, varchar, longtext, datetime, json, index, uniqueIndex } from "drizzle-orm/mysql-core";
 import { faculties, universities } from "./institution.schema";
 
-export const dataQualityRuns = pgTable("data_quality_runs", {
-  id: serial("id").primaryKey(),
-  universityId: integer("university_id").references(() => universities.id, { onDelete: "cascade" }),
-  facultyId: integer("faculty_id").references(() => faculties.id, { onDelete: "cascade" }),
-  initiatedBy: integer("initiated_by").notNull(),
+export const dataQualityRuns = mysqlTable("data_quality_runs", {
+  id: int("id").autoincrement().primaryKey(),
+  universityId: int("university_id").references(() => universities.id, { onDelete: "cascade" }),
+  facultyId: int("faculty_id").references(() => faculties.id, { onDelete: "cascade" }),
+  initiatedBy: int("initiated_by").notNull(),
   status: varchar("status", { length: 16 }).notNull(),
-  startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
-  finishedAt: timestamp("finished_at", { withTimezone: true }),
-  summary: jsonb("summary").notNull().default({ total: 0, critical: 0, high: 0, medium: 0, low: 0 }),
+  scopeUniversity: int("scope_university").generatedAlwaysAs(sql`COALESCE(university_id, 0)`, { mode: "virtual" }),
+  scopeFaculty: int("scope_faculty").generatedAlwaysAs(sql`COALESCE(faculty_id, 0)`, { mode: "virtual" }),
+  runningGuard: int("running_guard").generatedAlwaysAs(sql`IF(status = 'running', 1, NULL)`, { mode: "virtual" }),
+  startedAt: datetime("started_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  finishedAt: datetime("finished_at", { mode: "date", fsp: 6 }),
+  summary: json("summary").notNull().default({ total: 0, critical: 0, high: 0, medium: 0, low: 0 }),
   errorCode: varchar("error_code", { length: 80 }),
 }, (t) => [
   index("idx_data_quality_runs_scope_started").on(t.universityId, t.facultyId, t.startedAt),
   index("idx_data_quality_runs_status").on(t.status),
   uniqueIndex("uq_data_quality_running_scope")
-    .on(sql`coalesce(${t.universityId}, 0)`, sql`coalesce(${t.facultyId}, 0)`)
-    .where(sql`${t.status} = 'running'`),
+    .on(t.scopeUniversity, t.scopeFaculty, t.runningGuard),
 ]);
 
-export const dataQualityExceptions = pgTable("data_quality_exceptions", {
-  id: serial("id").primaryKey(),
-  runId: integer("run_id").notNull().references(() => dataQualityRuns.id, { onDelete: "restrict" }),
-  universityId: integer("university_id").references(() => universities.id, { onDelete: "cascade" }),
-  facultyId: integer("faculty_id").references(() => faculties.id, { onDelete: "cascade" }),
+export const dataQualityExceptions = mysqlTable("data_quality_exceptions", {
+  id: int("id").autoincrement().primaryKey(),
+  runId: int("run_id").notNull().references(() => dataQualityRuns.id, { onDelete: "restrict" }),
+  universityId: int("university_id").references(() => universities.id, { onDelete: "cascade" }),
+  facultyId: int("faculty_id").references(() => faculties.id, { onDelete: "cascade" }),
   checkCode: varchar("check_code", { length: 80 }).notNull(),
   entityType: varchar("entity_type", { length: 50 }).notNull(),
-  entityId: integer("entity_id"),
+  entityId: int("entity_id"),
   fingerprint: varchar("fingerprint", { length: 64 }).notNull(),
   severity: varchar("severity", { length: 16 }).notNull(),
-  details: jsonb("details").notNull().default({}),
+  details: json("details").notNull().default({}),
   status: varchar("status", { length: 16 }).notNull().default("open"),
-  assigneeId: integer("assignee_id"),
-  resolutionNote: text("resolution_note"),
-  firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
-  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
-  resolvedAt: timestamp("resolved_at", { withTimezone: true }),
-  resolvedBy: integer("resolved_by"),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  assigneeId: int("assignee_id"),
+  resolutionNote: longtext("resolution_note"),
+  firstSeenAt: datetime("first_seen_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  lastSeenAt: datetime("last_seen_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  resolvedAt: datetime("resolved_at", { mode: "date", fsp: 6 }),
+  resolvedBy: int("resolved_by"),
+  createdAt: datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
+  updatedAt: datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   uniqueIndex("uq_data_quality_exceptions_fingerprint").on(t.fingerprint),
   index("idx_data_quality_exceptions_scope_status").on(t.universityId, t.facultyId, t.status),

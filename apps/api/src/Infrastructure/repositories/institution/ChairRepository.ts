@@ -6,6 +6,7 @@ import type { IChairRepository } from "../../../Domain/repositories/institution/
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToChair(row: typeof chairs.$inferSelect): Chair {
   return {
@@ -37,19 +38,19 @@ export class ChairRepository implements IChairRepository {
 
   create(data: Omit<Chair, "id" | "createdAt">): Promise<Result<Chair>> {
     return repoTry("ChairRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(chairs).values({
+      const row = await insertAndReturn(this.db, chairs, {
         departmentId: data.departmentId,
         name: data.name,
         shortName: data.shortName,
         isActive: data.isActive ?? true,
-      }).returning();
+      });
       return rowToChair(row);
     });
   }
 
   update(id: number, data: Partial<Omit<Chair, "id" | "createdAt">>): Promise<Result<Chair>> {
     return repoTry("ChairRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(chairs).set(data).where(eq(chairs.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, chairs, data, eq(chairs.id, id));
       if (!row) return ErrCode(MessageCode.CHAIR_NOT_FOUND);
       return rowToChair(row);
     });

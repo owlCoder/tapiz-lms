@@ -1,11 +1,12 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { flashcardSetPublicTokens } from "../../db/schema";
+import { flashcardSetPublicTokens, flashcardSets } from "../../db/schema";
 import { Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IFlashcardPublicTokenRepository } from "../../../Domain/repositories/flashcard/IFlashcardPublicTokenRepository";
 import { FlashcardSetPublicToken } from "../../../Domain/models/FlashcardSetPublicToken";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class FlashcardPublicTokenRepository implements IFlashcardPublicTokenRepository {
   constructor(private readonly db: Db) {}
@@ -22,10 +23,12 @@ export class FlashcardPublicTokenRepository implements IFlashcardPublicTokenRepo
 
   upsert(setId: number, expiresAt: Date | null): Promise<Result<FlashcardSetPublicToken>> {
     return repoTry("FlashcardPublicTokenRepository.upsert", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.delete(flashcardSetPublicTokens).where(eq(flashcardSetPublicTokens.set_id, setId));
-      const [row] = await this.db.insert(flashcardSetPublicTokens)
-        .values({ set_id: setId, expires_at: expiresAt })
-        .returning();
+      const row = await this.db.transaction(async (tx) => {
+        await tx.select({ id: flashcardSets.id }).from(flashcardSets)
+          .where(eq(flashcardSets.id, setId)).for("update");
+        await tx.delete(flashcardSetPublicTokens).where(eq(flashcardSetPublicTokens.set_id, setId));
+        return insertAndReturn(tx, flashcardSetPublicTokens, { set_id: setId, expires_at: expiresAt });
+      });
       return this.toModel(row);
     });
   }

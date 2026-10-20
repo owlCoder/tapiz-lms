@@ -15,10 +15,7 @@ export class ScoreCellRepository implements IScoreCellRepository {
     return repoTry("ScoreCellRepository.upsertCell", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(scoreCells)
         .values({ row_id: rowId, column_id: columnId, value })
-        .onConflictDoUpdate({
-          target: [scoreCells.row_id, scoreCells.column_id],
-          set: { value },
-        });
+        .onDuplicateKeyUpdate({ set: { value: sql`VALUES(value)` } });
       return;
     });
   }
@@ -28,11 +25,10 @@ export class ScoreCellRepository implements IScoreCellRepository {
     try {
       await this.db.insert(scoreCells)
         .values(cells.map(c => ({ row_id: c.rowId, column_id: c.columnId, value: c.value })))
-        .onConflictDoUpdate({
-          target: [scoreCells.row_id, scoreCells.column_id],
-          // Must reference the incoming row (excluded.value), NOT scoreCells.value — the latter
-          // is the existing value, which would make conflicting upserts a no-op (stale cell).
-          set: { value: sql`excluded.value` },
+        .onDuplicateKeyUpdate({
+          // VALUES(value) reads the incoming MySQL insert value; assigning the existing column
+          // here would leave stale grades when a submission retries an already-created cell.
+          set: { value: sql`VALUES(value)` },
         });
       return Ok(undefined);
     } catch (e) {

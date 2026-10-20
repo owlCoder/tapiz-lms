@@ -10,6 +10,7 @@ import {
   readBufferedSubmission,
 } from "../../cache/quizSubmitBuffer";
 import { rowToAttempt } from "./quizAttemptHelpers";
+import { updateAndReturn } from "../shared/mysqlWrites";
 import {
   attemptDraftKey,
   attemptMetaKey,
@@ -132,12 +133,8 @@ export async function findAttemptQuestionsWithCache(
 }
 
 /**
- * Appends focus-loss events to an attempt and bumps its counter (#41).
- *
- * The whole update is ONE statement built from the row's current values, because the alternative —
- * read the array, append in JS, write it back — is a lost-update race the moment two events arrive
- * close together, which is exactly what an alt-tab burst produces. `||` concatenates inside
- * Postgres, so concurrent appends serialise on the row lock instead of overwriting each other.
+ * Appends focus-loss events and bumps its counter under a row lock. The transaction serializes
+ * concurrent appenders before building the bounded JSON array, avoiding lost updates.
  *
  * The trailing slice keeps only the newest `maxEvents`; `focusLossCount` advances by the caller's
  * `countIncrement` rather than by `events.length`, so capping the list costs detail and never the
@@ -156,27 +153,19 @@ export async function appendFocusEvents(
   countIncrement: number,
   maxEvents: number,
 ): Promise<boolean> {
-  const result = await db
-    .update(quizAttempts)
-    .set({
-      focusLossCount: sql`${quizAttempts.focusLossCount} + ${countIncrement}`,
-      focusEvents: sql`(
-        SELECT COALESCE(jsonb_agg(e ORDER BY idx), '[]'::jsonb)
-        FROM (
-          SELECT e, idx
-          FROM jsonb_array_elements(${quizAttempts.focusEvents} || ${JSON.stringify(events)}::jsonb)
-            WITH ORDINALITY AS t(e, idx)
-          ORDER BY idx DESC
-          LIMIT ${maxEvents}
-        ) kept
-      )`,
-    })
-    .where(and(
-      eq(quizAttempts.id, attemptId),
-      eq(quizAttempts.student_id, studentId),
-      isNull(quizAttempts.submittedAt),
-    ));
-  return (result.rowCount ?? 0) > 0;
+  return db.transaction(async (tx) => {
+    const [attempt] = await tx.select().from(quizAttempts).where(and(
+      eq(quizAttempts.id, attemptId), eq(quizAttempts.student_id, studentId), isNull(quizAttempts.submittedAt),
+    )!).for("update");
+    if (!attempt) return false;
+    const current = Array.isArray(attempt.focusEvents) ? attempt.focusEvents : [];
+    const focusEvents = [...current, ...events].slice(-maxEvents) as typeof quizAttempts.$inferInsert["focusEvents"];
+    const updated = await updateAndReturn(tx, quizAttempts, {
+      focusLossCount: attempt.focusLossCount + countIncrement,
+      focusEvents,
+    }, and(eq(quizAttempts.id, attemptId), eq(quizAttempts.student_id, studentId), isNull(quizAttempts.submittedAt))!);
+    return updated.length > 0;
+  });
 }
 
 export async function saveDraftWithFallback(
@@ -190,15 +179,13 @@ export async function saveDraftWithFallback(
     await getValkeyClient().setex(attemptDraftKey(attemptId, studentId), ttlSeconds, JSON.stringify(answers));
     return true;
   } catch {
-    const result = await db
-      .update(quizAttempts)
-      .set({ draftAnswers: answers as unknown as typeof quizAttempts.$inferInsert["draftAnswers"] })
-      .where(and(
+    const result = await updateAndReturn(db, quizAttempts,
+      { draftAnswers: answers as unknown as typeof quizAttempts.$inferInsert["draftAnswers"] }, and(
         eq(quizAttempts.id, attemptId),
         eq(quizAttempts.student_id, studentId),
         isNull(quizAttempts.submittedAt),
-      ));
-    return (result.rowCount ?? 0) > 0;
+      )!);
+    return result.length > 0;
   }
 }
 
@@ -213,15 +200,11 @@ export async function submitAttemptTransaction(
   const submittedAt = new Date();
 
   return db.transaction(async (tx) => {
-    const updated = await tx
-      .update(quizAttempts)
-      .set({ submittedAt, score, maxScore })
-      .where(and(
+    const updated = await updateAndReturn(tx, quizAttempts, { submittedAt, score, maxScore }, and(
         eq(quizAttempts.id, attemptId),
         eq(quizAttempts.student_id, studentId),
         isNull(quizAttempts.submittedAt),
-      ))
-      .returning({ id: quizAttempts.id });
+      )!);
     if (updated.length === 0) return false;
 
     if (answers.length > 0) {
@@ -231,7 +214,7 @@ export async function submitAttemptTransaction(
           question_id: answer.questionId,
           selectedOptions: answer.selectedOptions as unknown as typeof attemptAnswers.$inferInsert["selectedOptions"],
         })),
-      ).onConflictDoNothing();
+      ).onDuplicateKeyUpdate({ set: { question_id: sql`${attemptAnswers.question_id}` } });
     }
     return true;
   });

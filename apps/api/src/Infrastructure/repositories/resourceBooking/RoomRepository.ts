@@ -12,6 +12,7 @@ import type {
 } from "../../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import { loadRoomsByFaculty, toRoomDto, toRoomEquipmentDto } from "./resourceBookingRepositoryHelpers";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 /**
  * Rooms and their fixed equipment inventory (`room_equipment`) — split out of
@@ -24,16 +25,13 @@ export class RoomRepository {
 
   createRoom(data: RoomInput): Promise<Result<RoomDto>> {
     return repoTry("RoomRepository.createRoom", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(rooms)
-        .values({
+      const row = await insertAndReturn(this.db, rooms, {
           facultyId: data.facultyId,
           name: data.name,
           roomType: data.roomType,
           capacity: data.capacity ?? null,
           description: data.description ?? "",
-        })
-        .returning();
+        });
       return toRoomDto(row);
     });
   }
@@ -62,11 +60,7 @@ export class RoomRepository {
       };
       if (data.isActive !== undefined) updates.isActive = data.isActive;
 
-      const [row] = await this.db
-        .update(rooms)
-        .set(updates)
-        .where(and(eq(rooms.id, id), eq(rooms.facultyId, facultyId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, rooms, updates, and(eq(rooms.id, id), eq(rooms.facultyId, facultyId))!);
       if (!row) return ErrCode(MessageCode.ROOM_NOT_FOUND);
       return toRoomDto(row);
     });
@@ -80,7 +74,7 @@ export class RoomRepository {
         .update(rooms)
         .set({ isActive: false })
         .where(and(eq(rooms.id, id), eq(rooms.facultyId, facultyId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 
@@ -93,15 +87,12 @@ export class RoomRepository {
 
   addRoomEquipment(data: RoomEquipmentInput): Promise<Result<RoomEquipmentDto>> {
     return repoTry("RoomRepository.addRoomEquipment", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(roomEquipment)
-        .values({
+      const row = await insertAndReturn(this.db, roomEquipment, {
           roomId: data.roomId,
           name: data.name,
           quantity: data.quantity ?? 1,
           note: data.note ?? "",
-        })
-        .returning();
+        });
       return toRoomEquipmentDto(row);
     });
   }
@@ -112,11 +103,7 @@ export class RoomRepository {
       if (data.quantity !== undefined) updates.quantity = data.quantity;
       if (data.note !== undefined) updates.note = data.note;
 
-      const [row] = await this.db
-        .update(roomEquipment)
-        .set(updates)
-        .where(and(eq(roomEquipment.id, id), eq(roomEquipment.roomId, roomId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, roomEquipment, updates, and(eq(roomEquipment.id, id), eq(roomEquipment.roomId, roomId))!);
       if (!row) return ErrCode(MessageCode.ROOM_EQUIPMENT_NOT_FOUND);
       return toRoomEquipmentDto(row);
     });
@@ -127,7 +114,7 @@ export class RoomRepository {
       const result = await this.db
         .delete(roomEquipment)
         .where(and(eq(roomEquipment.id, id), eq(roomEquipment.roomId, roomId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 }

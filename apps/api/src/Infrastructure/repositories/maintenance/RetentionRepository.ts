@@ -3,8 +3,13 @@ import type { Db } from "../../db/index";
 import type {
   IRetentionRepository, RetentionCandidateCounts, RetentionPolicyDefaults,
 } from "../../../Domain/repositories/maintenance/IRetentionRepository";
+import { mysqlAffectedRows, mysqlRows } from "../shared/mysqlWrites";
 
 const ACADEMIC_YEAR_RE = "^[0-9]{4}/[0-9]{4}$";
+
+function sqlList(values: string[]) {
+  return values.length ? sql.join(values.map((value) => sql`${value}`), sql`, `) : sql`NULL`;
+}
 
 /**
  * Raw-SQL implementation of the retention job's persistence. Deletes are always
@@ -19,11 +24,11 @@ export class RetentionRepository implements IRetentionRepository {
     // future-dated typos ("2033/2034") are never swept in by a NOT IN list.
     const result = await this.db.execute(sql`
       SELECT DISTINCT academic_year FROM subjects
-      WHERE academic_year ~ ${ACADEMIC_YEAR_RE}
+      WHERE academic_year REGEXP ${ACADEMIC_YEAR_RE}
         AND academic_year < ${olderThan}
       ORDER BY academic_year
     `);
-    return result.rows.map((r) => String((r as { academic_year: string }).academic_year));
+    return mysqlRows<{ academic_year: string }>(result).map((r) => String(r.academic_year));
   }
 
   async countPurgeCandidates(years: string[], defaults: RetentionPolicyDefaults): Promise<RetentionCandidateCounts> {
@@ -31,66 +36,66 @@ export class RetentionRepository implements IRetentionRepository {
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
-            SELECT COUNT(*)::int AS n FROM attendances a
+            SELECT COUNT(*) AS n FROM attendances a
             JOIN sessions se ON se.id = a.session_id
             JOIN subjects s  ON s.id = se.subject_id
-            WHERE s.academic_year = ANY(${sql.param(years)}::text[])
+            WHERE s.academic_year IN (${sqlList(years)})
           `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM notifications n
+        SELECT COUNT(*) AS n FROM notifications n
         LEFT JOIN assistants asn ON asn.id = n.assistant_id
-        LEFT JOIN universities un ON un.id = asn."universityId"
-        WHERE n."createdAt" < NOW() - (COALESCE(un.notification_retention_months, ${defaults.notifications}) || ' months')::interval
+        LEFT JOIN universities un ON un.id = asn.universityId
+        WHERE n.createdAt < DATE_SUB(NOW(), INTERVAL COALESCE(un.notification_retention_months, ${defaults.notifications}) MONTH)
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM activity_logs al
-        LEFT JOIN faculties fa ON fa.id = al."facultyId"
-        LEFT JOIN universities ua ON ua.id = fa."universityId"
-        WHERE al.created_at < NOW() - (COALESCE(ua.activity_log_retention_months, ${defaults.activityLogs}) || ' months')::interval
+        SELECT COUNT(*) AS n FROM activity_logs al
+        LEFT JOIN faculties fa ON fa.id = al.facultyId
+        LEFT JOIN universities ua ON ua.id = fa.universityId
+        WHERE al.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ua.activity_log_retention_months, ${defaults.activityLogs}) MONTH)
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM audit_logs adl
-        LEFT JOIN faculties fd ON fd.id = adl."facultyId"
-        LEFT JOIN universities ud ON ud.id = fd."universityId"
-        WHERE adl.created_at < NOW() - (COALESCE(ud.audit_log_retention_months, ${defaults.auditLogs}) || ' months')::interval
+        SELECT COUNT(*) AS n FROM audit_logs adl
+        LEFT JOIN faculties fd ON fd.id = adl.facultyId
+        LEFT JOIN universities ud ON ud.id = fd.universityId
+        WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaults.auditLogs}) MONTH)
       `),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM content_drafts WHERE expires_at < NOW()`),
+      this.count(sql`SELECT COUNT(*) AS n FROM content_drafts WHERE expires_at < NOW()`),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM office_hours_slots ohs
+        SELECT COUNT(*) AS n FROM office_hours_slots ohs
         LEFT JOIN assistants aso ON aso.id = ohs.assistant_id
-        LEFT JOIN universities uo ON uo.id = aso."universityId"
-        WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaults.officeHours}) || ' months')::interval
+        LEFT JOIN universities uo ON uo.id = aso.universityId
+        WHERE ohs.starts_at < DATE_SUB(NOW(), INTERVAL COALESCE(uo.office_hours_retention_months, ${defaults.officeHours}) MONTH)
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n
+        SELECT COUNT(*) AS n
         FROM (
           SELECT qa.id,
                  ROW_NUMBER() OVER (
                    PARTITION BY qa.student_id, qa.quiz_id
-                   ORDER BY qa."submittedAt" DESC, qa.id DESC
+                   ORDER BY qa.submittedAt DESC, qa.id DESC
                  ) AS attempt_rank
           FROM quiz_attempts qa
           JOIN quizzes qz ON qz.id = qa.quiz_id
-          WHERE qz."isPractice" IS TRUE
-            AND qa."submittedAt" IS NOT NULL
+          WHERE qz.isPractice IS TRUE
+            AND qa.submittedAt IS NOT NULL
         ) practice_attempts
         WHERE practice_attempts.attempt_rank > ${defaults.practiceQuizAttemptsKeepCount}
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM quiz_attempts qa
+        SELECT COUNT(*) AS n FROM quiz_attempts qa
         LEFT JOIN quizzes qz ON qz.id = qa.quiz_id
         LEFT JOIN assistants qas ON qas.id = qz.assistant_id
-        LEFT JOIN universities uq ON uq.id = qas."universityId"
-        WHERE qa."submittedAt" IS NOT NULL
-          AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaults.quizAttemptPayloads}) || ' months')::interval
-          AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
+        LEFT JOIN universities uq ON uq.id = qas.universityId
+        WHERE qa.submittedAt IS NOT NULL
+          AND qa.submittedAt < DATE_SUB(NOW(), INTERVAL COALESCE(uq.quiz_attempt_payload_retention_months, ${defaults.quizAttemptPayloads}) MONTH)
+          AND (JSON_LENGTH(qa.draftAnswers) > 0 OR JSON_LENGTH(qa.questionOrder) > 0 OR JSON_LENGTH(qa.optionOrders) > 0)
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM login_events
-        WHERE created_at < NOW() - (${defaults.loginEvents} || ' months')::interval
+        SELECT COUNT(*) AS n FROM login_events
+        WHERE created_at < DATE_SUB(NOW(), INTERVAL ${defaults.loginEvents} MONTH)
       `),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM refresh_tokens WHERE expires_at < NOW()
+        SELECT COUNT(*) AS n FROM refresh_tokens WHERE expires_at < NOW()
       `),
     ]);
     return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
@@ -98,43 +103,60 @@ export class RetentionRepository implements IRetentionRepository {
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
     if (years.length === 0) return 0;
-    const result = await this.db.execute(sql`
+    return this.db.transaction(async (tx) => {
+      // MySQL counts an updated row as two affected rows for ON DUPLICATE KEY UPDATE,
+      // while PostgreSQL rowCount counted each upserted row once. Capture the source
+      // cardinality in the same transaction so this service report retains that meaning.
+      const candidates = await tx.execute(sql`
+        SELECT COUNT(*) AS n FROM (
+          SELECT a.student_id, se.subject_id, s.academic_year, s.id
+          FROM attendances a
+          JOIN sessions se ON se.id = a.session_id
+          JOIN subjects s ON s.id = se.subject_id
+          WHERE s.academic_year IN (${sqlList(years)})
+          GROUP BY a.student_id, se.subject_id, s.academic_year, s.id
+        ) AS summary_rows
+      `);
+      const upsertCount = Number(mysqlRows<{ n: number }>(candidates)[0]?.n ?? 0);
+      const result = await tx.execute(sql`
       INSERT INTO attendance_summaries (student_id, subject_id, academic_year, attended_count, total_sessions, aggregated_at)
       SELECT
         a.student_id,
         se.subject_id,
         s.academic_year,
-        COUNT(*)::int AS attended_count,
-        (SELECT COUNT(*)::int FROM sessions sx WHERE sx.subject_id = s.id) AS total_sessions,
+        COUNT(*) AS attended_count,
+        (SELECT COUNT(*) FROM sessions sx WHERE sx.subject_id = s.id) AS total_sessions,
         NOW()
       FROM attendances a
       JOIN sessions se ON se.id = a.session_id
       JOIN subjects s  ON s.id = se.subject_id
-      WHERE s.academic_year = ANY(${sql.param(years)}::text[])
+      WHERE s.academic_year IN (${sqlList(years)})
       GROUP BY a.student_id, se.subject_id, s.academic_year, s.id
-      ON CONFLICT (student_id, subject_id) DO UPDATE SET
-        academic_year  = EXCLUDED.academic_year,
+      ON DUPLICATE KEY UPDATE
+        academic_year  = VALUES(academic_year),
         -- A retry may see only the unpurged tail of a previous run. Preserve the complete
         -- snapshot instead of replacing it with that smaller count.
-        attended_count = GREATEST(attendance_summaries.attended_count, EXCLUDED.attended_count),
-        total_sessions = GREATEST(attendance_summaries.total_sessions, EXCLUDED.total_sessions),
+        attended_count = GREATEST(attendance_summaries.attended_count, VALUES(attended_count)),
+        total_sessions = GREATEST(attendance_summaries.total_sessions, VALUES(total_sessions)),
         aggregated_at  = NOW()
-    `);
-    return result.rowCount ?? 0;
+      `);
+      mysqlAffectedRows(result); // Validate the native MySQL result header.
+      return upsertCount;
+    });
   }
 
   async deleteAttendancesBatch(years: string[], limit: number): Promise<number> {
     if (years.length === 0) return 0;
     const result = await this.db.execute(sql`
       DELETE FROM attendances WHERE id IN (
-        SELECT a.id FROM attendances a
+        SELECT doomed.id FROM (SELECT a.id FROM attendances a
         JOIN sessions se ON se.id = a.session_id
         JOIN subjects s  ON s.id = se.subject_id
-        WHERE s.academic_year = ANY(${sql.param(years)}::text[])
-        LIMIT ${limit}
+        WHERE s.academic_year IN (${sqlList(years)})
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteNotificationsBatch(defaultMonths: number, limit: number): Promise<number> {
@@ -144,27 +166,29 @@ export class RetentionRepository implements IRetentionRepository {
     // resolvable owning assistant/university.
     const result = await this.db.execute(sql`
       DELETE FROM notifications WHERE id IN (
+        SELECT doomed.id FROM (
         SELECT n.id FROM notifications n
         LEFT JOIN assistants asn ON asn.id = n.assistant_id
-        LEFT JOIN universities un ON un.id = asn."universityId"
-        WHERE n."createdAt" < NOW() - (COALESCE(un.notification_retention_months, ${defaultMonths}) || ' months')::interval
-        LIMIT ${limit}
+        LEFT JOIN universities un ON un.id = asn.universityId
+        WHERE n.createdAt < DATE_SUB(NOW(), INTERVAL COALESCE(un.notification_retention_months, ${defaultMonths}) MONTH)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteActivityLogsBatch(defaultMonths: number, limit: number): Promise<number> {
     const result = await this.db.execute(sql`
       DELETE FROM activity_logs WHERE id IN (
+        SELECT doomed.id FROM (
         SELECT al.id FROM activity_logs al
-        LEFT JOIN faculties fa ON fa.id = al."facultyId"
-        LEFT JOIN universities ua ON ua.id = fa."universityId"
-        WHERE al.created_at < NOW() - (COALESCE(ua.activity_log_retention_months, ${defaultMonths}) || ' months')::interval
-        LIMIT ${limit}
+        LEFT JOIN faculties fa ON fa.id = al.facultyId
+        LEFT JOIN universities ua ON ua.id = fa.universityId
+        WHERE al.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ua.activity_log_retention_months, ${defaultMonths}) MONTH)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteAuditLogsBatch(defaultMonths: number, limit: number): Promise<number> {
@@ -174,37 +198,39 @@ export class RetentionRepository implements IRetentionRepository {
     // back to defaultMonths, same as any university with no override.
     const result = await this.db.execute(sql`
       DELETE FROM audit_logs WHERE id IN (
+        SELECT doomed.id FROM (
         SELECT adl.id FROM audit_logs adl
-        LEFT JOIN faculties fd ON fd.id = adl."facultyId"
-        LEFT JOIN universities ud ON ud.id = fd."universityId"
-        WHERE adl.created_at < NOW() - (COALESCE(ud.audit_log_retention_months, ${defaultMonths}) || ' months')::interval
-        LIMIT ${limit}
+        LEFT JOIN faculties fd ON fd.id = adl.facultyId
+        LEFT JOIN universities ud ON ud.id = fd.universityId
+        WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaultMonths}) MONTH)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteExpiredDraftsBatch(limit: number): Promise<number> {
     const result = await this.db.execute(sql`
       DELETE FROM content_drafts WHERE id IN (
-        SELECT id FROM content_drafts WHERE expires_at < NOW() LIMIT ${limit}
+        SELECT doomed.id FROM (SELECT id FROM content_drafts WHERE expires_at < NOW() LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteExpiredOfficeHoursSlotsBatch(defaultMonths: number, limit: number): Promise<number> {
     // office_hours_bookings cascade with the slot.
     const result = await this.db.execute(sql`
       DELETE FROM office_hours_slots WHERE id IN (
+        SELECT doomed.id FROM (
         SELECT ohs.id FROM office_hours_slots ohs
         LEFT JOIN assistants aso ON aso.id = ohs.assistant_id
-        LEFT JOIN universities uo ON uo.id = aso."universityId"
-        WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaultMonths}) || ' months')::interval
-        LIMIT ${limit}
+        LEFT JOIN universities uo ON uo.id = aso.universityId
+        WHERE ohs.starts_at < DATE_SUB(NOW(), INTERVAL COALESCE(uo.office_hours_retention_months, ${defaultMonths}) MONTH)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deletePracticeQuizAttemptsBatch(keepCount: number, limit: number): Promise<number> {
@@ -213,43 +239,46 @@ export class RetentionRepository implements IRetentionRepository {
     // attempts per student and quiz; active attempts never enter the ranked set.
     const result = await this.db.execute(sql`
       DELETE FROM quiz_attempts WHERE id IN (
-        SELECT practice_attempts.id
-        FROM (
+        SELECT doomed.id FROM (
+          SELECT practice_attempts.id
+          FROM (
           SELECT qa.id,
                  ROW_NUMBER() OVER (
                    PARTITION BY qa.student_id, qa.quiz_id
-                   ORDER BY qa."submittedAt" DESC, qa.id DESC
+                   ORDER BY qa.submittedAt DESC, qa.id DESC
                  ) AS attempt_rank
           FROM quiz_attempts qa
           JOIN quizzes qz ON qz.id = qa.quiz_id
-          WHERE qz."isPractice" IS TRUE
-            AND qa."submittedAt" IS NOT NULL
+          WHERE qz.isPractice IS TRUE
+            AND qa.submittedAt IS NOT NULL
         ) practice_attempts
         WHERE practice_attempts.attempt_rank > ${keepCount}
-        ORDER BY practice_attempts.id
-        LIMIT ${limit}
+          ORDER BY practice_attempts.id
+          LIMIT ${limit}
+        ) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async stripQuizAttemptPayloadsBatch(defaultMonths: number, limit: number): Promise<number> {
     // Only clears in-progress working state; score/maxScore and attempt_answers.selectedOptions
     // (still read by the results review UI) are never touched.
     const result = await this.db.execute(sql`
-      UPDATE quiz_attempts SET "draftAnswers" = '{}'::jsonb, "questionOrder" = '[]'::jsonb, "optionOrders" = '{}'::jsonb
+      UPDATE quiz_attempts SET draftAnswers = JSON_OBJECT(), questionOrder = JSON_ARRAY(), optionOrders = JSON_OBJECT()
       WHERE id IN (
+        SELECT doomed.id FROM (
         SELECT qa.id FROM quiz_attempts qa
         LEFT JOIN quizzes qz ON qz.id = qa.quiz_id
         LEFT JOIN assistants qas ON qas.id = qz.assistant_id
-        LEFT JOIN universities uq ON uq.id = qas."universityId"
-        WHERE qa."submittedAt" IS NOT NULL
-          AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaultMonths}) || ' months')::interval
-          AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
-        LIMIT ${limit}
+        LEFT JOIN universities uq ON uq.id = qas.universityId
+        WHERE qa.submittedAt IS NOT NULL
+          AND qa.submittedAt < DATE_SUB(NOW(), INTERVAL COALESCE(uq.quiz_attempt_payload_retention_months, ${defaultMonths}) MONTH)
+          AND (JSON_LENGTH(qa.draftAnswers) > 0 OR JSON_LENGTH(qa.questionOrder) > 0 OR JSON_LENGTH(qa.optionOrders) > 0)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteLoginEventsBatch(defaultMonths: number, limit: number): Promise<number> {
@@ -257,12 +286,12 @@ export class RetentionRepository implements IRetentionRepository {
     // university, so there is no owning institution whose override could apply.
     const result = await this.db.execute(sql`
       DELETE FROM login_events WHERE id IN (
-        SELECT id FROM login_events
-        WHERE created_at < NOW() - (${defaultMonths} || ' months')::interval
-        LIMIT ${limit}
+        SELECT doomed.id FROM (SELECT id FROM login_events
+        WHERE created_at < DATE_SUB(NOW(), INTERVAL ${defaultMonths} MONTH)
+        LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   async deleteExpiredRefreshTokensBatch(limit: number): Promise<number> {
@@ -272,14 +301,14 @@ export class RetentionRepository implements IRetentionRepository {
     // that a replayed token was spent rather than simply not finding it.
     const result = await this.db.execute(sql`
       DELETE FROM refresh_tokens WHERE id IN (
-        SELECT id FROM refresh_tokens WHERE expires_at < NOW() LIMIT ${limit}
+        SELECT doomed.id FROM (SELECT id FROM refresh_tokens WHERE expires_at < NOW() LIMIT ${limit}) AS doomed
       )
     `);
-    return result.rowCount ?? 0;
+    return mysqlAffectedRows(result);
   }
 
   private async count(query: ReturnType<typeof sql>): Promise<number> {
     const result = await this.db.execute(query);
-    return Number((result.rows[0] as { n: number } | undefined)?.n ?? 0);
+    return Number(mysqlRows<{ n: number }>(result)[0]?.n ?? 0);
   }
 }

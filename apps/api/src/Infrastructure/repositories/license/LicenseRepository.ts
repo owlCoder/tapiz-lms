@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, ilike, isNull, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, isNull, lte, or, sql, like } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { licenses, faculties, universities } from "../../db/schema";
 import type { License, LicenseBoundType, LicenseStatus } from "../../../Domain/models/License";
@@ -8,6 +8,7 @@ import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { isPlanType } from "../../../Domain/types";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToLicense(row: typeof licenses.$inferSelect, boundName: string | null = null): License {
   return {
@@ -49,7 +50,8 @@ export class LicenseRepository implements ILicenseRepository {
       if (typeof query.isTrial === "boolean") filters.push(eq(licenses.isTrial, query.isTrial));
       if (query.search) {
         const pattern = `%${query.search}%`;
-        filters.push(or(ilike(licenses.key, pattern), ilike(licenses.issuedToEmail, pattern), ilike(licenses.discountNote, pattern))!);
+        const lowered = pattern.toLowerCase();
+        filters.push(or(like(sql`lower(${licenses.key})`, lowered), like(sql`lower(${licenses.issuedToEmail})`, lowered), like(sql`lower(${licenses.discountNote})`, lowered))!);
       }
       // LEFT JOIN na obe institucije; ime se bira po boundType. Jedan upit
       // (bez N+1) — licenca → naziv fakulteta/univerziteta za prikaz u listi.
@@ -107,7 +109,7 @@ export class LicenseRepository implements ILicenseRepository {
 
   async create(data: CreateLicenseData): Promise<Result<License>> {
     try {
-      const [row] = await this.db.insert(licenses).values({
+      const row = await insertAndReturn(this.db, licenses, {
         key: data.key,
         plan: data.plan,
         status: data.status,
@@ -121,7 +123,7 @@ export class LicenseRepository implements ILicenseRepository {
         issuedBy: data.issuedBy ?? null,
         expiresAt: data.expiresAt ?? null,
         supersedesLicenseId: data.supersedesLicenseId ?? null,
-      }).returning();
+      });
       return Ok(rowToLicense(row));
     } catch (err) {
       this.logger.error("[LicenseRepository.create]", err);
@@ -131,12 +133,12 @@ export class LicenseRepository implements ILicenseRepository {
 
   async update(id: number, data: Partial<License>): Promise<Result<License>> {
     try {
-      const values: Record<string, unknown> = { updatedAt: new Date() };
+      const values: Partial<typeof licenses.$inferInsert> = { updatedAt: new Date() };
       for (const [k, v] of Object.entries(data)) {
         if (k === "id" || k === "key" || k === "createdAt") continue;
-        values[k] = v;
+        Object.assign(values, { [k]: v });
       }
-      const [row] = await this.db.update(licenses).set(values).where(eq(licenses.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, licenses, values, eq(licenses.id, id));
       if (!row) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(rowToLicense(row));
     } catch (err) {
@@ -147,14 +149,13 @@ export class LicenseRepository implements ILicenseRepository {
 
   async updateIfStatus(id: number, expectedStatus: LicenseStatus, data: Partial<License>): Promise<Result<License | null>> {
     try {
-      const values: Record<string, unknown> = { updatedAt: new Date() };
+      const values: Partial<typeof licenses.$inferInsert> = { updatedAt: new Date() };
       for (const [k, v] of Object.entries(data)) {
         if (k === "id" || k === "key" || k === "createdAt") continue;
-        values[k] = v;
+        Object.assign(values, { [k]: v });
       }
-      const [row] = await this.db.update(licenses).set(values)
-        .where(and(eq(licenses.id, id), eq(licenses.status, expectedStatus)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, licenses, values,
+        and(eq(licenses.id, id), eq(licenses.status, expectedStatus))!);
       return Ok(row ? rowToLicense(row) : null);
     } catch (err) {
       this.logger.error("[LicenseRepository.updateIfStatus]", err);
@@ -164,10 +165,9 @@ export class LicenseRepository implements ILicenseRepository {
 
   async markExpired(cutoff: Date): Promise<Result<License[]>> {
     try {
-      const rows = await this.db.update(licenses)
-        .set({ status: "expired", updatedAt: new Date() })
-        .where(and(eq(licenses.status, "active"), lte(licenses.expiresAt, cutoff)))
-        .returning();
+      const rows = await updateAndReturn(this.db, licenses,
+        { status: "expired", updatedAt: new Date() },
+        and(eq(licenses.status, "active"), lte(licenses.expiresAt, cutoff))!);
       return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
       this.logger.error("[LicenseRepository.markExpired]", err);
@@ -193,7 +193,7 @@ export class LicenseRepository implements ILicenseRepository {
 
   async delete(id: number): Promise<Result<void>> {
     try {
-      const rows = await this.db.delete(licenses).where(eq(licenses.id, id)).returning({ id: licenses.id });
+      const rows = await deleteAndReturn(this.db, licenses, eq(licenses.id, id));
       if (!rows[0]) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(undefined);
     } catch (err) {

@@ -6,6 +6,7 @@ import type { IDepartmentRepository } from "../../../Domain/repositories/institu
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToDepartment(row: typeof departments.$inferSelect): Department {
   return {
@@ -37,19 +38,19 @@ export class DepartmentRepository implements IDepartmentRepository {
 
   create(data: Omit<Department, "id" | "createdAt">): Promise<Result<Department>> {
     return repoTry("DepartmentRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(departments).values({
+      const row = await insertAndReturn(this.db, departments, {
         facultyId: data.facultyId,
         name: data.name,
         shortName: data.shortName,
         isActive: data.isActive ?? true,
-      }).returning();
+      });
       return rowToDepartment(row);
     });
   }
 
   update(id: number, data: Partial<Omit<Department, "id" | "createdAt">>): Promise<Result<Department>> {
     return repoTry("DepartmentRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(departments).set(data).where(eq(departments.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, departments, data, eq(departments.id, id));
       if (!row) return ErrCode(MessageCode.DEPARTMENT_NOT_FOUND);
       return rowToDepartment(row);
     });

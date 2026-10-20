@@ -17,6 +17,18 @@ import { academicYearShiftDays, shiftTemplateDeadline } from "../../../Applicati
 type CopyOptions = Required<SubjectTemplateCopyOptions>;
 type Transaction = Parameters<Parameters<Db["transaction"]>[0]>[0];
 
+/** Insert individually inside the caller's transaction so MySQL supplies each real generated id. */
+async function insertEachId(tx: Transaction, table: any, values: any[]): Promise<number[]> {
+  const ids: number[] = [];
+  for (const value of values) {
+    const inserted = await tx.insert(table).values(value).$returningId();
+    const id = inserted[0]?.id;
+    if (!Number.isSafeInteger(id)) throw new Error("Template copy insert did not return a generated id");
+    ids.push(id);
+  }
+  return ids;
+}
+
 /**
  * Bulk persistence for the existing subject-template flow. Access is deliberately checked by
  * SubjectTemplateService before this repository is reached; every read remains constrained to
@@ -147,26 +159,22 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
     shift: number,
     options: CopyOptions,
   ): Promise<{ copiedMaterialCount: number; copiedSyllabusWeekCount: number }> {
-    const copiedMaterials = sourceMaterials.length > 0
-      ? await tx.insert(materials).values(sourceMaterials.map((material) => ({
+    const copiedMaterials = await insertEachId(tx, materials, sourceMaterials.map((material) => ({
         title: material.title, description: material.description, folder: material.folder, sortOrder: material.sortOrder,
         subject_id: subjectId, assistant_id: assistantId,
         publishAt: shiftTemplateDeadline(material.publishAt, shift, options.shiftDeadlines),
         expiresAt: shiftTemplateDeadline(material.expiresAt, shift, options.shiftDeadlines),
         lockAfter: shiftTemplateDeadline(material.lockAfter, shift, options.shiftDeadlines),
         notifyOnPublish: false, isLocked: material.isLocked, isPublished: false,
-      }))).returning({ id: materials.id })
-      : [];
-    const materialIdMap = new Map(sourceMaterials.map((material, index) => [material.id, copiedMaterials[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
-    const copiedWeeks = sourceWeeks.length > 0
-      ? await tx.insert(syllabusWeeks).values(sourceWeeks.map((week) => ({
+      })));
+    const materialIdMap = new Map(sourceMaterials.map((material, index) => [material.id, copiedMaterials[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    const copiedWeeks = await insertEachId(tx, syllabusWeeks, sourceWeeks.map((week) => ({
         subject_id: subjectId, weekNumber: week.weekNumber, title: week.title, description: week.description,
         materialIds: (Array.isArray(week.materialIds) ? week.materialIds : []).flatMap((id) => {
           const copiedId = materialIdMap.get(id as number);
           return copiedId === undefined ? [] : [copiedId];
         }),
-      }))).returning({ id: syllabusWeeks.id })
-      : [];
+      })));
     return { copiedMaterialCount: copiedMaterials.length, copiedSyllabusWeekCount: copiedWeeks.length };
   }
 
@@ -180,25 +188,21 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
     shift: number,
     options: CopyOptions,
   ): Promise<{ copiedSheetCount: number; clonedColumnCount: number; columnIdMap: Map<number, number> }> {
-    const copiedSheets = sourceSheets.length > 0
-      ? await tx.insert(scoreSheets).values(sourceSheets.map((sheet) => ({
+    const copiedSheets = await insertEachId(tx, scoreSheets, sourceSheets.map((sheet) => ({
         name: sheet.name, academicYear, isActive: sheet.isActive, isLocked: false,
         subject_id: subjectId, assistant_id: assistantId,
-      }))).returning({ id: scoreSheets.id })
-      : [];
-    const sheetIdMap = new Map(sourceSheets.map((sheet, index) => [sheet.id, copiedSheets[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
-    const copiedColumns = sourceColumns.length > 0
-      ? await tx.insert(scoreColumns).values(sourceColumns.map((column) => ({
+      })));
+    const sheetIdMap = new Map(sourceSheets.map((sheet, index) => [sheet.id, copiedSheets[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    const copiedColumns = await insertEachId(tx, scoreColumns, sourceColumns.map((column) => ({
         name: column.name, type: column.type, formula: null, position: column.position,
         maxPoints: column.maxPoints, passThreshold: column.passThreshold, isHidden: column.isHidden,
         studentVisible: column.studentVisible,
         releaseAt: shiftTemplateDeadline(column.releaseAt, shift, options.shiftDeadlines),
         sheet_id: sheetIdMap.get(column.sheet_id)!,
-      }))).returning({ id: scoreColumns.id })
-      : [];
-    const columnIdMap = new Map(sourceColumns.map((column, index) => [column.id, copiedColumns[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+      })));
+    const columnIdMap = new Map(sourceColumns.map((column, index) => [column.id, copiedColumns[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
     const formulas = sourceColumns.flatMap((column, index) => column.type === "formula" && column.formula
-      ? [{ id: copiedColumns[index]?.id, formula: remapFormula(column.formula, columnIdMap) }]
+      ? [{ id: copiedColumns[index], formula: remapFormula(column.formula, columnIdMap) }]
       : []).filter((entry): entry is { id: number; formula: string } => entry.id !== undefined);
     if (formulas.length > 0) {
       const formulaCase = sql`CASE ${sql.join(formulas.map((entry) => sql`WHEN ${scoreColumns.id} = ${entry.id} THEN ${entry.formula}`), sql` `)} END`;
@@ -248,36 +252,30 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
     const sourceAssignments = sourceQuestions.length > 0
       ? await tx.select().from(questionTagAssignments).where(inArray(questionTagAssignments.question_id, sourceQuestions.map((question) => question.id)))
       : [];
-    const copiedBanks = eligibleBanks.length > 0
-      ? await tx.insert(questionBanks).values(eligibleBanks.map((bank) => ({ name: bank.name, subject_id: subjectId, assistant_id: assistantId }))).returning({ id: questionBanks.id })
-      : [];
-    const bankIdMap = new Map(eligibleBanks.map((bank, index) => [bank.id, copiedBanks[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    const copiedBanks = await insertEachId(tx, questionBanks, eligibleBanks.map((bank) => ({ name: bank.name, subject_id: subjectId, assistant_id: assistantId })));
+    const bankIdMap = new Map(eligibleBanks.map((bank, index) => [bank.id, copiedBanks[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
     if (copiedBanks.length > 0) {
-      await tx.insert(questionBankSubjects).values(copiedBanks.map((bank) => ({ bank_id: bank.id, subject_id: subjectId, linked_by_assistant_id: assistantId })));
+      await tx.insert(questionBankSubjects).values(copiedBanks.map((bankId) => ({ bank_id: bankId, subject_id: subjectId, linked_by_assistant_id: assistantId })));
     }
-    const copiedQuestions = sourceQuestions.length > 0
-      ? await tx.insert(questions).values(sourceQuestions.map((question) => ({
+    const copiedQuestions = await insertEachId(tx, questions, sourceQuestions.map((question) => ({
         bank_id: bankIdMap.get(question.bank_id)!, text: question.text, type: question.type, points: question.points,
         explanation: question.explanation, position: question.position,
-      }))).returning({ id: questions.id })
-      : [];
-    const questionIdMap = new Map(sourceQuestions.map((question, index) => [question.id, copiedQuestions[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+      })));
+    const questionIdMap = new Map(sourceQuestions.map((question, index) => [question.id, copiedQuestions[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
     if (sourceOptions.length > 0) {
       await tx.insert(questionOptions).values(sourceOptions.map((option) => ({
         question_id: questionIdMap.get(option.question_id)!, text: option.text, is_correct: option.is_correct, position: option.position,
       })));
     }
-    const copiedTags = sourceTags.length > 0
-      ? await tx.insert(questionTags).values(sourceTags.map((tag) => ({ bank_id: bankIdMap.get(tag.bank_id)!, name: tag.name, color: tag.color }))).returning({ id: questionTags.id })
-      : [];
-    const tagIdMap = new Map(sourceTags.map((tag, index) => [tag.id, copiedTags[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    const copiedTags = await insertEachId(tx, questionTags, sourceTags.map((tag) => ({ bank_id: bankIdMap.get(tag.bank_id)!, name: tag.name, color: tag.color })));
+    const tagIdMap = new Map(sourceTags.map((tag, index) => [tag.id, copiedTags[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
     const copiedAssignments = sourceAssignments.flatMap((assignment) => {
       const questionId = questionIdMap.get(assignment.question_id);
       const tagId = tagIdMap.get(assignment.tag_id);
       return questionId && tagId ? [{ question_id: questionId, tag_id: tagId }] : [];
     });
     if (copiedAssignments.length > 0) await tx.insert(questionTagAssignments).values(copiedAssignments);
-    const copiedQuizzes = await tx.insert(quizzes).values(sourceQuizzes.map((quiz) => ({
+    const copiedQuizzes = await insertEachId(tx, quizzes, sourceQuizzes.map((quiz) => ({
       title: quiz.title, subject_id: subjectId, assistant_id: assistantId,
       opensAt: shiftTemplateDeadline(quiz.opensAt, shift, options.shiftDeadlines),
       closesAt: shiftTemplateDeadline(quiz.closesAt, shift, options.shiftDeadlines),
@@ -288,8 +286,8 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
       drawBankId: quiz.drawBankId === null ? null : (bankIdMap.get(quiz.drawBankId) ?? null),
       drawTagIds: Array.isArray(quiz.drawTagIds) ? quiz.drawTagIds.flatMap((id) => tagIdMap.get(id) ?? []) : null,
       isPractice: quiz.isPractice, lockdownMode: quiz.lockdownMode,
-    }))).returning({ id: quizzes.id });
-    const quizIdMap = new Map(sourceQuizzes.map((quiz, index) => [quiz.id, copiedQuizzes[index]?.id]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    })));
+    const quizIdMap = new Map(sourceQuizzes.map((quiz, index) => [quiz.id, copiedQuizzes[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
     const copiedQuizQuestions = eligibleQuizQuestionLinks(sourceQuizQuestions, questionIdMap).flatMap((row) => {
       const quizId = quizIdMap.get(row.quiz_id);
       const questionId = questionIdMap.get(row.question_id);
@@ -301,8 +299,8 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
 
   private async copyForms(tx: Transaction, sourceForms: Array<typeof forms.$inferSelect>, sourceQuestions: Array<typeof formQuestions.$inferSelect>, subjectId: number, assistantId: number, shift: number, options: CopyOptions): Promise<number> {
     if (sourceForms.length === 0) return 0;
-    const copied = await tx.insert(forms).values(sourceForms.map((form) => ({ title: form.title, description: form.description, publicToken: token(), isActive: form.isActive, isResultsPublic: form.isResultsPublic, openAt: shiftTemplateDeadline(form.openAt, shift, options.shiftDeadlines), closeAt: shiftTemplateDeadline(form.closeAt, shift, options.shiftDeadlines), assistantId, subject_id: subjectId }))).returning({ id: forms.id });
-    const ids = new Map(sourceForms.map((form, i) => [form.id, copied[i]?.id]));
+    const copied = await insertEachId(tx, forms, sourceForms.map((form) => ({ title: form.title, description: form.description, publicToken: token(), isActive: form.isActive, isResultsPublic: form.isResultsPublic, openAt: shiftTemplateDeadline(form.openAt, shift, options.shiftDeadlines), closeAt: shiftTemplateDeadline(form.closeAt, shift, options.shiftDeadlines), assistantId, subject_id: subjectId })));
+    const ids = new Map(sourceForms.map((form, i) => [form.id, copied[i]]));
     if (sourceQuestions.length > 0) await tx.insert(formQuestions).values(sourceQuestions.map((question) => ({ formId: ids.get(question.formId)!, label: question.label, type: question.type, required: question.required, options: question.options, position: question.position, condition: question.condition })));
     return copied.length;
   }

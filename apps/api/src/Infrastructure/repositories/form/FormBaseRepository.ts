@@ -12,16 +12,11 @@ import { FormPermission, FormSharePermission } from "../../../Domain/dto/forms/F
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { token } from "../../utils/tokenGen";
 import { repoTry } from "../repoTry";
-
-function buildTextArraySql(values: string[]) {
-  return sql`ARRAY[${sql.join(values.map((value) => sql`${value}`), sql`, `)}]::text[]`;
-}
+import { deleteAndReturn, insertAndReturn } from "../shared/mysqlWrites";
 
 function buildJsonbKeyRemovalSql(keys: string[]) {
-  return keys.reduce(
-    (expr, key) => sql`${expr} - ${key}`,
-    sql`${formResponses.answers}`,
-  );
+  const paths = keys.map((key) => `$\"${key.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}\"`);
+  return sql`JSON_REMOVE(${formResponses.answers}, ${sql.join(paths.map((path) => sql`${path}`), sql`, `)})`;
 }
 
 export class FormBaseRepository implements IFormBaseRepository {
@@ -39,7 +34,7 @@ export class FormBaseRepository implements IFormBaseRepository {
           isActive: forms.isActive, isResultsPublic: forms.isResultsPublic,
           openAt: forms.openAt, closeAt: forms.closeAt,
           createdAt: forms.createdAt, subjectId: forms.subject_id,
-          responses: sql<number>`count(distinct ${formResponses.id})::int`,
+          responses: sql<number>`count(distinct ${formResponses.id})`,
           sharePermission: sql<string | null>`max(${formShares.permission})`,
         })
         .from(forms)
@@ -64,7 +59,7 @@ export class FormBaseRepository implements IFormBaseRepository {
   create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
     return repoTry("FormBaseRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.transaction(async (tx) => {
-        const [form] = await tx.insert(forms).values({
+        const form = await insertAndReturn(tx, forms, {
           title: dto.title,
           description: dto.description ?? null,
           publicToken: token(),
@@ -72,7 +67,7 @@ export class FormBaseRepository implements IFormBaseRepository {
           subject_id: dto.subjectId ?? null,
           openAt: dto.openAt ? new Date(dto.openAt) : null,
           closeAt: dto.closeAt ? new Date(dto.closeAt) : null,
-        }).returning();
+        });
 
         if (dto.questions && dto.questions.length > 0) {
           await tx.insert(formQuestions).values(
@@ -192,7 +187,10 @@ export class FormBaseRepository implements IFormBaseRepository {
         })
         .where(and(
           eq(formResponses.formId, formId),
-          sql`${formResponses.answers} ?| ${buildTextArraySql(removedKeys)}`,
+          sql`${sql.join(removedKeys.map((key) => {
+            const path = `$\"${key.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}\"`;
+            return sql`JSON_CONTAINS_PATH(${formResponses.answers}, 'one', ${path})`;
+          }), sql` OR `)}`,
         ));
       await tx.delete(formQuestions).where(inArray(formQuestions.id, removedIds));
     }
@@ -229,7 +227,7 @@ export class FormBaseRepository implements IFormBaseRepository {
 
   delete(formId: number, assistantId: number): Promise<Result<boolean>> {
     return repoTry("FormBaseRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.delete(forms).where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).returning({ id: forms.id });
+      const result = await deleteAndReturn(this.db, forms, and(eq(forms.id, formId), eq(forms.assistantId, assistantId)));
       return result.length > 0;
     });
   }
@@ -277,10 +275,7 @@ export class FormBaseRepository implements IFormBaseRepository {
     return repoTry("FormBaseRepository.upsertShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(formShares)
         .values({ form_id: formId, assistant_id: assistantId, permission, shared_by: sharedBy })
-        .onConflictDoUpdate({
-          target: [formShares.form_id, formShares.assistant_id],
-          set: { permission, shared_by: sharedBy },
-        });
+        .onDuplicateKeyUpdate({ set: { permission, shared_by: sharedBy } });
       return;
     });
   }

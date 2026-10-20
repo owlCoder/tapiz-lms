@@ -10,6 +10,7 @@ import { sheetVersions, assistants } from "../db/schema";
 import { computePatch, applyPatch } from "../utils/jsonPatch";
 import type { Operation } from "fast-json-patch";
 import { repoTry } from "./repoTry";
+import { insertAndReturn } from "./shared/mysqlWrites";
 
 const ASSISTANT_NAME_COLS = {
   id: assistants.id,
@@ -59,14 +60,14 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         isFullSnapshot = false;
       }
 
-      const [row] = await this.db.insert(sheetVersions).values({
+      const row = await insertAndReturn(this.db, sheetVersions, {
         label: data.label,
         snapshot: storedSnapshot,
         isFullSnapshot,
         parentVersionId: parentVersionId ?? null,
         sheet_id: data.sheetId,
         assistant_id: data.assistantId,
-      }).returning();
+      });
 
       const assistantRows = await this.db.select(ASSISTANT_NAME_COLS).from(assistants).where(eq(assistants.id, data.assistantId)).limit(1);
       const v = rowToVersion(row, assistantRows[0]);

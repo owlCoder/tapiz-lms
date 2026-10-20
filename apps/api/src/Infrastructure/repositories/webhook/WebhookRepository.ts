@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, lte, lt, or, sql } from "drizzle-orm";
 import type { Db } from "../../db";
 import { outboxEvents, webhookDeliveries, webhookEndpoints, webhookSubscriptions } from "../../db/schema";
 import type { IWebhookRepository, ClaimedWebhookDelivery } from "../../../Domain/repositories/webhook/IWebhookRepository";
@@ -6,6 +6,7 @@ import type { WebhookCreateInput, WebhookDelivery, WebhookEndpoint, WebhookOutbo
 import { MessageCode } from "../../../shared/errorCode";
 import { type Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function scopeCondition(scope: WebhookScope) {
   return scope.facultyId !== undefined
@@ -51,7 +52,8 @@ export class WebhookRepository implements IWebhookRepository {
 
   async createEndpoint(actorId: number, scope: WebhookScope, input: WebhookCreateInput, secretCiphertext: string): Promise<Result<WebhookEndpoint>> {
     return repoTry("WebhookRepository.createEndpoint", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
-      const [row] = await tx.insert(webhookEndpoints).values({ name: input.name, url: input.url, universityId: scope.universityId ?? null, facultyId: scope.facultyId ?? null, secretCiphertext, active: input.active ?? true, createdBy: actorId }).returning();
+      const inserted = await tx.insert(webhookEndpoints).values({ name: input.name, url: input.url, universityId: scope.universityId ?? null, facultyId: scope.facultyId ?? null, secretCiphertext, active: input.active ?? true, createdBy: actorId }).$returningId();
+      const [row] = await tx.select().from(webhookEndpoints).where(eq(webhookEndpoints.id, inserted[0]!.id)).limit(1);
       if (input.events.length) await tx.insert(webhookSubscriptions).values(input.events.map((eventType) => ({ endpointId: row.id, eventType, active: true })));
       return model(row, input.events);
     }));
@@ -59,7 +61,7 @@ export class WebhookRepository implements IWebhookRepository {
 
   async updateEndpoint(scope: WebhookScope, id: number, input: WebhookPatchInput, secretCiphertext?: string): Promise<Result<WebhookEndpoint | null>> {
     return repoTry("WebhookRepository.updateEndpoint", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(webhookEndpoints).set({ ...input, ...(secretCiphertext ? { secretCiphertext } : {}), updatedAt: new Date() }).where(and(scopeCondition(scope), eq(webhookEndpoints.id, id))).returning();
+      const [row] = await updateAndReturn(this.db, webhookEndpoints, { ...input, ...(secretCiphertext ? { secretCiphertext } : {}), updatedAt: new Date() }, and(scopeCondition(scope), eq(webhookEndpoints.id, id))!);
       if (!row) return null;
       return (await this.withSubscriptions([row]))[0];
     });
@@ -67,10 +69,13 @@ export class WebhookRepository implements IWebhookRepository {
 
   async deactivateEndpoint(scope: WebhookScope, id: number): Promise<Result<boolean>> {
     return repoTry("WebhookRepository.deactivateEndpoint", MessageCode.INTERNAL_ERROR, async () => {
-      const result = await this.db.update(webhookEndpoints).set({ active: false, updatedAt: new Date() }).where(and(scopeCondition(scope), eq(webhookEndpoints.id, id))).returning({ id: webhookEndpoints.id });
-      if (!result.length) return false;
-      await this.db.update(webhookSubscriptions).set({ active: false, updatedAt: new Date() }).where(eq(webhookSubscriptions.endpointId, id));
-      return true;
+      return this.db.transaction(async (tx) => {
+        const [endpoint] = await tx.select({ id: webhookEndpoints.id }).from(webhookEndpoints).where(and(scopeCondition(scope), eq(webhookEndpoints.id, id))).for("update").limit(1);
+        if (!endpoint) return false;
+        await tx.update(webhookEndpoints).set({ active: false, updatedAt: new Date() }).where(eq(webhookEndpoints.id, id));
+        await tx.update(webhookSubscriptions).set({ active: false, updatedAt: new Date() }).where(eq(webhookSubscriptions.endpointId, id));
+        return true;
+      });
     });
   }
 
@@ -80,7 +85,7 @@ export class WebhookRepository implements IWebhookRepository {
       if (!endpoint) return null;
       await tx.update(webhookSubscriptions).set({ active: false, updatedAt: new Date() }).where(eq(webhookSubscriptions.endpointId, endpointId));
       for (const eventType of events) {
-        await tx.insert(webhookSubscriptions).values({ endpointId, eventType, active: true }).onConflictDoUpdate({ target: [webhookSubscriptions.endpointId, webhookSubscriptions.eventType], set: { active: true, updatedAt: new Date() } });
+        await tx.insert(webhookSubscriptions).values({ endpointId, eventType, active: true }).onDuplicateKeyUpdate({ set: { active: true, updatedAt: new Date() } });
       }
       const active = await tx.select().from(webhookSubscriptions).where(and(eq(webhookSubscriptions.endpointId, endpointId), eq(webhookSubscriptions.active, true)));
       return model(endpoint, active.map((subscription) => subscription.eventType));
@@ -89,8 +94,8 @@ export class WebhookRepository implements IWebhookRepository {
 
   async createOutboxEvent(input: WebhookOutboxInput): Promise<Result<{ id: number; eventId: string }>> {
     return repoTry("WebhookRepository.createOutboxEvent", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(outboxEvents).values({ eventType: input.eventType, aggregateType: input.aggregateType, aggregateId: input.aggregateId ?? null, universityId: input.universityId ?? null, facultyId: input.facultyId ?? null, payload: input.payload }).returning({ id: outboxEvents.id, eventId: outboxEvents.eventId });
-      return row;
+      const row = await insertAndReturn(this.db, outboxEvents, { eventType: input.eventType, aggregateType: input.aggregateType, aggregateId: input.aggregateId ?? null, universityId: input.universityId ?? null, facultyId: input.facultyId ?? null, payload: input.payload });
+      return { id: row.id, eventId: row.eventId };
     });
   }
 
@@ -102,7 +107,7 @@ export class WebhookRepository implements IWebhookRepository {
         const scope = event.facultyId !== null ? eq(webhookEndpoints.facultyId, event.facultyId) : event.universityId !== null ? eq(webhookEndpoints.universityId, event.universityId) : undefined;
         const endpointRows = await tx.select({ endpoint: webhookEndpoints }).from(webhookEndpoints).innerJoin(webhookSubscriptions, eq(webhookSubscriptions.endpointId, webhookEndpoints.id)).where(and(eq(webhookSubscriptions.eventType, event.eventType), eq(webhookSubscriptions.active, true), eq(webhookEndpoints.active, true), ...(scope ? [scope] : [])));
         for (const { endpoint } of endpointRows) {
-          await tx.insert(webhookDeliveries).values({ outboxEventId: event.id, endpointId: endpoint.id }).onConflictDoNothing();
+          await tx.insert(webhookDeliveries).values({ outboxEventId: event.id, endpointId: endpoint.id }).onDuplicateKeyUpdate({ set: { outboxEventId: sql`outbox_event_id` } });
           materialized += 1;
         }
         await tx.update(outboxEvents).set({ publishedAt: new Date() }).where(eq(outboxEvents.id, event.id));
@@ -116,7 +121,7 @@ export class WebhookRepository implements IWebhookRepository {
       const endpoint = await this.db.select({ id: webhookEndpoints.id }).from(webhookEndpoints).where(and(scopeCondition(scope), eq(webhookEndpoints.id, endpointId))).limit(1);
       if (!endpoint.length) return { data: [], total: 0, page, limit, totalPages: 0 };
       const rows = await this.db.select({ delivery: webhookDeliveries, event: outboxEvents }).from(webhookDeliveries).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(eq(webhookDeliveries.endpointId, endpointId)).orderBy(desc(webhookDeliveries.createdAt)).limit(limit).offset((page - 1) * limit);
-      const [{ count }] = await this.db.select({ count: sql<number>`count(*)::int` }).from(webhookDeliveries).where(eq(webhookDeliveries.endpointId, endpointId));
+      const [{ count }] = await this.db.select({ count: sql<number>`count(*)` }).from(webhookDeliveries).where(eq(webhookDeliveries.endpointId, endpointId));
       return { data: rows.map(deliveryModel), total: count, page, limit, totalPages: Math.ceil(count / limit) };
     });
   }
@@ -129,31 +134,50 @@ export class WebhookRepository implements IWebhookRepository {
   }
 
   async retryDelivery(scope: WebhookScope, deliveryId: number): Promise<Result<WebhookDelivery | null>> {
-    return repoTry("WebhookRepository.retryDelivery", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.update(webhookDeliveries).set({ status: "pending", nextAttemptAt: new Date(), lockedUntil: null, lastError: null, updatedAt: new Date() }).where(and(eq(webhookDeliveries.id, deliveryId), or(eq(webhookDeliveries.status, "failed"), eq(webhookDeliveries.status, "dead_letter")), sql`${webhookDeliveries.endpointId} IN (SELECT id FROM webhook_endpoints WHERE ${scopeCondition(scope)})`)).returning();
-      if (!row) return null;
-      const rows = await this.db.select({ delivery: webhookDeliveries, event: outboxEvents }).from(webhookDeliveries).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(eq(webhookDeliveries.id, row.id)).limit(1);
-      return rows[0] ? deliveryModel(rows[0]) : null;
-    });
+    return repoTry("WebhookRepository.retryDelivery", MessageCode.INTERNAL_ERROR, async () => this.db.transaction(async (tx) => {
+      const [current] = await tx.select({ id: webhookDeliveries.id })
+        .from(webhookDeliveries)
+        .innerJoin(webhookEndpoints, eq(webhookEndpoints.id, webhookDeliveries.endpointId))
+        .where(and(eq(webhookDeliveries.id, deliveryId), or(eq(webhookDeliveries.status, "failed"), eq(webhookDeliveries.status, "dead_letter")), scopeCondition(scope)))
+        .for("update").limit(1);
+      if (!current) return null;
+      await tx.update(webhookDeliveries).set({ status: "pending", nextAttemptAt: new Date(), lockedUntil: null, lastError: null, updatedAt: new Date() }).where(eq(webhookDeliveries.id, current.id));
+      const [row] = await tx.select({ delivery: webhookDeliveries, event: outboxEvents }).from(webhookDeliveries).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(eq(webhookDeliveries.id, current.id)).limit(1);
+      return row ? deliveryModel(row) : null;
+    }));
   }
 
   async claimDeliveries(limit: number, leaseSeconds: number): Promise<Result<ClaimedWebhookDelivery[]>> {
     return repoTry("WebhookRepository.claimDeliveries", MessageCode.INTERNAL_ERROR, async () => {
-      const claimed = await this.db.execute(sql`
-        WITH picked AS (
-          SELECT wd.id FROM webhook_deliveries wd
-          JOIN webhook_endpoints we ON we.id = wd.endpoint_id
-          WHERE we.active = true AND ((wd.status = 'pending' AND wd.next_attempt_at <= now()) OR (wd.status = 'in_flight' AND wd.locked_until < now()))
-          ORDER BY wd.next_attempt_at ASC, wd.id ASC LIMIT ${limit} FOR UPDATE SKIP LOCKED
-        )
-        UPDATE webhook_deliveries wd SET status = 'in_flight', locked_until = now() + (${leaseSeconds} * interval '1 second'), updated_at = now()
-        WHERE wd.id IN (SELECT id FROM picked)
-        RETURNING wd.id
-      `);
-      const ids = (claimed.rows as Array<{ id: number }>).map((row) => Number(row.id));
-      if (!ids.length) return [];
-      const rows = await this.db.select({ delivery: webhookDeliveries, endpoint: webhookEndpoints, event: outboxEvents }).from(webhookDeliveries).innerJoin(webhookEndpoints, eq(webhookDeliveries.endpointId, webhookEndpoints.id)).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(inArray(webhookDeliveries.id, ids));
-      return rows.map((row) => ({ ...deliveryModel({ delivery: row.delivery, event: row.event }), url: row.endpoint.url, secretCiphertext: row.endpoint.secretCiphertext, payload: row.event.payload as Record<string, unknown> }));
+      return this.db.transaction(async (tx) => {
+        const now = new Date();
+        const picked = await tx.select({ id: webhookDeliveries.id })
+          .from(webhookDeliveries)
+          .innerJoin(webhookEndpoints, eq(webhookEndpoints.id, webhookDeliveries.endpointId))
+          .where(and(
+            eq(webhookEndpoints.active, true),
+            or(
+              and(eq(webhookDeliveries.status, "pending"), lte(webhookDeliveries.nextAttemptAt, now)),
+              and(eq(webhookDeliveries.status, "in_flight"), lt(webhookDeliveries.lockedUntil, now)),
+            ),
+          ))
+          .orderBy(asc(webhookDeliveries.nextAttemptAt), asc(webhookDeliveries.id))
+          .limit(limit)
+          .for("update", { skipLocked: true });
+        const ids = picked.map((row) => row.id);
+        if (!ids.length) return [];
+        await tx.update(webhookDeliveries).set({
+          status: "in_flight",
+          lockedUntil: new Date(now.getTime() + leaseSeconds * 1000),
+          updatedAt: now,
+        }).where(inArray(webhookDeliveries.id, ids));
+        const rows = await tx.select({ delivery: webhookDeliveries, endpoint: webhookEndpoints, event: outboxEvents })
+          .from(webhookDeliveries)
+          .innerJoin(webhookEndpoints, eq(webhookDeliveries.endpointId, webhookEndpoints.id))
+          .innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id))
+          .where(inArray(webhookDeliveries.id, ids));
+        return rows.map((row) => ({ ...deliveryModel({ delivery: row.delivery, event: row.event }), url: row.endpoint.url, secretCiphertext: row.endpoint.secretCiphertext, payload: row.event.payload as Record<string, unknown> }));
+      });
     });
   }
 

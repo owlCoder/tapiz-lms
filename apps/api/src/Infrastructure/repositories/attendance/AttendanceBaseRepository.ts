@@ -13,6 +13,12 @@ import { SessionType } from "../../../Domain/types";
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
+
+function isDuplicateAttendance(error: unknown): boolean {
+  return isDuplicateKeyError(error);
+}
 
 // Safe columns — never read passwordHash / sensitive auth fields for attendance display
 const STUDENT_SAFE_COLS = {
@@ -193,7 +199,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   countByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<number>> {
     return repoTry("AttendanceBaseRepository.countByStudentAndSubject", MessageCode.INTERNAL_ERROR, async () => {
-      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` })
+      const [{ total }] = await this.db.select({ total: count() })
         .from(attendances)
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .where(and(eq(attendances.student_id, studentId), eq(sessions.subject_id, subjectId)));
@@ -205,20 +211,28 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
     return repoTry("AttendanceBaseRepository.saveBulk", MessageCode.INTERNAL_ERROR, async () => {
       const ids = [...new Set(studentIds)];
       if (ids.length === 0) return { added: [], duplicates: [] };
-      // A QR batch can commit between a pre-check and INSERT. Let the unique index
-      // arbitrate so one concurrent duplicate never rejects the whole manual batch.
-      const inserted = await this.db.insert(attendances)
-        .values(ids.map(id => ({ student_id: id, session_id: sessionId })))
-        .onConflictDoNothing({ target: [attendances.student_id, attendances.session_id] })
-        .returning({ studentId: attendances.student_id });
-      const added = new Set(inserted.map(row => row.studentId));
-      return { added: ids.filter(id => added.has(id)), duplicates: ids.filter(id => !added.has(id)) };
+      // The unique index remains the concurrency arbiter. Per-row insert status avoids
+      // MySQL's changed-row-count ambiguity for multi-value upserts.
+      return this.db.transaction(async (tx) => {
+        const added: number[] = [];
+        const duplicates: number[] = [];
+        for (const studentId of ids) {
+          try {
+            await insertAndReturn(tx, attendances, { student_id: studentId, session_id: sessionId });
+            added.push(studentId);
+          } catch (error) {
+            if (!isDuplicateAttendance(error)) throw error;
+            duplicates.push(studentId);
+          }
+        }
+        return { added, duplicates };
+      });
     });
   }
 
   save(student: Student, session: Session): Promise<Result<Attendance>> {
     return repoTry("AttendanceBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(attendances).values({ student_id: student.id, session_id: session.id }).returning();
+      const row = await insertAndReturn(this.db, attendances, { student_id: student.id, session_id: session.id });
       const a = buildAttendance(row, student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>);
       return a;
     });
@@ -226,13 +240,13 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   saveOrSkipDuplicate(student: Student, session: Session): Promise<Result<Attendance>> {
     return repoTry("AttendanceBaseRepository.saveOrSkipDuplicate", MessageCode.INTERNAL_ERROR, async () => {
-      const rows = await this.db
-        .insert(attendances)
-        .values({ student_id: student.id, session_id: session.id })
-        .onConflictDoNothing()
-        .returning();
-      if (rows.length === 0) return ErrCode(MessageCode.ATTENDANCE_ALREADY_RECORDED);
-      return buildAttendance(rows[0], student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>);
+      try {
+        const row = await insertAndReturn(this.db, attendances, { student_id: student.id, session_id: session.id });
+        return buildAttendance(row, student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>);
+      } catch (error) {
+        if (isDuplicateAttendance(error)) return ErrCode(MessageCode.ATTENDANCE_ALREADY_RECORDED);
+        throw error;
+      }
     });
   }
 
@@ -252,21 +266,21 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
       const [currentYearRows, sessionCountRows, summaryRows] = await Promise.all([
         this.db
-          .select({ subjectId: sessions.subject_id, attended: sql<number>`count(distinct ${attendances.id})::int` })
+          .select({ subjectId: sessions.subject_id, attended: sql<number>`count(distinct ${attendances.id})` })
           .from(attendances)
           .innerJoin(sessions, eq(attendances.session_id, sessions.id))
           .where(and(eq(attendances.student_id, studentId), inArray(sessions.subject_id, subjectIds)))
           .groupBy(sessions.subject_id),
         this.db
-          .select({ subjectId: sessions.subject_id, total: sql<number>`count(*)::int` })
+          .select({ subjectId: sessions.subject_id, total: sql<number>`count(*)` })
           .from(sessions)
           .where(inArray(sessions.subject_id, subjectIds))
           .groupBy(sessions.subject_id),
         this.db
           .select({
             subjectId: attendanceSummaries.subject_id,
-            attended: sql<number>`sum(${attendanceSummaries.attendedCount})::int`,
-            total: sql<number>`sum(${attendanceSummaries.totalSessions})::int`,
+            attended: sql<number>`sum(${attendanceSummaries.attendedCount})`.mapWith(Number),
+            total: sql<number>`sum(${attendanceSummaries.totalSessions})`.mapWith(Number),
           })
           .from(attendanceSummaries)
           .where(and(eq(attendanceSummaries.student_id, studentId), inArray(attendanceSummaries.subject_id, subjectIds)))

@@ -11,6 +11,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 function rowToSnapshot(row: typeof usageSnapshots.$inferSelect): UsageSnapshot {
   return {
@@ -29,7 +30,7 @@ export class UsageSnapshotRepository implements IUsageSnapshotRepository {
 
   create(data: CreateUsageSnapshotData): Promise<Result<UsageSnapshot>> {
     return repoTry("UsageSnapshotRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(usageSnapshots).values(data).returning();
+      const row = await insertAndReturn(this.db, usageSnapshots, data);
       return rowToSnapshot(row);
     });
   }
@@ -39,8 +40,10 @@ export class UsageSnapshotRepository implements IUsageSnapshotRepository {
     try {
       // One INSERT for the whole cron batch: the per-binding loop this replaced spent one
       // round-trip per active license, which on a `max: 1` pool approached the 60s function limit.
-      const inserted = await this.db.insert(usageSnapshots).values(rows).returning({ id: usageSnapshots.id });
-      return Ok(inserted.length);
+      // A successful MySQL multi-row INSERT inserts the full batch. No generated IDs
+      // are needed, so keep this as one statement rather than relying on ID arithmetic.
+      await this.db.insert(usageSnapshots).values(rows);
+      return Ok(rows.length);
     } catch (e) {
       getAppLogger().error("[UsageSnapshotRepository.createMany]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);

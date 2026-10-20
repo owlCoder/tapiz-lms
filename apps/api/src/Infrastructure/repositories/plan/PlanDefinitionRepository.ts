@@ -5,6 +5,7 @@ import type { IPlanDefinitionRepository, PlanDefinition, UpdatePlanDefinitionDat
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function rowToPlanDefinition(row: typeof planDefinitions.$inferSelect): PlanDefinition {
   return {
@@ -53,14 +54,14 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
 
   async create(data: CreatePlanDefinitionData): Promise<Result<PlanDefinition>> {
     try {
-      const [row] = await this.db.insert(planDefinitions).values({
+      const row = await insertAndReturn(this.db, planDefinitions, {
         name: data.name,
         label: data.label,
         features: data.features,
         maxSubjects: data.maxSubjects ?? null,
         maxStorageBytes: data.maxStorageBytes ?? null,
         sortOrder: data.sortOrder ?? 0,
-      }).returning();
+      });
       return Ok(rowToPlanDefinition(row));
     } catch (err) {
       this.logger.error("[PlanDefinitionRepository.create]", err);
@@ -77,7 +78,7 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       if ("maxStorageBytes" in data) values["maxStorageBytes"] = data.maxStorageBytes ?? null;
       if (data.sortOrder !== undefined) values["sortOrder"] = data.sortOrder;
 
-      const [row] = await this.db.update(planDefinitions).set(values).where(eq(planDefinitions.id, id)).returning();
+      const [row] = await updateAndReturn(this.db, planDefinitions, values as Partial<typeof planDefinitions.$inferInsert>, eq(planDefinitions.id, id));
       if (!row) return ErrCode(MessageCode.PLAN_NOT_FOUND);
       return Ok(rowToPlanDefinition(row));
     } catch (err) {

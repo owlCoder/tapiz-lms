@@ -8,10 +8,12 @@ import type { TeamDto, TeamMemberDto } from "../../../Domain/dto/team/TeamDto";
 import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function isUniqueViolation(e: unknown): boolean {
-  return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
+  return isDuplicateKeyError(e);
 }
 
 export class TeamRepository implements ITeamRepository {
@@ -75,9 +77,7 @@ export class TeamRepository implements ITeamRepository {
 
   create(subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
     return repoTry("TeamRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(projectTeams)
-        .values({ subject_id: subjectId, name, scoreColumnId: scoreColumnId ?? null })
-        .returning();
+      const row = await insertAndReturn(this.db, projectTeams, { subject_id: subjectId, name, scoreColumnId: scoreColumnId ?? null });
       return this.mapTeam(row, []);
     });
   }
@@ -87,7 +87,7 @@ export class TeamRepository implements ITeamRepository {
       const values: Partial<typeof projectTeams.$inferInsert> = {};
       if (data.name !== undefined) values.name = data.name;
       if (data.scoreColumnId !== undefined) values.scoreColumnId = data.scoreColumnId;
-      const [row] = await this.db.update(projectTeams).set(values).where(eq(projectTeams.id, teamId)).returning();
+      const [row] = await updateAndReturn(this.db, projectTeams, values, eq(projectTeams.id, teamId));
       if (!row) return ErrCode(MessageCode.TEAM_NOT_FOUND);
       return this.getById(row.id);
     });
@@ -143,9 +143,8 @@ export class TeamRepository implements ITeamRepository {
   removeMember(teamId: number, studentId: number): Promise<Result<boolean>> {
     return repoTry("TeamRepository.removeMember", MessageCode.INTERNAL_ERROR, async () => {
       const deleted = await this.db.delete(projectTeamMembers)
-        .where(and(eq(projectTeamMembers.team_id, teamId), eq(projectTeamMembers.student_id, studentId)))
-        .returning({ id: projectTeamMembers.id });
-      return deleted.length > 0;
+        .where(and(eq(projectTeamMembers.team_id, teamId), eq(projectTeamMembers.student_id, studentId)));
+      return ((deleted[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 
@@ -170,21 +169,23 @@ export class TeamRepository implements ITeamRepository {
   createTeamsBulk(subjectId: number, teams: { name: string; studentIds: number[] }[]): Promise<Result<void>> {
     return repoTry("TeamRepository.createTeamsBulk", MessageCode.INTERNAL_ERROR, async () => {
       if (teams.length === 0) return;
-      // Two bulk INSERTs (teams, then members) instead of a multi-round-trip transaction —
-      // serverless-friendly; a failure between them leaves empty teams, not corrupt data.
-      const createdTeams = await this.db.insert(projectTeams)
-        .values(teams.map((t) => ({ subject_id: subjectId, name: t.name })))
-        .returning();
-      const memberValues = createdTeams.flatMap((row, i) =>
-        teams[i].studentIds.map((studentId) => ({
-          team_id: row.id,
+      // Capture the actual MySQL-generated IDs per row; bulk insertId arithmetic is unsafe when
+      // auto-increment gaps or triggers are present. Keep team/member persistence atomic.
+      await this.db.transaction(async (tx) => {
+        const createdIds: number[] = [];
+        for (const team of teams) {
+          const inserted = await tx.insert(projectTeams).values({ subject_id: subjectId, name: team.name }).$returningId();
+          createdIds.push(inserted[0]!.id);
+        }
+        const memberValues = createdIds.flatMap((teamId, i) =>
+          teams[i].studentIds.map((studentId) => ({
+          team_id: teamId,
           subject_id: subjectId,
           student_id: studentId,
-        })),
-      );
-      if (memberValues.length > 0) {
-        await this.db.insert(projectTeamMembers).values(memberValues);
-      }
+          })),
+        );
+        if (memberValues.length > 0) await tx.insert(projectTeamMembers).values(memberValues);
+      });
       return;
     });
   }

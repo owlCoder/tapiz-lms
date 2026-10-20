@@ -1,4 +1,4 @@
-import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questions, questionOptions, questionTagAssignments } from "../../db/schema";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
@@ -16,6 +16,7 @@ import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper
 import {
   buildBulkQuestions, hasStartedAttempts, insertQuestionOptions, invalidateQuizCaches, linkedQuizIds, loadPagedQuestionDetails, loadQuestionTags
 } from "./questionRepositoryHelpers";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -23,21 +24,18 @@ export class QuestionRepository implements IQuestionRepository {
   async addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
       const [{ maxPos }] = await this.db
-        .select({ maxPos: count(questions.id) })
+        .select({ maxPos: sql<number>`COALESCE(MAX(${questions.position}), -1) + 1` })
         .from(questions)
         .where(eq(questions.bank_id, bankId));
 
-      const [qRow] = await this.db
-        .insert(questions)
-        .values({
+      const qRow = await insertAndReturn(this.db, questions, {
           bank_id:     bankId,
           text:        dto.text,
           type:        dto.type,
           points:      dto.points,
           explanation: dto.explanation ?? null,
           position:    maxPos,
-        })
-        .returning();
+        });
 
       const optRows = await insertQuestionOptions(this.db, qRow.id, dto.options);
 
@@ -71,11 +69,8 @@ export class QuestionRepository implements IQuestionRepository {
       if (dto.points      !== undefined) values.points      = dto.points;
       if (dto.explanation !== undefined) values.explanation = dto.explanation ?? null;
 
-      const [qRow] = await this.db
-        .update(questions)
-        .set(values)
-        .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)))
-        .returning();
+      const [qRow] = await updateAndReturn(this.db, questions, values,
+        and(eq(questions.id, questionId), eq(questions.bank_id, bankId))!);
 
       if (!qRow) return ErrCode(MessageCode.QUESTION_NOT_FOUND);
 
@@ -113,11 +108,9 @@ export class QuestionRepository implements IQuestionRepository {
         return ErrCode(MessageCode.QUESTION_LOCKED);
       }
       const linkedQuizIdsForQuestion = await linkedQuizIds(this.db, questionId);
-      const result = await this.db
-        .delete(questions)
-        .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)));
+      const result = await deleteAndReturn(this.db, questions, and(eq(questions.id, questionId), eq(questions.bank_id, bankId))!);
       invalidateQuizCaches(linkedQuizIdsForQuestion).catch(() => {});
-      return Ok((result.rowCount ?? 0) > 0);
+      return Ok(result.length > 0);
     } catch (err) {
       this.logger.error("[QuestionRepository.deleteQuestion]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
@@ -130,7 +123,7 @@ export class QuestionRepository implements IQuestionRepository {
         .select({ id: questions.id, text: questions.text, type: questions.type, points: questions.points })
         .from(questions)
         .where(eq(questions.bank_id, bankId))
-        .orderBy(sql`RANDOM()`)
+        .orderBy(sql`RAND()`)
         .limit(count);
 
       if (drawn.length === 0) return Ok([]);
@@ -168,7 +161,7 @@ export class QuestionRepository implements IQuestionRepository {
         .select({ id: questions.id, text: questions.text, type: questions.type, points: questions.points })
         .from(questions)
         .where(whereClause)
-        .orderBy(sql`RANDOM()`)
+        .orderBy(sql`RAND()`)
         .limit(count);
 
       if (drawn.length === 0) return Ok([]);

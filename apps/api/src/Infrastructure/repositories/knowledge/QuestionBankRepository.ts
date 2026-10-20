@@ -25,6 +25,7 @@ import {
 import {
   assistantOwnsBank, deleteBankGraph, hasRecentActiveAttemptsForBank, importQuestionBankGraph, loadAttemptsExport, loadDeleteSummary
 } from "./questionBankMutationHelpers";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class QuestionBankRepository implements IQuestionBankReadRepository, IQuestionBankWriteRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -65,7 +66,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
   // covered because the creator is assigned to the subject.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db.execute(sql`
+      const result = await this.db.execute(sql`
         SELECT 1 FROM question_banks qb
         WHERE qb.id = ${id}
           AND (
@@ -84,7 +85,8 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
           )
         LIMIT 1
       `);
-      return Ok(rows.rows.length > 0);
+      const [rows] = result as unknown as [unknown[], unknown];
+      return Ok(rows.length > 0);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.isOwner]", err);
       return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
@@ -93,10 +95,8 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
 
   async create(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>> {
     try {
-      const [row] = await this.db
-        .insert(questionBanks)
-        .values({ name: dto.name, subject_id: subjectId, assistant_id: assistantId })
-        .returning();
+      const row = await insertAndReturn(this.db, questionBanks,
+        { name: dto.name, subject_id: subjectId, assistant_id: assistantId });
       return Ok(rowToBank(row));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.create]", err);
@@ -109,11 +109,8 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       const values: Partial<typeof questionBanks.$inferInsert> = { updatedAt: new Date() };
       if (dto.name !== undefined) values.name = dto.name;
 
-      const [row] = await this.db
-        .update(questionBanks)
-        .set(values)
-        .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, questionBanks, values,
+        and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId))!);
 
       if (!row) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToBank(row));
@@ -196,10 +193,8 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
 
   async unlinkSubject(bankId: number, subjectId: number): Promise<Result<void>> {
     try {
-      const deleted = await this.db
-        .delete(questionBankSubjects)
-        .where(and(eq(questionBankSubjects.bank_id, bankId), eq(questionBankSubjects.subject_id, subjectId)))
-        .returning({ id: questionBankSubjects.id });
+      const deleted = await deleteAndReturn(this.db, questionBankSubjects,
+        and(eq(questionBankSubjects.bank_id, bankId), eq(questionBankSubjects.subject_id, subjectId))!);
       if (deleted.length === 0) return ErrCode(MessageCode.QUESTION_BANK_LINK_NOT_FOUND);
       return Ok(undefined);
     } catch (err) {

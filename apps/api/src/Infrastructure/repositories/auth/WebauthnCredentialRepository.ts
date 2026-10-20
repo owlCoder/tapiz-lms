@@ -6,6 +6,7 @@ import type { WebauthnCredential } from "../../../Domain/models/WebauthnCredenti
 import type {
   IWebauthnCredentialRepository, NewWebauthnCredential,
 } from "../../../Domain/repositories/auth/IWebauthnCredentialRepository";
+import { deleteAndReturn, insertAndReturn } from "../shared/mysqlWrites";
 
 type CredentialRow = typeof webauthnCredentials.$inferSelect;
 
@@ -47,7 +48,7 @@ export class WebauthnCredentialRepository implements IWebauthnCredentialReposito
   }
 
   async create(credential: NewWebauthnCredential): Promise<WebauthnCredential> {
-    const [row] = await this.db.insert(webauthnCredentials).values({
+    const row = await insertAndReturn(this.db, webauthnCredentials, {
       userId: credential.userId,
       role: credential.role,
       credentialId: credential.credentialId,
@@ -58,7 +59,7 @@ export class WebauthnCredentialRepository implements IWebauthnCredentialReposito
       deviceType: credential.deviceType,
       backedUp: credential.backedUp,
       transports: credential.transports.length > 0 ? credential.transports.join(",") : null,
-    }).returning();
+    });
     return rowToCredential(row);
   }
 
@@ -69,25 +70,21 @@ export class WebauthnCredentialRepository implements IWebauthnCredentialReposito
   }
 
   async deleteById(id: number, userId: number, role: UserRole): Promise<boolean> {
-    const deleted = await this.db.delete(webauthnCredentials)
-      .where(and(
+    const deleted = await deleteAndReturn(this.db, webauthnCredentials, and(
         eq(webauthnCredentials.id, id),
         eq(webauthnCredentials.userId, userId),
         eq(webauthnCredentials.role, role),
-      ))
-      .returning({ id: webauthnCredentials.id });
+      )!);
     return deleted.length > 0;
   }
 
   async deleteForUser(userId: number, role: UserRole): Promise<number> {
-    const deleted = await this.db.delete(webauthnCredentials)
-      .where(and(eq(webauthnCredentials.userId, userId), eq(webauthnCredentials.role, role)))
-      .returning({ id: webauthnCredentials.id });
+    const deleted = await deleteAndReturn(this.db, webauthnCredentials, and(eq(webauthnCredentials.userId, userId), eq(webauthnCredentials.role, role))!);
     return deleted.length;
   }
 
   async countForUser(userId: number, role: UserRole): Promise<number> {
-    const [row] = await this.db.select({ n: sql<number>`count(*)::int` })
+    const [row] = await this.db.select({ n: sql<number>`count(*)` })
       .from(webauthnCredentials)
       .where(and(eq(webauthnCredentials.userId, userId), eq(webauthnCredentials.role, role)));
     return row?.n ?? 0;

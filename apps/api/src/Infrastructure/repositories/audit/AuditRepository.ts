@@ -60,7 +60,7 @@ export class AuditRepository implements IAuditRepository {
       const where = conditions.length > 0 ? and(...conditions) : undefined;
 
       const [{ count }] = await this.db
-        .select({ count: sql<number>`COUNT(*)::int` })
+        .select({ count: sql<number>`COUNT(*)` })
         .from(auditLogs)
         .where(where);
 

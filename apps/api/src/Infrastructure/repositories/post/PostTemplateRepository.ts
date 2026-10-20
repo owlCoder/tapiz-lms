@@ -7,6 +7,7 @@ import type { CreatePostTemplateDto, UpdatePostTemplateDto } from "../../../Doma
 import { type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class PostTemplateRepository implements IPostTemplateRepository {
   constructor(private readonly db: Db) {}
@@ -35,15 +36,13 @@ export class PostTemplateRepository implements IPostTemplateRepository {
 
   create(assistantId: number, dto: CreatePostTemplateDto): Promise<Result<PostTemplate>> {
     return repoTry("PostTemplateRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(postTemplates)
-        .values({
+      const row = await insertAndReturn(this.db, postTemplates, {
           assistant_id: assistantId,
           name: dto.name,
           title: dto.title ?? "",
           content: dto.content,
           subject_id: dto.subjectId ?? null,
-        })
-        .returning();
+        });
       return this.map(row);
     });
   }
@@ -57,10 +56,7 @@ export class PostTemplateRepository implements IPostTemplateRepository {
 
       // The assistant_id predicate is the ownership check — a template belonging to someone else
       // simply doesn't match, so it reads as "not found" rather than leaking its existence.
-      const [row] = await this.db.update(postTemplates)
-        .set(updates)
-        .where(and(eq(postTemplates.id, id), eq(postTemplates.assistant_id, assistantId)))
-        .returning();
+      const [row] = await updateAndReturn(this.db, postTemplates, updates, and(eq(postTemplates.id, id), eq(postTemplates.assistant_id, assistantId))!);
       if (!row) return ErrCode(MessageCode.POST_TEMPLATE_NOT_FOUND);
       return this.map(row);
     });
@@ -70,7 +66,7 @@ export class PostTemplateRepository implements IPostTemplateRepository {
     return repoTry("PostTemplateRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(postTemplates)
         .where(and(eq(postTemplates.id, id), eq(postTemplates.assistant_id, assistantId)));
-      return (result.rowCount ?? 0) > 0;
+      return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0;
     });
   }
 }

@@ -1,27 +1,21 @@
-import {
-  pgTable, serial, integer, varchar, timestamp, index, pgEnum,
-} from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { mysqlTable, int, varchar, datetime, index, mysqlEnum } from "drizzle-orm/mysql-core";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
 
-export const activityLogEntityEnum = pgEnum("activity_log_entity", [
-  "post", "material", "quiz", "form", "session", "scoresheet", "practical",
-]);
+const activityLogEntityValues = ["post", "material", "quiz", "form", "session", "scoresheet", "practical"] as const;
+const activityLogActionValues = ["created", "updated", "deleted", "published", "unpublished", "locked", "graded", "submitted"] as const;
 
-export const activityLogActionEnum = pgEnum("activity_log_action", [
-  "created", "updated", "deleted", "published", "unpublished", "locked", "graded", "submitted",
-]);
-
-export const activityLogs = pgTable("activity_logs", {
-  id:          serial("id").primaryKey(),
-  assistantId: integer("assistant_id").references(() => assistants.id, { onDelete: "set null" }),
-  facultyId:   integer("faculty_id"),
-  subjectId:   integer("subject_id").references(() => subjects.id, { onDelete: "set null" }),
-  entity:      activityLogEntityEnum("entity").notNull(),
-  action:      activityLogActionEnum("action").notNull(),
-  entityId:    integer("entity_id"),
+export const activityLogs = mysqlTable("activity_logs", {
+  id:          int("id").autoincrement().primaryKey(),
+  assistantId: int("assistant_id").references(() => assistants.id, { onDelete: "set null" }),
+  facultyId:   int("faculty_id"),
+  subjectId:   int("subject_id").references(() => subjects.id, { onDelete: "set null" }),
+  entity:      mysqlEnum("entity", activityLogEntityValues).notNull(),
+  action:      mysqlEnum("action", activityLogActionValues).notNull(),
+  entityId:    int("entity_id"),
   entityTitle: varchar("entity_title", { length: 300 }).notNull().default(""),
-  createdAt:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   index("idx_activity_logs_assistant").on(t.assistantId, t.createdAt),
 ]);

@@ -38,11 +38,11 @@ async function loadQuestionsForQuiz(quizId: number, deps: QuizSubmitFlushDeps): 
     const cached = await valkey.get(quizQuestionsKey(quizId)).catch(() => null);
     if (cached) return JSON.parse(cached) as QuizQuestionRow[];
 
-    const questionRows = await db.execute(sql`
+    const [questionRows] = await db.execute(sql`
       SELECT q.id, q.type, q.points,
              COALESCE(
-               json_agg(json_build_object('id', qo.id, 'is_correct', qo."isCorrect") ORDER BY qo.position),
-               '[]'::json
+               JSON_ARRAYAGG(JSON_OBJECT('id', qo.id, 'is_correct', qo.is_correct)),
+               JSON_ARRAY()
              ) AS options
       FROM quiz_questions qq
       JOIN questions q ON q.id = qq.question_id
@@ -50,7 +50,7 @@ async function loadQuestionsForQuiz(quizId: number, deps: QuizSubmitFlushDeps): 
       WHERE qq.quiz_id = ${quizId}
       GROUP BY q.id, q.type, q.points
     `);
-    return questionRows.rows as QuizQuestionRow[];
+    return questionRows as unknown as QuizQuestionRow[];
   } catch {
     return [];
   }
@@ -60,32 +60,32 @@ export async function finalizeExpiredAttempts(deps: QuizSubmitFlushDeps): Promis
   const db = deps.db;
   const valkey = getValkeyClient();
 
-  const expiredRows = await db.execute(sql`
+  const [expiredRows] = await db.execute(sql`
     SELECT
       qa.id              AS attempt_id,
       qa.student_id,
       qa.quiz_id,
-      qa."questionOrder" AS question_order,
-      qa."draftAnswers"  AS draft_answers,
-      q."durationMinutes" AS duration_minutes,
-      q."closesAt"       AS closes_at,
-      q."penaltyPercent" AS penalty_percent,
-      q."scoreColumnId"  AS score_column_id,
-      qa."startedAt"     AS started_at
+      qa.questionOrder AS question_order,
+      qa.draftAnswers  AS draft_answers,
+      q.durationMinutes AS duration_minutes,
+      q.closesAt       AS closes_at,
+      q.penaltyPercent AS penalty_percent,
+      q.scoreColumnId  AS score_column_id,
+      qa.startedAt     AS started_at
     FROM quiz_attempts qa
     JOIN quizzes q ON q.id = qa.quiz_id
-    WHERE qa."submittedAt" IS NULL
+    WHERE qa.submittedAt IS NULL
       AND (
-        (q."durationMinutes" IS NOT NULL AND qa."startedAt" + q."durationMinutes" * interval '1 minute' < now())
+        (q.durationMinutes IS NOT NULL AND DATE_ADD(qa.startedAt, INTERVAL q.durationMinutes MINUTE) < NOW())
         OR
-        (q."closesAt" IS NOT NULL AND q."closesAt" < now())
+        (q.closesAt IS NOT NULL AND q.closesAt < NOW())
       )
     LIMIT ${FINALIZE_BATCH_SIZE}
   `);
 
-  if (expiredRows.rows.length === 0) return;
+  if ((expiredRows as unknown as ExpiredAttemptRow[]).length === 0) return;
 
-  const rows = expiredRows.rows as ExpiredAttemptRow[];
+  const rows = expiredRows as unknown as ExpiredAttemptRow[];
   const quizIds = [...new Set(rows.map((row) => row.quiz_id))];
   const questionsByQuiz = new Map<number, QuizQuestionRow[]>();
   await Promise.all(quizIds.map(async (quizId) => {

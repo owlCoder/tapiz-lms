@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import { attendances } from "../db/schema";
 import type Redis from "ioredis";
 import { getValkeyClient } from "./valkeyClient";
 import type { Db } from "../db/index";
@@ -127,15 +128,12 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     return { flushed: 0, skipped: 0 };
   }
 
-  const result = await getDbOrThrow().execute(
-    sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
-        SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
-        FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
-          AS v(student_id int, session_id int, recorded_at text)
-        ON CONFLICT (student_id, session_id) DO NOTHING
-        RETURNING id`,
-  );
-  const flushed = result.rows.length;
+  const result = await getDbOrThrow().insert(attendances).values(entries.map((entry) => ({
+    student_id: entry.studentId,
+    session_id: entry.sessionId,
+    recordedAt: new Date(entry.recordedAt),
+  }))).onDuplicateKeyUpdate({ set: { student_id: sql`student_id` } });
+  const flushed = Number((result[0] as { affectedRows?: number }).affectedRows ?? 0);
   const skipped = entries.length - flushed;
 
   // DB insert confirmed — now safe to remove only the keys we flushed from Valkey.
@@ -257,7 +255,7 @@ export function startAttendanceFlushWorker(): void {
     flushRunning = true;
     // Watchdog: a hung flush must not leave flushRunning stuck forever.
     // Abandoning is safe — per-session flush locks prevent overlap and the
-    // insert is idempotent (ON CONFLICT DO NOTHING), so the next tick retries.
+    // The insert is idempotent through a duplicate-key no-op, so the next tick retries.
     try { await withTimeout(flushAll(), 2 * FLUSH_INTERVAL_MS, "AttendanceBuffer flush"); }
     catch (err) { logger().error("AttendanceBuffer error", err); }
     finally { flushRunning = false; }

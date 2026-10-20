@@ -1,3 +1,4 @@
+import { mysqlPoolMetrics } from "../../../Infrastructure/db/poolMetrics";
 import { Hono } from "hono";
 import os from "os";
 import { db, pool } from "../../../Infrastructure/db/index";
@@ -66,8 +67,8 @@ export function createHealthRouter(
   router.get("/", authenticate, authorize("super_admin"), async (c) => {
     const cached = await getOrSet(HEALTH_CACHE_KEY, HEALTH_CACHE_TTL, async () => {
       return {
-        poolSize: pool.totalCount ?? 0,
-        activeConnections: pool.idleCount !== undefined ? pool.totalCount - pool.idleCount : 0,
+        poolSize: mysqlPoolMetrics(pool).total,
+        activeConnections: mysqlPoolMetrics(pool).active,
         version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
         environment: process.env.NODE_ENV ?? "development",
         node: { version: process.version, platform: os.platform(), arch: os.arch() },

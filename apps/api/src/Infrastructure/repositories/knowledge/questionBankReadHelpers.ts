@@ -1,11 +1,11 @@
-import { asc, eq, sql } from "drizzle-orm";
+import { asc, count, eq, inArray, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import type {
   QuestionBankDetailDto,
   QuestionBankSummaryDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
-import { questionBanks, questions } from "../../db/schema";
+import { questionBanks, questionBankSubjects, questions } from "../../db/schema";
 import { loadOptionsByQuestion, mapQuestionDetailDto } from "./questionRowMapper";
 import { loadQuestionTags } from "./questionRepositoryHelpers";
 
@@ -38,18 +38,8 @@ export async function loadBankSummariesBySubject(
   db: Db,
   subjectId: number,
 ): Promise<QuestionBankSummaryDto[]> {
-  const result = await db.execute(sql`
-    SELECT qb.id, qb.name, qb.subject_id, qb."createdAt", qb."updatedAt",
-           COUNT(q.id)::int AS "questionCount",
-           (qb.subject_id != ${subjectId}) AS "isLinked"
-    FROM question_banks qb
-    LEFT JOIN questions q ON q.bank_id = qb.id
-    WHERE qb.subject_id = ${subjectId}
-       OR EXISTS (SELECT 1 FROM question_bank_subjects qbs WHERE qbs.bank_id = qb.id AND qbs.subject_id = ${subjectId})
-    GROUP BY qb.id
-    ORDER BY qb."createdAt" ASC
-  `);
-  return (result.rows as unknown as BankSummaryRow[]).map(mapBankSummaryRow);
+  const rows = await buildBankSummaryQuery(db, subjectId).orderBy(asc(questionBanks.createdAt));
+  return rows.map((row) => mapBankSummaryRow({ ...row, questionCount: Number(row.questionCount), isLinked: Boolean(row.isLinked) }));
 }
 
 export async function loadPagedBankSummariesBySubject(
@@ -57,13 +47,10 @@ export async function loadPagedBankSummariesBySubject(
   subjectId: number,
   query: PageQuery,
 ): Promise<PageResult<QuestionBankSummaryDto>> {
-  const totalResult = await db.execute(sql`
-    SELECT COUNT(DISTINCT qb.id)::int AS total
-    FROM question_banks qb
-    WHERE qb.subject_id = ${subjectId}
-       OR EXISTS (SELECT 1 FROM question_bank_subjects qbs WHERE qbs.bank_id = qb.id AND qbs.subject_id = ${subjectId})
-  `);
-  const totalNum = Number((totalResult.rows[0] as { total: number }).total);
+  const visible = or(eq(questionBanks.subject_id, subjectId), inArray(questionBanks.id,
+    db.select({ id: questionBankSubjects.bank_id }).from(questionBankSubjects).where(eq(questionBankSubjects.subject_id, subjectId))));
+  const [{ total }] = await db.select({ total: count(questionBanks.id) }).from(questionBanks).where(visible);
+  const totalNum = Number(total);
 
   const rows = await loadBankSummariesBySubjectQuery(db, subjectId, query);
 
@@ -81,20 +68,22 @@ async function loadBankSummariesBySubjectQuery(
   subjectId: number,
   query: PageQuery,
 ): Promise<QuestionBankSummaryDto[]> {
-  const result = await db.execute(sql`
-    SELECT qb.id, qb.name, qb.subject_id, qb."createdAt", qb."updatedAt",
-           COUNT(q.id)::int AS "questionCount",
-           (qb.subject_id != ${subjectId}) AS "isLinked"
-    FROM question_banks qb
-    LEFT JOIN questions q ON q.bank_id = qb.id
-    WHERE qb.subject_id = ${subjectId}
-       OR EXISTS (SELECT 1 FROM question_bank_subjects qbs WHERE qbs.bank_id = qb.id AND qbs.subject_id = ${subjectId})
-    GROUP BY qb.id
-    ORDER BY qb."createdAt" ASC
-    LIMIT ${query.limit}
-    OFFSET ${(query.page - 1) * query.limit}
-  `);
-  return (result.rows as unknown as BankSummaryRow[]).map(mapBankSummaryRow);
+  const rows = await buildBankSummaryQuery(db, subjectId)
+    .orderBy(asc(questionBanks.createdAt)).limit(query.limit).offset((query.page - 1) * query.limit);
+  return rows.map((row) => mapBankSummaryRow({ ...row, questionCount: Number(row.questionCount), isLinked: Boolean(row.isLinked) }));
+}
+
+function buildBankSummaryQuery(db: Db, subjectId: number) {
+  const counts = db.select({ bankId: questions.bank_id, questionCount: count(questions.id).as("questionCount") })
+    .from(questions).groupBy(questions.bank_id).as("question_counts");
+  const visible = or(eq(questionBanks.subject_id, subjectId), inArray(questionBanks.id,
+    db.select({ id: questionBankSubjects.bank_id }).from(questionBankSubjects).where(eq(questionBankSubjects.subject_id, subjectId))));
+  return db.select({
+    id: questionBanks.id, name: questionBanks.name, subject_id: questionBanks.subject_id,
+    createdAt: questionBanks.createdAt, updatedAt: questionBanks.updatedAt,
+    questionCount: sql<number>`COALESCE(${counts.questionCount}, 0)`,
+    isLinked: sql<boolean>`${questionBanks.subject_id} <> ${subjectId}`,
+  }).from(questionBanks).leftJoin(counts, eq(questionBanks.id, counts.bankId)).where(visible);
 }
 
 export async function loadBankDetail(

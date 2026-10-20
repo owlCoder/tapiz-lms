@@ -6,6 +6,8 @@ import { MessageCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { QuestionTag } from "../../../Domain/models/knowledge/QuestionTag";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 function toTag(row: typeof questionTags.$inferSelect): QuestionTag {
   return Object.assign(Object.create(null), { id: row.id, bank_id: row.bank_id, name: row.name, color: row.color });
 }
@@ -53,26 +55,22 @@ export class QuestionTagRepository implements IQuestionTagRepository {
 
   async create(bankId: number, name: string, color: string): Promise<Result<QuestionTag>> {
     try {
-      const [row] = await this.db.insert(questionTags).values({ bank_id: bankId, name, color }).returning();
+      const row = await insertAndReturn(this.db, questionTags, { bank_id: bankId, name, color });
       return Ok(toTag(row));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.create]", err);
-      return ErrCode(MessageCode.TAG_ALREADY_EXISTS);
+      return isDuplicateKeyError(err) ? ErrCode(MessageCode.TAG_ALREADY_EXISTS) : ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
   async update(tagId: number, name: string, color: string): Promise<Result<QuestionTag>> {
     try {
-      const [row] = await this.db
-        .update(questionTags)
-        .set({ name, color })
-        .where(eq(questionTags.id, tagId))
-        .returning();
+      const [row] = await updateAndReturn(this.db, questionTags, { name, color }, eq(questionTags.id, tagId)!);
       if (!row) return ErrCode(MessageCode.TAG_NOT_FOUND);
       return Ok(toTag(row));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.update]", err);
-      return ErrCode(MessageCode.TAG_ALREADY_EXISTS);
+      return isDuplicateKeyError(err) ? ErrCode(MessageCode.TAG_ALREADY_EXISTS) : ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -181,7 +179,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         .from(questionTagAssignments)
         .innerJoin(questions, eq(questionTagAssignments.question_id, questions.id))
         .where(whereClause)
-        .orderBy(sql`RANDOM()`)
+        .orderBy(sql`RAND()`)
         .limit(count);
       return Ok(rows.map(r => r.id));
     } catch (err) {

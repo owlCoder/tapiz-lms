@@ -8,8 +8,10 @@ import type { IFlashcardSetRepository } from "../../../Domain/repositories/flash
 import type { CreateFlashcardSetDto, FlashcardSetDto, UpdateFlashcardSetDto } from "../../../Domain/dto/flashcard/FlashcardDto";
 import { repoTry } from "../repoTry";
 
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
+
 const cardCountSql = sql<number>`(
-  SELECT COUNT(*)::int FROM flashcards fc WHERE fc.set_id = "flashcard_sets"."id"
+  SELECT COUNT(*) FROM flashcards fc WHERE fc.set_id = ${flashcardSets.id}
 )`;
 
 export class FlashcardSetRepository implements IFlashcardSetRepository {
@@ -64,9 +66,8 @@ export class FlashcardSetRepository implements IFlashcardSetRepository {
 
   create(studentId: number, dto: CreateFlashcardSetDto): Promise<Result<FlashcardSetDto>> {
     return repoTry("FlashcardSetRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(flashcardSets)
-        .values({ name: dto.name, subject_id: dto.subjectId, student_id: studentId })
-        .returning();
+      const row = await insertAndReturn(this.db, flashcardSets,
+        { name: dto.name, subject_id: dto.subjectId, student_id: studentId });
       const found = await this.findById(row.id);
       if (!found.ok) return found;
       return found.value!;
@@ -77,10 +78,7 @@ export class FlashcardSetRepository implements IFlashcardSetRepository {
     return repoTry("FlashcardSetRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof flashcardSets.$inferInsert> = { updatedAt: new Date() };
       if (dto.name !== undefined) updates.name = dto.name;
-      const [row] = await this.db.update(flashcardSets)
-        .set(updates)
-        .where(eq(flashcardSets.id, setId))
-        .returning();
+      const [row] = await updateAndReturn(this.db, flashcardSets, updates, eq(flashcardSets.id, setId));
       if (!row) return ErrCode(MessageCode.FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN);
       const found = await this.findById(row.id);
       if (!found.ok) return found;

@@ -1,4 +1,4 @@
-import { and, asc, count, eq, ilike, inArray } from "drizzle-orm";
+import { and, asc, count, eq, like, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   questionOptions,
@@ -64,15 +64,13 @@ export async function insertQuestionOptions(
 ): Promise<(typeof questionOptions.$inferSelect)[]> {
   if (options.length === 0) return [];
 
-  return db
-    .insert(questionOptions)
-    .values(options.map((option, index) => ({
+  await db.insert(questionOptions).values(options.map((option, index) => ({
       question_id: questionId,
       text: option.text,
       is_correct: option.is_correct,
       position: index,
-    })))
-    .returning();
+    })));
+  return db.select().from(questionOptions).where(eq(questionOptions.question_id, questionId)).orderBy(asc(questionOptions.position));
 }
 
 export async function buildBulkQuestions(
@@ -82,13 +80,11 @@ export async function buildBulkQuestions(
 ): Promise<QuestionDetailDto[]> {
   return db.transaction(async (tx) => {
     const [{ maxPos }] = await tx
-      .select({ maxPos: count(questions.id) })
+      .select({ maxPos: sql<number>`COALESCE(MAX(${questions.position}), -1) + 1` })
       .from(questions)
       .where(eq(questions.bank_id, bankId));
 
-    const insertedQuestions = await tx
-      .insert(questions)
-      .values(
+    const inserted = await tx.insert(questions).values(
         inputQuestions.map((dto, index) => ({
           bank_id: bankId,
           text: dto.text,
@@ -97,8 +93,9 @@ export async function buildBulkQuestions(
           explanation: dto.explanation ?? null,
           position: maxPos + index,
         })),
-      )
-      .returning();
+      ).$returningId() as unknown as Array<{ id: number }>;
+    const insertedIds = inserted.map((row) => row.id);
+    const insertedQuestions = await tx.select().from(questions).where(inArray(questions.id, insertedIds)).orderBy(asc(questions.position));
 
     const optionInserts = insertedQuestions.flatMap((questionRow, questionIndex) =>
       inputQuestions[questionIndex].options.map((option, optionIndex) => ({
@@ -110,7 +107,7 @@ export async function buildBulkQuestions(
     );
 
     const insertedOptions = optionInserts.length > 0
-      ? await tx.insert(questionOptions).values(optionInserts).returning()
+      ? (await tx.insert(questionOptions).values(optionInserts), await tx.select().from(questionOptions).where(inArray(questionOptions.question_id, insertedIds)).orderBy(asc(questionOptions.position)))
       : [];
 
     const optionsByQuestion = groupById(insertedOptions, (option) => option.question_id);
@@ -160,7 +157,7 @@ export async function loadPagedQuestionDetails(
   totalPages: number;
 }> {
   const searchFilter = query.search
-    ? ilike(questions.text, `%${query.search}%`)
+    ? like(questions.text, `%${query.search}%`)
     : undefined;
   const where = searchFilter
     ? and(eq(questions.bank_id, bankId), searchFilter)

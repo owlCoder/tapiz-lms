@@ -14,6 +14,7 @@ import type { IReleaseCalendarRepository, ReleaseCalendarActor, ReleaseCalendarI
 import type { CalendarTenant } from "../../../Domain/repositories/academicCalendar/IAcademicCalendarRepository";
 import { ErrCodeFrom, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
 
 const model = (row: typeof releaseCalendarEntries.$inferSelect): ReleaseCalendarEntry => ({ ...row, contentType: row.contentType as ReleaseContentType });
 
@@ -32,7 +33,7 @@ function subjectFilter(actor: ReleaseCalendarActor) {
 }
 
 async function dbTry<T>(operation: string, work: () => Promise<T>): Promise<Result<T>> {
-  try { return Ok(await work()); } catch (cause) { const code = (cause as { code?: string }).code; return ErrCodeFrom(code === "23505" ? MessageCode.RESOURCE_BOOKING_CONFLICT : MessageCode.INTERNAL_ERROR, cause, { operation }); }
+  try { return Ok(await work()); } catch (cause) { return ErrCodeFrom(isDuplicateKeyError(cause) ? MessageCode.RESOURCE_BOOKING_CONFLICT : MessageCode.INTERNAL_ERROR, cause, { operation }); }
 }
 
 export class ReleaseCalendarRepository implements IReleaseCalendarRepository {
@@ -121,6 +122,6 @@ export class ReleaseCalendarRepository implements IReleaseCalendarRepository {
     });
   }
 
-  async upsert(tenant: CalendarTenant, input: ReleaseCalendarInput) { return dbTry("ReleaseCalendarRepository.upsert", async () => { const [row] = await getDb(tenant).insert(releaseCalendarEntries).values({ contentType: input.contentType, contentId: input.contentId, subjectId: input.subjectId, title: input.title.trim(), releaseAt: input.releaseAt, createdByUserId: input.actorId, updatedByUserId: input.actorId }).onConflictDoUpdate({ target: [releaseCalendarEntries.contentType, releaseCalendarEntries.contentId], set: { subjectId: input.subjectId, title: input.title.trim(), releaseAt: input.releaseAt, updatedByUserId: input.actorId, updatedAt: new Date() } }).returning(); return model(row); }); }
-  async delete(tenant: CalendarTenant, id: number) { return dbTry("ReleaseCalendarRepository.delete", async () => (await getDb(tenant).delete(releaseCalendarEntries).where(eq(releaseCalendarEntries.id, id)).returning({ id: releaseCalendarEntries.id })).length > 0); }
+  async upsert(tenant: CalendarTenant, input: ReleaseCalendarInput) { return dbTry("ReleaseCalendarRepository.upsert", async () => { const db = getDb(tenant); const title = input.title.trim(); await db.insert(releaseCalendarEntries).values({ contentType: input.contentType, contentId: input.contentId, subjectId: input.subjectId, title, releaseAt: input.releaseAt, createdByUserId: input.actorId, updatedByUserId: input.actorId }).onDuplicateKeyUpdate({ set: { subjectId: input.subjectId, title, releaseAt: input.releaseAt, updatedByUserId: input.actorId, updatedAt: new Date() } }); const [row] = await db.select().from(releaseCalendarEntries).where(and(eq(releaseCalendarEntries.contentType, input.contentType), eq(releaseCalendarEntries.contentId, input.contentId))).limit(1); if (!row) throw new Error("Upserted release calendar row could not be read"); return model(row); }); }
+  async delete(tenant: CalendarTenant, id: number) { return dbTry("ReleaseCalendarRepository.delete", async () => { const result = await getDb(tenant).delete(releaseCalendarEntries).where(eq(releaseCalendarEntries.id, id)); return ((result[0] as { affectedRows?: number }).affectedRows ?? 0) > 0; }); }
 }

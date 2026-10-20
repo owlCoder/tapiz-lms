@@ -6,6 +6,7 @@ import type { LoginEvent, LoginMethod } from "../../../Domain/models/LoginEvent"
 import type {
   ILoginEventRepository, NewLoginEvent, KnownLoginFingerprint,
 } from "../../../Domain/repositories/auth/ILoginEventRepository";
+import { deleteAndReturn, insertAndReturn } from "../shared/mysqlWrites";
 
 type LoginEventDbRow = typeof loginEvents.$inferSelect;
 
@@ -44,14 +45,14 @@ export class LoginEventRepository implements ILoginEventRepository {
   }
 
   async create(event: NewLoginEvent): Promise<LoginEvent> {
-    const [row] = await this.db.insert(loginEvents).values({
+    const row = await insertAndReturn(this.db, loginEvents, {
       userId: event.userId,
       role: event.role,
       ipPrefix: event.ipPrefix,
       device: event.device,
       method: event.method,
       isNewDevice: event.isNewDevice,
-    }).returning();
+    });
     return rowToEvent(row);
   }
 
@@ -68,16 +69,12 @@ export class LoginEventRepository implements ILoginEventRepository {
   }
 
   async deleteOlderThan(cutoff: Date): Promise<number> {
-    const deleted = await this.db.delete(loginEvents)
-      .where(lt(loginEvents.createdAt, cutoff))
-      .returning({ id: loginEvents.id });
+    const deleted = await deleteAndReturn(this.db, loginEvents, lt(loginEvents.createdAt, cutoff));
     return deleted.length;
   }
 
   async deleteForUser(userId: number, role: UserRole): Promise<number> {
-    const deleted = await this.db.delete(loginEvents)
-      .where(and(eq(loginEvents.userId, userId), eq(loginEvents.role, role)))
-      .returning({ id: loginEvents.id });
+    const deleted = await deleteAndReturn(this.db, loginEvents, and(eq(loginEvents.userId, userId), eq(loginEvents.role, role))!);
     return deleted.length;
   }
 }

@@ -18,11 +18,9 @@ import type { CompareOp } from "../../../Domain/utils/evalFormula";
 import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
+import { isDuplicateKeyError } from "../../../shared/databaseErrors";
+import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 import { repoTry } from "../repoTry";
-
-function isUniqueViolation(e: unknown): boolean {
-  return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
-}
 
 // Must reference the outer table via a raw-qualified "exam_terms"."id", not an interpolated
 // ${examTerms.id} column object: when examTerms is the query's only FROM table (no joins, as in
@@ -32,7 +30,7 @@ function isUniqueViolation(e: unknown): boolean {
 // rows. Joined queries (e.g. listUpcomingTermsForStudent) aren't affected — Drizzle already
 // qualifies columns there to disambiguate the join, so this only bit the no-join call sites.
 const registeredCountSql = sql<number>`(
-  SELECT COUNT(*)::int FROM exam_registrations er WHERE er.exam_term_id = "exam_terms"."id"
+  SELECT COUNT(*) FROM exam_registrations er WHERE er.exam_term_id = exam_terms.id
 )`;
 
 export class ExamRepository implements IExamRepository {
@@ -78,8 +76,7 @@ export class ExamRepository implements IExamRepository {
 
   createTerm(subjectId: number, createdBy: number, dto: CreateExamTermDto): Promise<Result<ExamTermDto>> {
     return repoTry("ExamRepository.createTerm", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(examTerms)
-        .values({
+      const row = await insertAndReturn(this.db, examTerms, {
           subject_id: subjectId,
           name: dto.name,
           examAt: dto.examAt,
@@ -88,8 +85,7 @@ export class ExamRepository implements IExamRepository {
           maxSeats: dto.maxSeats ?? null,
           notes: dto.notes ?? "",
           created_by: createdBy,
-        })
-        .returning();
+        });
       return this.map(row, 0);
     });
   }
@@ -103,10 +99,7 @@ export class ExamRepository implements IExamRepository {
       if (dto.registrationDeadline !== undefined) updates.registrationDeadline = dto.registrationDeadline;
       if (dto.maxSeats !== undefined) updates.maxSeats = dto.maxSeats;
       if (dto.notes !== undefined) updates.notes = dto.notes;
-      const [row] = await this.db.update(examTerms)
-        .set(updates)
-        .where(eq(examTerms.id, id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, examTerms, updates, eq(examTerms.id, id));
       if (!row) return ErrCode(MessageCode.EXAM_TERM_NOT_FOUND);
       return this.getTermById(row.id);
     });
@@ -205,7 +198,7 @@ export class ExamRepository implements IExamRepository {
 
         if (term.maxSeats != null) {
           const [{ taken }] = await tx
-            .select({ taken: sql<number>`COUNT(*)::int` })
+            .select({ taken: sql<number>`COUNT(*)` })
             .from(examRegistrations)
             .where(eq(examRegistrations.exam_term_id, termId));
           if (taken >= term.maxSeats) return Ok<ExamRegisterOutcome>("full");
@@ -215,7 +208,7 @@ export class ExamRepository implements IExamRepository {
         return Ok<ExamRegisterOutcome>("registered");
       });
     } catch (e) {
-      if (isUniqueViolation(e)) return Ok("duplicate");
+      if (isDuplicateKeyError(e)) return Ok("duplicate");
       getAppLogger().error("[ExamRepository.register]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
@@ -223,9 +216,8 @@ export class ExamRepository implements IExamRepository {
 
   unregister(termId: number, studentId: number): Promise<Result<boolean>> {
     return repoTry("ExamRepository.unregister", MessageCode.INTERNAL_ERROR, async () => {
-      const deleted = await this.db.delete(examRegistrations)
-        .where(and(eq(examRegistrations.exam_term_id, termId), eq(examRegistrations.student_id, studentId)))
-        .returning({ id: examRegistrations.id });
+      const deleted = await deleteAndReturn(this.db, examRegistrations,
+        and(eq(examRegistrations.exam_term_id, termId), eq(examRegistrations.student_id, studentId))!);
       return deleted.length > 0;
     });
   }
@@ -244,10 +236,8 @@ export class ExamRepository implements IExamRepository {
 
   assignSlot(registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>> {
     return repoTry("ExamRepository.assignSlot", MessageCode.INTERNAL_ERROR, async () => {
-      const [updated] = await this.db.update(examRegistrations)
-        .set({ assignedSlotAt: slotAt })
-        .where(eq(examRegistrations.id, registrationId))
-        .returning({ id: examRegistrations.id });
+      const [updated] = await updateAndReturn(this.db, examRegistrations,
+        { assignedSlotAt: slotAt }, eq(examRegistrations.id, registrationId));
       if (!updated) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
 
       const [row] = await this.db

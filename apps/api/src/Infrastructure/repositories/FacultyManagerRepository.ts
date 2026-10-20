@@ -1,3 +1,5 @@
+import { isDuplicateKeyError } from "../../shared/databaseErrors";
+import { insertAndReturn } from "./shared/mysqlWrites";
 import { eq, asc } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { facultyManagers } from "../db/schema";
@@ -60,7 +62,7 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
 
   async create(data: Omit<FacultyManager, "id" | "createdAt" | "lastLoginAt" | "totpSecret" | "totpRecoveryCodes">): Promise<Result<FacultyManager>> {
     try {
-      const [row] = await this.db.insert(facultyManagers).values({
+      const row = await insertAndReturn(this.db, facultyManagers, {
         facultyId: data.facultyId,
         email: data.email,
         passwordHash: data.passwordHash,
@@ -69,10 +71,10 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
         twoFactorEnabled: true,
         twoFactorMethod: "totp",
         isActive: data.isActive ?? true,
-      }).returning();
+      });
       return Ok(rowToFM(row));
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
+      if (isDuplicateKeyError(e)) {
         return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
       }
       return ErrCode(MessageCode.INTERNAL_ERROR);

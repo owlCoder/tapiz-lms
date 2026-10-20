@@ -1,4 +1,4 @@
-import { and, asc, count, eq, gt, inArray, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   questionBanks,
@@ -17,6 +17,7 @@ import type {
   ImportBankDto,
   ImportBankResultDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export async function assistantOwnsBank(db: Db, id: number, assistantId: number): Promise<boolean> {
   const bankRows = await db
@@ -71,27 +72,27 @@ export async function importQuestionBankGraph(
   dto: ImportBankDto,
 ): Promise<ImportBankResultDto> {
   return db.transaction(async (tx) => {
-    const [bankRow] = await tx
-      .insert(questionBanks)
-      .values({ name: dto.name, subject_id: dto.subjectId, assistant_id: dto.assistantId })
-      .returning();
+    const bankRow = await insertAndReturn(tx, questionBanks,
+      { name: dto.name, subject_id: dto.subjectId, assistant_id: dto.assistantId });
 
     const [{ startPos }] = await tx
-      .select({ startPos: count(questions.id) })
+      .select({ startPos: sql<number>`COALESCE(MAX(${questions.position}), -1) + 1` })
       .from(questions)
       .where(eq(questions.bank_id, bankRow.id));
 
-    const insertedQuestions = await tx
-      .insert(questions)
-      .values(dto.questions.map((q, i) => ({
+    const questionIds: Array<{ id: number }> = dto.questions.length > 0
+      ? await tx.insert(questions).values(dto.questions.map((q, i) => ({
         bank_id: bankRow.id,
         text: q.text,
         type: q.type,
         points: q.points,
         explanation: q.explanation ?? null,
         position: startPos + i,
-      })))
-      .returning();
+      }))).$returningId() as unknown as Array<{ id: number }>
+      : [];
+    const insertedQuestions = questionIds.length > 0
+      ? await tx.select().from(questions).where(inArray(questions.id, questionIds.map((row) => row.id))).orderBy(asc(questions.position))
+      : [];
 
     const optionInserts = insertedQuestions.flatMap((qRow, qi) =>
       dto.questions[qi].options.map((o, oi) => ({
@@ -117,14 +118,12 @@ export async function importQuestionBankGraph(
 
     const tagIdByKey = new Map<string, number>();
     if (uniqueTags.size > 0) {
-      const insertedTags = await tx
-        .insert(questionTags)
-        .values([...uniqueTags.values()].map((tag) => ({
+      const tagIds = await tx.insert(questionTags).values([...uniqueTags.values()].map((tag) => ({
           bank_id: bankRow.id,
           name: tag.name,
           color: tag.color,
-        })))
-        .returning();
+        }))).$returningId() as unknown as Array<{ id: number }>;
+      const insertedTags = await tx.select().from(questionTags).where(inArray(questionTags.id, tagIds.map((tag) => tag.id)));
 
       insertedTags.forEach((tag) => tagIdByKey.set(tag.name.trim().toLowerCase(), tag.id));
     }

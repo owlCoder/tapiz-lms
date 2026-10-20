@@ -1,4 +1,4 @@
-import { eq, asc, ilike, or, and, sql, SQL } from "drizzle-orm";
+import { eq, asc, like, or, and, sql, SQL } from "drizzle-orm";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
@@ -14,6 +14,7 @@ import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDt
 import { getAppLogger } from "../../logging/appLogger";
 import { rowToAssistant } from "../shared/domainRowMappers";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class AssistantRepository implements IAssistantRepository {
   constructor(private readonly db: Db) {}
@@ -64,18 +65,15 @@ export class AssistantRepository implements IAssistantRepository {
 
   save(data: Partial<Assistant>): Promise<Result<Assistant>> {
     return repoTry("AssistantRepository.save", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.insert(assistants).values(data as typeof assistants.$inferInsert).returning();
+      const row = await insertAndReturn(this.db, assistants, data as typeof assistants.$inferInsert);
       return rowToAssistant(row);
     });
   }
 
   update(assistant: Assistant): Promise<Result<Assistant>> {
     return repoTry("AssistantRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(assistants)
-        .set(assistant as Partial<typeof assistants.$inferInsert>)
-        .where(eq(assistants.id, assistant.id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, assistants,
+        assistant as Partial<typeof assistants.$inferInsert>, eq(assistants.id, assistant.id));
       return rowToAssistant(row);
     });
   }
@@ -136,14 +134,14 @@ export class AssistantRepository implements IAssistantRepository {
       if (universityId) conditions.push(eq(assistants.universityId, universityId));
       if (facultyId) conditions.push(eq(assistants.facultyId, facultyId));
       if (search) conditions.push(or(
-        ilike(assistants.firstName, `%${search}%`),
-        ilike(assistants.lastName, `%${search}%`),
-        ilike(assistants.email, `%${search}%`),
+        like(sql`lower(${assistants.firstName})`, `%${search.toLowerCase()}%`),
+        like(sql`lower(${assistants.lastName})`, `%${search.toLowerCase()}%`),
+        like(sql`lower(${assistants.email})`, `%${search.toLowerCase()}%`),
       )!);
       const where = conditions.length > 0 ? and(...conditions) : undefined;
 
       const [[{ total }], rows] = await Promise.all([
-        this.db.select({ total: sql<number>`count(*)::int` }).from(assistants).where(where),
+        this.db.select({ total: sql<number>`count(*)` }).from(assistants).where(where),
         this.db.select({
           id: assistants.id,
           firstName: assistants.firstName,

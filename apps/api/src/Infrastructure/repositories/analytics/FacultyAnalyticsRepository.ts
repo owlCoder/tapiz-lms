@@ -14,6 +14,7 @@ import type {
 import type { IFacultyAnalyticsRepository } from "../../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import { computeHealthScore, toNumberSafe } from "./healthScoreCalculator";
 import { repoTry } from "../repoTry";
+import { mysqlRows } from "../shared/mysqlWrites";
 
 export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
   constructor(private readonly db: Db) {}
@@ -47,8 +48,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
 
       const subjectIds = subjectRows.map(s => s.id);
 
-      // Build an inline SQL array literal for subject IDs
-      const subjectIdsSql = sql`ARRAY[${sql.join(subjectIds.map(id => sql`${id}`), sql`, `)}]::int[]`;
+      // Inline a parameterized ID list for the aggregate queries below.
+      const subjectIdsSql = sql.join(subjectIds.map(id => sql`${id}`), sql`, `);
 
       const now = new Date();
 
@@ -57,7 +58,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .select({ subject_id: quizzes.subject_id, cnt: count() })
         .from(quizzes)
         .where(and(
-          sql`${quizzes.subject_id} = ANY(${subjectIdsSql})`,
+          sql`${quizzes.subject_id} IN (${subjectIdsSql})`,
           lte(quizzes.opensAt, now),
           gte(quizzes.closesAt, now),
         ))
@@ -68,7 +69,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .select({ subject_id: posts.subject_id, cnt: count() })
         .from(posts)
         .where(and(
-          sql`${posts.subject_id} = ANY(${subjectIdsSql})`,
+          sql`${posts.subject_id} IN (${subjectIdsSql})`,
           gte(posts.createdAt, sinceDate),
           eq(posts.isPublished, true),
         ))
@@ -79,67 +80,68 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .select({ subject_id: sessions.subject_id, cnt: count() })
         .from(sessions)
         .where(and(
-          sql`${sessions.subject_id} = ANY(${subjectIdsSql})`,
+          sql`${sessions.subject_id} IN (${subjectIdsSql})`,
           sql`COALESCE(${sessions.lastOpenedAt}, ${sessions.createdAt}) >= ${sinceDate}`,
         ))
         .groupBy(sessions.subject_id);
 
       // 5. Attendance rate per subject over the period: attended / (enrolled × sessions held).
       const attendanceRows = await this.db.execute(sql`
-        SELECT sub.id AS "subjectId",
-               COALESCE(ss.enrolled, 0)::int      AS "enrolled",
-               COALESCE(se.session_count, 0)::int AS "sessionCount",
-               COALESCE(se.attended, 0)::int      AS "attended"
-        FROM unnest(${subjectIdsSql}) AS sub(id)
+        SELECT sub.id AS subjectId,
+               COALESCE(ss.enrolled, 0) AS enrolled,
+               COALESCE(se.session_count, 0) AS sessionCount,
+               COALESCE(se.attended, 0) AS attended
+        FROM subjects sub
         LEFT JOIN (
-          SELECT subject_id, COUNT(*)::int AS enrolled
+          SELECT subject_id, COUNT(*) AS enrolled
           FROM student_subjects
-          WHERE subject_id = ANY(${subjectIdsSql})
+          WHERE subject_id IN (${subjectIdsSql})
           GROUP BY subject_id
         ) ss ON ss.subject_id = sub.id
         LEFT JOIN (
-          SELECT s.subject_id, COUNT(DISTINCT s.id)::int AS session_count, COUNT(a.id)::int AS attended
+          SELECT s.subject_id, COUNT(DISTINCT s.id) AS session_count, COUNT(a.id) AS attended
           FROM sessions s
           LEFT JOIN attendances a ON a.session_id = s.id
-          WHERE s.subject_id = ANY(${subjectIdsSql}) AND COALESCE(s."lastOpenedAt", s."createdAt") >= ${sinceDate}
+          WHERE s.subject_id IN (${subjectIdsSql}) AND COALESCE(s.lastOpenedAt, s.createdAt) >= ${sinceDate}
           GROUP BY s.subject_id
         ) se ON se.subject_id = sub.id
+        WHERE sub.id IN (${subjectIdsSql})
       `);
 
       // 6. At-risk enrollments, by the rule the assistant attendance report uses: at most one more
       //    absence allowed before the subject's threshold (absences counted over all its sessions).
       const atRiskRows = await this.db.execute(sql`
         WITH totals AS (
-          SELECT subject_id, COUNT(*)::int AS total_sessions
+          SELECT subject_id, COUNT(*) AS total_sessions
           FROM sessions
-          WHERE subject_id = ANY(${subjectIdsSql})
+          WHERE subject_id IN (${subjectIdsSql})
           GROUP BY subject_id
         ), present AS (
-          SELECT se.subject_id, a.student_id, COUNT(*)::int AS attended
+          SELECT se.subject_id, a.student_id, COUNT(*) AS attended
           FROM attendances a
           JOIN sessions se ON se.id = a.session_id
-          WHERE se.subject_id = ANY(${subjectIdsSql})
+          WHERE se.subject_id IN (${subjectIdsSql})
           GROUP BY se.subject_id, a.student_id
         )
-        SELECT st.id AS "studentId",
-               st."firstName", st."lastName",
-               sub.id AS "subjectId", sub.name AS "subjectName",
-               GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0)::int AS "absences",
-               t.total_sessions AS "totalSessions"
+        SELECT st.id AS studentId,
+               st.firstName, st.lastName,
+               sub.id AS subjectId, sub.name AS subjectName,
+               GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0) AS absences,
+               t.total_sessions AS totalSessions
         FROM student_subjects ss
         JOIN subjects sub ON sub.id = ss.subject_id
         JOIN totals t     ON t.subject_id = ss.subject_id
-        JOIN students st  ON st.id = ss.student_id AND st."isActive" = true
+        JOIN students st  ON st.id = ss.student_id AND st.isActive = true
         LEFT JOIN present p ON p.subject_id = ss.subject_id AND p.student_id = ss.student_id
         LEFT JOIN attendance_summaries summary
           ON summary.subject_id = ss.subject_id AND summary.student_id = ss.student_id
-        WHERE ss.subject_id = ANY(${subjectIdsSql})
-          AND sub."absenceThreshold" - GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0) <= 1
-        ORDER BY "absences" DESC, st."lastName", st."firstName"
+        WHERE ss.subject_id IN (${subjectIdsSql})
+          AND sub.absenceThreshold - GREATEST(t.total_sessions - GREATEST(COALESCE(p.attended, 0), COALESCE(summary.attended_count, 0)), 0) <= 1
+        ORDER BY absences DESC, st.lastName, st.firstName
       `);
 
       const attendanceMap = new Map(
-        (attendanceRows.rows as Array<Record<string, unknown>>).map((r) => {
+        mysqlRows<Record<string, unknown>>(attendanceRows).map((r) => {
           const enrolled = toNumberSafe(r.enrolled);
           const held = toNumberSafe(r.sessionCount);
           const possible = enrolled * held;
@@ -148,7 +150,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           return [toNumberSafe(r.subjectId), rate] as const;
         }),
       );
-      const atRiskStudents: AtRiskStudentKpi[] = (atRiskRows.rows as Array<Record<string, unknown>>).map((r) => ({
+      const atRiskStudents: AtRiskStudentKpi[] = mysqlRows<Record<string, unknown>>(atRiskRows).map((r) => ({
         studentId:     toNumberSafe(r.studentId),
         studentName:   `${String(r.firstName ?? "")} ${String(r.lastName ?? "")}`.trim(),
         subjectId:     toNumberSafe(r.subjectId),
@@ -187,79 +189,78 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         // Attendance: faculty-wide attended / (enrolled * sessions), sessions created since sinceDate.
         this.db.execute(sql`
           SELECT
-            COALESCE(SUM(sess.att_count), 0)::float AS attended,
-            COALESCE(SUM(ss.enrolled_count * sess.session_count), 0)::float AS possible
+            COALESCE(SUM(sess.att_count), 0) AS attended,
+            COALESCE(SUM(ss.enrolled_count * sess.session_count), 0) AS possible
           FROM subjects sub
           JOIN assistants a ON a.id = sub.assistant_id
           LEFT JOIN (
-            SELECT subject_id, COUNT(*)::int AS enrolled_count
+            SELECT subject_id, COUNT(*) AS enrolled_count
             FROM student_subjects
             GROUP BY subject_id
           ) ss ON ss.subject_id = sub.id
           LEFT JOIN (
             SELECT s.subject_id,
-                   COUNT(DISTINCT s.id)::int AS session_count,
-                   COUNT(att.id)::int        AS att_count
+                   COUNT(DISTINCT s.id) AS session_count,
+                   COUNT(att.id)        AS att_count
             FROM sessions s
             LEFT JOIN attendances att ON att.session_id = s.id
-            WHERE s."createdAt" >= ${sinceDate}
+            WHERE s.createdAt >= ${sinceDate}
             GROUP BY s.subject_id
           ) sess ON sess.subject_id = sub.id
-          WHERE a."facultyId" = ${facultyId}
+        WHERE a.facultyId = ${facultyId}
         `),
         // Grades: pass-rate across numeric/formula score-column cells for the faculty's score sheets.
         this.db.execute(sql`
           SELECT
-            COUNT(*) FILTER (
-              WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$'
-                AND sc.value::float >= COALESCE(col."passThreshold", col."maxPoints" * 0.51, 0)
-            )::float AS passed,
-            COUNT(*) FILTER (WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$')::float AS graded
+            SUM(CASE WHEN sc.value REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
+                AND CAST(sc.value AS DECIMAL(18,6)) >= COALESCE(col.passThreshold, col.maxPoints * 0.51, 0)
+              THEN 1 ELSE 0 END) AS passed,
+            SUM(CASE WHEN sc.value REGEXP '^-?[0-9]+(\\.[0-9]+)?$' THEN 1 ELSE 0 END) AS graded
           FROM score_sheets sh
           JOIN subjects sub ON sub.id = sh.subject_id
           JOIN assistants a ON a.id = sub.assistant_id
           JOIN score_columns col ON col.sheet_id = sh.id AND col.type IN ('number', 'formula')
           JOIN score_rows sr ON sr.sheet_id = sh.id
           JOIN score_cells sc ON sc.row_id = sr.id AND sc.column_id = col.id
-          WHERE a."facultyId" = ${facultyId}
+          WHERE a.facultyId = ${facultyId}
         `),
         // Activity (a): active assistants vs. those who logged in within the last 14 days.
         this.db.execute(sql`
           SELECT
-            COUNT(*)::int AS total,
-            COUNT(*) FILTER (WHERE "lastLoginAt" >= ${new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)})::int AS recent
+            COUNT(*) AS total,
+            SUM(CASE WHEN lastLoginAt >= ${new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)} THEN 1 ELSE 0 END) AS recent
           FROM assistants
-          WHERE "facultyId" = ${facultyId} AND "isActive" = TRUE
+          WHERE facultyId = ${facultyId} AND isActive = TRUE
         `),
         // Activity (b): content-activity log volume in the window (join through assistants, same as
         // ActivityLogRepository.getByFaculty — activity_logs.faculty_id is never populated at write time).
         // activity_logs uses plain snake_case DB columns (assistant_id/created_at), unlike assistants/
         // subjects/sessions which have explicit camelCase DB column names — no quoting needed here.
         this.db.execute(sql`
-          SELECT COUNT(*)::int AS cnt
+          SELECT COUNT(*) AS cnt
           FROM activity_logs al
           JOIN assistants a ON a.id = al.assistant_id
-          WHERE a."facultyId" = ${facultyId} AND al.created_at >= ${sinceDate}
+          WHERE a.facultyId = ${facultyId} AND al.created_at >= ${sinceDate}
         `),
         // License utilization: subjects created vs. the faculty's active license seat limit.
         // licenses uses plain snake_case DB columns (bound_type/bound_id/activated_at/max_subjects) —
         // no quoting needed, unlike assistants/subjects/sessions.
         this.db.execute(sql`
           SELECT
-            (SELECT COUNT(*)::int FROM subjects sub JOIN assistants a ON a.id = sub.assistant_id
-              WHERE a."facultyId" = ${facultyId}) AS subjects_used,
+            (SELECT COUNT(*) FROM subjects sub JOIN assistants a ON a.id = sub.assistant_id
+              WHERE a.facultyId = ${facultyId}) AS subjects_used,
             (SELECT max_subjects FROM licenses
               WHERE bound_type = 'faculty' AND bound_id = ${facultyId} AND status = 'active'
-              ORDER BY activated_at DESC NULLS LAST LIMIT 1) AS max_subjects
+              ORDER BY (activated_at IS NULL) ASC, activated_at DESC LIMIT 1) AS max_subjects
         `),
       ]);
 
       return computeHealthScore({
-        attendance: attendanceRow.rows[0] as { attended?: number; possible?: number } | undefined,
-        grades: gradesRow.rows[0] as { passed?: number; graded?: number } | undefined,
-        assistantActivity: assistantActivityRow.rows[0] as { total?: number; recent?: number } | undefined,
-        logCount: logCountRow.rows[0] as { cnt?: number } | undefined,
-        license: licenseRow.rows[0] as { subjects_used?: number; max_subjects?: number | null } | undefined,
+        attendance: mysqlRows<{ attended?: number; possible?: number }>(attendanceRow)[0],
+        grades: mysqlRows<{ passed?: number; graded?: number }>(gradesRow)[0],
+        assistantActivity: mysqlRows<{ total?: number; recent?: number }>(assistantActivityRow)[0],
+        logCount: mysqlRows<{ cnt?: number }>(logCountRow)[0],
+        license: mysqlRows<{ subjects_used?: number; max_subjects?: number | null }>(licenseRow)[0],
         sinceDate,
       });
     });
@@ -278,30 +279,30 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           SELECT sub.assistant_id AS assistant_id, sub.id AS subject_id
           FROM subjects sub
           JOIN assistants a ON a.id = sub.assistant_id
-          WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
+          WHERE a.facultyId = ${facultyId} AND a.isActive = TRUE
           UNION
           SELECT sa.assistant_id, sa.subject_id
           FROM subject_assistants sa
           JOIN assistants a ON a.id = sa.assistant_id
-          WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
+          WHERE a.facultyId = ${facultyId} AND a.isActive = TRUE
         )
         SELECT
           a.id AS assistant_id,
-          a."firstName" AS first_name,
-          a."lastName" AS last_name,
-          COUNT(DISTINCT asub.subject_id)::int AS subject_count,
-          COUNT(DISTINCT s.id) FILTER (WHERE s."createdAt" >= ${sinceDate})::int AS session_count,
-          COUNT(DISTINCT ss.student_id)::int AS student_count
+          a.firstName AS first_name,
+          a.lastName AS last_name,
+          COUNT(DISTINCT asub.subject_id) AS subject_count,
+          COUNT(DISTINCT CASE WHEN s.createdAt >= ${sinceDate} THEN s.id END) AS session_count,
+          COUNT(DISTINCT ss.student_id) AS student_count
         FROM assistants a
         LEFT JOIN assistant_subjects asub ON asub.assistant_id = a.id
         LEFT JOIN sessions s ON s.subject_id = asub.subject_id
         LEFT JOIN student_subjects ss ON ss.subject_id = asub.subject_id
-        WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
-        GROUP BY a.id, a."firstName", a."lastName"
-        ORDER BY subject_count DESC, a."lastName" ASC
+        WHERE a.facultyId = ${facultyId} AND a.isActive = TRUE
+        GROUP BY a.id, a.firstName, a.lastName
+        ORDER BY subject_count DESC, a.lastName ASC
       `);
 
-      const workload: AssistantWorkloadKpi[] = (rows.rows as Array<Record<string, unknown>>).map((row) => ({
+      const workload: AssistantWorkloadKpi[] = mysqlRows<Record<string, unknown>>(rows).map((row) => ({
         assistantId: toNumberSafe(row.assistant_id),
         firstName: String(row.first_name ?? ""),
         lastName: String(row.last_name ?? ""),
@@ -331,19 +332,19 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           SELECT sub.id, sub.department_id
           FROM subjects sub
           JOIN assistants a ON a.id = sub.assistant_id
-          WHERE a."facultyId" = ${facultyId}
+          WHERE a.facultyId = ${facultyId}
         ),
         subject_counts AS (
-          SELECT department_id, COUNT(*)::int AS cnt FROM faculty_subjects GROUP BY department_id
+          SELECT department_id, COUNT(*) AS cnt FROM faculty_subjects GROUP BY department_id
         ),
         assistant_counts AS (
-          SELECT "departmentId" AS department_id, COUNT(*)::int AS cnt
+          SELECT departmentId AS department_id, COUNT(*) AS cnt
           FROM assistants
-          WHERE "facultyId" = ${facultyId} AND "isActive" = TRUE
-          GROUP BY "departmentId"
+          WHERE facultyId = ${facultyId} AND isActive = TRUE
+          GROUP BY departmentId
         ),
         student_counts AS (
-          SELECT fs.department_id, COUNT(DISTINCT ss.student_id)::int AS cnt
+          SELECT fs.department_id, COUNT(DISTINCT ss.student_id) AS cnt
           FROM faculty_subjects fs
           JOIN student_subjects ss ON ss.subject_id = fs.id
           GROUP BY fs.department_id
@@ -351,16 +352,16 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         attendance_stats AS (
           SELECT
             fs.department_id,
-            COALESCE(SUM(sess.att_count), 0)::float AS attended,
-            COALESCE(SUM(sess.session_count), 0)::float AS possible
+            COALESCE(SUM(sess.att_count), 0) AS attended,
+            COALESCE(SUM(sess.session_count), 0) AS possible
           FROM faculty_subjects fs
           LEFT JOIN (
             SELECT s.subject_id,
-                   COUNT(DISTINCT s.id)::int AS session_count,
-                   COUNT(att.id)::int        AS att_count
+                   COUNT(DISTINCT s.id) AS session_count,
+                   COUNT(att.id)        AS att_count
             FROM sessions s
             LEFT JOIN attendances att ON att.session_id = s.id
-            WHERE s."createdAt" >= ${sinceDate}
+            WHERE s.createdAt >= ${sinceDate}
             GROUP BY s.subject_id
           ) sess ON sess.subject_id = fs.id
           GROUP BY fs.department_id
@@ -368,11 +369,10 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         grade_stats AS (
           SELECT
             fs.department_id,
-            COUNT(*) FILTER (
-              WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$'
-                AND sc.value::float >= COALESCE(col."passThreshold", col."maxPoints" * 0.51, 0)
-            )::float AS passed,
-            COUNT(*) FILTER (WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$')::float AS graded
+            SUM(CASE WHEN sc.value REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
+                AND CAST(sc.value AS DECIMAL(18,6)) >= COALESCE(col.passThreshold, col.maxPoints * 0.51, 0)
+              THEN 1 ELSE 0 END) AS passed,
+            SUM(CASE WHEN sc.value REGEXP '^-?[0-9]+(\\.[0-9]+)?$' THEN 1 ELSE 0 END) AS graded
           FROM faculty_subjects fs
           JOIN score_sheets sh ON sh.subject_id = fs.id
           JOIN score_columns col ON col.sheet_id = sh.id AND col.type IN ('number', 'formula')
@@ -383,7 +383,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         buckets AS (
           SELECT id, name FROM faculty_departments
           UNION ALL
-          SELECT NULL::int, 'Unassigned'
+          SELECT NULL, 'Unassigned'
         )
         SELECT
           b.id AS department_id,
@@ -394,15 +394,15 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           CASE WHEN COALESCE(att.possible, 0) > 0 THEN att.attended / att.possible * 100 ELSE NULL END AS avg_attendance_rate,
           CASE WHEN COALESCE(gr.graded, 0) > 0 THEN gr.passed / gr.graded * 100 ELSE NULL END AS avg_grade
         FROM buckets b
-        LEFT JOIN subject_counts    sc  ON sc.department_id  IS NOT DISTINCT FROM b.id
-        LEFT JOIN assistant_counts  ac  ON ac.department_id  IS NOT DISTINCT FROM b.id
-        LEFT JOIN student_counts    stc ON stc.department_id IS NOT DISTINCT FROM b.id
-        LEFT JOIN attendance_stats  att ON att.department_id IS NOT DISTINCT FROM b.id
-        LEFT JOIN grade_stats       gr  ON gr.department_id  IS NOT DISTINCT FROM b.id
-        ORDER BY b.id ASC NULLS LAST
+        LEFT JOIN subject_counts    sc  ON sc.department_id  <=> b.id
+        LEFT JOIN assistant_counts  ac  ON ac.department_id  <=> b.id
+        LEFT JOIN student_counts    stc ON stc.department_id <=> b.id
+        LEFT JOIN attendance_stats  att ON att.department_id <=> b.id
+        LEFT JOIN grade_stats       gr  ON gr.department_id  <=> b.id
+        ORDER BY (b.id IS NULL) ASC, b.id ASC
       `);
 
-      const comparison: DepartmentComparisonRow[] = (rows.rows as Array<Record<string, unknown>>).map((row) => ({
+      const comparison: DepartmentComparisonRow[] = mysqlRows<Record<string, unknown>>(rows).map((row) => ({
         departmentId: row.department_id == null ? null : toNumberSafe(row.department_id),
         departmentName: String(row.department_name ?? ""),
         subjectCount: toNumberSafe(row.subject_count),

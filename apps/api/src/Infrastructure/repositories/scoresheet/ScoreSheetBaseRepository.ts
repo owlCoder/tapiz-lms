@@ -11,6 +11,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}
@@ -55,12 +56,13 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         .where(eq(scoreSheets.id, sheetId)).limit(1);
       if (!sheetRows[0]) return null;
 
-      const [cols, rows, cellsResult] = await Promise.all([
+      const [cols, rows, cellsResultTuple] = await Promise.all([
         this.db.select().from(scoreColumns).where(eq(scoreColumns.sheet_id, sheetId)).orderBy(asc(scoreColumns.position)),
         this.db.select().from(scoreRows).where(eq(scoreRows.sheet_id, sheetId)).orderBy(asc(scoreRows.position)),
         this.db.execute(sql`SELECT sc.* FROM score_cells sc INNER JOIN score_rows sr ON sc.row_id = sr.id WHERE sr.sheet_id = ${sheetId}`),
       ]);
-      const cells = cellsResult.rows as (typeof scoreCells.$inferSelect)[];
+      const [cellsResult] = cellsResultTuple as unknown as [(typeof scoreCells.$inferSelect)[], unknown];
+      const cells = cellsResult;
 
       const sheet = Object.assign(new ScoreSheet(), sheetRows[0].sheet);
       if (sheetRows[0].subject) sheet.subject = Object.assign(new Subject(), sheetRows[0].subject);
@@ -96,13 +98,13 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
       return ErrCode(MessageCode.SUBJECT_AND_ASSISTANT_REQUIRED);
 
     try {
-      const [row] = await this.db.insert(scoreSheets).values({
+      const row = await insertAndReturn(this.db, scoreSheets, {
         name: data.name!,
         academicYear: data.academicYear ?? "",
         isActive: data.isActive ?? true,
         subject_id: subjectId,
         assistant_id: assistantId,
-      }).returning();
+      });
       return Ok(Object.assign(new ScoreSheet(), row));
     } catch (e) {
       getAppLogger().error("[ScoreSheetBaseRepository.createSheet]", e);

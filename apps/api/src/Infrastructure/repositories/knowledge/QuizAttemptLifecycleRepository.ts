@@ -1,4 +1,4 @@
-import { eq, and, asc, isNull, count, sql } from "drizzle-orm";
+import { eq, and, asc, inArray, isNull, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, questions } from "../../db/schema";
 import type { QuizAttempt } from "../../../Domain/models/knowledge/QuizAttempt";
@@ -18,6 +18,7 @@ import {
 import {
   findAttemptQuestionsWithCache, findAttemptWithCache, appendFocusEvents, saveDraftWithFallback, submitAttemptTransaction
 } from "./quizAttemptLifecycleHelpers";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class QuizAttemptLifecycleRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -79,19 +80,18 @@ export class QuizAttemptLifecycleRepository {
 
       const now = new Date();
       // WHERE submittedAt IS NULL = idempotency guard (concurrent auto-submit / flush is safe).
-      await this.db.execute(sql`
-        UPDATE ${quizAttempts} AS qa
-        SET
-          "submittedAt" = ${now},
-          score = 0,
-          "maxScore" = (
-            SELECT COALESCE(SUM(q.points), 0)
-            FROM jsonb_array_elements_text(qa."questionOrder") AS elem
-            JOIN ${questions} q ON q.id = elem::int
-          )
-        WHERE qa.id = ${attemptId}
-          AND qa."submittedAt" IS NULL
-      `);
+      const [attempt] = await this.db.select({ questionOrder: quizAttempts.questionOrder })
+        .from(quizAttempts).where(and(eq(quizAttempts.id, attemptId), isNull(quizAttempts.submittedAt))!).limit(1);
+      if (!attempt) return Ok(undefined);
+      const ids = (attempt.questionOrder as number[] | null) ?? [];
+      const pointRows = ids.length > 0
+        ? await this.db.select({ id: questions.id, points: questions.points }).from(questions).where(inArray(questions.id, ids))
+        : [];
+      const pointsById = new Map(pointRows.map(({ id, points }) => [id, points]));
+      // questionOrder is normally unique, but the prior JSON expansion summed each occurrence.
+      const maxScore = ids.reduce((sum, id) => sum + (pointsById.get(id) ?? 0), 0);
+      await updateAndReturn(this.db, quizAttempts, { submittedAt: now, score: 0, maxScore },
+        and(eq(quizAttempts.id, attemptId), isNull(quizAttempts.submittedAt))!);
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.autoSubmitExpiredAttempt]", err);
@@ -105,15 +105,12 @@ export class QuizAttemptLifecycleRepository {
     durationMinutes?: number | null,
   ): Promise<Result<QuizAttempt>> {
     try {
-      const [row] = await this.db
-        .insert(quizAttempts)
-        .values({
+      const row = await insertAndReturn(this.db, quizAttempts, {
           quiz_id:       quizId,
           student_id:    studentId,
           questionOrder: questionOrder as unknown as typeof quizAttempts.$inferInsert["questionOrder"],
           optionOrders:  optionOrders  as unknown as typeof quizAttempts.$inferInsert["optionOrders"],
-        })
-        .returning();
+        });
 
       // Best-effort meta-cache warm-up. Enables 0-DB on submitAttempt hot path.
       const ttlSeconds = durationMinutes

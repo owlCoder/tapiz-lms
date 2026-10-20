@@ -7,13 +7,14 @@ import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToAttachment } from "./practicalActivityRowMappers";
+import { insertAndReturn } from "../shared/mysqlWrites";
 
 export class ActivityAttachmentRepository implements IActivityAttachmentRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
   async addAttachment(activityId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<ActivityAttachment>> {
     try {
-      const [row] = await this.db.insert(activityAttachments).values({ activity_id: activityId, fileId, fileName, mimeType, size }).returning();
+      const row = await insertAndReturn(this.db, activityAttachments, { activity_id: activityId, fileId, fileName, mimeType, size });
       return Ok(rowToAttachment(row));
     } catch (err) {
       this.logger.error("[ActivityAttachmentRepository.addAttachment]", err);

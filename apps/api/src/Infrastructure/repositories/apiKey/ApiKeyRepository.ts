@@ -8,6 +8,7 @@ import type { Result } from "../../../shared/result";
 
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
+import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 function toModel(row: typeof apiKeys.$inferSelect): ApiKey {
   return Object.assign(new ApiKey(), {
@@ -85,9 +86,7 @@ export class ApiKeyRepository implements IApiKeyRepository {
 
   create(createdBy: number, dto: CreateApiKeyDto, keyHash: string, keyPrefix: string): Promise<Result<ApiKey>> {
     return repoTry("ApiKeyRepository.create", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .insert(apiKeys)
-        .values({
+      const row = await insertAndReturn(this.db, apiKeys, {
           name: dto.name,
           keyHash,
           keyPrefix,
@@ -95,19 +94,14 @@ export class ApiKeyRepository implements IApiKeyRepository {
           facultyId: dto.facultyId ?? null,
           scopes: dto.scopes,
           createdBy,
-        })
-        .returning();
+        });
       return toModel(row);
     });
   }
 
   revoke(id: number): Promise<Result<ApiKey | null>> {
     return repoTry("ApiKeyRepository.revoke", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db
-        .update(apiKeys)
-        .set({ revokedAt: new Date() })
-        .where(eq(apiKeys.id, id))
-        .returning();
+      const [row] = await updateAndReturn(this.db, apiKeys, { revokedAt: new Date() }, eq(apiKeys.id, id));
       return row ? toModel(row) : null;
     });
   }
