@@ -15,7 +15,8 @@ import {
 } from "./attendanceScan";
 import { cacheKey } from "../../shared/cacheKey";
 import { withTimeout } from "../../shared/withTimeout";
-import { markFlushRun } from "./flushHeartbeat";
+import { isForeignKeyError } from "../../shared/databaseErrors";
+import { markFlushError, markFlushRun } from "./flushHeartbeat";
 
 export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
 
@@ -128,19 +129,14 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     return { flushed: 0, skipped: 0 };
   }
 
-  const result = await getDbOrThrow().insert(attendances).values(entries.map((entry) => ({
-    student_id: entry.studentId,
-    session_id: entry.sessionId,
-    recordedAt: new Date(entry.recordedAt),
-  }))).onDuplicateKeyUpdate({ set: { student_id: sql`student_id` } });
-  const flushed = Number((result[0] as { affectedRows?: number }).affectedRows ?? 0);
+  const { flushed, discarded } = await insertPending(entries);
   const skipped = entries.length - flushed;
 
   // DB insert confirmed — now safe to remove only the keys we flushed from Valkey.
   // Use SREM on individual keys (not DEL on the whole set) so any scans that arrived after
   // our SMEMBERS snapshot are preserved in psk and picked up by the next flush.
   const pipeline = valkey.pipeline();
-  for (const entry of entries) {
+  for (const entry of [...entries, ...discarded]) {
     pipeline.srem(psk, pendingKey(entry.sessionId, entry.studentId));
     pipeline.del(pendingKey(entry.sessionId, entry.studentId));
     pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
@@ -153,6 +149,40 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   return { flushed, skipped };
 }
 
+async function insertRows(entries: PendingAttendance[]): Promise<number> {
+  const result = await getDbOrThrow().insert(attendances).values(entries.map((entry) => ({
+    student_id: entry.studentId,
+    session_id: entry.sessionId,
+    recordedAt: new Date(entry.recordedAt),
+  }))).onDuplicateKeyUpdate({ set: { student_id: sql`student_id` } });
+  return Number((result[0] as { affectedRows?: number }).affectedRows ?? 0);
+}
+
+/**
+ * Commits a batch in one INSERT. If the batch hits a missing foreign key (the session or student
+ * was deleted while the scan waited), retry row by row so only those rows are discarded; any other
+ * error propagates and leaves every entry pending for the next run.
+ */
+async function insertPending(entries: PendingAttendance[]): Promise<{ flushed: number; discarded: PendingAttendance[] }> {
+  try {
+    return { flushed: await insertRows(entries), discarded: [] };
+  } catch (error) {
+    if (!isForeignKeyError(error)) throw error;
+  }
+  let flushed = 0;
+  const discarded: PendingAttendance[] = [];
+  for (const entry of entries) {
+    try {
+      flushed += await insertRows([entry]);
+    } catch (error) {
+      if (!isForeignKeyError(error)) throw error;
+      discarded.push(entry);
+    }
+  }
+  logger().warn("AttendanceBuffer discarded scans whose session or student no longer exists", { count: discarded.length });
+  return { flushed, discarded };
+}
+
 export async function pendingCountForSession(sessionId: number): Promise<number> {
   try {
     return await getValkeyClient().scard(sessionPendingSetKey(sessionId));
@@ -162,7 +192,7 @@ export async function pendingCountForSession(sessionId: number): Promise<number>
 }
 
 // Scan for pending attendance keys that are orphaned — i.e., the individual pending key still
-// exists (within the 72h TTL window) but is no longer registered in the per-session pending set.
+// exists but is no longer registered in the per-session pending set.
 // This happens when the old flush code deleted the whole per-session set instead of SREMing
 // individual keys. Re-registers orphans so the next flushAll() can pick them up.
 // SCAN is O(N over all Valkey keys) — only called from the external cron / manual flush (cold path).
@@ -243,6 +273,7 @@ export async function flushAll(): Promise<void> {
   // Heartbeat only on a fully successful run — a failing flush must read as
   // stale in /health, otherwise the monitoring it exists for has a blind spot.
   if (errors === 0) await markFlushRun("attendance");
+  else await markFlushError("attendance", errors);
 }
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;

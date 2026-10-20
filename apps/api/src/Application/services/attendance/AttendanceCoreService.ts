@@ -1,5 +1,5 @@
-import { readPendingRoster } from "../../../Infrastructure/cache/attendanceRoster";
-import type { SessionRosterEntry } from "../../../Domain/dto/attendance/SessionRosterEntry";
+import { readPendingRoster, readSessionBufferStatus } from "../../../Infrastructure/cache/attendanceRoster";
+import type { SessionBufferStatus, SessionRosterEntry } from "../../../Domain/dto/attendance/SessionRosterEntry";
 import { IAttendanceBaseService } from "../../../Domain/services/attendance/IAttendanceCoreService";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
@@ -148,6 +148,15 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       this.logger.warn("Live attendance roster unavailable", { sessionId, error });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
+  }
+
+  async getSessionBuffer(sessionId: number, assistantId: number): Promise<Result<SessionBufferStatus>> {
+    const session = await this.sessionRepo.findById(sessionId);
+    if (!session.ok) return session;
+    if (!session.value?.subject?.id) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+    const access = await this.accessService.ensureAssistantSubjectAccess(assistantId, session.value.subject.id);
+    if (!access.ok) return access;
+    return Ok(await readSessionBufferStatus(sessionId));
   }
 
   async getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {

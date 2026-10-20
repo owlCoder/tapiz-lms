@@ -1,5 +1,5 @@
-import { attendanceSessionRosterContract } from "./attendanceRosterContract";
-export { attendanceSessionRosterContract } from "./attendanceRosterContract";
+import { attendanceSessionBufferContract, attendanceSessionRosterContract } from "./attendanceRosterContract";
+export { attendanceSessionBufferContract, attendanceSessionRosterContract } from "./attendanceRosterContract";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
 export { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
@@ -243,6 +243,7 @@ export const attendanceContractManifest = defineContractRouter({
     scanStudentContract,
     attendanceBySessionContract,
     attendanceSessionRosterContract,
+    attendanceSessionBufferContract,
     allAttendanceContract,
     attendanceStatsContract,
     studentStatsContract,

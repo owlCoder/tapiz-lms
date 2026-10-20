@@ -67,7 +67,15 @@
     "selectSession": "- Select session -",
     "viewList": "List",
     "viewGrid": "Grid",
-    "retry": "Try again"
+    "retry": "Try again",
+    "pendingTitle": "Scan accepted, waiting to be saved",
+    "bufferPending_one": "{{count}} accepted scan is waiting to be saved",
+    "bufferPending_other": "{{count}} accepted scans are waiting to be saved",
+    "bufferOldest": "oldest {{minutes}} min ago",
+    "bufferSaved": "All accepted scans are saved",
+    "bufferLastSave": "Last save: {{time}}",
+    "bufferError": "Saving is failing right now. Accepted scans are kept and will be saved automatically.",
+    "bufferUnavailable": "Waiting scans can't be shown right now. Only saved attendance is listed below."
   },
   "filters": {
     "allSessions": "All sessions",

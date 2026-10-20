@@ -15,6 +15,7 @@ import { deleteAndReturn, insertAndReturn, updateAndReturn } from "../shared/mys
 import type { StudentSessionView } from "../../../Domain/dto/session/StudentSessionView";
 import { getSubjectSessionsCached, invalidateSubjectSessions } from "../../cache/subjectSessionsCache";
 import { mysqlDate } from "../shared/mysqlDates";
+import { belgradeDate } from "../../../shared/localDate";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assistant?: Assistant): Session {
   const s = Object.assign(new Session(), row);
@@ -86,8 +87,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
     });
   }
 
-  findByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<Session | null>> {
-    return repoTry("SessionBaseRepository.findByNumberSubjectAssistantAndType", MessageCode.INTERNAL_ERROR, async () => {
+  findOccurrence(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType, heldOn: string): Promise<Result<Session | null>> {
+    return repoTry("SessionBaseRepository.findOccurrence", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ session: sessions, subject: subjects, assistant: assistants })
         .from(sessions)
@@ -98,6 +99,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           eq(sessions.subject_id, subjectId),
           eq(sessions.assistant_id, assistantId),
           eq(sessions.sessionType, sessionType),
+          eq(sessions.heldOn, heldOn),
         ))
         .limit(1);
       if (!rows[0]) return null;
@@ -135,6 +137,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         // A fresh session is being opened right now, so the two timestamps coincide here. They
         // diverge on re-open, which is why the heatmap reads this one.
         lastOpenedAt: data.lastOpenedAt ?? new Date(),
+        heldOn: data.heldOn ?? belgradeDate(),
         subject_id: subjectId,
         assistant_id: assistantId,
       };

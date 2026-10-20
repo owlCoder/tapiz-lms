@@ -16,6 +16,8 @@ export class Session {
    * readers fall back to `createdAt`, which for a session opened once is the same instant.
    */
   lastOpenedAt?: Date | null;
+  /** Day the class was held (YYYY-MM-DD, Europe/Belgrade); one session row per held occurrence. */
+  heldOn!: string;
   subject!: Subject;
   assistant!: Assistant;
   attendances?: Attendance[];

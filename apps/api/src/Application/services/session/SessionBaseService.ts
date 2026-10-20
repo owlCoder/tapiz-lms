@@ -15,6 +15,7 @@ import { cacheAssistantAccess, isAssistantAccessCached } from "../../../Infrastr
 import { SessionType } from "../../../Domain/types";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { QR_EXPIRY_SEC } from "../../../shared/config";
+import { belgradeDate } from "../../../shared/localDate";
 import { SessionAccessService } from "./SessionAccessService";
 import { SessionQrService } from "./SessionQrService";
 import { SessionSummaryEmailService } from "./SessionSummaryEmailService";
@@ -59,7 +60,10 @@ export class SessionBaseService implements ISessionBaseService {
     const subjectResult = await this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId);
     if (!subjectResult.ok) return subjectResult;
 
-    const existingResult = await this.sessionRepo.findByNumberSubjectAssistantAndType(sessionNumber, subjectId, assistantId, sessionType);
+    // One session per held occurrence: re-opening today's class reuses its row (same id, same
+    // roster for QR and manual entry); holding the same numbered class on another day is a new one.
+    const heldOn = belgradeDate();
+    const existingResult = await this.sessionRepo.findOccurrence(sessionNumber, subjectId, assistantId, sessionType, heldOn);
     if (!existingResult.ok) return existingResult;
     if (existingResult.value) {
       const oldId = existingResult.value.id;
@@ -78,17 +82,14 @@ export class SessionBaseService implements ISessionBaseService {
     const existing = existingResult.value;
     if (existing) {
       existing.qrToken = token; existing.qrExpiresAt = expiresAt; existing.isActive = true; existing.sessionType = sessionType;
-      // This row is being re-opened, so THIS is when the class is happening. `createdAt` still marks
-      // the first open and is left alone; the attendance heatmap (#14) buckets on `lastOpenedAt`,
-      // which is the difference between filing a re-opened session under today and under whatever
-      // day it was first opened. The unique key has no date component, so re-open reuses this row.
+      // Re-opened on the same day: keep the occurrence, refresh when it was last opened.
       existing.lastOpenedAt = new Date();
       const ur = await this.sessionRepo.update(existing);
       if (!ur.ok) return ur;
       session = ur.value;
     } else {
       const sr = await this.sessionRepo.save({
-        sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true, sessionType,
+        sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true, sessionType, heldOn,
         subject: subjectResult.value,
         ...({ assistant_id: assistantId } as Partial<Session>),
       });

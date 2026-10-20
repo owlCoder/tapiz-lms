@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { useApiError } from "../../../../shared/hooks/useApiError";
-import { useSessionRoster } from "../../hooks/useAttendanceQueries";
+import { useSessionBuffer, useSessionRoster } from "../../hooks/useAttendanceQueries";
 import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
@@ -13,6 +13,7 @@ import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { SessionSelector } from "./session-panel/SessionSelector";
 import { StudentGridCard } from "./session-panel/StudentGridCard";
 import { BulkAddButton } from "./session-panel/BulkAddButton";
+import { SessionBufferStatus } from "./session-panel/SessionBufferStatus";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { Button, FieldLabel, Spinner } from "@tapizlabs/ui";
@@ -50,9 +51,10 @@ export function SessionAttendancePanel({
     staleTime: 0,
     refetchInterval: 10_000,
   });
-  // Accepted QR scans are visible before the batch reaches Postgres. Only committed rows
+  // Accepted QR scans are visible before the batch reaches MySQL. Only committed rows
   // have attendance IDs and can be passed to the existing delete endpoint.
   const rosterQuery = useSessionRoster(selectedSession?.id ?? null);
+  const bufferQuery = useSessionBuffer(selectedSession?.id ?? null);
 
   const attendanceByStudentId = useMemo(
     () => new Map((sessionQuery.data ?? []).map((a) => [a.student.id, a])),
@@ -151,6 +153,7 @@ export function SessionAttendancePanel({
       </div>}
       {selectedSession && !recordsLoading && !recordsError && (
         <div className="rounded-xl border border-border-hi bg-tint-lavender p-3 space-y-3">
+          {bufferQuery.data && <SessionBufferStatus status={bufferQuery.data} />}
           {/* Toolbar: counts, view toggle, bulk add */}
           <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-medium">

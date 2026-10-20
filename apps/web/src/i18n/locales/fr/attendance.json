@@ -67,7 +67,15 @@
     "selectSession": "- Sélectionner une séance -",
     "viewList": "Liste",
     "viewGrid": "Grille",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "pendingTitle": "Scan accepté, en attente d'enregistrement",
+    "bufferPending_one": "{{count}} scan accepté attend l'enregistrement",
+    "bufferPending_other": "{{count}} scans acceptés attendent l'enregistrement",
+    "bufferOldest": "le plus ancien il y a {{minutes}} min",
+    "bufferSaved": "Tous les scans acceptés sont enregistrés",
+    "bufferLastSave": "Dernier enregistrement : {{time}}",
+    "bufferError": "L'enregistrement échoue pour le moment. Les scans acceptés sont conservés et seront enregistrés automatiquement.",
+    "bufferUnavailable": "Les scans en attente ne peuvent pas être affichés pour le moment. Seules les présences enregistrées sont listées."
   },
   "filters": {
     "allSessions": "Toutes les séances",

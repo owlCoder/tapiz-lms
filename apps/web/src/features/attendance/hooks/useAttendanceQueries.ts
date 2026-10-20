@@ -20,6 +20,19 @@ export function useSessionRoster(sessionId: number | null) {
   });
 }
 
+/** Pending-scan count and save health for the selected session; polled like the roster. */
+export function useSessionBuffer(sessionId: number | null) {
+  return useQuery({
+    queryKey: ["attendance", "session-buffer", sessionId],
+    // Stamp the fetch time so the age of the oldest pending scan is computed without reading
+    // the clock during render.
+    queryFn: () => attendanceService.getSessionBuffer(sessionId!).then((r) => ({ ...r.data, fetchedAt: Date.now() })),
+    enabled: sessionId !== null,
+    staleTime: 0,
+    refetchInterval: 10_000,
+  });
+}
+
 export function useAttendances(subjectId: number | null, page = 1, limit = 50) {
   return useQuery({
     queryKey: qk.attendances(subjectId!, page, limit),

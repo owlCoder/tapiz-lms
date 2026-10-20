@@ -1034,17 +1034,17 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 9 of 16 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll, attendanceHeatmap)", async () => {
+test("attendanceContractManifest: 9 of 17 routes target android (web-only: all, student stats, matrix, manual add, weekly trend, my-all, heatmap, session buffer)", async () => {
   const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
   assert.equal(androidRoutes.length, 9);
-  assert.equal(tsOnlyRoutes.length, 7);
+  assert.equal(tsOnlyRoutes.length, 8);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
-    ["attendanceAll", "attendanceHeatmap", "attendanceManualAdd", "attendanceMatrix", "attendanceMyAll", "attendanceStudentStats", "attendanceWeeklyTrend"],
+    ["attendanceAll", "attendanceHeatmap", "attendanceManualAdd", "attendanceMatrix", "attendanceMyAll", "attendanceSessionBuffer", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
@@ -1059,7 +1059,7 @@ test("attendanceContractManifest: analytics-gated routes are exactly stats/stude
   );
 });
 
-test("attendanceContractManifest: 12 routes are assistant-only, 4 are student-only", async () => {
+test("attendanceContractManifest: 13 routes are assistant-only, 4 are student-only", async () => {
   const { attendanceContractManifest } = await import("../src/presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
@@ -1069,11 +1069,20 @@ test("attendanceContractManifest: 12 routes are assistant-only, 4 are student-on
     (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
   );
 
-  assert.equal(assistantRoutes.length, 12);
+  assert.equal(assistantRoutes.length, 13);
   assert.equal(studentRoutes.length, 4);
   assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyAll", "attendanceMyQrToken", "attendanceScan"]);
 });
 
+
+test("attendanceSessionBuffer: an unreadable cache is reported as unavailable, never as zero pending", async () => {
+  const status = { cacheAvailable: false, pending: null, pendingStudentIds: [], oldestPendingAt: null, lastFlushAt: null, lastFlushError: null };
+  const app = await buildApp({ getSessionBuffer: async () => ({ ok: true, value: status }) });
+  assert.equal((await app.request("/attendance/session-buffer/1", { headers: { authorization: `Bearer ${studentToken()}` } })).status, 403);
+  const response = await app.request("/attendance/session-buffer/1", { headers: { authorization: `Bearer ${assistantToken()}` } });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), status);
+});
 
 test("attendanceSessionRoster: requires an assistant, validates the session and strips secrets", async () => {
   let received: number[] = [];

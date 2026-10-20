@@ -8,7 +8,8 @@ export interface ISessionBaseRepository {
   findActiveBySubject(subjectId: number): Promise<Result<Session[]>>;
   findById(id: number): Promise<Result<Session | null>>;
   /** Look up a specific session by number + subject + assistant + type — the four-part natural key. */
-  findByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<Session | null>>;
+  /** The held occurrence of a numbered class on one day (Europe/Belgrade), if it was opened already. */
+  findOccurrence(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType, heldOn: string): Promise<Result<Session | null>>;
   /** Deactivate only the matching assistant+type — leaves other assistants'/types' rows for the same number untouched. */
   deactivateByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<void>>;
   save(session: Partial<Session>): Promise<Result<Session>>;

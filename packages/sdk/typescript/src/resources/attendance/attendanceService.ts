@@ -51,6 +51,9 @@ export const attendanceService = {
   },
   getSessionRoster: (sessionId: number) =>
     apiClient.get<{ student: Pick<Attendance["student"], "id" | "firstName" | "lastName" | "indexNumber" | "enrollmentYear" | "smer">; recordedAt: string }[]>(`/attendance/session-roster/${sessionId}`),
+  /** Accepted scans still waiting for the database, and whether saving them works. */
+  getSessionBuffer: (sessionId: number) =>
+    apiClient.get<SessionBufferStatus>(`/attendance/session-buffer/${sessionId}`),
   getBySession: (sessionId: number) =>
     apiClient.get<Attendance[]>(`/attendance/by-session/${sessionId}`),
   getStats: (subjectId: number) =>
@@ -98,3 +101,13 @@ export const attendanceService = {
     return apiClient.get<PageResult<Row>>(`/attendance/student-stats?${params}`);
   },
 };
+
+export interface SessionBufferStatus {
+  /** False when the scan buffer could not be read: pending scans are unknown, not zero. */
+  cacheAvailable: boolean;
+  pending: number | null;
+  pendingStudentIds: number[];
+  oldestPendingAt: string | null;
+  lastFlushAt: string | null;
+  lastFlushError: { at: string; failedSessions: number } | null;
+}

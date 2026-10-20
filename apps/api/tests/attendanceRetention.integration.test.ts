@@ -84,12 +84,12 @@ test("MySQL: retention IN-lists, interrupted purge, taxonomy scope and reopened-
     const threeYearsAgo = new Date(now - 3 * 365 * DAY_MS);
     const historySessions = await db.insert(sessions).values(Array.from({ length: 10 }, (_, i) => ({
       subject_id: history.id, assistant_id: assistantId!, sessionNumber: i + 1, qrToken: `${label}-history-${i + 1}`,
-      qrExpiresAt: threeYearsAgo, createdAt: threeYearsAgo, lastOpenedAt: null,
+      qrExpiresAt: threeYearsAgo, createdAt: threeYearsAgo, lastOpenedAt: null, heldOn: "2023-10-20",
     }))).$returningId();
     await db.insert(attendances).values(historySessions.map(({ id }) => ({ student_id: ana.id, session_id: id })));
     const [reopenedSession] = await db.insert(sessions).values({
       subject_id: reopened.id, assistant_id: assistantId, sessionNumber: 1, qrToken: `${label}-reopened`,
-      qrExpiresAt: new Date(now + DAY_MS), createdAt: new Date(now - 90 * DAY_MS), lastOpenedAt: new Date(now),
+      qrExpiresAt: new Date(now + DAY_MS), createdAt: new Date(now - 90 * DAY_MS), lastOpenedAt: new Date(now), heldOn: "2026-10-20",
     }).$returningId();
     await db.insert(attendances).values({ student_id: ana.id, session_id: reopenedSession.id });
 

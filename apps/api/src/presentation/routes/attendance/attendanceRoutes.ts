@@ -9,6 +9,7 @@ import {
   allAttendanceContract,
   attendanceBySessionContract,
   attendanceSessionRosterContract,
+  attendanceSessionBufferContract,
   attendanceContractManifest,
   attendanceMatrixContract,
   attendanceStatsContract,
@@ -87,6 +88,12 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       const result = await attendanceService.getSessionRoster(params.sessionId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, attendanceSessionRosterContract, 200, result.value);
+    },
+
+    attendanceSessionBuffer: async (c, { params }) => {
+      const result = await attendanceService.getSessionBuffer(params.sessionId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, attendanceSessionBufferContract, 200, result.value);
     },
 
     // GET /by-session/:sessionId — assistant: all attendances for a specific session

@@ -1,5 +1,5 @@
 import { sql, desc } from "drizzle-orm";
-import { mysqlTable, int, varchar, boolean, datetime, json, index, uniqueIndex } from "drizzle-orm/mysql-core";
+import { mysqlTable, int, varchar, boolean, date, datetime, json, index, uniqueIndex } from "drizzle-orm/mysql-core";
 import { assistants, students } from "./auth.schema";
 import { departments, studyPrograms } from "./institution.schema";
 
@@ -65,6 +65,12 @@ export const sessions = mysqlTable("sessions", {
    * which for a never-re-opened session is the same instant.
    */
   lastOpenedAt:  datetime("lastOpenedAt", { mode: "date", fsp: 6 }),
+  /**
+   * The day this class was held (Europe/Belgrade). Part of the occurrence identity: re-opening
+   * the QR for the same numbered class on the same day reuses this row and its attendance, while
+   * holding it on another day creates a new session with its own id and roster.
+   */
+  heldOn:        date("heldOn", { mode: "string" }).notNull(),
   subject_id:    int("subject_id").notNull().references(() => subjects.id),
   assistant_id:  int("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
@@ -75,7 +81,7 @@ export const sessions = mysqlTable("sessions", {
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
   index("idx_sessions_subject_created_at").on(t.subject_id, t.createdAt),
   index("idx_sessions_subject_last_opened").on(t.subject_id, t.lastOpenedAt),
-  uniqueIndex("uq_sessions_subject_assistant_number_type").on(t.subject_id, t.assistant_id, t.sessionNumber, t.sessionType),
+  uniqueIndex("uq_sessions_occurrence").on(t.subject_id, t.assistant_id, t.sessionNumber, t.sessionType, t.heldOn),
 ]);
 
 export const studentSubjects = mysqlTable("student_subjects", {

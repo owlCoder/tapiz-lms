@@ -52,6 +52,7 @@ import {
 } from "../src/Infrastructure/db/schema/scoresheet.schema";
 import { createLogger } from "../src/Infrastructure/logging/logger";
 import { checkSeedTarget } from "../src/shared/seedTarget";
+import { belgradeDate } from "../src/shared/localDate";
 
 const logger = createLogger();
 
@@ -413,6 +414,7 @@ async function seedSessions(
       qrToken: `demo-${slug}-s${i + 1}`,
       // Already closed: these exist to give attendance history something to hang on.
       qrExpiresAt: new Date(now - (PAST_SESSIONS - i) * 7 * DAY),
+      heldOn: belgradeDate(new Date(now - (PAST_SESSIONS - i) * 7 * DAY)),
       isActive: false,
       sessionType: "Računarske vežbe",
       subject_id: subject.id,
@@ -425,6 +427,7 @@ async function seedSessions(
         qrToken: `demo-${slug}-live`,
         // A year out. A scan test must never fail because the fixture quietly expired.
         qrExpiresAt: new Date(now + 365 * DAY),
+        heldOn: belgradeDate(new Date(now)),
         isActive: true,
         sessionType: "Računarske vežbe",
         subject_id: subject.id,

@@ -138,6 +138,8 @@ docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
 docs/AttendanceScanStudent200Response.md
 docs/AttendanceScanStudentRequest.md
+docs/AttendanceSessionBuffer200Response.md
+docs/AttendanceSessionBuffer200ResponseLastFlushError.md
 docs/AttendanceSessionRoster200ResponseInner.md
 docs/AttendanceSessionRoster200ResponseInnerStudent.md
 docs/AttendanceStats200Response.md
@@ -827,6 +829,8 @@ model/attendance-scan-request.ts
 model/attendance-scan-student-request.ts
 model/attendance-scan-student200-response.ts
 model/attendance-scan200-response.ts
+model/attendance-session-buffer200-response-last-flush-error.ts
+model/attendance-session-buffer200-response.ts
 model/attendance-session-roster200-response-inner-student.ts
 model/attendance-session-roster200-response-inner.ts
 model/attendance-stats200-response-per-session-inner.ts

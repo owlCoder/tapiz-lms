@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { getReadyValkeyClient } from "./valkeyClient";
 import { sessionPendingSetKey } from "./attendanceScan";
-import type { PendingRosterScan } from "../../Domain/dto/attendance/SessionRosterEntry";
+import type { PendingRosterScan, SessionBufferStatus } from "../../Domain/dto/attendance/SessionRosterEntry";
+import { getFlushStatus } from "./flushHeartbeat";
 
 const pendingSchema = z.object({ sessionId: z.int().positive(), studentId: z.int().positive(), recordedAt: z.iso.datetime() });
 
@@ -23,4 +24,15 @@ export async function readPendingRoster(sessionId: number): Promise<PendingRoste
     }
   }
   return result;
+}
+
+/** Pending count, oldest pending scan and flush health for one session's buffer. */
+export async function readSessionBufferStatus(sessionId: number): Promise<SessionBufferStatus> {
+  try {
+    const [pending, flush] = await Promise.all([readPendingRoster(sessionId), getFlushStatus("attendance")]);
+    const oldest = pending.reduce<string | null>((min, scan) => (min === null || scan.recordedAt < min ? scan.recordedAt : min), null);
+    return { cacheAvailable: true, pending: pending.length, pendingStudentIds: pending.map((scan) => scan.studentId), oldestPendingAt: oldest, lastFlushAt: flush.lastSuccessAt, lastFlushError: flush.lastError };
+  } catch {
+    return { cacheAvailable: false, pending: null, pendingStudentIds: [], oldestPendingAt: null, lastFlushAt: null, lastFlushError: null };
+  }
 }

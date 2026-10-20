@@ -1,4 +1,4 @@
-import type { SessionRosterEntry } from "../../dto/attendance/SessionRosterEntry";
+import type { SessionBufferStatus, SessionRosterEntry } from "../../dto/attendance/SessionRosterEntry";
 import { Result } from "../../../shared/result";
 import { ScanQRDto } from "../../dto/attendance/ScanQRDto";
 import { ScanResult } from "../../dto/attendance/ScanResult";
@@ -20,5 +20,6 @@ export interface IAttendanceBaseService {
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>>;
   manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>>;
   getSessionRoster(sessionId: number, assistantId: number): Promise<Result<SessionRosterEntry[]>>;
+  getSessionBuffer(sessionId: number, assistantId: number): Promise<Result<SessionBufferStatus>>;
   getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>>;
 }

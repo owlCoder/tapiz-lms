@@ -67,7 +67,16 @@
     "selectSession": "- Izaberite termin -",
     "viewList": "Lista",
     "viewGrid": "Mreža",
-    "retry": "Pokušaj ponovo"
+    "retry": "Pokušaj ponovo",
+    "pendingTitle": "Sken je prihvaćen i čeka upis u bazu",
+    "bufferPending_one": "{{count}} prihvaćen sken čeka upis",
+    "bufferPending_few": "{{count}} prihvaćena skena čekaju upis",
+    "bufferPending_other": "{{count}} prihvaćenih skenova čeka upis",
+    "bufferOldest": "najstariji pre {{minutes}} min",
+    "bufferSaved": "Svi prihvaćeni skenovi su upisani",
+    "bufferLastSave": "Poslednji upis: {{time}}",
+    "bufferError": "Upis u bazu trenutno ne uspeva. Prihvaćeni skenovi su sačuvani na čekanju i biće upisani automatski.",
+    "bufferUnavailable": "Skenovi na čekanju trenutno ne mogu da se prikažu. Ispod su samo već upisana prisustva."
   },
   "filters": {
     "allSessions": "Svi termini",

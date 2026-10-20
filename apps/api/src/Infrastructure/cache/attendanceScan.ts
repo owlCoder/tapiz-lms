@@ -5,7 +5,9 @@ import { attendanceAssistantLockKey, ASSISTANT_LOCK_TTL_S } from "./scanCache";
 import { SessionType } from "../../Domain/types";
 
 export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
-const SESSION_BUFFER_TTL_S = 72 * 3600; // 72h — must outlive external cron delay + one failed flush
+// Accepted scans never expire: a pending entry is removed only after the flush has committed it to
+// MySQL. A TTL here would silently drop attendance when the flush is broken for long enough; with
+// `noeviction` Valkey refuses new writes instead, and the scan falls back to the DB path.
 
 export const pendingKey        = (sessionId: number, studentId: number) => cacheKey("attendance", "pending", sessionId, studentId);
 export const sessionsSetKey    = () => cacheKey("attendance", "pending", "sessions");
@@ -41,7 +43,7 @@ export type AtomicScanResult =
 //   ARGV[2] = studentId (string)
 //   ARGV[3] = now (unix seconds, string)
 //   ARGV[4] = serialised PendingAttendance JSON
-//   ARGV[5] = pending TTL seconds
+//   ARGV[5] = unused (formerly the pending TTL; kept so argument positions stay stable)
 //   ARGV[6] = session_id (string)
 //   ARGV[7] = "1" if enrollment key is populated, "0" to skip enrollment check
 //   ARGV[8] = this session's assistantId (string)
@@ -69,11 +71,9 @@ if redis.call('EXISTS', KEYS[4], KEYS[3]) > 0 then return "duplicate" end
 local lockedAssistant = redis.call('GET', KEYS[7])
 if lockedAssistant and lockedAssistant ~= ARGV[8] then return "locked_to_other_assistant" end
 
-local ttl = tonumber(ARGV[5])
-redis.call('SET', KEYS[3], ARGV[4], 'EX', ttl)
+redis.call('SET', KEYS[3], ARGV[4])
 redis.call('SADD', KEYS[5], ARGV[6])
 redis.call('SADD', KEYS[6], KEYS[3])
-redis.call('EXPIRE', KEYS[6], ttl)
 if not lockedAssistant then
   redis.call('SET', KEYS[7], ARGV[8], 'EX', ARGV[9])
 end
@@ -107,7 +107,7 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
     String(p.entry.studentId),
     String(p.nowSeconds),
     JSON.stringify(p.entry),
-    String(SESSION_BUFFER_TTL_S),
+    "0",
     String(p.entry.sessionId),
     p.enrollmentKeyPopulated ? "1" : "0",
     String(p.assistantId),
@@ -128,7 +128,7 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
 //   KEYS[6] = assistant lock key         (attendance:assistant-lock:<subjectId>:<sessionType>:<studentId>)
 //   ARGV[1] = studentId (string)
 //   ARGV[2] = serialised PendingAttendance JSON
-//   ARGV[3] = pending TTL seconds
+//   ARGV[3] = unused (formerly the pending TTL; kept so argument positions stay stable)
 //   ARGV[4] = session_id (string)
 //   ARGV[5] = "1" if the enrollment set is populated and must be enforced
 //   ARGV[6] = this session's assistantId (string)
@@ -145,11 +145,9 @@ if redis.call('EXISTS', KEYS[3], KEYS[2]) > 0 then return "duplicate" end
 local lockedAssistant = redis.call('GET', KEYS[6])
 if lockedAssistant and lockedAssistant ~= ARGV[6] then return "locked_to_other_assistant" end
 
-local ttl = tonumber(ARGV[3])
-redis.call('SET', KEYS[2], ARGV[2], 'EX', ttl)
+redis.call('SET', KEYS[2], ARGV[2])
 redis.call('SADD', KEYS[4], ARGV[4])
 redis.call('SADD', KEYS[5], KEYS[2])
-redis.call('EXPIRE', KEYS[5], ttl)
 if not lockedAssistant then
   redis.call('SET', KEYS[6], ARGV[6], 'EX', ARGV[7])
 end
@@ -181,7 +179,7 @@ export async function atomicAssistantScan(p: AtomicAssistantScanParams): Promise
     lk,
     String(p.entry.studentId),
     JSON.stringify(p.entry),
-    String(SESSION_BUFFER_TTL_S),
+    "0",
     String(p.entry.sessionId),
     p.enforceEnrollment ? "1" : "0",
     String(p.assistantId),

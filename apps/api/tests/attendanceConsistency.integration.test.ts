@@ -74,7 +74,7 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
     const expiresAt = new Date(Date.now() + 3600_000);
     const qrToken = `${label}-session-token`;
     const [firstSession] = await db.insert(sessions).values({
-      subject_id: subjectId, assistant_id: colleague.id, sessionNumber: 1, sessionType: SESSION_TYPE, qrToken, qrExpiresAt: expiresAt,
+      subject_id: subjectId, assistant_id: colleague.id, sessionNumber: 1, sessionType: SESSION_TYPE, qrToken, qrExpiresAt: expiresAt, heldOn: "2026-10-20",
     }).$returningId();
     sessionIds.push(firstSession.id);
     const s1 = firstSession.id;
@@ -101,6 +101,10 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
     assert(first.every(result => result.ok));
     assert.equal(await pendingCountForSession(s1), 20);
     assert.equal(await countAttendances(s1), 0);
+    // Accepted scans never expire on their own: only a committed flush removes them.
+    const { pendingKey, sessionPendingSetKey } = await import("../src/Infrastructure/cache/attendanceScan");
+    assert.equal(await valkey.ttl(pendingKey(s1, sid(1))), -1);
+    assert.equal(await valkey.ttl(sessionPendingSetKey(s1)), -1);
     const live = await repo.findSessionRoster(s1, await readPendingRoster(s1));
     assert(live.ok); assert.equal(live.value.length, 20, "accepted scans appear before the DB flush");
     const duplicate = await scan(1);
@@ -140,7 +144,7 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
     setValkeyClient(valkey);
     const [secondSession] = await db.insert(sessions).values({
       subject_id: ownSubjectId, assistant_id: colleague.id, sessionNumber: 2, sessionType: SESSION_TYPE,
-      qrToken: `${label}-session-token-2`, qrExpiresAt: expiresAt,
+      qrToken: `${label}-session-token-2`, qrExpiresAt: expiresAt, heldOn: "2026-10-20",
     }).$returningId();
     sessionIds.push(secondSession.id);
     const s2 = secondSession.id;

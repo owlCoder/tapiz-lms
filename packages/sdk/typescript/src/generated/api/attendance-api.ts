@@ -50,6 +50,8 @@ import type { AttendanceScanStudent200Response } from '../model';
 // @ts-ignore
 import type { AttendanceScanStudentRequest } from '../model';
 // @ts-ignore
+import type { AttendanceSessionBuffer200Response } from '../model';
+// @ts-ignore
 import type { AttendanceSessionRoster200ResponseInner } from '../model';
 // @ts-ignore
 import type { AttendanceStats200Response } from '../model';
@@ -546,6 +548,43 @@ export const AttendanceApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        attendanceSessionBuffer: async (sessionId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('attendanceSessionBuffer', 'sessionId', sessionId)
+            const localVarPath = `/attendance/session-buffer/{sessionId}`
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @param {number} sessionId
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         attendanceSessionRoster: async (sessionId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('attendanceSessionRoster', 'sessionId', sessionId)
@@ -888,6 +927,18 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async attendanceSessionBuffer(sessionId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceSessionBuffer200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceSessionBuffer(sessionId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceSessionBuffer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @param {number} sessionId
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async attendanceSessionRoster(sessionId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AttendanceSessionRoster200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceSessionRoster(sessionId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -1061,6 +1112,15 @@ export const AttendanceApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        attendanceSessionBuffer(sessionId: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceSessionBuffer200Response> {
+            return localVarFp.attendanceSessionBuffer(sessionId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @param {number} sessionId
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         attendanceSessionRoster(sessionId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<AttendanceSessionRoster200ResponseInner>> {
             return localVarFp.attendanceSessionRoster(sessionId, options).then((request) => request(axios, basePath));
         },
@@ -1201,6 +1261,14 @@ export interface AttendanceApiInterface {
      * @throws {RequiredError}
      */
     attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceScanStudent200Response>;
+
+    /**
+     *
+     * @param {number} sessionId
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    attendanceSessionBuffer(sessionId: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceSessionBuffer200Response>;
 
     /**
      *
@@ -1366,6 +1434,16 @@ export class AttendanceApi extends BaseAPI implements AttendanceApiInterface {
      */
     public attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig) {
         return AttendanceApiFp(this.configuration).attendanceScanStudent(attendanceScanStudentRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @param {number} sessionId
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public attendanceSessionBuffer(sessionId: number, options?: RawAxiosRequestConfig) {
+        return AttendanceApiFp(this.configuration).attendanceSessionBuffer(sessionId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
