@@ -7,8 +7,8 @@ import type { SQL } from "drizzle-orm";
  *
  * WHY THIS FILE EXISTS SEPARATELY FROM THE CONTRACT TEST: `attendanceContracts.test.ts` pins the
  * timezone decision through the route, but it stubs the service and asserts a hand-written cell, so
- * it proves the fixture is right — not that the SQL buckets in Europe/Belgrade. Deleting
- * `AT TIME ZONE` from the query would leave that test green. These tests read the SQL the repository
+ * it proves the fixture is right — not that the SQL buckets in Europe/Belgrade. Removing the
+ * explicit MySQL `CONVERT_TZ` would leave that test green. These tests read the SQL the repository
  * actually issues, so the bucketing decision has an oracle that fails when it is removed.
  *
  * The DB is faked rather than connected: bucketing is decided by the query text, and the suite must
@@ -24,20 +24,17 @@ interface Captured {
  * Minimal `Db` stand-in that records the SQL it is handed and replays canned rows.
  *
  * Drizzle builds the statement lazily, so `toQuery` is what turns the tagged template into the
- * final text plus bound parameters — the same rendering Postgres receives.
+ * final text plus bound parameters — the same rendering MySQL receives.
  */
 function fakeDb(rows: Record<string, unknown>[][]) {
   const captured: Captured[] = [];
   let call = 0;
   const db = {
     execute: async (query: SQL) => {
-      // `dialect` is not exported from drizzle's public surface, so render through the same
-      // internal path drizzle-orm uses for pg. Falls back to the raw chunks if the shape changes,
-      // which still lets the assertions below see the literal SQL fragments.
-      const { PgDialect } = await import("drizzle-orm/pg-core");
-      const rendered = new PgDialect().sqlToQuery(query);
+      const { MySqlDialect } = await import("drizzle-orm/mysql-core");
+      const rendered = new MySqlDialect().sqlToQuery(query);
       captured.push({ sql: rendered.sql, params: rendered.params });
-      return { rows: rows[call++] ?? [] };
+      return [rows[call++] ?? [], []];
     },
   };
   return { db, captured };
@@ -55,22 +52,23 @@ async function runHeatmap(rows: Record<string, unknown>[][], minSessions = 2) {
 
 // ── Timezone bucketing ──────────────────────────────────────────────────────────────────────────
 
-test("heatmap SQL: createdAt is bucketed AT TIME ZONE Europe/Belgrade, not in the server zone", async () => {
+test("heatmap SQL: session time is converted to Europe/Belgrade before weekday/hour bucketing", async () => {
   const { captured } = await runHeatmap([[]]);
 
   const query = captured[0].sql;
-  assert.match(query, /AT TIME ZONE/i, "bucketing must convert the timestamptz explicitly");
+  assert.match(query, /CONVERT_TZ\(COALESCE\(se\.lastOpenedAt, se\.createdAt\), '\+00:00', \?\)/i,
+    "UTC timestamps must be converted explicitly before local bucketing");
   // The zone is a bound parameter, so assert it lands in the params rather than the text.
   assert.ok(
     captured[0].params.includes("Europe/Belgrade"),
     "the display timezone must be bound into the bucketing query",
   );
-  // Both bucket expressions must read the CONVERTED timestamp, never the raw column: extracting
+  // Both bucket expressions must read the converted timestamp, never the raw column: extracting
   // straight from `createdAt` is exactly the UTC bug this heatmap exists to avoid.
-  assert.match(query, /EXTRACT\(ISODOW FROM[^)]*"localTs"\)/i);
-  assert.match(query, /EXTRACT\(HOUR\s+FROM[^)]*"localTs"\)/i);
-  assert.doesNotMatch(query, /EXTRACT\(ISODOW FROM\s+\w+\."createdAt"\)/i);
-  assert.doesNotMatch(query, /EXTRACT\(HOUR\s+FROM\s+\w+\."createdAt"\)/i);
+  assert.match(query, /WEEKDAY\(ls\.localTs\)\s*\+\s*1/i);
+  assert.match(query, /HOUR\(ls\.localTs\)/i);
+  assert.doesNotMatch(query, /WEEKDAY\(\s*\w+\.createdAt/i);
+  assert.doesNotMatch(query, /HOUR\(\s*\w+\.createdAt/i);
 });
 
 test("heatmap SQL: buckets on lastOpenedAt, falling back to createdAt, so a re-opened session is filed under the day it was re-opened", async () => {
@@ -80,42 +78,41 @@ test("heatmap SQL: buckets on lastOpenedAt, falling back to createdAt, so a re-o
   const { captured } = await runHeatmap([[]]);
 
   const query = captured[0].sql;
-  assert.match(query, /COALESCE\(\s*\w+\."lastOpenedAt",\s*\w+\."createdAt"\s*\)/i);
+  assert.match(query, /COALESCE\(\s*\w+\.lastOpenedAt,\s*\w+\.createdAt\s*\)/i);
   // The COALESCE must govern both the bucketing expression and the retention window filter.
-  assert.match(query, /COALESCE\([^)]*\)\s+AT TIME ZONE/i);
+  assert.match(query, /CONVERT_TZ\(COALESCE\([^)]*\), '\+00:00', \?\)/i);
   assert.match(query, /COALESCE\([^)]*\)\s*>=/i);
   // And `createdAt` must never be bucketed on its own again.
-  assert.doesNotMatch(query, /\(\s*se\."createdAt"\s+AT TIME ZONE/i);
+  assert.doesNotMatch(query, /CONVERT_TZ\(se\.createdAt/i);
 });
 
-test("heatmap SQL: the bucketed columns are timestamptz in the schema, which is what AT TIME ZONE assumes", async () => {
-  // The oracle the SQL-text tests could not provide. `AT TIME ZONE` means two OPPOSITE things:
-  // on `timestamptz` it converts an instant INTO the zone (what this query wants); on a naive
-  // `timestamp` it interprets a wall time AS that zone and converts it AWAY. The physical column
-  // was `timestamp without time zone` while Drizzle declared `withTimezone: true`, so the shipped
-  // query shifted every row by the UTC offset — a session stored 10:03 was reported in hour 8,
-  // verified against the dev database before `2026-07-30_sessions_created_at_timestamptz.sql`.
-  //
-  // Asserting on the schema declaration is what keeps this honest: the query text can look
-  // perfect while the operand type makes it wrong, and that mismatch is invisible to every other
-  // test in this file.
+test("heatmap SQL: schema columns are naive MySQL DATETIME values interpreted as UTC", async () => {
   const { sessions } = await import("../src/Infrastructure/db/schema/subject.schema");
 
   for (const column of ["createdAt", "lastOpenedAt"] as const) {
     const col = sessions[column];
     assert.equal(
       col.getSQLType(),
-      "timestamp with time zone",
-      `sessions.${column} must be timestamptz or AT TIME ZONE bucketing silently shifts every row`,
+      "datetime(6)",
+      `sessions.${column} stores an instant in the app's UTC convention and must remain MySQL DATETIME`,
     );
   }
 });
 
-test("heatmap SQL: isodow is used so Monday is 1, not Sunday-zero dow", async () => {
+test("heatmap SQL: WEEKDAY plus one makes Monday 1 and Sunday 7", async () => {
   const { captured } = await runHeatmap([[]]);
 
-  assert.match(captured[0].sql, /ISODOW/i);
-  assert.doesNotMatch(captured[0].sql, /EXTRACT\(DOW /i);
+  assert.match(captured[0].sql, /WEEKDAY\(ls\.localTs\)\s*\+\s*1/i);
+  assert.doesNotMatch(captured[0].sql, /DAYOFWEEK\(/i);
+});
+
+test("heatmap timezone examples preserve winter and summer Belgrade weekdays and hours", () => {
+  const parts = (instant: string) => Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Belgrade", weekday: "short", hour: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date(instant)).filter((part) => part.type !== "literal").map((part) => [part.type, part.value]));
+
+  assert.deepEqual(parts("2026-01-12T23:30:00Z"), { weekday: "Tue", hour: "00" });
+  assert.deepEqual(parts("2026-07-12T22:30:00Z"), { weekday: "Mon", hour: "00" });
 });
 
 // ── One round trip ──────────────────────────────────────────────────────────────────────────────
@@ -254,7 +251,7 @@ test("heatmap SQL: the window is bounded by the subject's academic year, matchin
   assert.match(captured[0].sql, /-10-01/, "window starts at the academic year's October boundary");
   // The lower bound is applied to the same COALESCE the bucketing uses, so a session re-opened
   // inside the window is not excluded by a first-open date that falls before it.
-  assert.match(captured[0].sql, /COALESCE\([^)]*\)\s*>=\s*\w+\."windowFrom"/i);
+  assert.match(captured[0].sql, /COALESCE\([^)]*\)\s*>=\s*subj\.windowFrom/i);
 });
 
 // ── Failure ─────────────────────────────────────────────────────────────────────────────────────

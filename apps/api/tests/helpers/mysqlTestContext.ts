@@ -1,0 +1,19 @@
+import assert from "node:assert/strict";
+
+/** Explicit opt-in, synthetic-only database. Never accept a URL or production hostname. */
+export const mysqlIntegrationEnabled = process.env.TAPIZ_MYSQL_TEST === "1";
+export async function mysqlTestContext() {
+  assert.equal(mysqlIntegrationEnabled, true);
+  assert.equal(process.env.NODE_ENV, "test");
+  assert.equal(process.env.DATABASE_URL, undefined);
+  assert.equal(process.env.DB_HOST, "127.0.0.1");
+  assert.equal(process.env.DB_PORT, "13306");
+  assert.equal(process.env.DB_USER, "tapiz_runtime_test");
+  assert.equal(process.env.DB_NAME, "tapiz_runtime_test");
+  const context = await import("../../src/Infrastructure/db/index");
+  const [[identity]] = await context.pool.query<any[]>("SELECT DATABASE() db, CURRENT_USER() user, VERSION() version");
+  assert.equal(identity.db, "tapiz_runtime_test");
+  assert.match(identity.user, /^tapiz_runtime_test@/);
+  assert.match(identity.version, /^8\.4\./);
+  return context;
+}

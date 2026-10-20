@@ -6,9 +6,9 @@ function fakeDb() {
   let capturedSql = "";
   const db = {
     execute: async (query: SQL) => {
-      const { PgDialect } = await import("drizzle-orm/pg-core");
-      capturedSql = new PgDialect().sqlToQuery(query).sql;
-      return { rowCount: 0, rows: [] };
+      const { MySqlDialect } = await import("drizzle-orm/mysql-core");
+      capturedSql = new MySqlDialect().sqlToQuery(query).sql;
+      return [{ affectedRows: 0 }, []];
     },
   };
   return { db, getSql: () => capturedSql };
@@ -26,10 +26,10 @@ test("practice retention SQL ranks only completed practice attempts per student 
   const sql = getSql();
   assert.match(sql, /ROW_NUMBER\(\) OVER/i);
   assert.match(sql, /PARTITION BY qa\.student_id, qa\.quiz_id/i);
-  assert.match(sql, /ORDER BY qa\."submittedAt" DESC, qa\.id DESC/i);
-  assert.match(sql, /qz\."isPractice" IS TRUE/i);
-  assert.match(sql, /qa\."submittedAt" IS NOT NULL/i);
-  assert.match(sql, /attempt_rank > \$1/i);
-  assert.match(sql, /LIMIT \$2/i);
+  assert.match(sql, /ORDER BY qa\.submittedAt DESC, qa\.id DESC/i);
+  assert.match(sql, /qz\.isPractice IS TRUE/i);
+  assert.match(sql, /qa\.submittedAt IS NOT NULL/i);
+  assert.match(sql, /attempt_rank > \?/i);
+  assert.match(sql, /LIMIT \?/i);
   assert.doesNotMatch(sql, /INTERVAL/i);
 });

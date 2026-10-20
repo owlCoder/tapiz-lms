@@ -59,22 +59,26 @@ jobs:
   api:
     name: API
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17.7-alpine
-        env:
-          POSTGRES_USER: audit
-          POSTGRES_PASSWORD: audit-local-only
-          POSTGRES_DB: audit
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U audit"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     steps:
       - uses: actions/checkout@v4
+
+      # Disposable MySQL 8.4 for the opt-in integration tests (tests/helpers/mysqlTestContext.ts
+      # asserts this exact synthetic identity on 127.0.0.1:13306). Started with `docker run`
+      # rather than a `services:` container because service containers cannot pass server
+      # arguments, and the runtime relies on the utf8mb4_0900_bin server collation. Started first
+      # so it initializes while dependencies install. The passwords exist only in this CI job.
+      - name: Start MySQL 8.4
+        run: |
+          docker run -d --name tapiz-mysql-ci -p 13306:3306 \
+            -e MYSQL_DATABASE=tapiz_runtime_test \
+            -e MYSQL_USER=tapiz_runtime_test \
+            -e MYSQL_PASSWORD=tapiz-runtime-test-ci-only \
+            -e MYSQL_ROOT_PASSWORD=tapiz-runtime-test-ci-root-only \
+            --health-cmd "mysqladmin ping -h 127.0.0.1 -utapiz_runtime_test -ptapiz-runtime-test-ci-only --silent" \
+            --health-interval 5s --health-timeout 5s --health-retries 30 \
+            mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_bin
+          # The QR attendance integration test needs Valkey's Lua scan scripts.
+          docker run -d --name tapiz-valkey-ci -p 16379:6379 valkey/valkey:8 valkey-server --appendonly no
 
       - uses: actions/setup-node@v4
         with:
@@ -92,13 +96,57 @@ jobs:
       - name: Build
         run: npm run build --workspace=apps/api
 
+      # The health check pings over TCP, which the image's init-time temporary server (started
+      # with --skip-networking) never answers, so "healthy" means the final server is up.
+      - name: Wait for MySQL
+        run: |
+          for attempt in $(seq 1 60); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' tapiz-mysql-ci)"
+            if [ "$status" = "healthy" ]; then exit 0; fi
+            sleep 2
+          done
+          docker logs tapiz-mysql-ci
+          exit 1
+
+      - name: Apply migrations
+        working-directory: apps/api
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: "13306"
+          DB_USER: tapiz_runtime_test
+          DB_PASSWORD: tapiz-runtime-test-ci-only
+          DB_NAME: tapiz_runtime_test
+        run: |
+          node -e '
+            const mysql = require("mysql2/promise");
+            const { drizzle } = require("drizzle-orm/mysql2");
+            const { migrate } = require("drizzle-orm/mysql2/migrator");
+            (async () => {
+              const connection = await mysql.createConnection({
+                host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USER,
+                password: process.env.DB_PASSWORD, database: process.env.DB_NAME, timezone: "Z",
+              });
+              try { await migrate(drizzle(connection), { migrationsFolder: "./drizzle" }); }
+              finally { await connection.end(); }
+            })().catch((error) => { console.error(error); process.exit(1); });
+          '
+
       # 995 tests at time of writing. The suite intentionally asserts that bad
       # response shapes are rejected, so the log contains ZodError noise on a
       # fully passing run; trust the exit code, not the presence of "error".
+      # TAPIZ_MYSQL_TEST=1 enables the MySQL integration tests against the job's disposable
+      # database; TAPIZ_TEST_VALKEY_URL points the attendance integration test at the job's Valkey.
       - name: Tests
         run: npm test --workspace=apps/api
         env:
-          TAPIZ_TEST_DATABASE_URL: postgresql://audit:audit-local-only@127.0.0.1:5432/audit
+          NODE_ENV: test
+          TAPIZ_MYSQL_TEST: "1"
+          DB_HOST: 127.0.0.1
+          DB_PORT: "13306"
+          DB_USER: tapiz_runtime_test
+          DB_PASSWORD: tapiz-runtime-test-ci-only
+          DB_NAME: tapiz_runtime_test
+          TAPIZ_TEST_VALKEY_URL: redis://127.0.0.1:16379
 
       # The hand-written SDK facade the web and other products call.
       - name: SDK tests

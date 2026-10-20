@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "./testLifecycle";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -9,9 +10,10 @@ process.env.JWT_SECRET = "test-secret";
  * loses no information by snoozing.
  */
 
-const STUDENT_ID = 9;
+let nextStudentId = 900_000;
 
 function buildService(snoozedUntil: Date | null, unreadCount = 7) {
+  const studentId = nextStudentId++;
   const calls = { setSnoozedUntil: [] as (Date | null)[] };
   const repo = {
     getUnreadCount: async () => ({ ok: true, value: unreadCount }),
@@ -25,7 +27,7 @@ function buildService(snoozedUntil: Date | null, unreadCount = 7) {
       value: { data: [{ id: 1 }], total: 1, page: 1, limit: 10, totalPages: 1 },
     }),
   };
-  return { repo, calls };
+  return { repo, calls, studentId };
 }
 
 async function makeService(repo: unknown) {
@@ -34,68 +36,68 @@ async function makeService(repo: unknown) {
 }
 
 test("getUnreadCount: an active snooze mutes the badge to 0", async () => {
-  const { repo } = buildService(new Date(Date.now() + 60 * 60 * 1000), 7);
+  const { repo, studentId } = buildService(new Date(Date.now() + 60 * 60 * 1000), 7);
   const service = await makeService(repo);
 
-  const result = await service.getUnreadCount(STUDENT_ID);
+  const result = await service.getUnreadCount(studentId);
 
   assert.equal(result.ok, true);
   assert.equal((result as { ok: true; value: number }).value, 0);
 });
 
 test("getUnreadCount: a lapsed snooze no longer mutes the badge", async () => {
-  const { repo } = buildService(new Date(Date.now() - 60 * 60 * 1000), 7);
+  const { repo, studentId } = buildService(new Date(Date.now() - 60 * 60 * 1000), 7);
   const service = await makeService(repo);
 
-  const result = await service.getUnreadCount(STUDENT_ID);
+  const result = await service.getUnreadCount(studentId);
 
   assert.equal((result as { ok: true; value: number }).value, 7);
 });
 
 test("getUnreadCount: no snooze set leaves the badge alone", async () => {
-  const { repo } = buildService(null, 7);
+  const { repo, studentId } = buildService(null, 7);
   const service = await makeService(repo);
 
-  const result = await service.getUnreadCount(STUDENT_ID);
+  const result = await service.getUnreadCount(studentId);
 
   assert.equal((result as { ok: true; value: number }).value, 7);
 });
 
 test("snoozing mutes only the count — the notification list is untouched", async () => {
   // This is the whole safety argument for the feature: muting must never look like deletion.
-  const { repo } = buildService(new Date(Date.now() + 60 * 60 * 1000), 7);
+  const { repo, studentId } = buildService(new Date(Date.now() + 60 * 60 * 1000), 7);
   const service = await makeService(repo);
 
-  const listed = await service.getAllPaged(STUDENT_ID, { page: 1, limit: 10 });
+  const listed = await service.getAllPaged(studentId, { page: 1, limit: 10 });
 
   assert.equal(listed.ok, true);
   assert.equal((listed as { ok: true; value: { total: number } }).value.total, 1);
 });
 
 test("getSnooze: a lapsed deadline reads as not snoozed", async () => {
-  const { repo } = buildService(new Date(Date.now() - 1000));
+  const { repo, studentId } = buildService(new Date(Date.now() - 1000));
   const service = await makeService(repo);
 
-  const result = await service.getSnooze(STUDENT_ID);
+  const result = await service.getSnooze(studentId);
 
   assert.equal((result as { ok: true; value: { snoozedUntil: Date | null } }).value.snoozedUntil, null);
 });
 
 test("setSnooze: null is forwarded to the repository as a clear", async () => {
-  const { repo, calls } = buildService(null);
+  const { repo, calls, studentId } = buildService(null);
   const service = await makeService(repo);
 
-  await service.setSnooze(STUDENT_ID, null);
+  await service.setSnooze(studentId, null);
 
   assert.deepEqual(calls.setSnoozedUntil, [null]);
 });
 
 test("preferences default missing legacy rows to enabled for every category and channel", async () => {
-  const { repo } = buildService(null);
+  const { repo, studentId } = buildService(null);
   Object.assign(repo, { getPreferences: async () => ({ ok: true, value: [] }) });
   const service = await makeService(repo);
 
-  const result = await service.getPreferences(STUDENT_ID, "student");
+  const result = await service.getPreferences(studentId, "student");
 
   assert.equal(result.ok, true);
   const preferences = (result as { ok: true; value: Array<{ enabled: boolean }> }).value;

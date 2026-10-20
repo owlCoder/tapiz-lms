@@ -3,6 +3,9 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { buildSchemaInventory } from "../scripts/modernization/schemaInventory";
+import { is } from "drizzle-orm";
+import { MySqlTable, getTableConfig } from "drizzle-orm/mysql-core";
+import * as runtimeSchema from "../src/Infrastructure/db/schema";
 import { assertPolicyCoverage } from "../scripts/modernization/migrationPolicy";
 
 const repo = join(__dirname, "../../..");
@@ -31,19 +34,13 @@ test("inventory includes every exported Drizzle table with structural metadata o
   );
 });
 
-test("source declarations and composite/unique constraints are represented", async () => {
+test("native runtime covers reviewed source domains and source constraints stay frozen", async () => {
   const inventory = buildSchemaInventory();
-  const schemaDirectory = join(repo, "apps/api/src/Infrastructure/db/schema");
-  const files = (await readdir(schemaDirectory)).filter((file) => file.endsWith(".schema.ts"));
-  const declaredTables = new Set<string>();
-  for (const file of files) {
-    const source = await readFile(join(schemaDirectory, file), "utf8");
-    for (const match of source.matchAll(/export const \w+\s*=\s*(?:pgTable|\w+\.table)\(\s*["']([^"']+)["']/g)) {
-      declaredTables.add(match[1]);
-    }
-  }
-  const inventoriedTables = new Set(inventory.tables.map((table) => table.name));
-  assert.deepEqual([...declaredTables].sort(), [...inventoriedTables].sort(), "every source-declared Drizzle table must be exported and inventoried");
+  const runtimeNames = Object.values(runtimeSchema).filter((table) => is(table, MySqlTable))
+    .map((table) => getTableConfig(table as MySqlTable).name);
+  const reviewedRuntimeNames = inventory.tables.map((table) =>
+    table.schema === "billing" ? `billing_${table.name}` : table.name);
+  assert.deepEqual(runtimeNames.sort(), reviewedRuntimeNames.sort(), "every reviewed source domain retains a native runtime table");
   const referenceTaxonomies = inventory.tables.find((table) => table.name === "faculty_content_reference_taxonomies");
   assert.deepEqual(referenceTaxonomies?.primaryKey, ["reference_id", "taxonomy_id"]);
   const uniqueReference = inventory.tables.find((table) => table.name === "faculty_content_references")?.uniqueConstraints;
@@ -94,8 +91,8 @@ test("policy coverage fails closed on schema drift and limits licenses to requir
   assert.ok(inventory.semanticLinks.some((link) => link.sourceTable === "quizzes" && link.sourceColumn === "scoreColumnId"));
 });
 
-test("extractor imports schema metadata directly without initializing the application or database", async () => {
+test("source exporter reads the checksum-verified inventory without initializing the application or database", async () => {
   const source = await readFile(join(repo, "apps/api/scripts/modernization/schemaInventory.ts"), "utf8");
-  assert.match(source, /Infrastructure\/db\/schema\/index/);
-  assert.doesNotMatch(source, /Infrastructure\/db\/index|from ["'][^"']*app|dotenv|process\.env|new Pool|drizzle\(/);
+  assert.match(source, /loadSourceInventory/);
+  assert.doesNotMatch(source, /Infrastructure\/db|from ["'][^"']*app|dotenv|process\.env|new Pool|drizzle\(/);
 });

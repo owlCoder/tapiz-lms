@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "./testLifecycle";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -15,6 +16,7 @@ process.env.JWT_SECRET = "test-secret";
 
 const QUIZ_ID = 1;
 const STUDENT_ID = 9;
+let nextQuizId = 900_000;
 
 const baseQuiz = {
   id: QUIZ_ID,
@@ -90,7 +92,8 @@ async function startWith(quiz: Record<string, unknown>, opts: Parameters<typeof 
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
     { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
-  const result = await service.startAttempt(QUIZ_ID, STUDENT_ID);
+  const quizId = nextQuizId++;
+  const result = await service.startAttempt(quizId, STUDENT_ID);
   return { result, calls: deps.calls };
 }
 

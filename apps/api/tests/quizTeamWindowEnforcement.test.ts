@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "./testLifecycle";
 import type { ResolvedTeamWindow } from "../src/Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 
 process.env.JWT_SECRET = "test-secret";
@@ -15,6 +16,7 @@ process.env.JWT_SECRET = "test-secret";
 
 const QUIZ_ID = 1;
 const STUDENT_ID = 9;
+let nextQuizId = 900_000;
 
 const GLOBAL_OPEN = new Date("2026-03-01T08:00:00.000Z");
 const GLOBAL_CLOSE = new Date("2026-03-01T10:00:00.000Z");
@@ -79,7 +81,8 @@ async function startAt(
   opts: { failLookup?: boolean } = {},
 ) {
   const { QuizAttemptStartService } = await import("../src/Application/services/knowledge/QuizAttemptStartService");
-  const d = deps(quiz);
+  const quizId = nextQuizId++;
+  const d = deps({ ...quiz, id: quizId });
   const service = new QuizAttemptStartService(
     d.quizReadRepo as never,
     d.quizAttemptRepo as never,
@@ -99,7 +102,7 @@ async function startAt(
   }
   globalThis.Date = FrozenDate as DateConstructor;
   try {
-    return await service.startAttempt(QUIZ_ID, STUDENT_ID);
+    return await service.startAttempt(quizId, STUDENT_ID);
   } finally {
     globalThis.Date = RealDate;
   }

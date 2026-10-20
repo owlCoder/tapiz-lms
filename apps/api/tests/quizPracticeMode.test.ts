@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "./testLifecycle";
 import type { CreateQuizDto, UpdateQuizDto } from "../src/Domain/dto/knowledge/QuizDto";
 
 process.env.JWT_SECRET = "test-secret";
@@ -17,7 +18,11 @@ const QUIZ_ID = 1;
 async function buildCrudService(captured: { create?: CreateQuizDto; update?: UpdateQuizDto }) {
   const { QuizCrudService } = await import("../src/Application/services/knowledge/QuizCrudService");
   return new QuizCrudService(
-    { isOwner: async () => ({ ok: true, value: true }) } as never,
+    {
+      isOwner: async () => ({ ok: true, value: true }),
+      findById: async () => ({ ok: true, value: { status: "draft", drawMode: "fixed" } }),
+      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [] }),
+    } as never,
     {
       create: async (_a: number, _s: number, dto: CreateQuizDto) => {
         captured.create = dto;
@@ -115,29 +120,32 @@ const baseQuiz = {
   drawCount: null,
   scoreColumnId: null,
 };
+let nextQuizId = 900_000;
 
 test("startAttempt: a graded quiz past maxAttempts is refused", async () => {
   const { QuizAttemptStartService } = await import("../src/Application/services/knowledge/QuizAttemptStartService");
-  const deps = buildStartService({ ...baseQuiz, isPractice: false }, 1);
+  const quizId = nextQuizId++;
+  const deps = buildStartService({ ...baseQuiz, id: quizId, isPractice: false }, 1);
   const service = new QuizAttemptStartService(
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
     { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
 
-  const result = await service.startAttempt(QUIZ_ID, 9);
+  const result = await service.startAttempt(quizId, 9);
 
   assert.equal(result.ok, false);
 });
 
 test("startAttempt: a practice quiz allows retries past maxAttempts", async () => {
   const { QuizAttemptStartService } = await import("../src/Application/services/knowledge/QuizAttemptStartService");
-  const deps = buildStartService({ ...baseQuiz, isPractice: true }, 25);
+  const quizId = nextQuizId++;
+  const deps = buildStartService({ ...baseQuiz, id: quizId, isPractice: true }, 25);
   const service = new QuizAttemptStartService(
     deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
     { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
   );
 
-  const result = await service.startAttempt(QUIZ_ID, 9);
+  const result = await service.startAttempt(quizId, 9);
 
   assert.equal(result.ok, true);
 });
