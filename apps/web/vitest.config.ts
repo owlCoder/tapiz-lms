@@ -20,5 +20,11 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // `lib/env` validates these at import; CI has no apps/web/.env. Placeholders only, never called.
+    env: {
+      VITE_TAPIZ_REST_API_URL: "http://localhost:3001/api",
+      VITE_TAPIZ_EXCEL_API_URL: "http://localhost:3003",
+      VITE_TAPIZ_PDF_API_URL: "http://localhost:3002",
+    },
   },
 });
