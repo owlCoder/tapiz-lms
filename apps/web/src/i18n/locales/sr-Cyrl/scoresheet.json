@@ -59,8 +59,8 @@
   "statsTab": "Статистика",
   "advanced": "Напредно",
   "advancedMenu": {
-    "enableDeletion": "Омогући брисање",
-    "disableDeletion": "Онемогући брисање"
+    "enableDeletion": "Омогући брисање редова",
+    "disableDeletion": "Онемогући брисање редова"
   },
   "exportDropdown": "Извоз",
   "exportExcel": "Извоз у Excel",
@@ -181,7 +181,7 @@
   },
   "confirm": {
     "deleteColTitle": "Брисање колоне",
-    "deleteColDesc": "Ова акција је трајна.",
+    "deleteColDesc": "Колона „{{name}}“ и сви њени поени биће трајно обрисани.",
     "deleteRowTitle": "Брисање реда",
     "deleteRowDesc": "Биће обрисан ред и све вредности.",
     "deleteSheetTitle": "Обриши табелу",

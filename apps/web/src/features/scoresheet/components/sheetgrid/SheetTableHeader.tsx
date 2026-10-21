@@ -78,7 +78,6 @@ export function SheetTableHeader({
             isSorted={sortConfig.colId === col.id}
             sortDir={sortConfig.colId === col.id ? sortConfig.dir : null}
             onSort={() => onSort(col.id)}
-            deleteEnabled={deleteEnabled}
           />
         ))}
 

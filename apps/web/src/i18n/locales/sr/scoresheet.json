@@ -60,8 +60,8 @@
   "averagePerformance": "Prosečan učinak",
   "advanced": "Napredno",
   "advancedMenu": {
-    "enableDeletion": "Omogući brisanje",
-    "disableDeletion": "Onemogući brisanje"
+    "enableDeletion": "Omogući brisanje redova",
+    "disableDeletion": "Onemogući brisanje redova"
   },
   "exportDropdown": "Izvoz",
   "exportExcel": "Izvoz u Excel",
@@ -181,7 +181,7 @@
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
-    "deleteColDesc": "Ova akcija je trajna.",
+    "deleteColDesc": "Kolona „{{name}}“ i svi njeni poeni biće trajno obrisani.",
     "deleteRowTitle": "Brisanje reda",
     "deleteRowDesc": "Biće obrisan red i sve vrednosti.",
     "deleteSheetTitle": "Obriši tabelu",

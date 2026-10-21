@@ -60,8 +60,8 @@
   "exportExcel": "Excel Export",
   "advanced": "Advanced",
   "advancedMenu": {
-    "enableDeletion": "Enable deletion",
-    "disableDeletion": "Disable deletion"
+    "enableDeletion": "Enable row deletion",
+    "disableDeletion": "Disable row deletion"
   },
   "exportDropdown": "Export",
   "exportPdf": "PDF Export",
@@ -181,7 +181,7 @@
   },
   "confirm": {
     "deleteColTitle": "Delete column",
-    "deleteColDesc": "This action is permanent.",
+    "deleteColDesc": "The column “{{name}}” and all of its points will be deleted permanently.",
     "deleteRowTitle": "Delete row",
     "deleteRowDesc": "The row and all its values will be deleted.",
     "deleteSheetTitle": "Delete sheet",

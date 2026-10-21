@@ -81,7 +81,8 @@ export function useSheetMutations({
 
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
-      title: t("confirm.deleteColTitle"), description: t("confirm.deleteColDesc"),
+      title: t("confirm.deleteColTitle"),
+      description: t("confirm.deleteColDesc", { name: sheet?.columns.find((c) => c.id === id)?.name ?? "" }),
       icon: <Trash size={18} className="text-warn" />,
       danger: true,
       onConfirm: async () => {
@@ -94,7 +95,7 @@ export function useSheetMutations({
         } catch (err) { reportError(err); }
       },
     });
-  }, [t, qc, activeSheetId, showToast, reportError, setConfirm]);
+  }, [t, qc, activeSheetId, sheet?.columns, showToast, reportError, setConfirm]);
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({

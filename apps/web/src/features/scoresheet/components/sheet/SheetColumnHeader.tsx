@@ -18,12 +18,11 @@ interface Props {
   isSorted: boolean;
   sortDir: "asc" | "desc" | null;
   onSort: () => void;
-  deleteEnabled: boolean;
 }
 
 export const ColHeader = memo(({
   col, onRename, onDelete, onToggleHide, onEdit,
-  dragging, onDragStart, onDragOver, onDrop, isSorted, sortDir, onSort, deleteEnabled
+  dragging, onDragStart, onDragOver, onDrop, isSorted, sortDir, onSort
 }: Props) => {
   const { t } = useNamespace("scoresheet");
   const [editing, setEditing] = useState(false);
@@ -154,17 +153,14 @@ export const ColHeader = memo(({
               >
                 <EyeOff size={13} /> {t("colMenu.hide")}
               </button>
-              {deleteEnabled && (
-                <>
-                  <hr className="border-border my-1" />
-                  <button
-                    className="w-full text-left px-3 py-2 hover:bg-warn/10 flex items-center gap-2 text-warn transition-colors rounded-md"
-                    onClick={() => { onDelete(col.id); setMenu(false); }}
-                  >
-                    <Trash size={13} /> {t("colMenu.delete")}
-                  </button>
-                </>
-              )}
+              {/* Always offered: deleting asks for confirmation first. */}
+              <hr className="border-border my-1" />
+              <button
+                className="w-full text-left px-3 py-2 hover:bg-warn/10 flex items-center gap-2 text-warn transition-colors rounded-md"
+                onClick={() => { onDelete(col.id); setMenu(false); }}
+              >
+                <Trash size={13} /> {t("colMenu.delete")}
+              </button>
             </div>
           )}
         </div>

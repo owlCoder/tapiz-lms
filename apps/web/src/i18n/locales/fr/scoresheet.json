@@ -59,8 +59,8 @@
   "statsTab": "Statistiques",
   "advanced": "Avancé",
   "advancedMenu": {
-    "enableDeletion": "Activer la suppression",
-    "disableDeletion": "Désactiver la suppression"
+    "enableDeletion": "Activer la suppression des lignes",
+    "disableDeletion": "Désactiver la suppression des lignes"
   },
   "exportDropdown": "Exporter",
   "exportExcel": "Exporter en Excel",
@@ -170,7 +170,7 @@
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
-    "deleteColDesc": "Cette action est permanente.",
+    "deleteColDesc": "La colonne « {{name}} » et tous ses points seront supprimés définitivement.",
     "deleteRowTitle": "Supprimer la ligne",
     "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
     "deleteSheetTitle": "Supprimer la feuille",

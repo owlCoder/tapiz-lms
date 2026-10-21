@@ -59,8 +59,8 @@
   "statsTab": "Statisztikák",
   "advanced": "Speciális",
   "advancedMenu": {
-    "enableDeletion": "Törlés engedélyezése",
-    "disableDeletion": "Törlés letiltása"
+    "enableDeletion": "Sorok törlésének engedélyezése",
+    "disableDeletion": "Sorok törlésének letiltása"
   },
   "exportDropdown": "Exportálás",
   "exportExcel": "Exportálás Excelbe",
@@ -170,7 +170,7 @@
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
-    "deleteColDesc": "Ez a művelet végleges.",
+    "deleteColDesc": "A(z) „{{name}}” oszlop és minden pontja véglegesen törlődik.",
     "deleteRowTitle": "Sor törlése",
     "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
     "deleteSheetTitle": "Lap törlése",
