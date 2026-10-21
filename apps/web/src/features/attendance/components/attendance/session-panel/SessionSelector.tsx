@@ -1,24 +1,32 @@
 import { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Session } from "../../../../../shared/models/Session";
+import type { Session } from "../../../../../shared/models/Session";
 import type { SessionType } from "../../../../../constants/SessionTypes";
 import { Select, FieldLabel } from "@tapizlabs/ui";
 import { sessionOptionDetails } from "../../../sessionOptionLabel";
+import type { SessionGroup } from "../../sessions/types";
 
 interface SessionSelectorProps {
-  sessions: Session[];
-  selectedSessionId: number | "";
-  onSelect: (sessionId: number | "") => void;
+  /** Terms of the subject: each groups the realizations held by different assistants or days. */
+  groups: SessionGroup<Session>[];
+  selectedKey: string;
+  onSelect: (key: string) => void;
 }
 
-function getUniqueTypes(sessions: Session[]): string[] {
-  const types = new Set(sessions.map(s => s.sessionType).filter(Boolean));
-  return Array.from(types);
+function getUniqueTypes(groups: SessionGroup<Session>[]): string[] {
+  return [...new Set(groups.map((g) => g.sessionType).filter(Boolean))];
 }
 
-export function SessionSelector({ sessions, selectedSessionId, onSelect }: SessionSelectorProps) {
+/** "Danijel Jovanović · 21.10.26." for one realization, the assistants' names for several. */
+function termDetails(group: SessionGroup<Session>): string {
+  if (group.sessions.length === 1) return sessionOptionDetails(group.sessions[0]);
+  const names = group.sessions.map((s) => s.assistant && `${s.assistant.firstName} ${s.assistant.lastName}`.trim()).filter(Boolean);
+  return [...new Set(names)].join(", ");
+}
+
+export function SessionSelector({ groups, selectedKey, onSelect }: SessionSelectorProps) {
   const { t } = useTranslation("attendance");
-  const sessionTypes = useMemo(() => getUniqueTypes(sessions), [sessions]);
+  const sessionTypes = useMemo(() => getUniqueTypes(groups), [groups]);
 
   const defaultType = useMemo(() => {
     if (sessionTypes.includes("Računarske vežbe")) return "Računarske vežbe";
@@ -33,20 +41,17 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
     }
   }, [defaultType, selectedType, sessionTypes]);
 
-  const filteredSessions = useMemo(() => {
-    if (!selectedType) return [];
-    return sessions.filter(s => s.sessionType === selectedType).sort((a, b) => a.sessionNumber - b.sessionNumber || a.id - b.id);
-  }, [sessions, selectedType]);
+  const filteredGroups = useMemo(
+    () => groups.filter((g) => g.sessionType === selectedType).sort((a, b) => a.sessionNumber - b.sessionNumber),
+    [groups, selectedType],
+  );
 
   const handleTypeChange = (type: string) => {
     setSelectedType(type);
-    if (selectedSessionId !== "") {
-      const stillValid = sessions.some(s => s.sessionType === type && s.id === selectedSessionId);
-      if (!stillValid) onSelect("");
-    }
+    if (selectedKey && !groups.some((g) => g.sessionType === type && g.key === selectedKey)) onSelect("");
   };
 
-  if (sessions.length === 0) return null;
+  if (groups.length === 0) return null;
 
   return (
     <div className="flex flex-col sm:flex-row gap-3">
@@ -69,18 +74,18 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
         <FieldLabel htmlFor="session-number-select">{t("qr.page.numberLabel")}</FieldLabel>
         <Select
           id="session-number-select"
-          value={selectedSessionId}
-          onChange={(e) => onSelect(e.target.value ? Number(e.target.value) : "")}
-          disabled={filteredSessions.length === 0}
+          value={selectedKey}
+          onChange={(e) => onSelect(e.target.value)}
+          disabled={filteredGroups.length === 0}
         >
           <option value="">{t("panel.selectSession", { defaultValue: "- Izaberite termin -" })}</option>
-          {filteredSessions.map(s => (
-            <option key={s.id} value={s.id}>
-              {t("filters.sessionNumber", { number: s.sessionNumber })} · {sessionOptionDetails(s)}
+          {filteredGroups.map((g) => (
+            <option key={g.key} value={g.key}>
+              {t("filters.sessionNumber", { number: g.sessionNumber })} · {termDetails(g)}
             </option>
           ))}
         </Select>
-        {filteredSessions.length === 0 && (
+        {filteredGroups.length === 0 && (
           <p className="text-xs text-warn mt-1">{t("sessions.page.emptyType", { type: selectedType })}</p>
         )}
       </div>

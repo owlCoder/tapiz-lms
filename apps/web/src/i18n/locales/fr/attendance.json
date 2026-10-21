@@ -75,7 +75,8 @@
     "bufferSaved": "Tous les scans acceptés sont enregistrés",
     "bufferLastSave": "Dernier enregistrement : {{time}}",
     "bufferError": "L'enregistrement échoue pour le moment. Les scans acceptés sont conservés et seront enregistrés automatiquement.",
-    "bufferUnavailable": "Les scans en attente ne peuvent pas être affichés pour le moment. Seules les présences enregistrées sont listées."
+    "bufferUnavailable": "Les scans en attente ne peuvent pas être affichés pour le moment. Seules les présences enregistrées sont listées.",
+    "targetLabel": "Saisie manuelle dans"
   },
   "filters": {
     "allSessions": "Toutes les séances",

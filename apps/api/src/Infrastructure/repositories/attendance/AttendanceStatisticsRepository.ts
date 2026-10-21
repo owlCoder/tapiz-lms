@@ -14,12 +14,26 @@ function toStringSafe(value: unknown): string {
   return value == null ? "" : String(value);
 }
 
+/** Per student: the number of distinct terms of the subject they attended in any realization. */
+function presentTermsByStudent(subjectId: number) {
+  return sql`SELECT a.student_id, COUNT(DISTINCT s.sessionType, s.sessionNumber) AS terms
+             FROM attendances a JOIN sessions s ON s.id = a.session_id
+             WHERE s.subject_id = ${subjectId}
+             GROUP BY a.student_id`;
+}
+
 function toNumberSafe(value: unknown): number {
   if (typeof value === "number") return value;
   const parsed = Number.parseInt(String(value ?? "0"), 10);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+/*
+ * A term ("Termin #3, Računarske vežbe") is identified by (sessionType, sessionNumber). Each
+ * `sessions` row is one realization of it: one assistant on one day. Several assistants can hold
+ * the same term for their groups, so totals count distinct terms and a student is present for a
+ * term when they attended any of its realizations. A term is represented by its first session id.
+ */
 export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepository {
   constructor(private readonly db: Db) {}
 
@@ -29,27 +43,25 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         this.db.execute(
           sql`SELECT
                 (SELECT COUNT(*) FROM student_subjects WHERE subject_id = ${subjectId}) AS students,
-                (SELECT COUNT(*) FROM sessions         WHERE subject_id = ${subjectId}) AS sessions,
-                (SELECT COUNT(a.id) FROM attendances a
+                (SELECT COUNT(DISTINCT sessionType, sessionNumber) FROM sessions WHERE subject_id = ${subjectId}) AS sessions,
+                (SELECT COUNT(DISTINCT a.student_id, s.sessionType, s.sessionNumber) FROM attendances a
                    INNER JOIN sessions s ON a.session_id = s.id
                    WHERE s.subject_id = ${subjectId})                                        AS attendances`,
         ),
         this.db.execute(
-          sql`SELECT s.id AS sessionId, s.sessionNumber, s.sessionType, COUNT(a.id) AS count
+          sql`SELECT MIN(s.id) AS sessionId, s.sessionNumber, s.sessionType, COUNT(DISTINCT a.student_id) AS count
               FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
               WHERE s.subject_id = ${subjectId}
-              GROUP BY s.id, s.sessionNumber, s.sessionType
-              ORDER BY s.sessionNumber ASC`,
+              GROUP BY s.sessionType, s.sessionNumber
+              ORDER BY s.sessionNumber ASC, MIN(s.id) ASC`,
         ),
         this.db.execute(
           sql`SELECT st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear,
-                     CAST(COALESCE(COUNT(a.id),0) AS CHAR) AS count
+                     CAST(COALESCE(p.terms, 0) AS CHAR) AS count
               FROM student_subjects ss
               JOIN students st ON st.id = ss.student_id
-              LEFT JOIN sessions s ON s.subject_id = ss.subject_id
-              LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+              LEFT JOIN (${presentTermsByStudent(subjectId)}) p ON p.student_id = st.id
               WHERE ss.subject_id = ${subjectId}
-              GROUP BY st.id, st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear
               ORDER BY st.indexNumber ASC`,
         ),
       ]);
@@ -98,7 +110,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
           case "status": {
             // sort by absences ascending maps to status order Ispunio→Rizik→Nedovoljno
             const statusDir = sortDir === "asc" ? sql`ASC` : sql`DESC`;
-            return sql`((SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId}) - att_count) ${statusDir}`;
+            return sql`((SELECT COUNT(DISTINCT sessionType, sessionNumber) FROM sessions WHERE subject_id = ${subjectId}) - att_count) ${statusDir}`;
           }
           default:        return sql`CAST(st.indexNumber AS UNSIGNED) ASC`;
         }
@@ -113,7 +125,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
               (SELECT COUNT(*) FROM student_subjects ss
                JOIN students st ON st.id = ss.student_id
                WHERE ss.subject_id = ${subjectId} ${searchCond}) AS cnt,
-              (SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId})  AS sessions`,
+              (SELECT COUNT(DISTINCT sessionType, sessionNumber) FROM sessions WHERE subject_id = ${subjectId}) AS sessions`,
       );
       const meta = mysqlRows<{ cnt?: string; sessions?: string }>(metaResult)[0];
       const total         = parseInt(meta?.cnt      ?? "0");
@@ -122,13 +134,11 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
       const offset = (query.page - 1) * query.limit;
       const rows = await this.db.execute(
             sql`SELECT st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear,
-                   COALESCE(COUNT(a.id), 0) AS att_count
+                   COALESCE(p.terms, 0) AS att_count
             FROM student_subjects ss
             JOIN students st ON st.id = ss.student_id
-            LEFT JOIN sessions s ON s.subject_id = ss.subject_id
-            LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+            LEFT JOIN (${presentTermsByStudent(subjectId)}) p ON p.student_id = st.id
             WHERE ss.subject_id = ${subjectId} ${searchCond}
-            GROUP BY st.id, st.firstName, st.lastName, st.indexNumber, st.smer, st.enrollmentYear
             ORDER BY ${orderExpr}
             LIMIT ${query.limit} OFFSET ${offset}`,
       );
@@ -170,11 +180,12 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
 
   getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
     return repoTry("AttendanceStatisticsRepository.getMatrixBySubject", MessageCode.INTERNAL_ERROR, async () => {
-      // Single query: aggregate attendance per student as a JSON map {sessionId: true},
-      // and fetch session list in a lateral subquery — avoids 3 round-trips + JS set-building.
+      // One column per term, keyed by its first session id; a student's map marks the terms they
+      // attended in any realization.
       const [sessionResult, matrixResult] = await Promise.all([
         this.db.execute(
-          sql`SELECT id, sessionNumber FROM sessions WHERE subject_id = ${subjectId} ORDER BY sessionNumber ASC`,
+          sql`SELECT MIN(id) AS id, sessionNumber FROM sessions WHERE subject_id = ${subjectId}
+              GROUP BY sessionType, sessionNumber ORDER BY sessionNumber ASC, MIN(id) ASC`,
         ),
         this.db.execute(
           sql`SELECT st.id AS studentId, st.firstName, st.lastName, st.indexNumber,
@@ -183,10 +194,17 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
               FROM student_subjects ss
               JOIN students st ON st.id = ss.student_id
               LEFT JOIN (
-                SELECT a.student_id, JSON_OBJECTAGG(a.session_id, TRUE) AS sessions, COUNT(*) AS totalCount
-                FROM attendances a JOIN sessions s ON s.id = a.session_id
-                WHERE s.subject_id = ${subjectId}
-                GROUP BY a.student_id
+                SELECT pt.student_id, JSON_OBJECTAGG(pt.termId, TRUE) AS sessions, COUNT(*) AS totalCount
+                FROM (
+                  SELECT DISTINCT a.student_id, t.termId
+                  FROM attendances a
+                  JOIN sessions s ON s.id = a.session_id
+                  JOIN (SELECT sessionType, sessionNumber, MIN(id) AS termId FROM sessions
+                        WHERE subject_id = ${subjectId} GROUP BY sessionType, sessionNumber) t
+                    ON t.sessionType = s.sessionType AND t.sessionNumber = s.sessionNumber
+                  WHERE s.subject_id = ${subjectId}
+                ) pt
+                GROUP BY pt.student_id
               ) att ON att.student_id = st.id
               WHERE ss.subject_id = ${subjectId}
               ORDER BY st.lastName ASC, st.firstName ASC`,

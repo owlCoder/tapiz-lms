@@ -76,7 +76,8 @@
     "bufferSaved": "Svi prihvaćeni skenovi su upisani",
     "bufferLastSave": "Poslednji upis: {{time}}",
     "bufferError": "Upis u bazu trenutno ne uspeva. Prihvaćeni skenovi su sačuvani na čekanju i biće upisani automatski.",
-    "bufferUnavailable": "Skenovi na čekanju trenutno ne mogu da se prikažu. Ispod su samo već upisana prisustva."
+    "bufferUnavailable": "Skenovi na čekanju trenutno ne mogu da se prikažu. Ispod su samo već upisana prisustva.",
+    "targetLabel": "Ručni upis ide u"
   },
   "filters": {
     "allSessions": "Svi termini",

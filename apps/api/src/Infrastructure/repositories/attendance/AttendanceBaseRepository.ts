@@ -199,7 +199,8 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
   countByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<number>> {
     return repoTry("AttendanceBaseRepository.countByStudentAndSubject", MessageCode.INTERNAL_ERROR, async () => {
-      const [{ total }] = await this.db.select({ total: count() })
+      // Distinct terms: attending two realizations of the same term counts once.
+      const [{ total }] = await this.db.select({ total: sql<number>`count(distinct ${sessions.sessionType}, ${sessions.sessionNumber})`.mapWith(Number) })
         .from(attendances)
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .where(and(eq(attendances.student_id, studentId), eq(sessions.subject_id, subjectId)));
@@ -266,13 +267,14 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
       const [currentYearRows, sessionCountRows, summaryRows] = await Promise.all([
         this.db
-          .select({ subjectId: sessions.subject_id, attended: sql<number>`count(distinct ${attendances.id})` })
+          // Terms, not realizations: several assistants may hold the same (type, number) term.
+          .select({ subjectId: sessions.subject_id, attended: sql<number>`count(distinct ${sessions.sessionType}, ${sessions.sessionNumber})` })
           .from(attendances)
           .innerJoin(sessions, eq(attendances.session_id, sessions.id))
           .where(and(eq(attendances.student_id, studentId), inArray(sessions.subject_id, subjectIds)))
           .groupBy(sessions.subject_id),
         this.db
-          .select({ subjectId: sessions.subject_id, total: sql<number>`count(*)` })
+          .select({ subjectId: sessions.subject_id, total: sql<number>`count(distinct ${sessions.sessionType}, ${sessions.sessionNumber})` })
           .from(sessions)
           .where(inArray(sessions.subject_id, subjectIds))
           .groupBy(sessions.subject_id),

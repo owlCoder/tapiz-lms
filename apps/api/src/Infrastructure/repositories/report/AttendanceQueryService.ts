@@ -19,16 +19,17 @@ export class AttendanceQueryService implements IReportQueryRepository {
 
   async getSessionRows(subjectId: number): Promise<SessionRow[]> {
     const [rows] = await this.db.execute(
-      sql`SELECT se.id AS sessionId,
+      // One row per term (type + number), whichever assistants held its realizations.
+      sql`SELECT MIN(se.id) AS sessionId,
                  se.sessionNumber AS sessionNumber,
                  se.sessionType AS sessionType,
-                 se.createdAt AS sessionCreatedAt,
-                 COUNT(a.id) AS attendanceCount
+                 MIN(se.createdAt) AS sessionCreatedAt,
+                 COUNT(DISTINCT a.student_id) AS attendanceCount
           FROM sessions se
           LEFT JOIN attendances a ON a.session_id = se.id
           WHERE se.subject_id = ${subjectId}
-          GROUP BY se.id, se.sessionNumber, se.sessionType, se.createdAt
-          ORDER BY se.sessionNumber ASC`,
+          GROUP BY se.sessionType, se.sessionNumber
+          ORDER BY se.sessionNumber ASC, MIN(se.id) ASC`,
     );
     return (rows as unknown as Array<Record<string, unknown>>).map((r) => ({
       sessionId: asString(r.sessionId),
@@ -47,16 +48,17 @@ export class AttendanceQueryService implements IReportQueryRepository {
                  st.indexNumber AS indexNumber,
                  st.smer,
                  st.enrollmentYear AS enrollmentYear,
-                 COUNT(a.id) AS attended
+                 COUNT(DISTINCT se.sessionType, se.sessionNumber) AS attended
           FROM student_subjects ss
           JOIN students st ON st.id = ss.student_id
           LEFT JOIN attendances a
             ON  a.student_id = st.id
             AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = ${subjectId})
+          LEFT JOIN sessions se ON se.id = a.session_id
           WHERE ss.subject_id = ${subjectId}
           GROUP BY st.id, st.firstName, st.lastName,
                    st.indexNumber, st.smer, st.enrollmentYear
-          ORDER BY COUNT(a.id) ASC`,
+          ORDER BY attended ASC`,
     );
     return (rows as unknown as Array<Record<string, unknown>>).map((r) => ({
       studentId: asNumber(r.studentId),
@@ -74,16 +76,16 @@ export class AttendanceQueryService implements IReportQueryRepository {
     const idList = sql.join(subjectIds.map(id => sql`${id}`), sql`, `);
     const [rows] = await this.db.execute(
       sql`SELECT se.subject_id AS subjectId,
-                 se.id AS sessionId,
+                 MIN(se.id) AS sessionId,
                  se.sessionNumber AS sessionNumber,
                  se.sessionType AS sessionType,
-                 se.createdAt AS sessionCreatedAt,
-                 COUNT(a.id) AS attendanceCount
+                 MIN(se.createdAt) AS sessionCreatedAt,
+                 COUNT(DISTINCT a.student_id) AS attendanceCount
           FROM sessions se
           LEFT JOIN attendances a ON a.session_id = se.id
           WHERE se.subject_id IN (${idList})
-          GROUP BY se.subject_id, se.id, se.sessionNumber, se.sessionType, se.createdAt
-          ORDER BY se.sessionNumber ASC`,
+          GROUP BY se.subject_id, se.sessionType, se.sessionNumber
+          ORDER BY se.sessionNumber ASC, MIN(se.id) ASC`,
     );
     const map = new Map<number, SessionRow[]>();
     for (const r of rows as unknown as Array<Record<string, unknown>>) {
@@ -112,16 +114,17 @@ export class AttendanceQueryService implements IReportQueryRepository {
                  st.indexNumber AS indexNumber,
                  st.smer,
                  st.enrollmentYear AS enrollmentYear,
-                 COUNT(a.id) AS attended
+                 COUNT(DISTINCT se.sessionType, se.sessionNumber) AS attended
           FROM student_subjects ss
           JOIN students st ON st.id = ss.student_id
           LEFT JOIN attendances a
             ON  a.student_id = st.id
             AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = ss.subject_id)
+          LEFT JOIN sessions se ON se.id = a.session_id
           WHERE ss.subject_id IN (${idList})
           GROUP BY ss.subject_id, st.id, st.firstName, st.lastName,
                    st.indexNumber, st.smer, st.enrollmentYear
-          ORDER BY COUNT(a.id) ASC`,
+          ORDER BY attended ASC`,
     );
     const map = new Map<number, EnrolledRow[]>();
     for (const r of rows as unknown as Array<Record<string, unknown>>) {

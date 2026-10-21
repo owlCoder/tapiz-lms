@@ -15,36 +15,39 @@ export function useAbsences(subjectId: number | null, filter: AbsenceFilter = "z
 
   const isLoading = loadingAtt || loadingSess || loadingEnrolled;
 
+  const totalTerms = useMemo(() => new Set(sessions.map((s) => `${s.sessionType}#${s.sessionNumber}`)).size, [sessions]);
+
   const report = useMemo((): AbsenceStudent[] => {
     if (!subjectId || isLoading) return [];
 
     const enrolledStudents = enrolledRaw.map((ss) => ss.student);
 
-    // Count sessions per type
-    const sessionsByType: Record<string, number[]> = {};
-    for (const s of sessions) {
-      if (!sessionsByType[s.sessionType]) sessionsByType[s.sessionType] = [];
-      sessionsByType[s.sessionType].push(s.id);
-    }
+    // A term is (type, number); its realizations by several assistants or days count once, and
+    // attending any of them is attending the term.
+    const termOf = new Map(sessions.map((s) => [s.id, `${s.sessionType}#${s.sessionNumber}`]));
+    const termsByType: Record<string, Set<string>> = {};
+    for (const s of sessions) (termsByType[s.sessionType] ??= new Set()).add(`${s.sessionType}#${s.sessionNumber}`);
 
-    // Build a map: studentId ? sessionId ? true (attended)
-    const attendedMap = new Map<number, Set<number>>();
+    // studentId -> terms attended
+    const attendedMap = new Map<number, Set<string>>();
     for (const a of attendances) {
+      const term = termOf.get(a.session.id);
+      if (!term) continue;
       if (!attendedMap.has(a.student.id)) attendedMap.set(a.student.id, new Set());
-      attendedMap.get(a.student.id)!.add(a.session.id);
+      attendedMap.get(a.student.id)!.add(term);
     }
 
     const rows: AbsenceStudent[] = enrolledStudents.map((student) => {
-      const attended = attendedMap.get(student.id) ?? new Set<number>();
-      const totalSessions = sessions.length;
-      const attendedSessions = sessions.filter((s) => attended.has(s.id)).length;
+      const attended = attendedMap.get(student.id) ?? new Set<string>();
+      const totalSessions = totalTerms;
+      const attendedSessions = attended.size;
 
       const byType = {} as Record<SessionType, { total: number; attended: number }>;
       for (const type of ALL_SESSION_TYPES) {
-        const typeSessionIds = sessionsByType[type] ?? [];
+        const typeTerms = [...(termsByType[type] ?? [])];
         byType[type] = {
-          total: typeSessionIds.length,
-          attended: typeSessionIds.filter((id) => attended.has(id)).length,
+          total: typeTerms.length,
+          attended: typeTerms.filter((term) => attended.has(term)).length,
         };
       }
 
@@ -62,8 +65,8 @@ export function useAbsences(subjectId: number | null, filter: AbsenceFilter = "z
         a.attendedSessions - b.attendedSessions ||
         a.lastName.localeCompare(b.lastName, "sr")
       );
-  }, [subjectId, attendances, sessions, enrolledRaw, filter, isLoading]);
+  }, [subjectId, attendances, sessions, enrolledRaw, filter, isLoading, totalTerms]);
 
-  return { report, isLoading, totalEnrolled: enrolledRaw.length, totalSessions: sessions.length };
+  return { report, isLoading, totalEnrolled: enrolledRaw.length, totalSessions: totalTerms };
 }
 

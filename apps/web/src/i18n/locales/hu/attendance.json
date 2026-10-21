@@ -75,7 +75,8 @@
     "bufferSaved": "Minden elfogadott beolvasás mentve",
     "bufferLastSave": "Utolsó mentés: {{time}}",
     "bufferError": "A mentés jelenleg nem sikerül. Az elfogadott beolvasások megmaradnak, és automatikusan mentésre kerülnek.",
-    "bufferUnavailable": "A várakozó beolvasások most nem jeleníthetők meg. Lent csak a már mentett jelenlétek láthatók."
+    "bufferUnavailable": "A várakozó beolvasások most nem jeleníthetők meg. Lent csak a már mentett jelenlétek láthatók.",
+    "targetLabel": "Kézi rögzítés ide"
   },
   "filters": {
     "allSessions": "Összes foglalkozás",

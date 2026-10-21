@@ -77,7 +77,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
 
       // 4. Count sessions per subject since sinceDate
       const sessionCounts = await this.db
-        .select({ subject_id: sessions.subject_id, cnt: count() })
+        .select({ subject_id: sessions.subject_id, cnt: sql<number>`count(distinct ${sessions.sessionType}, ${sessions.sessionNumber})`.mapWith(Number) })
         .from(sessions)
         .where(and(
           sql`${sessions.subject_id} IN (${subjectIdsSql})`,
@@ -99,7 +99,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           GROUP BY subject_id
         ) ss ON ss.subject_id = sub.id
         LEFT JOIN (
-          SELECT s.subject_id, COUNT(DISTINCT s.id) AS session_count, COUNT(a.id) AS attended
+          SELECT s.subject_id, COUNT(DISTINCT s.sessionType, s.sessionNumber) AS session_count,
+                 COUNT(DISTINCT a.student_id, s.sessionType, s.sessionNumber) AS attended
           FROM sessions s
           LEFT JOIN attendances a ON a.session_id = s.id
           WHERE s.subject_id IN (${subjectIdsSql}) AND COALESCE(s.lastOpenedAt, s.createdAt) >= ${sinceDate}
@@ -112,12 +113,12 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
       //    absence allowed before the subject's threshold (absences counted over all its sessions).
       const atRiskRows = await this.db.execute(sql`
         WITH totals AS (
-          SELECT subject_id, COUNT(*) AS total_sessions
+          SELECT subject_id, COUNT(DISTINCT sessionType, sessionNumber) AS total_sessions
           FROM sessions
           WHERE subject_id IN (${subjectIdsSql})
           GROUP BY subject_id
         ), present AS (
-          SELECT se.subject_id, a.student_id, COUNT(*) AS attended
+          SELECT se.subject_id, a.student_id, COUNT(DISTINCT se.sessionType, se.sessionNumber) AS attended
           FROM attendances a
           JOIN sessions se ON se.id = a.session_id
           WHERE se.subject_id IN (${subjectIdsSql})

@@ -75,7 +75,8 @@
     "bufferSaved": "All accepted scans are saved",
     "bufferLastSave": "Last save: {{time}}",
     "bufferError": "Saving is failing right now. Accepted scans are kept and will be saved automatically.",
-    "bufferUnavailable": "Waiting scans can't be shown right now. Only saved attendance is listed below."
+    "bufferUnavailable": "Waiting scans can't be shown right now. Only saved attendance is listed below.",
+    "targetLabel": "Manual entries go to"
   },
   "filters": {
     "allSessions": "All sessions",

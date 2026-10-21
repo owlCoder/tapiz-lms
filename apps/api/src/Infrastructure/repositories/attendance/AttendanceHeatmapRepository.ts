@@ -42,6 +42,7 @@ interface HeatmapRow {
   dayOfWeek: unknown;
   hour: unknown;
   sessionCount: unknown;
+  expectedSessions: unknown;
   attendanceCount: unknown;
   enrolledCount: unknown;
   academicYear: unknown;
@@ -84,21 +85,30 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
         local_sessions AS (
           -- lastOpenedAt is the "when class happened" signal (a same-day re-open refreshes it);
           -- COALESCE keeps rows written before the column existed bucketing on createdAt.
+          -- realizations: how many sessions hold the same term. Each realization expects its share
+          -- of the class (one assistant's group), not the whole class.
           SELECT se.id,
-                 CONVERT_TZ(COALESCE(se.lastOpenedAt, se.createdAt), '+00:00', ${DISPLAY_TIMEZONE}) AS localTs
+                 CONVERT_TZ(COALESCE(se.lastOpenedAt, se.createdAt), '+00:00', ${DISPLAY_TIMEZONE}) AS localTs,
+                 COUNT(*) OVER (PARTITION BY se.sessionType, se.sessionNumber) AS realizations
           FROM sessions se, subj
           WHERE se.subject_id = ${subjectId}
             AND COALESCE(se.lastOpenedAt, se.createdAt) >= subj.windowFrom
+        ),
+        bucket_expected AS (
+          SELECT WEEKDAY(localTs) + 1 AS dayOfWeek, HOUR(localTs) AS hour, SUM(1 / realizations) AS expectedSessions
+          FROM local_sessions GROUP BY 1, 2
         )
         SELECT WEEKDAY(ls.localTs) + 1 AS dayOfWeek,
                HOUR(ls.localTs) AS hour,
                COUNT(DISTINCT ls.id) AS sessionCount,
+               MAX(be.expectedSessions) AS expectedSessions,
                COUNT(a.id) AS attendanceCount,
                (SELECT enrolledCount FROM enrolled) AS enrolledCount,
                (SELECT academicYear FROM subj) AS academicYear,
                DATE_FORMAT(MIN(ls.localTs), '%Y-%m-%d') AS windowStart,
                DATE_FORMAT(MAX(ls.localTs), '%Y-%m-%d') AS windowEnd
         FROM local_sessions ls
+        JOIN bucket_expected be ON be.dayOfWeek = WEEKDAY(ls.localTs) + 1 AND be.hour = HOUR(ls.localTs)
         LEFT JOIN attendances a ON a.session_id = ls.id
         GROUP BY 1, 2
         ORDER BY 1, 2
@@ -158,7 +168,9 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
         // this is "share of the class that showed up", comparable across buckets — which a raw
         // scan count is not. With no enrolled students the rate is undefined, reported as 0
         // alongside a sessionCount the UI still shows so the cell is readable as "no basis".
-        const denominator = sessionCount * enrolledCount;
+        // A session that is one of N realizations of its term expects 1/N of the class.
+        const expectedSessions = Number(row.expectedSessions ?? sessionCount) || sessionCount;
+        const denominator = expectedSessions * enrolledCount;
         const attendanceRate = denominator > 0 ? Math.round((attendanceCount / denominator) * 100) : 0;
 
         cells.push({

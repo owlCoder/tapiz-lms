@@ -12,6 +12,7 @@ vi.mock("@tapizlabs/sdk/attendance", () => ({ attendanceService: api }));
 vi.mock("react-i18next", async importOriginal => ({ ...await importOriginal<typeof import("react-i18next")>(), useTranslation: () => ({ t: (key: string, options?: { count?: number; number?: number }) =>
   options?.count !== undefined ? `${key}:${options.count}` : options?.number !== undefined ? `${key}:${options.number}` : key }) }));
 vi.mock("../../../../utils/date", () => ({ formatDate: () => "19.10.26" }));
+vi.mock("../../../auth", () => ({ useAuth: () => ({ user: { sub: 10, role: "assistant" } }) }));
 vi.mock("../../../../shared/hooks/useApiError", () => ({ useApiError: () => ({ resolveApiError: () => "Request failed" }) }));
 vi.mock("@tapizlabs/ui", async importOriginal => ({ ...await importOriginal<typeof import("@tapizlabs/ui")>(),
   Select: (props: React.SelectHTMLAttributes<HTMLSelectElement>) => <select {...props} />,
@@ -37,7 +38,8 @@ function mount(withActions = false) {
   }
   return render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
 }
-function selectSession(id = 1) { fireEvent.change(screen.getByLabelText("qr.page.numberLabel"), { target: { value: String(id) } }); }
+/** Picks term #1 of computer exercises: Ana's and Boris's realizations together. */
+function selectSession() { fireEvent.change(screen.getByLabelText("qr.page.numberLabel"), { target: { value: "1::Računarske vežbe" } }); }
 function findNatasa() { fireEvent.change(screen.getByLabelText("filters.searchPlaceholder"), { target: { value: "Nataša" } }); return screen.getByRole("button", { name: /Nataša/ }); }
 beforeEach(() => { Object.values(api).forEach(fn => fn.mockReset()); onAdd.mockReset(); onDelete.mockReset();
   api.getBySession.mockResolvedValue({ data: [] }); api.getSessionRoster.mockResolvedValue({ data: [] }); });
@@ -91,13 +93,28 @@ describe("manual session attendance", () => {
     await screen.findByText("panel.presentHeader:1");
   });
 
-  it("distinguishes co-assistants and clears the session when its type changes", async () => {
+  it("lists a term once with its co-assistants and clears it when the type changes", async () => {
     mount();
-    expect(screen.getByRole("option", { name: /Ana Prva.*19\.10\.26/ })).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: /Boris Drugi.*19\.10\.26/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /filters\.sessionNumber:1 · Ana Prva, Boris Drugi/ })).toBeInTheDocument();
     selectSession(); await screen.findByText("panel.presentHeader:0");
+    // Manual entries default to the signed-in assistant's realization; the other stays selectable.
+    expect(screen.getByLabelText("panel.targetLabel")).toHaveValue("1");
+    expect(screen.getByRole("option", { name: /Boris Drugi.*19\.10\.26/ })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("qr.page.typeLabel"), { target: { value: "Predavanja" } });
     expect(screen.getByLabelText("qr.page.numberLabel")).toHaveValue("");
     expect(screen.queryByText("panel.presentHeader:0")).not.toBeInTheDocument();
+  });
+
+  it("counts a student seen by the co-assistant as present for the term", async () => {
+    api.getBySession.mockImplementation(async (sessionId: number) => ({ data: sessionId === 2 ? [record(students[0], sessions[1])] : [] }));
+    mount(); selectSession();
+    await screen.findByText("panel.presentHeader:1");
+    expect(screen.getByText("panel.absentHeader:130")).toBeInTheDocument();
+  });
+
+  it("records manual entries into the signed-in assistant's realization", async () => {
+    mount(); selectSession(); await screen.findByText("panel.presentHeader:0");
+    fireEvent.click(findNatasa());
+    await waitFor(() => expect(onAdd).toHaveBeenCalledWith(130, 1));
   });
 });

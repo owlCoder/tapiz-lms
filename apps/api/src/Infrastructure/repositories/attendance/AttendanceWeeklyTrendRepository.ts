@@ -36,8 +36,10 @@ export class AttendanceWeeklyTrendRepository implements IAttendanceWeeklyTrendRe
         ),
         this.db.execute(
           sql`SELECT DATE_SUB(DATE(se.createdAt), INTERVAL WEEKDAY(se.createdAt) DAY) AS weekStart,
-                     COUNT(DISTINCT se.id) AS sessionCount,
-                     COUNT(a.id) AS attendanceCount
+                     -- Terms held that week and students present per term: realizations of one
+                     -- term by several assistants count once, as does a student seen at two.
+                     COUNT(DISTINCT se.sessionType, se.sessionNumber) AS sessionCount,
+                     COUNT(DISTINCT a.student_id, se.sessionType, se.sessionNumber) AS attendanceCount
               FROM sessions se
               LEFT JOIN attendances a ON a.session_id = se.id
               WHERE se.subject_id = ${subjectId} AND se.createdAt >= ${academicYearStart}

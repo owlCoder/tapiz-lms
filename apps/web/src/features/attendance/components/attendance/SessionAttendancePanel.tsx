@@ -1,10 +1,14 @@
-// Fast manual attendance entry for a single session: one unified student list, toggle to mark present/absent.
+// Fast manual attendance entry for one term: one unified student list, toggle to mark present/absent.
+// A term (type + number) can be held by several assistants or on several days; a student is present
+// when any of its realizations recorded them, so nobody shows as absent for attending another group.
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { useApiError } from "../../../../shared/hooks/useApiError";
-import { useSessionBuffer, useSessionRoster } from "../../hooks/useAttendanceQueries";
+import { useSessionBuffer } from "../../hooks/useAttendanceQueries";
+import { useAuth } from "../../../auth";
+import { groupSessionsByNumberAndType } from "../sessions/types";
 import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
@@ -14,6 +18,7 @@ import { SessionSelector } from "./session-panel/SessionSelector";
 import { StudentGridCard } from "./session-panel/StudentGridCard";
 import { BulkAddButton } from "./session-panel/BulkAddButton";
 import { SessionBufferStatus } from "./session-panel/SessionBufferStatus";
+import { RealizationSelect } from "./session-panel/RealizationSelect";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { Button, FieldLabel, Spinner } from "@tapizlabs/ui";
@@ -36,33 +41,67 @@ export function SessionAttendancePanel({
   onDeleteRequest,
 }: SessionAttendancePanelProps) {
   const { t } = useTranslation("attendance");
-  const [selectedSessionId, setSelectedSessionId] = useState<number | "">("");
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [selectedKey, setSelectedKey] = useState("");
+  const [targetChoice, setTargetChoice] = useState<number | null>(null);
   const [search, setSearch] = useState("");
   const [loadingIds, setLoadingIds] = useState<Set<number>>(() => new Set());
   const [bulkLoading, setBulkLoading] = useState(false);
   const [page, setPage] = useState(1);
 
   const { resolveApiError } = useApiError();
-  const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
-  const sessionQuery = useQuery({
-    queryKey: qk.attendanceBySession(Number(selectedSessionId)),
-    queryFn: () => attendanceService.getBySession(Number(selectedSessionId)).then(r => r.data),
-    enabled: selectedSession !== null,
-    staleTime: 0,
-    refetchInterval: 10_000,
+  const groups = useMemo(() => groupSessionsByNumberAndType(sessions), [sessions]);
+  const selectedGroup = groups.find((g) => g.key === selectedKey) ?? null;
+  const realizations = useMemo(() => selectedGroup?.sessions ?? [], [selectedGroup]);
+  // Manual entries go to the chosen realization; by default the signed-in assistant's own, else the latest.
+  const targetSession = realizations.find((s) => s.id === targetChoice)
+    ?? realizations.find((s) => s.assistant?.id === user?.sub)
+    ?? realizations.reduce<Session | null>((latest, s) => (!latest || s.id > latest.id ? s : latest), null);
+  const selectedSessionId = targetSession?.id ?? "";
+
+  const sessionQueries = useQueries({
+    queries: realizations.map((s) => ({
+      queryKey: qk.attendanceBySession(s.id),
+      queryFn: () => attendanceService.getBySession(s.id).then((r) => r.data),
+      staleTime: 0,
+      refetchInterval: 10_000,
+    })),
+    combine: (results) => ({
+      data: results.map((r) => r.data),
+      pending: results.some((r) => r.isPending),
+      error: results.find((r) => r.error)?.error ?? null,
+    }),
   });
   // Accepted QR scans are visible before the batch reaches MySQL. Only committed rows
   // have attendance IDs and can be passed to the existing delete endpoint.
-  const rosterQuery = useSessionRoster(selectedSession?.id ?? null);
-  const bufferQuery = useSessionBuffer(selectedSession?.id ?? null);
+  const rosterQueries = useQueries({
+    queries: realizations.map((s) => ({
+      queryKey: qk.attendanceSessionRoster(s.id),
+      queryFn: async () => ({ rows: (await attendanceService.getSessionRoster(s.id)).data, startedAt: Date.now() }),
+      staleTime: 0,
+      refetchInterval: 10_000,
+    })),
+    combine: (results) => ({
+      data: results.map((r) => r.data),
+      pending: results.some((r) => r.isPending),
+      error: results.find((r) => r.error)?.error ?? null,
+    }),
+  });
+  const bufferQuery = useSessionBuffer(targetSession?.id ?? null);
 
-  const attendanceByStudentId = useMemo(
-    () => new Map((sessionQuery.data ?? []).map((a) => [a.student.id, a])),
-    [sessionQuery.data]
-  );
+  const attendanceByStudentId = useMemo(() => {
+    // Prefer the record in the target realization, so a toggle removes what this assistant entered.
+    const map = new Map<number, Attendance>();
+    sessionQueries.data.forEach((rows, index) => {
+      const isTarget = realizations[index]?.id === targetSession?.id;
+      for (const a of rows ?? []) if (isTarget || !map.has(a.student.id)) map.set(a.student.id, a);
+    });
+    return map;
+  }, [sessionQueries.data, realizations, targetSession?.id]);
   const presentIds = useMemo(() => new Set([
-    ...attendanceByStudentId.keys(), ...(rosterQuery.data?.rows ?? []).map(row => row.student.id),
-  ]), [attendanceByStudentId, rosterQuery.data]);
+    ...attendanceByStudentId.keys(), ...rosterQueries.data.flatMap((d) => d?.rows ?? []).map((row) => row.student.id),
+  ]), [attendanceByStudentId, rosterQueries.data]);
 
   const sortedEnrolledStudents = useMemo(
     () => [...enrolledStudents].sort((a, b) => a.indexNumber - b.indexNumber),
@@ -113,8 +152,9 @@ export function SessionAttendancePanel({
     }
   };
 
-  const handleSessionChange = (id: number | "") => {
-    setSelectedSessionId(id);
+  const handleSessionChange = (key: string) => {
+    setSelectedKey(key);
+    setTargetChoice(null);
     setSearch("");
     setPage(1);
   };
@@ -126,8 +166,13 @@ export function SessionAttendancePanel({
 
   if (sessions.length === 0) return null;
 
-  const recordsLoading = sessionQuery.isPending || rosterQuery.isPending;
-  const recordsError = sessionQuery.error ?? rosterQuery.error;
+  const recordsLoading = sessionQueries.pending || rosterQueries.pending;
+  const recordsError = sessionQueries.error ?? rosterQueries.error;
+  const retry = () => realizations.forEach((s) => {
+    void queryClient.refetchQueries({ queryKey: qk.attendanceBySession(s.id) });
+    void queryClient.refetchQueries({ queryKey: qk.attendanceSessionRoster(s.id) });
+  });
+  const selectedSession = targetSession;
 
   return (
     <div className="rounded-lg border border-border-hi bg-ink-200 p-4 space-y-4">
@@ -135,8 +180,8 @@ export function SessionAttendancePanel({
       <div className="flex flex-col sm:flex-row sm:items-end gap-3">
         <div className="flex-2 min-w-0">
           <SessionSelector
-            sessions={sessions}
-            selectedSessionId={selectedSessionId}
+            groups={groups}
+            selectedKey={selectedKey}
             onSelect={handleSessionChange}
           />
         </div>
@@ -146,10 +191,14 @@ export function SessionAttendancePanel({
         </div>
       </div>
 
+      {realizations.length > 1 && targetSession && (
+        <RealizationSelect sessions={realizations} value={targetSession.id} onChange={setTargetChoice} />
+      )}
+
       {selectedSession && recordsLoading && <div role="status" className="flex items-center gap-2 text-sm text-txt-3"><Spinner />{t("scanStudents.page.rosterLoading")}</div>}
       {selectedSession && !recordsLoading && recordsError && <div role="alert" className="space-y-2 text-sm text-warn">
         <p>{resolveApiError(recordsError, t("scanStudents.page.rosterError"))}</p>
-        <Button variant="secondary" onClick={() => { void sessionQuery.refetch(); void rosterQuery.refetch(); }}>{t("panel.retry")}</Button>
+        <Button variant="secondary" onClick={retry}>{t("panel.retry")}</Button>
       </div>}
       {selectedSession && !recordsLoading && !recordsError && (
         <div className="rounded-xl border border-border-hi bg-tint-lavender p-3 space-y-3">
