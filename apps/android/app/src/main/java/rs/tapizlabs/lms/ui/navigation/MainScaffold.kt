@@ -43,6 +43,8 @@ import rs.tapizlabs.lms.ui.components.OfflineBanner
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.notifications.NotificationBadgeViewModel
 import rs.tapizlabs.lms.ui.notifications.NotificationsOverlay
+import rs.tapizlabs.lms.data.model.destination
+import rs.tapizlabs.lms.data.model.NotificationDestination
 import rs.tapizlabs.lms.ui.profile.ProfileOverlay
 import rs.tapizlabs.lms.ui.settings.AboutOverlay
 import rs.tapizlabs.lms.ui.search.SearchOverlay
@@ -212,6 +214,15 @@ private fun StudentScaffold(
         NotificationsOverlay(
             visible = notifOpen,
             onDismiss = { notifOpen = false },
+            onOpen = { notification ->
+                val route = when (val destination = notification.destination()) {
+                    NotificationDestination.Scores -> Routes.SCORES
+                    is NotificationDestination.SubjectLearning -> if (destination.mode == "practical") Routes.practical(destination.subjectId) else Routes.learning(destination.mode, destination.subjectId)
+                    is NotificationDestination.SubjectTab -> Routes.subjectDetail(destination.subjectId, destination.name, destination.tab)
+                    null -> null
+                }
+                if (route != null) { notifOpen = false; navController.navigate(route) }
+            },
         )
 
         // Profile bottom-sheet — opened from the Home top-bar avatar. Its menu

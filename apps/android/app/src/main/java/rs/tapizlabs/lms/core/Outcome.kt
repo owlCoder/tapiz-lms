@@ -8,11 +8,12 @@ import retrofit2.HttpException
 import rs.tapizlabs.lms.BuildConfig
 import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 
 /** Lightweight result type so the UI never deals with raw exceptions. */
 sealed interface Outcome<out T> {
     data class Success<T>(val data: T) : Outcome<T>
-    data class Failure(val message: String, val code: Int? = null) : Outcome<Nothing> {
+    data class Failure(val message: String, val code: Int? = null, val errorCode: String? = null) : Outcome<Nothing> {
         /**
          * A 403 from a gated endpoint means the plan doesn't include the feature
          * (backend `requireFeature`). Gated read screens should render a lock /
@@ -43,10 +44,15 @@ suspend fun <T> apiCall(
     Outcome.Success(block())
 } catch (e: HttpException) {
     val strings = CurrentStrings.value
+    val apiError = extractApiError(e, e.code())
     Outcome.Failure(
-        extractApiError(e, e.code()) ?: defaultHttpMessage(e.code(), unauthorizedMessage ?: strings.errorSessionExpired),
-        e.code(),
+        apiError?.message ?: defaultHttpMessage(e.code(), unauthorizedMessage ?: strings.errorSessionExpired),
+        e.code(), apiError?.code,
     )
+} catch (e: CancellationException) {
+    throw e
+} catch (e: UploadValidationException) {
+    Outcome.Failure(e.message ?: CurrentStrings.value.errorUnexpectedGeneric)
 } catch (e: IOException) {
     Outcome.Failure(CurrentStrings.value.errorNoConnection)
 } catch (e: Exception) {
@@ -57,14 +63,16 @@ suspend fun <T> apiCall(
     Outcome.Failure(CurrentStrings.value.errorUnexpectedGeneric)
 }
 
-private fun extractApiError(e: HttpException, status: Int): String? = try {
+private data class ApiError(val code: String?, val message: String?)
+
+private fun extractApiError(e: HttpException, status: Int): ApiError? = try {
     val raw = e.response()?.errorBody()?.string().orEmpty()
     if (raw.isBlank()) null
     else {
         val obj = errorJson.parseToJsonElement(raw) as? JsonObject
         // Prefer the stable `code` (locale-agnostic) over any prose `message`.
         val code = obj?.get("code")?.jsonPrimitive?.content
-        friendlyForCode(code) ?: run {
+        val message = friendlyForCode(code) ?: run {
             // No known code. For 401 (auth/session) NEVER surface server prose —
             // the dev-hint is English ("Invalid or expired token"). Let the caller
             // fall back to the localized unauthorizedMessage instead.
@@ -72,6 +80,7 @@ private fun extractApiError(e: HttpException, status: Int): String? = try {
             // Otherwise only surface legacy Serbian `error`/`message` bodies.
             else (obj?.get("error") ?: obj?.get("message"))?.jsonPrimitive?.content
         }
+        ApiError(code, message)
     }
 } catch (_: Exception) {
     null
@@ -86,6 +95,12 @@ private fun extractApiError(e: HttpException, status: Int): String? = try {
 private fun friendlyForCode(code: String?): String? {
     val strings = CurrentStrings.value
     return when (code) {
+        "EXAM_REGISTRATION_CLOSED" -> strings.learning.closed
+        "EXAM_TERM_FULL" -> strings.learning.full
+        "EXAM_ELIGIBILITY_NOT_MET" -> strings.learning.ineligible
+        "EXAM_TIME_CONFLICT" -> strings.learning.conflict
+        "INVALID_FILE_TYPE" -> strings.practical.invalidType
+        "UPLOAD_CLOSED", "UPLOAD_NOT_OPEN", "UPLOAD_CLOSED_CANNOT_DELETE" -> strings.practical.unavailable
         "INVALID_CREDENTIALS" -> strings.errorInvalidCredentials
         "USER_NOT_FOUND" -> strings.errorUserNotFound
         "INVALID_OR_EXPIRED_CODE" -> strings.errorInvalidOrExpiredCode

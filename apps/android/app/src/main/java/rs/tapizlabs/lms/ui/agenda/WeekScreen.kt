@@ -27,7 +27,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
-fun WeekScreen(onBack: () -> Unit, onSubject: (WeekDestination.Subject) -> Unit, vm: WeekViewModel = hiltViewModel()) {
+fun WeekScreen(onBack: () -> Unit, onSubject: (WeekDestination.Subject) -> Unit,
+    onLearning: (String, Int) -> Unit, vm: WeekViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     val s = LocalStrings.current
     val uri = LocalUriHandler.current
@@ -52,6 +53,7 @@ fun WeekScreen(onBack: () -> Unit, onSubject: (WeekDestination.Subject) -> Unit,
                     val destination = row.destination()
                     GlassCard(onClick = destination?.let { { when (it) {
                         is WeekDestination.Subject -> onSubject(it)
+                        is WeekDestination.Learning -> onLearning(it.mode, it.subjectId)
                         is WeekDestination.Web -> uri.openUri(it.url)
                     } } }, contentPadding = PaddingValues(16.dp)) {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

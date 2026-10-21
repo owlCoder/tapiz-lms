@@ -54,7 +54,7 @@ export const materialGetBySubjectContract = defineContract({
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, query: materialListQuerySchema },
   responses: withErrors({
     200: { json: materialPageSchema },
@@ -88,7 +88,7 @@ export const materialGetByIdContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
     200: { json: materialDetailSchema },
@@ -102,7 +102,7 @@ export const materialCreateContract = defineContract({
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["materials"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, body: createMaterialBodySchema, contentType: "application/json" },
   responses: withErrors({
     201: { json: materialSchema },
@@ -116,7 +116,7 @@ export const materialUpdateContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema, body: updateMaterialBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: materialSchema },
@@ -158,7 +158,7 @@ export const materialDeleteContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
     200: { json: materialMessageSchema },
@@ -172,7 +172,7 @@ export const materialDeleteAttachmentContract = defineContract({
   path: "/:id/attachments/:attachmentId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema.merge(attachmentIdParamSchema) },
   responses: withErrors({
     200: { json: materialMessageSchema },

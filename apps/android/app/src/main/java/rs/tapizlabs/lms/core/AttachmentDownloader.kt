@@ -43,6 +43,8 @@ class AttachmentDownloader @Inject constructor(
      * streamed body. Returns false if nothing can open it.
      */
     fun openUrl(url: String): Boolean {
+        if (rs.tapizlabs.lms.BuildConfig.LOCAL_TEST_MODE &&
+            !runCatching { isLocalTestHost(java.net.URI(url).host.orEmpty()) }.getOrDefault(false)) return false
         return try {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -37,7 +37,7 @@ export const submissionsListContract = defineContract({
   path: "/:activityId/submissions",
   security: assistantSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
     200: { json: submissionListSchema },
@@ -57,7 +57,7 @@ export const gradingQueueContract = defineContract({
   path: "/grading-queue",
   security: assistantSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: gradingQueueSchema },
@@ -71,7 +71,7 @@ export const mySubmissionContract = defineContract({
   path: "/:activityId/my-submission",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
     200: { json: mySubmissionOrNullSchema },
@@ -85,7 +85,7 @@ export const submissionFileDeleteContract = defineContract({
   path: "/:activityId/submit/:fileId",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: activityFileIdParamSchema },
   responses: withErrors({
     200: { json: messageResultSchema },
@@ -99,7 +99,7 @@ export const submissionFileDownloadContract = defineContract({
   path: "/submission-files/:fileId/download",
   security: anyAuthenticatedSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: fileIdParamSchema },
   responses: withErrors({
     200: { json: downloadUrlSchema },
@@ -128,7 +128,7 @@ export const submissionGradeContract = defineContract({
   path: "/submissions/:submissionId/grade",
   security: assistantSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: submissionIdParamSchema, body: gradeSubmissionBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: messageResultSchema },

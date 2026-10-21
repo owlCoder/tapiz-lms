@@ -73,7 +73,7 @@ fun StatusStylePageHeaderRow(
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Normal,
                 color = AppColors.textPrimary,
-                maxLines = 1,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrBlank()) {
@@ -81,7 +81,7 @@ fun StatusStylePageHeaderRow(
                     subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textSecondary,
-                    maxLines = 1,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

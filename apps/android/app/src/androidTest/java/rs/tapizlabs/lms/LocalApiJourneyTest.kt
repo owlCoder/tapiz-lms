@@ -1,0 +1,389 @@
+package rs.tapizlabs.lms
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.runBlocking
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import rs.tapizlabs.lms.core.Outcome
+import rs.tapizlabs.lms.data.local.OnboardingStore
+import rs.tapizlabs.lms.data.repository.*
+
+/** Runs only against seeded demo identities on a loopback API, through the real app repositories. */
+class LocalApiJourneyTest {
+    private lateinit var deps: LocalTestDependencies
+
+    @Before fun localOnly() = runBlocking {
+        check(BuildConfig.LOCAL_TEST_MODE) { "Refusing integration tests outside a local test build." }
+        val host = java.net.URI(BuildConfig.API_BASE_URL).host
+        check(host in setOf("127.0.0.1", "localhost", "10.0.2.2"))
+        deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        deps.onboarding().setDone()
+        deps.auth().logout()
+    }
+
+    private fun <T> Outcome<T>.ok(): T = when (this) {
+        is Outcome.Success -> data
+        is Outcome.Failure -> error("Local API failure: $message (HTTP $code)")
+    }
+    private fun writeDemoPdf(file: java.io.File) {
+        val document = android.graphics.pdf.PdfDocument()
+        try {
+            val page = document.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(300, 300, 1).create())
+            page.canvas.drawText("Android isolated local QA", 20f, 50f, android.graphics.Paint().apply { textSize = 14f })
+            document.finishPage(page)
+            file.outputStream().use(document::writeTo)
+        } finally { document.close() }
+    }
+    private fun downloadedBytes(url: String): ByteArray {
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard()).followRedirects(false).followSslRedirects(false).build()
+        var current = url.toHttpUrl()
+        repeat(4) {
+            check(current.host in setOf("localhost", "127.0.0.1", "10.0.2.2"))
+            client.newCall(okhttp3.Request.Builder().url(current).build()).execute().use { response ->
+                if (response.code in setOf(301, 302, 303, 307, 308)) current = requireNotNull(current.resolve(requireNotNull(response.header("Location"))))
+                else { assertTrue("Local file download HTTP ${response.code}", response.isSuccessful); return requireNotNull(response.body).bytes() }
+            }
+        }
+        error("Too many local download redirects")
+    }
+    private suspend fun student() = deps.auth().login("student01@demo.tapiz.local", "DemoLozinka123!").ok()
+    private suspend fun assistant() = deps.auth().login("asistent@demo.tapiz.local", "DemoLozinka123!").ok()
+
+    @Test fun studentSubjectsAttendanceAndProfile(): Unit = runBlocking {
+        student()
+        assertTrue(deps.auth().profile().ok().email.orEmpty().endsWith("@demo.tapiz.local"))
+        val subjects = deps.student().enrolledSubjects().ok().filter { it.code.startsWith("DEMO-") }
+        assertTrue("Seed demo subjects first", subjects.isNotEmpty())
+        subjects.forEach { subject ->
+            val attendance = deps.student().attendance(subject.id).ok()
+            assertTrue(attendance.totalSessions >= attendance.attendedCount)
+            assertTrue(deps.student().sessions(subject.id).ok().isNotEmpty())
+        }
+    }
+
+    @Test fun studentScoresDecodeRealMysqlValues(): Unit = runBlocking {
+        student()
+        val subjects = deps.scores().subjects().ok()
+        assertTrue(subjects.isNotEmpty())
+        val sheet = subjects.flatMap { it.sheets }.first()
+        assertTrue(deps.scores().sheet(sheet.id).ok().columns.isNotEmpty())
+    }
+
+    @Test fun studentSubjectResourcesAndAgenda(): Unit = runBlocking {
+        student()
+        val subject = deps.student().enrolledSubjects().ok().first { it.code.startsWith("DEMO-") }
+        deps.student().materials(subject.id).ok()
+        deps.posts().posts(subject.id).ok()
+        deps.forms().openForms(subject.id).ok()
+        deps.quizzes().quizzes(subject.id).ok()
+        deps.officeHours().slots(subject.id).ok()
+        deps.officeHours().myBookings().ok()
+        deps.agenda().week(refresh = true).ok()
+    }
+
+    @Test fun assistantSubjectsRosterScoresAndReports(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        assertTrue(deps.subjects().enrolledStudents(subject.id).ok().isNotEmpty())
+        deps.attendance().sessions(subject.id).ok()
+        deps.attendance().stats(subject.id).ok()
+        val sheet = deps.reads().scoreSheets(subject.id).ok().first()
+        deps.reads().scoreSheet(sheet.id).ok()
+        deps.reads().forms().ok()
+        deps.reports().weekly().ok()
+        deps.reports().monthly().ok()
+    }
+
+    @Test fun assistantTodoCreateUpdateDelete(): Unit = runBlocking {
+        assistant()
+        val todo = deps.todos().create("Android local QA ${System.currentTimeMillis()}").ok()
+        try {
+            deps.todos().update(todo.id, isDone = true).ok()
+            assertTrue(deps.todos().list().ok().first { it.id == todo.id }.isDone)
+        } finally { deps.todos().delete(todo.id).ok() }
+    }
+
+    @Test fun studentScanAssistantRosterAndCloseSession(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val qr = deps.attendance().generateSession(subject.id, (System.currentTimeMillis() / 1000 % 1_000_000).toInt() + 1000, "Predavanja").ok()
+        try {
+            val bytes = android.util.Base64.decode(qr.qrDataUrl.substringAfter(','), android.util.Base64.DEFAULT)
+            val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            val pixels = IntArray(bitmap.width * bitmap.height)
+            bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+            val source = com.google.zxing.RGBLuminanceSource(bitmap.width, bitmap.height, pixels)
+            val payload = com.google.zxing.MultiFormatReader().decode(com.google.zxing.BinaryBitmap(com.google.zxing.common.HybridBinarizer(source))).text
+            val token = kotlinx.serialization.json.Json.parseToJsonElement(payload).let {
+                (it as kotlinx.serialization.json.JsonObject)["token"].let { value -> (value as kotlinx.serialization.json.JsonPrimitive).content }
+            }
+            student()
+            deps.student().scan(qr.sessionId, token).ok()
+            assistant()
+            val roster = deps.attendance().sessionRoster(qr.sessionId).ok()
+            assertTrue("Accepted QR must appear before the DB flush", roster.isNotEmpty())
+        } finally {
+            assistant()
+            deps.attendance().invalidateSession(subject.id, qr.sessionId).ok()
+        }
+    }
+
+    @Test fun learningReadsPublishedCardsTeamAndSyllabus(): Unit = runBlocking {
+        student()
+        assertTrue(deps.learning().attendanceSummary().ok().isNotEmpty())
+        val exams = deps.learning().exams().ok()
+        assertTrue(exams.any { it.name.startsWith("Android QA") })
+        // Fixtures can be attached to either demo subject depending on the existing demo order.
+        val fixtureSubject = exams.first { it.name.startsWith("Android QA") }.subjectId
+        assertTrue(deps.learning().syllabus(fixtureSubject).ok().isNotEmpty())
+        assertNotNull(deps.learning().team(fixtureSubject).ok())
+        val published = deps.learning().publishedSets(fixtureSubject).ok().first { it.name.startsWith("Android QA") }
+        assertTrue(deps.learning().cards(published.id, true).ok().isNotEmpty())
+    }
+
+    @Test fun examRegistrationConflictConfirmationAndUnregistration(): Unit = runBlocking {
+        student()
+        val terms = deps.learning().exams().ok().filter { it.name.startsWith("Android QA Ispit") }.sortedBy { it.name }
+        assertEquals(2, terms.size)
+        terms.filter { it.isRegistered }.forEach { deps.learning().unregisterExam(it.id).ok() }
+        try {
+            deps.learning().registerExam(terms[0].id).ok()
+            val conflict = deps.learning().registerExam(terms[1].id)
+            assertTrue(conflict is Outcome.Failure)
+            assertEquals("EXAM_TIME_CONFLICT", (conflict as Outcome.Failure).errorCode)
+            deps.learning().registerExam(terms[1].id, confirmConflict = true).ok()
+            assertEquals(2, deps.learning().exams().ok().count { it.name.startsWith("Android QA Ispit") && it.isRegistered })
+        } finally {
+            deps.learning().exams().ok().filter { it.name.startsWith("Android QA Ispit") && it.isRegistered }.forEach { deps.learning().unregisterExam(it.id).ok() }
+        }
+    }
+
+    @Test fun personalFlashcardLifecycle(): Unit = runBlocking {
+        student()
+        val subject = deps.student().enrolledSubjects().ok().first { it.code.startsWith("DEMO-") }
+        val set = deps.learning().createSet(subject.id, "Android QA personal ${System.currentTimeMillis()}").ok()
+        try {
+            deps.learning().saveCard(set.id, null, "2 + 2?", "4").ok()
+            val card = deps.learning().cards(set.id, false).ok().single()
+            deps.learning().saveCard(set.id, card.id, "3 + 3?", "6").ok()
+            assertEquals("6", deps.learning().cards(set.id, false).ok().single().answer)
+            deps.learning().renameSet(set.id, "Android QA renamed").ok()
+            assertEquals("Android QA renamed", deps.learning().sets().ok().first { it.id == set.id }.name)
+            deps.learning().deleteCard(set.id, card.id).ok()
+            assertTrue(deps.learning().cards(set.id, false).ok().isEmpty())
+        } finally { deps.learning().deleteSet(set.id).ok() }
+    }
+
+    @Test fun assistantFormStudentSubmissionAndResponseStats(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val input = FormInput("Android QA form ${System.currentTimeMillis()}", "Local test", subject.id, null, null,
+            questions = listOf(QuestionInput(label = "Odgovor", type = "text", required = true, options = emptyList(), position = 0)))
+        val id = deps.reads().createForm(input).ok()
+        try {
+            deps.reads().updateForm(id, input.copy(isActive = true)).ok()
+            student()
+            val form = deps.forms().formView(id).ok()
+            assertNull(deps.forms().myResponse(id).ok())
+            val answers = mapOf(form.questions.single().id.toString() to kotlinx.serialization.json.JsonPrimitive("Local answer"))
+            deps.forms().submit(id, subject.id, answers).ok()
+            assertEquals(answers, deps.forms().myResponse(id).ok()?.answers)
+            assistant()
+            assertTrue(deps.reads().formResponses(id).ok().responses.isNotEmpty())
+            deps.reads().formResponseStats(id).ok()
+        } finally { assistant(); deps.reads().deleteForm(id).ok() }
+    }
+
+    @Test fun officeHoursCreateBookCancelDelete(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val start = java.time.OffsetDateTime.now().plusDays(1).withNano(0)
+        val slot = deps.officeHours().createSlot(rs.tapizlabs.lms.data.model.SlotFormInput(subject.id, start.toString(), start.plusHours(1).toString(), "Android QA", 2)).ok()
+        try {
+            student()
+            deps.officeHours().book(slot.id, "Android QA").ok()
+            assertTrue(deps.officeHours().myBookings().ok().any { it.slotId == slot.id && it.status == "confirmed" })
+            deps.officeHours().cancel(slot.id).ok()
+            assertFalse(deps.officeHours().myBookings().ok().any { it.slotId == slot.id && it.status == "confirmed" })
+        } finally { assistant(); deps.officeHours().deleteSlot(slot.id).ok() }
+    }
+
+    @Test fun quizStartDraftSubmitAndResult(): Unit = runBlocking {
+        student()
+        val subject = deps.learning().exams().ok().first { it.name.startsWith("Android QA") }.subjectId
+        val quiz = deps.quizzes().quizzes(subject).ok().first { it.title == "Android QA Kviz" }
+        val attempt = deps.quizzes().startAttempt(quiz.id).ok()
+        val answers = attempt.questions.associate { q -> q.id to listOf(q.options.first { it.text == "4" }.id) }
+        deps.quizzes().saveDraft(attempt.attemptId, answers).ok()
+        deps.quizzes().saveLocalDraft(attempt.attemptId, answers)
+        assertEquals(answers, deps.quizzes().loadLocalDraft(attempt.attemptId))
+        val result = deps.quizzes().submit(attempt.attemptId, answers).ok()
+        assertEquals(1.5, result.score, 0.001)
+        assertTrue(deps.quizzes().loadLocalDraft(attempt.attemptId).isEmpty())
+        assertEquals(result.score, deps.quizzes().result(attempt.attemptId).ok().score, 0.001)
+    }
+
+    @Test fun assistantScoreWritesAndPartialFailuresRefreshTheSheet(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val sheetId = deps.reads().scoreSheets(subject.id).ok().first { !it.isLocked }.id
+        val sheet = deps.reads().scoreSheet(sheetId).ok()
+        val column = sheet.columns.first { it.type == "number" && it.formula.isNullOrBlank() }
+        val row = sheet.rows.first()
+        val previous = row.computedCells[column.id].orEmpty()
+        try {
+            deps.reads().setScoreCells(sheetId, row.id, mapOf(column.id to "7.25")).ok()
+            assertEquals("7.25", deps.reads().scoreSheet(sheetId).ok().rows.first { it.id == row.id }.computedCells[column.id])
+            val partial = deps.reads().setScoreCells(sheetId, row.id, linkedMapOf(column.id to "6.5", Int.MAX_VALUE to "1"))
+            assertTrue(partial is Outcome.Failure)
+            assertEquals("6.5", deps.reads().scoreSheet(sheetId).ok().rows.first { it.id == row.id }.computedCells[column.id])
+        } finally { deps.reads().setScoreCells(sheetId, row.id, mapOf(column.id to previous)).ok() }
+    }
+    @Test fun postsCreateEditVisibilityPinAndStudentPoll(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val title = "Android QA temporary ${System.currentTimeMillis()}"
+        val content = "<p>Celovit tekst objave: " + "Lokalni demo sadržaj. ".repeat(80) + "</p>"
+        val id = deps.posts().save(subject.id, null, title, content, false).ok()
+        try {
+            assertEquals(content, deps.posts().detail(id).ok().content)
+            deps.posts().save(subject.id, id, "$title edited", content, true).ok()
+            deps.posts().pin(subject.id, id, true).ok()
+            assertNotNull(deps.posts().detail(id).ok().pinnedAt)
+            student()
+            assertTrue(deps.posts().page(subject.id, 1).ok().posts.any { it.id == id })
+            assertEquals(content, deps.posts().detail(id).ok().content)
+            val pollPost = deps.posts().page(subject.id, 1).ok().posts.first { it.title == "Android QA Anketa" }
+            val poll = requireNotNull(deps.posts().detail(pollPost.id).ok().poll)
+            deps.posts().vote(pollPost.id, poll.options.first().id).ok()
+            assertEquals(poll.options.first().id, deps.posts().detail(pollPost.id).ok().poll?.myVote)
+            assistant()
+            deps.posts().publish(subject.id, id, false).ok()
+            student()
+            assertFalse(deps.posts().page(subject.id, 1).ok().posts.any { it.id == id })
+        } finally { assistant(); deps.posts().delete(subject.id, id).ok() }
+    }
+
+    @Test fun notificationPreferencesAndSnoozeRoundTrip(): Unit = runBlocking {
+        student()
+        val initial = deps.notifications().preferences().ok()
+        val snooze = deps.notifications().snooze().ok()
+        assertTrue(initial.isNotEmpty())
+        try {
+            val changed = initial.mapIndexed { i, row -> if (i == 0) row.copy(enabled = !row.enabled) else row }
+            deps.notifications().savePreferences(changed).ok()
+            assertEquals(changed, deps.notifications().preferences().ok())
+            deps.notifications().setSnooze(java.time.OffsetDateTime.now().plusHours(1)).ok()
+            assertNotNull(deps.notifications().snooze().ok())
+            deps.notifications().setSnooze(null).ok()
+            assertNull(deps.notifications().snooze().ok())
+            deps.notifications().notifications().ok()
+        } finally {
+            deps.notifications().savePreferences(initial).ok()
+            deps.notifications().setSnooze(snooze?.let(java.time.OffsetDateTime::parse)).ok()
+        }
+        assistant()
+        assertTrue(deps.notifications().preferences().ok().isNotEmpty())
+    }
+
+    @Test fun academicCalendarBothRolesAndNoTeamNull(): Unit = runBlocking {
+        student()
+        assertTrue(deps.learning().academicCalendar().ok().any { it.name == "Android QA Nastava" })
+        val subjects = deps.student().enrolledSubjects().ok().filter { it.code.startsWith("DEMO-") }
+        assertTrue(subjects.any { deps.learning().team(it.id).ok() == null })
+        assistant()
+        assertTrue(deps.learning().academicCalendar().ok().any { it.name == "Android QA Nastava" })
+    }
+
+    @Test fun practicalFileUploadGradeAndDelete(): Unit = runBlocking {
+        student()
+        val subjects = deps.student().enrolledSubjects().ok().filter { it.code.startsWith("DEMO-") }
+        val activity = subjects.flatMap { deps.practical().activities(it.id).ok() }.first { it.title == "Android QA Praktični rad" }
+        val full = deps.practical().detail(activity.id).ok()
+        assertTrue(full.allowedMimeTypes.contains("application/pdf"))
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val file = java.io.File.createTempFile("android-local-qa", ".pdf", context.cacheDir)
+        writeDemoPdf(file)
+        val before = deps.practical().mySubmission(activity.id).ok()
+        val oldIds = before?.files?.map { it.id }.orEmpty()
+        var added: rs.tapizlabs.lms.data.model.PracticalFile? = null
+        try {
+            deps.practical().submit(full, androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)).ok()
+            val mine = requireNotNull(deps.practical().mySubmission(activity.id).ok())
+            added = mine.files.first { it.id !in oldIds }
+            val localDownload = java.net.URI(deps.practical().download(added.id, true).ok())
+            assertTrue(localDownload.host in setOf("localhost", "127.0.0.1"))
+            assertArrayEquals(file.readBytes(), downloadedBytes(localDownload.toString()))
+            assistant()
+            assertTrue(deps.practical().submissions(activity.id).ok().any { it.id == mine.id })
+            deps.practical().grade(mine.id, 7.5, "Android QA povratna informacija").ok()
+            student()
+            assertEquals(7.5, deps.practical().mySubmission(activity.id).ok()?.score)
+            assertEquals("Android QA povratna informacija", deps.practical().mySubmission(activity.id).ok()?.comment)
+        } finally {
+            student(); added?.let { deps.practical().deleteFile(activity.id, it.id).ok() }; file.delete()
+        }
+    }
+
+    @Test fun rejectedAccessTokenRefreshesAndRetriesWithoutLosingAccount(): Unit = runBlocking {
+        student()
+        val refresh = requireNotNull(deps.tokens().currentRefreshToken())
+        deps.tokens().save("expired.local.qa.token", refresh, "Demo QA", "student")
+        val profile = deps.auth().profile().ok()
+        assertTrue(profile.email.orEmpty().endsWith("@demo.tapiz.local"))
+        assertNotEquals("expired.local.qa.token", deps.tokens().current())
+        assertNotEquals(refresh, deps.tokens().currentRefreshToken())
+    }
+
+    @Test fun assistantMaterialUploadIsVisibleToStudentAndCanBeDeleted(): Unit = runBlocking {
+        assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }
+        val id = deps.materials().save(subject.id, null, "Android QA Materijal ${System.currentTimeMillis()}", "Lokalni opis", "Android QA").ok()
+        val file = java.io.File.createTempFile("android-local-material-qa", ".pdf", ApplicationProvider.getApplicationContext<Context>().cacheDir)
+        writeDemoPdf(file)
+        try {
+            deps.materials().upload(subject.id, id, androidx.core.content.FileProvider.getUriForFile(ApplicationProvider.getApplicationContext<Context>(), "${ApplicationProvider.getApplicationContext<Context>().packageName}.fileprovider", file)).ok()
+            val attachment = deps.materials().detail(id).ok().attachments.single()
+            deps.materials().save(subject.id, id, "Android QA Materijal izmenjen", "Izmenjen opis", "Android QA").ok()
+            student()
+            assertTrue(deps.materials().page(subject.id, 1).ok().materials.any { it.id == id })
+            assertEquals("Izmenjen opis", deps.materials().detail(id).ok().description)
+            val url = java.net.URI(deps.materials().download(attachment.id).ok())
+            assertTrue(url.host in setOf("127.0.0.1", "localhost"))
+            assertArrayEquals(file.readBytes(), downloadedBytes(url.toString()))
+            assistant()
+            deps.materials().deleteAttachment(subject.id, id, attachment.id).ok()
+            assertTrue(deps.materials().detail(id).ok().attachments.isEmpty())
+        } finally { assistant(); deps.materials().delete(subject.id, id).ok(); file.delete() }
+    }
+
+    @Test fun webQrLoginCanBeConfirmedOnceUsingNewWebHost(): Unit = runBlocking {
+        student()
+        val http = okhttp3.OkHttpClient.Builder().addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard()).build()
+        val json = kotlinx.serialization.json.Json
+        val base = BuildConfig.API_BASE_URL
+        val create = okhttp3.Request.Builder().url(base + "auth/qr/generate").post(ByteArray(0).toRequestBody()).build()
+        val token = http.newCall(create).execute().use { response ->
+            assertTrue(response.isSuccessful)
+            json.parseToJsonElement(requireNotNull(response.body).string()).jsonObject.getValue("token").jsonPrimitive.content
+        }
+        val parsed = rs.tapizlabs.lms.ui.attendance.ScanViewModel.parseLoginToken("https://tapizlms.vercel.app/qr-confirm?token=$token")
+        assertEquals(token, parsed)
+        deps.auth().qrConfirm(token).ok()
+        val poll = okhttp3.Request.Builder().url(base + "auth/qr/poll/$token").build()
+        http.newCall(poll).execute().use { response ->
+            val body = json.parseToJsonElement(requireNotNull(response.body).string()).jsonObject
+            assertEquals("confirmed", body.getValue("status").jsonPrimitive.content)
+            assertEquals("student", body.getValue("role").jsonPrimitive.content)
+        }
+        assertTrue(deps.auth().qrConfirm(token) is Outcome.Failure)
+    }
+
+}

@@ -36,7 +36,7 @@ export const practicalBySubjectContract = defineContract({
   path: "/subject/:subjectId",
   security: anyAuthenticatedSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
     200: { json: practicalActivitySummaryListSchema },
@@ -50,7 +50,7 @@ export const practicalDetailContract = defineContract({
   path: "/:activityId",
   security: anyAuthenticatedSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
     200: { json: practicalActivityDetailSchema },
@@ -120,7 +120,7 @@ export const practicalAttachmentDownloadContract = defineContract({
   path: "/attachments/:attachmentId/download",
   security: anyAuthenticatedSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: attachmentIdParamSchema },
   responses: withErrors({
     200: { json: downloadUrlSchema },

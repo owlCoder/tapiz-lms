@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,11 +35,16 @@ private fun tools(assistant: Boolean, s: Strings): List<Tool> = if (assistant) l
     Tool("office_hours", s.assistantQuickActionOfficeHours, s.toolsOfficeHoursHint, Icons.AutoMirrored.Outlined.EventNote),
     Tool("forms", s.subjectTabForms, s.toolsFormsHint, Icons.AutoMirrored.Outlined.Assignment),
     Tool("reports", s.assistantQuickActionReports, s.toolsReportsHint, Icons.Outlined.Insights),
+    Tool("academic-calendar", s.learning.calendar, s.learning.calendarHint, Icons.Outlined.CalendarMonth),
     Tool("news", s.newsTitle, s.toolsNewsHint, Icons.Outlined.Campaign),
 ) else listOf(
     Tool("week", s.weekTitle, s.weekSubtitle, Icons.Outlined.DateRange),
+    Tool("exams", s.learning.exams, s.learning.examsHint, Icons.Outlined.Event),
+    Tool("flashcards", s.learning.flashcards, s.learning.cardsHint, Icons.Outlined.Style),
+    Tool("transcript", s.learning.transcript, s.learning.transcriptHint, Icons.Outlined.Description),
     Tool("subjects", s.navSubjectsTitle, s.navSubjectsSubtitle, Icons.AutoMirrored.Outlined.MenuBook),
     Tool("calendar", s.homeQuickActionCalendar, s.toolsCalendarHint, Icons.Outlined.CalendarMonth),
+    Tool("academic-calendar", s.learning.calendar, s.learning.calendarHint, Icons.Outlined.CalendarMonth),
     Tool("news", s.newsTitle, s.toolsNewsHint, Icons.Outlined.Campaign),
 )
 
@@ -98,12 +104,12 @@ fun FeatureHubOverlay(
         Column(Modifier.weight(1f).imePadding().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             InlineSearchField(query, { query = it }, s.toolsSearch)
             Text(s.toolsPinHint, color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(bottom = 12.dp)) {
+            LazyColumn(modifier = Modifier.testTag("feature-hub-list"), verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(bottom = 12.dp)) {
                 if (filtered.isEmpty()) item { EmptyState(s.toolsEmptyTitle, s.toolsEmptySubtitle, icon = Icons.Outlined.Search) }
                 items(filtered, key = { it.id }) { tool ->
                     GlassCard(contentPadding = PaddingValues(12.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Row(Modifier.weight(1f).clickableNoRipple { onOpen(tool.id) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1f).testTag("tool:${tool.id}").clickableNoRipple { onOpen(tool.id) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Icon(tool.icon, null, tint = AppColors.textPrimary, modifier = Modifier.size(22.dp))
                                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                     Text(tool.label, style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary)
@@ -128,7 +134,7 @@ fun ExperienceToggle(title: String, hint: String, checked: Boolean, onChange: (B
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
-            Text(hint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+            if (hint.isNotBlank()) Text(hint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
         }
         Switch(checked, onChange, colors = tapizSwitchColors(), modifier = Modifier.semantics { contentDescription = title })
     }

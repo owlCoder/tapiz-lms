@@ -25,7 +25,13 @@ class SessionAuthenticator @Inject constructor(
     private val json: Json,
 ) : Authenticator {
     private val refreshLock = Any()
-    private val refreshClient = OkHttpClient()
+    private val refreshClient = OkHttpClient.Builder().apply {
+        if (BuildConfig.LOCAL_TEST_MODE) {
+            addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard())
+            followRedirects(false)
+            followSslRedirects(false)
+        }
+    }.build()
     private val jsonMediaType = "application/json".toMediaType()
 
     override fun authenticate(route: Route?, response: Response): Request? {

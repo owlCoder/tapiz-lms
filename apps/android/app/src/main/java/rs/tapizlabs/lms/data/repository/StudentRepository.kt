@@ -101,6 +101,11 @@ class StudentRepository @Inject constructor(
             }
             .toUnit()
 
+    suspend fun invalidateMaterials(subjectId: Int) {
+        materialsCache.invalidate(subjectId)
+        offlineCache.invalidate("student:materials:$subjectId")
+    }
+
     suspend fun sessions(subjectId: Int): Outcome<List<Session>> =
         sessionsCache.getOrLoad(subjectId) {
             offlineCache.getOrFetch("student:sessions:$subjectId", ListSerializer(Session.serializer())) {

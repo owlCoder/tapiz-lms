@@ -113,7 +113,7 @@ export const studentPublishedFlashcardSetListContract = defineContract({
   path: "/subject/:subjectId",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: publishedSubjectIdParamSchema },
   responses: withErrors({
     200: { json: studentPublishedFlashcardSetListSchema },
@@ -132,7 +132,7 @@ export const studentPublishedFlashcardCardsContract = defineContract({
   path: "/study/:id/cards",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: publishedSetIdParamSchema },
   responses: withErrors({
     200: { json: publishedFlashcardListSchema },

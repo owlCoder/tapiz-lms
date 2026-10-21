@@ -85,6 +85,7 @@ fun AssistantDashboardScreen(
     onReportsLocked: () -> Unit,
     onAvatar: () -> Unit,
     onOpenNews: () -> Unit,
+    onOpenCalendar: () -> Unit,
     experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     onOverlayVisibilityChanged: (Boolean) -> Unit = {},
     vm: AssistantSubjectsViewModel = hiltViewModel(),
@@ -110,6 +111,7 @@ fun AssistantDashboardScreen(
         "forms" -> if (formsUnlocked) onOpenForms() else onFormsLocked()
         "reports" -> if (analyticsUnlocked) onOpenReports() else onReportsLocked()
         "news" -> onOpenNews()
+        "academic-calendar" -> onOpenCalendar()
     } }
     val anyOverlayOpen = state.qrCreateOpen || state.liveSessionsOpen || searchOpen || toolsOpen
     LaunchedEffect(anyOverlayOpen) {

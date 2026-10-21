@@ -8,6 +8,7 @@ All URIs are relative to */api*
 | [**attendanceDelete**](AttendanceApi.md#attendanceDelete) | **DELETE** attendance/{id} |  |
 | [**attendanceManualBulkAdd**](AttendanceApi.md#attendanceManualBulkAdd) | **POST** attendance/manual-bulk |  |
 | [**attendanceMy**](AttendanceApi.md#attendanceMy) | **GET** attendance/my |  |
+| [**attendanceMyAll**](AttendanceApi.md#attendanceMyAll) | **GET** attendance/my-all |  |
 | [**attendanceMyQrToken**](AttendanceApi.md#attendanceMyQrToken) | **GET** attendance/my-qr-token |  |
 | [**attendanceScan**](AttendanceApi.md#attendanceScan) | **POST** attendance/scan |  |
 | [**attendanceScanStudent**](AttendanceApi.md#attendanceScanStudent) | **POST** attendance/scan-student |  |
@@ -165,6 +166,43 @@ launch(Dispatchers.IO) {
 ### Return type
 
 [**AttendanceMy200Response**](AttendanceMy200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AttendanceApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AttendanceMyAll200Response = webService.attendanceMyAll()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AttendanceMyAll200Response**](AttendanceMyAll200Response.md)
 
 ### Authorization
 

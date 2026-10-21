@@ -90,7 +90,7 @@ export const getNotificationSnoozeContract = defineContract({
   path: "/snooze",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: notificationSnoozeResultSchema },
@@ -104,7 +104,7 @@ export const setNotificationSnoozeContract = defineContract({
   path: "/snooze",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: setNotificationSnoozeBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: notificationSnoozeResultSchema },
@@ -118,7 +118,7 @@ export const getNotificationPreferencesContract = defineContract({
   path: "/preferences",
   security: { type: "bearer", roles: ["student", "assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({ 200: { json: notificationPreferencesResultSchema } }, [401, 403, 500]),
 });
@@ -130,7 +130,7 @@ export const updateNotificationPreferencesContract = defineContract({
   path: "/preferences",
   security: { type: "bearer", roles: ["student", "assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateNotificationPreferencesBodySchema, contentType: "application/json" },
   responses: withErrors({ 200: { json: notificationPreferencesResultSchema } }, [400, 401, 403, 500]),
 });

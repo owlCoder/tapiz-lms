@@ -45,6 +45,7 @@ All URIs are relative to */api*
 
 | Class | Method | HTTP request | Description |
 | ------------ | ------------- | ------------- | ------------- |
+| *AcademicCalendarApi* | [**academicCalendarList**](docs/AcademicCalendarApi.md#academiccalendarlist) | **GET** academic-calendar |  |
 | *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** activity-log/my |  |
 | *AdminApi* | [**adminInstitutionCreateChair**](docs/AdminApi.md#admininstitutioncreatechair) | **POST** institutions/admin/chairs |  |
 | *AdminApi* | [**adminInstitutionCreateDepartment**](docs/AdminApi.md#admininstitutioncreatedepartment) | **POST** institutions/admin/departments |  |
@@ -89,6 +90,7 @@ All URIs are relative to */api*
 | *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** attendance/{id} |  |
 | *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** attendance/manual-bulk |  |
 | *AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** attendance/my |  |
+| *AttendanceApi* | [**attendanceMyAll**](docs/AttendanceApi.md#attendancemyall) | **GET** attendance/my-all |  |
 | *AttendanceApi* | [**attendanceMyQrToken**](docs/AttendanceApi.md#attendancemyqrtoken) | **GET** attendance/my-qr-token |  |
 | *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** attendance/scan |  |
 | *AttendanceApi* | [**attendanceScanStudent**](docs/AttendanceApi.md#attendancescanstudent) | **POST** attendance/scan-student |  |
@@ -124,6 +126,19 @@ All URIs are relative to */api*
 | *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** document-folders/{id} |  |
 | *DocumentsApi* | [**documentFolderUpdate**](docs/DocumentsApi.md#documentfolderupdate) | **PATCH** document-folders/{id} |  |
 | *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
+| *ExamsApi* | [**examMyTerms**](docs/ExamsApi.md#exammyterms) | **GET** exams/my |  |
+| *ExamsApi* | [**examRegister**](docs/ExamsApi.md#examregister) | **POST** exams/terms/{id}/register |  |
+| *ExamsApi* | [**examUnregister**](docs/ExamsApi.md#examunregister) | **DELETE** exams/terms/{id}/register |  |
+| *FlashcardsApi* | [**flashcardCreate**](docs/FlashcardsApi.md#flashcardcreate) | **POST** flashcards/sets/{id}/cards |  |
+| *FlashcardsApi* | [**flashcardDelete**](docs/FlashcardsApi.md#flashcarddelete) | **DELETE** flashcards/sets/{id}/cards/{cardId} |  |
+| *FlashcardsApi* | [**flashcardList**](docs/FlashcardsApi.md#flashcardlist) | **GET** flashcards/sets/{id}/cards |  |
+| *FlashcardsApi* | [**flashcardSetCreate**](docs/FlashcardsApi.md#flashcardsetcreate) | **POST** flashcards/sets |  |
+| *FlashcardsApi* | [**flashcardSetDelete**](docs/FlashcardsApi.md#flashcardsetdelete) | **DELETE** flashcards/sets/{id} |  |
+| *FlashcardsApi* | [**flashcardSetList**](docs/FlashcardsApi.md#flashcardsetlist) | **GET** flashcards/sets |  |
+| *FlashcardsApi* | [**flashcardSetUpdate**](docs/FlashcardsApi.md#flashcardsetupdate) | **PATCH** flashcards/sets/{id} |  |
+| *FlashcardsApi* | [**flashcardUpdate**](docs/FlashcardsApi.md#flashcardupdate) | **PATCH** flashcards/sets/{id}/cards/{cardId} |  |
+| *FlashcardsApi* | [**studentPublishedFlashcardCards**](docs/FlashcardsApi.md#studentpublishedflashcardcards) | **GET** published-flashcards/study/{id}/cards |  |
+| *FlashcardsApi* | [**studentPublishedFlashcardSetList**](docs/FlashcardsApi.md#studentpublishedflashcardsetlist) | **GET** published-flashcards/subject/{subjectId} |  |
 | *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** forms |  |
 | *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** forms/{id} |  |
 | *FormsApi* | [**formGetForAssistant**](docs/FormsApi.md#formgetforassistant) | **GET** forms/{id} |  |
@@ -150,6 +165,15 @@ All URIs are relative to */api*
 | *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** institutions/universities/{univId}/faculties |  |
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
+| *KnowledgeApi* | [**knowledgeGradingQueue**](docs/KnowledgeApi.md#knowledgegradingqueue) | **GET** knowledge/practical/grading-queue |  |
+| *KnowledgeApi* | [**knowledgeMySubmission**](docs/KnowledgeApi.md#knowledgemysubmission) | **GET** knowledge/practical/{activityId}/my-submission |  |
+| *KnowledgeApi* | [**knowledgePracticalAttachmentDownload**](docs/KnowledgeApi.md#knowledgepracticalattachmentdownload) | **GET** knowledge/practical/attachments/{attachmentId}/download |  |
+| *KnowledgeApi* | [**knowledgePracticalBySubject**](docs/KnowledgeApi.md#knowledgepracticalbysubject) | **GET** knowledge/practical/subject/{subjectId} |  |
+| *KnowledgeApi* | [**knowledgePracticalDetail**](docs/KnowledgeApi.md#knowledgepracticaldetail) | **GET** knowledge/practical/{activityId} |  |
+| *KnowledgeApi* | [**knowledgeSubmissionFileDelete**](docs/KnowledgeApi.md#knowledgesubmissionfiledelete) | **DELETE** knowledge/practical/{activityId}/submit/{fileId} |  |
+| *KnowledgeApi* | [**knowledgeSubmissionFileDownload**](docs/KnowledgeApi.md#knowledgesubmissionfiledownload) | **GET** knowledge/practical/submission-files/{fileId}/download |  |
+| *KnowledgeApi* | [**knowledgeSubmissionGrade**](docs/KnowledgeApi.md#knowledgesubmissiongrade) | **PATCH** knowledge/practical/submissions/{submissionId}/grade |  |
+| *KnowledgeApi* | [**knowledgeSubmissionsList**](docs/KnowledgeApi.md#knowledgesubmissionslist) | **GET** knowledge/practical/{activityId}/submissions |  |
 | *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** licenses/current |  |
 | *LicenseAdminApi* | [**licenseAdminActivate**](docs/LicenseAdminApi.md#licenseadminactivate) | **POST** admin/licenses/activate |  |
 | *LicenseAdminApi* | [**licenseAdminDeactivate**](docs/LicenseAdminApi.md#licenseadmindeactivate) | **POST** admin/licenses/{id}/deactivate |  |
@@ -162,17 +186,27 @@ All URIs are relative to */api*
 | *LicenseAdminApi* | [**licenseAdminRevoke**](docs/LicenseAdminApi.md#licenseadminrevoke) | **POST** admin/licenses/{id}/revoke |  |
 | *LicenseAdminApi* | [**licenseAdminSend**](docs/LicenseAdminApi.md#licenseadminsend) | **POST** admin/licenses/{id}/send |  |
 | *LicenseAdminApi* | [**licenseAdminUpgrade**](docs/LicenseAdminApi.md#licenseadminupgrade) | **POST** admin/licenses/{id}/upgrade |  |
+| *MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** materials/subject/{subjectId} |  |
+| *MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** materials/{id} |  |
+| *MaterialsApi* | [**materialDeleteAttachment**](docs/MaterialsApi.md#materialdeleteattachment) | **DELETE** materials/{id}/attachments/{attachmentId} |  |
 | *MaterialsApi* | [**materialGetAttachmentDownloadUrl**](docs/MaterialsApi.md#materialgetattachmentdownloadurl) | **GET** materials/attachments/{attachmentId}/download |  |
+| *MaterialsApi* | [**materialGetById**](docs/MaterialsApi.md#materialgetbyid) | **GET** materials/{id} |  |
+| *MaterialsApi* | [**materialGetBySubject**](docs/MaterialsApi.md#materialgetbysubject) | **GET** materials/subject/{subjectId} |  |
 | *MaterialsApi* | [**materialGetBySubjectGrouped**](docs/MaterialsApi.md#materialgetbysubjectgrouped) | **GET** materials/subject/{subjectId}/grouped |  |
+| *MaterialsApi* | [**materialUpdate**](docs/MaterialsApi.md#materialupdate) | **PATCH** materials/{id} |  |
 | *NewsApi* | [**newsCreate**](docs/NewsApi.md#newscreate) | **POST** news |  |
 | *NewsApi* | [**newsDelete**](docs/NewsApi.md#newsdelete) | **DELETE** news/{id} |  |
 | *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** news |  |
 | *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** news/public |  |
 | *NewsApi* | [**newsUpdate**](docs/NewsApi.md#newsupdate) | **PATCH** news/{id} |  |
+| *NotificationsApi* | [**notificationGetPreferences**](docs/NotificationsApi.md#notificationgetpreferences) | **GET** notifications/preferences |  |
+| *NotificationsApi* | [**notificationGetSnooze**](docs/NotificationsApi.md#notificationgetsnooze) | **GET** notifications/snooze |  |
 | *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** notifications |  |
 | *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** notifications/read-all |  |
 | *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** notifications/{id}/read |  |
+| *NotificationsApi* | [**notificationSetSnooze**](docs/NotificationsApi.md#notificationsetsnooze) | **PUT** notifications/snooze |  |
 | *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** notifications/unread-count |  |
+| *NotificationsApi* | [**notificationUpdatePreferences**](docs/NotificationsApi.md#notificationupdatepreferences) | **PUT** notifications/preferences |  |
 | *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** office-hours/slots/{slotId}/book |  |
 | *OfficeHoursApi* | [**officeHoursBySubject**](docs/OfficeHoursApi.md#officehoursbysubject) | **GET** office-hours/subject/{subjectId} |  |
 | *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** office-hours/slots/{slotId}/book |  |
@@ -188,7 +222,11 @@ All URIs are relative to */api*
 | *PlanAdminApi* | [**planAdminList**](docs/PlanAdminApi.md#planadminlist) | **GET** admin/plans |  |
 | *PlanAdminApi* | [**planAdminUpdate**](docs/PlanAdminApi.md#planadminupdate) | **PUT** admin/plans/{id} |  |
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
+| *PostsApi* | [**postCreate**](docs/PostsApi.md#postcreate) | **POST** posts/subject/{subjectId} |  |
+| *PostsApi* | [**postDelete**](docs/PostsApi.md#postdelete) | **DELETE** posts/{id} |  |
+| *PostsApi* | [**postGetById**](docs/PostsApi.md#postgetbyid) | **GET** posts/{id} |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
+| *PostsApi* | [**postUpdate**](docs/PostsApi.md#postupdate) | **PATCH** posts/{id} |  |
 | *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** posts/{id}/poll/vote |  |
 | *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** reports/monthly |  |
 | *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** reports/weekly |  |
@@ -217,11 +255,13 @@ All URIs are relative to */api*
 | *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** subjects/{id}/self-enroll |  |
 | *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
+| *SyllabusApi* | [**syllabusList**](docs/SyllabusApi.md#syllabuslist) | **GET** syllabus/subjects/{subjectId} |  |
 | *SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** maintenance/schedule/cancel |  |
 | *SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** maintenance/schedule |  |
 | *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** maintenance/start |  |
 | *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** maintenance/status |  |
 | *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** maintenance/stop |  |
+| *TeamsApi* | [**teamMyTeam**](docs/TeamsApi.md#teammyteam) | **GET** teams/subjects/{subjectId}/my |  |
 | *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** todos |  |
 | *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** todos/{id} |  |
 | *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** todos |  |
@@ -231,6 +271,11 @@ All URIs are relative to */api*
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [rs.tapizlms.sdk.generated.models.AcademicCalendarList200Response](docs/AcademicCalendarList200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AcademicCalendarList200ResponseBlackoutsInner](docs/AcademicCalendarList200ResponseBlackoutsInner.md)
+ - [rs.tapizlms.sdk.generated.models.AcademicCalendarList200ResponseCategoriesInner](docs/AcademicCalendarList200ResponseCategoriesInner.md)
+ - [rs.tapizlms.sdk.generated.models.AcademicCalendarList200ResponsePeriodsInner](docs/AcademicCalendarList200ResponsePeriodsInner.md)
+ - [rs.tapizlms.sdk.generated.models.AcademicCalendarList200ResponseScope](docs/AcademicCalendarList200ResponseScope.md)
  - [rs.tapizlms.sdk.generated.models.ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
  - [rs.tapizlms.sdk.generated.models.ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionCreateChairRequest](docs/AdminInstitutionCreateChairRequest.md)
@@ -268,6 +313,8 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200Response](docs/AttendanceMy200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInner](docs/AttendanceMy200ResponseAttendancesInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInnerSession](docs/AttendanceMy200ResponseAttendancesInnerSession.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMyAll200Response](docs/AttendanceMyAll200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMyAll200ResponseSubjectsInner](docs/AttendanceMyAll200ResponseSubjectsInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMyQrToken200Response](docs/AttendanceMyQrToken200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceScan200Response](docs/AttendanceScan200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceScanRequest](docs/AttendanceScanRequest.md)
@@ -325,6 +372,14 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
+ - [rs.tapizlms.sdk.generated.models.ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.ExamRegisterRequest](docs/ExamRegisterRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardCreateRequest](docs/FlashcardCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardList200ResponseInner](docs/FlashcardList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardSetCreateRequest](docs/FlashcardSetCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardSetList200ResponseInner](docs/FlashcardSetList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardSetUpdateRequest](docs/FlashcardSetUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardUpdateRequest](docs/FlashcardUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.FormCreate201Response](docs/FormCreate201Response.md)
  - [rs.tapizlms.sdk.generated.models.FormCreateRequest](docs/FormCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.FormCreateRequestQuestionsInner](docs/FormCreateRequestQuestionsInner.md)
@@ -341,6 +396,13 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgeGradingQueue200ResponseInner](docs/KnowledgeGradingQueue200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgeMySubmission200Response](docs/KnowledgeMySubmission200Response.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgePracticalBySubject200ResponseInner](docs/KnowledgePracticalBySubject200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgePracticalDetail200Response](docs/KnowledgePracticalDetail200Response.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgePracticalDetail200ResponseAttachmentsInner](docs/KnowledgePracticalDetail200ResponseAttachmentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgeSubmissionGradeRequest](docs/KnowledgeSubmissionGradeRequest.md)
+ - [rs.tapizlms.sdk.generated.models.KnowledgeSubmissionsList200ResponseInner](docs/KnowledgeSubmissionsList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.LicenseAdminActivateRequest](docs/LicenseAdminActivateRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseAdminExtendRequest](docs/LicenseAdminExtendRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseAdminIssue201Response](docs/LicenseAdminIssue201Response.md)
@@ -355,18 +417,28 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [rs.tapizlms.sdk.generated.models.MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
  - [rs.tapizlms.sdk.generated.models.MaintenanceStop200Response](docs/MaintenanceStop200Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialCreate201Response](docs/MaterialCreate201Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialCreateRequest](docs/MaterialCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialGetById200Response](docs/MaterialGetById200Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialGetBySubject200Response](docs/MaterialGetBySubject200Response.md)
  - [rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner](docs/MaterialGetBySubjectGrouped200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner](docs/MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialUpdateRequest](docs/MaterialUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.NewsCreateRequest](docs/NewsCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.NewsDelete200Response](docs/NewsDelete200Response.md)
  - [rs.tapizlms.sdk.generated.models.NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.NewsUpdateRequest](docs/NewsUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationGetPreferences200Response](docs/NotificationGetPreferences200Response.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationGetPreferences200ResponsePreferencesInner](docs/NotificationGetPreferences200ResponsePreferencesInner.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationGetSnooze200Response](docs/NotificationGetSnooze200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200Response](docs/NotificationList200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerTarget](docs/NotificationList200ResponseDataInnerTarget.md)
  - [rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationSetSnoozeRequest](docs/NotificationSetSnoozeRequest.md)
  - [rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationUpdatePreferencesRequest](docs/NotificationUpdatePreferencesRequest.md)
  - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)
  - [rs.tapizlms.sdk.generated.models.OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
  - [rs.tapizlms.sdk.generated.models.OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)
@@ -377,11 +449,16 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
  - [rs.tapizlms.sdk.generated.models.PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
+ - [rs.tapizlms.sdk.generated.models.PostCreate201Response](docs/PostCreate201Response.md)
+ - [rs.tapizlms.sdk.generated.models.PostCreateRequest](docs/PostCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.PostCreateRequestPollOptionsInner](docs/PostCreateRequestPollOptionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.PostGetById200Response](docs/PostGetById200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200Response](docs/PostListBySubject200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerPoll](docs/PostListBySubject200ResponseDataInnerPoll.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerPollOptionsInner](docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.PostUpdateRequest](docs/PostUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.PostVotePoll200Response](docs/PostVotePoll200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostVotePollRequest](docs/PostVotePollRequest.md)
  - [rs.tapizlms.sdk.generated.models.ReportMonthly200Response](docs/ReportMonthly200Response.md)
@@ -409,6 +486,8 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInnerAssistant](docs/SessionStudent200ResponseInnerAssistant.md)
  - [rs.tapizlms.sdk.generated.models.StudentList200Response](docs/StudentList200Response.md)
  - [rs.tapizlms.sdk.generated.models.StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
+ - [rs.tapizlms.sdk.generated.models.StudentPublishedFlashcardCards200ResponseInner](docs/StudentPublishedFlashcardCards200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.StudentPublishedFlashcardSetList200ResponseInner](docs/StudentPublishedFlashcardSetList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollByCodeRequest](docs/SubjectEnrollByCodeRequest.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequest](docs/SubjectEnrollStudentRequest.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequestStudentId](docs/SubjectEnrollStudentRequestStudentId.md)
@@ -422,6 +501,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
  - [rs.tapizlms.sdk.generated.models.SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.SyllabusList200ResponseInner](docs/SyllabusList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
+ - [rs.tapizlms.sdk.generated.models.TeamMyTeam200ResponseMembersInner](docs/TeamMyTeam200ResponseMembersInner.md)
  - [rs.tapizlms.sdk.generated.models.TodoCreateRequest](docs/TodoCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.TodoUpdateRequest](docs/TodoUpdateRequest.md)

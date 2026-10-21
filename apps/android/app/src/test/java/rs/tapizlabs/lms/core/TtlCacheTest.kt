@@ -90,4 +90,21 @@ class TtlCacheTest {
 
         assertEquals(Outcome.Success(2), cache.getOrLoad("key") { Outcome.Success(value) })
     }
+    @Test fun `cancelled loader does not strand the next screen`() = runTest {
+        val cache = TtlCache<String, Int>(1_000)
+        val request = async { cache.getOrLoad("key") { kotlinx.coroutines.awaitCancellation() } }
+        testScheduler.runCurrent()
+        request.cancel()
+        request.join()
+        val result = kotlinx.coroutines.withTimeout(1_000) { cache.getOrLoad("key") { Outcome.Success(9) } }
+        assertEquals(Outcome.Success(9), result)
+    }
+    @Test fun `screen cancellation is never converted into a network error`() = runTest {
+        val cancellation = kotlinx.coroutines.CancellationException("leaving screen")
+        try {
+            apiCall<Unit> { throw cancellation }
+            org.junit.Assert.fail("Cancellation must propagate")
+        } catch (actual: kotlinx.coroutines.CancellationException) { org.junit.Assert.assertSame(cancellation, actual) }
+    }
+
 }

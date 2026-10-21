@@ -65,6 +65,7 @@ import rs.tapizlabs.lms.ui.theme.Motion
 fun NotificationsOverlay(
     visible: Boolean,
     onDismiss: () -> Unit,
+    onOpen: (Notification) -> Unit = {},
     vm: NotificationsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -73,96 +74,16 @@ fun NotificationsOverlay(
     // Reload each time it opens so the list (and the bell badge) are fresh.
     LaunchedEffect(visible) { if (visible) vm.load() }
 
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(Motion.enterTween(Motion.Normal)),
-        exit = fadeOut(Motion.exitTween(Motion.Fast)),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.32f))
-                .clickableNoRipple(onDismiss),
-        ) {
-            AnimatedVisibility(
-                visible = visible,
-                enter = slideInVertically(Motion.offsetSpring) { it } +
-                    fadeIn(Motion.enterTween(Motion.Normal)),
-                exit = slideOutVertically(Motion.exitTween(Motion.Normal)) { it } +
-                    fadeOut(Motion.exitTween(Motion.Fast)),
-                modifier = Modifier.align(Alignment.BottomCenter),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.82f)
-                        .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(AppColors.card)
-                        .clickableNoRipple { /* consume taps inside the sheet */ },
-                ) {
-                    // Header: back arrow + title + "mark all read". No drag handle —
-                    // the back arrow and tapping outside both dismiss the sheet.
-                    // The sheet sits below the status bar already, so content starts
-                    // right at the top edge (no status-bar padding gap).
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        BackArrowButton(onDismiss)
-                        Spacer(Modifier.size(12.dp))
-                        Text(
-                            strings.notificationsTitle,
-                            style = MaterialTheme.typography.titleLarge,
-                            color = AppColors.textPrimary,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(1f),
-                        )
-                        if (state.unread > 0) {
-                            // GlassGhostButton defaults to fillMaxWidth(); wrap it in a
-                            // Box sized to its own content so it sits snugly next to the
-                            // title instead of stretching across the header row.
-                            Box(modifier = Modifier.width(IntrinsicSize.Min)) {
-                                GlassGhostButton(
-                                    text = strings.notificationsMarkAllReadAction,
-                                    onClick = vm::markAllRead,
-                                    icon = Icons.Outlined.DoneAll,
-                                )
-                            }
-                        }
-                    }
-
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 28.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        state.error?.let { item { ErrorBanner(it) } }
-                        when {
-                            state.loading -> item { SkeletonList(count = 4) }
-                            state.items.isEmpty() && state.error == null -> item {
-                                Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
-                                    EmptyState(
-                                        strings.notificationsEmptyTitle,
-                                        strings.notificationsEmptySubtitle,
-                                        icon = Icons.Outlined.NotificationsNone,
-                                    )
-                                }
-                            }
-                            else -> {
-                                items(state.items, key = { it.id }) { n ->
-                                    NotificationCard(n, onClick = { if (!n.isRead) vm.markRead(n.id) })
-                                }
-                                item {
-                                    AnimatedVisibility(visible = state.hasMore) {
-                                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                            LoadMoreButton(loading = state.loadingMore, onClick = vm::loadMore)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(16.dp).navigationBarsPadding())
+    rs.tapizlabs.lms.ui.components.SheetOverlay(visible, strings.notificationsTitle, onDismiss, icon = Icons.Outlined.NotificationsNone) {
+        if (state.unread > 0) GlassGhostButton(strings.notificationsMarkAllReadAction, vm::markAllRead, icon = Icons.Outlined.DoneAll, modifier = Modifier.padding(horizontal = 20.dp))
+        LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            state.error?.let { item { ErrorBanner(it); GlassGhostButton(strings.actionRetry, vm::refresh) } }
+            when {
+                state.loading -> item { SkeletonList(4) }
+                state.items.isEmpty() && state.error == null -> item { EmptyState(strings.notificationsEmptyTitle, strings.notificationsEmptySubtitle, Icons.Outlined.NotificationsNone) }
+                else -> {
+                    items(state.items, key = { it.id }) { n -> NotificationCard(n) { if (!n.isRead) vm.markRead(n.id); onOpen(n) } }
+                    if (state.hasMore) item { LoadMoreButton(state.loadingMore, vm::loadMore) }
                 }
             }
         }

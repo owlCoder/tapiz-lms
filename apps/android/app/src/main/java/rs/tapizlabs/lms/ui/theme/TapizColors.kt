@@ -54,10 +54,10 @@ enum class TapizSkin {
 }
 
 private fun palette(dark: Boolean): TapizColors {
-    val canvas = Color(if (dark) 0xFF0C0C0E else 0xFFF7F7F8)
+    val canvas = Color(if (dark) 0xFF0C0C0E else 0xFFF5F7FA)
     val card = Color(if (dark) 0xFF121214 else 0xFFFFFFFF)
-    val muted = Color(if (dark) 0xFF19191C else 0xFFF0F0F2)
-    val text = Color(if (dark) 0xFFFFFFFF else 0xFF18181B)
+    val muted = Color(if (dark) 0xFF19191C else 0xFFEEF2F7)
+    val text = Color(if (dark) 0xFFFFFFFF else 0xFF101725)
     val accent = Color(if (dark) 0xFF7FB5F2 else 0xFF2F6AB6)
     val selected = text.copy(alpha = if (dark) 0.10f else 0.06f)
     return TapizColors(
@@ -67,8 +67,8 @@ private fun palette(dark: Boolean): TapizColors {
         card = card,
         surfaceSolid = muted,
         cardSubtle = muted,
-        stroke = Color(if (dark) 0xFF242428 else 0xFFE4E4E7),
-        strokeStrong = Color(if (dark) 0xFF36363C else 0xFFD4D4D8),
+        stroke = Color(if (dark) 0xFF242428 else 0xFFE2E8F0),
+        strokeStrong = Color(if (dark) 0xFF36363C else 0xFFCBD5E1),
         shadow = Color(if (dark) 0x24000000 else 0x0C101725),
         primary = text,
         link = accent,
@@ -81,8 +81,8 @@ private fun palette(dark: Boolean): TapizColors {
         selectedDay = selected,
         onSelectedDay = text,
         textPrimary = text,
-        textSecondary = Color(if (dark) 0xFFD4D4D8 else 0xFF52525B),
-        textMuted = Color(if (dark) 0xFFA1A1AA else 0xFF71717A),
+        textSecondary = Color(if (dark) 0xFFD4D4D8 else 0xFF414D61),
+        textMuted = Color(if (dark) 0xFFA1A1AA else 0xFF6B7789),
         mint = Color(if (dark) 0xFF48A651 else 0xFF327338),
         selectedSoft = selected,
         warning = Color(if (dark) 0xFFFFB800 else 0xFF996800),

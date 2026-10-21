@@ -25,6 +25,7 @@ import javax.inject.Singleton
 class FormRepository @Inject constructor(
     private val api: TapizApi,
     private val formsApi: FormsApi,
+    private val json: kotlinx.serialization.json.Json,
 ) : ClearableCache {
     private val listCache = TtlCache<Int, List<StudentFormSummary>>(ttlMillis = 60_000)
 
@@ -45,7 +46,12 @@ class FormRepository @Inject constructor(
         apiCall { api.studentFormView(formId) }
 
     suspend fun myResponse(formId: Int): Outcome<StudentFormResponse?> =
-        apiCall { api.myFormResponse(formId) }
+        apiCall {
+            val response = api.myFormResponse(formId)
+            if (!response.isSuccessful) throw HttpException(response)
+            // A nullable top-level Retrofit DTO tries to decode literal null as an object.
+            json.decodeFromString<StudentFormResponse?>(requireNotNull(response.body()).string())
+        }
 
     suspend fun submit(formId: Int, subjectId: Int, answers: Map<String, JsonElement>): Outcome<Unit> =
         when (val r = apiCall { api.submitFormAuth(formId, StudentFormSubmitRequest(answers)) }) {

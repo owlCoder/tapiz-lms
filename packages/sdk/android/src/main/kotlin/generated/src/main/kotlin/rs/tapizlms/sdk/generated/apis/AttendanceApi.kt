@@ -11,6 +11,7 @@ import rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner
 import rs.tapizlms.sdk.generated.models.AttendanceManualBulkAdd201Response
 import rs.tapizlms.sdk.generated.models.AttendanceManualBulkAddRequest
 import rs.tapizlms.sdk.generated.models.AttendanceMy200Response
+import rs.tapizlms.sdk.generated.models.AttendanceMyAll200Response
 import rs.tapizlms.sdk.generated.models.AttendanceMyQrToken200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScan200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScanRequest
@@ -92,6 +93,21 @@ interface AttendanceApi {
      */
     @GET("attendance/my")
     suspend fun attendanceMy(@Query("subjectId") subjectId: kotlin.Int): Response<AttendanceMy200Response>
+
+    /**
+     * GET attendance/my-all
+     *
+     *
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @return [AttendanceMyAll200Response]
+     */
+    @GET("attendance/my-all")
+    suspend fun attendanceMyAll(): Response<AttendanceMyAll200Response>
 
     /**
      * GET attendance/my-qr-token

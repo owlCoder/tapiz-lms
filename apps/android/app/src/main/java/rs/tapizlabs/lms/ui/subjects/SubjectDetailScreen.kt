@@ -79,6 +79,8 @@ fun SubjectDetailScreen(
     subjectName: String,
     onBack: () -> Unit,
     onOpenQuiz: (Int) -> Unit,
+    onOpenLearning: (String, Int) -> Unit,
+    onOpenPosts: (Int) -> Unit,
     initialTab: String = "Termini",
     vm: SubjectDetailViewModel = hiltViewModel(),
 ) {
@@ -92,6 +94,17 @@ fun SubjectDetailScreen(
     }
 
     var tab by rememberSaveable(subjectId, initialTab) { mutableStateOf(SubjectTab.entries.find { it.name == initialTab } ?: SubjectTab.Termini) }
+    LaunchedEffect(tab) {
+        val mode = when (tab) {
+            SubjectTab.Materijali -> "materials"
+            SubjectTab.Prakticni -> "practical"
+            SubjectTab.Ispiti -> "exams"
+            SubjectTab.Program -> "syllabus"
+            SubjectTab.Tim -> "team"
+            else -> null
+        }
+        if (mode != null) { tab = SubjectTab.Objave; onOpenLearning(mode, subjectId) }
+    }
     var pendingQuiz by remember { mutableStateOf<QuizSummary?>(null) }
     var pendingForm by remember { mutableStateOf<StudentFormSummary?>(null) }
 
@@ -131,7 +144,17 @@ fun SubjectDetailScreen(
                         showQuizzes = state.quizzes.isNotEmpty(),
                         showForms = state.forms.isNotEmpty(),
                         showSlots = state.slots.isNotEmpty(),
-                        onSelect = { tab = it },
+                        onSelect = {
+                            when (it) {
+                                SubjectTab.Objave -> onOpenPosts(subjectId)
+                                SubjectTab.Materijali -> onOpenLearning("materials", subjectId)
+                                SubjectTab.Prakticni -> onOpenLearning("practical", subjectId)
+                                SubjectTab.Ispiti -> onOpenLearning("exams", subjectId)
+                                SubjectTab.Program -> onOpenLearning("syllabus", subjectId)
+                                SubjectTab.Tim -> onOpenLearning("team", subjectId)
+                                else -> tab = it
+                            }
+                        },
                         modifier = Modifier.padding(horizontal = 20.dp),
                     )
                 }
@@ -242,7 +265,7 @@ fun SubjectDetailScreen(
                                             SlotRow(slot = slot, booked = slot.id in state.bookedSlotIds, busy = slot.id in state.bookingSlotIds, onToggle = { vm.toggleBooking(slot) })
                                         }
                                     }
-                                    SubjectTab.Termini -> Unit
+                                    SubjectTab.Termini, SubjectTab.Prakticni, SubjectTab.Ispiti, SubjectTab.Program, SubjectTab.Tim -> Unit
                                 }
                             }
                         }
@@ -304,6 +327,10 @@ enum class SubjectTab(val icon: ImageVector) {
     Kvizovi(Icons.Outlined.Quiz),
     Forme(Icons.AutoMirrored.Outlined.Assignment),
     Konsultacije(Icons.Outlined.Schedule),
+    Prakticni(Icons.Outlined.Description),
+    Ispiti(Icons.Outlined.Schedule),
+    Program(Icons.Outlined.Description),
+    Tim(Icons.Outlined.Description),
 }
 
 @Composable

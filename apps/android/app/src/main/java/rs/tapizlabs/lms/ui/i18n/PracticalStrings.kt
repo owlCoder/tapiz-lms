@@ -1,0 +1,5 @@
+package rs.tapizlabs.lms.ui.i18n
+
+data class PracticalStrings(val invalidType: String, val title: String, val hint: String, val empty: String, val upload: String, val files: String, val submissions: String, val score: String, val comment: String, val noSubmission: String, val opens: String, val closes: String, val fileLimit: String, val unavailable: String)
+val SrPractical = PracticalStrings("Tip fajla nije dozvoljen za ovaj zadatak.", "Praktični radovi", "Zadaci, predaje fajlova i ocene.", "Još nema praktičnih radova", "Predaj fajl", "Predati fajlovi", "Predaje studenata", "Poeni", "Komentar", "Još nema predaje", "Predaje od", "Rok predaje", "Najveći fajl", "Predaja trenutno nije otvorena")
+val EnPractical = PracticalStrings("This file type is not allowed for this assignment.", "Practical work", "Assignments, file submissions and grades.", "No practical assignments yet", "Submit file", "Submitted files", "Student submissions", "Score", "Comment", "No submission yet", "Submissions open", "Submission deadline", "Maximum file size", "Submissions are currently closed")

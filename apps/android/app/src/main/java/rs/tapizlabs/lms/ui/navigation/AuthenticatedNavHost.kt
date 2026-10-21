@@ -59,9 +59,13 @@ internal fun AuthenticatedNavHost(
                 displayName = displayName,
                 notificationCount = unreadCount,
                 onOpenSubject = { openSubject(it.id, it.name) },
+                onOpenSubjectTab = { subject, tab ->
+                    navController.navigate(if (tab == "Objave") Routes.posts(subject.id) else if (tab == "Materijali") Routes.materials(subject.id) else if (tab == "Prakticni") Routes.practical(subject.id) else Routes.subjectDetail(subject.id, subject.name, tab))
+                },
                 onNotifications = onOpenNotifications,
                 onAvatar = onOpenProfile,
                 onGoSubjects = { navController.navigate(Routes.SUBJECTS) },
+                onGoLearning = { navController.navigate(Routes.learning(it)) },
                 onGoCalendar = { navController.navigate(Routes.CALENDAR) },
                 onSearch = onOpenSearch,
                 onGoWeek = { navController.navigate(Routes.WEEK) },
@@ -78,14 +82,42 @@ internal fun AuthenticatedNavHost(
                 onOpenAbout = onOpenAbout,
                 onScanLogin = onScanLogin,
                 onOpenProfile = onOpenProfile,
+                    onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
                 appLockVm = appLockVm,
             )
+        }
+
+        composable(
+            Routes.LEARNING,
+            arguments = listOf(navArgument("subjectId") { type = NavType.IntType; defaultValue = -1 }),
+        ) { entry ->
+            val mode = entry.arguments?.getString("mode").orEmpty()
+            if (mode in setOf("exams", "flashcards", "syllabus", "team", "transcript", "academic-calendar")) {
+                rs.tapizlabs.lms.ui.learning.LearningScreen(
+                    mode, { navController.popBackStack() },
+                    entry.arguments?.getInt("subjectId")?.takeIf { it > 0 },
+                )
+            }
+        }
+
+        composable(Routes.NOTIFICATION_PREFERENCES) {
+                rs.tapizlabs.lms.ui.notifications.NotificationPreferencesScreen(onBack = { navController.popBackStack() })
+            }
+            composable(Routes.PRACTICAL, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+                rs.tapizlabs.lms.ui.practical.PracticalScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
+            }
+            composable(Routes.MATERIALS, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+                rs.tapizlabs.lms.ui.materials.MaterialsScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
+            }
+            composable(Routes.POSTS, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+            rs.tapizlabs.lms.ui.posts.PostsScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
         }
 
         composable(Routes.WEEK, enterTransition = { detailEnter() }, exitTransition = { detailExit() }, popEnterTransition = { detailPopEnter() }, popExitTransition = { detailPopExit() }) {
             rs.tapizlabs.lms.ui.agenda.WeekScreen(
                 onBack = { navController.popBackStack() },
                 onSubject = { navController.navigate(Routes.subjectDetail(it.id, it.name, it.tab)) },
+                onLearning = { mode, id -> navController.navigate(if (mode == "materials") Routes.materials(id) else if (mode == "practical") Routes.practical(id) else Routes.learning(mode, id)) },
             )
         }
 
@@ -134,6 +166,8 @@ internal fun AuthenticatedNavHost(
                 subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                 subjectName = entry.arguments?.getString("subjectName").orEmpty(),
                 onBack = { navController.popBackStack() },
+                onOpenLearning = { mode, id -> navController.navigate(if (mode == "materials") Routes.materials(id) else if (mode == "practical") Routes.practical(id) else Routes.learning(mode, id)) },
+                onOpenPosts = { navController.navigate(Routes.posts(it)) },
                 onOpenQuiz = { quizId -> navController.navigate(Routes.quizAttempt(quizId)) },
                 initialTab = entry.arguments?.getString("tab") ?: "Termini",
             )

@@ -23,11 +23,23 @@ object Routes {
     const val ATTENDANCE = "attendance"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
+    const val NOTIFICATION_PREFERENCES = "notification-preferences"
     const val NEWS = "news"
     const val SECURITY = "security"
     const val SCORES = "scores"
+    const val PRACTICAL = "practical/{subjectId}"
+    fun practical(subjectId: Int) = "practical/$subjectId"
+    const val MATERIALS = "materials/{subjectId}"
+    fun materials(subjectId: Int) = "materials/$subjectId"
+    const val POSTS = "posts/{subjectId}"
+    fun posts(subjectId: Int) = "posts/$subjectId"
     const val CALENDAR = "calendar"
     const val WEEK = "week"
+    const val LEARNING = "learning/{mode}?subjectId={subjectId}"
+    fun learning(mode: String, subjectId: Int? = null): String {
+        require(mode in setOf("exams", "flashcards", "syllabus", "team", "transcript", "academic-calendar"))
+        return "learning/$mode" + (subjectId?.let { "?subjectId=$it" } ?: "")
+    }
 
     const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}?tab={tab}"
     fun subjectDetail(id: Int, name: String, tab: String = "Termini") = "subject/$id/${Uri.encode(name.ifBlank { "—" })}?tab=${Uri.encode(tab)}"

@@ -12,6 +12,10 @@ import retrofit2.HttpException
 import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInner
 import rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject
+import rs.tapizlabs.lms.data.model.NotificationPreference
+import rs.tapizlms.sdk.generated.models.NotificationUpdatePreferencesRequest
+import rs.tapizlms.sdk.generated.models.NotificationSetSnoozeRequest
+import java.time.OffsetDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -65,6 +69,31 @@ class NotificationRepository @Inject constructor(
             if (!response.isSuccessful) throw HttpException(response)
         }.onSuccess { invalidate() }.toUnit()
 
+    suspend fun preferences(): Outcome<List<NotificationPreference>> = apiCall {
+        val response = api.notificationGetPreferences()
+        if (!response.isSuccessful) throw HttpException(response)
+        requireNotNull(response.body()).preferences.map { NotificationPreference(it.category.value, it.channel.value, it.enabled) }
+    }
+    suspend fun savePreferences(preferences: List<NotificationPreference>): Outcome<Unit> = apiCall {
+        val wire = preferences.map {
+            rs.tapizlms.sdk.generated.models.NotificationGetPreferences200ResponsePreferencesInner(
+                rs.tapizlms.sdk.generated.models.NotificationGetPreferences200ResponsePreferencesInner.Category.valueOf(it.category),
+                rs.tapizlms.sdk.generated.models.NotificationGetPreferences200ResponsePreferencesInner.Channel.valueOf(it.channel), it.enabled,
+            )
+        }
+        val response = api.notificationUpdatePreferences(NotificationUpdatePreferencesRequest(wire))
+        if (!response.isSuccessful) throw HttpException(response)
+    }
+    suspend fun snooze(): Outcome<String?> = apiCall {
+        val response = api.notificationGetSnooze()
+        if (!response.isSuccessful) throw HttpException(response)
+        requireNotNull(response.body()).snoozedUntil
+    }
+    suspend fun setSnooze(until: OffsetDateTime?): Outcome<Unit> = apiCall {
+        val response = api.notificationSetSnooze(NotificationSetSnoozeRequest(until))
+        if (!response.isSuccessful) throw HttpException(response)
+    }
+
     private suspend fun invalidate() {
         unreadCache.clear()
         offlineCache.invalidate("notifications:")
@@ -88,6 +117,7 @@ private fun toNotification(row: NotificationList200ResponseDataInner): Notificat
     assistantId = row.assistantId,
     targetStudentId = row.targetStudentId,
     createdAt = row.createdAt,
+    target = row.target?.let { rs.tapizlabs.lms.data.model.NotificationTarget(it.type.value, it.id) },
 )
 
 private fun toSubject(row: NotificationList200ResponseDataInnerSubject): Subject = Subject(

@@ -15,7 +15,7 @@ export const syllabusListContract = defineContract({
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant", "student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: syllabusSubjectIdParamSchema },
   responses: withErrors({
     200: { json: syllabusWeekListSchema },

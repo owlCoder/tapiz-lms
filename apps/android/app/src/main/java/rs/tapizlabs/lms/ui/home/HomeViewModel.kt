@@ -16,6 +16,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.MyAttendanceResponse
+import rs.tapizlabs.lms.data.model.attendanceAtRisk
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.StudentRepository
 import rs.tapizlabs.lms.ui.i18n.CurrentStrings
@@ -43,14 +44,14 @@ data class SubjectAttendance(
     val total: Int,
 ) {
     val ratio: Float get() = if (total <= 0) 0f else (attended.toFloat() / total).coerceIn(0f, 1f)
-    /** Below ~70% present is the warning zone (typical ≤30% max-absence policy). */
-    val atRisk: Boolean get() = total > 0 && ratio < 0.7f
+    val atRisk: Boolean get() = subject.attendanceAtRisk(attended, total)
 }
 
 data class HomeUiState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val subjects: List<Subject> = emptyList(),
+    val institution: String? = null,
     val agenda: List<AgendaItem> = emptyList(),
     /** Per-subject attendance breakdown (sorted at-risk first), for the bars card. */
     val perSubjectAttendance: List<SubjectAttendance> = emptyList(),
@@ -77,6 +78,7 @@ data class HomeUiState(
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val repo: StudentRepository,
+    private val tokenStore: rs.tapizlabs.lms.data.local.TokenStore,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
@@ -113,7 +115,9 @@ class HomeViewModel @Inject constructor(
             is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = subjectsResult.message, notice = null) }
             is Outcome.Success -> {
                 val subjects = subjectsResult.data
-                _state.update { it.copy(subjects = subjects) }
+                val claims = rs.tapizlabs.lms.core.JwtClaims.decode(tokenStore.current())
+                val institution = listOfNotNull(claims.universityName, claims.facultyName).joinToString(" · ").ifBlank { null }
+                _state.update { it.copy(subjects = subjects, institution = institution) }
 
                 // Fan out per subject in parallel: each subject's attendance carries
                 // the recorded sessions (real date + type). One agenda entry per

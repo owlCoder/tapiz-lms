@@ -104,7 +104,7 @@ export const examMyTermsContract = defineContract({
   path: "/my",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: studentExamTermListSchema },
@@ -122,7 +122,7 @@ export const examRegisterContract = defineContract({
   path: "/terms/:id/register",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: examRegisterSchema, contentType: "application/json", params: examTermIdParamSchema },
   responses: withErrors({
     201: { json: examOkResultSchema },
@@ -136,7 +136,7 @@ export const examUnregisterContract = defineContract({
   path: "/terms/:id/register",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
     200: { json: examOkResultSchema },

@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Dashboard
@@ -74,6 +75,9 @@ fun AssistantSubjectDetailScreen(
     subjectName: String,
     onBack: () -> Unit,
     onOpenStudents: (year: String) -> Unit,
+    onOpenPosts: () -> Unit,
+    onOpenMaterials: () -> Unit,
+    onOpenPractical: () -> Unit,
     onOpenAttendance: (year: String) -> Unit,
     onOpenAnalytics: () -> Unit,
     onAnalyticsLocked: () -> Unit,
@@ -204,6 +208,12 @@ fun AssistantSubjectDetailScreen(
                 // ulazi; poeni se otvaraju iz Studenti ekrana (dugme "Poeni").
                 ViewRow(Icons.Outlined.QrCode2, strings.assistantViewAttendanceTitle, strings.assistantViewAttendanceSubtitle, unlocked = true, onClick = { onOpenAttendance(year) }, onLocked = {})
             }
+            item {
+                ViewRow(Icons.Outlined.Campaign, strings.subjectTabPosts, strings.posts.open, unlocked = true, onClick = onOpenPosts, onLocked = {})
+            }
+            item { ViewRow(Icons.Outlined.Description, strings.subjectTabMaterials, strings.subjectsEmptyMaterialsSubtitle, unlocked = true, onClick = onOpenMaterials, onLocked = {}) }
+            item { ViewRow(Icons.Outlined.Description, strings.practical.title, strings.practical.hint, unlocked = true, onClick = onOpenPractical, onLocked = {}) }
+            item("web-editors") { rs.tapizlabs.lms.ui.components.WebEditorsCard(subjectId) }
             // Forme aren't strictly subject-scoped — they live as a shortcut on the
             // assistant home screen, not in the subject menu.
             item {

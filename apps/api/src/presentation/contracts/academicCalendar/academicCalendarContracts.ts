@@ -40,7 +40,7 @@ export const academicCalendarListContract = defineContract({
   path: "/",
   security: read,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: calendarScopeQuerySchema },
   responses: withErrors(
     { 200: { json: academicCalendarResponseSchema } },

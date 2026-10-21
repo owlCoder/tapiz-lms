@@ -55,3 +55,11 @@ data class Session(
     val createdAt: String? = null,
     val isActive: Boolean = false,
 )
+
+/** Matches web's subject-wide absence policy; totals already count unique (type, number) terms. */
+fun Subject.attendanceAtRisk(attended: Int, total: Int): Boolean {
+    if (total <= 0) return false
+    val missed = (total - attended).coerceAtLeast(0)
+    val belowExamMinimum = minAttendancePct?.let { attended.toDouble() * 100 / total < it } ?: false
+    return missed > absenceThreshold.coerceAtLeast(0) || belowExamMinimum
+}

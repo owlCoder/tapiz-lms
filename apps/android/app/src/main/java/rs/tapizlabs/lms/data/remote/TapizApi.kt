@@ -37,6 +37,21 @@ import rs.tapizlabs.lms.data.model.Verify2faRequest
  */
 interface TapizApi {
 
+    // Nullable top-level JSON needs a raw body: generated Retrofit DTOs cannot decode literal null.
+    @GET("teams/subjects/{subjectId}/my")
+    suspend fun myTeamRaw(@Path("subjectId") subjectId: Int): retrofit2.Response<ResponseBody>
+    @GET("knowledge/practical/{activityId}/my-submission")
+    suspend fun mySubmissionRaw(@Path("activityId") activityId: Int): retrofit2.Response<ResponseBody>
+
+    // Multipart routes remain outside RouteContract; the API still validates MIME, size and ownership.
+    @retrofit2.http.Multipart
+    @POST("knowledge/practical/{activityId}/submit")
+    suspend fun submitPractical(@Path("activityId") activityId: Int, @retrofit2.http.Part file: okhttp3.MultipartBody.Part): retrofit2.Response<ResponseBody>
+
+    @retrofit2.http.Multipart
+    @POST("materials/{id}/attachments")
+    suspend fun uploadMaterial(@Path("id") id: Int, @retrofit2.http.Part file: okhttp3.MultipartBody.Part): retrofit2.Response<ResponseBody>
+
     // ---- Auth ----
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): LoginResponse
@@ -153,7 +168,7 @@ interface TapizApi {
 
     /** The student's own response, or null when not yet submitted. */
     @GET("forms/{id}/my-response")
-    suspend fun myFormResponse(@Path("id") id: Int): StudentFormResponse?
+    suspend fun myFormResponse(@Path("id") id: Int): retrofit2.Response<ResponseBody>
 
     @POST("forms/{id}/submit-auth")
     suspend fun submitFormAuth(@Path("id") id: Int, @Body body: StudentFormSubmitRequest): MessageResponse

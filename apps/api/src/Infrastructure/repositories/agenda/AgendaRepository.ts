@@ -1,4 +1,5 @@
 import { and, eq, gte, isNotNull, lt, or, sql } from "drizzle-orm";
+import { mysqlDate } from "../shared/mysqlDates";
 import type { Db } from "../../db/index";
 import {
   activitySubmissions,
@@ -62,7 +63,7 @@ export class AgendaRepository implements IAgendaRepository {
         .innerJoin(officeHoursSlots, eq(officeHoursBookings.slotId, officeHoursSlots.id))
         .leftJoin(subjects, eq(officeHoursSlots.subjectId, subjects.id))
         .where(and(eq(officeHoursBookings.studentId, studentId), eq(officeHoursBookings.status, "confirmed"), gte(officeHoursSlots.startsAt, start), lt(officeHoursSlots.startsAt, end))),
-      this.db.select({ session: sessions, subjectName: subjects.name, occurredAt: sql<Date>`COALESCE(${sessions.lastOpenedAt}, ${sessions.createdAt})` })
+      this.db.select({ session: sessions, subjectName: subjects.name, occurredAt: sql<string>`COALESCE(${sessions.lastOpenedAt}, ${sessions.createdAt})` })
         .from(sessions)
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .innerJoin(studentSubjects, and(eq(studentSubjects.subject_id, sessions.subject_id), eq(studentSubjects.student_id, studentId)))
@@ -101,11 +102,14 @@ export class AgendaRepository implements IAgendaRepository {
         startsAt: slot.startsAt, endsAt: slot.endsAt, status: "registered" as const,
         location: slot.location || null, target: { type: "office_hours" as const, entityId: slot.id, subjectId: slot.subjectId },
       })),
-      ...sessionRows.map(({ session, subjectName, occurredAt }) => ({
-        id: `lecture:${session.id}:${occurredAt.toISOString()}`, kind: "lecture" as const, title: `${subjectName} · ${session.sessionType}`,
-        subjectId: session.subject_id, subjectName, startsAt: occurredAt, endsAt: null, status: "completed" as const,
-        location: null, target: { type: "lecture" as const, entityId: session.id, subjectId: session.subject_id },
-      })),
+      ...sessionRows.map(({ session, subjectName, occurredAt: rawOccurredAt }) => {
+        const occurredAt = mysqlDate(rawOccurredAt);
+        return {
+          id: `lecture:${session.id}:${occurredAt.toISOString()}`, kind: "lecture" as const, title: `${subjectName} · ${session.sessionType}`,
+          subjectId: session.subject_id, subjectName, startsAt: occurredAt, endsAt: null, status: "completed" as const,
+          location: null, target: { type: "lecture" as const, entityId: session.id, subjectId: session.subject_id },
+        };
+      }),
     ];
   }
 }

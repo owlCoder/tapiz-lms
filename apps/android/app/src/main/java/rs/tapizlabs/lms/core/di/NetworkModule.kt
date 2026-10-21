@@ -56,7 +56,8 @@ object NetworkModule {
     fun provideJson(): Json = Json {
         ignoreUnknownKeys = true   // tolerate fields the app doesn't model yet
         coerceInputValues = true
-        explicitNulls = false
+        // Send required nullable fields such as snoozedUntil=null. Optional default-null fields stay omitted.
+        explicitNulls = true
         // Registers the generated `@Contextual` fields — without this kotlinx.serialization has no
         // serializer for the wrapped type and encoding/decoding throws at runtime. BigDecimal:
         // scoresheet maxPoints/passThreshold/absenceThreshold. OffsetDateTime: office-hours
@@ -84,6 +85,13 @@ object NetworkModule {
             redactHeader("Authorization")
         }
         return OkHttpClient.Builder()
+            .apply {
+                if (BuildConfig.LOCAL_TEST_MODE) {
+                    addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard())
+                    followRedirects(false)
+                    followSslRedirects(false)
+                }
+            }
             // Bound every request so a stalled mobile connection fails fast instead of
             // hanging the UI indefinitely. These are per-phase (read timeout resets on
             // each received chunk) so they don't cap a long-but-progressing @Streaming
@@ -262,4 +270,18 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideDocumentsApi(retrofit: Retrofit): DocumentsApi = retrofit.create(DocumentsApi::class.java)
+    @Provides @Singleton
+    fun provideExamsApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.ExamsApi = retrofit.create(rs.tapizlms.sdk.generated.apis.ExamsApi::class.java)
+    @Provides @Singleton
+    fun provideFlashcardsApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.FlashcardsApi = retrofit.create(rs.tapizlms.sdk.generated.apis.FlashcardsApi::class.java)
+    @Provides @Singleton
+    fun provideSyllabusApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.SyllabusApi = retrofit.create(rs.tapizlms.sdk.generated.apis.SyllabusApi::class.java)
+    @Provides @Singleton
+    fun provideTeamsApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.TeamsApi = retrofit.create(rs.tapizlms.sdk.generated.apis.TeamsApi::class.java)
+    @Provides @Singleton
+    fun provideAcademicCalendarApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.AcademicCalendarApi = retrofit.create(rs.tapizlms.sdk.generated.apis.AcademicCalendarApi::class.java)
+
+    @Provides @Singleton
+    fun provideKnowledgeApi(retrofit: Retrofit): rs.tapizlms.sdk.generated.apis.KnowledgeApi = retrofit.create(rs.tapizlms.sdk.generated.apis.KnowledgeApi::class.java)
+
 }

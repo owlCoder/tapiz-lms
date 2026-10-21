@@ -8,9 +8,9 @@
 - `app/src/main/java/rs/tapizlabs/lms/`
   - `core/` — `Outcome`, `TtlCache`, `DateFormat`, `AttachmentDownloader`, Hilt DI.
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
-  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
+  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), nullable `myTeamRaw`/`mySubmissionRaw`/`myFormResponse`, multipart practical/material file uploads, `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
   - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
-  - `ui/<feature>/` — `auth`, `home`, `agenda` (student seven-day API agenda), `personalization` (shared role tools/pins/home customization), `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
+  - `ui/<feature>/` — `auth`, `home`, `agenda` (student seven-day API agenda), `learning` (exams/cards/syllabus/team/study overview/academic calendar), `posts` (full posts/polls and assistant actions), `materials` (paged reads and uploads), `practical` (student submissions and assistant grading), `personalization` (shared role tools/pins/home customization), `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
 - `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md` and historical decision notes.
 - `gradle/` + `gradle/wrapper/` — this app's own Gradle wrapper.
 - `play-store-assets/`
@@ -40,3 +40,29 @@ Production release (2026-10-21): both builds default to the production Vercel AP
 `-PapiBaseUrl=...` overrides. Student navigation is Home / Scores / Attendance / Settings;
 Subjects and My week remain in Home tools. Attendance summaries and term rows merge
 realizations by (sessionType, sessionNumber). Release signing files are local and gitignored.
+
+## Local device QA
+
+Use only the isolated MySQL stack and `@demo.tapiz.local` identities. Seed with
+`apps/api/scripts/local/androidFixtures.ts` and `ops/local-mysql/api.env`; the fixture refuses other DBs/hosts.
+Run the API with that env and its explicit dotenv path, plus the local Storage service described in
+`ops/local-mysql/README.md`. Set `adb reverse tcp:3001 tcp:3001`, then from this Gradle root:
+
+```sh
+./gradlew :app:connectedDebugAndroidTest -PapiBaseUrl=http://127.0.0.1:3001/api/
+```
+
+A local override sets `LOCAL_TEST_MODE`, package suffix `.local`, local web origin and a loopback-only
+network interceptor (including auth refresh). External URLs are blocked in local tests; redirects are disabled.
+Integration tests refuse to start without that mode. Use `-PwebBaseUrl=...` only for another local web origin.
+A separately run API on port 3101 avoids dev watch restarts during the suite; reverse that port and change the override accordingly.
+`src/debug/LocalTestDependencies` is a Hilt entry point used only by instrumentation; no QA dependencies ship in release.
+Required nullable JSON fields are encoded explicitly; optional default-null request fields remain omitted.
+Top-level JSON `null` responses use a raw body because Retrofit's object converter otherwise rejects them.
+
+Screenshots use AndroidX `PlatformTestStorageRegistry`; AGP retains them under
+`app/build/outputs/connected_android_test_additional_output/`. Keep them with the HTML/JUnit report
+before another device run replaces the output. The release QA report also covers 130% system font scale.
+Native editors retain their draft fields on activity recreation; assignment uploads use the lower
+of the assignment limit and the API production request ceiling (4 MB plus multipart framing).
+Large editors use explicit web links; no authentication token is put in a URL.

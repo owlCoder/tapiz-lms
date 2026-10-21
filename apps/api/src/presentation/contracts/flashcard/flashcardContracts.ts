@@ -27,7 +27,7 @@ export const flashcardSetListContract = defineContract({
   path: "/sets",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: flashcardSetListSchema },
@@ -41,7 +41,7 @@ export const flashcardSetCreateContract = defineContract({
   path: "/sets",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createFlashcardSetBodySchema, contentType: "application/json" },
   responses: withErrors({
     201: { json: flashcardSetSchema },
@@ -55,7 +55,7 @@ export const flashcardSetUpdateContract = defineContract({
   path: "/sets/:id",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateFlashcardSetBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
   responses: withErrors({
     200: { json: flashcardSetSchema },
@@ -69,7 +69,7 @@ export const flashcardSetDeleteContract = defineContract({
   path: "/sets/:id",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: flashcardSetIdParamSchema },
   responses: withErrors({
     200: { json: flashcardOkResultSchema },
@@ -83,7 +83,7 @@ export const flashcardListContract = defineContract({
   path: "/sets/:id/cards",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: flashcardSetIdParamSchema },
   responses: withErrors({
     200: { json: flashcardListSchema },
@@ -97,7 +97,7 @@ export const flashcardCreateContract = defineContract({
   path: "/sets/:id/cards",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createFlashcardBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
   responses: withErrors({
     201: { json: flashcardSchema },
@@ -111,7 +111,7 @@ export const flashcardUpdateContract = defineContract({
   path: "/sets/:id/cards/:cardId",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateFlashcardBodySchema, contentType: "application/json", params: flashcardIdParamSchema },
   responses: withErrors({
     200: { json: flashcardSchema },
@@ -125,7 +125,7 @@ export const flashcardDeleteContract = defineContract({
   path: "/sets/:id/cards/:cardId",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: flashcardIdParamSchema },
   responses: withErrors({
     200: { json: flashcardOkResultSchema },

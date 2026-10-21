@@ -7,6 +7,32 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026-a] — 2026-10-22
+
+### Added
+- Native student exam registration with conflict confirmation, personal and published flashcards, syllabus, team, academic calendar and study overview.
+- Full post detail and polls; assistant post creation, editing, publication, pinning and deletion.
+- Native practical file submissions and feedback; assistant submission review and grading.
+- Paginated materials for both roles, with assistant material editing and file uploads/deletion.
+- Notification categories/channels, snooze and typed native destinations.
+- Isolated local test builds (`.local` package), loopback-only networking and instrumented demo journeys.
+
+### Changed
+- Keep native editor drafts and selected subjects through activity recreation; retain readable long text, links and special characters.
+- Offer explicit web handoffs for large editors and transcript PDF export.
+- Bound file uploads to the assignment limit and the production API request ceiling (up to 4 MB).
+- Match the current LMS web light palette and subject-first home; share sheet geometry and readable headings.
+- Use each subject's attendance policy for warnings, retaining unique (type, number) term counts.
+- Extend the generated Kotlin client through RouteContract targets for the new native workflows.
+
+### Fixed
+- Decode absent form responses and teams as null instead of a serialization error.
+- Send explicit required JSON null when clearing notification snooze.
+- Invalidate score caches after each successful cell in a partially failed update.
+- Normalize MySQL agenda date expressions before ISO serialization.
+
+Large quiz/document/slide editors and the full scoresheet grid remain on the web.
+
 ## [1.211026-a] — 2026-10-21
 
 ### Changed

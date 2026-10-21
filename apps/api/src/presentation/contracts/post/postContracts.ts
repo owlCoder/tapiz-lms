@@ -63,7 +63,7 @@ export const postGetByIdContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema },
   responses: withErrors({
     200: { json: postDetailSchema },
@@ -77,7 +77,7 @@ export const postCreateContract = defineContract({
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["posts"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, body: createPostBodySchema, contentType: "application/json" },
   responses: withErrors({
     201: { json: postModelSchema },
@@ -91,7 +91,7 @@ export const postUpdateContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema, body: updatePostBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: postModelSchema },
@@ -119,7 +119,7 @@ export const postDeleteContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema },
   responses: withErrors({
     200: { json: postDeleteResultSchema },

@@ -92,7 +92,7 @@ fun AttendanceScreen(
     val attended = rowsWithData.sumOf { it.attended }
     val missed = rowsWithData.sumOf { it.missed }
     val total = rowsWithData.sumOf { it.total }
-    val atRisk = rowsWithData.filter { it.ratio < RISK_THRESHOLD }
+    val atRisk = rowsWithData.filter { it.atRisk }
 
     var tab by rememberSaveable { mutableStateOf(AttendanceTab.Skener) }
 
@@ -172,8 +172,6 @@ fun AttendanceScreen(
 /** The two halves of the attendance screen. */
 private enum class AttendanceTab { Skener, Pregled }
 
-/** Attendance ratio below this reads as "at risk" (coral) across the screen. */
-private const val RISK_THRESHOLD = 0.5f
 
 /** One step of the check-in walkthrough: an icon + a short label. */
 private data class ScanStep(val icon: ImageVector, val label: String)
@@ -412,9 +410,8 @@ private fun AttendanceRow(row: SubjectAttendance) {
     // The percentage colour reads the standing at a glance; coral once at-risk.
     val pctColor = when {
         row.total == 0 -> AppColors.textMuted
-        row.ratio >= 0.7f -> AppColors.mint
-        row.ratio >= 0.5f -> AppColors.primary
-        else -> AppColors.coral
+        row.atRisk -> AppColors.coral
+        else -> AppColors.mint
     }
 
     GlassCard(modifier = Modifier.fillMaxWidth()) {
@@ -430,7 +427,7 @@ private fun AttendanceRow(row: SubjectAttendance) {
                             maxLines = 1,
                             modifier = Modifier.weight(1f, fill = false),
                         )
-                        if (row.total > 0 && row.ratio < RISK_THRESHOLD) {
+                        if (row.total > 0 && row.atRisk) {
                             Spacer(Modifier.size(8.dp))
                             RiskChip()
                         }

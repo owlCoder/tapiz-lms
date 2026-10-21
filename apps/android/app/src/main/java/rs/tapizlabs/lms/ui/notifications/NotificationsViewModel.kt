@@ -33,7 +33,6 @@ class NotificationsViewModel @Inject constructor(
     private val _state = MutableStateFlow(NotificationsState())
     val state: StateFlow<NotificationsState> = _state.asStateFlow()
 
-    init { load() }
 
     fun load() {
         _state.update { it.copy(loading = true, error = null, items = emptyList(), page = 1, hasMore = false) }

@@ -30,9 +30,9 @@ class ExperienceTest {
         assertNull(item(subject = 0).destination())
         assertNull(item(type = "https://evil.invalid").destination())
     }
-    @Test fun `web only agenda features use a fixed production origin and positive ids`() {
-        assertEquals(WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=4&tab=exams&examId=7"), item("exam").destination())
-        assertEquals(WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=4&tab=practical&activityId=7"), item("practical").destination())
+    @Test fun `exam and practical agenda items stay native`() {
+        assertEquals(WeekDestination.Learning("exams", 4), item("exam").destination("https://tapizlms.vercel.app"))
+        assertEquals(WeekDestination.Learning("practical", 4), item("practical").destination("https://tapizlms.vercel.app"))
     }
     @Test fun `agenda groups in device local time across midnight and daylight saving`() {
         assertEquals("2026-10-19T00:30+02:00[Europe/Belgrade]", item().localStart(ZoneId.of("Europe/Belgrade")).toString())

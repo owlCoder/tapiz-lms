@@ -11,6 +11,8 @@ import kotlinx.serialization.Serializable
 data class Material(
     val id: Int,
     val title: String = "",
+    val folder: String = "",
+    val isPublished: Boolean = true,
     val description: String? = null,
     val category: String? = null,
     val isVisible: Boolean = true,
@@ -24,4 +26,7 @@ data class MaterialAttachment(
     val fileName: String = "",
     val mimeType: String? = null,
     val sizeBytes: Long? = null,
+    val size: Long? = null,
 )
+
+data class MaterialPage(val materials: List<Material>, val page: Int, val totalPages: Int)

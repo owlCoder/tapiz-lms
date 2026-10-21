@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Pin
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -40,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -67,6 +69,7 @@ fun SettingsScreen(
     onScanLogin: () -> Unit,
     onOpenProfile: () -> Unit,
     assistant: Boolean = false,
+    onOpenNotificationPreferences: (() -> Unit)? = null,
     onOpenLicense: (() -> Unit)? = null,
     experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     appLockVm: AppLockSettingsViewModel,
@@ -83,7 +86,7 @@ fun SettingsScreen(
         rs.tapizlabs.lms.core.matchesSearch(settingsQuery, *labels)
 
     val appearance = matches(strings.settingsThemeKeyword, strings.sectionAppearance, strings.sectionLanguage, strings.themeAuto, strings.themeLight, strings.themeDark, strings.displayDensity, strings.displayCompact, strings.displayContrast)
-    val account = matches(strings.sectionAccount, strings.scanQrLoginTitle, strings.scanQrLoginSubtitle, strings.settingsProfile, strings.settingsProfileHint)
+    val account = matches(strings.sectionAccount, strings.scanQrLoginTitle, strings.scanQrLoginSubtitle, strings.settingsProfile, strings.settingsProfileHint, strings.notificationPreferences.title, strings.notificationPreferences.hint)
     val lock = matches(strings.appLockSectionTitle, strings.appLockSectionSubtitle, strings.appLockBiometricSwitchLabel, "PIN")
     val home = matches(strings.settingsHomeKeyword, strings.dashboardCustomize, strings.dashboardCustomizeHint, strings.toolsPinned)
     val license = assistant && matches(strings.sectionLicense)
@@ -107,7 +110,7 @@ fun SettingsScreen(
 
     GradientBackground {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().statusBarsPadding().imePadding(),
+            modifier = Modifier.fillMaxSize().statusBarsPadding().imePadding().testTag("settings-list"),
             contentPadding =
                 PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -167,6 +170,9 @@ fun SettingsScreen(
 
                 item {
                     SettingsNavRow(Icons.Outlined.AccountCircle, strings.settingsProfile, strings.settingsProfileHint, onOpenProfile)
+                }
+                if (onOpenNotificationPreferences != null) item {
+                    SettingsNavRow(Icons.Outlined.Notifications, strings.notificationPreferences.title, strings.notificationPreferences.hint, onOpenNotificationPreferences)
                 }
 
             }

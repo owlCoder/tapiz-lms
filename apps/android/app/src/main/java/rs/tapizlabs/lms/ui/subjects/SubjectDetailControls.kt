@@ -53,6 +53,10 @@ private fun subjectTabLabel(tab: SubjectTab, strings: Strings): String = when (t
     SubjectTab.Kvizovi -> strings.subjectTabQuizzes
     SubjectTab.Forme -> strings.subjectTabForms
     SubjectTab.Konsultacije -> strings.subjectTabOfficeHours
+    SubjectTab.Prakticni -> strings.practical.title
+    SubjectTab.Ispiti -> strings.learning.exams
+    SubjectTab.Program -> strings.learning.syllabus
+    SubjectTab.Tim -> strings.learning.team
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)

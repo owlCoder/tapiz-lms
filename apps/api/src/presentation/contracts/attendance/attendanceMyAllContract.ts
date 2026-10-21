@@ -9,7 +9,7 @@ export const myAllAttendanceContract = defineContract({
   path: "/my-all",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: myAllAttendanceResponseSchema },

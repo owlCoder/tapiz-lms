@@ -94,12 +94,14 @@ class AssistantReadRepository @Inject constructor(
                 if (!response.isSuccessful) throw HttpException(response)
             }
             when (result) {
-                is Outcome.Success -> Unit
+                is Outcome.Success -> {
+                    // A later cell may fail after this one committed. Never serve a stale sheet.
+                    sheetCache.invalidate(sheetId)
+                    offlineCache.invalidate("assistant:sheet:$sheetId")
+                }
                 is Outcome.Failure -> return result
             }
         }
-        sheetCache.invalidate(sheetId)
-        offlineCache.invalidate("assistant:sheet:$sheetId")
         return Outcome.Success(Unit)
     }
 

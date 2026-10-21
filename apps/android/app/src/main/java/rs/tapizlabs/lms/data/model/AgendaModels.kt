@@ -18,10 +18,11 @@ fun WeekItem.localStart(zone: ZoneId = ZoneId.systemDefault()) =
 sealed interface WeekDestination {
     data class Subject(val id: Int, val name: String, val tab: String) : WeekDestination
     data class Web(val url: String) : WeekDestination
+    data class Learning(val mode: String, val subjectId: Int) : WeekDestination
 }
 
 /** Only typed positive API identifiers produce destinations; no remote URL is trusted. */
-fun WeekItem.destination(): WeekDestination? {
+fun WeekItem.destination(webBaseUrl: String = rs.tapizlabs.lms.BuildConfig.WEB_BASE_URL): WeekDestination? {
     val entity = entityId?.takeIf { it > 0 } ?: return null
     val subject = targetSubjectId?.takeIf { it > 0 } ?: return null
     val tab = when (targetType) {
@@ -29,11 +30,8 @@ fun WeekItem.destination(): WeekDestination? {
         "quiz" -> "Kvizovi"
         "form" -> "Forme"
         "office_hours" -> "Konsultacije"
-        "practical", "exam" -> {
-            val webTab = if (targetType == "exam") "exams" else "practical"
-            val key = if (targetType == "exam") "examId" else "activityId"
-            return WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=$subject&tab=$webTab&$key=$entity")
-        }
+        "exam" -> return WeekDestination.Learning("exams", subject)
+        "practical" -> return WeekDestination.Learning("practical", subject)
         else -> return null
     }
     return WeekDestination.Subject(subject, subjectName.orEmpty(), tab)

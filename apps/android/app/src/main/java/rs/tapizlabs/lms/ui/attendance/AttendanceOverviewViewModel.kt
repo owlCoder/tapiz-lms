@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.Outcome
+import rs.tapizlabs.lms.data.model.attendanceAtRisk
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.StudentRepository
 import rs.tapizlabs.lms.ui.i18n.CurrentStrings
@@ -25,6 +26,7 @@ data class SubjectAttendance(
     val attended: Int,
     val total: Int,
 ) {
+    val atRisk: Boolean get() = subject.attendanceAtRisk(attended, total)
     val missed: Int get() = (total - attended).coerceAtLeast(0)
     val ratio: Float get() = if (total <= 0) 0f else attended.toFloat() / total
 }

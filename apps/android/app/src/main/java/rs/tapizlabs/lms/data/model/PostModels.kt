@@ -41,3 +41,15 @@ data class PostAttachment(
     val size: Long? = null,
     val uploadedAt: String? = null,
 )
+
+@Serializable
+data class PostDetail(
+    val id: Int, val title: String, val content: String, val subject_id: Int,
+    val isPublished: Boolean = true, val pinnedAt: String? = null,
+    val poll: PostPoll? = null, val attachments: List<PostAttachment> = emptyList(),
+)
+@Serializable
+data class PostPoll(val closesAt: String? = null, val options: List<PostPollOption> = emptyList(), val myVote: Int? = null)
+@Serializable
+data class PostPollOption(val id: Int, val label: String, val voteCount: Int = 0)
+data class PostPage(val posts: List<PostSummary>, val page: Int, val totalPages: Int)

@@ -11,7 +11,7 @@ internal fun applyEn2(s: Strings) {
         homeSectionQuickActions = "Quick actions"
         homeQuickActionScan = "Scan"
         homeQuickActionMyScores = "My scores"
-        homeQuickActionSubjects = "Subjects"
+        homeQuickActionSubjects = "All subjects"
         homeQuickActionAttendance = "Attendance"
         homeQuickActionCalendar = "Calendar"
         homeSectionSchedule = "Schedule"
@@ -29,7 +29,7 @@ internal fun applyEn2(s: Strings) {
         attendanceSectionBySubject = "Overview by subject"
         attendanceNoData = "No attendance data."
         attendanceRiskCountFormat = { n -> if (n == 1) "1 subject at risk" else "$n subjects at risk" }
-        attendanceRiskWarningBody = "Attendance is below 50%. Watch upcoming sessions."
+        attendanceRiskWarningBody = "The subject attendance requirement is not met. Check upcoming sessions."
         attendanceRiskChipLabel = "at risk"
         attendanceScanStepOpen = "Open scanner"
         attendanceScanStepAim = "Aim at code"

@@ -31,7 +31,7 @@ data class ExperiencePreferences(
 /** Known native destinations only; stale IDs cannot turn preferences into arbitrary navigation. */
 fun normalizedPins(raw: String?, assistant: Boolean): List<String> {
     val defaults = if (assistant) listOf("todos", "office_hours", "forms") else listOf("week", "subjects", "calendar")
-    val allowed = if (assistant) setOf("todos", "office_hours", "forms", "reports", "news") else setOf("week", "subjects", "calendar", "news")
+    val allowed = if (assistant) setOf("todos", "office_hours", "forms", "reports", "news", "academic-calendar") else setOf("week", "subjects", "calendar", "news", "exams", "flashcards", "transcript", "academic-calendar")
     return raw?.split(',')?.filter { it in allowed }?.distinct()?.take(3) ?: defaults
 }
 

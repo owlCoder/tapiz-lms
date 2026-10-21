@@ -61,7 +61,7 @@ export const teamMyTeamContract = defineContract({
   path: "/subjects/:subjectId/my",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: teamSubjectIdParamSchema },
   responses: withErrors({
     200: { json: myTeamResultSchema },

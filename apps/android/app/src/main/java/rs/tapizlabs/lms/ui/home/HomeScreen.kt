@@ -33,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.ui.graphics.Color
@@ -61,9 +62,11 @@ fun HomeScreen(
     displayName: String,
     notificationCount: Int,
     onOpenSubject: (Subject) -> Unit,
+    onOpenSubjectTab: (Subject, String) -> Unit,
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
     onGoSubjects: () -> Unit,
+    onGoLearning: (String) -> Unit,
     onGoCalendar: () -> Unit,
     onSearch: () -> Unit,
     onGoWeek: () -> Unit,
@@ -83,9 +86,8 @@ fun HomeScreen(
         "subjects" -> onGoSubjects()
         "calendar" -> onGoCalendar()
         "news" -> onGoNews()
+        "exams", "flashcards", "transcript", "academic-calendar" -> onGoLearning(id)
     } }
-    var selectedDay by remember { mutableStateOf(LocalDate.now()) }
-    var monthExpanded by remember { mutableStateOf(false) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
 
@@ -127,7 +129,7 @@ fun HomeScreen(
     ) { innerPadding ->
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
+        modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState).testTag("student-home-list"),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp,
             top = innerPadding.calculateTopPadding() + 12.dp,
@@ -137,7 +139,7 @@ fun HomeScreen(
     ) {
         item {
             rs.tapizlabs.lms.ui.components.DashboardHero(
-                greeting = greetingEyebrow(), name = displayName, date = todayLabel(),
+                greeting = greetingEyebrow(), name = displayName.substringBefore(' '), date = todayLabel(), institution = state.institution,
             )
         }
         state.error?.let { message -> item { ErrorBanner(message) } }
@@ -148,6 +150,10 @@ fun HomeScreen(
         if (state.loading) {
             item { SkeletonList(count = 6) }
             return@LazyColumn
+        }
+
+        item(key = "subject-hub") {
+            StudentSubjectHub(state, onOpenSubjectTab, onGoSubjects)
         }
 
         item(key = "tools") {
@@ -176,55 +182,6 @@ fun HomeScreen(
             item { AttendanceBars(withData) { onOpenSubject(it) } }
         }
 
-        // Calendar + agenda
-        item {
-            SectionHeader(strings.homeSectionSchedule, Icons.Outlined.CalendarMonth, modifier = Modifier.fillMaxWidth()) {
-                ExpandToggle(expanded = monthExpanded, onToggle = { monthExpanded = !monthExpanded })
-            }
-        }
-        item {
-            val marked = remember(state.agenda) {
-                state.agenda.mapNotNull { DateFormat.localDate(it.recordedAt) }.toSet()
-            }
-            // Smoothly cross-fade + expand between the week strip and the month grid.
-            AnimatedContent(
-                targetState = monthExpanded,
-                transitionSpec = {
-                    (fadeIn(Motion.enterTween(Motion.Normal)) + expandVertically(Motion.enterTween(Motion.Slow)))
-                        .togetherWith(fadeOut(Motion.exitTween(Motion.Fast)) + shrinkVertically(Motion.enterTween(Motion.Normal)))
-                },
-                label = "calendarExpand",
-            ) { expanded ->
-                if (expanded) {
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
-                        MonthCalendar(selected = selectedDay, onSelect = { selectedDay = it }, markedDays = marked)
-                    }
-                } else {
-                    CalendarStrip(selected = selectedDay, onSelect = { selectedDay = it })
-                }
-            }
-        }
-
-        run {
-                val dayAgenda = state.agenda.filter { sameDay(it.recordedAt, selectedDay) }
-                if (dayAgenda.isEmpty()) {
-                    item {
-                        GlassCard(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                strings.homeNoSessionsForDay,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = AppColors.textMuted,
-                            )
-                        }
-                    }
-                } else {
-                    items(dayAgenda, key = { "${it.subject.id}-${it.sessionId}" }) { item ->
-                        Box(Modifier.animateItem()) {
-                            AgendaCard(item) { onOpenSubject(item.subject) }
-                        }
-                    }
-                }
-        }
 
     }
     }

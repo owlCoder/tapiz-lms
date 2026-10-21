@@ -1,6 +1,8 @@
 package rs.tapizlabs.lms.core
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -69,8 +71,11 @@ class TtlCache<K : Any, V>(
             load.result.complete(delivered)
             delivered
         } catch (error: Throwable) {
-            mutex.withLock { if (inFlight[key] === load) inFlight.remove(key) }
-            load.result.completeExceptionally(error)
+            // A cancelled screen must still release followers of its shared request.
+            withContext(NonCancellable) {
+                mutex.withLock { if (inFlight[key] === load) inFlight.remove(key) }
+                load.result.completeExceptionally(error)
+            }
             throw error
         }
     }

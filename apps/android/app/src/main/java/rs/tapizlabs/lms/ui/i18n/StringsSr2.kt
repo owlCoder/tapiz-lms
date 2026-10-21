@@ -11,7 +11,7 @@ internal fun applySr2(s: Strings) {
         homeSectionQuickActions = "Brze prečice"
         homeQuickActionScan = "Skener"
         homeQuickActionMyScores = "Moji poeni"
-        homeQuickActionSubjects = "Predmeti"
+        homeQuickActionSubjects = "Svi predmeti"
         homeQuickActionAttendance = "Prisustvo"
         homeQuickActionCalendar = "Kalendar"
         homeSectionSchedule = "Raspored"
@@ -29,7 +29,7 @@ internal fun applySr2(s: Strings) {
         attendanceSectionBySubject = "Pregled po predmetu"
         attendanceNoData = "Nema podataka o prisustvu."
         attendanceRiskCountFormat = { n -> if (n == 1) "1 predmet u riziku" else "$n predmeta u riziku" }
-        attendanceRiskWarningBody = "Prisustvo je ispod 50%. Pazi na naredne termine."
+        attendanceRiskWarningBody = "Prekoračeno je pravilo prisustva na predmetu. Proveri naredne termine."
         attendanceRiskChipLabel = "rizik"
         attendanceScanStepOpen = "Otvori skener"
         attendanceScanStepAim = "Uperi na kod"

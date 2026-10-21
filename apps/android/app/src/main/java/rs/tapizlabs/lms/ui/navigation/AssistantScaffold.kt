@@ -149,6 +149,7 @@ internal fun AssistantScaffold(
                     onOpenReports = { navController.navigate(Routes.A_REPORTS) },
                     onReportsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                     onAvatar = { profileOpen = true },
+                    onOpenCalendar = { navController.navigate(Routes.learning("academic-calendar")) },
                     onOpenNews = { navController.navigate(Routes.NEWS) },
                     onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
                 )
@@ -169,10 +170,26 @@ internal fun AssistantScaffold(
                     onScanLogin = { scanLoginOpen = true },
                     onOpenLicense = { licenseOpen = true },
                     onOpenProfile = { profileOpen = true },
+                    onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
                     appLockVm = appLockVm,
                 )
             }
 
+            composable(Routes.LEARNING) {
+                rs.tapizlabs.lms.ui.learning.LearningScreen("academic-calendar", { navController.popBackStack() })
+            }
+            composable(Routes.NOTIFICATION_PREFERENCES) {
+                rs.tapizlabs.lms.ui.notifications.NotificationPreferencesScreen(onBack = { navController.popBackStack() })
+            }
+            composable(Routes.PRACTICAL, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+                rs.tapizlabs.lms.ui.practical.PracticalScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
+            }
+            composable(Routes.MATERIALS, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+                rs.tapizlabs.lms.ui.materials.MaterialsScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
+            }
+            composable(Routes.POSTS, arguments = listOf(navArgument("subjectId") { type = NavType.IntType })) { entry ->
+                rs.tapizlabs.lms.ui.posts.PostsScreen(entry.arguments?.getInt("subjectId") ?: 0, { navController.popBackStack() })
+            }
             composable(
                 route = Routes.A_SUBJECT_DETAIL,
                 arguments = listOf(
@@ -190,6 +207,9 @@ internal fun AssistantScaffold(
                     subjectId = id,
                     subjectName = name,
                     onBack = { navController.popBackStack() },
+                    onOpenPractical = { navController.navigate(Routes.practical(id)) },
+                    onOpenMaterials = { navController.navigate(Routes.materials(id)) },
+                    onOpenPosts = { navController.navigate(Routes.posts(id)) },
                     onOpenStudents = { year -> navController.navigate(Routes.assistantSubjectStudents(id, name, year)) },
                     onOpenAttendance = { year -> navController.navigate(Routes.assistantSubjectAttendance(id, name, year)) },
                     onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },

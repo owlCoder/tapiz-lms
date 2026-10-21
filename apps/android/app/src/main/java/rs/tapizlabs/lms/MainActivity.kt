@@ -2,6 +2,7 @@ package rs.tapizlabs.lms
 
 import android.graphics.Color as AndroidColor
 import android.graphics.drawable.ColorDrawable
+import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
 import android.view.Display
@@ -11,6 +12,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
@@ -57,7 +61,7 @@ class MainActivity : FragmentActivity() {
                     android.content.res.Configuration.UI_MODE_NIGHT_YES
         }
         window.setBackgroundDrawable(
-            ColorDrawable(if (dark) AndroidColor.parseColor("#0C0C0E") else AndroidColor.parseColor("#F7F7F8")),
+            ColorDrawable(if (dark) AndroidColor.parseColor("#0C0C0E") else AndroidColor.parseColor("#F5F7FA")),
         )
         enableEdgeToEdge()
         // Request the highest available refresh rate on 90/120 Hz displays.
@@ -84,7 +88,16 @@ class MainActivity : FragmentActivity() {
             val experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel()
             val experience by experienceVm.state.collectAsStateWithLifecycle()
             TapizStudentTheme(pref = pref, skin = skin, experience = experience) {
-                CompositionLocalProvider(LocalStrings provides stringsFor(language)) {
+                val systemUriHandler = LocalUriHandler.current
+                val safeUriHandler = remember(systemUriHandler) {
+                    object : UriHandler {
+                        override fun openUri(uri: String) {
+                            if (BuildConfig.LOCAL_TEST_MODE && !rs.tapizlabs.lms.core.isLocalTestHost(uri.toUri().host.orEmpty())) return
+                            systemUriHandler.openUri(uri)
+                        }
+                    }
+                }
+                CompositionLocalProvider(LocalStrings provides stringsFor(language), LocalUriHandler provides safeUriHandler) {
                     RootNavigation(appNavController = appNavController)
                 }
             }
