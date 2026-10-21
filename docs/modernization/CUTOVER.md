@@ -40,7 +40,9 @@ The owner decided that nothing beyond the 19 copied tables will be transferred.
    `DB_PASSWORD`/`DB_NAME=defaultdb`/`DB_SSL=true`/`DB_SSL_CA` (project CA).
    `main` fast-forwarded to `dev`; the push did not create a production deployment
    (same commit already built as Preview), so it was created through the Vercel API
-   from `main`. `/api/health`: database and cache connected.
+   from `main`. `/api/health`: database and cache connected. Production env also
+   got `INTEGRATION_HEALTH_TIMEOUT_MS=5000`: the mail service's `/api/ready` checks
+   SMTP and takes ~1.6 s, so the 2 s default marked email unavailable on `/status`.
 7. [x] Read-only smoke with production-signed tokens: assistant (subjects, score
    sheets incl. formulas, personalization, session lock), student (profile,
    enrolled subjects, points, agenda, license), faculty manager (students), super
