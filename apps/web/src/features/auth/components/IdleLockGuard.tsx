@@ -1,4 +1,5 @@
-// Full-screen lock overlay shown to privileged roles after 30 minutes of inactivity.
+// Full-screen lock overlay shown to privileged roles after inactivity (30 minutes by default;
+// assistants choose their own period in Settings).
 import { useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";

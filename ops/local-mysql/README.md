@@ -146,7 +146,7 @@ those limits locally.
 (`SHOW GLOBAL VARIABLES` / Valkey `INFO`, read only, 2026-10-21):
 
 - MySQL: 1 CPU, 1 GB, `innodb_buffer_pool_size=32M`, `max_connections=76`
-  (shared with boards, whiteboard, specs, cloud-status, sentinel and vault),
+  (LMS-only from now on: the other Tapiz products on that server are being shut down),
   Aiven's ANSI `sql_mode` (`ANSI_QUOTES`, `PIPES_AS_CONCAT`, `IGNORE_SPACE`,
   `STRICT_ALL_TABLES`), `sql_require_primary_key=ON`, server collation
   `utf8mb4_0900_ai_ci`, binlog with `sync_binlog=1`, verified TLS.

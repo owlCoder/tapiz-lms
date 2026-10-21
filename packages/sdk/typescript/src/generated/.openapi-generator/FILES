@@ -162,6 +162,7 @@ docs/AuthDeactivateAccountRequest.md
 docs/AuthGetAdminProfile200Response.md
 docs/AuthGetAssistantEmailPreferences200Response.md
 docs/AuthGetAssistantProfile200Response.md
+docs/AuthGetAssistantSessionLock200Response.md
 docs/AuthGetStudentEmailPreferences200Response.md
 docs/AuthGetStudentProfile200Response.md
 docs/AuthListActiveSessions200ResponseInner.md
@@ -186,6 +187,7 @@ docs/AuthTwoFAStatus200Response.md
 docs/AuthUpdateAssistantEmailPreferencesRequest.md
 docs/AuthUpdateAssistantProfileRequest.md
 docs/AuthUpdateAssistantProfileRequestEmail.md
+docs/AuthUpdateAssistantSessionLockRequest.md
 docs/AuthUpdateStudentEmailPreferencesRequest.md
 docs/AuthUpdateStudentProfileRequest.md
 docs/AuthVerify2faRequest.md
@@ -851,6 +853,7 @@ model/auth-deactivate-account-request.ts
 model/auth-get-admin-profile200-response.ts
 model/auth-get-assistant-email-preferences200-response.ts
 model/auth-get-assistant-profile200-response.ts
+model/auth-get-assistant-session-lock200-response.ts
 model/auth-get-student-email-preferences200-response.ts
 model/auth-get-student-profile200-response.ts
 model/auth-list-active-sessions200-response-inner.ts
@@ -875,6 +878,7 @@ model/auth-two-fastatus200-response.ts
 model/auth-update-assistant-email-preferences-request.ts
 model/auth-update-assistant-profile-request-email.ts
 model/auth-update-assistant-profile-request.ts
+model/auth-update-assistant-session-lock-request.ts
 model/auth-update-student-email-preferences-request.ts
 model/auth-update-student-profile-request.ts
 model/auth-verify2fa-request.ts

@@ -34,6 +34,8 @@ export const assistants = mysqlTable("assistants", {
   // `sql/migrations/2026-07-29_digest_cadence.sql`; existing opted-in assistants are backfilled to
   // 'weekly' there, so nobody's digest changes on deploy.
   digestCadence:              varchar("digestCadence", { length: 10 }).notNull().default("off"),
+  // Minutes of inactivity before the web app locks (Domain/models/IdleLock.ts: 5 min to 12 h).
+  idleLockMinutes:            int("idle_lock_minutes").notNull().default(30),
 });
 
 export const students = mysqlTable("students", {

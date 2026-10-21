@@ -36,6 +36,13 @@
       "when": 1792559838178,
       "tag": "0004_document_content_pointer",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1792588051487,
+      "tag": "0005_assistant_idle_lock",
+      "breakpoints": true
     }
   ]
 }

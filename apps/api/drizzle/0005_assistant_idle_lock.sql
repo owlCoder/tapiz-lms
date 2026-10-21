@@ -1,0 +1,1 @@
+ALTER TABLE `assistants` ADD `idle_lock_minutes` int DEFAULT 30 NOT NULL;

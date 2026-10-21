@@ -12,6 +12,13 @@ export interface AssistantEmailPreferencesDto {
   digestCadence: DigestCadence;
 }
 
+/** Inactivity lock setting with the bounds the client must respect (Domain/models/IdleLock.ts). */
+export interface AssistantSessionLockDto {
+  idleLockMinutes: number;
+  minMinutes: number;
+  maxMinutes: number;
+}
+
 /** Students' only email preference today — no per-session summary mail exists for them. */
 export interface StudentEmailPreferencesDto {
   digestCadence: DigestCadence;
@@ -26,4 +33,6 @@ export interface IAssistantAccountService {
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
   getEmailPreferences(assistantId: number): Promise<Result<AssistantEmailPreferencesDto>>;
   updateEmailPreferences(assistantId: number, dto: Partial<AssistantEmailPreferencesDto>): Promise<Result<void>>;
+  getSessionLock(assistantId: number): Promise<Result<AssistantSessionLockDto>>;
+  updateSessionLock(assistantId: number, idleLockMinutes: number): Promise<Result<void>>;
 }

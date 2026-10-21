@@ -152,6 +152,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authGetAdminProfile**](docs/AuthApi.md#authgetadminprofile) | **GET** /auth/admin-profile |
 *AuthApi* | [**authGetAssistantEmailPreferences**](docs/AuthApi.md#authgetassistantemailpreferences) | **GET** /auth/assistant-email-preferences |
 *AuthApi* | [**authGetAssistantProfile**](docs/AuthApi.md#authgetassistantprofile) | **GET** /auth/assistant-profile |
+*AuthApi* | [**authGetAssistantSessionLock**](docs/AuthApi.md#authgetassistantsessionlock) | **GET** /auth/assistant-session-lock |
 *AuthApi* | [**authGetStudentEmailPreferences**](docs/AuthApi.md#authgetstudentemailpreferences) | **GET** /auth/student-email-preferences |
 *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** /auth/student-profile |
 *AuthApi* | [**authListActiveSessions**](docs/AuthApi.md#authlistactivesessions) | **GET** /auth/sessions |
@@ -167,6 +168,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status |
 *AuthApi* | [**authUpdateAssistantEmailPreferences**](docs/AuthApi.md#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences |
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile |
+*AuthApi* | [**authUpdateAssistantSessionLock**](docs/AuthApi.md#authupdateassistantsessionlock) | **PATCH** /auth/assistant-session-lock |
 *AuthApi* | [**authUpdateStudentEmailPreferences**](docs/AuthApi.md#authupdatestudentemailpreferences) | **PATCH** /auth/student-email-preferences |
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile |
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa |
@@ -750,6 +752,7 @@ Class | Method | HTTP request | Description
  - [AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
  - [AuthGetAssistantEmailPreferences200Response](docs/AuthGetAssistantEmailPreferences200Response.md)
  - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
+ - [AuthGetAssistantSessionLock200Response](docs/AuthGetAssistantSessionLock200Response.md)
  - [AuthGetStudentEmailPreferences200Response](docs/AuthGetStudentEmailPreferences200Response.md)
  - [AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
  - [AuthListActiveSessions200ResponseInner](docs/AuthListActiveSessions200ResponseInner.md)
@@ -774,6 +777,7 @@ Class | Method | HTTP request | Description
  - [AuthUpdateAssistantEmailPreferencesRequest](docs/AuthUpdateAssistantEmailPreferencesRequest.md)
  - [AuthUpdateAssistantProfileRequest](docs/AuthUpdateAssistantProfileRequest.md)
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
+ - [AuthUpdateAssistantSessionLockRequest](docs/AuthUpdateAssistantSessionLockRequest.md)
  - [AuthUpdateStudentEmailPreferencesRequest](docs/AuthUpdateStudentEmailPreferencesRequest.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)

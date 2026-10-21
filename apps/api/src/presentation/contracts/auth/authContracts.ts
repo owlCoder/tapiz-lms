@@ -12,13 +12,14 @@ import {
   resetStudentPasswordSchema,
   toggle2faSchema,
   updateAssistantEmailPreferencesSchema,
+  updateAssistantSessionLockSchema,
   updateStudentEmailPreferencesSchema,
   updateAssistantProfileSchema,
   updateStudentProfileSchema,
   verify2faSchema,
 } from "../../schemas/auth/authSchemas";
 import { entityIdParamSchema } from "../../schemas/institution/institutionSchemas";
-import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, activeSessionSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, assistantSessionLockSchema, activeSessionSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
 import { MAX_STUDENT_APPROVAL_BATCH } from "../../../Domain/services/student/IStudentApprovalService";
 
 const sessionFamilyParamSchema = z.object({ id: z.string().uuid() });
@@ -259,6 +260,35 @@ export const updateAssistantEmailPreferencesContract = defineContract({
   }, [400, 401, 403]),
 });
 
+/** Inactivity lock ("Sesija je zaključana") for teaching staff, chosen in Settings: 5 min to 12 h. */
+export const getAssistantSessionLockContract = defineContract({
+  operationId: "authGetAssistantSessionLock",
+  tags: ["auth"],
+  method: "get",
+  path: "/assistant-session-lock",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({
+    200: { json: assistantSessionLockSchema },
+  }, [401, 403, 404]),
+});
+
+export const updateAssistantSessionLockContract = defineContract({
+  operationId: "authUpdateAssistantSessionLock",
+  tags: ["auth"],
+  method: "patch",
+  path: "/assistant-session-lock",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: updateAssistantSessionLockSchema, contentType: "application/json" },
+  responses: withErrors({
+    200: { json: successEnvelopeSchema() },
+  }, [400, 401, 403]),
+});
+
 export const deactivateAccountContract = defineContract({
   operationId: "authDeactivateAccount",
   tags: ["auth"],
@@ -426,6 +456,8 @@ export const authContractManifest = defineContractRouter({
     updateAssistantProfileContract,
     getAssistantEmailPreferencesContract,
     updateAssistantEmailPreferencesContract,
+    getAssistantSessionLockContract,
+    updateAssistantSessionLockContract,
     getStudentEmailPreferencesContract,
     updateStudentEmailPreferencesContract,
     deactivateAccountContract,

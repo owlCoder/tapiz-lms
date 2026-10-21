@@ -92,6 +92,12 @@ export const assistantEmailPreferencesSchema = z.object({
   digestCadence: z.enum(DIGEST_CADENCES),
 });
 
+export const assistantSessionLockSchema = z.object({
+  idleLockMinutes: z.int(),
+  minMinutes: z.int(),
+  maxMinutes: z.int(),
+});
+
 /** Students' only email preference today — see `updateStudentEmailPreferencesSchema`. */
 export const studentEmailPreferencesSchema = z.object({
   digestCadence: z.enum(DIGEST_CADENCES),

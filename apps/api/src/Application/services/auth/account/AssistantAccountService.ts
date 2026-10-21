@@ -10,12 +10,14 @@ import {
 } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import {
   AssistantEmailPreferencesDto,
+  AssistantSessionLockDto,
   IAssistantAccountService,
 } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { SALT_ROUNDS, PUBLIC_CLIENT_URL } from "../../../../shared/config";
+import { IDLE_LOCK_MAX_MINUTES, IDLE_LOCK_MIN_MINUTES, isValidIdleLockMinutes } from "../../../../Domain/models/IdleLock";
 import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
 
 export class AssistantAccountService implements IAssistantAccountService {
@@ -100,6 +102,18 @@ export class AssistantAccountService implements IAssistantAccountService {
 
     if (Object.keys(patch).length === 0) return Ok(undefined);
     return this.assistantRepo.updateEmailPreferences(assistantId, patch);
+  }
+
+  async getSessionLock(assistantId: number): Promise<Result<AssistantSessionLockDto>> {
+    const result = await this.assistantRepo.getIdleLockMinutes(assistantId);
+    if (!result.ok) return result;
+    if (result.value === null) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
+    return Ok({ idleLockMinutes: result.value, minMinutes: IDLE_LOCK_MIN_MINUTES, maxMinutes: IDLE_LOCK_MAX_MINUTES });
+  }
+
+  async updateSessionLock(assistantId: number, idleLockMinutes: number): Promise<Result<void>> {
+    if (!isValidIdleLockMinutes(idleLockMinutes)) return ErrCode(MessageCode.VALIDATION_ERROR);
+    return this.assistantRepo.updateIdleLockMinutes(assistantId, idleLockMinutes);
   }
 
   async deactivate(assistantId: number, password: string): Promise<Result<void>> {

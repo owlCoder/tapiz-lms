@@ -7,7 +7,7 @@ import type { UpdateStudentProfileDto } from "../../dto/auth/UpdateStudentProfil
 import type { UpdateAssistantProfileDto } from "../../dto/auth/UpdateAssistantProfileDto";
 import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
-import type { AssistantEmailPreferencesDto, StudentEmailPreferencesDto } from "./account/IAssistantAccountService";
+import type { AssistantEmailPreferencesDto, AssistantSessionLockDto, StudentEmailPreferencesDto } from "./account/IAssistantAccountService";
 import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
 import type { ActiveSessionDto } from "../../dto/auth/ActiveSessionDto";
 
@@ -41,6 +41,8 @@ export interface IAuthService {
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>>;
   getAssistantEmailPreferences(assistantId: number): Promise<Result<AssistantEmailPreferencesDto>>;
   updateAssistantEmailPreferences(assistantId: number, dto: Partial<AssistantEmailPreferencesDto>): Promise<Result<void>>;
+  getAssistantSessionLock(assistantId: number): Promise<Result<AssistantSessionLockDto>>;
+  updateAssistantSessionLock(assistantId: number, idleLockMinutes: number): Promise<Result<void>>;
   getStudentEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
   updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 

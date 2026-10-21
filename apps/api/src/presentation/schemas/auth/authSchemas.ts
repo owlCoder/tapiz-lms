@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DIGEST_CADENCES } from "../../../Domain/models/DigestCadence";
+import { IDLE_LOCK_MAX_MINUTES, IDLE_LOCK_MIN_MINUTES } from "../../../Domain/models/IdleLock";
 
 // Shared password rule. bcrypt reads only the first 72 *bytes* and silently ignores the rest, so the
 // limit is checked on the UTF-8 length: "ž" or Cyrillic letters take 2 bytes, emoji 4. max(72) stays
@@ -77,6 +78,10 @@ export const updateAssistantEmailPreferencesSchema = z.object({
    */
   weeklyDigestEmailEnabled: z.boolean().optional(),
   digestCadence: z.enum(DIGEST_CADENCES).optional(),
+});
+
+export const updateAssistantSessionLockSchema = z.object({
+  idleLockMinutes: z.number().int().min(IDLE_LOCK_MIN_MINUTES).max(IDLE_LOCK_MAX_MINUTES),
 });
 
 /** Students have exactly one email preference today: how often they want their digest. */

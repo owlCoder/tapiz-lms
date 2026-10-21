@@ -138,6 +138,16 @@ export const authService = {
   }) =>
     authApi.authUpdateAssistantEmailPreferences(data),
 
+  /**
+   * Minutes of inactivity before the web app locks for an assistant ("Sesija je zaključana"),
+   * with the bounds the API accepts (5 min to 12 h).
+   */
+  getAssistantSessionLock: () =>
+    authApi.authGetAssistantSessionLock(),
+
+  updateAssistantSessionLock: (idleLockMinutes: number) =>
+    authApi.authUpdateAssistantSessionLock({ idleLockMinutes }),
+
   /** Digest cadence (#71) — a student's only email preference. */
   getStudentEmailPreferences: () =>
     authApi.authGetStudentEmailPreferences(),

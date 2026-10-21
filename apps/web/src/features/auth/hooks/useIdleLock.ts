@@ -1,4 +1,6 @@
 // Locks the app for privileged roles after a period of inactivity, requiring a password re-entry.
+// Assistants choose the period in Settings (5 min to 12 h, stored in the database); faculty
+// managers and admins keep the 30 minute default.
 // Also locks proactively when the access token itself has expired (or is about to), so a staff
 // member who leaves a tab open for hours sees the same re-auth prompt on refocus instead of acting
 // on a stale dashboard and only discovering the dead token when a real request 401s.
@@ -7,8 +9,8 @@ import { jwtDecode } from "jwt-decode";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "./useAuth";
 import { STAFF_ROLES } from "../../../types/UserRole";
+import { DEFAULT_IDLE_LOCK_MINUTES, readStoredIdleLockMinutes, useSessionLockSetting } from "./useSessionLockSetting";
 
-const IDLE_LIMIT_MS = 30 * 60_000;
 const CHECK_INTERVAL_MS = 30_000;
 const ACTIVITY_WRITE_THROTTLE_MS = 5_000;
 export const IDLE_LOCK_STORAGE_KEY = "idleLock:lastActivity";
@@ -41,12 +43,18 @@ function isTokenExpiredOrStale(token: string): boolean {
 export function useIdleLock() {
   const { user } = useAuth();
   const enabled = !!user && LOCKED_ROLES.includes(user.role);
+  const isAssistant = user?.role === "assistant";
+  const { data: setting } = useSessionLockSetting(user?.sub, enabled && isAssistant);
+  const limitMinutes = isAssistant
+    ? setting?.idleLockMinutes ?? (user?.sub !== undefined ? readStoredIdleLockMinutes(user.sub) : null) ?? DEFAULT_IDLE_LOCK_MINUTES
+    : DEFAULT_IDLE_LOCK_MINUTES;
+  const idleLimitMs = limitMinutes * 60_000;
 
   // Locks immediately on load too, so a refresh can't bypass the lock.
   const [locked, setLocked] = useState(() => {
     if (!enabled) return false;
     const last = readLastActivity();
-    return (last !== null && Date.now() - last > IDLE_LIMIT_MS) || isTokenExpiredOrStale(user!.token);
+    return (last !== null && Date.now() - last > idleLimitMs) || isTokenExpiredOrStale(user!.token);
   });
   const lastWriteRef = useRef(0);
 
@@ -65,7 +73,7 @@ export function useIdleLock() {
 
     const check = () => {
       const last = readLastActivity();
-      if (last !== null && Date.now() - last > IDLE_LIMIT_MS) { setLocked(true); return; }
+      if (last !== null && Date.now() - last > idleLimitMs) { setLocked(true); return; }
       if (user && isTokenExpiredOrStale(user.token)) setLocked(true);
     };
 
@@ -83,7 +91,7 @@ export function useIdleLock() {
       clearInterval(intervalId);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [enabled, locked, user]);
+  }, [enabled, locked, user, idleLimitMs]);
 
   // Re-verifies the password against the login endpoint; a resolved call
   // (token or a 2FA challenge) proves the password is correct. Throws on 401.

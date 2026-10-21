@@ -25,6 +25,9 @@ export interface IAssistantRepository {
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
   updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>>;
   getEmailPreferences(id: number): Promise<Result<AssistantEmailPreferences | null>>;
+  /** null when the assistant does not exist. */
+  getIdleLockMinutes(id: number): Promise<Result<number | null>>;
+  updateIdleLockMinutes(id: number, minutes: number): Promise<Result<void>>;
   /** Active assistants opted into the weekly digest — a single filtered query instead of findAll() + N getEmailPreferences() calls. */
   findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>>;
   deactivate(id: number): Promise<Result<void>>;

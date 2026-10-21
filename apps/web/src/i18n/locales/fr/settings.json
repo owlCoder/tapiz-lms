@@ -147,7 +147,15 @@
     "activityTitle": "Sessions et activité",
     "activityDesc": "Consultez les appareils et les lieux où votre compte a été utilisé.",
     "connectionsTitle": "Connexion et applications",
-    "connectionsDesc": "Connectez un autre appareil par QR code et contrôlez les applications associées."
+    "connectionsDesc": "Connectez un autre appareil par QR code et contrôlez les applications associées.",
+    "sessionLock": {
+      "title": "Verrouillage automatique",
+      "desc": "Après cette durée d’inactivité, l’application se verrouille et demande votre mot de passe.",
+      "minutes": "{{count}} min",
+      "hours": "{{count}} h",
+      "saveError": "Le réglage n’a pas été enregistré. Réessayez.",
+      "loading": "Chargement…"
+    }
   },
   "sessions": {
     "current": "Cet appareil",

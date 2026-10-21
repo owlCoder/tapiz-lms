@@ -123,6 +123,20 @@ export class AssistantRepository implements IAssistantRepository {
     });
   }
 
+  getIdleLockMinutes(id: number): Promise<Result<number | null>> {
+    return repoTry("AssistantRepository.getIdleLockMinutes", MessageCode.INTERNAL_ERROR, async () => {
+      const rows = await this.db.select({ minutes: assistants.idleLockMinutes })
+        .from(assistants).where(eq(assistants.id, id)).limit(1);
+      return rows[0]?.minutes ?? null;
+    });
+  }
+
+  updateIdleLockMinutes(id: number, minutes: number): Promise<Result<void>> {
+    return repoTry("AssistantRepository.updateIdleLockMinutes", MessageCode.INTERNAL_ERROR, async () => {
+      await this.db.update(assistants).set({ idleLockMinutes: minutes }).where(eq(assistants.id, id));
+    });
+  }
+
   deactivate(id: number): Promise<Result<void>> {
     return repoTry("AssistantRepository.deactivate", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(assistants).set({ isActive: false }).where(eq(assistants.id, id));
