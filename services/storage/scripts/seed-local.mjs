@@ -30,7 +30,7 @@ async function main() {
      VALUES ('', $1, $2, 'seed-script')
      ON CONFLICT (scope_prefix) DO UPDATE SET allowed_ext = EXCLUDED.allowed_ext, allowed_mime = EXCLUDED.allowed_mime`,
     [
-      ["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "png", "jpg", "jpeg", "gif", "zip"],
+      ["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "png", "jpg", "jpeg", "gif", "webp", "json", "zip"],
       [
         "application/pdf",
         "application/msword",
@@ -43,6 +43,8 @@ async function main() {
         "image/png",
         "image/jpeg",
         "image/gif",
+        "image/webp",
+        "application/json",
         "application/zip",
         "application/x-zip-compressed",
       ],

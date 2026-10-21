@@ -100,12 +100,14 @@ const SIGNATURES: { ext: string; sniff: Sniffer }[] = [
   { ext: "png", sniff: (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) },
   { ext: "jpg", sniff: (b) => b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])) },
   { ext: "gif", sniff: (b) => ["GIF87a", "GIF89a"].includes(b.subarray(0, 6).toString("latin1")) },
+  { ext: "webp", sniff: (b) => b.subarray(0, 4).toString("latin1") === "RIFF" && b.subarray(8, 12).toString("latin1") === "WEBP" },
   // Zip-based: plain zip AND all OOXML formats (docx/xlsx/pptx) share this signature —
   // see documented limitation above.
   { ext: "zip", sniff: (b) => b.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04])) },
 ];
 
 const OOXML_EXTS = new Set(["docx", "xlsx", "pptx", "zip"]);
+const TEXT_EXTS = new Set(["txt", "json"]);
 
 /**
  * Best-effort magic-bytes family check. Returns the detected "family" ext
@@ -140,6 +142,6 @@ export function contentMatchesDeclaredExt(declaredExt: string, buf: Buffer): boo
   if (detected === null) return false;
   if (detected === declaredExt) return true;
   if (detected === "zip" && OOXML_EXTS.has(declaredExt)) return true;
-  if (detected === "text" && declaredExt === "txt") return true;
+  if (detected === "text" && TEXT_EXTS.has(declaredExt)) return true;
   return false;
 }
