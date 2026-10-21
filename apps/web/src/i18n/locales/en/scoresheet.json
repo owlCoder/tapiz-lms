@@ -155,7 +155,7 @@
     "matchCountZero": "No students match the condition",
     "showInTable": "Show in table",
     "reset": "Reset",
-    "activeModeBanner": "Filter active â only filtered rows are shown (read-only)"
+    "activeModeBanner": "Filter active: only filtered rows are shown (read-only)"
   },
   "toasts": {
     "columnDeleted": "Column deleted.",
@@ -194,10 +194,10 @@
     "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
     "doneBtn": "Done",
     "sourceLabel": "Source sheet",
-    "selectSource": "â Select â",
+    "selectSource": "- Select -",
     "mappingLabel": "Column mapping",
     "noNumericCols": "No numeric columns.",
-    "skipCol": "â Skip â",
+    "skipCol": "- Skip -",
     "btnLoading": "Transferring...",
     "btnLabel": "Transfer points",
     "cancelBtn": "Cancel",
@@ -235,7 +235,7 @@
     "colRemoved": "Column {{name}} removed",
     "rowAdded": "Added",
     "rowRemoved": "Removed",
-    "tableSummary": "Tabular diff view â¢ {{rows}} rows, {{cols}} columns",
+    "tableSummary": "Tabular diff view • {{rows}} rows, {{cols}} columns",
     "legendAdded": "Added",
     "legendRemoved": "Removed",
     "legendChanged": "Changed",
@@ -364,12 +364,12 @@
     "graded": "Graded",
     "max": "Max",
     "min": "Min",
-    "passed": "Passed â¥{{threshold}}",
+    "passed": "Passed ≥{{threshold}}",
     "distribution": "Distribution",
-    "range0": "0â25%",
-    "range1": "25â50%",
-    "range2": "50â75%",
-    "range3": "75â100%"
+    "range0": "0–25%",
+    "range1": "25–50%",
+    "range2": "50–75%",
+    "range3": "75–100%"
   },
   "copyColumns": {
     "title": "Copy columns",

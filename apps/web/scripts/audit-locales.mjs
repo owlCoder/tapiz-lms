@@ -2,9 +2,10 @@
 import { join, relative, sep } from "node:path";
 
 const root = join(process.cwd(), "src", "i18n", "locales");
-const mojibakePattern = /(Ã.|Â.|â€¦|â€”|â€)/;
+// UTF-8 read as cp1252 ("â€”") or as Latin-1 ("â" + invisible C1 characters, e.g. a broken "—").
+const mojibakePattern = /(Ã.|Â.|â€¦|â€”|â€|[âÃÅÄ][\u0080-¿])/;
 const replacementPattern = /�/;
-const controlPattern = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/;
+const controlPattern = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u0080-\u009F]/;
 
 function walk(dir) {
   const entries = readdirSync(dir);

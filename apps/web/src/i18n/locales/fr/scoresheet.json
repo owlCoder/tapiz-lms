@@ -144,7 +144,7 @@
     "matchCountZero": "Aucun étudiant ne correspond à la condition",
     "showInTable": "Afficher dans le tableau",
     "reset": "Réinitialiser",
-    "activeModeBanner": "Filtre actif - seules les lignes filtrées sont affichées (lecture seule)"
+    "activeModeBanner": "Filtre actif : seules les lignes filtrées sont affichées (lecture seule)"
   },
   "toasts": {
     "columnDeleted": "Colonne supprimée.",

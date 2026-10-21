@@ -144,7 +144,7 @@
     "matchCountZero": "Nincs a feltételnek megfelelő hallgató",
     "showInTable": "Megjelenítés a táblában",
     "reset": "Visszaállítás",
-    "activeModeBanner": "A szűrő aktív - csak a szűrt sorok láthatók (csak olvasható)"
+    "activeModeBanner": "A szűrő aktív: csak a szűrt sorok láthatók (csak olvasható)"
   },
   "toasts": {
     "columnDeleted": "Oszlop törölve.",
