@@ -35,8 +35,9 @@ function hasRuntimeIdentityMisconfig(): boolean {
 const HEALTH_CACHE_TTL = 120;
 const HEALTH_CACHE_KEY = cacheKey("health", "full");
 
-// Pending attendance never expires (quiz submissions still expire after 72h). No flush in the last
-// 6h means the external cron is likely broken: accepted scans are waiting instead of being saved.
+// Pending attendance and quiz submissions never expire; each write schedules its own flush
+// (writeBehindFlush.ts). No successful flush in the last 6h means both that path and the
+// safety-net cron are failing: accepted writes are waiting instead of being saved.
 const FLUSH_STALE_THRESHOLD_MS = 6 * 3600 * 1000;
 
 async function flushHealth(): Promise<Record<string, { lastRun: string | null; stale: boolean }>> {
