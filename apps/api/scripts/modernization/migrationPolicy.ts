@@ -36,6 +36,7 @@ const explicitPolicies: Record<string, TablePolicy> = {
   score_columns: migrate("gradebook", "Current score columns are in scope."),
   score_rows: migrate("gradebook", "All current score rows are in scope, including rows without a linked student."),
   score_cells: migrate("gradebook", "Current score cells are in scope."),
+  plan_definitions: migrate("plans", "Plan definitions (feature gates and limits) are in scope; without them every feature-gated route is denied after cutover."),
 
   refresh_tokens: review("Security state is not copied: existing live sessions must not be reused after migration."),
 

@@ -107,8 +107,11 @@ services:
         condition: service_healthy
       minio:
         condition: service_started
+      storage-postgres:
+        condition: service_healthy
     ports:
       - "127.0.0.1:13306:13306"
+      - "127.0.0.1:15432:15432"
       - "127.0.0.1:16379:16379"
       - "127.0.0.1:19000:19000"
       - "127.0.0.1:19001:19001"

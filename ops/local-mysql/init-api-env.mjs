@@ -5,7 +5,10 @@ import { dirname, join } from "node:path";
 
 // Writes ops/local-mysql/api.env for running apps/api against the isolated local stack.
 // Fresh secrets every time; production values are never copied. Mail, storage, PDF/Excel,
-// mailbox, telemetry and webhook targets stay unset so the local API cannot reach real services.
+// mailbox and telemetry targets are written EMPTY rather than left out: `src/index.ts` imports
+// `dotenv/config`, which fills every missing key from apps/api/.env, and that file may hold real
+// service URLs. An explicit empty value is never overwritten. (init-storage-env.mjs later points
+// STORAGE_SERVICE_URL at the local storage service.)
 const directory = dirname(fileURLToPath(import.meta.url));
 const infra = Object.fromEntries((await readFile(join(directory, ".env"), "utf8"))
   .split("\n").map((line) => /^([A-Z_]+)=(.*)$/.exec(line)).filter(Boolean).map((m) => [m[1], m[2]]));
@@ -21,6 +24,8 @@ const contents = [
   `DB_USER=${infra.MYSQL_USER}`,
   `DB_PASSWORD=${infra.MYSQL_PASSWORD}`,
   "DB_NAME=tapiz_app",
+  "DB_SSL=false",
+  "DB_SSL_CA=",
   "DB_POOL_MAX=10",
   "VALKEY_URL=redis://127.0.0.1:16379",
   "CACHE_PREFIX=tapiz-local",
@@ -33,6 +38,9 @@ const contents = [
   "WEBAUTHN_RP_ID=localhost",
   "WEBAUTHN_ORIGINS=http://localhost:5173",
   "LOG_LEVEL=info",
+  ...["MAIL_SERVICE_URL", "MAIL_SERVICE_SECRET", "MAILBOX_SERVICE_URL", "MAILBOX_SERVICE_SECRET",
+    "PDF_SERVICE_URL", "PDF_SERVICE_SECRET", "EXCEL_SERVICE_URL", "TELEMETRY_URL", "TELEMETRY_KEY",
+    "OAUTH_CLIENTS", "ABLY_API_KEY", "DATABASE_URL", "STORAGE_SERVICE_URL", "STORAGE_SERVICE_SECRET"].map((name) => `${name}=`),
   "",
 ].join("\n");
 

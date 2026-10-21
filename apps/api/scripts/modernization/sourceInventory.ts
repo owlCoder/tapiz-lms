@@ -7,7 +7,7 @@ import { policyForTable } from "./migrationPolicy";
 
 // Immutable reviewed PostgreSQL source metadata. Runtime MySQL schema changes must not
 // silently change which source columns/types/rows the migration reads or compares.
-const SOURCE_SHA256 = "3424593a270fb715cff51818d3caa687c5d47695f91182e19c28d4826aebf6f1";
+const SOURCE_SHA256 = "2e5183ff4e69991dc3296d08af0e615502c10f6ef75deba49048f0527c98d91f";
 const envelope = z.object({ metadataOnly: z.literal(true), tables: z.array(z.object({
   name: z.string(), schema: z.string(), disposition: z.enum(["migrate", "exclude", "review"]),
   rowSelection: z.string(), columns: z.array(z.object({ name: z.string(), type: z.string() })),

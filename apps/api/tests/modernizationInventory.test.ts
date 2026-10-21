@@ -56,7 +56,7 @@ test("native runtime covers reviewed source domains and source constraints stay 
 test("requested migration scope is explicit, while every other table remains review", () => {
   const inventory = buildSchemaInventory();
   const byName = new Map(inventory.tables.map((table) => [table.name, table]));
-  for (const table of ["universities", "faculties", "departments", "chairs", "study_programs", "assistants", "students", "super_admins", "faculty_managers", "webauthn_credentials", "subjects", "student_subjects", "subject_assistants", "score_sheets", "score_columns", "score_rows", "score_cells"]) {
+  for (const table of ["universities", "faculties", "departments", "chairs", "study_programs", "assistants", "students", "super_admins", "faculty_managers", "webauthn_credentials", "subjects", "student_subjects", "subject_assistants", "score_sheets", "score_columns", "score_rows", "score_cells", "plan_definitions"]) {
     assert.equal(byName.get(table)?.disposition, "migrate", `${table} should be in explicit migration scope`);
   }
   assert.equal(byName.get("licenses")?.disposition, "migrate");

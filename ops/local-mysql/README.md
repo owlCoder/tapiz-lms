@@ -20,8 +20,8 @@ collation (`utf8mb4_0900_ai_ci`); it was not changed. A fresh volume will create
 the database from the configured server defaults. Foreign-key behavior, indexes
 and collations still need review per column before any schema migration.
 The Storage metadata database is named and owned separately as
-`tapiz_storage_local`; it has no host-published port and no schema has been
-created in it by this Compose file.
+`tapiz_storage_local`; the gateway publishes it on `127.0.0.1:15432` for the
+locally run Storage service (see "Local Tapiz Storage" below).
 
 ## Start
 
@@ -43,15 +43,13 @@ node --input-type=module -e 'import { randomBytes } from "node:crypto"; import {
 `init-env.mjs` writes random credentials to `ops/local-mysql/.env` with mode
 `0600`. It uses exclusive creation and exits without changing an existing file.
 Compose requests loopback port bindings for MySQL `127.0.0.1:13306`, Valkey
-`127.0.0.1:16379`, MinIO S3 API `127.0.0.1:19000`, and MinIO console
-`127.0.0.1:19001`. A fixed Nginx TCP gateway publishes those four loopback
+`127.0.0.1:16379`, Storage PostgreSQL `127.0.0.1:15432`, MinIO S3 API
+`127.0.0.1:19000`, and MinIO console `127.0.0.1:19001`. A fixed Nginx TCP gateway publishes those four loopback
 ports and forwards each to its one named backend on the private internal
-network. MySQL, Valkey, and MinIO have no published ports. Only the gateway is
+network. MySQL, Valkey, Storage PostgreSQL and MinIO have no published ports. Only the gateway is
 also attached to a separate bridge for host port forwarding; its Nginx stream
-configuration has four fixed listeners and four fixed destinations, with no
-HTTP CONNECT or user-controlled destination resolution. Storage metadata
-PostgreSQL has no host port and is reachable to other attached containers as
-`storage-postgres:5432`.
+configuration has five fixed listeners and five fixed destinations, with no
+HTTP CONNECT or user-controlled destination resolution.
 
 The MinIO initialization container creates the configured bucket idempotently.
 The container retries temporary endpoint startup failures for up to 60 seconds,
@@ -104,3 +102,34 @@ after confirming the exact local project and volume names.
 This stack contains no production URLs, external networks, automatic SQL
 migrations, API/web processes, or email, billing, webhook, and telemetry
 integrations.
+
+## Local API isolation
+
+`init-api-env.mjs` writes `api.env` with every outbound service target (mail,
+mailbox, PDF, Excel, telemetry, storage, OAuth clients) set to an explicit
+empty value and `DB_SSL=false`. This matters: `src/index.ts` imports
+`dotenv/config`, which fills every key missing from the process environment
+from `apps/api/.env`, and that file can hold real service URLs. The
+`dev:local` and `local:smoke` scripts also pass
+`dotenv_config_path=../../ops/local-mysql/api.env`, so dotenv never reads
+`apps/api/.env` on the local path. When starting the API by hand, use the same
+argument.
+
+## Local Tapiz Storage
+
+Document bodies and editor images go through the real Storage service
+(`tapiz-services/storage`), run locally against `tapiz_storage_local` and MinIO:
+
+```sh
+node ops/local-mysql/init-storage-env.mjs   # once; writes storage.env, points api.env at http://127.0.0.1:3005
+docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml exec -T storage-postgres \
+  sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION IF NOT EXISTS pg_trgm"'
+cd ../tapiz-services/storage
+set -a; . ../../tapiz-lms/ops/local-mysql/storage.env; set +a
+npx drizzle-kit push --force && node scripts/seed-local.mjs
+../../tapiz-lms/node_modules/.bin/tsx --env-file=../../tapiz-lms/ops/local-mysql/storage.env src/index.ts
+```
+
+`storage.env` and the API's `STORAGE_SERVICE_SECRET` share one fresh random
+secret; the admin plane shares the local API's `JWT_SECRET`. Nothing points at
+production storage or R2.

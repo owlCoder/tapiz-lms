@@ -5,7 +5,7 @@ const CORE_TABLES = [
   "universities", "faculties", "departments", "chairs", "study_programs", "licenses",
   "assistants", "students", "super_admins", "faculty_managers", "webauthn_credentials",
   "subjects", "student_subjects", "subject_assistants", "score_sheets", "score_columns",
-  "score_rows", "score_cells",
+  "score_rows", "score_cells", "plan_definitions",
 ] as const;
 
 type Table = SchemaInventory["tables"][number];

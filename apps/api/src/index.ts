@@ -35,7 +35,7 @@ void Promise.allSettled([
   pool.query("SELECT 1"),
   getReadyValkeyClient().then((client) => client.ping()),
 ]).then((results) => {
-  if (results[0].status === "rejected") logger.warn("PostgreSQL warm-up failed; readiness will retry", results[0].reason);
+  if (results[0].status === "rejected") logger.warn("MySQL warm-up failed; readiness will retry", results[0].reason);
   if (results[1].status === "rejected") logger.warn("Valkey warm-up failed; readiness will retry", results[1].reason);
 });
 

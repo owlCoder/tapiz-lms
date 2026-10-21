@@ -5,11 +5,11 @@ import { compileCoreMysqlDdl, coreTableOrder } from "../../scripts/modernization
 
 const inventory = buildSchemaInventory();
 
-test("emits all and only the 18 approved core tables in FK-safe order", () => {
+test("emits all and only the 19 approved core tables in FK-safe order", () => {
   const ddl = compileCoreMysqlDdl(inventory);
   const created = [...ddl.matchAll(/CREATE TABLE `([^`]+)`/g)].map((match) => match[1]);
-  assert.equal(created.length, 18);
-  assert.equal(new Set(created).size, 18);
+  assert.equal(created.length, 19);
+  assert.equal(new Set(created).size, 19);
   assert.ok(created.indexOf("universities") < created.indexOf("faculties"));
   assert.ok(created.indexOf("faculties") < created.indexOf("departments"));
   assert.ok(created.indexOf("departments") < created.indexOf("chairs"));

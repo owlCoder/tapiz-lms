@@ -2,9 +2,9 @@
   "source": "apps/api/src/Infrastructure/db/schema/index.ts",
   "metadataOnly": true,
   "policySummary": {
-    "migrate": 18,
+    "migrate": 19,
     "exclude": 24,
-    "review": 84
+    "review": 83
   },
   "migrationBoundaryForeignKeys": [],
   "semanticLinks": [
@@ -11486,10 +11486,10 @@
     {
       "name": "plan_definitions",
       "schema": "public",
-      "disposition": "review",
-      "rowSelection": "review",
-      "policyGroup": "unresolved",
-      "policyReason": "Outside the explicitly approved migration scope; requires an explicit decision.",
+      "disposition": "migrate",
+      "rowSelection": "all",
+      "policyGroup": "plans",
+      "policyReason": "Plan definitions (feature gates and limits) are in scope; without them every feature-gated route is denied after cutover.",
       "columns": [
         {
           "name": "id",
