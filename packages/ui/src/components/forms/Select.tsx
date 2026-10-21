@@ -59,9 +59,12 @@ function parseOptions(children: ReactNode, group?: string): ParsedOption[] {
         disabled?: boolean;
         "data-meta"?: string;
       };
+      const label = optionText(props.children);
       result.push({
-        value: String(props.value ?? ""),
-        label: optionText(props.children),
+        // As in a native <select>, an option without a value attribute takes its text as the value.
+        // Defaulting to "" gave every such option the same value, so all of them showed as selected.
+        value: props.value !== undefined ? String(props.value) : label,
+        label,
         meta: props["data-meta"],
         disabled: props.disabled,
         group,

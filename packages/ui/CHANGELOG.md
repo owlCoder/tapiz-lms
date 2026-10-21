@@ -6,6 +6,9 @@ The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is
 
 ## [Unreleased]
 
+### Fixed
+- `Select`: an `<option>` without a `value` uses its text as the value, as a native select does. They all got `""` before, so every such option showed as selected (enrollment year in the add/edit student panels).
+
 ### Added
 - `Button variant="ghost-danger"`: neutral at rest, warn tone on hover/focus. For destructive actions repeated on every row of a table or card list, where a full red button per row turns the whole column red.
 - `--color-cat-violet`: a categorical data hue (fourth series color) so categories such as session types do not borrow status colors. Not for interface chrome.
