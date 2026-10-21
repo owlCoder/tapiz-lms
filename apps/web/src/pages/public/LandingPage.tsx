@@ -16,20 +16,20 @@ export default function LandingPage() {
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://tapiz.site/#organization",
+              "@id": "https://tapizlms.vercel.app/#organization",
               name: "Tapiz Labs",
-              url: "https://tapiz.site/",
-              logo: "https://tapiz.site/icon.svg",
+              url: "https://tapizlms.vercel.app/",
+              logo: "https://tapizlms.vercel.app/icon.svg",
             },
             {
               "@type": "SoftwareApplication",
-              "@id": "https://tapiz.site/#lms",
+              "@id": "https://tapizlms.vercel.app/#lms",
               name: "Tapiz LMS",
-              url: "https://tapiz.site/",
+              url: "https://tapizlms.vercel.app/",
               applicationCategory: "EducationalApplication",
               operatingSystem: "Web, Android",
               inLanguage: ["sr-Latn-RS", "sr-Cyrl-RS", "en", "fr", "hu"],
-              publisher: { "@id": "https://tapiz.site/#organization" },
+              publisher: { "@id": "https://tapizlms.vercel.app/#organization" },
             },
           ],
         }}

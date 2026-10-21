@@ -74,7 +74,7 @@ export default function NewsPage() {
   const isSingle = !isDetail && filteredCards.length === 1;
   const selectedImage = selectedPost ? extractFirstImage(selectedPost.contentMarkdown) : undefined;
   const seoImage = selectedImage && /^(https?:\/\/|\/)/i.test(selectedImage) ? selectedImage : undefined;
-  const absoluteSeoImage = seoImage?.startsWith("/") ? `https://tapiz.site${seoImage}` : seoImage;
+  const absoluteSeoImage = seoImage?.startsWith("/") ? `https://tapizlms.vercel.app${seoImage}` : seoImage;
 
   const formatPostDate = (value: string) =>
     new Date(value).toLocaleDateString(locale, {
@@ -101,12 +101,12 @@ export default function NewsPage() {
           description: selectedPost.summary,
           datePublished: selectedPost.publishedAt ?? selectedPost.createdAt,
           dateModified: selectedPost.updatedAt,
-          mainEntityOfPage: `https://tapiz.site${canonical}`,
-          image: [absoluteSeoImage ?? "https://tapiz.site/og-image.png"],
+          mainEntityOfPage: `https://tapizlms.vercel.app${canonical}`,
+          image: [absoluteSeoImage ?? "https://tapizlms.vercel.app/og-image.png"],
           publisher: {
             "@type": "Organization",
             name: "Tapiz Labs",
-            logo: { "@type": "ImageObject", url: "https://tapiz.site/icon.svg" },
+            logo: { "@type": "ImageObject", url: "https://tapizlms.vercel.app/icon.svg" },
           },
         } : undefined}
       />

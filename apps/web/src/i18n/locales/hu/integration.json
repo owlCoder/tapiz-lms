@@ -547,7 +547,7 @@
           },
           {
             "question": "Mekkora az elérhetőség, és hogyan ellenőrizhető?",
-            "answer": "A célérték 99,9%, és minden komponens valós elérhetősége nyilvánosan, valós időben látható a tapiz.site/status oldalon. Nem kérjük, hogy csak higgyen nekünk - ellenőrizze bármikor."
+            "answer": "A célérték 99,9%, és minden komponens valós elérhetősége nyilvánosan, valós időben látható a tapizlms.vercel.app/status oldalon. Nem kérjük, hogy csak higgyen nekünk - ellenőrizze bármikor."
           },
           {
             "question": "Hogyan követik a hibákat és a teljesítményt?",

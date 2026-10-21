@@ -1,7 +1,7 @@
 # Contributing to @tapizlabs/ui
 
 Thanks for your interest in improving `@tapizlabs/ui`. This package is part of the
-[Tapiz](https://tapiz.site) ecosystem.
+[Tapiz](https://tapizlms.vercel.app) ecosystem.
 
 ## Development
 

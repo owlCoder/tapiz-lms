@@ -12,7 +12,7 @@ export function IntegrationHero() {
         <h1>{t("hero.title")}</h1>
         <p>{t("hero.description")}</p>
         <div className="lp-integration-hero-actions">
-          <LandingButton href="https://tapiz.site">{t("hero.tryFreeCta")}</LandingButton>
+          <LandingButton href="https://tapizlms.vercel.app">{t("hero.tryFreeCta")}</LandingButton>
           <LandingButton href="mailto:admin@example.com" variant="secondary">{t("hero.contactCta")}</LandingButton>
         </div>
       </div>

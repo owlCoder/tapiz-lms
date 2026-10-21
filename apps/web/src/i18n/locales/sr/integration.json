@@ -547,7 +547,7 @@
           },
           {
             "question": "Kolika je dostupnost sistema i kako da je proverimo?",
-            "answer": "Ciljna dostupnost je 99,9%, a stvarna dostupnost svake komponente je javno vidljiva u realnom vremenu na tapiz.site/status. Ne tražimo da nam verujete na reč - proverite bilo kad."
+            "answer": "Ciljna dostupnost je 99,9%, a stvarna dostupnost svake komponente je javno vidljiva u realnom vremenu na tapizlms.vercel.app/status. Ne tražimo da nam verujete na reč - proverite bilo kad."
           },
           {
             "question": "Kako pratite greške i performanse?",

@@ -28,4 +28,4 @@ Disallow: /forgot-password
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://tapiz.site/sitemap.xml
+Sitemap: https://tapizlms.vercel.app/sitemap.xml

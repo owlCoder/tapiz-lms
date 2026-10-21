@@ -547,7 +547,7 @@
           },
           {
             "question": "Quelle est la disponibilité, et comment la vérifier ?",
-            "answer": "L'objectif est de 99,9 %, et la disponibilité réelle de chaque composant est visible publiquement en temps réel sur tapiz.site/status. Nous ne demandons pas de nous croire sur parole - vérifiez à tout moment."
+            "answer": "L'objectif est de 99,9 %, et la disponibilité réelle de chaque composant est visible publiquement en temps réel sur tapizlms.vercel.app/status. Nous ne demandons pas de nous croire sur parole - vérifiez à tout moment."
           },
           {
             "question": "Comment suivez-vous les erreurs et les performances ?",

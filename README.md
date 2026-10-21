@@ -5,7 +5,7 @@ institution workflows into one product, backed by a contract-first API and
 generated client SDKs. It is also the identity provider (SSO/OAuth) and the source
 of plans and licenses.
 
-> Web: [tapiz.site](https://tapiz.site) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md) · Modernization status: [`CURRENT-PROGRESS.md`](CURRENT-PROGRESS.md)
+> Web: [tapizlms.vercel.app](https://tapizlms.vercel.app) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md) · Modernization status: [`CURRENT-PROGRESS.md`](CURRENT-PROGRESS.md)
 
 ## Product surface
 

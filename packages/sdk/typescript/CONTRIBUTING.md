@@ -1,7 +1,7 @@
 # Contributing to @tapizlabs/sdk
 
 Thanks for your interest in improving `@tapizlabs/sdk`. This package is part of the
-[Tapiz](https://tapiz.site) ecosystem.
+[Tapiz](https://tapizlms.vercel.app) ecosystem.
 
 ## Development
 

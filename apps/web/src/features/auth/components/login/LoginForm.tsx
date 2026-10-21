@@ -94,7 +94,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                   {t("login.devEnvDesc", "This is a development version. Data is not real.")}
                 </p>
                 <p className="text-xs mt-2 text-txt-2">
-                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="text-primary-700 underline" href={env.prodUrl ?? "https://tapiz.site"}>Tapiz LMS</a>.
+                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="text-primary-700 underline" href={env.prodUrl ?? "https://tapizlms.vercel.app"}>Tapiz LMS</a>.
                 </p>
                 <br />
                 <h2 className="font-medium">{t("login.testAccounts", "Test accounts")}</h2>

@@ -4,7 +4,7 @@ Frontend za **Tapiz LMS** — React/TypeScript klijent za praćenje nastave,
 prisustva i akademsko upravljanje. Konzumira `apps/api` iz istog monorepo-a
 preko `@tapizlabs/sdk`.
 
-🔗 [tapiz.site](https://tapiz.site)
+🔗 [tapizlms.vercel.app](https://tapizlms.vercel.app)
 
 ## Stack
 

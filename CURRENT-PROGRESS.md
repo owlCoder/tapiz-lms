@@ -30,9 +30,11 @@ Stanje 2026-10-21, grana `dev`. Predaja za sledećeg agenta.
 - `defaultdb`: sve migracije + kopija iz read-only snimka produkcije (`productionLoad.ts --assign-students-to 1:1`). 19 tabela identično red po red, formule identične. Svi studenti su na univerzitetu 1 i fakultetu 1 (odluka korisnika, promenjeno 6 studenata). Izveštaj: `_local/reports/lms-mysql-production-load-20261021.json`.
 - API lokalno nad tom bazom: health OK; GET smoke 369 poziva bez grešaka baze (5xx samo mailbox/Storage koji lokalno nisu podešeni).
 - Vercel: obrisani tapiz-boards, specsgen, cloud-status, vault, whiteboard, sentinel, playground, tapizui. Ostali: `tapiz`, `tapiz-rest-api`, pdf, excel, mail, mailbox, storage. `TELEMETRY_*` (Sentinel) uklonjene sa API-ja i weba. Landing više ne linkuje ugašene proizvode.
-- **Prebacivanje urađeno 21.10:** produkcioni API (`api.tapiz.site`) radi na MySQL-u kao `tapiz_app` (samo SELECT/INSERT/UPDATE/DELETE), keš namespace `tapiz:production` očišćen, obaveštenje o migraciji skinuto sa weba. PostgreSQL ostaje netaknut kao zaštićena kopija.
+- **Prebacivanje urađeno 21.10:** produkcioni API (`tapiz-api-prod.vercel.app`, web `tapizlms.vercel.app`) radi na MySQL-u kao `tapiz_app` (samo SELECT/INSERT/UPDATE/DELETE), keš namespace `tapiz:production` očišćen, obaveštenje o migraciji skinuto sa weba. PostgreSQL ostaje netaknut kao zaštićena kopija.
 
 ## Rizici i otvorene odluke
+
+0. **Domen**: od 21.10. je javna adresa `https://tapizlms.vercel.app` (tapiz.site se više ne plaća). API je `https://tapiz-api-prod.vercel.app/api`. `CLIENT_URL` na API-ju počinje novim domenom (linkovi u mejlovima), `WEBAUTHN_RP_ID=tapizlms.vercel.app`; storage/pdf/excel CORS prihvataju novi domen. **Android aplikacije i dalje gađaju `https://api.tapiz.site/api/`** (`build.gradle.kts`) i prestaće da rade kad domen istekne; Android je zamrznut, pa promena čeka odluku.
 
 1. **Obim kopije (odluka 21.10: ništa se više ne prenosi)**: prenete su samo 19 tabela. Prisustva, termini, kvizovi, forme, banka pitanja, špilovi i sesije iz PostgreSQL ere ostaju samo u staroj bazi; korisnici se prijavljuju ponovo.
 2. **Aiven MySQL vremenske zone**: `CONVERT_TZ(..., 'Europe/Belgrade')` ne sme vraćati NULL; proveriti pre prelaska.
