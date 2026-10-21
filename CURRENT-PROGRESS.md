@@ -1,13 +1,13 @@
 # CURRENT-PROGRESS — Tapiz LMS modernizacija (MySQL)
 
-Stanje na dan 2026-10-21, grana `dev`; `main` se fast-forward-uje na `dev` posle svake celine (produkcija je iza korisnikovog blokatora do prelaska na MySQL, pa je to očekivano). Ovaj fajl je predaja za sledećeg agenta.
+Stanje na dan 2026-10-21, grana `dev`. **`main` se ne dira** dok ne prođu sve faze i korisnikove provere (eksplicitan zahtev 21.10). Ovaj fajl je predaja za sledećeg agenta.
 
 ## Upit za sledećeg agenta
 
 > Pročitaj ceo ovaj fajl, zatim `docs/modernization/README.md`, `apps/api/CLAUDE.md` (MySQL pravila) i `ops/local-mysql/README.md`.
 > Proveri da li `dev` prolazi provere iz odeljka „Provere pre push-a“. Proveri ono što je urađeno, ispravi i optimizuj gde treba, pa nastavi otvorene stavke redom iz odeljka „Šta sledi“.
 > Produkcioni Aiven PostgreSQL je **isključivo read-only izvor** za lokalni test migracije; ne povezuj se na njega osim ako korisnik eksplicitno traži svež snimak (`selectiveCopy.ts`). API više ne radi sa PostgreSQL-om i ne sme se optimizovati za njega.
-> Radi na `dev`, commit + push na `dev` posle svake celine, zatim fast-forward `main` (`git push origin dev:main` posle provere da je `main` predak), bez force push-a, bez Co-Authored-By/AI potpisa u commitovima. Android kod i generisani Android SDK se ne menjaju (`npm run check:android-unchanged -- --base 5d18e2098`); SDK regeneriši samo sa `npm run generate:contracts:ts`.
+> Radi na `dev`, commit + push SAMO na `dev` posle svake celine. Nikakav push na `main` dok korisnik ne potvrdi da su sve faze i njegove provere prošle. Bez force push-a, bez Co-Authored-By/AI potpisa u commitovima. Android kod i generisani Android SDK se ne menjaju (`npm run check:android-unchanged -- --base 5d18e2098`); SDK regeneriši samo sa `npm run generate:contracts:ts`.
 > Na kraju svake veće celine pripremi kratak izveštaj za ChatGPT code review (faze, commitovi, testovi, rizici, sledeće).
 
 ## Početni zahtev korisnika (sažeto, sve tačke važe)
