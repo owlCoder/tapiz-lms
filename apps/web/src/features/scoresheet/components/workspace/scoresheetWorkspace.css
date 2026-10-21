@@ -74,6 +74,14 @@
   opacity: 0.35;
 }
 
+/* Dark theme: ink-100 equals the sheet/card colour there, so the workspace sank into the sheet and
+   read as a flat, muddy band. As in light (muted panel on the white sheet), set it one step off the
+   sheet; zebra rows sit one step further. */
+.dark .scoresheet-workspace {
+  --color-ink-100: color-mix(in srgb, var(--tapiz-card-bg) 60%, var(--tapiz-bg-surface-muted));
+  --color-ink-200: color-mix(in srgb, var(--tapiz-card-bg) 30%, var(--tapiz-bg-surface-muted));
+}
+
 .scoresheet-workspace-canvas {
   min-height: 0;
   background:
