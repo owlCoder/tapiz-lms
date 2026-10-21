@@ -153,7 +153,7 @@ fun SettingsScreen(
                 }
             }
             if (account) {
-                // Account — login via QR (scan the code shown on tapiz.site to log the
+                // Account — login via QR (scan the code shown on tapizlms.vercel.app to log the
                 // web session in with this account).
                 item { SectionHeader(strings.sectionAccount, Icons.Outlined.AccountCircle) }
                 item {

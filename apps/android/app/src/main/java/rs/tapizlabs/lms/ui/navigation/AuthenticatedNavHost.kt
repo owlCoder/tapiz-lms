@@ -61,7 +61,7 @@ internal fun AuthenticatedNavHost(
                 onOpenSubject = { openSubject(it.id, it.name) },
                 onNotifications = onOpenNotifications,
                 onAvatar = onOpenProfile,
-                onGoScores = { navController.navigate(Routes.SCORES) },
+                onGoSubjects = { navController.navigate(Routes.SUBJECTS) },
                 onGoCalendar = { navController.navigate(Routes.CALENDAR) },
                 onSearch = onOpenSearch,
                 onGoWeek = { navController.navigate(Routes.WEEK) },
@@ -70,7 +70,7 @@ internal fun AuthenticatedNavHost(
             )
         }
         composable(Routes.SUBJECTS) {
-            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
+            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) }, onBack = { navController.popBackStack() })
         }
         composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan, onMyQr = onMyQr) }
         composable(Routes.SETTINGS) {
@@ -100,16 +100,8 @@ internal fun AuthenticatedNavHost(
             NewsScreen(onBack = { navController.popBackStack() })
         }
 
-        // Moji poeni (score sheets) — opens from a Home quick action.
-        composable(
-            Routes.SCORES,
-            enterTransition = { detailEnter() },
-            exitTransition = { detailExit() },
-            popEnterTransition = { detailPopEnter() },
-            popExitTransition = { detailPopExit() },
-        ) {
-            ScoresScreen(onBack = { navController.popBackStack() })
-        }
+        // Moji poeni (score sheets) — second student bottom-bar tab.
+        composable(Routes.SCORES) { ScoresScreen() }
 
         // Kalendar (student session calendar) — opens from a Home quick action.
         composable(

@@ -137,7 +137,7 @@ internal fun applyEn2(s: Strings) {
         assistantStartSessionTitle = "Start a session"
         assistantStartSessionSubtitle = "Generate a QR code for students to scan for attendance."
         assistantStatsLockedTitle = "Attendance statistics"
-        assistantStatsLockedSubtitle = "Analytics isn't in your plan. Upgrade on tapiz.site."
+        assistantStatsLockedSubtitle = "Analytics isn't in your plan. Upgrade on tapizlms.vercel.app."
         assistantStatsEmptyTitle = "No statistics yet"
         assistantStatsEmptySubtitle = "This will show up once you start recording attendance."
         attendancePresentPluralLabel = "Present"
@@ -229,7 +229,7 @@ internal fun applyEn2(s: Strings) {
         assistantFormResponsesCountFormat = { n -> "$n responses" }
         assistantFormActionsDescription = "Actions"
         assistantFormsLockedTitle = "Forms aren't in your plan"
-        assistantFormsLockedSubtitle = "Upgrade on tapiz.site."
+        assistantFormsLockedSubtitle = "Upgrade on tapizlms.vercel.app."
         assistantFormTabResponses = "Responses"
         assistantFormTabStats = "Statistics"
         assistantFormNoResponsesTitle = "No responses"

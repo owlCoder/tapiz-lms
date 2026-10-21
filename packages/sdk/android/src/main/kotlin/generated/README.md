@@ -192,32 +192,6 @@ All URIs are relative to */api*
 | *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** posts/{id}/poll/vote |  |
 | *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** reports/monthly |  |
 | *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** reports/weekly |  |
-| *ResourceBookingApi* | [**resourceBookingAddRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingaddroomequipment) | **POST** resource-booking/rooms/{roomId}/equipment |  |
-| *ResourceBookingApi* | [**resourceBookingApprove**](docs/ResourceBookingApi.md#resourcebookingapprove) | **POST** resource-booking/bookings/{bookingId}/approve |  |
-| *ResourceBookingApi* | [**resourceBookingCancel**](docs/ResourceBookingApi.md#resourcebookingcancel) | **DELETE** resource-booking/bookings/{bookingId} |  |
-| *ResourceBookingApi* | [**resourceBookingCreate**](docs/ResourceBookingApi.md#resourcebookingcreate) | **POST** resource-booking/bookings |  |
-| *ResourceBookingApi* | [**resourceBookingCreateResource**](docs/ResourceBookingApi.md#resourcebookingcreateresource) | **POST** resource-booking/resources |  |
-| *ResourceBookingApi* | [**resourceBookingCreateRoom**](docs/ResourceBookingApi.md#resourcebookingcreateroom) | **POST** resource-booking/rooms |  |
-| *ResourceBookingApi* | [**resourceBookingDeleteResource**](docs/ResourceBookingApi.md#resourcebookingdeleteresource) | **DELETE** resource-booking/resources/{resourceId} |  |
-| *ResourceBookingApi* | [**resourceBookingDeleteRoom**](docs/ResourceBookingApi.md#resourcebookingdeleteroom) | **DELETE** resource-booking/rooms/{roomId} |  |
-| *ResourceBookingApi* | [**resourceBookingGetRoomEquipmentForBooking**](docs/ResourceBookingApi.md#resourcebookinggetroomequipmentforbooking) | **GET** resource-booking/bookable-rooms/{roomId}/equipment |  |
-| *ResourceBookingApi* | [**resourceBookingListBookable**](docs/ResourceBookingApi.md#resourcebookinglistbookable) | **GET** resource-booking/bookable-resources |  |
-| *ResourceBookingApi* | [**resourceBookingListBookableRooms**](docs/ResourceBookingApi.md#resourcebookinglistbookablerooms) | **GET** resource-booking/bookable-rooms |  |
-| *ResourceBookingApi* | [**resourceBookingListForResource**](docs/ResourceBookingApi.md#resourcebookinglistforresource) | **GET** resource-booking/resources/{resourceId}/bookings |  |
-| *ResourceBookingApi* | [**resourceBookingListForResourceOnDate**](docs/ResourceBookingApi.md#resourcebookinglistforresourceondate) | **GET** resource-booking/resources/{resourceId}/bookings/day |  |
-| *ResourceBookingApi* | [**resourceBookingListForRoom**](docs/ResourceBookingApi.md#resourcebookinglistforroom) | **GET** resource-booking/rooms/{roomId}/bookings |  |
-| *ResourceBookingApi* | [**resourceBookingListForRoomOnDate**](docs/ResourceBookingApi.md#resourcebookinglistforroomondate) | **GET** resource-booking/rooms/{roomId}/bookings/day |  |
-| *ResourceBookingApi* | [**resourceBookingListPending**](docs/ResourceBookingApi.md#resourcebookinglistpending) | **GET** resource-booking/pending-bookings |  |
-| *ResourceBookingApi* | [**resourceBookingListResources**](docs/ResourceBookingApi.md#resourcebookinglistresources) | **GET** resource-booking/resources |  |
-| *ResourceBookingApi* | [**resourceBookingListRoomEquipment**](docs/ResourceBookingApi.md#resourcebookinglistroomequipment) | **GET** resource-booking/rooms/{roomId}/equipment |  |
-| *ResourceBookingApi* | [**resourceBookingListRooms**](docs/ResourceBookingApi.md#resourcebookinglistrooms) | **GET** resource-booking/rooms |  |
-| *ResourceBookingApi* | [**resourceBookingMyBookings**](docs/ResourceBookingApi.md#resourcebookingmybookings) | **GET** resource-booking/my-bookings |  |
-| *ResourceBookingApi* | [**resourceBookingReject**](docs/ResourceBookingApi.md#resourcebookingreject) | **POST** resource-booking/bookings/{bookingId}/reject |  |
-| *ResourceBookingApi* | [**resourceBookingRemoveRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingremoveroomequipment) | **DELETE** resource-booking/rooms/{roomId}/equipment/{equipmentId} |  |
-| *ResourceBookingApi* | [**resourceBookingRequest**](docs/ResourceBookingApi.md#resourcebookingrequest) | **POST** resource-booking/booking-requests |  |
-| *ResourceBookingApi* | [**resourceBookingUpdateResource**](docs/ResourceBookingApi.md#resourcebookingupdateresource) | **PATCH** resource-booking/resources/{resourceId} |  |
-| *ResourceBookingApi* | [**resourceBookingUpdateRoom**](docs/ResourceBookingApi.md#resourcebookingupdateroom) | **PATCH** resource-booking/rooms/{roomId} |  |
-| *ResourceBookingApi* | [**resourceBookingUpdateRoomEquipment**](docs/ResourceBookingApi.md#resourcebookingupdateroomequipment) | **PATCH** resource-booking/rooms/{roomId}/equipment/{equipmentId} |  |
 | *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
 | *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets |  |
 | *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** score-sheets/cells |  |
@@ -416,20 +390,6 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingAddRoomEquipmentRequest](docs/ResourceBookingAddRoomEquipmentRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingApproveRequest](docs/ResourceBookingApproveRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateRequest](docs/ResourceBookingCreateRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateRequestExtraEquipmentInner](docs/ResourceBookingCreateRequestExtraEquipmentInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateResourceRequest](docs/ResourceBookingCreateResourceRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateRoomRequest](docs/ResourceBookingCreateRoomRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingListForRoom200ResponseInner](docs/ResourceBookingListForRoom200ResponseInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingListForRoom200ResponseInnerExtraEquipmentInner](docs/ResourceBookingListForRoom200ResponseInnerExtraEquipmentInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingListResources200ResponseInner](docs/ResourceBookingListResources200ResponseInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingListRoomEquipment200ResponseInner](docs/ResourceBookingListRoomEquipment200ResponseInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingListRooms200ResponseInner](docs/ResourceBookingListRooms200ResponseInner.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingRequestRequest](docs/ResourceBookingRequestRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
- - [rs.tapizlms.sdk.generated.models.ResourceBookingUpdateRoomRequest](docs/ResourceBookingUpdateRoomRequest.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseColumnsInner](docs/ScoreSheetGet200ResponseColumnsInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)

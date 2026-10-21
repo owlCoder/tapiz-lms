@@ -108,7 +108,7 @@ private fun BuildInfoCard() {
             // Environment derived from the actual build config (no API host shown —
             // we don't advertise endpoints), so an internal-test build pointed at
             // the dev API can't claim Production.
-            val production = BuildConfig.API_BASE_URL.startsWith("https://api.tapiz.site")
+            val production = BuildConfig.API_BASE_URL.startsWith("https://tapiz-api-prod.vercel.app")
             InfoLine(strings.aboutVersionLabel, "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             InfoLine(strings.aboutEnvironmentLabel, if (production) strings.aboutEnvironmentProduction else strings.aboutEnvironmentDevelopment)
             InfoLine(strings.aboutPlatformLabel, strings.aboutPlatformValue)

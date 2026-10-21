@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.*
@@ -36,7 +37,7 @@ private fun tools(assistant: Boolean, s: Strings): List<Tool> = if (assistant) l
     Tool("news", s.newsTitle, s.toolsNewsHint, Icons.Outlined.Campaign),
 ) else listOf(
     Tool("week", s.weekTitle, s.weekSubtitle, Icons.Outlined.DateRange),
-    Tool("scores", s.homeQuickActionMyScores, s.toolsScoresHint, Icons.Outlined.EmojiEvents),
+    Tool("subjects", s.navSubjectsTitle, s.navSubjectsSubtitle, Icons.AutoMirrored.Outlined.MenuBook),
     Tool("calendar", s.homeQuickActionCalendar, s.toolsCalendarHint, Icons.Outlined.CalendarMonth),
     Tool("news", s.newsTitle, s.toolsNewsHint, Icons.Outlined.Campaign),
 )

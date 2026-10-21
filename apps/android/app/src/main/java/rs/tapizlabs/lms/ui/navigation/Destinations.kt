@@ -2,6 +2,7 @@ package rs.tapizlabs.lms.ui.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Home
 import android.net.Uri
@@ -86,7 +87,7 @@ fun tabsFor(role: UserRole): List<TabItem> {
 
 private fun studentTabs(strings: Strings) = listOf(
     TabItem(Routes.HOME, strings.navHomeTab, Icons.Outlined.Home),
-    TabItem(Routes.SUBJECTS, strings.navSubjectsTab, Icons.AutoMirrored.Outlined.MenuBook),
+    TabItem(Routes.SCORES, strings.navScoresTab, Icons.Outlined.EmojiEvents),
     TabItem(Routes.ATTENDANCE, strings.navAttendanceTitle, Icons.Outlined.CheckCircle),
     TabItem(Routes.SETTINGS, strings.navSettingsTitle, Icons.Outlined.Settings),
 )

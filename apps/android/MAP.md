@@ -35,3 +35,8 @@
 This map is intentionally hand-maintained. The retired `scripts/gen-map.mjs`
 did not recognize the Gradle/Kotlin source layout; do not reintroduce its empty
 `AUTO` block.
+
+Production release (2026-10-21): both builds default to the production Vercel API, with local
+`-PapiBaseUrl=...` overrides. Student navigation is Home / Scores / Attendance / Settings;
+Subjects and My week remain in Home tools. Attendance summaries and term rows merge
+realizations by (sessionType, sessionNumber). Release signing files are local and gitignored.

@@ -46,7 +46,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
  * Forgot-password as a bottom-sheet overlay sharing the canonical [SheetOverlay]
  * chrome (back arrow + title, wrap-to-content height, dimmed scrim). The app only
  * triggers the reset email; the reset itself is completed on the web client
- * (tapiz.site) via the link in the email.
+ * (tapizlms.vercel.app) via the link in the email.
  */
 @Composable
 fun ForgotPasswordOverlay(

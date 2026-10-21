@@ -45,13 +45,12 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
-import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
 fun ScoresScreen(
-    onBack: () -> Unit,
     vm: ScoresViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -61,15 +60,14 @@ fun ScoresScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp,
+                start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item("header") {
-                StatusStylePageHeaderRow(
+                StatusStylePageHeader(
                     title = strings.scoresTitle,
                     subtitle = strings.scoresSubtitle,
-                    onBack = onBack,
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
             }

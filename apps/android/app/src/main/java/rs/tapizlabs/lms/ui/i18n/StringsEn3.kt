@@ -155,6 +155,7 @@ internal fun applyEn3(s: Strings) {
 
         // ui/navigation/Destinations.kt
         navHomeTab = "Home"
+        navScoresTab = "Scores"
         navSubjectsTab = "Subjects"
         assistantDashboardTab = "Overview"
 

@@ -5,8 +5,8 @@ ecosystem. Built with **Kotlin + Jetpack Compose**, Hilt, Retrofit and
 kotlinx.serialization. The app uses the Ink & Ember design language; detailed
 implementation rules live in [`CLAUDE.md`](CLAUDE.md).
 
-Debug builds use the dev API by default; release configuration uses
-**`https://api.tapiz.site/api/`**. Override it with the Gradle property
+Debug and release builds default to production at
+**`https://tapiz-api-prod.vercel.app/api/`**. Override it with the Gradle property
 `-PapiBaseUrl=...`.
 
 ## Features

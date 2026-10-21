@@ -8,8 +8,10 @@ data class MyAttendanceResponse(
     val attendances: List<AttendanceRecord> = emptyList(),
     val totalSessions: Int = 0,
 ) {
-    val attendedCount: Int get() = attendances.size
-    /** Sessions the student missed (never below zero). */
+    /** A term is (type, number), regardless of assistant or realization date. */
+    val attendedCount: Int get() = attendances.mapNotNull { it.session }
+        .distinctBy { it.sessionType to it.sessionNumber }.size
+    /** Terms the student missed (never below zero). */
     val missedCount: Int get() = (totalSessions - attendedCount).coerceAtLeast(0)
 }
 

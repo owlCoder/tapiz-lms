@@ -7,6 +7,18 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.211026-a] — 2026-10-21
+
+### Changed
+- Use the production API for debug and release builds, preserving local API overrides.
+- Move web links, privacy policy and web-login QR approval to the new production web domain.
+- Put My scores in the second student navigation slot; keep Subjects in Home tools and My week in All tools.
+- Regenerate the shared Kotlin SDK after the API cutover and remove retired resource-booking endpoints.
+
+### Fixed
+- Count attendance by term (type and number), merging assistant/day realizations in summaries and subject details.
+- Accept web-login QR codes only from the exact production HTTPS host; cover host validation and attendance terms with unit tests.
+
 ## [1.181026.2-a] — 2026-10-18
 
 ### Added
@@ -72,7 +84,7 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ### Changed
 - "Skeniraj QR kod za prijavu" (Podešavanja) i potvrda prijave na Scan ekranu
-  više ne pominju domen ("tapiz.site") — tekst je sada "Prijavi se na drugi
+  više ne pominju domen — tekst je sada "Prijavi se na drugi
   uređaj" (ne otkrivamo interne URL-ove korisniku).
 
 ## [3.0.10] — 2026-07-02
@@ -212,7 +224,7 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 - **Multi-select filteri termina** — status (Prisutan/Izostao) i tipovi sesija u
   jednom redu; može se birati više odjednom + „Poništi".
 - **Postavke → Nalog** sekcija sa **„Skeniraj QR kod za prijavu"** (prijava na
-  tapiz.site skeniranjem) — ranije nedostupno iz UI-a.
+  veb skeniranjem) — ranije nedostupno iz UI-a.
 
 ### Changed
 - **QR skener je sada overlay** (preko trenutnog taba) umesto zasebnog ekrana;
@@ -228,7 +240,7 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 ## [1.1.0] — 2026-06-21
 
 ### Added
-- **QR prijava na vebu** — ulogovan student skenira QR sa `tapiz.site` prijave i
+- **QR prijava na vebu** — ulogovan student skenira QR sa veb prijave i
   odobrava veb sesiju (potvrda kao kartica u skeneru). Koristi postojeći
   `POST /auth/qr/confirm`; bez izmena na backendu.
 - **Dashboard — Najnovija aktivnost**: poslednja evidentirana sesija sa relativnim

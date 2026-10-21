@@ -3,9 +3,8 @@
 Native **role-aware** Android client (student + assistant) for the Tapiz LMS
 ecosystem. Kotlin + Jetpack Compose (Material3), Hilt, Retrofit +
 kotlinx.serialization, DataStore, CameraX + ML Kit. Package `rs.tapizlabs.lms`,
-minSdk 26 / targetSdk 36. Debug builds currently default to the dev API
-(`https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/`);
-production is `https://api.tapiz.site/api/`. After login the stored `role`
+minSdk 26 / targetSdk 36. Debug and release builds default to the production API
+(`https://tapiz-api-prod.vercel.app/api/`); local development uses `-PapiBaseUrl=...`. After login the stored `role`
 (`student` / `assistant`) picks the navigation
 graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
 (in the same file) and `AssistantScaffold`. Managers/admins use the web console

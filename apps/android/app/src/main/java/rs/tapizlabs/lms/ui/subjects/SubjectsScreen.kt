@@ -51,7 +51,7 @@ import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.components.ConfirmActionOverlay
@@ -64,6 +64,7 @@ private enum class SubjectsTab { Enrolled, Available }
 @Composable
 fun SubjectsScreen(
     onOpenSubject: (Subject) -> Unit,
+    onBack: () -> Unit,
     vm: SubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -78,12 +79,13 @@ fun SubjectsScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item("header") {
-            StatusStylePageHeader(
+            StatusStylePageHeaderRow(
+                onBack = onBack,
                 title = strings.navSubjectsTitle,
                 subtitle = strings.navSubjectsSubtitle,
                 modifier = Modifier.padding(bottom = 8.dp),

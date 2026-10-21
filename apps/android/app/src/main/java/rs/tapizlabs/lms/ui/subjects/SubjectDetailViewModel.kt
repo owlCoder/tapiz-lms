@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.Material
 import rs.tapizlabs.lms.data.model.MaterialAttachment
 import rs.tapizlabs.lms.data.model.MyAttendanceResponse
+import rs.tapizlabs.lms.data.model.Session
 import rs.tapizlabs.lms.data.model.OfficeHoursSlot
 import rs.tapizlabs.lms.data.model.PostAttachment
 import rs.tapizlabs.lms.data.model.PostSummary
@@ -44,6 +45,20 @@ data class SessionRow(
     /** ISO timestamp the student was recorded for this session, if attended. */
     val recordedAt: String?,
 )
+
+/** Join realizations by term so another assistant/day never creates a false absence. */
+internal fun attendanceTermRows(sessions: List<Session>, attendance: MyAttendanceResponse?): List<SessionRow> {
+    val recorded = attendance?.attendances.orEmpty().mapNotNull { record ->
+        record.session?.let { (it.sessionType to it.sessionNumber) to record.recordedAt }
+    }.groupBy({ it.first }, { it.second })
+    return sessions.groupBy { it.sessionType to it.sessionNumber }.map { (term, realizations) ->
+        val session = realizations.first()
+        SessionRow(
+            session.id, session.sessionNumber, session.sessionType, term in recorded,
+            recorded[term]?.filterNotNull()?.maxOrNull() ?: realizations.mapNotNull { it.createdAt }.minOrNull(),
+        )
+    }
+}
 
 /**
  * A selectable attendance-status facet for the Termini list (multi-select).
@@ -202,10 +217,7 @@ class SubjectDetailViewModel @Inject constructor(
             val subject = (subjects.await() as? Outcome.Success)?.data?.firstOrNull { it.id == subjectId }
             val materialResult = materials.await()
             val attendanceData = (attendance.await() as? Outcome.Success)?.data
-            val recorded = attendanceData?.attendances?.mapNotNull { rec -> rec.session?.id?.let { it to rec.recordedAt } }?.toMap().orEmpty()
-            val rows = (sessions.await() as? Outcome.Success)?.data.orEmpty().map {
-                SessionRow(it.id, it.sessionNumber, it.sessionType, it.id in recorded, recorded[it.id] ?: it.createdAt)
-            }
+            val rows = attendanceTermRows((sessions.await() as? Outcome.Success)?.data.orEmpty(), attendanceData)
             val slotData = (slots.await() as? Outcome.Success)?.data.orEmpty()
             val bookedIds = (bookings.await() as? Outcome.Success)?.data.orEmpty().filter { it.status == "confirmed" }.map { it.slotId }.toSet()
             val quizData = (quizzes.await() as? Outcome.Success)?.data.orEmpty()

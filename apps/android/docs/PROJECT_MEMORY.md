@@ -1,6 +1,6 @@
 # Tapiz LMS Android — project memory
 
-Current state (2026-10-18): one role-aware Kotlin/Compose app in this monorepo,
+Current state (2026-10-21): one role-aware Kotlin/Compose app in this monorepo,
 package/application ID `rs.tapizlabs.lms`. Students and assistants share the
 shell; managers and admins use `apps/android-admin` or the web console.
 
@@ -15,8 +15,7 @@ shell; managers and admins use `apps/android-admin` or the web console.
 
 ## API and builds
 
-- Debug default: `https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/`.
-- Production: `https://api.tapiz.site/api/`.
+- Debug and release default (production): `https://tapiz-api-prod.vercel.app/api/`.
 - Local emulator API: `http://10.0.2.2:3001/api/`.
 - Override with `-PapiBaseUrl=...`; on Windows keep `local.properties` paths in
   forward-slash form and unset `ANDROID_HOME` if Gradle reports the Windows SDK
@@ -72,3 +71,13 @@ rules and navigation.
   repository TTLs, offline fallback, session/attendance join and mutation behavior are preserved.
 - Account/password/PIN/QR-create/form-builder sheet bodies use bounded internal scrolling; live
   session picker is lazy. Large text and keyboard input do not push final actions off screen.
+
+## Production release (2026-10-21, 1.211026-a / versionCode 42)
+
+- Both Android apps use the production Vercel API by default; preview/dev is retired. Local
+  API overrides remain available. Web links and QR approval use the exact production web host.
+- Attendance counts and student term rows merge realizations by (sessionType, sessionNumber).
+  Assistant summary views continue to consume API-computed statistics.
+- Student bottom navigation exposes Scores second; Subjects is available in Home tools and
+  as a pin, while My week remains in All tools. Existing score pins are filtered out.
+- Signing files remain local and ignored; release bundles require a signing configuration.

@@ -17,21 +17,24 @@ val keystoreProps = Properties().also { props ->
 /**
  * API base URL.
  *
- * Debug builds use dev; signed release builds use production. The release guard rejects
+ * Debug and signed release builds use production by default. The release guard rejects
  * accidental non-production endpoints unless explicitly enabled for controlled QA.
  *
  * Override per-invocation when needed:
  *     ./gradlew :app:installDebug -PapiBaseUrl=https://<other>/api/
  */
-val PROD_API_BASE_URL = "https://api.tapiz.site/api/"
-val DEV_API_BASE_URL = "https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/"
+val PROD_API_BASE_URL = "https://tapiz-api-prod.vercel.app/api/"
 
 val apiBaseUrlOverride: String? = findProperty("apiBaseUrl") as String?
 val allowNonProductionRelease = (findProperty("allowNonProductionRelease") as String?)?.toBoolean() == true
-val debugApiBaseUrl = apiBaseUrlOverride ?: DEV_API_BASE_URL
+val debugApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
 val releaseApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
 
 gradle.taskGraph.whenReady {
+    if (allTasks.any { it.project == project && it.name == "bundleRelease" } &&
+        !rootProject.file("keystore.properties").exists()) {
+        throw GradleException("bundleRelease requires local keystore.properties for release signing.")
+    }
     val buildsRelease = allTasks.any { it.project == project && it.name.contains("Release") }
     if (buildsRelease && !allowNonProductionRelease && releaseApiBaseUrl != PROD_API_BASE_URL) {
         throw GradleException(
@@ -49,19 +52,19 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 36
-        versionCode = 41
+        versionCode = 42
         // Versioning scheme: major is always 1, followed by build date DDMMYY,
         // plus a platform suffix — "-a" for Android, "-w" for web — e.g.
         // "1.120726-a" for 2026-07-12. An optional ".N" same-day build counter
         // is added for a same-day re-release, e.g. "1.120726.1-a". versionCode
         // still increments normally (Play Store requires a monotonically
         // increasing integer regardless of versionName format).
-        versionName = "1.181026.2-a"
+        versionName = "1.211026-a"
 
     }
 
     signingConfigs {
-        create("release") {
+        if (rootProject.file("keystore.properties").exists()) create("release") {
             storeFile = file(keystoreProps["storeFile"] as String)
             storePassword = keystoreProps["storePassword"] as String
             keyAlias = keystoreProps["keyAlias"] as String
@@ -78,7 +81,7 @@ android {
             isMinifyEnabled = true
             buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

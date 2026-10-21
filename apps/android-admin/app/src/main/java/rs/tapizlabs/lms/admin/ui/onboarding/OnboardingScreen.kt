@@ -77,7 +77,7 @@ import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 
-private const val PRIVACY_POLICY_URL = "https://tapiz.site/privacy-policy"
+private const val PRIVACY_POLICY_URL = "https://tapizlms.vercel.app/privacy-policy"
 
 private data class OnboardingPage(
     val title: String,

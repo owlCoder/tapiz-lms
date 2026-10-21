@@ -32,7 +32,7 @@ fun WeekItem.destination(): WeekDestination? {
         "practical", "exam" -> {
             val webTab = if (targetType == "exam") "exams" else "practical"
             val key = if (targetType == "exam") "examId" else "activityId"
-            return WeekDestination.Web("https://tapiz.site/dashboard?subjectId=$subject&tab=$webTab&$key=$entity")
+            return WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=$subject&tab=$webTab&$key=$entity")
         }
         else -> return null
     }

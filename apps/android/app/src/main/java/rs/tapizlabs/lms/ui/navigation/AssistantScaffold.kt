@@ -311,7 +311,7 @@ internal fun AssistantScaffold(
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 
         // QR scanner — bottom-sheet (shared with the student flow), used here for
-        // the tapiz.site web-login QR opened from Postavke.
+        // the tapizlms.vercel.app web-login QR opened from Postavke.
         SheetOverlay(
             visible = scanLoginOpen,
             title = strings.qrScannerTitle,

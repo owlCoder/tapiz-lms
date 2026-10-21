@@ -8,12 +8,12 @@ consumes the shared `packages/sdk/android` module as `:sdk-android`.
 - `app/src/main/java/rs/tapizlabs/lms/admin/core/` — DI, connectivity and shared utilities.
 - `app/src/main/java/rs/tapizlabs/lms/admin/data/` — local state, DTOs, Retrofit and repositories.
 - `app/src/main/java/rs/tapizlabs/lms/admin/ui/` — auth, dashboard, institutions, users, licenses, plans, billing, audit, maintenance, news, profile, navigation and theme.
-- `app/build.gradle.kts` — application ID `rs.tapizlabs.lms.admin`, SDK 26–36 and dev API configuration.
+- `app/build.gradle.kts` — application ID `rs.tapizlabs.lms.admin`, SDK 26–36 and production API configuration.
 
 ## API and build
 
-The app currently targets the dev REST API. The base URL is a `BuildConfig` value
-in `app/build.gradle.kts`; switch it only as part of a release decision.
+Debug and release default to `https://tapiz-api-prod.vercel.app/api/`. The base URL
+is a `BuildConfig` value in `app/build.gradle.kts`; use `-PapiBaseUrl=...` for a local API.
 
 ```bash
 ./gradlew :app:assembleDebug

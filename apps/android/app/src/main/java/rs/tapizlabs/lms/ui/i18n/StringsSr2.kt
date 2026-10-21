@@ -137,7 +137,7 @@ internal fun applySr2(s: Strings) {
         assistantStartSessionTitle = "Pokreni termin"
         assistantStartSessionSubtitle = "Generiši QR kod koji studenti skeniraju za prisustvo."
         assistantStatsLockedTitle = "Statistika prisustva"
-        assistantStatsLockedSubtitle = "Analitika nije u tvom planu. Nadogradnja na tapiz.site."
+        assistantStatsLockedSubtitle = "Analitika nije u tvom planu. Nadogradnja na tapizlms.vercel.app."
         assistantStatsEmptyTitle = "Još nema statistike"
         assistantStatsEmptySubtitle = "Prikazaće se čim počneš da beležiš prisustvo."
         attendancePresentPluralLabel = "Prisutni"
@@ -229,7 +229,7 @@ internal fun applySr2(s: Strings) {
         assistantFormResponsesCountFormat = { n -> "$n odgovora" }
         assistantFormActionsDescription = "Radnje"
         assistantFormsLockedTitle = "Forme nisu u tvom planu"
-        assistantFormsLockedSubtitle = "Nadogradnja se obavlja na tapiz.site."
+        assistantFormsLockedSubtitle = "Nadogradnja se obavlja na tapizlms.vercel.app."
         assistantFormTabResponses = "Odgovori"
         assistantFormTabStats = "Statistika"
         assistantFormNoResponsesTitle = "Nema odgovora"

@@ -39,7 +39,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The Android guard diffs against the frozen base commit.
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -56,10 +55,8 @@ jobs:
 
       - run: npm ci
 
-      # TypeScript only until the Android client is regenerated against the current OpenAPI
-      # document; then switch to generate:contracts:check (both clients).
       - name: Check generated contracts are committed
-        run: npm run generate:contracts:ts:check
+        run: npm run generate:contracts:check
 
   api:
     name: API

@@ -498,7 +498,7 @@ private fun IdentityCard() {
 
 @Composable
 private fun BuildInfoCard() {
-    val production = rs.tapizlabs.lms.admin.BuildConfig.API_BASE_URL.startsWith("https://api.tapiz.site")
+    val production = rs.tapizlabs.lms.admin.BuildConfig.API_BASE_URL.startsWith("https://tapiz-api-prod.vercel.app")
     Column(
         modifier = Modifier
             .fillMaxWidth()

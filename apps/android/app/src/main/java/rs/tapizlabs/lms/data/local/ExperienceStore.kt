@@ -16,7 +16,7 @@ private val Context.experienceDataStore by preferencesDataStore(name = "tapiz_ex
 data class ExperiencePreferences(
     val compact: Boolean = false,
     val highContrast: Boolean = false,
-    val studentPins: List<String> = listOf("week", "scores", "calendar"),
+    val studentPins: List<String> = listOf("week", "subjects", "calendar"),
     val assistantPins: List<String> = listOf("todos", "office_hours", "forms"),
     val studentInsights: Boolean = true,
     val assistantInsights: Boolean = false,
@@ -30,8 +30,8 @@ data class ExperiencePreferences(
 
 /** Known native destinations only; stale IDs cannot turn preferences into arbitrary navigation. */
 fun normalizedPins(raw: String?, assistant: Boolean): List<String> {
-    val defaults = if (assistant) listOf("todos", "office_hours", "forms") else listOf("week", "scores", "calendar")
-    val allowed = if (assistant) setOf("todos", "office_hours", "forms", "reports", "news") else setOf("week", "scores", "calendar", "news")
+    val defaults = if (assistant) listOf("todos", "office_hours", "forms") else listOf("week", "subjects", "calendar")
+    val allowed = if (assistant) setOf("todos", "office_hours", "forms", "reports", "news") else setOf("week", "subjects", "calendar", "news")
     return raw?.split(',')?.filter { it in allowed }?.distinct()?.take(3) ?: defaults
 }
 

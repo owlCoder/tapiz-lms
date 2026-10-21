@@ -155,6 +155,7 @@ internal fun applySr3(s: Strings) {
 
         // ui/navigation/Destinations.kt
         navHomeTab = "Početna"
+        navScoresTab = "Poeni"
         navSubjectsTab = "Predmeti"
         assistantDashboardTab = "Pregled"
 

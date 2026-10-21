@@ -19,14 +19,17 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-val PROD_API_BASE_URL = "https://api.tapiz.site/api/"
-val DEV_API_BASE_URL = "https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/"
+val PROD_API_BASE_URL = "https://tapiz-api-prod.vercel.app/api/"
 val apiBaseUrlOverride: String? = findProperty("apiBaseUrl") as String?
 val allowNonProductionRelease = (findProperty("allowNonProductionRelease") as String?)?.toBoolean() == true
-val debugApiBaseUrl = apiBaseUrlOverride ?: DEV_API_BASE_URL
+val debugApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
 val releaseApiBaseUrl = apiBaseUrlOverride ?: PROD_API_BASE_URL
 
 gradle.taskGraph.whenReady {
+    if (allTasks.any { it.project == project && it.name == "bundleRelease" } &&
+        !rootProject.file("keystore.properties").exists()) {
+        throw GradleException("bundleRelease requires local keystore.properties for release signing.")
+    }
     val buildsRelease = allTasks.any { it.project == project && it.name.contains("Release") }
     if (buildsRelease && !allowNonProductionRelease && releaseApiBaseUrl != PROD_API_BASE_URL) {
         throw GradleException(
@@ -44,12 +47,9 @@ android {
         applicationId = "rs.tapizlabs.lms.admin"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.181026-a"
+        versionCode = 11
+        versionName = "1.211026-a"
 
-        // Dev API — the backend contracts this app talks to are still being
-        // migrated in parallel. Switch to the production URL only when
-        // promoting a build to a real release track.
     }
 
     signingConfigs {

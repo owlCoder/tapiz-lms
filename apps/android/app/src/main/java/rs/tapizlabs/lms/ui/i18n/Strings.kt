@@ -891,6 +891,7 @@ class Strings internal constructor() {
     // ui/navigation/Destinations.kt
     lateinit var navHomeTab: String
     lateinit var navSubjectsTab: String
+    lateinit var navScoresTab: String
     lateinit var assistantDashboardTab: String
 
     // ui/auth/PasswordViewModel.kt

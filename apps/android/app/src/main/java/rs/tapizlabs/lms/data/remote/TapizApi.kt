@@ -33,7 +33,7 @@ import rs.tapizlabs.lms.data.model.Verify2faRequest
 
 /**
  * Retrofit surface for the student-facing slice of the Tapiz REST API.
- * Base URL is `https://api.tapiz.site/api/` (see BuildConfig.API_BASE_URL).
+ * Base URL is `https://tapiz-api-prod.vercel.app/api/` (see BuildConfig.API_BASE_URL).
  */
 interface TapizApi {
 

@@ -63,7 +63,7 @@ fun HomeScreen(
     onOpenSubject: (Subject) -> Unit,
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
-    onGoScores: () -> Unit,
+    onGoSubjects: () -> Unit,
     onGoCalendar: () -> Unit,
     onSearch: () -> Unit,
     onGoWeek: () -> Unit,
@@ -80,7 +80,7 @@ fun HomeScreen(
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { onOverlayVisibilityChanged(false) } }
     val openTool: (String) -> Unit = { id -> when (id) {
         "week" -> onGoWeek()
-        "scores" -> onGoScores()
+        "subjects" -> onGoSubjects()
         "calendar" -> onGoCalendar()
         "news" -> onGoNews()
     } }

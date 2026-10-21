@@ -9,8 +9,9 @@ import java.time.ZoneId
 class ExperienceTest {
     @Test fun `pin catalog is role bounded unique and limited`() {
         assertEquals(listOf("todos", "reports", "forms"), normalizedPins("scores,todos,reports,todos,forms,news,https://evil.invalid", true))
-        assertEquals(listOf("week", "scores", "calendar"), normalizedPins(null, false))
+        assertEquals(listOf("week", "subjects", "calendar"), normalizedPins(null, false))
         assertEquals(emptyList<String>(), normalizedPins("", false))
+        assertEquals(listOf("week", "calendar"), normalizedPins("week,scores,calendar", false))
         assertEquals(listOf("news"), normalizedPins("forms,news,../settings", false))
     }
     @Test fun `search accepts Serbian without accents and words in any order`() {
@@ -30,8 +31,8 @@ class ExperienceTest {
         assertNull(item(type = "https://evil.invalid").destination())
     }
     @Test fun `web only agenda features use a fixed production origin and positive ids`() {
-        assertEquals(WeekDestination.Web("https://tapiz.site/dashboard?subjectId=4&tab=exams&examId=7"), item("exam").destination())
-        assertEquals(WeekDestination.Web("https://tapiz.site/dashboard?subjectId=4&tab=practical&activityId=7"), item("practical").destination())
+        assertEquals(WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=4&tab=exams&examId=7"), item("exam").destination())
+        assertEquals(WeekDestination.Web("https://tapizlms.vercel.app/dashboard?subjectId=4&tab=practical&activityId=7"), item("practical").destination())
     }
     @Test fun `agenda groups in device local time across midnight and daylight saving`() {
         assertEquals("2026-10-19T00:30+02:00[Europe/Belgrade]", item().localStart(ZoneId.of("Europe/Belgrade")).toString())

@@ -46,7 +46,7 @@ class ScanViewModel @Inject constructor(
     /**
      * Two kinds of Tapiz QR are accepted:
      * 1. **Web login** — the desktop login page encodes a URL like
-     *    `https://tapiz.site/qr-confirm?token=<uuid>`. We extract the token and
+     *    `https://tapizlms.vercel.app/qr-confirm?token=<uuid>`. We extract the token and
      *    ask the student to approve before confirming the web session.
      * 2. **Attendance** — encodes `{ "sessionId": <int>, "token": "<str>" }`
      *    (with a `sessionId:token` plain-text fallback) → records presence.
@@ -90,22 +90,20 @@ class ScanViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Pulls the `token` out of a Tapiz web-login QR. Accepts a full
-     * `https://<tapiz-host>/qr-confirm?token=<uuid>` URL; returns null for anything
-     * else (incl. a `qr-confirm` URL on a non-Tapiz host) so a crafted QR can't drive
-     * the approve-login sheet for someone else's site — the attendance path handles it.
-     */
-    private fun parseLoginToken(raw: String): String? {
-        val uri = runCatching { java.net.URI(raw.trim()) }.getOrNull() ?: return null
-        val host = uri.host?.lowercase() ?: return null
-        if (host != "tapiz.site" && !host.endsWith(".tapiz.site")) return null
-        if (uri.path?.contains("qr-confirm", ignoreCase = true) != true) return null
-        val query = uri.query ?: return null
-        return query.split('&')
-            .firstOrNull { it.startsWith("token=", ignoreCase = true) }
-            ?.substringAfter('=')
-            ?.takeIf { it.isNotBlank() }
+    companion object {
+        /** Only the production web origin may prompt approval of a web login. */
+        internal fun parseLoginToken(raw: String): String? {
+            val uri = runCatching { java.net.URI(raw.trim()) }.getOrNull() ?: return null
+            if (!uri.scheme.equals("https", ignoreCase = true)) return null
+            if (!uri.host.equals("tapizlms.vercel.app", ignoreCase = true)) return null
+            if (uri.userInfo != null || uri.port !in listOf(-1, 443)) return null
+            if (uri.path != "/qr-confirm") return null
+            val query = uri.query ?: return null
+            return query.split('&')
+                .firstOrNull { it.startsWith("token=", ignoreCase = true) }
+                ?.substringAfter('=')
+                ?.takeIf { it.isNotBlank() }
+        }
     }
 
     private fun parse(raw: String): Pair<Int, String>? {
