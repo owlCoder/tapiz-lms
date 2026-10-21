@@ -58,7 +58,10 @@ time it is run.
 7. Smoke: sign-in per role, one QR scan end to end (row in MySQL within seconds),
    open/save a document (object in R2, pointer in MySQL), score sheet formulas,
    retention dry run (`POST /retention/run?dryRun=1`), document GC dry run.
-8. Lift the web notice. Re-enable the safety-net crons.
+8. Lift the web notice: restore the real entry as `index.html`, then drop `app.html`,
+   the `mysql-local` app-entry plugin/`dist-app` build in `apps/web/vite.config.ts`
+   and the `build:app`/`audit:bundle:app` CI step (back to `audit:bundle`).
+   Re-enable the safety-net crons.
 
 ## Rollback
 

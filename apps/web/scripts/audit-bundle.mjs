@@ -20,17 +20,20 @@ const FORBIDDEN_IN_SHELL = [
 ];
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const dist = path.join(root, "dist");
+// Optional args: build folder and HTML entry. While index.html is the migration notice, the real
+// app is built separately (`npm run build:app` -> dist-app/app.html) and audited from there.
+const [distName = "dist", htmlName = "index.html"] = process.argv.slice(2);
+const dist = path.join(root, distName);
 const assets = path.join(dist, "assets");
-if (!fs.existsSync(path.join(dist, "index.html"))) {
-  console.error("audit:bundle needs a production build: run `npm run build` first.");
+if (!fs.existsSync(path.join(dist, htmlName))) {
+  console.error(`audit:bundle needs a build: ${distName}/${htmlName} is missing.`);
   process.exit(1);
 }
 
-const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const html = fs.readFileSync(path.join(dist, htmlName), "utf8");
 const entry = html.match(/<script[^>]+src="\/assets\/([^"]+\.js)"/)?.[1];
 if (!entry) {
-  console.error("audit:bundle could not find the entry script in dist/index.html.");
+  console.error(`audit:bundle could not find the entry script in ${distName}/${htmlName}.`);
   process.exit(1);
 }
 

@@ -63,5 +63,8 @@ export default defineConfig(({ mode }) => ({
   ],
   build: {
     sourcemap: false,
+    // The real LMS (app.html) built on its own while index.html is the migration notice, so the
+    // deployed build never ships it. CI builds it to check it compiles and to audit its bundle.
+    ...(mode === "mysql-local" ? { outDir: "dist-app", rollupOptions: { input: "app.html" } } : {}),
   },
 }));
