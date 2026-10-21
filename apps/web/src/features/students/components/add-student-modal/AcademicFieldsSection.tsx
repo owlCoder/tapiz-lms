@@ -1,5 +1,6 @@
 import { Select } from "@tapizlabs/ui";
 import { YEARS } from "../../../../utils/register";
+import { StudyProgramSelect } from "../StudyProgramSelect";
 import type { AddStudentForm } from "./types";
 
 interface AcademicFieldsSectionProps {
@@ -12,14 +13,12 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
   return (
     <div className="grid grid-cols-2 gap-3">
       <div>
-        <label className="label">{t("students.add.majorLabel")}</label>
-        <input
-          className="input-field w-full"
-          type="text"
-          maxLength={10}
-          placeholder="npr. PR"
+        <label className="label" htmlFor="add-student-smer">{t("students.add.majorLabel")}</label>
+        <StudyProgramSelect
+          id="add-student-smer"
           value={form.smer}
-          onChange={(event) => onFieldChange("smer", event.target.value)}
+          onChange={(smer) => onFieldChange("smer", smer)}
+          placeholder="npr. PR"
         />
       </div>
 

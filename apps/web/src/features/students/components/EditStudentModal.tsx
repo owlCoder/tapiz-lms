@@ -1,5 +1,6 @@
 // Side panel for editing a student's name, academic fields and account status.
 import { useState } from "react";
+import { StudyProgramSelect } from "./StudyProgramSelect";
 import { useTranslation } from "react-i18next";
 import { Button, Switch } from "@tapizlabs/ui";
 import { Student } from "../../../shared/models/Student";
@@ -167,13 +168,12 @@ export function EditStudentModal({ student, isOpen, saving, onSave, onCancel }: 
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.majorLabel")}</label>
-            <input
-              className="input-field w-full uppercase"
+            <label htmlFor="edit-student-smer" className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.majorLabel")}</label>
+            <StudyProgramSelect
+              id="edit-student-smer"
               value={form.smer}
-              onChange={(e) => set("smer", e.target.value.toUpperCase())}
+              onChange={(smer) => set("smer", smer)}
               placeholder={t("students.edit.majorPlaceholder")}
-              maxLength={10}
             />
           </div>
           <div>
