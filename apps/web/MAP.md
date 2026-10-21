@@ -1,6 +1,6 @@
 # tapiz-lms / apps/web — Map
 
-> Per-app navigation map. Read this before exploring. See [`CLAUDE.md`](CLAUDE.md) for rules.
+> Per-app navigation map. Read this before exploring. See [`AGENTS.md`](AGENTS.md) for rules.
 > This is the **tapiz-lms** monorepo's web app, not the legacy `tapiz-reactjs-ui` repo — see root [`../../MAP.md`](../../MAP.md).
 
 ## Structure

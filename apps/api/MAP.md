@@ -1,6 +1,6 @@
 # tapiz-lms / apps/api — Map
 
-> Per-app navigation map. Read this before exploring. See `CLAUDE.md` for rules.
+> Per-app navigation map. Read this before exploring. See `AGENTS.md` for rules.
 > This is the **tapiz-lms** monorepo's API (Hono on Vercel), not the legacy `tapiz-rest-api` repo — see root [`../../MAP.md`](../../MAP.md).
 
 ## Structure
@@ -57,6 +57,8 @@ The legacy `presentation/routes/<domain>/*Routes.ts` files are still what DI cal
 |---|---|
 | New endpoint on the RouteContract pattern | `presentation/contracts/<domain>/<domain>Contracts.ts` (+ `*Responses.ts`), then call `mountContractRouter()` from inside the domain's existing `createXyzRouter()` factory — do not register the route by hand as well |
 | OpenAPI generation | `presentation/openapi/buildOpenApiDocument.ts` (manifest-driven, DB-decoupled); regenerate via `npm run generate:openapi` from repo root |
+| Document bodies in Tapiz Storage | `Application/services/documents/DocumentContentGateway.ts` (read/prepare/discard), `Infrastructure/storage/StorageDocumentContentStore.ts`, guarded write `DocumentRepository.updateContent`, GC `DocumentContentGcService.ts` (`POST /retention/document-content-gc`) |
+| Write-behind flush (QR scans, quiz submissions) | `Infrastructure/cache/writeBehindFlush.ts` (called from `AttendanceScanService`, `QuizAttemptScoreService`, `QuizAttemptStartService`), buffers `attendanceScan.ts`/`attendanceFlush.ts`, `quizSubmitBuffer.ts`/`quizSubmitPersister.ts` |
 | Auth / login / 2FA / refresh | Contracts in `presentation/contracts/auth/`, routed via `presentation/routes/auth/authRoutes.ts` (`mountContractRouter`); TOTP/QR endpoints not yet on RouteContract stay in `authTotpRoutes.ts`; services in `Application/services/auth/` (incl. `token/RefreshTokenService.ts`, `twofa/`) |
 | SSO / OAuth (LMS as IdP) | Contracts in `presentation/contracts/oauth/`, routed via `presentation/routes/oauth/oauthRoutes.ts` (`mountContractRouter`); `Application/services/oauth/OAuthService.ts` (crypto/PKCE), repository interfaces under `Domain/repositories/oauth/`; `typescript`-only, no Android consumer |
 | Institutions (universities/faculties/study programs) | Contracts in `presentation/contracts/institution/`, routed via `presentation/routes/institution/institutionRoutes.ts` (`mountContractRouter`) |
@@ -84,7 +86,7 @@ The legacy `presentation/routes/<domain>/*Routes.ts` files are still what DI cal
 | VPS runtime and seasonal switching | `ops/vps/` — production-shaped image, Compose stack that runs only the API lanes + worker (+ Caddy); the database is managed Aiven MySQL over TLS and Valkey is external Aiven, both shared with the serverless runtime (no data replication, switching only moves API traffic), and the k6 burst-test harness (`ops/vps/loadtest/`); GitHub Actions is the sole cron scheduler on both runtimes (see `CRONS.md`) — no local VPS scheduler container exists; read `ARCHITECTURE.md` for capacity/connection-budget decisions and the seasonal dual-runtime model, `GENERAL-API-AUDIT.md` before changing general-lane routing, `BACKUP-RESTORE-RUNBOOK.md` before any real backup/restore step, and `SEASONAL-RUNTIME-SWITCHING.md` (+ its two `RUNBOOK-SEASON-*.md` runbooks) for the VPS ⇄ Vercel switching procedure — both runtimes are permanent, not a one-way cutover |
 | Personal „Moj QR“ + assistant scan-student | `Application/services/attendance/studentQrToken.ts` (short-lived signed identity token, no DB), `AttendanceScanService.scanStudent` (Valkey `atomicAssistantScan`, shares the pending/dedup buffer with self-scan), contracts `attendanceMyQrToken`/`attendanceScanStudent` in `presentation/contracts/attendance/` |
 | Data retention (attendance rollups, log purges) | Policy: [`RETENTION.md`](RETENTION.md); job: `Application/services/maintenance/RetentionService.ts` + `Infrastructure/repositories/maintenance/RetentionRepository.ts`, CRON route `presentation/routes/system/retentionRoutes.ts` (`POST /retention/run`, non-contract like `/flush`); summary table in `Infrastructure/db/schema/attendance.schema.ts` |
-| Tenancy seam (Phase-0 sharding prep) | `Infrastructure/tenancy/tenantContext.ts` (`c.get("tenant")` set by `authenticate`), `getDb(tenant)` in `Infrastructure/db/index.ts`; conventions in `CLAUDE.md` "Tenancy" section |
+| Tenancy seam (Phase-0 sharding prep) | `Infrastructure/tenancy/tenantContext.ts` (`c.get("tenant")` set by `authenticate`), `getDb(tenant)` in `Infrastructure/db/index.ts`; conventions in `AGENTS.md` "Tenancy" section |
 | Error/success i18n codes | `shared/errorCode.ts` (+ `successCode.ts`), `presentation/middleware/errorHandler.ts` (`sendError`/`sendSuccess`) |
 | Config / env | `shared/config.ts` (centralized; prefer over scattered `process.env`) |
 | DI wiring | `Infrastructure/di/container.ts` + `di/repositories/build*.ts`, `di/services/build*.ts` |

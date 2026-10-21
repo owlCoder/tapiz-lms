@@ -20,7 +20,7 @@ until a flush writes it to MySQL, plus security state. Any Valkey instance the A
 |---|---|---|
 | `maxmemory-policy` | **`noeviction`** | Any `allkeys-*` policy can silently delete the rows above. `volatile-*` is tolerable only because every critical key has a TTL, but `noeviction` is the safe choice. With `noeviction` a full instance rejects writes, and every hot path then falls back to MySQL instead of losing data. |
 | `maxmemory` | at least 256 MB | Real usage is a few MB (dev measured ~5 MB on 2026-10-15). Size for a whole faculty scanning at once with headroom. |
-| Persistence | AOF `appendfsync everysec` (self-hosted) / RDB + `frequent_snapshots` (Aiven) | A restart must not lose pending attendance. RDB alone can lose writes since the last snapshot; the external flush crons (`CRONS.md`) shrink that window but do not remove it. |
+| Persistence | AOF `appendfsync everysec` (self-hosted) / RDB + `frequent_snapshots` (Aiven) | A restart must not lose pending attendance. RDB alone can lose writes since the last snapshot. Since 2026-10-21 every buffered write is committed to MySQL ~2 s later by the request path (`writeBehindFlush.ts`), so only writes accepted in those seconds are exposed; the crons (`CRONS.md`) are a safety net. |
 | `timeout` (server idle timeout) | `300` (Aiven default) or `0` | Either works. The client queues commands across a reconnect after an idle drop (see below), so a closed idle connection does not push scans onto the DB path. |
 | TLS | required for any non-private network | Aiven: `valkey_ssl` enabled, `rediss://` URL. A private Docker-network container may use `redis://`. |
 

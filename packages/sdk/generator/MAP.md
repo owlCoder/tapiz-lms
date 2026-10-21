@@ -1,6 +1,6 @@
 # tapiz-lms / packages/sdk/generator — Map
 
-> Per-package navigation map. Read this before exploring. See [`CLAUDE.md`](CLAUDE.md) for rules.
+> Per-package navigation map. Read this before exploring. See [`AGENTS.md`](AGENTS.md) for rules.
 
 ## Structure
 

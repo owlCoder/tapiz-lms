@@ -1,6 +1,6 @@
 # tapiz-lms / packages/sdk/typescript — Map
 
-> Per-package navigation map. Read this before exploring. See [`CLAUDE.md`](CLAUDE.md) for rules.
+> Per-package navigation map. Read this before exploring. See [`AGENTS.md`](AGENTS.md) for rules.
 > Published as `@tapizlabs/sdk`. Not the legacy standalone `tapiz-sdk` repo.
 
 ## Structure
