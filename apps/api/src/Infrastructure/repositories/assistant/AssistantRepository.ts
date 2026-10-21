@@ -72,8 +72,10 @@ export class AssistantRepository implements IAssistantRepository {
 
   update(assistant: Assistant): Promise<Result<Assistant>> {
     return repoTry("AssistantRepository.update", MessageCode.INTERNAL_ERROR, async () => {
+      // The primary key selects the row and must not be in the SET (updateAndReturn refuses it).
+      const { id, ...fields } = assistant;
       const [row] = await updateAndReturn(this.db, assistants,
-        assistant as Partial<typeof assistants.$inferInsert>, eq(assistants.id, assistant.id));
+        fields as Partial<typeof assistants.$inferInsert>, eq(assistants.id, id));
       return rowToAssistant(row);
     });
   }

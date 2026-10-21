@@ -253,7 +253,10 @@ export class StudentBaseRepository implements IStudentBaseRepository {
 
   update(student: Student): Promise<Result<Student>> {
     return repoTry("StudentBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await updateAndReturn(this.db, students, student as Partial<typeof students.$inferInsert>, eq(students.id, student.id));
+      // The primary key selects the row and must not be in the SET (updateAndReturn refuses it);
+      // `attendances` is a relation, not a column.
+      const { id, attendances: _attendances, ...fields } = student;
+      const [row] = await updateAndReturn(this.db, students, fields as Partial<typeof students.$inferInsert>, eq(students.id, id));
       return rowToStudent(row);
     });
   }

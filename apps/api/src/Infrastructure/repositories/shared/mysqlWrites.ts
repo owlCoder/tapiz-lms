@@ -59,11 +59,15 @@ export async function updateAndReturn<T extends TableWithNumericId>(
 ): Promise<Row<T>[]> {
   if ("id" in data) throw new Error("Repository write helper does not permit changing primary ids");
   if (!where) throw new Error("Repository write helper requires an explicit update predicate");
+  // Generated columns (the guard columns behind conditional uniques) are computed by MySQL, which
+  // rejects any value for them. A whole loaded entity carries them, so drop them here once.
+  const columns = getTableColumns(table) as Record<string, { generated?: unknown }>;
+  const writable = Object.fromEntries(Object.entries(data).filter(([key]) => !columns[key]?.generated)) as MySqlUpdateSetSource<T>;
   return db.transaction(async (tx) => {
     const rows = await tx.select().from(table).where(where).for("update");
     if (!rows.length) return [];
     const ids = rows.map((row) => signedId((row as Row<T> & { id: number }).id));
-    await tx.update(table).set(data).where(inArray(idColumn(table), ids));
+    await tx.update(table).set(writable).where(inArray(idColumn(table), ids));
     return await tx.select().from(table).where(inArray(idColumn(table), ids)) as Row<T>[];
   });
 }
