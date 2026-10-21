@@ -49,14 +49,14 @@ export class RetentionRepository implements IRetentionRepository {
       `),
       this.count(sql`
         SELECT COUNT(*) AS n FROM activity_logs al
-        LEFT JOIN faculties fa ON fa.id = al.facultyId
-        LEFT JOIN universities ua ON ua.id = fa.universityId
+        LEFT JOIN faculties fa ON fa.id = al.faculty_id
+        LEFT JOIN universities ua ON ua.id = fa.university_id
         WHERE al.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ua.activity_log_retention_months, ${defaults.activityLogs}) MONTH)
       `),
       this.count(sql`
         SELECT COUNT(*) AS n FROM audit_logs adl
-        LEFT JOIN faculties fd ON fd.id = adl.facultyId
-        LEFT JOIN universities ud ON ud.id = fd.universityId
+        LEFT JOIN faculties fd ON fd.id = adl.faculty_id
+        LEFT JOIN universities ud ON ud.id = fd.university_id
         WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaults.auditLogs}) MONTH)
       `),
       this.count(sql`SELECT COUNT(*) AS n FROM content_drafts WHERE expires_at < NOW()`),
@@ -182,8 +182,8 @@ export class RetentionRepository implements IRetentionRepository {
       DELETE FROM activity_logs WHERE id IN (
         SELECT doomed.id FROM (
         SELECT al.id FROM activity_logs al
-        LEFT JOIN faculties fa ON fa.id = al.facultyId
-        LEFT JOIN universities ua ON ua.id = fa.universityId
+        LEFT JOIN faculties fa ON fa.id = al.faculty_id
+        LEFT JOIN universities ua ON ua.id = fa.university_id
         WHERE al.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ua.activity_log_retention_months, ${defaultMonths}) MONTH)
         LIMIT ${limit}) AS doomed
       )
@@ -200,8 +200,8 @@ export class RetentionRepository implements IRetentionRepository {
       DELETE FROM audit_logs WHERE id IN (
         SELECT doomed.id FROM (
         SELECT adl.id FROM audit_logs adl
-        LEFT JOIN faculties fd ON fd.id = adl.facultyId
-        LEFT JOIN universities ud ON ud.id = fd.universityId
+        LEFT JOIN faculties fd ON fd.id = adl.faculty_id
+        LEFT JOIN universities ud ON ud.id = fd.university_id
         WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaultMonths}) MONTH)
         LIMIT ${limit}) AS doomed
       )

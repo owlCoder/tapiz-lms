@@ -22,12 +22,12 @@ export class ContentLibraryRepository implements IContentLibraryRepository {
       if (facultyId === null) return Ok(null);
       let rows: unknown[];
       switch (input.contentType) {
-        case "document": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT d.id, d.title, d.subject_id FROM documents d JOIN assistants a ON a.id = d.owner_assistant_id WHERE d.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
-        case "deck": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT d.id, d.title, d.subject_id FROM decks d JOIN assistants a ON a.id = d.owner_assistant_id WHERE d.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
-        case "form": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT f.id, f.title, f.subject_id FROM forms f JOIN assistants a ON a.id = f.assistant_id WHERE f.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
-        case "material": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT m.id, m.title, m.subject_id FROM materials m JOIN assistants a ON a.id = m.assistant_id WHERE m.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
-        case "quiz": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT q.id, q.title, q.subject_id FROM quizzes q JOIN assistants a ON a.id = q.assistant_id WHERE q.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
-        case "practical_activity": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT p.id, p.title, p.subject_id FROM practical_activities p JOIN assistants a ON a.id = p.assistant_id WHERE p.id = ${input.contentId} AND a.faculty_id = ${facultyId}`)); break;
+        case "document": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT d.id, d.title, d.subject_id FROM documents d JOIN assistants a ON a.id = d.owner_assistant_id WHERE d.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
+        case "deck": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT d.id, d.title, d.subject_id FROM decks d JOIN assistants a ON a.id = d.owner_assistant_id WHERE d.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
+        case "form": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT f.id, f.title, f.subject_id FROM forms f JOIN assistants a ON a.id = f.assistant_id WHERE f.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
+        case "material": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT m.id, m.title, m.subject_id FROM materials m JOIN assistants a ON a.id = m.assistant_id WHERE m.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
+        case "quiz": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT q.id, q.title, q.subject_id FROM quizzes q JOIN assistants a ON a.id = q.assistant_id WHERE q.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
+        case "practical_activity": rows = mysqlRows<Record<string, unknown>>(await db.execute(sql`SELECT p.id, p.title, p.subject_id FROM practical_activities p JOIN assistants a ON a.id = p.assistant_id WHERE p.id = ${input.contentId} AND a.facultyId = ${facultyId}`)); break;
       }
       const row = rows[0] as { id: number; title: string; subject_id: number | null } | undefined;
       return Ok(row ? { contentId: Number(row.id), title: row.title, subjectId: row.subject_id === null ? null : Number(row.subject_id) } : null);

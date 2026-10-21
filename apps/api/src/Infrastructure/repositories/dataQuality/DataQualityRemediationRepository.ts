@@ -301,7 +301,7 @@ async function applyItem(tx: Tx, item: typeof dataQualityRemediationItems.$infer
     mutation = sql`UPDATE subjects sub JOIN assistants a ON a.id = sub.assistant_id JOIN study_programs p ON p.id = sub.study_program_id SET sub.study_program_id = NULL WHERE sub.id = ${id} AND sub.study_program_id <=> ${before.studyProgramId} AND a.facultyId IS NOT NULL AND NOT (p.faculty_id <=> a.facultyId)`;
     confirmation = sql`SELECT 1 FROM subjects sub JOIN assistants a ON a.id = sub.assistant_id WHERE sub.id = ${id} AND sub.study_program_id IS NULL AND a.facultyId <=> ${before.assistantFacultyId} LIMIT 1`;
   } else if (item.actionCode === "fix_api_key_to_faculty_scope") {
-    mutation = sql`UPDATE api_keys k JOIN faculties f ON f.id = k.facultyId SET k.universityId = NULL WHERE k.id = ${id} AND k.universityId <=> ${before.universityId} AND k.facultyId <=> ${after.facultyId} AND f.universityId <=> ${before.universityId}`;
+    mutation = sql`UPDATE api_keys k JOIN faculties f ON f.id = k.facultyId SET k.universityId = NULL WHERE k.id = ${id} AND k.universityId <=> ${before.universityId} AND k.facultyId <=> ${after.facultyId} AND f.university_id <=> ${before.universityId}`;
     confirmation = sql`SELECT 1 FROM api_keys WHERE id = ${id} AND universityId IS NULL AND facultyId <=> ${before.facultyId} LIMIT 1`;
   } else return false;
   const result = await tx.execute(mutation);
