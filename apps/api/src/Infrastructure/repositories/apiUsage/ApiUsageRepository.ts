@@ -11,8 +11,8 @@ import { mysqlDate } from "../shared/mysqlDates";
 
 const scopeWhere = (scope: ApiUsageScope, alias = "ak") => {
   const clauses = [];
-  if (scope.facultyId !== undefined) clauses.push(sql`${sql.raw(alias)}.faculty_id = ${scope.facultyId}`);
-  if (scope.universityId !== undefined) clauses.push(sql`${sql.raw(alias)}.university_id = ${scope.universityId}`);
+  if (scope.facultyId !== undefined) clauses.push(sql`${sql.raw(alias)}.facultyId = ${scope.facultyId}`);
+  if (scope.universityId !== undefined) clauses.push(sql`${sql.raw(alias)}.universityId = ${scope.universityId}`);
   return clauses.length ? sql`AND ${sql.join(clauses, sql` AND `)}` : sql``;
 };
 
