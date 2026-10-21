@@ -124,10 +124,9 @@
 /* Tapiz UI framework polish overrides
    Keep the local app theme as the source of truth while consuming @tapizlabs/ui. */
 :root {
-  --tapiz-bg-page: var(--color-ink-000);
-  --tapiz-bg-canvas: var(--color-ink-000);
-  --tapiz-bg-surface: var(--color-ink-100);
-  --tapiz-bg-surface-raised: var(--color-ink-200);
+  /* Page, canvas and surface come from @tapizlabs/ui: page = ink-100, cards = ink-200 in both
+     themes. Overriding them here for dark (cards on ink-100) made every ink-100 panel blend into
+     its card in dark while it reads as a recessed panel in light. */
   --tapiz-border-subtle: color-mix(
     in srgb,
     var(--color-border) 72%,
