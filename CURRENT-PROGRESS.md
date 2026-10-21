@@ -1,6 +1,6 @@
 # CURRENT-PROGRESS — Tapiz LMS modernizacija (MySQL)
 
-Stanje na dan 2026-10-20, grana `dev` (poslednji push `81e868fc6`). Ovaj fajl je predaja za sledećeg agenta.
+Stanje na dan 2026-10-21, grana `dev` (usklađena sa `origin/dev`; pomoćni worktree `modernization/next` je uklonjen jer je bio identičan `dev`-u). Ovaj fajl je predaja za sledećeg agenta.
 
 ## Upit za sledećeg agenta
 
