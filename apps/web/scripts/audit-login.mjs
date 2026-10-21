@@ -5,7 +5,22 @@ import { preview } from 'vite';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const server = await preview({ root, configFile: false, preview: { host: '127.0.0.1', port: 0 } });
+// Optional args: build folder and HTML entry (`dist-app app.html` while index.html is the migration
+// notice). Every page navigation is answered with that entry, as the SPA fallback would.
+const [outDir = 'dist', htmlName = 'index.html'] = process.argv.slice(2);
+const entryFallback = {
+  name: 'audit-entry-fallback',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      if (req.method === 'GET' && req.headers.accept?.includes('text/html')) req.url = `/${htmlName}`;
+      next();
+    });
+  },
+};
+const server = await preview({
+  root, configFile: false, build: { outDir }, plugins: htmlName === 'index.html' ? [] : [entryFallback],
+  preview: { host: '127.0.0.1', port: 0 },
+});
 let browser;
 try {
   const address = server.httpServer.address();

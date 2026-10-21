@@ -215,7 +215,7 @@ jobs:
 
       - name: Cold login budget
         if: github.event_name == 'workflow_dispatch'
-        run: npm run audit:login --workspace=apps/web
+        run: npm run audit:login:app --workspace=apps/web
 
   cross-domain:
     name: Web/Android contract harness
