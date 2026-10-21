@@ -1,201 +1,112 @@
 # Tapiz LMS
 
-**Tapiz LMS** is the teaching, learning, and academic-operations hub of the Tapiz ecosystem.
-It brings course delivery, assessment, authoring, scheduling, collaboration, and institution-level
-workflows into one product surface, backed by a contract-first API and generated client SDKs.
+**Tapiz LMS** brings course delivery, assessment, authoring, scheduling and
+institution workflows into one product, backed by a contract-first API and
+generated client SDKs. It is also the identity provider (SSO/OAuth) and the source
+of plans and licenses.
 
-> Web: [tapiz.site](https://tapiz.site) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Repository map: [`MAP.md`](MAP.md)
+> Web: [tapiz.site](https://tapiz.site) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md) · Modernization status: [`CURRENT-PROGRESS.md`](CURRENT-PROGRESS.md)
 
-## What is in Tapiz LMS
+## Product surface
 
-Tapiz is broader than a traditional gradebook. The current product surface includes:
+- **Teaching & subjects:** subjects, materials, announcements, QR and manual
+  attendance, scoresheets with formulas, office hours, teams, notifications.
+- **Assessment:** quizzes, exams and exam papers, question banks, flashcards,
+  forms, grading and results.
+- **Authoring:** Tapiz Documents and Decks (content stored in Tapiz Storage, one
+  object per version), subject media libraries, `.tapizdoc` / `.tapizdeck`
+  archives, PDF export.
+- **Planning & administration:** agenda, academic and release calendars, course
+  design/health/preview, institutions, bulk student approval.
+- **Platform:** SSO/OAuth, licenses and plans, API keys, webhooks, SIS sync,
+  status page, five languages (sr, sr-Cyrl, en, fr, hu).
 
-- **Teaching & subjects** — subjects, materials, announcements, attendance, grades, scoresheets,
-  office hours, teams, notifications, and student-facing course workflows.
-- **Assessment** — quizzes, exams, question workflows, practice/review flows, grading, and results.
-- **Content authoring** — Tapiz Documents and Tapiz Decks/Slides, reusable subject media libraries,
-  portable `.tapizdoc` / `.tapizdeck` archives, sharing, collaboration, and PDF export.
-- **Planning & operations** — agenda/work calendar, resource booking, workload/course planning,
-  and academic administration workflows.
-- **Platform** — SSO/OAuth, licensing and entitlements, operational status, localization, audit-safe
-  API contracts, and role-aware web/Android clients.
-
-The canonical feature inventory is maintained outside the source tree in
+The implemented-feature inventory lives outside the repo in
 [`../_local/reference/lms/tapiz-lms-features.md`](../_local/reference/lms/tapiz-lms-features.md).
-The source folders describe technical ownership boundaries, not a separate product roadmap.
 
 ## Repository layout
 
-This repository combines npm workspaces with two Gradle-based Android applications.
-
 | Path | Role |
 |---|---|
-| `apps/api` | Hono REST API, Clean Architecture, PostgreSQL/Valkey, Vercel-compatible server |
-| `apps/web` | React + TypeScript + Vite SPA; product UI and browser authoring tools |
-| `apps/android` | Kotlin/Compose client for students and assistants |
-| `apps/android-admin` | Separate Kotlin/Compose administration client |
-| `packages/sdk/typescript` | Hand-written TypeScript facade plus generated API client |
-| `packages/sdk/android` | Generated Kotlin SDK exposed as the `:sdk-android` library module |
-| `packages/sdk/generator` | OpenAPI → TypeScript/Kotlin SDK generation tooling |
+| `apps/api` | Hono REST API, Clean Architecture, MySQL 8.4 (Drizzle) + Valkey, runs on Vercel and as a standalone Node server |
+| `apps/web` | React + TypeScript + Vite SPA |
+| `apps/android` | Kotlin/Compose client for students and assistants (Gradle) |
+| `apps/android-admin` | Kotlin/Compose administration client (Gradle) |
+| `packages/ui` | `@tapizlabs/ui` design system (local workspace, not published) |
+| `packages/sdk/typescript` | `@tapizlabs/sdk`: hand-written facade plus generated client |
+| `packages/sdk/android` | Generated Kotlin SDK (`:sdk-android`) |
+| `packages/sdk/generator` | OpenAPI to TypeScript/Kotlin generation |
+| `ops/local-mysql` | Local Docker stack: MySQL, Valkey, MinIO, Storage, TLS gateway |
+| `docs/modernization` | PostgreSQL to MySQL migration record and cutover plan |
 
-The root npm workspace currently includes `apps/api`, `apps/web`, `packages/sdk/typescript`, and
-`packages/sdk/generator`. Android projects are built with Gradle rather than npm workspaces.
+Production runs on Vercel: `tapiz` (web), `tapiz-rest-api` (API) and the
+`tapiz-services` utilities (pdf, excel, mail, mailbox, storage).
 
-## Quick start
-
-### 1. Install JavaScript dependencies
+## Local development
 
 ```bash
 npm install
+node ops/local-mysql/init-env.mjs          # once: Docker .env
+node ops/local-mysql/init-api-env.mjs      # once: ops/local-mysql/api.env with fresh secrets
+docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml up -d
+npm run local:seed --workspace=apps/api    # builds tapiz_app from migrations + the local snapshot
+npm run dev:local --workspace=apps/api     # API on http://localhost:3001
+npm run dev:local --workspace=apps/web     # web on http://localhost:5173
 ```
 
-### 2. Configure the API
-
-Copy/fill `apps/api/.env` from `apps/api/.env.example`. Local API development needs PostgreSQL and
-Valkey/Redis connectivity plus the required secrets. See [`apps/api/README.md`](apps/api/README.md)
-for the current environment-variable list.
-
-### 3. Run API and web app
-
-From the repository root, in separate terminals:
-
-```bash
-npm run --workspace=apps/api dev
-npm run --workspace=apps/web dev
-```
-
-Default local endpoints:
-
-- Web: `http://localhost:5173`
-- API: `http://localhost:3001`
-- API health: `http://localhost:3001/api/health`
-
-`apps/web/.env` is configured for local development; review it when changing API origins or external
-service integrations.
+`apps/web/index.html` is the production migration notice until the cutover;
+`dev:local` serves the real application (`app.html`). Details, the Storage
+service and the production-shaped profile: [`ops/local-mysql/README.md`](ops/local-mysql/README.md).
+A database from scratch: [`apps/api/SETUP-FROM-SCRATCH.md`](apps/api/SETUP-FROM-SCRATCH.md).
 
 ## Architecture
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│                       Client surfaces                       │
-│        apps/web · apps/android · external clients          │
-└─────────────────────────────┬───────────────────────────────┘
-                              │
-                    @tapizlabs SDK + OpenAPI
-                              │
-┌─────────────────────────────▼───────────────────────────────┐
-│                         apps/api                            │
-│      contracts → routes → application services → repos     │
-└─────────────────────────────┬───────────────────────────────┘
-                              │
-                    PostgreSQL + Valkey
-                              │
-┌─────────────────────────────▼───────────────────────────────┐
-│                    Tapiz service layer                     │
-│            storage · mail · PDF · Excel services           │
-└─────────────────────────────────────────────────────────────┘
+apps/web · apps/android · external clients
+            │  @tapizlabs/sdk + OpenAPI
+            ▼
+apps/api   contracts → routes → services → repositories
+            │
+MySQL 8.4 (Aiven) + Valkey      Tapiz services: storage · mail · mailbox · pdf · excel
 ```
 
-### Core boundaries
+- **Contracts are the API source of truth:** contract manifests drive Hono
+  routing, OpenAPI and both SDKs.
+- **The web calls the API only through `@tapizlabs/sdk`.**
+- **Generated SDK code is never hand-edited:** change contracts or facades,
+  regenerate, review the diff.
 
-- **Contracts are the API source of truth.** Contract manifests drive live Hono routing, OpenAPI,
-  and generated SDK operations.
-- **Web API access goes through `@tapizlabs/sdk`.** Feature code should not create parallel raw HTTP
-  clients for contracted LMS endpoints.
-- **Generated SDK code is never hand-edited.** Change contracts/facades, regenerate, then review the
-  generated diff.
-- **Identity and entitlements belong to LMS.** Other Tapiz products consume LMS login/claims without
-  introducing a per-request runtime dependency on LMS for their own domain logic.
+Entry points: [`MAP.md`](MAP.md), [`apps/api/AGENTS.md`](apps/api/AGENTS.md),
+[`apps/web/AGENTS.md`](apps/web/AGENTS.md).
 
-For implementation entry points and contract exceptions, start with [`MAP.md`](MAP.md) and
-[`apps/api/CLAUDE.md`](apps/api/CLAUDE.md).
+## Schema changes
 
-## Contracts and SDK generation
+Edit the Drizzle schema in `apps/api/src/Infrastructure/db/schema/`, then
+`npm run db:generate --workspace=apps/api -- --name <change>`, review the SQL in
+`apps/api/drizzle/` and apply it with `npm run db:migrate`. `db:push` only works
+against the local stack. Production schema changes are a separately approved step.
 
-The API is contract-first. After changing a contract, run the relevant generator from the repository
-root:
+## Contracts and SDK
 
 ```bash
-npm run generate:openapi
-npm run generate:sdk:ts
-npm run generate:sdk:android
-npm run generate:contracts
-npm run generate:contracts:check
+npm run generate:contracts:ts         # OpenAPI + TypeScript SDK
+npm run generate:contracts:ts:check   # drift check (CI)
 ```
 
-`generate:contracts:check` is the drift check: generated OpenAPI/SDK output must match the committed
-contract definitions.
+The Android SDK is frozen during the modernization; `npm run check:android-unchanged`
+guards it.
 
-## Development checks
-
-Useful checks before promoting `dev`:
+## Checks before pushing
 
 ```bash
-# API
-npm run --workspace=apps/api typecheck
-npm run --workspace=apps/api lint
-npm run --workspace=apps/api test
-npm run --workspace=apps/api build
-
-# Web
-npm run --workspace=apps/web typecheck
-npm run --workspace=apps/web lint
-npm run --workspace=apps/web test
-npm run --workspace=apps/web audit:cycles
-npm run --workspace=apps/web audit:locales
-npm run --workspace=apps/web build
-
-# Contract drift
-npm run generate:contracts:check
+npm run typecheck --workspace=apps/api && npm run lint --workspace=apps/api && npm run build --workspace=apps/api && npm test --workspace=apps/api
+npm run build --workspace=@tapizlabs/sdk && npm test --workspace=@tapizlabs/sdk
+npm run lint --workspace=apps/web && npm run typecheck --workspace=apps/web && npm test --workspace=apps/web
+npm run audit:locales --workspace=apps/web && npm run audit:cycles --workspace=apps/web
+npm run generate:contracts:ts:check
 ```
 
-The web app also exposes focused audits such as `audit:dead`, `audit:font-scale`, and
-`audit:plan-catalog`; see [`apps/web/package.json`](apps/web/package.json) for the current command set.
+## Branches
 
-## Branch workflow
-
-- `dev` is the integration branch for active development.
-- `main` is the release branch.
-- Prefer keeping `main` behind `dev` until the current development batch is verified, then promote
-  with a **fast-forward** when histories permit it.
-- Avoid direct feature work on `main`.
-
-This keeps release history linear and makes it clear which commit is actually deployed/promoted.
-
-## Data and schema changes
-
-The API uses Drizzle for database schema work. Follow the current production-schema guidance in
-[`apps/api/CLAUDE.md`](apps/api/CLAUDE.md), especially the **Migrations / prod schema state** section,
-and use the documented `db:push` flow rather than inventing a second migration path.
-
-## Documentation map
-
-| Document | Purpose |
-|---|---|
-| [`MAP.md`](MAP.md) | Root navigation and repository entry points |
-| [`apps/api/MAP.md`](apps/api/MAP.md) | API domains, contracts, services, repositories |
-| [`apps/web/MAP.md`](apps/web/MAP.md) | Web pages, features, hooks, and SDK boundaries |
-| [`apps/android/MAP.md`](apps/android/MAP.md) | Android application structure |
-| [`apps/android-admin/MAP.md`](apps/android-admin/MAP.md) | Android admin application structure |
-| [`apps/api/README.md`](apps/api/README.md) | API setup, environment, Vercel, scheduled jobs |
-| [`apps/web/README.md`](apps/web/README.md) | Web architecture and frontend development rules |
-| [`CHANGELOG.md`](CHANGELOG.md) | Repository/user-facing release history |
-| [`apps/web/public/changelog.json`](apps/web/public/changelog.json) | Structured changelog consumed by the public web UI |
-
-## Working on a feature
-
-A few common starting points:
-
-| Goal | Start here |
-|---|---|
-| Add or change an API endpoint | `apps/api/src/Presentation/contracts/<domain>/` |
-| Change API business logic | `apps/api/src/Application/services/` |
-| Add a TypeScript SDK facade call | `packages/sdk/typescript/src/resources/<domain>/` |
-| Add/change a web feature | `apps/web/src/features/<feature>/` and the owning page |
-| Change Documents/Decks authoring | `apps/web/src/features/documents/` / `apps/web/src/features/slides/` |
-| Change shared media/file behavior | `apps/api/src/Application/services/media/` + SDK media contracts |
-| Add/change Android UI | `apps/android/app/src/main/java/rs/tapizlabs/lms/ui/` |
-| Regenerate clients | `npm run generate:contracts` |
-
-Read the relevant workspace `MAP.md` before exploring deeply; the maps are maintained specifically to
-avoid rediscovering repository structure from scratch.
+`dev` is the working branch. `main` is the release branch and is promoted from
+`dev` by fast-forward once a batch is verified.

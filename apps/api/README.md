@@ -1,23 +1,22 @@
 # Tapiz REST API
 
 Hono REST API with a standalone Node entrypoint and a Vercel-compatible serverless
-entrypoint. Both are permanent, seasonal production runtimes — see
-[ops/vps](ops/vps/README.md) for the VPS stack (authoritative during the active
-semester: traffic-isolated API lanes, private PostgreSQL, PgBouncer) and
-[ops/vps/ARCHITECTURE.md](ops/vps/ARCHITECTURE.md)'s "Seasonal dual-runtime model"
-for how it and the Vercel+Aiven runtime (authoritative during the low-traffic
-period) hand off to each other. Neither is a migration target for the other.
+entrypoint. The database is Aiven MySQL 8.4 (Drizzle, versioned migrations in
+`drizzle/`) with Valkey for cache and write-behind buffers. Production runs on
+Vercel; [ops/vps](ops/vps/README.md) holds the standalone VPS stack and
+[ops/vps/ARCHITECTURE.md](ops/vps/ARCHITECTURE.md) the seasonal runtime model.
 
 ## Development
 
 ```bash
 npm install
-npm run dev
+npm run dev:local   # against the ops/local-mysql Docker stack (see the root README)
 ```
 
-The local server listens on `http://localhost:3001` by default (`PORT` in
-`.env`). Health check: `GET /api/health`. The dev process loads
-`apps/api/.env`; it needs a PostgreSQL connection and Valkey/Redis variables.
+The local server listens on `http://localhost:3001` (`PORT`). Health check:
+`GET /api/health`. `dev:local` reads only `ops/local-mysql/api.env`; plain
+`npm run dev` reads `apps/api/.env`. A database from scratch:
+[SETUP-FROM-SCRATCH.md](SETUP-FROM-SCRATCH.md).
 
 ## Checks
 
@@ -25,6 +24,7 @@ The local server listens on `http://localhost:3001` by default (`PORT` in
 npm run typecheck
 npm run build
 npm run lint
+npm test
 ```
 
 ## Environment
@@ -33,7 +33,8 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` / `DB_*` | PostgreSQL connection |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (or `DATABASE_URL`) | MySQL connection |
+| `DB_SSL` / `DB_SSL_CA` | Verified TLS (Aiven project CA) |
 | `DB_POOL_MAX` | Shared process pool size. VPS baseline: `10`; Vercel compatibility: `1` |
 | `VALKEY_URL` | Valkey/Redis connection |
 | `JWT_SECRET` | Auth token signing |
@@ -45,18 +46,18 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 
 The production-shaped Compose stack, capacity baseline and database/cache
 migration order are documented in [ops/vps/README.md](ops/vps/README.md).
-Keep PostgreSQL and Valkey private; only Caddy exposes ports 80/443.
+Valkey stays private; only Caddy exposes ports 80/443. The database is the managed Aiven MySQL over verified TLS.
 
-## Vercel compatibility
+## Vercel
 
-Until DNS cutover is complete, the existing production deployment can still run
-as a Vercel Node.js serverless function through [api/index.ts](api/index.ts).
+Production runs as a Vercel Node.js function (project `tapiz-rest-api`) through
+[api/index.ts](api/index.ts).
 
 Required production env vars on Vercel:
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection |
+| `DB_*`, `DB_SSL=true`, `DB_SSL_CA` | MySQL connection |
 | `VALKEY_URL` | Valkey/Redis connection |
 | `JWT_SECRET` | JWT signing |
 | `CRON_SECRET` | Scheduled endpoint protection |

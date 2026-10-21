@@ -18,7 +18,7 @@ workspace map before exploring its source tree.
 
 ## Contract boundary
 
-`apps/api/src/Presentation/contracts/` contains 52 domains (verified 2026-10-18). Each manifest is
+`apps/api/src/presentation/contracts/` contains 53 domains (verified 2026-10-21). Each manifest is
 the source of truth for live Hono routing, OpenAPI and SDK generation. New
 endpoints start there; the few deliberate exceptions are documented in
 [`apps/api/AGENTS.md`](apps/api/AGENTS.md).
@@ -52,7 +52,7 @@ Android experience additions (2026-10-18): `ui/agenda` consumes the existing stu
 
 | Task | Start here |
 |---|---|
-| Add an API endpoint | `apps/api/src/Presentation/contracts/<domain>/` |
+| Add an API endpoint | `apps/api/src/presentation/contracts/<domain>/` |
 | Change API business rules | `apps/api/src/Application/services/` |
 | Add a web API call | `packages/sdk/typescript/src/resources/<domain>/` |
 | Add a web feature | `apps/web/src/features/<feature>/` and its page |

@@ -5,7 +5,7 @@ Zero-runtime-dependency package: scripts that drive `@openapitools/openapi-gener
 ## Rules
 
 - This package has no `src/`; it has `scripts/` (the generator drivers) and `config/` (openapi-generator JSON configs). Keep it that way — don't add app code here.
-- The OpenAPI spec it reads (`apps/api/openapi/openapi.json`) must already be manifest-driven (see `apps/api/src/Presentation/openapi/buildOpenApiDocument.ts`) — this package never talks to the DB or imports API app code.
+- The OpenAPI spec it reads (`apps/api/openapi/openapi.json`) must already be manifest-driven (see `apps/api/src/presentation/openapi/buildOpenApiDocument.ts`) — this package never talks to the DB or imports API app code.
 - Pin `@openapitools/openapi-generator-cli` to an exact version (no `^`/`~`) — generator output can change between minor versions and silently break the generated SDKs.
 - `typescript-axios` codegen requires `apiPackage`/`modelPackage` in the config when `withSeparateModelsAndApi: true` — do not remove these keys.
 - Android gets a filtered spec (`scripts/filterAndroidSpec.ts`), not the full one — never point `generateAndroid.ts` at the unfiltered `openapi.json`.
