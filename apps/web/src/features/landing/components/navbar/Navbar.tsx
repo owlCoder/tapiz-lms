@@ -8,10 +8,10 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { LandingButton } from "../primitives/LandingButton";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
-import { MegaMenu, type MegaMenuVariant } from "./MegaMenu";
+import { MegaMenu } from "./MegaMenu";
 import { NavAccessibilityToggle } from "./NavAccessibilityToggle";
 
-type DropdownItem = { id: string; label: string; variant: MegaMenuVariant };
+type DropdownItem = { id: string; label: string };
 
 const SCROLL_THRESHOLD_PX = 8;
 
@@ -35,16 +35,15 @@ export function Navbar() {
   }, []);
 
   const dropdowns: DropdownItem[] = [
-    { id: "products", label: t("navbar.products"), variant: "products" },
-    { id: "solutions", label: t("navbar.features"), variant: "solutions" },
+    { id: "solutions", label: t("navbar.features") },
   ];
 
   const items: LandingNavbarItem[] = [
-    ...dropdowns.map(({ id, label, variant }) => ({
+    ...dropdowns.map(({ id, label }) => ({
       href: `${anchorPrefix}#${id}`,
       label,
-      dropdown: (panelId: string) => <MegaMenu id={panelId} variant={variant} />,
-      dropdownMobile: <MegaMenu id={`${id}-mobile`} variant={variant} context="mobile" />,
+      dropdown: (panelId: string) => <MegaMenu id={panelId} />,
+      dropdownMobile: <MegaMenu id={`${id}-mobile`} context="mobile" />,
     })),
     { href: `${anchorPrefix}#faq`, label: t("navbar.faq") },
     { href: "/product-tour", label: t("navbar.productTour") },

@@ -65,7 +65,6 @@ export default function StatusPage() {
                     icon={<Clock size={18} />}
                     title={t("status.incidentsTitle")}
                     description={t("status.incidentsDescription")}
-                    link={{ href: "https://status.tapiz.site", label: t("status.fullStatusLink") }}
                   />
                 </aside>
               </div>

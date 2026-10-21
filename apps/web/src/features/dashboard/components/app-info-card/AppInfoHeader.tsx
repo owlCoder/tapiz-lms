@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { Info } from "@tapizlabs/ui";
-import { ExternalIcon } from "./AppInfoIcons";
 import type { AppInfoHeaderProps } from "./types";
 
 export function AppInfoHeader({ healthy, overallConfig }: AppInfoHeaderProps) {
@@ -14,18 +14,15 @@ export function AppInfoHeader({ healthy, overallConfig }: AppInfoHeaderProps) {
         </div>
         <span className="text-2xs font-semibold text-txt-2">Tapiz LMS</span>
       </div>
-      <a
-        href="https://status.tapiz.site"
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/status"
         className={`flex items-center gap-1.5 text-2xs font-semibold transition-colors hover:text-primary-300 ${overallConfig.color}`}
       >
         <span
           className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${overallConfig.dot}${healthy ? " animate-pulse" : ""}`}
         />
         {healthy ? t("appInfo.allOk") : t("appInfo.incident")}
-        <ExternalIcon />
-      </a>
+      </Link>
     </div>
   );
 }

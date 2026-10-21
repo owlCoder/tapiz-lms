@@ -547,7 +547,7 @@
           },
           {
             "question": "What is the availability, and how can we verify it?",
-            "answer": "Target availability is 99.9%, and the actual availability of every component is publicly visible in real time at status.tapiz.site. We don't ask you to take our word for it - check any time."
+            "answer": "Target availability is 99.9%, and the actual availability of every component is publicly visible in real time at tapiz.site/status. We don't ask you to take our word for it - check any time."
           },
           {
             "question": "How do you track errors and performance?",

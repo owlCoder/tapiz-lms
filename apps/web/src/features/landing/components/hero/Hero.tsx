@@ -4,7 +4,6 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
 import { LandingButton } from "../primitives/LandingButton";
 import { HeroVisual } from "./HeroVisual";
-import { LogoStrip } from "./LogoStrip";
 import "../../styles/hero.css";
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=rs.tapizlabs.lms";
@@ -71,7 +70,6 @@ export function Hero() {
         </div>
       </section>
 
-      <LogoStrip />
     </>
   );
 }

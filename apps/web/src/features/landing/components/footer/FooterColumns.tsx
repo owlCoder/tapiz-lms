@@ -1,8 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { ArrowRight, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
-import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { Brand } from "../primitives/Brand";
 import { FooterLink } from "./FooterLink";
 
@@ -14,7 +12,6 @@ type FooterNavLink = { href: string; label: string };
 /** Brand column plus the four link columns of the footer sheet. */
 export function FooterColumns() {
   const { t } = useNamespace("landing");
-  const products = useEcosystemProducts();
   const location = useLocation();
   // Section anchors only exist on the landing page; elsewhere jump there first.
   const anchor = (id: string) => `${location.pathname === "/" ? "" : "/"}#${id}`;
@@ -69,19 +66,6 @@ export function FooterColumns() {
         {renderList(productLinks)}
       </nav>
 
-      <nav className="lp-footer-col" aria-label={t("footer.aria.ecosystemLinks")}>
-        <h3>{t("footer.columns.ecosystem")}</h3>
-        <ul>
-          {products.map((product) => (
-            <li key={product.key}>
-              <FooterLink href={product.url} className="lp-footer-nav-link lp-footer-product-link">
-                <EcosystemLogoMark variant={product.logoVariant} size={16} tone="mono" />
-                {product.name}
-              </FooterLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <nav className="lp-footer-col" aria-label={t("footer.aria.accessLinks")}>
         <h3>{t("footer.columns.access")}</h3>

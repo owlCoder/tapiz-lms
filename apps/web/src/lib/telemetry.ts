@@ -4,7 +4,7 @@
 // (e.g. local dev) telemetry stays disabled and the app behaves as before.
 //
 // Env (set in Vercel, VITE_ prefix - exposed to the browser bundle):
-//   VITE_TELEMETRY_URL   https://sentinel.tapiz.site/api/ingest
+//   VITE_TELEMETRY_URL   ingest endpoint of a telemetry collector (unset: disabled)
 //   VITE_TELEMETRY_KEY   ingestKey from `seed:project` (slug "lms-web")
 //   VITE_APP_VERSION     release (e.g. VERCEL_GIT_COMMIT_SHA)
 //

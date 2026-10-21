@@ -13,7 +13,7 @@
 // Best-effort: when TELEMETRY_URL is unset (local dev) telemetry stays disabled.
 //
 // Env (server-only, never NEXT_PUBLIC_/VITE_):
-//   TELEMETRY_URL   https://sentinel.tapiz.site/api/ingest
+//   TELEMETRY_URL   ingest endpoint of a telemetry collector (unset: disabled)
 //   TELEMETRY_KEY   ingestKey from `seed:project` (slug "lms-api")
 //   APP_VERSION     release (e.g. VERCEL_GIT_COMMIT_SHA)
 

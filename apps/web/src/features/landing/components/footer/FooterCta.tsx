@@ -1,15 +1,12 @@
 import { ArrowRight, Play } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
-import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { FooterLink } from "./FooterLink";
 
-/** Accent band opening the footer: the closing call to action plus the one-account product grid. */
+/** Accent band opening the footer: the closing call to action. */
 export function FooterCta() {
   const { t } = useNamespace("landing");
   const authTarget = useAuthTarget();
-  const products = useEcosystemProducts();
 
   return (
     <section className="lp-footer-cta">
@@ -29,19 +26,6 @@ export function FooterCta() {
         </div>
       </div>
 
-      <div className="lp-footer-eco">
-        <strong>{t("footer.ecoCardTitle")}</strong>
-        <span>{t("footer.ecoCardBody")}</span>
-        <ul className="lp-footer-eco-grid">
-          {products.map((product) => (
-            <li key={product.key}>
-              <a href={product.url} target="_blank" rel="noopener noreferrer" aria-label={product.name} title={product.name}>
-                <EcosystemLogoMark variant={product.logoVariant} size={28} tone="solid" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
