@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **footerConfig** | [**DocumentUpdateRequestFooterConfig**](DocumentUpdateRequestFooterConfig.md) |  | [optional] [default to undefined]
 **pageConfig** | [**DocumentTemplateGet200ResponsePageConfig**](DocumentTemplateGet200ResponsePageConfig.md) |  | [optional] [default to undefined]
 **editingSessionId** | **string** |  | [optional] [default to undefined]
+**baseContentVersion** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: DocumentUpdateRequest = {
     footerConfig,
     pageConfig,
     editingSessionId,
+    baseContentVersion,
 };
 ```
 

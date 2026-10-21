@@ -33,5 +33,6 @@ export interface DocumentUpdateRequest {
     'footerConfig'?: DocumentUpdateRequestFooterConfig;
     'pageConfig'?: DocumentTemplateGet200ResponsePageConfig;
     'editingSessionId'?: string;
+    'baseContentVersion'?: number;
 }
 

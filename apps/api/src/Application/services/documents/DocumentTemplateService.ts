@@ -13,6 +13,7 @@ import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
 import { DocumentAccessPolicy } from "./documentAccessPolicy";
+import type { DocumentContentGateway } from "./DocumentContentGateway";
 
 export class DocumentTemplateService implements IDocumentTemplateService {
   private readonly accessPolicy: DocumentAccessPolicy;
@@ -22,6 +23,7 @@ export class DocumentTemplateService implements IDocumentTemplateService {
     documentRepo: IDocumentRepository,
     folderRepo: IDocumentFolderRepository,
     subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly documentContent: DocumentContentGateway,
   ) {
     this.accessPolicy = new DocumentAccessPolicy(documentRepo, folderRepo, subjectAssistantRepo);
   }
@@ -58,7 +60,9 @@ export class DocumentTemplateService implements IDocumentTemplateService {
      * were added recently), so a template saved from an old document is normalised to today's
      * rules instead of carrying forward whatever passed back then.
      */
-    const content = sanitizeTiptapDoc(document.content);
+    const body = await this.documentContent.read(document);
+    if (isErr(body)) return body as Result<DocumentTemplateListItem>;
+    const content = sanitizeTiptapDoc(body.value);
 
     const name = dto.name.trim();
     const description = dto.description?.trim();

@@ -123,7 +123,7 @@ export function buildAppRouters(
       services.integrationHealthService,
     ),
     maintenance: createMaintenanceRouter(services.maintenanceService),
-    retention: createRetentionRouter(services.retentionService),
+    retention: createRetentionRouter(services.retentionService, services.documentContentGcService),
     storageQuotaAlert: createStorageQuotaAlertRouter(
       services.storageQuotaAlertService,
     ),

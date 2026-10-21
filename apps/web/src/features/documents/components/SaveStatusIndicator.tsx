@@ -40,7 +40,7 @@ export function SaveStatusIndicator({ status, leaseState, reason }: Props) {
    * the lease up on its own. `warn` stays reserved for `error`, where something is genuinely wrong
    * and the user may need to act.
    */
-  if (leaseState === "denied" || leaseState === "lost" || status === "conflict") {
+  if (leaseState === "denied" || leaseState === "lost" || status === "conflict" || status === "outdated") {
     label = reason ?? t("status.lockedElsewhere");
     colorClass = "text-primary-300";
   } else if (leaseState === "error") {

@@ -33,6 +33,7 @@ export interface DocumentCreate201Response {
     'folderId': number | null;
     'ownerAssistantId': number;
     'content': DocumentTemplateGet200ResponseContent;
+    'contentVersion': number;
     'headerConfig': DocumentTemplateGet200ResponseHeaderConfig;
     'footerConfig': DocumentTemplateGet200ResponseFooterConfig;
     'pageConfig': DocumentTemplateGet200ResponsePageConfig;

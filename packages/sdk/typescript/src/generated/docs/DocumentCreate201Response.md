@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **folderId** | **number** |  | [default to undefined]
 **ownerAssistantId** | **number** |  | [default to undefined]
 **content** | [**DocumentTemplateGet200ResponseContent**](DocumentTemplateGet200ResponseContent.md) |  | [default to undefined]
+**contentVersion** | **number** |  | [default to undefined]
 **headerConfig** | [**DocumentTemplateGet200ResponseHeaderConfig**](DocumentTemplateGet200ResponseHeaderConfig.md) |  | [default to undefined]
 **footerConfig** | [**DocumentTemplateGet200ResponseFooterConfig**](DocumentTemplateGet200ResponseFooterConfig.md) |  | [default to undefined]
 **pageConfig** | [**DocumentTemplateGet200ResponsePageConfig**](DocumentTemplateGet200ResponsePageConfig.md) |  | [default to undefined]
@@ -33,6 +34,7 @@ const instance: DocumentCreate201Response = {
     folderId,
     ownerAssistantId,
     content,
+    contentVersion,
     headerConfig,
     footerConfig,
     pageConfig,

@@ -85,6 +85,7 @@ const sampleDocument = {
   folderId: null,
   ownerAssistantId: 7,
   content: { type: "doc" as const, content: [] },
+  contentVersion: 3,
   headerConfig: {},
   footerConfig: {},
   pageConfig: {},

@@ -101,6 +101,7 @@
     "viewOnly": "Imate pristup samo za pregled.",
     "beingEdited": "Dokument se trenutno uređuje.",
     "leaseLost": "Zaključavanje za uređivanje je isteklo ili preuzeto.",
+    "contentChanged": "Dokument je u međuvremenu izmenjen na drugom mestu. Učitajte ga ponovo da biste nastavili uređivanje.",
     "leaseError": "Greška u komunikaciji sa serverom. Pokušajte ponovo.",
     "subjectReadOnly": "Dokument vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od vlasnika.",
     "subjectReadOnlyBy": "Dokument vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od {{name}}.",

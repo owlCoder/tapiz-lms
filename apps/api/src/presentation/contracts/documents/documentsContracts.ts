@@ -89,7 +89,7 @@ export const documentUpdateContract = defineContract({
   request: { params: documentIdParamSchema, body: updateDocumentSchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: documentSchema },
-  }, [400, 401, 403, 404, 500]),
+  }, [400, 401, 403, 404, 409, 500, 503]),
 });
 
 export const documentDeleteContract = defineContract({

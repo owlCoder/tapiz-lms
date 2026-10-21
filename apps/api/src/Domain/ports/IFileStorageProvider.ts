@@ -47,7 +47,8 @@ export type ConditionalDownloadResult = DownloadResult | { notModified: true; et
  */
 export interface IFileStorageProvider {
   upload(fileName: string, mimeType: string, buffer: Buffer, scope: string, actor: string, folderPath?: string, isPublic?: boolean): Promise<UploadResult>;
-  list(scope: string, options?: { folderPath?: string; cursor?: string; limit?: number }): Promise<StoredFileListResult>;
+  /** `descendants` also lists every scope below `scope`. */
+  list(scope: string, options?: { folderPath?: string; cursor?: string; limit?: number; descendants?: boolean }): Promise<StoredFileListResult>;
   /** Moves metadata only; the storage object/file id stays intact for existing content references. */
   updateFolderPath(fileId: string, scope: string, folderPath: string, actor: string): Promise<void>;
   delete(fileId: string, scope: string, actor?: string): Promise<void>;

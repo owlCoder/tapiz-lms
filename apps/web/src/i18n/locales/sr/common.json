@@ -332,6 +332,8 @@
     "QUIZ_ALREADY_ACTIVE": "Kviz je već aktivan - osvežite stranicu.",
     "ATTEMPT_ALREADY_SUBMITTED": "Ovaj pokušaj je već predat.",
     "LEASE_EXPIRED": "Pravo uređivanja je isteklo ili preuzeto.",
+    "DOCUMENT_CONTENT_CONFLICT": "Dokument je u međuvremenu izmenjen na drugom mestu. Učitajte ga ponovo da biste nastavili.",
+    "DOCUMENT_CONTENT_UNAVAILABLE": "Sadržaj dokumenta trenutno nije dostupan. Pokušajte ponovo za nekoliko trenutaka.",
     "QUIZ_NOT_AVAILABLE": "Kviz nije trenutno dostupan.",
     "QUIZ_CLOSED": "Kviz je zatvoren.",
     "ATTEMPT_TIME_EXPIRED": "Vreme za ovaj pokušaj je isteklo.",

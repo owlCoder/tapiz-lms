@@ -149,6 +149,8 @@ export const MessageCode = {
   QUIZ_ALREADY_ACTIVE: "QUIZ_ALREADY_ACTIVE",
   ATTEMPT_ALREADY_SUBMITTED: "ATTEMPT_ALREADY_SUBMITTED",
   LEASE_EXPIRED: "LEASE_EXPIRED",
+  DOCUMENT_CONTENT_CONFLICT: "DOCUMENT_CONTENT_CONFLICT",
+  DOCUMENT_CONTENT_UNAVAILABLE: "DOCUMENT_CONTENT_UNAVAILABLE",
 
   // — Quiz / attempt —————————————————————————————————————————————————————
   QUIZ_NOT_AVAILABLE: "QUIZ_NOT_AVAILABLE",
@@ -512,6 +514,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   QUIZ_ALREADY_ACTIVE: 409,
   ATTEMPT_ALREADY_SUBMITTED: 409,
   LEASE_EXPIRED: 409,
+  DOCUMENT_CONTENT_CONFLICT: 409,
+  DOCUMENT_CONTENT_UNAVAILABLE: 503,
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: 403,
   QUIZ_CLOSED: 403,
@@ -826,6 +830,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   QUIZ_ALREADY_ACTIVE: "Quiz is already active, refresh the page",
   ATTEMPT_ALREADY_SUBMITTED: "This attempt has already been submitted",
   LEASE_EXPIRED: "Lease expired or taken over",
+  DOCUMENT_CONTENT_CONFLICT: "The document content changed after this editor loaded it (baseContentVersion is stale)",
+  DOCUMENT_CONTENT_UNAVAILABLE: "The document body could not be read from storage",
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: "Quiz is not currently available",
   QUIZ_CLOSED: "Quiz is closed",

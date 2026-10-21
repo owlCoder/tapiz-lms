@@ -93,12 +93,13 @@ export class HttpFileStorageService implements IFileStorageProvider {
 
   async list(
     scope: string,
-    options: { folderPath?: string; cursor?: string; limit?: number } = {},
+    options: { folderPath?: string; cursor?: string; limit?: number; descendants?: boolean } = {},
   ): Promise<StoredFileListResult> {
     const query = new URLSearchParams({ scope });
     if (options.folderPath) query.set("folder", options.folderPath);
     if (options.cursor) query.set("cursor", options.cursor);
     if (options.limit != null) query.set("limit", String(options.limit));
+    if (options.descendants) query.set("descendants", "true");
 
     const res = await fetch(`${this.config.baseUrl}/api/v2/files?${query.toString()}`, {
       headers: this.headers,

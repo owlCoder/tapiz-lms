@@ -141,11 +141,11 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     [],
   );
 
-  const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
+  const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable, doc?.contentVersion);
 
-  // After a 409 (lease lost/taken) further typing can never be saved, so lock the editor to avoid
-  // a data-loss trap. The lease refresh tick will resolve the lease state shortly after.
-  const editorEditable = editable && status !== "conflict";
+  // After a 409 (lease lost/taken, or a newer version saved elsewhere) further typing can never be
+  // saved, so lock the editor to avoid a data-loss trap.
+  const editorEditable = editable && status !== "conflict" && status !== "outdated";
 
   const { titleEditing, titleDraft, titleInputRef, setTitleDraft, onTitleDoubleClick, commitTitleRename, onTitleKeyDown } =
     useDocumentTitleEdit({ documentId, doc, editorEditable });
@@ -441,6 +441,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
       const holder = nameOf(doc.editingByAssistantId);
       return holder ? t("status.beingEditedBy", { name: holder }) : t("status.beingEdited");
     }
+    if (status === "outdated") return t("status.contentChanged");
     if (leaseState === "lost" || status === "conflict") return t("status.leaseLost");
     return null;
   })();

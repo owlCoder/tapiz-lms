@@ -62,7 +62,12 @@ export const updateDocumentSchema = z.object({
   footerConfig:     footerConfig.optional(),
   pageConfig:       pageConfig.optional(),
   editingSessionId: z.string().uuid().optional(),
-}).refine((v) => Object.keys(v).length > 0, { message: "Nema izmena" });
+  baseContentVersion: z.number().int().min(0).optional(),
+}).refine((v) => Object.keys(v).length > 0, { message: "Nema izmena" })
+  // A body write must say which version it builds on, or a stale editor could overwrite a newer save.
+  .refine((v) => v.content === undefined || v.baseContentVersion !== undefined, {
+    message: "baseContentVersion je obavezan uz sadržaj", path: ["baseContentVersion"],
+  });
 
 export const moveDocumentSchema = z.object({
   subjectId: z.number().int().positive(),

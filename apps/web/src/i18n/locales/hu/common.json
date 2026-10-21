@@ -332,6 +332,8 @@
     "QUIZ_ALREADY_ACTIVE": "A kvíz már aktív - frissítse az oldalt.",
     "ATTEMPT_ALREADY_SUBMITTED": "Ez a kísérlet már be lett küldve.",
     "LEASE_EXPIRED": "A szerkesztési jog lejárt vagy átkerült.",
+    "DOCUMENT_CONTENT_CONFLICT": "A dokumentum időközben máshol módosult. Töltse újra a folytatáshoz.",
+    "DOCUMENT_CONTENT_UNAVAILABLE": "A dokumentum tartalma átmenetileg nem érhető el. Próbálja újra hamarosan.",
     "QUIZ_NOT_AVAILABLE": "A kvíz jelenleg nem elérhető.",
     "QUIZ_CLOSED": "A kvíz lezárva.",
     "ATTEMPT_TIME_EXPIRED": "A kísérlet ideje lejárt.",

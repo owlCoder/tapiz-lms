@@ -15,6 +15,9 @@ import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
 import { DocumentAccessPolicy } from "./documentAccessPolicy";
 import { toDocumentDto, toDocumentLeaseDto } from "./documentMappers";
+import { type DocumentContentGateway, currentPointer } from "./DocumentContentGateway";
+import type { Document } from "../../../Domain/models/documents/Document";
+import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 
 const LEASE_TTL_SECONDS = 120;
 const SORT_GAP = 100;
@@ -26,6 +29,7 @@ export class DocumentService implements IDocumentService {
     private readonly repo: IDocumentRepository,
     folderRepo: IDocumentFolderRepository,
     subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly content: DocumentContentGateway,
   ) {
     this.accessPolicy = new DocumentAccessPolicy(repo, folderRepo, subjectAssistantRepo);
   }
@@ -37,7 +41,7 @@ export class DocumentService implements IDocumentService {
   async getById(id: number, assistantId: number): Promise<Result<DocumentDto>> {
     const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DocumentDto>;
-    return Ok(toDocumentDto(found.value.document, found.value.permission));
+    return this.withContent(found.value.document, found.value.permission);
   }
 
   /**
@@ -70,6 +74,7 @@ export class DocumentService implements IDocumentService {
     if (isErr(folderOk)) return folderOk;
     const max = await this.repo.maxSortOrder(dto.subjectId, folderId);
     if (isErr(max)) return max;
+    const starter = dto.content !== undefined ? sanitizeTiptapDoc(dto.content) : undefined;
     const created = await this.repo.create({
       title: dto.title,
       subjectId: dto.subjectId,
@@ -81,10 +86,12 @@ export class DocumentService implements IDocumentService {
        * writes require a held edit lease, and a document nobody has opened yet has none. Sanitized
        * on the same path as every other content write, so a template cannot smuggle in markup.
        */
-      content: dto.content !== undefined ? sanitizeTiptapDoc(dto.content) : undefined,
+      content: starter,
     });
     if (isErr(created)) return created;
-    return Ok(toDocumentDto(created.value, "owner"));
+    if (starter === undefined) return Ok(toDocumentDto(created.value, "owner", created.value.content));
+    const stored = await this.externalize(created.value, starter, assistantId);
+    return Ok(toDocumentDto(stored, "owner", starter));
   }
 
   /**
@@ -102,10 +109,12 @@ export class DocumentService implements IDocumentService {
     const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<never>;
     const doc = found.value.document;
+    const body = await this.content.read(doc);
+    if (isErr(body)) return body as Result<never>;
     return Ok({
       title: doc.title,
       subjectId: doc.subject_id,
-      content: doc.content,
+      content: body.value,
       headerConfig: doc.header_config,
       footerConfig: doc.footer_config,
       pageConfig: doc.page_config,
@@ -170,7 +179,7 @@ export class DocumentService implements IDocumentService {
     // The document already exists and is usable; losing only its header/footer styling is not worth
     // failing the whole import over.
     if (isErr(updated)) return created;
-    return Ok(toDocumentDto(updated.value, "owner"));
+    return Ok(toDocumentDto(updated.value, "owner", created.value.content));
   }
 
   async update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>> {
@@ -182,34 +191,51 @@ export class DocumentService implements IDocumentService {
 
     const fields = {
       title: dto.title,
-      content: dto.content !== undefined ? sanitizeTiptapDoc(dto.content) : undefined,
       headerConfig: dto.headerConfig,
       footerConfig: dto.footerConfig,
       pageConfig: dto.pageConfig,
     };
 
-    // Rich document content changes require a valid edit lease (race protection). Metadata-only
-    // updates such as title/header/footer may pass through without a held editor session.
-    const touchesLeasedContent = dto.content !== undefined;
-    if (touchesLeasedContent) {
-      if (!dto.editingSessionId) {
-        return ErrCode(MessageCode.EDIT_SESSION_MISSING);
-      }
-      const updated = await this.repo.updateWithLease(id, dto.editingSessionId, fields);
+    // Metadata-only updates (title/header/footer) pass through without a held editor session.
+    if (dto.content === undefined) {
+      const updated = await this.repo.updateFields(id, fields);
       if (isErr(updated)) return updated;
-      if (!updated.value) return ErrCode(MessageCode.LEASE_EXPIRED);
-      return Ok(toDocumentDto(updated.value, found.value.permission));
+      return this.withContent(updated.value, found.value.permission);
     }
 
-    const updated = await this.repo.updateFields(id, fields);
-    if (isErr(updated)) return updated;
-    return Ok(toDocumentDto(updated.value, found.value.permission));
+    // Body writes need the edit lease AND the version the editor started from: the lease stops two
+    // editors at once, the version stops a session that re-took an expired lease from overwriting
+    // what someone else saved in between.
+    if (!dto.editingSessionId) return ErrCode(MessageCode.EDIT_SESSION_MISSING);
+    const doc = found.value.document;
+    if (dto.baseContentVersion === undefined) return ErrCode(MessageCode.VALIDATION_ERROR, { field: "baseContentVersion" });
+    if (dto.baseContentVersion !== doc.content_version) return ErrCode(MessageCode.DOCUMENT_CONTENT_CONFLICT);
+
+    const body = sanitizeTiptapDoc(dto.content);
+    const prepared = await this.content.prepare(doc, doc.content_version + 1, body, `assistant:${assistantId}`);
+    const updated = await this.repo.updateContent(id, {
+      expectedVersion: doc.content_version,
+      sessionId: dto.editingSessionId,
+      content: prepared.inline,
+      pointer: prepared.pointer,
+      fields,
+    });
+    if (isErr(updated) || !updated.value) {
+      await this.content.discard(prepared.pointer);
+      if (isErr(updated)) return updated;
+      return ErrCode(await this.rejectedWriteReason(id, doc.content_version));
+    }
+    await this.discardReplaced(doc, updated.value);
+    return Ok(toDocumentDto(updated.value, found.value.permission, body));
   }
 
   async delete(id: number, assistantId: number): Promise<Result<void>> {
     const owned = await this.accessPolicy.loadOwned(id, assistantId);
     if (isErr(owned)) return owned;
-    return this.repo.delete(id);
+    const deleted = await this.repo.delete(id);
+    if (isErr(deleted)) return deleted;
+    await this.content.discard(currentPointer(owned.value));
+    return deleted;
   }
 
   async duplicate(id: number, assistantId: number, dto: DuplicateDocumentDto): Promise<Result<DocumentDto>> {
@@ -219,6 +245,8 @@ export class DocumentService implements IDocumentService {
     // Owner keeps the copy in place; a share-EDIT user gets a copy in the subject root as new owner.
     const source = found.value.document;
     const folderId = found.value.permission === "owner" ? source.folder_id : null;
+    const body = await this.content.read(source);
+    if (isErr(body)) return body as Result<DocumentDto>;
     const max = await this.repo.maxSortOrder(source.subject_id, folderId);
     if (isErr(max)) return max;
     const copy = await this.repo.duplicate(source, {
@@ -226,9 +254,11 @@ export class DocumentService implements IDocumentService {
       ownerAssistantId: assistantId,
       folderId,
       sortOrder: max.value + SORT_GAP,
+      content: body.value,
     });
     if (isErr(copy)) return copy;
-    return Ok(toDocumentDto(copy.value, "owner"));
+    const stored = await this.externalize(copy.value, body.value, assistantId);
+    return Ok(toDocumentDto(stored, "owner", body.value));
   }
 
   async move(id: number, assistantId: number, dto: MoveDocumentDto): Promise<Result<DocumentDto>> {
@@ -248,7 +278,8 @@ export class DocumentService implements IDocumentService {
     }
     const moved = await this.repo.move(id, { subjectId: dto.subjectId, folderId, sortOrder });
     if (isErr(moved)) return moved;
-    return Ok(toDocumentDto(moved.value, "owner"));
+    // The body object keeps the scope it was written under (`content_scope`), so a move needs no copy.
+    return this.withContent(moved.value, "owner");
   }
 
   async acquireLease(id: number, assistantId: number, dto: AcquireDocumentLeaseDto): Promise<Result<DocumentLeaseDto>> {
@@ -297,5 +328,44 @@ export class DocumentService implements IDocumentService {
     const owned = await this.accessPolicy.loadOwned(documentId, ownerId);
     if (isErr(owned)) return owned;
     return this.repo.removeDocumentShare(documentId, targetAssistantId);
+  }
+  private async withContent(doc: Document, permission: DocumentDto["permission"]): Promise<Result<DocumentDto>> {
+    const body = await this.content.read(doc);
+    if (isErr(body)) return body as Result<DocumentDto>;
+    return Ok(toDocumentDto(doc, permission, body.value));
+  }
+
+  /**
+   * Moves a freshly created body (template start, duplicate) out of the row into storage. Best
+   * effort: the insert already persisted it inline, so any failure here just leaves it there.
+   */
+  private async externalize(doc: Document, body: TiptapDoc, assistantId: number): Promise<Document> {
+    const prepared = await this.content.prepare(doc, doc.content_version + 1, body, `assistant:${assistantId}`);
+    if (!prepared.pointer) return doc;
+    const updated = await this.repo.updateContent(doc.id, {
+      expectedVersion: doc.content_version,
+      sessionId: null,
+      content: prepared.inline,
+      pointer: prepared.pointer,
+    });
+    if (isErr(updated) || !updated.value) {
+      await this.content.discard(prepared.pointer);
+      return doc;
+    }
+    return updated.value;
+  }
+
+  private async discardReplaced(before: Document, after: Document): Promise<void> {
+    const old = currentPointer(before);
+    if (old && old.fileId !== after.content_file_id) await this.content.discard(old);
+  }
+
+  /** Why a guarded body write matched no row: someone saved first, or the lease is gone. */
+  private async rejectedWriteReason(id: number, expectedVersion: number): Promise<MessageCode> {
+    const current = await this.repo.findById(id);
+    if (!isErr(current) && current.value && current.value.content_version !== expectedVersion) {
+      return MessageCode.DOCUMENT_CONTENT_CONFLICT;
+    }
+    return MessageCode.LEASE_EXPIRED;
   }
 }

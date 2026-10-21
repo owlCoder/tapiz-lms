@@ -1,4 +1,4 @@
-import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { documents, documentFolders, documentShares, assistants } from "../../db/schema";
 import type { Document } from "../../../Domain/models/documents/Document";
@@ -6,6 +6,8 @@ import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
+import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
+import type { StoredDocumentContent } from "../../../Domain/ports/IDocumentContentStore";
 import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
@@ -105,19 +107,33 @@ export class DocumentRepository implements IDocumentRepository {
     }
   }
 
-  async updateWithLease(id: number, sessionId: string, fields: Partial<{
-    title: string; content: unknown; headerConfig: unknown; footerConfig: unknown; pageConfig: unknown;
-  }>): Promise<Result<Document | null>> {
+  async updateContent(id: number, params: {
+    expectedVersion: number;
+    sessionId: string | null;
+    content: TiptapDoc;
+    pointer: StoredDocumentContent | null;
+    fields?: Partial<{ title: string; headerConfig: unknown; footerConfig: unknown; pageConfig: unknown }>;
+  }): Promise<Result<Document | null>> {
     try {
-      const updates = buildDocumentUpdates(fields);
+      const updates = {
+        ...buildDocumentUpdates({ ...params.fields, content: params.content }),
+        content_file_id: params.pointer?.fileId ?? null,
+        content_scope: params.pointer?.scope ?? null,
+        content_bytes: params.pointer?.bytes ?? null,
+        content_version: params.expectedVersion + 1,
+      };
+      const leaseGuard = params.sessionId === null ? [] : [
+        eq(documents.editing_session_id, params.sessionId),
+        sql`${documents.editing_expires_at} > CURRENT_TIMESTAMP(6)`,
+      ];
       const [row] = await updateAndReturn(this.db, documents, updates as never, and(
         eq(documents.id, id),
-        eq(documents.editing_session_id, sessionId),
-        sql`${documents.editing_expires_at} > CURRENT_TIMESTAMP(6)`,
+        eq(documents.content_version, params.expectedVersion),
+        ...leaseGuard,
       )!);
       return Ok(row ? mapDocumentRow(row) : null);
     } catch (e) {
-      getAppLogger().error("[DocumentRepository.updateWithLease]", e);
+      getAppLogger().error("[DocumentRepository.updateContent]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
@@ -130,7 +146,7 @@ export class DocumentRepository implements IDocumentRepository {
   }
 
   async duplicate(source: Document, params: {
-    title: string; ownerAssistantId: number; folderId: number | null; sortOrder: number;
+    title: string; ownerAssistantId: number; folderId: number | null; sortOrder: number; content: TiptapDoc;
   }): Promise<Result<Document>> {
     try {
       const row = await insertAndReturn(this.db, documents, {
@@ -138,7 +154,7 @@ export class DocumentRepository implements IDocumentRepository {
         subject_id: source.subject_id,
         folder_id: params.folderId,
         owner_assistant_id: params.ownerAssistantId,
-        content: source.content,
+        content: params.content,
         header_config: source.header_config,
         footer_config: source.footer_config,
         page_config: source.page_config,
@@ -149,6 +165,16 @@ export class DocumentRepository implements IDocumentRepository {
       getAppLogger().error("[DocumentRepository.duplicate]", e);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
+  }
+
+  findReferencedContentFileIds(fileIds: string[]): Promise<Result<string[]>> {
+    return repoTry("DocumentRepository.findReferencedContentFileIds", MessageCode.INTERNAL_ERROR, async () => {
+      if (fileIds.length === 0) return [];
+      const rows = await this.db.select({ fileId: documents.content_file_id })
+        .from(documents)
+        .where(inArray(documents.content_file_id, fileIds));
+      return rows.map((r) => r.fileId).filter((id): id is string => id !== null);
+    });
   }
 
   move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>> {

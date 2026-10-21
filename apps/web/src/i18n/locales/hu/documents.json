@@ -101,6 +101,7 @@
     "viewOnly": "Csak megtekintési hozzáférése van.",
     "beingEdited": "A dokumentumot jelenleg szerkesztik.",
     "leaseLost": "A szerkesztési zárolás lejárt vagy átvették.",
+    "contentChanged": "A dokumentum időközben máshol módosult. Töltse újra a szerkesztés folytatásához.",
     "leaseError": "Kapcsolati hiba. Kérjük, próbálja újra.",
     "subjectReadOnly": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést a tulajdonostól.",
     "subjectReadOnlyBy": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést {{name}} oktatótól.",

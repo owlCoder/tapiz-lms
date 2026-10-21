@@ -34,7 +34,7 @@ test("strongestDocumentPermission keeps edit stronger than view", () => {
 
 test("document mappers preserve dto shape", () => {
   const doc = makeDocument({ folder_id: 5, editing_by_assistant_id: 12, editing_expires_at: new Date("2026-06-11T12:00:00.000Z") });
-  const dto = toDocumentDto(doc, "owner");
+  const dto = toDocumentDto(doc, "owner", { type: "doc", content: [] });
   assert.equal(dto.folderId, 5);
   assert.equal(dto.permission, "owner");
   assert.equal(dto.editingByAssistantId, 12);

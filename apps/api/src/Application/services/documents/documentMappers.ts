@@ -3,15 +3,18 @@ import type { DocumentDto } from "../../../Domain/dto/documents/DocumentDto";
 import type { DocumentLeaseDto } from "../../../Domain/dto/documents/DocumentLeaseDto";
 import type { DocumentPermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
+import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 
-export function toDocumentDto(doc: Document, permission: DocumentPermission): DocumentDto {
+/** `content` is the resolved body: the row's inline column is empty while the body is in storage. */
+export function toDocumentDto(doc: Document, permission: DocumentPermission, content: TiptapDoc): DocumentDto {
   return {
     id: doc.id,
     title: doc.title,
     subjectId: doc.subject_id,
     folderId: doc.folder_id,
     ownerAssistantId: doc.owner_assistant_id,
-    content: doc.content,
+    content,
+    contentVersion: doc.content_version,
     headerConfig: doc.header_config,
     footerConfig: doc.footer_config,
     pageConfig: doc.page_config,

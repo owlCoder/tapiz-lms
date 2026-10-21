@@ -23,6 +23,8 @@ export interface UpdateDocumentDto {
   pageConfig?: PageConfig;
   /** Required to authorize a content/title write against the active edit lease. */
   editingSessionId?: string;
+  /** `contentVersion` the editor loaded. Required with `content`; a mismatch (or absence) is a conflict. */
+  baseContentVersion?: number;
 }
 
 export interface MoveDocumentDto {
@@ -43,6 +45,8 @@ export interface DocumentDto {
   folderId: number | null;
   ownerAssistantId: number;
   content: TiptapDoc;
+  /** Increases with every body save; echoed back as `baseContentVersion`. */
+  contentVersion: number;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
   pageConfig: PageConfig;

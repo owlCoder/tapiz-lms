@@ -22,7 +22,8 @@
 | Grades / scoresheets (all `score_*`, versions) | **Forever — never purged** (academic record) | — |
 | Academic knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | —; practice attempts beyond the cap are the explicit exception |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
-| Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service with its own lifecycle rules) | — |
+| Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service, which keeps files until they are deleted, no default expiry) | — |
+| Document body objects in Storage (`document-content/<documentId>`, one JSON object per saved version) | Only the version a document points at (`documents.content_file_id`) is kept | A save deletes the replaced object at once; `POST /retention/document-content-gc` (weekly, same workflow) lists every body object under the `lms` storage root, including those of deleted subjects, and deletes the ones older than 24 h that no document points at. Resumable by `cursor`; storage failures are reported (`failures`) and fail the job. Embedded images are never hard-deleted by it |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
 
 ## Per-university retention overrides

@@ -15,7 +15,7 @@ const AUTOSAVE_INTERVAL_MS = 30 * 1000;
  * Auth comes from `unloadAuthHeaders()` rather than storage directly, so an expired token is
  * skipped instead of producing a silent 401 (the editor also primes the token while open).
  */
-function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: string): void {
+function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: string, baseContentVersion: number | undefined): void {
   // Synchronous unload path: cannot await a refresh, so skip a token that would 401 anyway.
   sendKeepaliveRequest(`${env.restApiUrl}/documents/${documentId}`, "PATCH", {
     content: draft.content,
@@ -23,10 +23,12 @@ function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: stri
     footerConfig: draft.footerConfig,
     pageConfig: draft.pageConfig,
     editingSessionId: sessionId,
+    baseContentVersion,
   });
 }
 
-export type SaveStatus = "saved" | "saving" | "dirty" | "conflict";
+/** `outdated`: someone saved a newer version since this editor loaded; only a reload helps. */
+export type SaveStatus = "saved" | "saving" | "dirty" | "conflict" | "outdated";
 
 /** `stale`: stored, but newer edits arrived while the request was in flight. */
 type SaveOutcome = "saved" | "stale" | "failed";
@@ -52,17 +54,26 @@ interface UseDocumentAutosaveResult {
 
 /**
  * Saves the draft on a 30s interval and on blur, only when there are real changes since the last
- * successful save. A 409 from the lease guard flips status to "conflict" so the UI can go read-only.
+ * successful save. A 409 from the lease guard flips status to "conflict" so the UI can go read-only;
+ * a 409 from the version guard flips it to "outdated".
+ *
+ * `contentVersion` is the version of the loaded document. Every save sends the version it builds on
+ * and adopts the one the server returns, so a stale editor can never overwrite a newer save.
  */
 export function useDocumentAutosave(
   documentId: number | null,
   draftRef: React.MutableRefObject<DocumentDraft>,
   sessionId: string | null,
   editable: boolean,
+  contentVersion?: number,
 ): UseDocumentAutosaveResult {
   const [status, setStatus] = useState<SaveStatus>("saved");
   const dirtyRef = useRef(false);
   const lastSavedRef = useRef<string>("");
+  const versionRef = useRef<number | undefined>(contentVersion);
+  useEffect(() => {
+    versionRef.current = contentVersion;
+  }, [documentId, contentVersion]);
 
   /*
    * `revisionRef` counts edits; a save only clears "dirty" when no edit arrived while it was in
@@ -85,7 +96,7 @@ export function useDocumentAutosave(
   const markDirty = useCallback(() => {
     revisionRef.current++;
     dirtyRef.current = true;
-    setStatus((s) => (s === "conflict" ? s : "dirty"));
+    setStatus((s) => (s === "conflict" || s === "outdated" ? s : "dirty"));
   }, []);
 
   const saveOnce = useCallback(async (): Promise<SaveOutcome> => {
@@ -105,14 +116,16 @@ export function useDocumentAutosave(
 
     setStatus("saving");
     try {
-      await documentService.update(documentId, {
+      const saved = await documentService.update(documentId, {
         content: draft.content,
         headerConfig: draft.headerConfig,
         footerConfig: draft.footerConfig,
         pageConfig: draft.pageConfig,
         editingSessionId: sessionId,
+        baseContentVersion: versionRef.current,
       });
       if (activeOperationRef.current !== operation || generation !== generationRef.current) return "failed";
+      versionRef.current = saved.data.contentVersion;
       lastSavedRef.current = snapshot;
       if (revisionRef.current !== revision) {
         setStatus("dirty");
@@ -126,9 +139,10 @@ export function useDocumentAutosave(
       // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
       // does not survive that, so both shapes are read or a lost lease would look like a plain
       // network hiccup and the editor would keep pretending it can save.
-      const err = e as { status?: number; response?: { status?: number } };
+      const err = e as { status?: number; code?: string; response?: { status?: number } };
       const httpStatus = err?.status ?? err?.response?.status;
-      setStatus(httpStatus === 409 ? "conflict" : "dirty");
+      if (err?.code === "DOCUMENT_CONTENT_CONFLICT") setStatus("outdated");
+      else setStatus(httpStatus === 409 ? "conflict" : "dirty");
       return "failed";
     }
   }, [documentId, editable, sessionId, draftRef, operation]);
@@ -212,7 +226,7 @@ export function useDocumentAutosave(
       if (!dirtyRef.current || !sessionId) return;
       const snapshot = JSON.stringify(draftRef.current);
       if (snapshot === lastSavedRef.current) return;
-      keepaliveSave(documentId, draftRef.current, sessionId);
+      keepaliveSave(documentId, draftRef.current, sessionId, versionRef.current);
     };
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);

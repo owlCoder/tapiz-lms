@@ -332,6 +332,8 @@
     "QUIZ_ALREADY_ACTIVE": "Le quiz est déjà actif - actualisez la page.",
     "ATTEMPT_ALREADY_SUBMITTED": "Cette tentative a déjà été soumise.",
     "LEASE_EXPIRED": "Le droit de modification a expiré ou a été repris.",
+    "DOCUMENT_CONTENT_CONFLICT": "Le document a été modifié ailleurs. Rechargez-le pour continuer.",
+    "DOCUMENT_CONTENT_UNAVAILABLE": "Le contenu du document est momentanément indisponible. Réessayez dans un instant.",
     "QUIZ_NOT_AVAILABLE": "Le quiz n'est pas disponible actuellement.",
     "QUIZ_CLOSED": "Le quiz est fermé.",
     "ATTEMPT_TIME_EXPIRED": "Le temps imparti pour cette tentative a expiré.",

@@ -101,6 +101,7 @@
     "viewOnly": "You have view-only access.",
     "beingEdited": "The document is currently being edited.",
     "leaseLost": "The edit lock expired or was taken over.",
+    "contentChanged": "This document was changed elsewhere. Reload it to continue editing.",
     "leaseError": "Connection error. Please try again.",
     "subjectReadOnly": "You can view this document because you teach this subject. Ask its owner for edit access.",
     "subjectReadOnlyBy": "You can view this document because you teach this subject. Ask {{name}} for edit access.",

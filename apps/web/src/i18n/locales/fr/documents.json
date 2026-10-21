@@ -101,6 +101,7 @@
     "viewOnly": "Vous avez un accès en lecture seule.",
     "beingEdited": "Le document est en cours d'édition.",
     "leaseLost": "Le verrou d'édition a expiré ou a été repris.",
+    "contentChanged": "Ce document a été modifié ailleurs. Rechargez-le pour continuer la modification.",
     "leaseError": "Erreur de connexion. Veuillez réessayer.",
     "subjectReadOnly": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification au propriétaire.",
     "subjectReadOnlyBy": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification à {{name}}.",

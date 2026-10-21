@@ -3,6 +3,8 @@ import type { Document } from "../../models/documents/Document";
 import type { DocumentTreeDto } from "../../dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../dto/documents/DocumentShareDto";
+import type { TiptapDoc } from "../../dto/documents/TiptapContent";
+import type { StoredDocumentContent } from "../../ports/IDocumentContentStore";
 
 /** Result of a lease mutation: row when the caller owns the lease, null when contended. */
 export interface LeaseRow {
@@ -34,17 +36,26 @@ export interface IDocumentRepository {
     pageConfig: unknown;
   }>): Promise<Result<Document>>;
 
-  /** Lease-guarded content update; succeeds only if the session still holds the lease. */
-  updateWithLease(id: number, sessionId: string, fields: Partial<{
-    title: string;
-    content: unknown;
-    headerConfig: unknown;
-    footerConfig: unknown;
-    pageConfig: unknown;
-  }>): Promise<Result<Document | null>>;
+  /**
+   * Content write and pointer swap in one conditional UPDATE: succeeds only while the row is still
+   * at `expectedVersion` and, when `sessionId` is set, that session holds a live edit lease. Bumps
+   * `content_version`. Null when either guard fails.
+   */
+  updateContent(id: number, params: {
+    expectedVersion: number;
+    sessionId: string | null;
+    /** Inline column value: the body itself, or the empty document when `pointer` is set. */
+    content: TiptapDoc;
+    pointer: StoredDocumentContent | null;
+    fields?: Partial<{ title: string; headerConfig: unknown; footerConfig: unknown; pageConfig: unknown }>;
+  }): Promise<Result<Document | null>>;
 
   delete(id: number): Promise<Result<void>>;
-  duplicate(source: Document, params: { title: string; ownerAssistantId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>>;
+  /** Copies metadata from `source`; the body is passed resolved (inline) and externalized afterwards. */
+  duplicate(source: Document, params: { title: string; ownerAssistantId: number; folderId: number | null; sortOrder: number; content: TiptapDoc }): Promise<Result<Document>>;
+  /** The subset of `fileIds` some document still points at. */
+  findReferencedContentFileIds(fileIds: string[]): Promise<Result<string[]>>;
+
   move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>>;
   maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>>;
 

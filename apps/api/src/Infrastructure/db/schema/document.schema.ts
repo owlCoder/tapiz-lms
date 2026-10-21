@@ -26,7 +26,18 @@ export const documents = mysqlTable("documents", {
   subject_id:              int("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   folder_id:               int("folder_id").references(() => documentFolders.id, { onDelete: "set null" }),
   owner_assistant_id:      int("owner_assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  /*
+   * Inline body. Holds the real content only while `content_file_id` is NULL (no storage service
+   * configured, or the last storage write failed); otherwise it is the empty document and the body
+   * lives in Tapiz Storage as one JSON object per saved version.
+   */
   content:                 json("content").notNull().default(EMPTY_TIPTAP_DOC),
+  content_file_id:         varchar("content_file_id", { length: 64 }),
+  /** Storage scope the object was written under; kept so a later subject move still finds it. */
+  content_scope:           varchar("content_scope", { length: 255 }),
+  /** Bumped by every content write. Clients send it back as `baseContentVersion` (conflict guard). */
+  content_version:         int("content_version").notNull().default(0),
+  content_bytes:           int("content_bytes"),
   header_config:           json("header_config").notNull().default({}),
   footer_config:           json("footer_config").notNull().default({}),
   page_config:             json("page_config").notNull().default({}),
@@ -41,6 +52,7 @@ export const documents = mysqlTable("documents", {
   index("idx_documents_folder").on(t.folder_id),
   index("idx_documents_owner").on(t.owner_assistant_id),
   index("idx_documents_editing_expires").on(t.editing_expires_at),
+  index("idx_documents_content_file").on(t.content_file_id),
 ]);
 
 export const documentShares = mysqlTable("document_shares", {

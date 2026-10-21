@@ -17,6 +17,8 @@ export interface DocumentDto {
   folderId: number | null;
   ownerAssistantId: number;
   content: TiptapDoc;
+  /** Increases with every body save; send it back as `baseContentVersion`. */
+  contentVersion: number;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
   pageConfig: PageConfig;
@@ -58,6 +60,8 @@ export interface UpdateDocumentDto {
   footerConfig?: FooterConfig;
   pageConfig?: PageConfig;
   editingSessionId?: string;
+  /** `contentVersion` this edit started from; a stale value is rejected as a conflict (409). */
+  baseContentVersion?: number;
 }
 
 export interface MoveDocumentDto {

@@ -62,6 +62,7 @@ import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
 import type { IDocumentTemplateService } from "../../Domain/services/documents/IDocumentTemplateService";
+import type { IDocumentContentGcService } from "../../Domain/services/documents/IDocumentContentGcService";
 import { buildDeckServices } from "./services/buildDeckServices";
 import type { IDeckService } from "../../Domain/services/decks/IDeckService";
 import type { InlineImageService } from "../../Application/services/media/InlineImageService";
@@ -146,6 +147,7 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
   documentTemplateService: IDocumentTemplateService;
+  documentContentGcService: IDocumentContentGcService;
   deckService:             IDeckService;
   deckFolderService:       IDeckFolderService;
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
@@ -184,7 +186,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, r.subjectTemplateRepo);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger, emailService);
-  const documents = buildDocumentServices(r);
+  const documents = buildDocumentServices(r, logger, storageService, scopeResolver);
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService, db);
   const apiUsageCounters = new ApiUsageCounterStore();

@@ -47,6 +47,7 @@ export const documentSchema = z.object({
   folderId: z.int().nullable(),
   ownerAssistantId: z.int(),
   content: tiptapDocSchema,
+  contentVersion: z.int(),
   headerConfig: headerConfigSchema,
   footerConfig: footerConfigSchema,
   pageConfig: pageConfigSchema,
