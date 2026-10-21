@@ -46,7 +46,6 @@ async function buildApp(
 }
 
 const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant" });
-const studentToken = () => signToken({ sub: 9, email: "student@example.com", role: "student" });
 
 const sampleBank = {
   id: 1,
@@ -79,28 +78,6 @@ const sampleBankDetail = {
 };
 
 const sampleTag = { id: 1, bank_id: 1, name: "easy", color: "#6366f1" };
-
-test("knowledgeBanksBySubject: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    getBanksPaged: async () => ({ ok: true, value: { data: [], total: 0, page: 1, limit: 10, totalPages: 0 } }),
-  });
-
-  const res = await app.request("/knowledge/banks/subject/3");
-
-  assert.equal(res.status, 401);
-});
-
-test("knowledgeBanksBySubject: a student is rejected with 403", async () => {
-  const app = await buildApp({
-    getBanksPaged: async () => ({ ok: true, value: { data: [], total: 0, page: 1, limit: 10, totalPages: 0 } }),
-  });
-
-  const res = await app.request("/knowledge/banks/subject/3", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("knowledgeBanksBySubject: an assistant gets a schema-valid paged list as 200", async () => {
   const app = await buildApp({
@@ -302,19 +279,3 @@ test("knowledgeBankDrawByDistribution: when no tagService is supplied, the route
 });
 
 // ── Client targeting: no android consumer for this domain ─────────────────────
-
-test("bankContractManifest: every route is typescript-only (no android target — no Android quiz-bank consumer found)", async () => {
-  const { bankContractManifest } = await import("../src/presentation/contracts/knowledge/bankContracts");
-
-  for (const route of bankContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
-});
-
-test("bankContractManifest: every route is assistant-only", async () => {
-  const { bankContractManifest } = await import("../src/presentation/contracts/knowledge/bankContracts");
-
-  for (const route of bankContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-  }
-});

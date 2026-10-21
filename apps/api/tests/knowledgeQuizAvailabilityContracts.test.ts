@@ -91,28 +91,6 @@ test("knowledgeQuizAvailabilityList: returns the global window alongside the tea
   assert.equal(body.overrides[0]?.teamName, "Lab group A");
 });
 
-test("knowledgeQuizAvailabilityList: a student is rejected with 403", async () => {
-  const app = await buildApp({
-    listWindows: async () => ({ ok: true, value: { quizId: 1, globalOpensAt: null, globalClosesAt: null, overrides: [] } }),
-  });
-
-  const res = await app.request("/knowledge/quizzes/1/availability", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
-test("knowledgeQuizAvailabilityList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    listWindows: async () => ({ ok: true, value: { quizId: 1, globalOpensAt: null, globalClosesAt: null, overrides: [] } }),
-  });
-
-  const res = await app.request("/knowledge/quizzes/1/availability");
-
-  assert.equal(res.status, 401);
-});
-
 test("knowledgeQuizAvailabilityList: the assistant id checked is the JWT subject, not anything in the request", async () => {
   let seenAssistantId: number | null = null;
   const app = await buildApp({
@@ -159,18 +137,6 @@ test("knowledgeQuizAvailabilitySet: an assistant who does not own the quiz is re
   const res = await app.request("/knowledge/quizzes/1/availability/team/4", {
     method: "PUT",
     headers: { authorization: `Bearer ${otherAssistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ opensAt: null, closesAt: null }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
-test("knowledgeQuizAvailabilitySet: a student is rejected with 403", async () => {
-  const app = await buildApp({ setTeamWindow: async () => ({ ok: true, value: sampleWindow }) });
-
-  const res = await app.request("/knowledge/quizzes/1/availability/team/4", {
-    method: "PUT",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
     body: JSON.stringify({ opensAt: null, closesAt: null }),
   });
 
@@ -376,16 +342,6 @@ test("route ordering: GET /:quizId still resolves to the detail route, not an av
 
   assert.equal(res.status, 200);
   assert.equal(detailCalled, true);
-});
-
-test("quizContractManifest: the four availability routes are typescript-only (not exposed to Android)", async () => {
-  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
-
-  const availability = quizContractManifest.routes.filter((r) => r.operationId.startsWith("knowledgeQuizAvailability") || r.operationId === "knowledgeQuizMyAvailability");
-  assert.equal(availability.length, 4);
-  for (const route of availability) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
 });
 
 // ── QuizAvailabilityService: the precedence rule itself ───────────────────────

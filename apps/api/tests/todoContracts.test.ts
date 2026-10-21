@@ -29,26 +29,7 @@ const sampleTodo = {
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
 
-const studentToken = () => signToken({ sub: 1, email: "student@example.com", role: "student" });
 const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant" });
-
-test("todoList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ list: async () => ({ ok: true, value: [sampleTodo] }) });
-
-  const res = await app.request("/todos");
-
-  assert.equal(res.status, 401);
-});
-
-test("todoList: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ list: async () => ({ ok: true, value: [sampleTodo] }) });
-
-  const res = await app.request("/todos", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("todoList: an assistant gets a schema-valid list as 200", async () => {
   const app = await buildApp({ list: async () => ({ ok: true, value: [sampleTodo] }) });
@@ -168,12 +149,4 @@ test("todoDelete: a schema-valid delete returns the preserved `{ ok: true }` bod
   assert.equal(res.status, 200);
   const body = (await res.json()) as { ok: boolean };
   assert.equal(body.ok, true);
-});
-
-test("todoDelete: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ delete: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/todos/1", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
 });

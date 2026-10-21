@@ -66,12 +66,6 @@ test("webauthnListCredentials: never exposes verification material", async () =>
   assert.equal(body[0].credentialId, undefined);
 });
 
-test("webauthnListCredentials: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listCredentials: async () => okResult([]) });
-  const res = await app.request("/auth/webauthn/credentials");
-  assert.equal(res.status, 401);
-});
-
 test("webauthnListCredentials: is scoped to the token's own user, not a query param", async () => {
   let seenUserId: number | undefined;
   let seenRole: string | undefined;
@@ -126,14 +120,6 @@ test("webauthnRegisterBegin: at the credential cap returns 409", async () => {
     body: JSON.stringify({}),
   });
   assert.equal(res.status, 409);
-});
-
-test("webauthnRegisterBegin: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ beginRegistration: async () => okResult({ challenge: "abc" }) });
-  const res = await app.request("/auth/webauthn/register/begin", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}),
-  });
-  assert.equal(res.status, 401);
 });
 
 // ── webauthnRegisterFinish ─────────────────────────────────────────────────
@@ -298,12 +284,6 @@ test("webauthnDeleteCredential: a credential owned by someone else surfaces as 4
     method: "DELETE", headers: { Authorization: `Bearer ${studentToken}` },
   });
   assert.equal(res.status, 404);
-});
-
-test("webauthnDeleteCredential: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ deleteCredential: async () => okResult(undefined) });
-  const res = await app.request("/auth/webauthn/credentials/1", { method: "DELETE" });
-  assert.equal(res.status, 401);
 });
 
 test("webauthnDeleteCredential: a non-numeric id is rejected with 400", async () => {

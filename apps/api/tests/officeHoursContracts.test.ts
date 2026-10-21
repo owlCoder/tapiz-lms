@@ -51,26 +51,6 @@ const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com",
 
 // ── Assistant routes ──────────────────────────────────────────────────────────
 
-test("officeHoursCreateSlot: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ createSlot: async () => ({ ok: true, value: sampleSlot }) });
-
-  const res = await app.request("/office-hours/slots", { method: "POST" });
-
-  assert.equal(res.status, 401);
-});
-
-test("officeHoursCreateSlot: a student is rejected with 403", async () => {
-  const app = await buildApp({ createSlot: async () => ({ ok: true, value: sampleSlot }) });
-
-  const res = await app.request("/office-hours/slots", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z" }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("officeHoursCreateSlot: an invalid body (endsAt before startsAt) is rejected with 400", async () => {
   const app = await buildApp({ createSlot: async () => ({ ok: true, value: sampleSlot }) });
 
@@ -254,24 +234,6 @@ test("officeHoursDeleteSlot: a successful delete returns the preserved Serbian m
 
 // ── Student routes ────────────────────────────────────────────────────────────
 
-test("officeHoursBySubject: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listBySubjectForStudent: async () => ({ ok: true, value: [sampleSlot] }) });
-
-  const res = await app.request("/office-hours/subject/3");
-
-  assert.equal(res.status, 401);
-});
-
-test("officeHoursBySubject: an assistant is rejected with 403", async () => {
-  const app = await buildApp({ listBySubjectForStudent: async () => ({ ok: true, value: [sampleSlot] }) });
-
-  const res = await app.request("/office-hours/subject/3", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("officeHoursBySubject: an invalid subjectId param is rejected with 400", async () => {
   const app = await buildApp({ listBySubjectForStudent: async () => ({ ok: true, value: [sampleSlot] }) });
 
@@ -397,14 +359,6 @@ test("officeHoursCancelBooking: a successful cancel returns the preserved Serbia
   assert.equal(body.message, "Prijava otkazana");
 });
 
-test("officeHoursMyBookings: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getStudentBookings: async () => ({ ok: true, value: [sampleBooking] }) });
-
-  const res = await app.request("/office-hours/my-bookings");
-
-  assert.equal(res.status, 401);
-});
-
 test("officeHoursMyBookings: a student gets a schema-valid list with nullable fields and serialized dates", async () => {
   const app = await buildApp({ getStudentBookings: async () => ({ ok: true, value: [sampleBooking] }) });
 
@@ -420,40 +374,3 @@ test("officeHoursMyBookings: a student gets a schema-valid list with nullable fi
 });
 
 // ── Client targeting ──────────────────────────────────────────────────────────
-
-test("officeHoursContractManifest: all 9 routes target android (student app + apps/android-admin)", async () => {
-  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
-
-  const androidRoutes = officeHoursContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
-
-  assert.equal(androidRoutes.length, 9);
-  for (const route of androidRoutes) {
-    assert.equal(route.security.type, "bearer");
-  }
-});
-
-test("officeHoursContractManifest: student routes target android with student role", async () => {
-  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
-
-  const studentRoutes = officeHoursContractManifest.routes.filter(
-    (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
-  );
-
-  assert.equal(studentRoutes.length, 4);
-  for (const route of studentRoutes) {
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
-});
-
-test("officeHoursContractManifest: assistant routes target android too (apps/android-admin)", async () => {
-  const { officeHoursContractManifest } = await import("../src/presentation/contracts/officeHours/officeHoursContracts");
-
-  const assistantRoutes = officeHoursContractManifest.routes.filter(
-    (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),
-  );
-
-  assert.equal(assistantRoutes.length, 5);
-  for (const route of assistantRoutes) {
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
-});

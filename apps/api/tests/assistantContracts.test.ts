@@ -25,25 +25,6 @@ const sampleAssistants = [
 ];
 
 const assistantToken = (sub = 1) => signToken({ sub, email: "assistant@example.com", role: "assistant" });
-const studentToken = () => signToken({ sub: 5, email: "student@example.com", role: "student" });
-
-test("assistantGetAll: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getAll: async () => ({ ok: true, value: sampleAssistants }) });
-
-  const res = await app.request("/assistants");
-
-  assert.equal(res.status, 401);
-});
-
-test("assistantGetAll: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ getAll: async () => ({ ok: true, value: sampleAssistants }) });
-
-  const res = await app.request("/assistants", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("assistantGetAll: an assistant gets a schema-valid list as 200", async () => {
   const app = await buildApp({ getAll: async () => ({ ok: true, value: sampleAssistants }) });
@@ -79,30 +60,6 @@ test("assistantGetAll: a service error surfaces with its mapped status code", as
   });
 
   assert.equal(res.status, 500);
-});
-
-test("assistantUpdateMyInstitution: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ updateInstitution: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/assistants/me/institution", {
-    method: "PATCH",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ facultyId: 3 }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("assistantUpdateMyInstitution: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ updateInstitution: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/assistants/me/institution", {
-    method: "PATCH",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ facultyId: 3 }),
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("assistantUpdateMyInstitution: an assistant gets the existing Serbian message body as 200", async () => {
@@ -168,13 +125,4 @@ test("assistantUpdateMyInstitution: a service error surfaces with its mapped sta
   });
 
   assert.equal(res.status, 500);
-});
-
-test("assistantContractManifest: both routes are typescript-only (no android target)", async () => {
-  const { assistantContractManifest } = await import("../src/presentation/contracts/assistant/assistantContracts");
-
-  assert.equal(assistantContractManifest.routes.length, 2);
-  for (const route of assistantContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
 });

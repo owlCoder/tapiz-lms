@@ -378,34 +378,6 @@ test("maintenanceStatus: surfaces a pending scheduled window alongside the activ
 
 // ---- maintenance: /start ----
 
-test("maintenanceStart: without a bearer token is rejected with 401", async () => {
-  const app = await buildMaintenanceApp({
-    start: async () => ({ expiresAt: 1, activatedBy: 1 }),
-  });
-
-  const res = await app.request("/maintenance/start", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ durationMinutes: 30 }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("maintenanceStart: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildMaintenanceApp({
-    start: async () => ({ expiresAt: 1, activatedBy: 1 }),
-  });
-
-  const res = await app.request("/maintenance/start", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ durationMinutes: 30 }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("maintenanceStart: an invalid body (durationMinutes out of range) is rejected with 400", async () => {
   const app = await buildMaintenanceApp({
     start: async () => ({ expiresAt: 1, activatedBy: 1 }),
@@ -450,25 +422,6 @@ test("maintenanceStart: super_admin with a valid body activates maintenance, 201
 });
 
 // ---- maintenance: /stop ----
-
-test("maintenanceStop: without a bearer token is rejected with 401", async () => {
-  const app = await buildMaintenanceApp({ stop: async () => {} });
-
-  const res = await app.request("/maintenance/stop", { method: "POST" });
-
-  assert.equal(res.status, 401);
-});
-
-test("maintenanceStop: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildMaintenanceApp({ stop: async () => {} });
-
-  const res = await app.request("/maintenance/stop", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("maintenanceStop: super_admin deactivates maintenance and gets the exact legacy {isActive:false} shape", async () => {
   let called = false;

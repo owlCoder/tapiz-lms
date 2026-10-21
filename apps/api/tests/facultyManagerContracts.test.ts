@@ -36,7 +36,6 @@ async function buildApp(
 }
 
 const fmToken = (facultyId: number | null = 3, sub = 1) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId });
-const studentToken = (sub = 5) => signToken({ sub, email: "student@example.com", role: "student", facultyId: 3 });
 
 const sampleFacultyManager = {
   id: 1,
@@ -142,18 +141,6 @@ const sampleKpi = {
 };
 
 // ── Profile ───────────────────────────────────────────────────────────────────
-
-test("fmGetProfile: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getProfile: async () => ({ ok: true, value: sampleFacultyManager }) });
-  const res = await app.request("/faculty-manager/me");
-  assert.equal(res.status, 401);
-});
-
-test("fmGetProfile: a non-faculty_manager role is rejected with 403", async () => {
-  const app = await buildApp({ getProfile: async () => ({ ok: true, value: sampleFacultyManager }) });
-  const res = await app.request("/faculty-manager/me", { headers: { authorization: `Bearer ${studentToken()}` } });
-  assert.equal(res.status, 403);
-});
 
 test("fmGetProfile: a faculty_manager gets the profile with secrets stripped as 200", async () => {
   const app = await buildApp({ getProfile: async () => ({ ok: true, value: sampleFacultyManager }) });

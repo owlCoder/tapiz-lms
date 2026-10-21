@@ -26,7 +26,6 @@ async function buildApp(adminService: Partial<IAdminService>, institutionService
 }
 
 const superAdminToken = (sub = 1) => signToken({ sub, email: "admin@example.com", role: "super_admin" });
-const facultyManagerToken = (sub = 2) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId: 3 });
 
 const sampleManager: FacultyManager = {
   id: 1,
@@ -119,24 +118,6 @@ const sampleFaculty: Faculty = {
 };
 
 // ── Faculty managers ─────────────────────────────────────────────────────
-
-test("adminUserListManagers: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getAllFacultyManagers: async () => ({ ok: true, value: [sampleManager] }) });
-
-  const res = await app.request("/admin/faculty-managers");
-
-  assert.equal(res.status, 401);
-});
-
-test("adminUserListManagers: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ getAllFacultyManagers: async () => ({ ok: true, value: [sampleManager] }) });
-
-  const res = await app.request("/admin/faculty-managers", {
-    headers: { authorization: `Bearer ${facultyManagerToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("adminUserListManagers: a super_admin gets a schema-valid manager array as 200", async () => {
   const app = await buildApp({ getAllFacultyManagers: async () => ({ ok: true, value: [sampleManager] }) });
@@ -467,14 +448,4 @@ test("adminUserListFaculties: a super_admin gets a faculty array as 200", async 
   });
 
   assert.equal(res.status, 200);
-});
-
-test("adminUserContractManifest: all 22 routes are super_admin-only and Android-targeted", async () => {
-  const { adminUserContractManifest } = await import("../src/presentation/contracts/adminUser/adminUserContracts");
-
-  assert.equal(adminUserContractManifest.routes.length, 22);
-  for (const route of adminUserContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
 });

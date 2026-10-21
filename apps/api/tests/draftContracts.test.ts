@@ -30,26 +30,7 @@ const sampleDraft = {
   expiresAt: "2026-01-08T00:00:00.000Z",
 };
 
-const studentToken = () => signToken({ sub: 1, email: "student@example.com", role: "student" });
 const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant" });
-
-test("draftList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ list: async () => ({ ok: true, value: [sampleDraft] }) });
-
-  const res = await app.request("/drafts");
-
-  assert.equal(res.status, 401);
-});
-
-test("draftList: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ list: async () => ({ ok: true, value: [sampleDraft] }) });
-
-  const res = await app.request("/drafts", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("draftList: an assistant gets a schema-valid list as 200", async () => {
   const app = await buildApp({ list: async () => ({ ok: true, value: [sampleDraft] }) });
@@ -202,14 +183,6 @@ test("draftGet: a schema-valid existing draft is returned as 200", async () => {
   assert.equal(body.id, 1);
 });
 
-test("draftGet: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ get: async () => ({ ok: true, value: null }) });
-
-  const res = await app.request("/drafts/post");
-
-  assert.equal(res.status, 401);
-});
-
 test("draftDelete: an unknown entityType is rejected with 400 carrying the UNKNOWN_ENTITY_TYPE code", async () => {
   const app = await buildApp({ delete: async () => ({ ok: true, value: undefined }) });
 
@@ -234,23 +207,4 @@ test("draftDelete: a schema-valid delete returns the preserved `{ message }` bod
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
   assert.equal(body.message, "Nacrt obrisan");
-});
-
-test("draftDelete: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ delete: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/drafts/post", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
-});
-
-test("draftDelete: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ delete: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/drafts/post", {
-    method: "DELETE",
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
 });

@@ -68,7 +68,6 @@ async function realTransferService() {
 }
 
 const assistantToken = (sub = 7) => signToken({ sub, email: "assistant@example.com", role: "assistant" });
-const studentToken = () => signToken({ sub: 1, email: "student@example.com", role: "student" });
 
 const FILE_ID = "3f8a1e2c-1b4d-4c9a-9f2e-7a6b5c4d3e2f";
 const SESSION_ID = "11111111-1111-4111-8111-111111111111";
@@ -521,16 +520,6 @@ test("deckUnshare: returns { ok: true } as 200", async () => {
 
 // --- folders ---
 
-test("deckFolderCreate: without a bearer token is rejected with 401", async () => {
-  const app = await buildFolderApp({ create: async () => ({ ok: true, value: sampleFolder }) });
-  const res = await app.request("/deck-folders", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name: "Predavanja", subjectId: 5 }),
-  });
-  assert.equal(res.status, 401);
-});
-
 test("deckFolderCreate: returns the raw (snake_case) folder model as 201", async () => {
   const app = await buildFolderApp({ create: async () => ({ ok: true, value: sampleFolder }) });
   const res = await app.request("/deck-folders", {
@@ -666,37 +655,4 @@ test("deckExportArchiveBulk: an empty id list is rejected with 400", async () =>
     body: JSON.stringify({ ids: [] }),
   });
   assert.equal(res.status, 400);
-});
-
-test("deckExportArchiveBulk: without a bearer token is rejected with 401", async () => {
-  const app = await buildDeckApp({}, ["decks"], await realTransferService());
-  const res = await app.request("/decks/archive/bulk", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ids: [1] }),
-  });
-  assert.equal(res.status, 401);
-});
-
-test("decksContractManifest: 16 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
-  const { decksContractManifest } = await import("../src/presentation/contracts/decks/decksContracts");
-  // setLock + exportPdf came with deck locking / PDF export; the two "shared with me" badge
-  // routes were dropped when subject membership started granting edit outright.
-  // 16 deck routes + bulk archive export (#181).
-  assert.equal(decksContractManifest.routes.length, 16);
-  for (const route of decksContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-    assert.deepEqual(route.requiredFeatures, ["decks"]);
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
-});
-
-test("deckFoldersContractManifest: 6 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
-  const { deckFoldersContractManifest } = await import("../src/presentation/contracts/decks/deckFoldersContracts");
-  assert.equal(deckFoldersContractManifest.routes.length, 6);
-  for (const route of deckFoldersContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-    assert.deepEqual(route.requiredFeatures, ["decks"]);
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
 });

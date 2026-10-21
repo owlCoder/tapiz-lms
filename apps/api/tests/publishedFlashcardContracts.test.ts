@@ -53,24 +53,6 @@ const sampleCards = [
 
 // ── publishedFlashcardSetList (assistant) ────────────────────────────────────
 
-test("publishedFlashcardSetList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listMySets: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/published-flashcards/mine");
-
-  assert.equal(res.status, 401);
-});
-
-test("publishedFlashcardSetList: a student is rejected with 403", async () => {
-  const app = await buildApp({ listMySets: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/published-flashcards/mine", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("publishedFlashcardSetList: an assistant gets a schema-valid list as 200", async () => {
   const app = await buildApp({ listMySets: async () => ({ ok: true, value: [sampleSet] }) });
 
@@ -379,16 +361,6 @@ test("studentPublishedFlashcardSetList: a non-enrolled student surfaces as 403",
   assert.equal(res.status, 403);
 });
 
-test("studentPublishedFlashcardSetList: an assistant is rejected with 403 (student-only route)", async () => {
-  const app = await buildApp({ listForSubject: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/published-flashcards/subject/3", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("studentPublishedFlashcardSetList: scopes to the token's student, not a supplied id", async () => {
   let receivedStudentId = -1;
   const app = await buildApp({
@@ -434,16 +406,6 @@ test("studentPublishedFlashcardCards: a draft set is indistinguishable from a mi
   assert.equal(res.status, 403);
 });
 
-test("studentPublishedFlashcardCards: an assistant is rejected with 403 (student-only route)", async () => {
-  const app = await buildApp({ listCardsAsStudent: async () => ({ ok: true, value: sampleCards }) });
-
-  const res = await app.request("/published-flashcards/study/1/cards", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("studentPublishedFlashcardCards: the reading student comes from the token", async () => {
   let received: { studentId?: number; setId?: number } = {};
   const app = await buildApp({
@@ -462,59 +424,3 @@ test("studentPublishedFlashcardCards: the reading student comes from the token",
 });
 
 // ── Manifest shape: role split and path ordering ─────────────────────────────
-
-test("publishedFlashcardContractManifest: literal paths are registered before the /:id ones", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
-
-  const paths = publishedFlashcardContractManifest.routes.map((r) => r.path);
-  // Hono matches in registration order, so a `/:id`-shaped route registered before `/mine`
-  // would swallow it. Pin the boundary: no `/:id`-prefixed path may precede a literal one.
-  const firstParamFirstSegment = paths.findIndex((p) => p.split("/")[1]?.startsWith(":"));
-  const lastLiteralFirstSegment = paths.reduce(
-    (acc, p, i) => (p.split("/")[1]?.startsWith(":") ? acc : i),
-    -1,
-  );
-
-  assert.ok(firstParamFirstSegment >= 0, "expected at least one /:id-shaped route");
-  assert.ok(
-    lastLiteralFirstSegment < firstParamFirstSegment,
-    `literal paths must all precede /:id-shaped ones, got order: ${paths.join(", ")}`,
-  );
-});
-
-test("publishedFlashcardContractManifest: GET /mine resolves to the list route, not to /:id", async () => {
-  // The behavioural counterpart to the ordering assertion above: if `/:id` were registered
-  // first, this would 400 on "mine" failing the numeric id coercion instead of returning 200.
-  const app = await buildApp({ listMySets: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/published-flashcards/mine", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 200);
-});
-
-test("publishedFlashcardContractManifest: mutating routes are assistant-only, browse routes student-only", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
-
-  const byId = new Map(publishedFlashcardContractManifest.routes.map((r) => [r.operationId, r]));
-
-  // A student must not be able to reach any mutation, and this is why: the routing table,
-  // not a service branch, is what stops them.
-  for (const op of ["publishedFlashcardSetCreate", "publishedFlashcardSetPublish", "publishedFlashcardSetDelete"]) {
-    assert.deepEqual(byId.get(op)?.security, { type: "bearer", roles: ["assistant"] }, op);
-  }
-  // An assistant must not be able to reach a student browse route.
-  for (const op of ["studentPublishedFlashcardSetList", "studentPublishedFlashcardCards"]) {
-    assert.deepEqual(byId.get(op)?.security, { type: "bearer", roles: ["student"] }, op);
-  }
-});
-
-test("publishedFlashcardContractManifest: no route is dual-role, so there is no owner-kind branch", async () => {
-  const { publishedFlashcardContractManifest } = await import("../src/presentation/contracts/flashcard/publishedFlashcardContracts");
-
-  for (const route of publishedFlashcardContractManifest.routes) {
-    assert.equal(route.security?.roles?.length, 1, `${route.operationId} must be single-role`);
-    assert.deepEqual(route.clientTargets, ["typescript"], `${route.operationId}: no Android consumer`);
-  }
-});

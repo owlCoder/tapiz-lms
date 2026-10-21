@@ -70,16 +70,6 @@ test("authGetStudentEmailPreferences: a cadence outside the enum is rejected by 
   assert.equal(res.status, 500);
 });
 
-test("authGetStudentEmailPreferences: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    getStudentEmailPreferences: async () => ({ ok: true, value: { digestCadence: "off" } }),
-  });
-
-  const res = await app.request("/auth/student-email-preferences");
-
-  assert.equal(res.status, 401);
-});
-
 test("authGetStudentEmailPreferences: an assistant token cannot read a student's preference", async () => {
   const app = await buildApp({
     getStudentEmailPreferences: async () => ({ ok: true, value: { digestCadence: "off" } }),
@@ -145,20 +135,6 @@ test("authUpdateStudentEmailPreferences: an unknown cadence is rejected with 400
   });
 
   assert.equal(res.status, 400);
-});
-
-test("authUpdateStudentEmailPreferences: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    updateStudentEmailPreferences: async () => ({ ok: true, value: undefined }),
-  });
-
-  const res = await app.request("/auth/student-email-preferences", {
-    method: "PATCH",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ digestCadence: "daily" }),
-  });
-
-  assert.equal(res.status, 401);
 });
 
 // ── Assistant: the cadence field added to the existing pair ──────────────────────────────────────

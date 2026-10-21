@@ -60,14 +60,6 @@ const sampleLicense = {
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
 };
 
-test("licenseCurrent: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getOrSyncCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
-
-  const res = await app.request("/licenses/current");
-
-  assert.equal(res.status, 401);
-});
-
 test("licenseCurrent: missing facultyId and universityId is rejected with 400 NO_FACULTY_ASSIGNED", async () => {
   const app = await buildApp({ getOrSyncCurrentForBinding: async () => ({ ok: true, value: sampleSnapshot }) });
 
@@ -158,30 +150,6 @@ test("licenseCurrent: a service error surfaces with its mapped status code", asy
   assert.equal(res.status, 500);
 });
 
-test("licenseActivate: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ activateLicense: async () => ({ ok: true, value: { license: sampleLicense, message: "ok" } }) });
-
-  const res = await app.request("/licenses/activate", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ key: "ABC123" }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("licenseActivate: a non-faculty_manager role is rejected with 403", async () => {
-  const app = await buildApp({ activateLicense: async () => ({ ok: true, value: { license: sampleLicense, message: "ok" } }) });
-
-  const res = await app.request("/licenses/activate", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ key: "ABC123" }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("licenseActivate: missing facultyId is rejected with 400 NO_FACULTY_ASSIGNED", async () => {
   const app = await buildApp({ activateLicense: async () => ({ ok: true, value: { license: sampleLicense, message: "ok" } }) });
   const tokenNoFaculty = signToken({ sub: 1, email: "fm@example.com", role: "faculty_manager" });
@@ -257,14 +225,4 @@ test("licenseActivate: a service error surfaces with its mapped status code (e.g
   });
 
   assert.equal(res.status, 404);
-});
-
-test("licenseContractManifest: licenseCurrent is typescript+android, licenseActivate is typescript-only", async () => {
-  const { licenseContractManifest } = await import("../src/presentation/contracts/license/licenseContracts");
-
-  assert.equal(licenseContractManifest.routes.length, 2);
-  const current = licenseContractManifest.routes.find((r) => r.operationId === "licenseCurrent");
-  const activate = licenseContractManifest.routes.find((r) => r.operationId === "licenseActivate");
-  assert.deepEqual(current?.clientTargets, ["typescript", "android"]);
-  assert.deepEqual(activate?.clientTargets, ["typescript"]);
 });

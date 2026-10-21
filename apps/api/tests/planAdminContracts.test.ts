@@ -21,7 +21,6 @@ async function buildApp(planDefinitionService: Partial<IPlanDefinitionService>) 
 }
 
 const superAdminToken = (sub = 1) => signToken({ sub, email: "admin@example.com", role: "super_admin" });
-const facultyManagerToken = (sub = 2) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId: 3 });
 
 const samplePlan: PlanDefinition = {
   id: 1,
@@ -32,24 +31,6 @@ const samplePlan: PlanDefinition = {
   maxStorageBytes: null,
   sortOrder: 1,
 };
-
-test("planAdminList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listPlans: async () => ({ ok: true, value: [samplePlan] }) });
-
-  const res = await app.request("/admin/plans");
-
-  assert.equal(res.status, 401);
-});
-
-test("planAdminList: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ listPlans: async () => ({ ok: true, value: [samplePlan] }) });
-
-  const res = await app.request("/admin/plans", {
-    headers: { authorization: `Bearer ${facultyManagerToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("planAdminList: a super_admin gets a schema-valid plan array as 200", async () => {
   const app = await buildApp({ listPlans: async () => ({ ok: true, value: [samplePlan] }) });
@@ -138,14 +119,4 @@ test("planAdminUpdate: a super_admin updates a plan, gets 200", async () => {
   assert.equal(res.status, 200);
   const body = (await res.json()) as PlanDefinition;
   assert.equal(body.label, "Pro+");
-});
-
-test("planAdminContractManifest: all 4 routes are super_admin-only and Android-targeted", async () => {
-  const { planAdminContractManifest } = await import("../src/presentation/contracts/plan/planAdminContracts");
-
-  assert.equal(planAdminContractManifest.routes.length, 4);
-  for (const route of planAdminContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
 });

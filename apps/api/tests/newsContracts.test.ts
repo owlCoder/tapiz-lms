@@ -59,29 +59,6 @@ test("newsListPublic: an invalid response shape (bad `type` enum) is rejected, n
   assert.equal(res.status, 500);
 });
 
-test("newsListAll: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    listAll: async () => ({ ok: true, value: [samplePost] }),
-  });
-
-  const res = await app.request("/news");
-
-  assert.equal(res.status, 401);
-});
-
-test("newsListAll: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({
-    listAll: async () => ({ ok: true, value: [samplePost] }),
-  });
-
-  const token = signToken({ sub: 1, email: "student@example.com", role: "student" });
-  const res = await app.request("/news", {
-    headers: { authorization: `Bearer ${token}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("newsListAll: super_admin gets a schema-valid list as 200", async () => {
   const app = await buildApp({
     listAll: async () => ({ ok: true, value: [samplePost] }),
@@ -179,14 +156,4 @@ test("newsDelete: a schema-valid delete returns the preserved `{ ok: true }` bod
   assert.equal(res.status, 200);
   const body = (await res.json()) as { ok: boolean };
   assert.equal(body.ok, true);
-});
-
-test("newsDelete: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    delete: async () => ({ ok: true, value: undefined }),
-  });
-
-  const res = await app.request("/news/1", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
 });

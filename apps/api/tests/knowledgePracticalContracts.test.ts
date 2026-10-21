@@ -106,14 +106,6 @@ const sampleActivityModel = {
 
 // ── practical: authenticate-only routes (any role) ─────────────────────────────
 
-test("knowledgePracticalBySubject: without a bearer token is rejected with 401", async () => {
-  const app = await buildPracticalApp({ getActivities: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/knowledge/practical/subject/3");
-
-  assert.equal(res.status, 401);
-});
-
 test("knowledgePracticalBySubject: a student (any authenticated role) gets 200", async () => {
   let visibleOnlyReceived: boolean | undefined;
   const app = await buildPracticalApp({
@@ -144,18 +136,6 @@ test("knowledgePracticalDetail: a schema-valid detail (nested attachments) is re
 });
 
 // ── practical: assistant-only CRUD ──────────────────────────────────────────────
-
-test("knowledgePracticalCreate: a student is rejected with 403", async () => {
-  const app = await buildPracticalApp({ createActivity: async () => ({ ok: true, value: sampleActivityModel }) });
-
-  const res = await app.request("/knowledge/practical/subject/3", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "Lab 1" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("knowledgePracticalCreate: a schema-valid body returns the raw PracticalActivity model as 201", async () => {
   const app = await buildPracticalApp({ createActivity: async () => ({ ok: true, value: sampleActivityModel }) });
@@ -216,16 +196,6 @@ test("knowledgePracticalAttachmentDownload: returns the download URL as 200", as
 });
 
 // ── submissions (mounted at the same /knowledge/practical prefix) ─────────────
-
-test("knowledgeSubmissionsList: a student is rejected with 403", async () => {
-  const app = await buildPracticalApp({}, { getAllSubmissions: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/knowledge/practical/1/submissions", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("knowledgeMySubmission: returns null (not submitted yet) preserved as 200", async () => {
   const app = await buildPracticalApp({}, { getMySubmission: async () => ({ ok: true, value: null }) });

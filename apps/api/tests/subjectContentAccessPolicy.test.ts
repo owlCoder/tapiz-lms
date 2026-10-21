@@ -6,7 +6,7 @@ import {
   type SubjectContentItem,
   type SharePermission,
 } from "../src/Application/services/shared/SubjectContentAccessPolicy";
-import { Ok, ErrCode, type Result } from "../src/shared/result";
+import { Ok, type Result } from "../src/shared/result";
 import { MessageCode } from "../src/shared/errorCode";
 
 /**

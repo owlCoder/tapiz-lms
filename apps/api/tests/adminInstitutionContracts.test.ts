@@ -24,7 +24,6 @@ async function buildApp(institutionService: Partial<IInstitutionService>) {
 }
 
 const superAdminToken = (sub = 1) => signToken({ sub, email: "admin@example.com", role: "super_admin" });
-const facultyManagerToken = (sub = 2) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId: 3 });
 
 const sampleUniversity: University = {
   id: 1,
@@ -78,30 +77,6 @@ const sampleChair: Chair = {
 };
 
 // ── Auth gate (shared across all sub-resources, asserted once per representative route) ──────
-
-test("adminInstitutionCreateUniversity: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ createUniversity: async () => ({ ok: true, value: sampleUniversity }) });
-
-  const res = await app.request("/institutions/admin/universities", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name: "U", shortName: "U" }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("adminInstitutionCreateUniversity: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ createUniversity: async () => ({ ok: true, value: sampleUniversity }) });
-
-  const res = await app.request("/institutions/admin/universities", {
-    method: "POST",
-    headers: { authorization: `Bearer ${facultyManagerToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ name: "U", shortName: "U" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 // ── Universities ──────────────────────────────────────────────────────────────
 
@@ -378,13 +353,3 @@ test("adminInstitutionListDepartmentsByFaculty: an invalid response shape is rej
 });
 
 // ── Manifest sanity ───────────────────────────────────────────────────────────
-
-test("adminInstitutionContractManifest: all 16 routes are super_admin-only and now Android-targeted", async () => {
-  const { adminInstitutionContractManifest } = await import("../src/presentation/contracts/admin/adminInstitutionContracts");
-
-  assert.equal(adminInstitutionContractManifest.routes.length, 16);
-  for (const route of adminInstitutionContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-    assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-  }
-});

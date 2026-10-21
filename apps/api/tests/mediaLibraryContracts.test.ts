@@ -6,10 +6,6 @@ import type { MediaLibraryService } from "../src/Application/services/media/Medi
 
 process.env.JWT_SECRET = "test-secret";
 
-function signToken(payload: Record<string, unknown>): string {
-  return jwt.sign(payload, process.env.JWT_SECRET as string);
-}
-
 async function buildApp(service: Partial<MediaLibraryService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createMediaLibraryRouter } = await import("../src/presentation/routes/media/mediaLibraryRoutes");

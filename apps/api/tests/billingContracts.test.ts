@@ -21,7 +21,6 @@ async function buildApp(invoiceService: Partial<IInvoiceService>) {
 }
 
 const superAdminToken = (sub = 1) => signToken({ sub, email: "admin@example.com", role: "super_admin" });
-const facultyManagerToken = (sub = 2) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId: 3 });
 
 const sampleInvoice: Invoice = {
   id: 7,
@@ -113,24 +112,6 @@ const draftPayload = {
   plan: "pro" as const,
   lines: [{ description: "Pro plan", quantity: 1, unitPriceMinor: 100000 }],
 };
-
-test("billingList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listInvoices: async () => ({ ok: true, value: [sampleInvoice] }) });
-
-  const res = await app.request("/admin/billing");
-
-  assert.equal(res.status, 401);
-});
-
-test("billingList: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ listInvoices: async () => ({ ok: true, value: [sampleInvoice] }) });
-
-  const res = await app.request("/admin/billing", {
-    headers: { authorization: `Bearer ${facultyManagerToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("billingList: a super_admin gets a schema-valid invoice array as 200", async () => {
   let receivedQuery: unknown;
@@ -431,62 +412,6 @@ test("billingPdf: a missing PDF render surfaces INVOICE_PDF_NOT_AVAILABLE as 404
   assert.equal(res.status, 404);
   const body = (await res.json()) as { code: string };
   assert.equal(body.code, "INVOICE_PDF_NOT_AVAILABLE");
-});
-
-test("billingPdf: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    getPdfForDownload: async () => ({
-      ok: true,
-      value: { body: new Uint8Array(), contentType: "application/pdf", contentDisposition: null, contentLength: "0" },
-    }),
-  });
-
-  const res = await app.request("/admin/billing/7/pdf");
-
-  assert.equal(res.status, 401);
-});
-
-test("billingContractManifest: 11 of 14 routes are super_admin-only (billingUsage/billingUsageForecast also allow faculty_manager, billingCostSummary is faculty_manager-only); billingPdf/billingUsageOverview/billingCostSummary stay typescript-only", async () => {
-  const { billingContractManifest } = await import("../src/presentation/contracts/billing/billingContracts");
-
-  assert.equal(billingContractManifest.routes.length, 14);
-  const typescriptOnly = new Set(["billingPdf", "billingUsageOverview", "billingCostSummary"]);
-  const facultyManagerAllowed = new Set(["billingUsage", "billingUsageForecast"]);
-  // The FM cost dashboard resolves the caller's own faculty from `user.facultyId`, so it is
-  // scoped to faculty_manager alone rather than sharing the super_admin-inclusive usage security.
-  const facultyManagerOnly = new Set(["billingCostSummary"]);
-  for (const route of billingContractManifest.routes) {
-    if (facultyManagerOnly.has(route.operationId)) {
-      assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager"] });
-    } else if (facultyManagerAllowed.has(route.operationId)) {
-      assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager", "super_admin"] });
-    } else {
-      assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-    }
-    if (typescriptOnly.has(route.operationId)) {
-      assert.deepEqual(route.clientTargets, ["typescript"]);
-    } else {
-      assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-    }
-  }
-});
-
-test("billingAnalytics: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getBillingAnalytics: async () => ({ ok: true, value: sampleAnalytics }) });
-
-  const res = await app.request("/admin/billing/analytics");
-
-  assert.equal(res.status, 401);
-});
-
-test("billingAnalytics: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ getBillingAnalytics: async () => ({ ok: true, value: sampleAnalytics }) });
-
-  const res = await app.request("/admin/billing/analytics", {
-    headers: { authorization: `Bearer ${facultyManagerToken()}` },
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("billingAnalytics: a super_admin gets a schema-valid analytics payload as 200, defaulting months to 12", async () => {

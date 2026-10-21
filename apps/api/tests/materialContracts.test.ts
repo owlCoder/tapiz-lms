@@ -100,14 +100,6 @@ const sampleDetail = {
 
 // ── materialGetBySubjectGrouped ─────────────────────────────────────────────
 
-test("materialGetBySubjectGrouped: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getBySubjectGrouped: async () => ({ ok: true, value: [sampleSummary] }) });
-
-  const res = await app.request("/materials/subject/3/grouped");
-
-  assert.equal(res.status, 401);
-});
-
 test("materialGetBySubjectGrouped: an assistant gets a schema-valid summary array as 200, visibleOnly=false", async () => {
   let receivedVisibleOnly: unknown;
   const app = await buildApp({
@@ -246,18 +238,6 @@ test("materialGetById: a student sees a currently-visible (published, unexpired)
 });
 
 // ── materialCreate ───────────────────────────────────────────────────────────
-
-test("materialCreate: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ create: async () => ({ ok: true, value: sampleMaterial }) });
-
-  const res = await app.request("/materials/subject/3", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "New" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("materialCreate: an assistant creates a material, defaults applied, returns 201", async () => {
   let received: unknown;
@@ -596,31 +576,3 @@ test("publicMaterialDownload: attachment download streams bytes with caller-set 
 });
 
 // ── manifest sanity ──────────────────────────────────────────────────────────
-
-test("materialContractManifest: 14 routes, assistant-only writes use [assistant], reads use the full authenticated role list", async () => {
-  const { materialContractManifest } = await import("../src/presentation/contracts/material/materialContracts");
-
-  assert.equal(materialContractManifest.routes.length, 14);
-  const readOps = new Set([
-    "materialGetBySubjectGrouped", "materialGetBySubject", "materialGetAttachmentDownloadUrl", "materialGetById", "materialDownloadArchive",
-  ]);
-  for (const route of materialContractManifest.routes) {
-    if (readOps.has(route.operationId)) {
-      assert.deepEqual(route.security, {
-        type: "bearer",
-        roles: ["student", "assistant", "faculty_manager", "super_admin"],
-      });
-    } else {
-      assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-    }
-  }
-});
-
-test("publicMaterialContractManifest: 2 routes, unauthenticated", async () => {
-  const { publicMaterialContractManifest } = await import("../src/presentation/contracts/material/materialContracts");
-
-  assert.equal(publicMaterialContractManifest.routes.length, 2);
-  for (const route of publicMaterialContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "none" });
-  }
-});

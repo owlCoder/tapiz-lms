@@ -22,7 +22,6 @@ async function buildApp(licenseService: Partial<ILicenseService>) {
 }
 
 const superAdminToken = (sub = 1) => signToken({ sub, email: "admin@example.com", role: "super_admin" });
-const facultyManagerToken = (sub = 2) => signToken({ sub, email: "fm@example.com", role: "faculty_manager", facultyId: 3 });
 
 const sampleLicense: License = {
   id: 5,
@@ -49,24 +48,6 @@ const sampleLicense: License = {
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
 };
-
-test("licenseAdminList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listLicenses: async () => ({ ok: true, value: [sampleLicense] }) });
-
-  const res = await app.request("/admin/licenses");
-
-  assert.equal(res.status, 401);
-});
-
-test("licenseAdminList: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ listLicenses: async () => ({ ok: true, value: [sampleLicense] }) });
-
-  const res = await app.request("/admin/licenses", {
-    headers: { authorization: `Bearer ${facultyManagerToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("licenseAdminList: a super_admin gets a schema-valid license array as 200", async () => {
   const app = await buildApp({ listLicenses: async () => ({ ok: true, value: [sampleLicense] }) });
@@ -169,14 +150,4 @@ test("expire-due: with the correct CRON_SECRET bearer succeeds even without a us
   assert.equal(res.status, 200);
   const body = (await res.json()) as { expired: number };
   assert.equal(body.expired, 1);
-});
-
-test("licenseAdminContractManifest: all 11 routes are super_admin-only and Android-targeted", async () => {
-  const { licenseAdminContractManifest } = await import("../src/presentation/contracts/license/licenseAdminContracts");
-
-  assert.equal(licenseAdminContractManifest.routes.length, 11);
-  for (const route of licenseAdminContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
 });

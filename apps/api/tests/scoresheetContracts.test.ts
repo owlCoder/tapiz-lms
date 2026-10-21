@@ -118,28 +118,6 @@ const sampleVersion = {
 
 // ── Student routes ───────────────────────────────────────────────────────────
 
-test("scoreSheetStudentSubjects: without a bearer token is rejected with 401", async () => {
-  const app = await buildScoreSheetApp({
-    listSubjectsWithSheetsForStudent: async () => ({ ok: true, value: [sampleSubjectWithSheets] }),
-  });
-
-  const res = await app.request("/score-sheets/student/subjects");
-
-  assert.equal(res.status, 401);
-});
-
-test("scoreSheetStudentSubjects: an assistant is rejected with 403", async () => {
-  const app = await buildScoreSheetApp({
-    listSubjectsWithSheetsForStudent: async () => ({ ok: true, value: [sampleSubjectWithSheets] }),
-  });
-
-  const res = await app.request("/score-sheets/student/subjects", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("scoreSheetStudentSubjects: a student gets a schema-valid list as 200", async () => {
   const app = await buildScoreSheetApp({
     listSubjectsWithSheetsForStudent: async () => ({ ok: true, value: [sampleSubjectWithSheets] }),
@@ -202,24 +180,6 @@ test("scoreSheetStudentSheet: the student column shape carries no staff publicat
 });
 
 // ── Assistant: list / get / create ────────────────────────────────────────────
-
-test("scoreSheetList: without a bearer token is rejected with 401", async () => {
-  const app = await buildScoreSheetApp({ listBySubject: async () => ({ ok: true, value: [sampleSheetListItem] }) });
-
-  const res = await app.request("/score-sheets?subjectId=3");
-
-  assert.equal(res.status, 401);
-});
-
-test("scoreSheetList: a student is rejected with 403", async () => {
-  const app = await buildScoreSheetApp({ listBySubject: async () => ({ ok: true, value: [sampleSheetListItem] }) });
-
-  const res = await app.request("/score-sheets?subjectId=3", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("scoreSheetList: a missing subjectId query is rejected with 400", async () => {
   const app = await buildScoreSheetApp({ listBySubject: async () => ({ ok: true, value: [sampleSheetListItem] }) });
@@ -468,21 +428,6 @@ test("bulkGradeImportCommit: a schema-valid body returns applied/skipped/errors 
   assert.equal(body.applied, 2);
 });
 
-test("bulkGradeImportCommit: a student is rejected with 403", async () => {
-  const app = await buildScoreSheetApp(
-    {},
-    { commit: async () => ({ ok: true, value: { applied: 0, skipped: 0, errors: [] } }) },
-  );
-
-  const res = await app.request("/score-sheets/bulk-grade-import/commit", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ sheetId: 5, columnId: 1, rows: [{ studentIdentifier: "x", value: "1" }] }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("bulkGradeImportPreview: a missing file field is rejected with 400 FILE_FIELD_REQUIRED", async () => {
   const app = await buildScoreSheetApp({}, { preview: async () => ({ ok: true, value: null as never }) });
 
@@ -532,26 +477,6 @@ test("bulkGradeImportPreview: a schema-valid file + context returns a preview re
 });
 
 // ── Versioning ─────────────────────────────────────────────────────────────────
-
-test("scoresheetVersionCreate: without a bearer token is rejected with 401", async () => {
-  const app = await buildVersionApp({ createVersion: async () => ({ ok: true, value: sampleVersion }) });
-
-  const res = await app.request("/versions", { method: "POST" });
-
-  assert.equal(res.status, 401);
-});
-
-test("scoresheetVersionCreate: a student is rejected with 403", async () => {
-  const app = await buildVersionApp({ createVersion: async () => ({ ok: true, value: sampleVersion }) });
-
-  const res = await app.request("/versions", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ sheetId: 5, label: "x", snapshot: {} }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("scoresheetVersionCreate: a schema-valid body is created as 201", async () => {
   const app = await buildVersionApp({ createVersion: async () => ({ ok: true, value: sampleVersion }) });
@@ -631,32 +556,6 @@ test("scoresheetVersionGet: an assistant gets a schema-valid version as 200", as
 });
 
 // ── Client targeting ──────────────────────────────────────────────────────────
-
-test("scoreSheetContractManifest: exactly 5 routes target android (3 student/list/get, plus cell)", async () => {
-  const { scoreSheetContractManifest } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
-
-  const androidRoutes = scoreSheetContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
-  const androidOperationIds = androidRoutes.map((c) => c.operationId).sort();
-
-  assert.deepEqual(androidOperationIds, [
-    "scoreSheetGet",
-    "scoreSheetList",
-    "scoreSheetSetCell",
-    "scoreSheetStudentSheet",
-    "scoreSheetStudentSubjects",
-  ]);
-});
-
-test("scoreSheetContractManifest: all other routes are typescript-only (no android target)", async () => {
-  const { scoreSheetContractManifest } = await import("../src/presentation/contracts/scoresheet/scoreSheetContracts");
-
-  const tsOnlyRoutes = scoreSheetContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
-
-  assert.equal(tsOnlyRoutes.length, scoreSheetContractManifest.routes.length - 5);
-  for (const route of tsOnlyRoutes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
-});
 
 test("bulkGradeImportContractManifest and scoresheetVersionContractManifest: typescript-only (no android consumer found)", async () => {
   const { bulkGradeImportContractManifest } = await import("../src/presentation/contracts/scoresheet/bulkGradeImportContracts");

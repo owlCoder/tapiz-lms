@@ -55,14 +55,6 @@ const enableBody = {
   secretAccessKey: "supersecret",
 };
 
-test("storageSettingsCurrent: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getStatus: async () => ({ ok: true, value: disabledStatus }) });
-
-  const res = await app.request("/storage-settings/current");
-
-  assert.equal(res.status, 401);
-});
-
 test("storageSettingsCurrent: a student role is rejected with 403 (route only allows faculty_manager/super_admin)", async () => {
   const app = await buildApp({ getStatus: async () => ({ ok: true, value: disabledStatus }) });
 
@@ -136,30 +128,6 @@ test("storageSettingsCurrent: a service error surfaces with its mapped status co
   });
 
   assert.equal(res.status, 404);
-});
-
-test("storageSettingsEnableByos: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ enableByosStorage: async () => ({ ok: true, value: enabledStatus }) });
-
-  const res = await app.request("/storage-settings/byos", {
-    method: "PUT",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(enableBody),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("storageSettingsEnableByos: a student role is rejected with 403", async () => {
-  const app = await buildApp({ enableByosStorage: async () => ({ ok: true, value: enabledStatus }) });
-
-  const res = await app.request("/storage-settings/byos", {
-    method: "PUT",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify(enableBody),
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("storageSettingsEnableByos: a faculty_manager on a plan without byos_storage is rejected with 403 (plan gate)", async () => {
@@ -245,25 +213,6 @@ test("storageSettingsEnableByos: a service error (e.g. storage service outage) s
   assert.equal(res.status, 500);
 });
 
-test("storageSettingsDisableByos: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ disableByosStorage: async () => ({ ok: true, value: disabledStatus }) });
-
-  const res = await app.request("/storage-settings/byos", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
-});
-
-test("storageSettingsDisableByos: a student role is rejected with 403", async () => {
-  const app = await buildApp({ disableByosStorage: async () => ({ ok: true, value: disabledStatus }) });
-
-  const res = await app.request("/storage-settings/byos", {
-    method: "DELETE",
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("storageSettingsDisableByos: an institution-plan faculty_manager disables BYOS, gets 200 reverted to shared storage", async () => {
   let receivedBound: unknown;
   const app = await buildApp({
@@ -295,15 +244,4 @@ test("storageSettingsDisableByos: a service error surfaces with its mapped statu
   });
 
   assert.equal(res.status, 500);
-});
-
-test("storageSettingsContractManifest: all 3 routes require byos_storage feature, are institution-plan-gated, typescript-only", async () => {
-  const { storageSettingsContractManifest } = await import("../src/presentation/contracts/storageSettings/storageSettingsContracts");
-
-  assert.equal(storageSettingsContractManifest.routes.length, 3);
-  for (const route of storageSettingsContractManifest.routes) {
-    assert.deepEqual(route.requiredFeatures, ["byos_storage"]);
-    assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager", "super_admin"] });
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
 });

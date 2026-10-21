@@ -21,7 +21,6 @@ async function buildApp(reportService: Partial<IReportBaseService>) {
 }
 
 const assistantToken = (sub = 1) => signToken({ sub, email: "assistant@example.com", role: "assistant" });
-const studentToken = () => signToken({ sub: 5, email: "student@example.com", role: "student" });
 
 const sampleReports: ReportData[] = [
   {
@@ -56,24 +55,6 @@ const sampleReports: ReportData[] = [
   },
 ];
 
-test("reportWeekly: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ buildReport: async () => ({ ok: true, value: sampleReports }) });
-
-  const res = await app.request("/reports/weekly");
-
-  assert.equal(res.status, 401);
-});
-
-test("reportWeekly: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ buildReport: async () => ({ ok: true, value: sampleReports }) });
-
-  const res = await app.request("/reports/weekly", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("reportWeekly: an assistant gets a schema-valid weekly report as 200", async () => {
   let received: { assistantId: number; periodDays: number } | undefined;
   const app = await buildApp({
@@ -93,24 +74,6 @@ test("reportWeekly: an assistant gets a schema-valid weekly report as 200", asyn
   assert.equal(body.reports.length, 1);
   assert.equal(body.reports[0]?.subjectCode, "ALG101");
   assert.deepEqual(received, { assistantId: 9, periodDays: 7 });
-});
-
-test("reportMonthly: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ buildReport: async () => ({ ok: true, value: sampleReports }) });
-
-  const res = await app.request("/reports/monthly");
-
-  assert.equal(res.status, 401);
-});
-
-test("reportMonthly: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ buildReport: async () => ({ ok: true, value: sampleReports }) });
-
-  const res = await app.request("/reports/monthly", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("reportMonthly: an assistant gets a schema-valid monthly report as 200", async () => {
@@ -184,14 +147,4 @@ test("reportMonthly: a structured service error (ErrCode) surfaces with its mapp
   assert.equal(res.status, 403);
   const body = (await res.json()) as { code: string };
   assert.equal(body.code, "ACCESS_DENIED");
-});
-
-test("reportContractManifest: both routes are Android-targeted", async () => {
-  const { reportContractManifest } = await import("../src/presentation/contracts/report/reportContracts");
-
-  assert.equal(reportContractManifest.routes.length, 2);
-  for (const route of reportContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-  }
 });

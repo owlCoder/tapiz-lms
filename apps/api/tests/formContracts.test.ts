@@ -149,24 +149,6 @@ test("formSubmitPublic: an invalid body is rejected with 400", async () => {
 
 // ── Student routes (subject-linked forms) ────────────────────────────────────
 
-test("formListOpenForSubject: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({}, { listOpenForSubject: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/forms/subject/3/open");
-
-  assert.equal(res.status, 401);
-});
-
-test("formListOpenForSubject: an assistant is rejected with 403 (student-only route)", async () => {
-  const app = await buildApp({}, { listOpenForSubject: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/forms/subject/3/open", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("formListOpenForSubject: a student gets a schema-valid list as 200", async () => {
   const app = await buildApp(
     {},
@@ -253,24 +235,6 @@ test("formSubmitAuth: a schema-valid submission returns the preserved message + 
 });
 
 // ── Assistant routes (feature-gated: "forms") ─────────────────────────────────
-
-test("formListForAssistant: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listForAssistant: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/forms");
-
-  assert.equal(res.status, 401);
-});
-
-test("formListForAssistant: a student is rejected with 403", async () => {
-  const app = await buildApp({ listForAssistant: async () => ({ ok: true, value: [] }) });
-
-  const res = await app.request("/forms", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("formListForAssistant: a plan lacking the 'forms' feature is rejected with 403", async () => {
   const app = await buildApp({ listForAssistant: async () => ({ ok: true, value: [] }) }, {}, { featuresGranted: [] });
@@ -538,51 +502,3 @@ test("formUnshare: a successful unshare returns the preserved Serbian message as
 });
 
 // ── Client targeting ──────────────────────────────────────────────────────────
-
-test("formContractManifest: android targets are formListOpenForSubject (student) + 6 assistant CRUD/stats routes (the other 3 student routes stay excluded for dynamic-answer Kotlin codegen limitations)", async () => {
-  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
-
-  const androidRoutes = formContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
-
-  assert.deepEqual(
-    androidRoutes.map((c) => c.operationId).sort(),
-    [
-      "formCreate",
-      "formDelete",
-      "formGetForAssistant",
-      "formGetResponseStats",
-      "formListForAssistant",
-      "formListOpenForSubject",
-      "formUpdate",
-    ],
-  );
-  for (const route of androidRoutes) {
-    const expectedRole = route.operationId === "formListOpenForSubject" ? "student" : "assistant";
-    assert.deepEqual(route.security, { type: "bearer", roles: [expectedRole] });
-  }
-});
-
-test("formContractManifest: assistant routes all require the 'forms' feature", async () => {
-  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
-
-  const assistantRoutes = formContractManifest.routes.filter(
-    (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),
-  );
-
-  assert.equal(assistantRoutes.length, 12);
-  for (const route of assistantRoutes) {
-    assert.deepEqual(route.requiredFeatures, ["forms"]);
-  }
-});
-
-test("formContractManifest: public routes have no security and no feature gate", async () => {
-  const { formContractManifest } = await import("../src/presentation/contracts/form/formContracts");
-
-  const publicRoutes = formContractManifest.routes.filter((c) => c.path.startsWith("/public/"));
-
-  assert.equal(publicRoutes.length, 3);
-  for (const route of publicRoutes) {
-    assert.deepEqual(route.security, { type: "none" });
-    assert.deepEqual(route.requiredFeatures, []);
-  }
-});

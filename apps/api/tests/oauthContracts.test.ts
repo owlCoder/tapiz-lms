@@ -114,23 +114,6 @@ const activeStudentRow: OAuthProfileRow = {
 
 // ── /oauth/authorize ──────────────────────────────────────────────────────────
 
-test("oauthAuthorize: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({});
-
-  const res = await app.request("/oauth/authorize", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      client_id: "boards",
-      redirect_uri: "https://boards.example.com/callback",
-      code_challenge: CODE_CHALLENGE,
-      code_challenge_method: "S256",
-    }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
 test("oauthAuthorize: an invalid body (bad code_challenge) is rejected with 400 before reaching the handler", async () => {
   const app = await buildApp({});
   const token = signToken({ sub: 1, role: "student" });
@@ -572,14 +555,6 @@ test("oauthUserinfo: a token whose grant was revoked is rejected with 401 even t
 
 // ── /oauth/connections (list + revoke) ──────────────────────────────────────
 
-test("oauthConnectionList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({});
-
-  const res = await app.request("/oauth/connections");
-
-  assert.equal(res.status, 401);
-});
-
 test("oauthConnectionList: a valid session returns the caller's own active grants", async () => {
   const token = signToken({ sub: 1, role: "student" });
   const grantRepo: IOAuthGrantRepository = {
@@ -600,14 +575,6 @@ test("oauthConnectionList: a valid session returns the caller's own active grant
   const body = (await res.json()) as { id: number; clientId: string }[];
   assert.equal(body.length, 1);
   assert.equal(body[0].clientId, "boards");
-});
-
-test("oauthConnectionRevoke: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({});
-
-  const res = await app.request("/oauth/connections/1", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
 });
 
 test("oauthConnectionRevoke: revoking someone else's (or a nonexistent) grant returns 404", async () => {
@@ -646,12 +613,3 @@ test("oauthConnectionRevoke: a valid, owned grant is revoked and returns { ok: t
 });
 
 // ── Manifest sanity ────────────────────────────────────────────────────────
-
-test("oauthContractManifest: all 5 routes are typescript-only clientTargets (no Android consumer)", async () => {
-  const { oauthContractManifest } = await import("../src/presentation/contracts/oauth/oauthContracts");
-
-  assert.equal(oauthContractManifest.routes.length, 5);
-  for (const route of oauthContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
-});

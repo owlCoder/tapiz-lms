@@ -55,24 +55,6 @@ const sampleFullStudent = {
 
 // ── studentFilterOptions ─────────────────────────────────────────────────────
 
-test("studentFilterOptions: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getFilterOptions: async () => ({ ok: true, value: sampleFilterOptions }) });
-
-  const res = await app.request("/students/filter-options");
-
-  assert.equal(res.status, 401);
-});
-
-test("studentFilterOptions: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ getFilterOptions: async () => ({ ok: true, value: sampleFilterOptions }) });
-
-  const res = await app.request("/students/filter-options", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("studentFilterOptions: an assistant with a faculty gets a schema-valid 200", async () => {
   const app = await buildApp({ getFilterOptions: async () => ({ ok: true, value: sampleFilterOptions }) });
 
@@ -122,14 +104,6 @@ test("studentFilterOptions: a service error surfaces with its mapped status code
 
 // ── studentList ───────────────────────────────────────────────────────────────
 
-test("studentList: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getAllStudentsPaged: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/students");
-
-  assert.equal(res.status, 401);
-});
-
 test("studentList: an assistant without a facultyId gets the NO_FACULTY_ASSIGNED 400 guard and never reaches the service", async () => {
   let called = false;
   const app = await buildApp({
@@ -144,16 +118,6 @@ test("studentList: an assistant without a facultyId gets the NO_FACULTY_ASSIGNED
   const body = (await res.json()) as { code?: string };
   assert.equal(body.code, "NO_FACULTY_ASSIGNED");
   assert.equal(called, false);
-});
-
-test("studentList: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ getAllStudentsPaged: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/students", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("studentList: an assistant gets a schema-valid page as 200", async () => {
@@ -268,24 +232,6 @@ test("studentList: a service error surfaces with its mapped status code", async 
 
 // ── studentPending ────────────────────────────────────────────────────────────
 
-test("studentPending: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getPendingStudents: async () => ({ ok: true, value: [samplePublicStudent] }) });
-
-  const res = await app.request("/students/pending");
-
-  assert.equal(res.status, 401);
-});
-
-test("studentPending: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ getPendingStudents: async () => ({ ok: true, value: [samplePublicStudent] }) });
-
-  const res = await app.request("/students/pending", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("studentPending: an assistant with a faculty gets a schema-valid 200", async () => {
   const app = await buildApp({ getPendingStudents: async () => ({ ok: true, value: [samplePublicStudent] }) });
 
@@ -335,24 +281,6 @@ test("studentPending: a service error surfaces with its mapped status code", asy
 
 // ── studentMe ─────────────────────────────────────────────────────────────────
 
-test("studentMe: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getProfile: async () => ({ ok: true, value: samplePublicStudent }) });
-
-  const res = await app.request("/students/me");
-
-  assert.equal(res.status, 401);
-});
-
-test("studentMe: a non-student role is rejected with 403", async () => {
-  const app = await buildApp({ getProfile: async () => ({ ok: true, value: samplePublicStudent }) });
-
-  const res = await app.request("/students/me", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("studentMe: a student gets a schema-valid profile as 200", async () => {
   let receivedSub: number | undefined;
   const app = await buildApp({
@@ -397,30 +325,6 @@ test("studentMe: a service error (STUDENT_NOT_FOUND) surfaces with its mapped 40
 });
 
 // ── studentUpdate ─────────────────────────────────────────────────────────────
-
-test("studentUpdate: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ updateStudent: async () => ({ ok: true, value: sampleFullStudent }) });
-
-  const res = await app.request("/students/1", {
-    method: "PUT",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ firstName: "Petar" }),
-  });
-
-  assert.equal(res.status, 401);
-});
-
-test("studentUpdate: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ updateStudent: async () => ({ ok: true, value: sampleFullStudent }) });
-
-  const res = await app.request("/students/1", {
-    method: "PUT",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ firstName: "Petar" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("studentUpdate: an assistant gets a schema-valid 200 with authentication secrets stripped", async () => {
   let receivedId: number | undefined;
@@ -508,25 +412,6 @@ test("studentUpdate: a service error (STUDENT_NOT_FOUND) surfaces with its mappe
 });
 
 // ── studentDelete ────────────────────────────────────────────────────────────
-
-test("studentDelete: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/students/1", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
-});
-
-test("studentDelete: a student role is rejected with 403", async () => {
-  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
-
-  const res = await app.request("/students/1", {
-    method: "DELETE",
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("studentDelete: an assistant without a facultyId gets the NO_FACULTY_ASSIGNED 400 guard", async () => {
   const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
@@ -631,13 +516,3 @@ test("studentDelete: a service error (STUDENT_NOT_FOUND) surfaces with its mappe
 });
 
 // ── manifest ──────────────────────────────────────────────────────────────────
-
-test("studentContractManifest: only studentList is Android-targeted, the other 5 routes are typescript-only", async () => {
-  const { studentContractManifest } = await import("../src/presentation/contracts/student/studentContracts");
-
-  assert.equal(studentContractManifest.routes.length, 6);
-  for (const route of studentContractManifest.routes) {
-    const expected = route.operationId === "studentList" ? ["typescript", "android"] : ["typescript"];
-    assert.deepEqual(route.clientTargets, expected);
-  }
-});

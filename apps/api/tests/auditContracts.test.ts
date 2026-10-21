@@ -39,28 +39,9 @@ const samplePage = {
   totalPages: 1,
 };
 
-const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant" });
 const superAdminToken = () => signToken({ sub: 1, email: "admin@example.com", role: "super_admin" });
 const facultyManagerToken = (facultyId: number | null = 2) =>
   signToken({ sub: 9, email: "fm@example.com", role: "faculty_manager", facultyId });
-
-test("auditGetAll: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getAll: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/audit");
-
-  assert.equal(res.status, 401);
-});
-
-test("auditGetAll: a non-super_admin role is rejected with 403", async () => {
-  const app = await buildApp({ getAll: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/audit", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("auditGetAll: a super_admin gets a schema-valid page as 200", async () => {
   const app = await buildApp({ getAll: async () => ({ ok: true, value: samplePage }) });
@@ -152,24 +133,6 @@ test("auditGetAll: a service error surfaces with its mapped status code", async 
   assert.equal(res.status, 500);
 });
 
-test("auditGetForFaculty: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getForFaculty: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/audit/my-faculty");
-
-  assert.equal(res.status, 401);
-});
-
-test("auditGetForFaculty: a non-faculty_manager role is rejected with 403", async () => {
-  const app = await buildApp({ getForFaculty: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/audit/my-faculty", {
-    headers: { authorization: `Bearer ${superAdminToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("auditGetForFaculty: a faculty_manager gets a schema-valid page as 200", async () => {
   const app = await buildApp({ getForFaculty: async () => ({ ok: true, value: samplePage }) });
 
@@ -237,17 +200,4 @@ test("auditGetForFaculty: a service error surfaces with its mapped status code",
   });
 
   assert.equal(res.status, 500);
-});
-
-test("auditContractManifest: auditGetAll is now Android-targeted, auditGetForFaculty stays typescript-only", async () => {
-  const { auditContractManifest } = await import("../src/presentation/contracts/audit/auditContracts");
-
-  assert.equal(auditContractManifest.routes.length, 2);
-  for (const route of auditContractManifest.routes) {
-    if (route.operationId === "auditGetAll") {
-      assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-    } else {
-      assert.deepEqual(route.clientTargets, ["typescript"]);
-    }
-  }
 });

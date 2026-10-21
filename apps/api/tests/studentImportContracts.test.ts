@@ -49,7 +49,6 @@ const sampleCommit = {
 
 const CSV = "firstName,lastName,email,smer,indexNumber,enrollmentYear\nMila,Jovic,mila@student.ac.rs,PR,42,2024";
 
-const assistantToken = () => signToken({ sub: 7, email: "a@example.com", role: "assistant", facultyId: 2 });
 const facultyManagerToken = (facultyId: number | null = 2) =>
   signToken({ sub: 9, email: "fm@example.com", role: "faculty_manager", facultyId, universityId: 1 });
 
@@ -65,22 +64,6 @@ function post(app: Hono, path: string, token?: string, body: unknown = { csv: CS
 }
 
 // ── studentImportPreview ───────────────────────────────────────────────────────
-
-test("studentImportPreview: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ preview: async () => ({ ok: true, value: samplePreview }) });
-
-  const res = await post(app, "/admin/students/import/preview");
-
-  assert.equal(res.status, 401);
-});
-
-test("studentImportPreview: an assistant is rejected with 403", async () => {
-  const app = await buildApp({ preview: async () => ({ ok: true, value: samplePreview }) });
-
-  const res = await post(app, "/admin/students/import/preview", assistantToken());
-
-  assert.equal(res.status, 403);
-});
 
 test("studentImportPreview: a faculty manager gets a schema-valid summary as 200", async () => {
   const app = await buildApp({ preview: async () => ({ ok: true, value: samplePreview }) });
@@ -112,22 +95,6 @@ test("studentImportPreview: a header error from the service surfaces as 400", as
 });
 
 // ── studentImportCommit ────────────────────────────────────────────────────────
-
-test("studentImportCommit: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ commit: async () => ({ ok: true, value: sampleCommit }) });
-
-  const res = await post(app, "/admin/students/import/commit");
-
-  assert.equal(res.status, 401);
-});
-
-test("studentImportCommit: an assistant is rejected with 403", async () => {
-  const app = await buildApp({ commit: async () => ({ ok: true, value: sampleCommit }) });
-
-  const res = await post(app, "/admin/students/import/commit", assistantToken());
-
-  assert.equal(res.status, 403);
-});
 
 test("studentImportCommit: a faculty manager with no faculty claim is rejected with 403", async () => {
   const app = await buildApp({ commit: async () => ({ ok: true, value: sampleCommit }) });

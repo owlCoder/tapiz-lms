@@ -85,7 +85,7 @@ import { releaseCalendarContractManifest } from "../contracts/releaseCalendar/re
  * in this list (e.g. alphabetically) renames those shared models across every domain that follows
  * it, causing unrelated churn in already-generated SDK files. Always add new manifests at the end.
  */
-const MANIFESTS: readonly ContractManifest[] = [
+export const MANIFESTS: readonly ContractManifest[] = [
   authContractManifest,
   webauthnContractManifest,
   loginEventContractManifest,

@@ -22,14 +22,6 @@ const assistantToken = () =>
 const studentToken = () =>
   jwt.sign({ sub: 1, email: "student@example.com", role: "student", universityId: 1, facultyId: 2 }, process.env.JWT_SECRET as string);
 
-test("releaseContentCatalog: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ listContent: async () => ({ ok: true, value: [sampleOption] }) });
-
-  const res = await app.request("/release-calendar/catalog?subjectId=4");
-
-  assert.equal(res.status, 401);
-});
-
 test("releaseContentCatalog: a non-assistant/manager role is rejected with 403", async () => {
   const app = await buildApp({ listContent: async () => ({ ok: true, value: [sampleOption] }) });
 

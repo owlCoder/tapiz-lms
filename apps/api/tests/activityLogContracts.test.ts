@@ -39,28 +39,9 @@ const samplePage = {
   totalPages: 1,
 };
 
-const studentToken = () => signToken({ sub: 1, email: "student@example.com", role: "student" });
 const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant" });
 const facultyManagerToken = (facultyId: number | null = 2) =>
   signToken({ sub: 9, email: "fm@example.com", role: "faculty_manager", facultyId });
-
-test("activityLogMy: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getByAssistant: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/activity-log/my");
-
-  assert.equal(res.status, 401);
-});
-
-test("activityLogMy: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({ getByAssistant: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/activity-log/my", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("activityLogMy: an assistant gets a schema-valid page as 200", async () => {
   const app = await buildApp({ getByAssistant: async () => ({ ok: true, value: samplePage }) });
@@ -125,24 +106,6 @@ test("activityLogMy: a service error surfaces with its mapped status code", asyn
   const app = await buildApp({ getByAssistant: async () => ErrCode(MessageCode.SUBJECT_ACCESS_DENIED) });
 
   const res = await app.request("/activity-log/my", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
-test("activityLogFaculty: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getByFaculty: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/activity-log/faculty");
-
-  assert.equal(res.status, 401);
-});
-
-test("activityLogFaculty: a non-faculty_manager role is rejected with 403", async () => {
-  const app = await buildApp({ getByFaculty: async () => ({ ok: true, value: samplePage }) });
-
-  const res = await app.request("/activity-log/faculty", {
     headers: { authorization: `Bearer ${assistantToken()}` },
   });
 

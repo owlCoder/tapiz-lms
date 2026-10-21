@@ -92,14 +92,6 @@ const sampleQuizModel = {
 
 // ── knowledgeQuizDetail: authenticate-only (any role), preserves legacy behavior ──
 
-test("knowledgeQuizDetail: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({ getQuizDetail: async () => ({ ok: true, value: sampleQuizDetail }) });
-
-  const res = await app.request("/knowledge/quizzes/1");
-
-  assert.equal(res.status, 401);
-});
-
 test("knowledgeQuizDetail: a student (any authenticated role) gets 200, not 403", async () => {
   const app = await buildApp({ getQuizDetail: async () => ({ ok: true, value: sampleQuizDetail }) });
 
@@ -123,18 +115,6 @@ test("knowledgeQuizDetail: an assistant gets a schema-valid detail (nested quest
 });
 
 // ── knowledgeQuizCreate ────────────────────────────────────────────────────────
-
-test("knowledgeQuizCreate: a student is rejected with 403", async () => {
-  const app = await buildApp({ createQuiz: async () => ({ ok: true, value: sampleQuizModel }) });
-
-  const res = await app.request("/knowledge/quizzes/subject/3", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "Midterm", questionIds: [1], opensAt: "2026-01-01T00:00:00.000Z", closesAt: "2026-02-01T00:00:00.000Z" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("knowledgeQuizCreate: a schema-valid body returns the raw Quiz model as 201", async () => {
   const app = await buildApp({ createQuiz: async () => ({ ok: true, value: sampleQuizModel }) });
@@ -359,31 +339,3 @@ test("GET /:quizId/my-attempts (NOT migrated, Android-consumed): a student gets 
 });
 
 // ── Client targeting / scope confirmation ──────────────────────────────────────
-
-test("quizContractManifest: every migrated route is typescript-only (no android target)", async () => {
-  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
-
-  for (const route of quizContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
-  }
-});
-
-test("quizContractManifest: contains exactly the 11 migrated operations (start/my-attempts/subject excluded)", async () => {
-  const { quizContractManifest } = await import("../src/presentation/contracts/knowledge/quizContracts");
-
-  const operationIds = quizContractManifest.routes.map((r) => r.operationId).sort();
-  assert.deepEqual(operationIds, [
-    // Per-team availability windows (#52) — covered in knowledgeQuizAvailabilityContracts.test.ts.
-    "knowledgeQuizAvailabilityClear",
-    "knowledgeQuizAvailabilityList",
-    "knowledgeQuizAvailabilitySet",
-    "knowledgeQuizCreate",
-    "knowledgeQuizDelete",
-    "knowledgeQuizDetail",
-    "knowledgeQuizMyAvailability",
-    "knowledgeQuizQuestionStats",
-    "knowledgeQuizResults",
-    "knowledgeQuizSyncGrades",
-    "knowledgeQuizUpdate",
-  ]);
-});

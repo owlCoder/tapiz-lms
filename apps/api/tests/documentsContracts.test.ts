@@ -76,7 +76,6 @@ async function realTransferService() {
 }
 
 const assistantToken = (sub = 7) => signToken({ sub, email: "assistant@example.com", role: "assistant" });
-const studentToken = () => signToken({ sub: 1, email: "student@example.com", role: "student" });
 
 const sampleDocument = {
   id: 1,
@@ -344,16 +343,6 @@ test("documentUnshare: returns { ok: true } as 200", async () => {
 
 // --- folders ---
 
-test("documentFolderCreate: without a bearer token is rejected with 401", async () => {
-  const app = await buildFolderApp({ create: async () => ({ ok: true, value: sampleFolder }) });
-  const res = await app.request("/document-folders", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name: "Predavanja", subjectId: 5 }),
-  });
-  assert.equal(res.status, 401);
-});
-
 test("documentFolderCreate: returns the raw (snake_case) folder model as 201", async () => {
   const app = await buildFolderApp({ create: async () => ({ ok: true, value: sampleFolder }) });
   const res = await app.request("/document-folders", {
@@ -467,24 +456,6 @@ test("documentTemplateList: an assistant with no faculty is rejected with 400", 
 
   assert.equal(res.status, 400);
   assert.equal(called, false, "service must not run without a faculty scope");
-});
-
-test("documentTemplateList: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({}, ["documents"], {
-    list: async () => ({ ok: true, value: [] }),
-  });
-  const res = await app.request("/documents/templates");
-  assert.equal(res.status, 401);
-});
-
-test("documentTemplateList: a student role is rejected with 403", async () => {
-  const app = await buildDocumentApp({}, ["documents"], {
-    list: async () => ({ ok: true, value: [] }),
-  });
-  const res = await app.request("/documents/templates", {
-    headers: { Authorization: `Bearer ${studentToken()}` },
-  });
-  assert.equal(res.status, 403);
 });
 
 test("documentTemplateGet: returns the template body as 200", async () => {
@@ -803,33 +774,4 @@ test("documentExportArchiveBulk: more than the cap is rejected with 400", async 
   assert.equal(res.status, 400);
 });
 
-test("documentExportArchiveBulk: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({}, ["documents"], {}, await realTransferService());
-  const res = await app.request("/documents/archive/bulk", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ids: [1] }),
-  });
-  assert.equal(res.status, 401);
-});
-
 // --- manifest sanity ---
-
-test("documentsContractManifest: 20 routes, assistant-only, 'documents' feature-gated", async () => {
-  const { documentsContractManifest } = await import("../src/presentation/contracts/documents/documentsContracts");
-  // 15 document routes + 5 faculty-template routes (#171) + bulk archive export (#181).
-  assert.equal(documentsContractManifest.routes.length, 20);
-  for (const route of documentsContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-    assert.deepEqual(route.requiredFeatures, ["documents"]);
-  }
-});
-
-test("documentFoldersContractManifest: 6 routes, assistant-only, 'documents' feature-gated", async () => {
-  const { documentFoldersContractManifest } = await import("../src/presentation/contracts/documents/documentFoldersContracts");
-  assert.equal(documentFoldersContractManifest.routes.length, 6);
-  for (const route of documentFoldersContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
-    assert.deepEqual(route.requiredFeatures, ["documents"]);
-  }
-});

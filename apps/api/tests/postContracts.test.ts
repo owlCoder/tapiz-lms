@@ -116,16 +116,6 @@ const samplePostModel = {
 
 // ── postListBySubject ────────────────────────────────────────────────────────
 
-test("postListBySubject: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    getBySubject: async () => ({ ok: true, value: samplePostPage }),
-  });
-
-  const res = await app.request("/posts/subject/5");
-
-  assert.equal(res.status, 401);
-});
-
 test("postListBySubject: a student gets publishedOnly=true and a schema-valid page as 200", async () => {
   let receivedPublishedOnly: boolean | undefined;
   const app = await buildApp({
@@ -227,20 +217,6 @@ test("postGetById: a schema-valid published post is returned as 200", async () =
 });
 
 // ── postCreate ───────────────────────────────────────────────────────────────
-
-test("postCreate: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({
-    create: async () => ({ ok: true, value: samplePostModel }),
-  });
-
-  const res = await app.request("/posts/subject/5", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "Hello", content: "Body" }),
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("postCreate: an assistant without the `posts` feature is rejected with 403", async () => {
   const app = await buildApp({ create: async () => ({ ok: true, value: samplePostModel }) }, []);
@@ -439,19 +415,6 @@ test("postDelete: a schema-valid delete returns the preserved Serbian message", 
   assert.equal(body.message, "Objava obrisana");
 });
 
-test("postDelete: a non-assistant role is rejected with 403", async () => {
-  const app = await buildApp({
-    delete: async () => ({ ok: true, value: undefined }),
-  });
-
-  const res = await app.request("/posts/10", {
-    method: "DELETE",
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 // ── postUploadAttachment ─────────────────────────────────────────────────────
 
 test("postUploadAttachment: missing 'file' field is rejected with 400 (FILE_FIELD_REQUIRED)", async () => {
@@ -525,16 +488,6 @@ test("postDeleteAttachment: a schema-valid delete returns the preserved Serbian 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
   assert.equal(body.message, "Fajl obrisan");
-});
-
-test("postDeleteAttachment: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({
-    deleteAttachment: async () => ({ ok: true, value: undefined }),
-  });
-
-  const res = await app.request("/posts/10/attachments/1", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
 });
 
 // ── postTemplate* (#82) ──────────────────────────────────────────────────────
@@ -613,20 +566,6 @@ test("postTemplateCreate: a body without content is rejected with 400", async ()
   assert.equal(res.status, 400);
 });
 
-test("postTemplateCreate: a student is rejected with 403", async () => {
-  const app = await buildApp({}, ["posts"], {
-    create: async () => ({ ok: true, value: sampleTemplate }),
-  });
-
-  const res = await app.request("/posts/templates", {
-    method: "POST",
-    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ name: "Nope", content: "{}" }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("postTemplateUpdate: another assistant's template surfaces as 404, not 403", async () => {
   // Ownership is the assistant_id predicate on the UPDATE, so a foreign template is
   // indistinguishable from a missing one — and must stay that way in the response.
@@ -659,14 +598,4 @@ test("postTemplateDelete: a successful delete returns { ok: true }", async () =>
 
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
-});
-
-test("postTemplateDelete: without a bearer token is rejected with 401", async () => {
-  const app = await buildApp({}, ["posts"], {
-    delete: async () => ({ ok: true, value: undefined }),
-  });
-
-  const res = await app.request("/posts/templates/3", { method: "DELETE" });
-
-  assert.equal(res.status, 401);
 });
