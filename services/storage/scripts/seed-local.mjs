@@ -67,25 +67,17 @@ async function main() {
        class_b_ops_limit = EXCLUDED.class_b_ops_limit`,
   );
 
-  // Global retention: every file (regardless of who deleted it, or whether
-  // anyone did) is permanently purged 365 days after upload — tied to the
-  // academic-year cycle (Oct-Oct). No trash bin: hardDeleteFile is called
-  // directly, see jobsService.ts's expire_after_days handling.
-  const existingLifecycle = await client.query(
-    `SELECT id FROM lifecycle_policies WHERE scope_prefix = '' AND rule->>'type' = 'expire_after_days'`,
+  // No default global expiry: files are kept until deleted. Remove the
+  // 365-day policy older seeds created; scoped admin policies stay.
+  await client.query(
+    `DELETE FROM lifecycle_policies WHERE scope_prefix = '' AND rule->>'type' = 'expire_after_days'`,
   );
-  if (existingLifecycle.rows.length === 0) {
-    await client.query(
-      `INSERT INTO lifecycle_policies (scope_prefix, rule, enabled)
-       VALUES ('', '{"type": "expire_after_days", "days": 365}'::jsonb, true)`,
-    );
-  }
 
   console.log("[seed] storage_providers: minio-local (default)");
   console.log("[seed] file_type_policies: global default row");
   console.log("[seed] quotas: lms/faculty:42 = 20 GiB");
   console.log("[seed] provider_limits: minio-local = R2 free-tier caps (10GB / 1M / 10M), 90% threshold");
-  console.log("[seed] lifecycle_policies: global expire_after_days=365 (academic-year retention)");
+  console.log("[seed] lifecycle_policies: no global expiry (removed if present)");
 
   await client.end();
 }

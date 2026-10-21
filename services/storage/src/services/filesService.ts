@@ -14,8 +14,6 @@ import { writeAudit } from "./auditService";
 import { PRESIGN_DOWNLOAD_TTL_SEC, PUBLIC_PRESIGN_TTL_SEC } from "./uploadService";
 import type { ListFilesQuery, PatchFileInput } from "../schemas/uploadSchemas";
 
-export const DEFAULT_PURGE_AFTER_DAYS = 365;
-
 export class FileNotFoundError extends Error {
   constructor() {
     super("FILE_NOT_FOUND");

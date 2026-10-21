@@ -6,7 +6,8 @@
  *  - provider_limits for R2's free tier (10GB storage, 1M Class A ops/mo,
  *    10M Class B ops/mo) so usage past the free allotment is blocked, not
  *    silently billed
- *  - global lifecycle_policies retention (365 days, academic-year cycle)
+ *  - removal of the former global 365-day lifecycle policy (files are kept
+ *    until deleted)
  *
  * Unlike scripts/seed-local.mjs, this does NOT seed a test quota row — real
  * per-faculty/university quotas are pushed automatically by
@@ -74,22 +75,16 @@ async function main() {
        class_b_ops_limit = EXCLUDED.class_b_ops_limit`,
   );
 
-  // Global retention: every file is permanently purged 365 days after upload
-  // (academic-year cycle, Oct-Oct). No trash bin — hardDeleteFile runs directly.
-  const existingLifecycle = await client.query(
-    `SELECT id FROM lifecycle_policies WHERE scope_prefix = '' AND rule->>'type' = 'expire_after_days'`,
+  // No default global expiry: files are kept until deleted. Remove the
+  // 365-day policy older seeds created; scoped admin policies stay.
+  await client.query(
+    `DELETE FROM lifecycle_policies WHERE scope_prefix = '' AND rule->>'type' = 'expire_after_days'`,
   );
-  if (existingLifecycle.rows.length === 0) {
-    await client.query(
-      `INSERT INTO lifecycle_policies (scope_prefix, rule, enabled)
-       VALUES ('', '{"type": "expire_after_days", "days": 365}'::jsonb, true)`,
-    );
-  }
 
   console.log("[seed] storage_providers: r2-primary (default) ->", R2_ENDPOINT, R2_BUCKET);
   console.log("[seed] file_type_policies: global default row");
   console.log("[seed] provider_limits: r2-primary = R2 free-tier caps (10GB / 1M / 10M), 90% threshold");
-  console.log("[seed] lifecycle_policies: global expire_after_days=365 (academic-year retention)");
+  console.log("[seed] lifecycle_policies: no global expiry (removed if present)");
   console.log("[seed] NOTE: no quota rows seeded — real quotas sync automatically from LMS license issuance");
 
   await client.end();

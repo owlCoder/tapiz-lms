@@ -177,10 +177,9 @@ async function runLifecyclePass(): Promise<void> {
     const rule = policy.rule as { type: string; days?: number; maxVersions?: number; afterDays?: number };
     const scopeCondition = policy.scopePrefix ? sql`scope LIKE ${policy.scopePrefix + "%"}` : sql`true`;
 
-    // No trash bin — every file auto-expires `rule.days` after upload (default
-    // policy: DEFAULT_PURGE_AFTER_DAYS/365, tied to the academic-year cycle),
-    // regardless of whether anyone ever deleted it. Deletes permanently and
-    // immediately, same as a user-initiated delete (filesRoute.ts).
+    // Only admin-configured policies expire files; there is no default
+    // global expiry. Matching files are deleted permanently and immediately,
+    // same as a user-initiated delete (filesRoute.ts).
     if (rule.type === "expire_after_days" && rule.days) {
       const cutoff = new Date(Date.now() - rule.days * 24 * 60 * 60 * 1000);
       const candidates = await db

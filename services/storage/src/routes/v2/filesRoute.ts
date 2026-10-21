@@ -230,9 +230,8 @@ filesRouter.post("/:id/versions/:vid/restore", async (c) => {
 });
 
 // No trash bin, ever — a user-initiated delete is permanent immediately.
-// (Retention: files also auto-expire after DEFAULT_PURGE_AFTER_DAYS from
-// upload regardless of whether anyone deleted them — see jobsService's
-// expire_after_days lifecycle handling, which now hard-deletes directly.)
+// Files never expire on their own unless an admin configures a scoped
+// expire_after_days lifecycle policy (jobsService.runLifecyclePass).
 filesRouter.delete("/:id", async (c) => {
   const scope = c.req.query("scope");
   if (!scope) return c.json({ error: "Query parametar 'scope' je obavezan" }, 400);
