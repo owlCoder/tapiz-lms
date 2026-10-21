@@ -45,6 +45,11 @@ export const listFilesQuerySchema = z.object({
     .string()
     .optional()
     .transform((v) => v === "true"),
+  /** Also list files in every scope below `scope` (`scope/...`), as scopeMatches allows. */
+  descendants: z
+    .string()
+    .optional()
+    .transform((v) => v === "true"),
   cursor: z.string().optional(),
   limit: z.coerce.number().int().min(1).max(200).optional().default(50),
 });

@@ -3,7 +3,7 @@
  * proxy, hard delete (no trash bin), versions. Backs the `/api/v2/files/*`
  * REST surface (planstorage.md section 8).
  */
-import { and, desc, eq, ilike, inArray, isNull, isNotNull, like, lt } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, isNull, isNotNull, like, lt, or } from "drizzle-orm";
 import { db } from "../db/client";
 import { files, fileVersions, fileTags, objects, retentionPolicies } from "../db/schema";
 import { getProvider } from "../providers/ProviderRegistry";
@@ -178,7 +178,10 @@ export async function getFileContentStream(
 }
 
 export async function listFiles(query: ListFilesQuery) {
-  const conditions = [eq(files.scope, query.scope)];
+  const escapedScope = query.scope.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+  const conditions = [query.descendants
+    ? or(eq(files.scope, query.scope), like(files.scope, `${escapedScope}/%`))!
+    : eq(files.scope, query.scope)];
   conditions.push(query.deleted ? isNotNull(files.deletedAt) : isNull(files.deletedAt));
   if (query.folder) conditions.push(like(files.folderPath, `${query.folder}%`));
   if (query.q) conditions.push(ilike(files.name, `%${query.q}%`));

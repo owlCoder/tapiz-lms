@@ -84,6 +84,7 @@ filesRouter.get("/", async (c) => {
     tag: c.req.query("tag"),
     q: c.req.query("q"),
     deleted: c.req.query("deleted"),
+    descendants: c.req.query("descendants"),
     cursor: c.req.query("cursor"),
     limit: c.req.query("limit"),
   });
