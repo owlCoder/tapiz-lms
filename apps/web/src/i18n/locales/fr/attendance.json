@@ -76,7 +76,12 @@
     "bufferLastSave": "Dernier enregistrement : {{time}}",
     "bufferError": "L'enregistrement échoue pour le moment. Les scans acceptés sont conservés et seront enregistrés automatiquement.",
     "bufferUnavailable": "Les scans en attente ne peuvent pas être affichés pour le moment. Seules les présences enregistrées sont listées.",
-    "targetLabel": "Saisie manuelle dans"
+    "targetLabel": "Saisie manuelle dans",
+    "emptyTitle": "Aucune séance tenue pour l'instant",
+    "emptyBody": "Dès que vous lancez votre première séance et que les étudiants scannent le code QR, vous voyez ici qui était présent à chaque séance et pouvez compléter la liste à la main.",
+    "emptyAction": "Lancer une séance",
+    "pickTitle": "Choisissez une séance",
+    "pickBody": "Choisissez le type et le numéro d'une séance pour voir qui était présent et compléter la liste à la main."
   },
   "filters": {
     "allSessions": "Toutes les séances",

@@ -76,7 +76,12 @@
     "bufferLastSave": "Last save: {{time}}",
     "bufferError": "Saving is failing right now. Accepted scans are kept and will be saved automatically.",
     "bufferUnavailable": "Waiting scans can't be shown right now. Only saved attendance is listed below.",
-    "targetLabel": "Manual entries go to"
+    "targetLabel": "Manual entries go to",
+    "emptyTitle": "No classes held yet",
+    "emptyBody": "Once you start your first class and students scan the QR code, you can see who attended each class here and complete the list by hand.",
+    "emptyAction": "Start a class",
+    "pickTitle": "Choose a class",
+    "pickBody": "Pick the type and number of a class to see who attended and complete the list by hand."
   },
   "filters": {
     "allSessions": "All sessions",

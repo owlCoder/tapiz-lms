@@ -77,7 +77,12 @@
     "bufferLastSave": "Poslednji upis: {{time}}",
     "bufferError": "Upis u bazu trenutno ne uspeva. Prihvaćeni skenovi su sačuvani na čekanju i biće upisani automatski.",
     "bufferUnavailable": "Skenovi na čekanju trenutno ne mogu da se prikažu. Ispod su samo već upisana prisustva.",
-    "targetLabel": "Ručni upis ide u"
+    "targetLabel": "Ručni upis ide u",
+    "emptyTitle": "Još nema održanih termina",
+    "emptyBody": "Kada pokrenete prvi termin i studenti skeniraju QR kod, ovde po terminu vidite ko je bio prisutan i možete ručno dopuniti spisak.",
+    "emptyAction": "Pokreni termin",
+    "pickTitle": "Izaberite termin",
+    "pickBody": "Izaberite tip i broj termina da vidite ko je bio prisutan i da ručno dopunite spisak."
   },
   "filters": {
     "allSessions": "Svi termini",

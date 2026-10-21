@@ -76,7 +76,12 @@
     "bufferLastSave": "Utolsó mentés: {{time}}",
     "bufferError": "A mentés jelenleg nem sikerül. Az elfogadott beolvasások megmaradnak, és automatikusan mentésre kerülnek.",
     "bufferUnavailable": "A várakozó beolvasások most nem jeleníthetők meg. Lent csak a már mentett jelenlétek láthatók.",
-    "targetLabel": "Kézi rögzítés ide"
+    "targetLabel": "Kézi rögzítés ide",
+    "emptyTitle": "Még nincs megtartott óra",
+    "emptyBody": "Amint elindítja az első órát és a hallgatók beolvassák a QR-kódot, itt óránként látja, ki volt jelen, és kézzel is kiegészítheti a listát.",
+    "emptyAction": "Óra indítása",
+    "pickTitle": "Válasszon órát",
+    "pickBody": "Válassza ki az óra típusát és számát, hogy lássa, ki volt jelen, és kézzel kiegészíthesse a listát."
   },
   "filters": {
     "allSessions": "Összes foglalkozás",

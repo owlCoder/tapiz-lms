@@ -21,7 +21,7 @@ import { SessionBufferStatus } from "./session-panel/SessionBufferStatus";
 import { RealizationSelect } from "./session-panel/RealizationSelect";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
-import { Button, FieldLabel, Spinner } from "@tapizlabs/ui";
+import { Button, Calendar, EmptyState, FieldLabel, Spinner } from "@tapizlabs/ui";
 
 const STUDENTS_PER_PAGE = 20;
 
@@ -193,6 +193,10 @@ export function SessionAttendancePanel({
 
       {realizations.length > 1 && targetSession && (
         <RealizationSelect sessions={realizations} value={targetSession.id} onChange={setTargetChoice} />
+      )}
+
+      {!selectedGroup && (
+        <EmptyState glyph="attendance" icon={<Calendar size={20} />} title={t("panel.pickTitle")} description={t("panel.pickBody")} size="compact" />
       )}
 
       {selectedSession && recordsLoading && <div role="status" className="flex items-center gap-2 text-sm text-txt-3"><Spinner />{t("scanStudents.page.rosterLoading")}</div>}

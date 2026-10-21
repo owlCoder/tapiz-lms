@@ -23,7 +23,9 @@ import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import type { Attendance } from "../../../shared/models/Attendance";
-import { CheckSquare, Pdf, Printer, Trash, Calendar, Table } from "@tapizlabs/ui";
+import { Button, CheckSquare, Pdf, Printer, QrCode, Trash, Calendar, Table } from "@tapizlabs/ui";
+import { useNavigate } from "react-router-dom";
+import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import { SessionType } from "../../../constants/SessionTypes";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { SegmentedTabs } from "@tapizlabs/ui";
@@ -64,7 +66,8 @@ export default function AttendancesPage() {
   const [filterAssistantId, setFilterAssistantId] = useState<number | null>(null);
 
   const { data: pageResult, isLoading } = useAttendances(resolvedId, serverPage, PAGE_SIZE);
-  const { data: sessions = [] } = useSessions(resolvedId);
+  const { data: sessions = [], isFetched: sessionsFetched } = useSessions(resolvedId);
+  const navigate = useNavigate();
   const { data: enrolledRaw = [] } = useSubjectStudents(resolvedId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
 
@@ -248,7 +251,17 @@ export default function AttendancesPage() {
         )}
 
         {/* Session attendance panel */}
-        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && (
+        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && sessionsFetched && sessions.length === 0 && (
+          <EmptyState
+            glyph="attendance"
+            icon={<Calendar size={22} />}
+            title={t("panel.emptyTitle")}
+            description={t("panel.emptyBody")}
+            action={<Button variant="primary" icon={<QrCode size={15} />} onClick={() => navigate(`/${assistantRoutes.attendanceQrCode}`)}>{t("panel.emptyAction")}</Button>}
+            size="large"
+          />
+        )}
+        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && sessions.length > 0 && (
           <SessionAttendancePanel
             key={resolvedId}
             sessions={sessions}
