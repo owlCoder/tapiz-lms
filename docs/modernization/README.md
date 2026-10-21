@@ -1,7 +1,7 @@
 # PostgreSQL to MySQL modernization
 
-The API runs only on MySQL 8.4. Production still serves the migration notice; the
-remaining production steps are in [CUTOVER.md](CUTOVER.md). Day-to-day status lives
+The API runs only on MySQL 8.4. Production was switched to MySQL on 2026-10-21
+([CUTOVER.md](CUTOVER.md)). Day-to-day status lives
 in `CURRENT-PROGRESS.md` at the repo root.
 
 ## State on 2026-10-21

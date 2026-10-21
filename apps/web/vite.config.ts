@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 import { createRequire } from "node:module";
@@ -15,22 +15,6 @@ const now = new Date();
 const { version: pkgVersion } = createRequire(import.meta.url)("./package.json") as { version: string };
 const version = pkgVersion.replace(/-[wa]$/, "");
 
-/*
- * While production shows the static migration notice in index.html, `npm run dev:local`
- * (mode "mysql-local") serves the real LMS entry, app.html, for every page navigation so the app
- * can be exercised against the local MySQL stack. Remove together with the notice at cutover.
- */
-function localAppEntry(): Plugin {
-  return {
-    name: "tapiz-local-app-entry",
-    configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        if (req.method === "GET" && req.headers.accept?.includes("text/html")) req.url = "/app.html";
-        next();
-      });
-    },
-  };
-}
 
 // `npm run build:analyze` builds with mode "analyze" and emits dist/stats.html.
 export default defineConfig(({ mode }) => ({
@@ -56,15 +40,11 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    ...(mode === "mysql-local" ? [localAppEntry()] : []),
     ...(mode === "analyze"
       ? [visualizer({ filename: "dist/stats.html", open: false, gzipSize: true })]
       : []),
   ],
   build: {
     sourcemap: false,
-    // The real LMS (app.html) built on its own while index.html is the migration notice, so the
-    // deployed build never ships it. CI builds it to check it compiles and to audit its bundle.
-    ...(mode === "mysql-local" ? { outDir: "dist-app", rollupOptions: { input: "app.html" } } : {}),
   },
 }));

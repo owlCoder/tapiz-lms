@@ -5,7 +5,7 @@ Stanje 2026-10-21, grana `dev`. Predaja za sledećeg agenta.
 ## Upit za sledećeg agenta
 
 > Pročitaj ovaj fajl, `docs/modernization/README.md`, `docs/modernization/CUTOVER.md`, `apps/api/AGENTS.md` i `ops/local-mysql/README.md`. Proveri da `dev` prolazi „Provere pre push-a“, pa nastavi „Šta sledi“ redom.
-> Produkcioni PostgreSQL je samo read-only izvor. Produkcioni MySQL (`defaultdb`) je napunjen i proveren; ništa ne upisuj u njega bez odobrenja korisnika.
+> Produkcija radi na MySQL-u (`defaultdb`) od 21.10. Stari PostgreSQL je samo read-only zaštićena kopija. Šemu produkcije menjaj samo verzionisanim migracijama (`avnadmin`), uz odobrenje korisnika.
 > Commit + push samo na `dev`. Bez force push-a i bez Co-Authored-By/AI potpisa. Android kod i generisani Android SDK se ne menjaju; SDK regeneriši sa `npm run generate:contracts:ts`.
 
 ## Urađeno
@@ -30,11 +30,11 @@ Stanje 2026-10-21, grana `dev`. Predaja za sledećeg agenta.
 - `defaultdb`: sve migracije + kopija iz read-only snimka produkcije (`productionLoad.ts --assign-students-to 1:1`). 19 tabela identično red po red, formule identične. Svi studenti su na univerzitetu 1 i fakultetu 1 (odluka korisnika, promenjeno 6 studenata). Izveštaj: `_local/reports/lms-mysql-production-load-20261021.json`.
 - API lokalno nad tom bazom: health OK; GET smoke 369 poziva bez grešaka baze (5xx samo mailbox/Storage koji lokalno nisu podešeni).
 - Vercel: obrisani tapiz-boards, specsgen, cloud-status, vault, whiteboard, sentinel, playground, tapizui. Ostali: `tapiz`, `tapiz-rest-api`, pdf, excel, mail, mailbox, storage. `TELEMETRY_*` (Sentinel) uklonjene sa API-ja i weba. Landing više ne linkuje ugašene proizvode.
-- Produkcija i dalje prikazuje obaveštenje o migraciji; prebacivanje API-ja na MySQL (CUTOVER koraci 6–8) nije urađeno.
+- **Prebacivanje urađeno 21.10:** produkcioni API (`api.tapiz.site`) radi na MySQL-u kao `tapiz_app` (samo SELECT/INSERT/UPDATE/DELETE), keš namespace `tapiz:production` očišćen, obaveštenje o migraciji skinuto sa weba. PostgreSQL ostaje netaknut kao zaštićena kopija.
 
 ## Rizici i otvorene odluke
 
-1. **Obim kopije**: prenete su samo 19 dogovorenih tabela. Na produkciji postoje i: 1.928 prisustava, 18 termina, 2 kviza sa 290 pokušaja (ranije izuzeto), 4 forme sa 215 odgovora, banka od 250 pitanja, 9 špilova, 21 OAuth grant, 773 refresh tokena. Za svaku dodatu tabelu: promena u `schema-inventory.json`, pa `productionLoad.ts --reset` pre prelaska.
+1. **Obim kopije (odluka 21.10: ništa se više ne prenosi)**: prenete su samo 19 tabela. Prisustva, termini, kvizovi, forme, banka pitanja, špilovi i sesije iz PostgreSQL ere ostaju samo u staroj bazi; korisnici se prijavljuju ponovo.
 2. **Aiven MySQL vremenske zone**: `CONVERT_TZ(..., 'Europe/Belgrade')` ne sme vraćati NULL; proveriti pre prelaska.
 3. **Formule**: API i web evaluator se razlikuju u 157 rezultata (nezavisno od migracije); treba odluka, poeni se ne menjaju automatski.
 4. **Valkey**: Aiven Valkey čuva samo RDB snimke; pad u ~2 s write-behind prozoru gubi tek prihvaćene skenove/predaje. Proveriti `noeviction` i `frequent_snapshots`.
@@ -45,9 +45,9 @@ Stanje 2026-10-21, grana `dev`. Predaja za sledećeg agenta.
 
 ## Šta sledi
 
-1. Odluka o dodatnim tabelama (rizik 1), zatim po potrebi `productionLoad.ts --reset`.
-2. Preduslovi iz CUTOVER.md (tz tabele, aplikativni MySQL korisnik bez DDL prava, Valkey podešavanja, rotacija lozinke).
-3. Prelazak uz odobrenje: CUTOVER koraci 6–8.
+1. Korisnik proverava produkciju: prijava po ulogama, jedan QR sken, čuvanje dokumenta.
+2. Rotacija `avnadmin` lozinke (korisnik, kasnije).
+3. Na Aiven-u uključiti `frequent_snapshots` za Valkey (AOF ne postoji; rizik 4).
 
 ## Lokalni rad
 

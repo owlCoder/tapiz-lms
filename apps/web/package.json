@@ -25,10 +25,8 @@
     "audit:dead": "node scripts/audit-dead.mjs",
     "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs",
     "audit:bundle": "node scripts/audit-bundle.mjs",
-    "build:app": "vite build --mode mysql-local",
-    "audit:bundle:app": "node scripts/audit-bundle.mjs dist-app app.html",
-    "audit:login": "node scripts/audit-login.mjs",
-    "audit:login:app": "node scripts/audit-login.mjs dist-app app.html"
+    "audit:login": "node scripts/audit-login.mjs"
+
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

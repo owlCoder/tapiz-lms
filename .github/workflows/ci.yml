@@ -205,8 +205,7 @@ jobs:
 
       # Initial-load budget for the boot shell every cold visit (including /login) downloads.
       - name: Bundle budget
-        # index.html is the migration notice until cutover; audit the real app (app.html) instead.
-        run: npm run build:app --workspace=apps/web && npm run audit:bundle:app --workspace=apps/web
+        run: npm run audit:bundle --workspace=apps/web
 
       # Keep PR jobs fast; run the full cold-route browser budget on manual CI too.
       - name: Install Chromium for login budget
@@ -215,7 +214,7 @@ jobs:
 
       - name: Cold login budget
         if: github.event_name == 'workflow_dispatch'
-        run: npm run audit:login:app --workspace=apps/web
+        run: npm run audit:login --workspace=apps/web
 
   cross-domain:
     name: Web/Android contract harness

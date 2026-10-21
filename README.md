@@ -54,8 +54,7 @@ npm run dev:local --workspace=apps/api     # API on http://localhost:3001
 npm run dev:local --workspace=apps/web     # web on http://localhost:5173
 ```
 
-`apps/web/index.html` is the production migration notice until the cutover;
-`dev:local` serves the real application (`app.html`). Details, the Storage
+`dev:local` runs the web against the local stack (mode `mysql-local`). Details, the Storage
 service and the production-shaped profile: [`ops/local-mysql/README.md`](ops/local-mysql/README.md).
 A database from scratch: [`apps/api/SETUP-FROM-SCRATCH.md`](apps/api/SETUP-FROM-SCRATCH.md).
 

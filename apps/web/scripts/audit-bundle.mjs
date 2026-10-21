@@ -20,8 +20,7 @@ const FORBIDDEN_IN_SHELL = [
 ];
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-// Optional args: build folder and HTML entry. While index.html is the migration notice, the real
-// app is built separately (`npm run build:app` -> dist-app/app.html) and audited from there.
+// Optional args: build folder and HTML entry (defaults: dist, index.html).
 const [distName = "dist", htmlName = "index.html"] = process.argv.slice(2);
 const dist = path.join(root, distName);
 const assets = path.join(dist, "assets");

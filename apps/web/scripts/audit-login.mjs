@@ -5,8 +5,8 @@ import { preview } from 'vite';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-// Optional args: build folder and HTML entry (`dist-app app.html` while index.html is the migration
-// notice). Every page navigation is answered with that entry, as the SPA fallback would.
+// Optional args: build folder and HTML entry (defaults: dist, index.html). Every page navigation is
+// answered with that entry, as the SPA fallback would.
 const [outDir = 'dist', htmlName = 'index.html'] = process.argv.slice(2);
 const entryFallback = {
   name: 'audit-entry-fallback',
