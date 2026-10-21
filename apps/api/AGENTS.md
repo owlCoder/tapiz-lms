@@ -122,8 +122,8 @@ The API runs only on MySQL 8.4 (`utf8mb4_0900_bin`, case- and accent-sensitive l
 - `npm run db:push` is refused unless `DRIZZLE_PUSH=true` **and** the target is the local stack (`drizzle.config.ts`). Never use push against a shared database.
 - Production schema changes are a reviewed, separately approved step. No migration is destructive by default; a drop/rename needs an explicit decision and a data plan.
 - MySQL specifics the repositories rely on: no `RETURNING` (use `insertAndReturn`/`updateAndReturn`/`deleteAndReturn` in `repositories/shared/mysqlWrites.ts`); no `ILIKE` (use `ilike` from `repositories/shared/mysqlSearch.ts`); raw `db.execute()` returns `[rows, fields]` (`mysqlRows`, `mysqlAffectedRows`) and DATETIME strings (`mysqlDate`); identifiers are unquoted or backticked, never PostgreSQL double quotes; conditional/partial uniques are generated guard columns.
-- The old PostgreSQL production database is a read-only migration source only. `scripts/modernization/` holds the guarded selective copy (`pg` is a dev dependency for that tool alone). See `docs/modernization/` and `ops/local-mysql/README.md`.
-- Cleanup jobs run through `POST /retention/run` (see `RETENTION.md`). The former pg_cron jobs were removed with PostgreSQL; their stricter deletion windows were not reimplemented (open decision in `docs/modernization/`).
+- Production moved from PostgreSQL to this MySQL schema on 2026-10-21 (19 core tables copied and verified; the rest started empty). The old PostgreSQL database is no longer used by any code.
+- Cleanup jobs run through `POST /retention/run` (see `RETENTION.md`). The former pg_cron jobs were removed with PostgreSQL; their stricter deletion windows were not reimplemented.
 
 Checks for MySQL-specific behaviour: `TAPIZ_MYSQL_TEST=1` runs `tests/*.integration.test.ts` against the disposable `tapiz_runtime_test` database (CI starts one).
 

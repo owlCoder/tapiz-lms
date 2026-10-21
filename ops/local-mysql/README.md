@@ -7,18 +7,14 @@ Storage database as a separate empty local service; it is not shared with LMS.
 The Compose stack does not start or configure the LMS API, web app, or Tapiz
 Storage service.
 
-LMS data lives on MySQL (`tapiz_local` = verified production snapshot,
-`tapiz_app` = runtime database built from the reviewed migrations); Tapiz
-Storage gets its own PostgreSQL metadata database. Run the API and web with
-`init-api-env.mjs` + `npm run local:seed` / `npm run dev:local` (see
-`CURRENT-PROGRESS.md` at the repo root). No migrations or application startup
-run automatically. MySQL server defaults are set to
+LMS data lives on MySQL in `tapiz_app` (created by the container on a fresh volume);
+Tapiz Storage gets its own PostgreSQL metadata database. Run the API and web with
+`init-api-env.mjs`, then `npm run db:migrate` and `npm run seed:demo` in `apps/api`
+(with `ops/local-mysql/api.env` loaded), then `npm run dev:local` (see the root
+README). No migrations or application startup run automatically. MySQL server defaults are set to
 `utf8mb4_0900_bin` and UTC. That collation is case- and accent-sensitive and
 uses NO PAD behavior, so trailing spaces are significant in string comparisons.
-The already-existing `tapiz_local` database volume retains its earlier default
-collation (`utf8mb4_0900_ai_ci`); it was not changed. A fresh volume will create
-the database from the configured server defaults. Foreign-key behavior, indexes
-and collations still need review per column before any schema migration.
+A fresh volume creates the database from the configured server defaults.
 The Storage metadata database is named and owned separately as
 `tapiz_storage_local`; the gateway publishes it on `127.0.0.1:15432` for the
 locally run Storage service (see "Local Tapiz Storage" below).
@@ -165,7 +161,7 @@ container addresses. Run `up -d` without the second `-f` to return to the
 defaults; the data volumes are the same. With ANSI quotes on, string literals
 in ad hoc SQL must use single quotes (`'Threads_connected'`, not `"..."`).
 
-The Vercel side is `apps/api/scripts/modernization/serverless/vercelEmulator.ts`
+The Vercel side is `apps/api/scripts/local/serverless/vercelEmulator.ts`
 (behaviour documented in its header): the compiled `dist/api/index.js` per
 instance process, freeze after each invocation (SIGSTOP, honoring `waitUntil`),
 60 s limit, 4.5 MB body limit, idle eviction that leaves server-side MySQL

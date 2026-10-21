@@ -93,8 +93,7 @@ secrets as the current runtime** (JWT, OAuth, WebAuthn, `CRON_SECRET`) plus the
 `DB_*`/`DB_SSL_CA`/`VALKEY_URL` values, allow the VPS egress IP in Aiven's allowed
 IP list, validate on a temporary hostname, then hand over write authority.
 Backups and restore verification: [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).
-The former AD Sistem PostgreSQL host is only a read-only migration source
-(`docs/modernization/`); this stack never connects to it.
+This stack never connects to the former PostgreSQL host.
 
 ## What remains external initially
 

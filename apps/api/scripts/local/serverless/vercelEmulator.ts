@@ -158,7 +158,7 @@ async function spawnInstance(): Promise<Instance> {
   delete env.DOCS_PORT;
   const started = Date.now();
   // Vercel Hobby/Pro default: 2 GB memory. CPU cannot be capped per process on macOS.
-  const child = fork(join(apiRoot, "scripts/modernization/serverless/instance.mjs"), [], {
+  const child = fork(join(apiRoot, "scripts/local/serverless/instance.mjs"), [], {
     cwd: apiRoot, env, execArgv: ["--max-old-space-size=1792"], stdio: ["ignore", "pipe", "pipe", "ipc"],
   });
   const prefix = `[i${id}] `;

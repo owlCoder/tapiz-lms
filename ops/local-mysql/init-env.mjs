@@ -8,7 +8,7 @@ const envPath = join(directory, ".env");
 const password = () => randomBytes(32).toString("hex");
 const contents = [
   "MYSQL_ROOT_PASSWORD=" + password(),
-  "MYSQL_DATABASE=tapiz_local",
+  "MYSQL_DATABASE=tapiz_app",
   "MYSQL_USER=tapiz_local",
   "MYSQL_PASSWORD=" + password(),
   "",

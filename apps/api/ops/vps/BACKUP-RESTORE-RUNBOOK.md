@@ -15,8 +15,7 @@ restorable, and what must never be done without a separate approval.
   source, and a disposable local MySQL as the target.
 - Dumps contain real student data. Keep them encrypted, off-host, outside any
   repository, and delete them after the verification.
-- The former PostgreSQL production database is only a read-only migration source
-  (`docs/modernization/`). It is not part of this runbook.
+- The former PostgreSQL production database is not part of this runbook.
 
 ## What is backed up, and by what
 

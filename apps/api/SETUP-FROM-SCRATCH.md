@@ -71,15 +71,8 @@ prisustvo, evidenciju bodova — učitaj sintetičke demo podatke u lokalnu/dev 
 npm run seed:demo          # idempotentno; npm run seed:demo:reset uklanja samo demo redove
 ```
 
-`seed:demo` odbija da radi nad bazom koja nije prepoznata kao lokalna ili dev. Pravi, migrirani
-podaci se učitavaju odvojeno, iz root-a repozitorijuma:
-
-```bash
-npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset
-```
-
-`--reset` ponovo gradi lokalnu bazu `tapiz_app` od nule. Smoke test (2.5) koristi demo podatke iz
-`seed:demo`, ne migriranu bazu `tapiz_app`.
+`seed:demo` odbija da radi nad bazom koja nije prepoznata kao lokalna ili dev. Smoke test (2.5)
+koristi te demo podatke.
 
 ### 2.5 Smoke test (opciono)
 

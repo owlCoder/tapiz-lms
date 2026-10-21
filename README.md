@@ -5,7 +5,7 @@ institution workflows into one product, backed by a contract-first API and
 generated client SDKs. It is also the identity provider (SSO/OAuth) and the source
 of plans and licenses.
 
-> Web: [tapizlms.vercel.app](https://tapizlms.vercel.app) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md) · Modernization status: [`CURRENT-PROGRESS.md`](CURRENT-PROGRESS.md)
+> Web: [tapizlms.vercel.app](https://tapizlms.vercel.app) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md)
 
 ## Product surface
 
@@ -37,7 +37,6 @@ The implemented-feature inventory lives outside the repo in
 | `packages/sdk/android` | Generated Kotlin SDK (`:sdk-android`) |
 | `packages/sdk/generator` | OpenAPI to TypeScript/Kotlin generation |
 | `ops/local-mysql` | Local Docker stack: MySQL, Valkey, MinIO, Storage, TLS gateway |
-| `docs/modernization` | PostgreSQL to MySQL migration record and cutover plan |
 
 Production runs on Vercel: `tapiz` (web), `tapiz-rest-api` (API) and the
 `tapiz-services` utilities (pdf, excel, mail, mailbox, storage).
@@ -49,7 +48,7 @@ npm install
 node ops/local-mysql/init-env.mjs          # once: Docker .env
 node ops/local-mysql/init-api-env.mjs      # once: ops/local-mysql/api.env with fresh secrets
 docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml up -d
-npm run local:seed --workspace=apps/api    # builds tapiz_app from migrations + the local snapshot
+(cd apps/api && set -a && . ../../ops/local-mysql/api.env && set +a && npm run db:migrate && npm run seed:demo)  # schema + demo data
 npm run dev:local --workspace=apps/api     # API on http://localhost:3001
 npm run dev:local --workspace=apps/web     # web on http://localhost:5173
 ```
@@ -92,8 +91,8 @@ npm run generate:contracts:ts         # OpenAPI + TypeScript SDK
 npm run generate:contracts:ts:check   # drift check (CI)
 ```
 
-The Android SDK is frozen during the modernization; `npm run check:android-unchanged`
-guards it.
+CI checks the TypeScript client; regenerate the Android client with
+`npm run generate:sdk:android` when Android work needs new contracts.
 
 ## Checks before pushing
 

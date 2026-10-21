@@ -42,10 +42,10 @@ apps/web/playwright-report/
 apps/web/test-results/
 apps/web/e2e/*-snapshots/
 
-# Local modernization stack: generated credentials stay local.
+# Local Docker stack: generated credentials stay local.
 ops/local-mysql/api.env
 ops/local-mysql/storage.env
 ops/local-mysql/tls/
-# Local modernization templates contain placeholders only.
+# Local templates contain placeholders only.
 !ops/local-mysql/.env.example
 !apps/web/.env.mysql-local

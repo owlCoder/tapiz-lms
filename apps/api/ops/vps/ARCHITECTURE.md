@@ -4,8 +4,7 @@ Design record for the VPS runtime. It is not evidence that any production
 activation has happened. The VPS runs **only the API lanes, the worker and
 (optionally) Caddy**. The database is the managed **Aiven MySQL 8.4** service
 and Valkey is the shared external **Aiven Valkey** service; neither runs on the
-VPS. The old PostgreSQL production database is a read-only migration source
-(`docs/modernization/`) and no longer part of this architecture.
+VPS.
 
 ## Seasonal dual-runtime model (permanent)
 

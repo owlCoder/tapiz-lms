@@ -3,7 +3,7 @@
  *
  * Unlike everything in `tests/`, this does not mount routers with stubbed services. It talks
  * to a running API over HTTP, against a database holding the synthetic demo fixtures from
- * `npm run seed:demo` (a separate local demo database, never the migrated `tapiz_app` database), and
+ * `npm run seed:demo` (local demo data), and
  * exercises: a student logging in, scanning a QR code to mark attendance, and an assistant
  * writing a grade into a score sheet.
  *
@@ -20,7 +20,7 @@
  *
  * ## Running it
  *
- *   1. npm run seed:demo     # once, against a separate local or dev demo database
+ *   1. npm run seed:demo     # once, against the local database
  *   2. npm run dev           # in another shell
  *   3. npm run test:e2e
  *
@@ -127,7 +127,7 @@ before(async () => {
   assert.equal(
     probe.status,
     200,
-    "Demo accounts are missing or the password differs. Run `npx tsx apps/api/scripts/modernization/npm run seed:demo (separate local demo database)` first.",
+    "Demo accounts are missing or the password differs. Run `npm run seed:demo --workspace=apps/api (separate local demo database)` first.",
   );
 });
 
@@ -288,12 +288,12 @@ test("grade: an assistant writes into the empty final-exam cell and it persists"
   const subjects = await call("GET", "/subjects/my", { token });
   assert.equal(subjects.status, 200, `listing subjects failed: ${JSON.stringify(subjects.body)}`);
   const subject = asList(subjects.body).find((s) => String(s.code ?? "").startsWith("DEMO-"));
-  assert.ok(subject, "no demo subject found — run `npx tsx apps/api/scripts/modernization/npm run seed:demo (separate local demo database)`");
+  assert.ok(subject, "no demo subject found — run `npm run seed:demo --workspace=apps/api (separate local demo database)`");
 
   const sheets = await call("GET", `/score-sheets?subjectId=${subject.id}`, { token });
   assert.equal(sheets.status, 200, `listing sheets failed: ${JSON.stringify(sheets.body)}`);
   const sheet = asList(sheets.body)[0];
-  assert.ok(sheet, "no demo score sheet found — run `npx tsx apps/api/scripts/modernization/npm run seed:demo (separate local demo database)`");
+  assert.ok(sheet, "no demo score sheet found — run `npm run seed:demo --workspace=apps/api (separate local demo database)`");
 
   const detail = await call("GET", `/score-sheets/${sheet.id}`, { token });
   assert.equal(detail.status, 200, `loading sheet failed: ${JSON.stringify(detail.body)}`);
@@ -354,7 +354,7 @@ async function demoSubjectId(token: string): Promise<number> {
   const res = await call("GET", "/subjects/enrolled", { token });
   assert.equal(res.status, 200, `listing enrolled subjects failed: ${res.status}`);
   const subject = asList(res.body).find((s) => s.code === DEMO_SUBJECT_CODE);
-  assert.ok(subject, `${DEMO_SUBJECT_CODE} not found — run \`npx tsx apps/api/scripts/modernization/npm run seed:demo (separate local demo database)\``);
+  assert.ok(subject, `${DEMO_SUBJECT_CODE} not found — run \`npm run seed:demo --workspace=apps/api (separate local demo database)\``);
   return Number(subject.id);
 }
 
@@ -372,6 +372,6 @@ async function liveSession(token: string): Promise<{ subjectId: number; sessionI
   assert.equal(res.status, 200, `listing sessions failed: ${JSON.stringify(res.body)}`);
 
   const live = asList(res.body).find((s) => s.isActive === true);
-  assert.ok(live, "no active seeded session found — run `npx tsx apps/api/scripts/modernization/npm run seed:demo (separate local demo database)`");
+  assert.ok(live, "no active seeded session found — run `npm run seed:demo --workspace=apps/api (separate local demo database)`");
   return { subjectId, sessionId: Number(live.id) };
 }

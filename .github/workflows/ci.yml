@@ -56,13 +56,10 @@ jobs:
 
       - run: npm ci
 
-      # TypeScript only: Android (apps + generated Kotlin SDK) is frozen during the modernization,
-      # so the Kotlin client is deliberately NOT regenerated (it would drift from the frozen copy).
+      # TypeScript only until the Android client is regenerated against the current OpenAPI
+      # document; then switch to generate:contracts:check (both clients).
       - name: Check generated contracts are committed
         run: npm run generate:contracts:ts:check
-
-      - name: Android code and generated Kotlin SDK are unchanged
-        run: npm run check:android-unchanged -- --base 5d18e2098
 
   api:
     name: API

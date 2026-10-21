@@ -21,7 +21,7 @@ const [rows] = await connection.query(
 await connection.end();
 
 if (rows.length === 0) {
-  console.error("No live session found for qrToken 'demo-p1-live' — seed local data first: npx tsx apps/api/scripts/modernization/seedLocalApp.ts --reset");
+  console.error("No live session found for qrToken 'demo-p1-live' — seed local data first: npm run seed:demo --workspace=apps/api");
   process.exit(1);
 }
 console.log(rows[0].id);

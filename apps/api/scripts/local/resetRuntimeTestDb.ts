@@ -7,7 +7,7 @@ import { migrate } from "drizzle-orm/mysql2/migrator";
  * Drops and recreates the disposable `tapiz_runtime_test` database on the local stack, then applies
  * every versioned migration. Used before the MySQL integration tests (`TAPIZ_MYSQL_TEST=1`).
  *
- *   npx tsx --env-file=<runtime test env> scripts/modernization/resetRuntimeTestDb.ts
+ *   npx tsx --env-file=<runtime test env> scripts/local/resetRuntimeTestDb.ts
  *
  * Refuses anything but the local gateway and the dedicated test user/database, checked both in the
  * environment and against what the server itself reports.

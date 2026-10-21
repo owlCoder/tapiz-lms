@@ -9,7 +9,7 @@ import { buildOpenApiDocument } from "../../src/presentation/openapi/buildOpenAp
  * Refuses to run unless the environment is the isolated local stack.
  *
  *   set -a; . ops/local-mysql/api.env; set +a
- *   npx tsx apps/api/scripts/modernization/localApiSmoke.ts [--base http://127.0.0.1:3001/api]
+ *   npx tsx apps/api/scripts/local/localApiSmoke.ts [--base http://127.0.0.1:3001/api]
  */
 type Role = "student" | "assistant" | "faculty_manager" | "super_admin";
 type Operation = { operationId: string; security?: unknown[]; "x-tapiz-roles"?: Role[] };
