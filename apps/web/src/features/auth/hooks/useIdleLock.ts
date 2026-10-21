@@ -1,5 +1,5 @@
 // Locks the app for privileged roles after a period of inactivity, requiring a password re-entry.
-// Assistants choose the period in Settings (5 min to 12 h, stored in the database); faculty
+// Assistants choose the period in Settings (5 min to 8 h, stored in the database); faculty
 // managers and admins keep the 30 minute default.
 // Also locks proactively when the access token itself has expired (or is about to), so a staff
 // member who leaves a tab open for hours sees the same re-auth prompt on refocus instead of acting

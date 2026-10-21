@@ -260,7 +260,7 @@ export const updateAssistantEmailPreferencesContract = defineContract({
   }, [400, 401, 403]),
 });
 
-/** Inactivity lock ("Sesija je zaključana") for teaching staff, chosen in Settings: 5 min to 12 h. */
+/** Inactivity lock ("Sesija je zaključana") for teaching staff, chosen in Settings: 5 min to 8 h. */
 export const getAssistantSessionLockContract = defineContract({
   operationId: "authGetAssistantSessionLock",
   tags: ["auth"],

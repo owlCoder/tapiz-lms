@@ -1,11 +1,11 @@
 // The assistant's own inactivity lock (Settings > Security), stored in the database. The value is
 // mirrored in localStorage per user so the lock check on a page refresh uses the chosen limit
-// immediately, before the request returns; otherwise a 12 h choice would lock at the 30 min default.
+// immediately, before the request returns; otherwise an 8 h choice would lock at the 30 min default.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { authService } from "@tapizlabs/sdk/auth";
 
 export const DEFAULT_IDLE_LOCK_MINUTES = 30;
-export const IDLE_LOCK_PRESETS_MINUTES = [5, 10, 15, 30, 60, 120, 240, 480, 720] as const;
+export const IDLE_LOCK_PRESETS_MINUTES = [5, 10, 15, 30, 60, 120, 240, 480] as const;
 
 export interface SessionLockSetting {
   idleLockMinutes: number;
