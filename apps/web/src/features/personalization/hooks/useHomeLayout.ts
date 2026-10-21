@@ -1,11 +1,12 @@
-import { useAuth } from "../../auth";
-import { DEFAULT_DASHBOARD_LAYOUT, dashboardLayoutSchema } from "../dashboardLayout";
-import { useUserPref } from "./useUserPref";
+import { useCallback } from "react";
+import { DEFAULT_DASHBOARD_LAYOUT, type DashboardLayout } from "../dashboardLayout";
+import { usePersonalization } from "./usePersonalization";
 
-/** The signed-in user's home page customization (each role's dashboard is keyed by the role). */
+/** The signed-in user's home page customization; `null` restores the page as designed. */
 export function useHomeLayout() {
-  const { user } = useAuth();
-  const [layout, setLayout] = useUserPref(`dashboard:${user?.role ?? "none"}`, dashboardLayoutSchema, DEFAULT_DASHBOARD_LAYOUT);
+  const { value, save } = usePersonalization();
+  const layout = value.homeLayout ?? DEFAULT_DASHBOARD_LAYOUT;
+  const setLayout = useCallback((next: DashboardLayout | null) => save({ homeLayout: next }), [save]);
   const isCustomized = layout.order.length > 0 || layout.hidden.length > 0 || layout.shortcuts !== null;
-  return { isCustomized, reset: () => setLayout(null) };
+  return { layout, setLayout, isCustomized, reset: () => setLayout(null) };
 }

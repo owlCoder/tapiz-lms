@@ -512,6 +512,8 @@ Class | Method | HTTP request | Description
 *OfficeHoursApi* | [**officeHoursMyBookings**](docs/OfficeHoursApi.md#officehoursmybookings) | **GET** /office-hours/my-bookings |
 *OfficeHoursApi* | [**officeHoursSlotBookings**](docs/OfficeHoursApi.md#officehoursslotbookings) | **GET** /office-hours/slots/{slotId}/bookings |
 *OfficeHoursApi* | [**officeHoursUpdateSlot**](docs/OfficeHoursApi.md#officehoursupdateslot) | **PATCH** /office-hours/slots/{slotId} |
+*PersonalizationApi* | [**personalizationGet**](docs/PersonalizationApi.md#personalizationget) | **GET** /personalization |
+*PersonalizationApi* | [**personalizationUpdate**](docs/PersonalizationApi.md#personalizationupdate) | **PATCH** /personalization |
 *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog |
 *PlanAdminApi* | [**planAdminCreate**](docs/PlanAdminApi.md#planadmincreate) | **POST** /admin/plans |
 *PlanAdminApi* | [**planAdminGet**](docs/PlanAdminApi.md#planadminget) | **GET** /admin/plans/{id} |
@@ -1150,6 +1152,9 @@ Class | Method | HTTP request | Description
  - [OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
  - [OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)
  - [OfficeHoursSlotBookings200ResponseInner](docs/OfficeHoursSlotBookings200ResponseInner.md)
+ - [PersonalizationGet200Response](docs/PersonalizationGet200Response.md)
+ - [PersonalizationGet200ResponseHomeLayout](docs/PersonalizationGet200ResponseHomeLayout.md)
+ - [PersonalizationUpdateRequest](docs/PersonalizationUpdateRequest.md)
  - [PlanAdminCreateRequest](docs/PlanAdminCreateRequest.md)
  - [PlanAdminList200ResponseInner](docs/PlanAdminList200ResponseInner.md)
  - [PlanAdminUpdateRequest](docs/PlanAdminUpdateRequest.md)

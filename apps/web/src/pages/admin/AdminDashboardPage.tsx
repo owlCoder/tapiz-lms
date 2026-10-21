@@ -69,7 +69,6 @@ export default function AdminDashboardPage() {
     { id: "about", title: t("admin.sections.about"), render: () => <AppInfoCard live /> },
   ];
   const dash = useDashboardCustomization({
-    id: "super_admin",
     sections,
     defaultShortcuts,
     maxShortcuts: 9,

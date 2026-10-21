@@ -5,6 +5,7 @@ import { AuditApi } from "../generated/api/audit-api";
 import { AuthApi } from "../generated/api/auth-api";
 import { BillingApi } from "../generated/api/billing-api";
 import { DepartmentsApi } from "../generated/api/departments-api";
+import { PersonalizationApi } from "../generated/api/personalization-api";
 import { DraftsApi } from "../generated/api/drafts-api";
 import { InstitutionsApi } from "../generated/api/institutions-api";
 import { LicenseAdminApi } from "../generated/api/license-admin-api";
@@ -70,3 +71,4 @@ export const syllabusApi = /* @__PURE__ */ new SyllabusApi(undefined, "", apiCli
 export const apiKeyApi = /* @__PURE__ */ new ApiKeyApi(undefined, "", apiClient);
 export const facultyManagerApi = /* @__PURE__ */ new FacultyManagerApi(undefined, "", apiClient);
 export const departmentsApi = /* @__PURE__ */ new DepartmentsApi(undefined, "", apiClient);
+export const personalizationApi = /* @__PURE__ */ new PersonalizationApi(undefined, "", apiClient);

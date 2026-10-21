@@ -8,7 +8,7 @@ for navigation.
 
 ## Structure
 
-- `src/presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (52 contract-first domains, verified 2026-10-18), middleware, OpenAPI and request schemas.
+- `src/presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (53 contract-first domains, verified 2026-10-21), middleware, OpenAPI and request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.

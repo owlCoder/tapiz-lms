@@ -1,4 +1,25 @@
+import type { AxiosResponse } from "axios";
 import apiClient from "../../client/apiClient";
+import { personalizationApi } from "../../client/generatedApi";
+
+/** A home page customization: section order, hidden sections and chosen shortcuts. */
+export interface HomeLayoutDto {
+  order: string[];
+  hidden: string[];
+  /** `null` means the page's designed shortcuts. */
+  shortcuts: string[] | null;
+}
+
+/** The signed-in user's pinned menu pages and home page layout, kept on their account. */
+export interface PersonalizationDto {
+  /** `null` until the user first saves pins. */
+  pinnedPages: string[] | null;
+  /** `null` means the home page as designed. */
+  homeLayout: HomeLayoutDto | null;
+}
+
+/** Omit a field to keep it; `null` resets it. */
+export type PersonalizationUpdate = Partial<PersonalizationDto>;
 
 export const settingsService = {
   changePassword: (currentPassword: string, newPassword: string) =>
@@ -18,4 +39,10 @@ export const settingsService = {
 
   deactivateStudentAccount: (password: string) =>
     apiClient.post("/auth/deactivate-student-account", { password }),
+
+  getPersonalization: () =>
+    personalizationApi.personalizationGet() as Promise<AxiosResponse<PersonalizationDto>>,
+
+  updatePersonalization: (update: PersonalizationUpdate) =>
+    personalizationApi.personalizationUpdate(update) as Promise<AxiosResponse<PersonalizationDto>>,
 };

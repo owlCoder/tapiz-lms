@@ -44,9 +44,12 @@ test("native runtime covers reviewed source domains and source constraints stay 
     "rooms", "room_equipment", "resources", "resource_bookings", "resource_booking_equipment", "api_change_subscriptions",
   ]);
   assert.ok([...retiredSourceTables].every((name) => inventory.tables.some((table) => table.name === name)), "retired tables come from the frozen source inventory");
+  // Runtime tables added after the source was frozen; they have no PostgreSQL counterpart to copy.
+  const postMigrationTables = new Set(["user_personalization"]);
   const reviewedRuntimeNames = inventory.tables.filter((table) => !retiredSourceTables.has(table.name)).map((table) =>
     table.schema === "billing" ? `billing_${table.name}` : table.name);
-  assert.deepEqual(runtimeNames.sort(), reviewedRuntimeNames.sort(), "every reviewed source domain except retired modules retains a native runtime table");
+  assert.ok([...postMigrationTables].every((name) => !inventory.tables.some((table) => table.name === name)), "post-migration tables are absent from the frozen source inventory");
+  assert.deepEqual(runtimeNames.filter((name) => !postMigrationTables.has(name)).sort(), reviewedRuntimeNames.sort(), "every reviewed source domain except retired modules retains a native runtime table");
   const referenceTaxonomies = inventory.tables.find((table) => table.name === "faculty_content_reference_taxonomies");
   assert.deepEqual(referenceTaxonomies?.primaryKey, ["reference_id", "taxonomy_id"]);
   const uniqueReference = inventory.tables.find((table) => table.name === "faculty_content_references")?.uniqueConstraints;

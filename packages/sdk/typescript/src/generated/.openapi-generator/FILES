@@ -40,6 +40,7 @@ api/news-api.ts
 api/notifications-api.ts
 api/oauth-api.ts
 api/office-hours-api.ts
+api/personalization-api.ts
 api/plan-admin-api.ts
 api/plan-api.ts
 api/posts-api.ts
@@ -586,6 +587,10 @@ docs/OfficeHoursBookSlotRequest.md
 docs/OfficeHoursCreateSlotRequest.md
 docs/OfficeHoursListSlots200ResponseInner.md
 docs/OfficeHoursSlotBookings200ResponseInner.md
+docs/PersonalizationApi.md
+docs/PersonalizationGet200Response.md
+docs/PersonalizationGet200ResponseHomeLayout.md
+docs/PersonalizationUpdateRequest.md
 docs/PlanAdminApi.md
 docs/PlanAdminCreateRequest.md
 docs/PlanAdminList200ResponseInner.md
@@ -1252,6 +1257,9 @@ model/office-hours-book-slot-request.ts
 model/office-hours-create-slot-request.ts
 model/office-hours-list-slots200-response-inner.ts
 model/office-hours-slot-bookings200-response-inner.ts
+model/personalization-get200-response-home-layout.ts
+model/personalization-get200-response.ts
+model/personalization-update-request.ts
 model/plan-admin-create-request.ts
 model/plan-admin-list200-response-inner.ts
 model/plan-admin-update-request.ts

@@ -59,7 +59,6 @@ export default function FMDashboardPage() {
     { id: "about", title: t("fm.sections.about"), render: () => <AppInfoCard /> },
   ];
   const dash = useDashboardCustomization({
-    id: "faculty_manager",
     sections,
     defaultShortcuts,
     maxShortcuts: 9,

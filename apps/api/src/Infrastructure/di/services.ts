@@ -91,13 +91,14 @@ import type { IWebhookService } from "../../Domain/services/webhook/IWebhookServ
 import { SisSyncService } from "../../Application/services/sisSync/SisSyncService";
 import type { ISisSyncService } from "../../Domain/services/sisSync/ISisSyncService";
 import { buildCoursePreviewServices, type CoursePreviewServices } from "./services/buildCoursePreviewServices";
+import { buildPersonalizationServices, type PersonalizationServices } from "./services/buildPersonalizationServices";
 import type { ICourseHealthService } from "../../Domain/services/courseHealth/ICourseHealthService";
 import { buildCourseHealthServices } from "./services/buildCourseHealthServices";
 import { buildCourseDesignServices, type CourseDesignServices } from "./services/buildCourseDesignServices";
 import type { IStudentApprovalService } from "../../Domain/services/student/IStudentApprovalService";
 import { StudentApprovalService } from "../../Application/services/student/StudentApprovalService";
 
-export interface AppServices extends PlanningServices, CalendarServices, ContentLibraryServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices {
+export interface AppServices extends PlanningServices, CalendarServices, ContentLibraryServices, ApiKeyServices, InfraServices, CoursePreviewServices, CourseDesignServices, PersonalizationServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -212,6 +213,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildCalendarServices(r),
     ...buildContentLibraryServices(r),
     ...buildCoursePreviewServices(r),
+    ...buildPersonalizationServices(r),
     ...buildCourseHealthServices(r),
     ...buildCourseDesignServices(r),
     ...buildApiKeyServices(r, infra.integrationHealthService),

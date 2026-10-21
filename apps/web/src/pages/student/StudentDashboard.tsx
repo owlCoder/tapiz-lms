@@ -283,7 +283,6 @@ export default function StudentDashboard() {
     },
   ];
   const dash = useDashboardCustomization({
-    id: "student",
     sections,
     defaultShortcuts: [
       { id: "/dashboard/scan", label: t("common:nav.scanQr"), meta: t("student.heroScanMeta"), icon: Icons.scan, to: "/dashboard/scan" },

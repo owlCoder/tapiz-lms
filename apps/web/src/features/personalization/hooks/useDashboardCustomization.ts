@@ -4,18 +4,14 @@ import { useAuth } from "../../auth";
 import { getNavForRole } from "../../../config/navConfig";
 import { flattenNav } from "../navCatalog";
 import {
-  DEFAULT_DASHBOARD_LAYOUT,
-  dashboardLayoutSchema,
   moveSection,
   resolveSectionOrder,
   resolveShortcutIds,
 } from "../dashboardLayout";
 import type { DashboardSectionDef, DashboardShortcut } from "../dashboardCustomization.types";
-import { useUserPref } from "./useUserPref";
+import { useHomeLayout } from "./useHomeLayout";
 
 interface Options {
-  /** Stable key for this dashboard, e.g. "assistant". */
-  id: string;
   sections: DashboardSectionDef[];
   /** Shortcuts the page designs in (actions and featured pages), shown until the user chooses. */
   defaultShortcuts: DashboardShortcut[];
@@ -28,10 +24,10 @@ interface Options {
  * Section order and visibility plus the shortcut selection for one dashboard. Every page in the
  * role's menu can become a shortcut, next to the page's own designed shortcuts.
  */
-export function useDashboardCustomization({ id, sections, defaultShortcuts, maxShortcuts, homeRoute }: Options) {
+export function useDashboardCustomization({ sections, defaultShortcuts, maxShortcuts, homeRoute }: Options) {
   const { t } = useTranslation("common");
   const { user } = useAuth();
-  const [layout, setLayout] = useUserPref(`dashboard:${id}`, dashboardLayoutSchema, DEFAULT_DASHBOARD_LAYOUT);
+  const { layout, setLayout, isCustomized, reset } = useHomeLayout();
 
   const shortcutOptions = useMemo<DashboardShortcut[]>(() => {
     const options = [...defaultShortcuts];
@@ -83,8 +79,6 @@ export function useDashboardCustomization({ id, sections, defaultShortcuts, maxS
     setLayout({ ...layout, shortcuts: moveSection(shortcutIds, shortcutId, direction) });
   }, [layout, shortcutIds, setLayout]);
 
-  const reset = useCallback(() => setLayout(null), [setLayout]);
-  const isCustomized = layout.order.length > 0 || layout.hidden.length > 0 || layout.shortcuts !== null;
 
   return {
     orderedSections,

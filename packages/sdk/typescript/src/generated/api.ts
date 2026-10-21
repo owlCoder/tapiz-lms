@@ -51,6 +51,7 @@ export * from './api/news-api';
 export * from './api/notifications-api';
 export * from './api/oauth-api';
 export * from './api/office-hours-api';
+export * from './api/personalization-api';
 export * from './api/plan-api';
 export * from './api/plan-admin-api';
 export * from './api/posts-api';

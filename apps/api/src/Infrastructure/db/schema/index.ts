@@ -40,3 +40,4 @@ export * from "./academicCalendar.schema";
 export * from "./releaseCalendar.schema";
 export * from "./contentLibrary.schema";
 export * from "./apiUsage.schema";
+export * from "./personalization.schema";

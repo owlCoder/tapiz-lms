@@ -37,6 +37,7 @@ import { createTodoRouter } from "../../presentation/routes/todo/todoRoutes";
 import { createNewsRouter } from "../../presentation/routes/news/newsRoutes";
 import { createAuditRouter } from "../../presentation/routes/audit/auditRoutes";
 import { createDraftRouter } from "../../presentation/routes/draft/draftRoutes";
+import { createPersonalizationRouter } from "../../presentation/routes/personalization/personalizationRoutes";
 import { createOfficeHoursRouter } from "../../presentation/routes/officeHours/officeHoursRoutes";
 import { createActivityLogRouter } from "../../presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter } from "../../presentation/routes/documents/documentRoutes";
@@ -168,6 +169,7 @@ export function buildAppRouters(
     news: createNewsRouter(services.newsService),
     audit: createAuditRouter(services.auditService),
     draft: createDraftRouter(services.draftService),
+    personalization: createPersonalizationRouter(services.personalizationService),
     officeHours: createOfficeHoursRouter(services.officeHoursService),
     activityLog: createActivityLogRouter(services.activityLogService),
     documents: createDocumentRouter(

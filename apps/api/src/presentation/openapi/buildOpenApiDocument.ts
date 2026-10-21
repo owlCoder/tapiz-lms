@@ -5,6 +5,7 @@ import { authContractManifest } from "../contracts/auth/authContracts";
 import { webauthnContractManifest } from "../contracts/auth/webauthnContracts";
 import { loginEventContractManifest } from "../contracts/auth/loginEventContracts";
 import { draftContractManifest } from "../contracts/draft/draftContracts";
+import { personalizationContractManifest } from "../contracts/personalization/personalizationContracts";
 import { institutionContractManifest } from "../contracts/institution/institutionContracts";
 import { newsContractManifest } from "../contracts/news/newsContracts";
 import { notificationContractManifest } from "../contracts/notification/notificationContracts";
@@ -159,6 +160,7 @@ export const MANIFESTS: readonly ContractManifest[] = [
   academicCalendarContractManifest,
   contentLibraryContractManifest,
   releaseCalendarContractManifest,
+  personalizationContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

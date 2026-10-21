@@ -240,7 +240,6 @@ export default function AssistantDashboard() {
     },
   ];
   const dash = useDashboardCustomization({
-    id: "assistant",
     sections,
     defaultShortcuts,
     maxShortcuts: 6,

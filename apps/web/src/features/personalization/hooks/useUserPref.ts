@@ -3,8 +3,8 @@ import type { z } from "zod";
 import { useAuth } from "../../auth";
 
 /**
- * Per-user preference in localStorage, keyed by role and user id so a shared computer never mixes
- * two people's layouts. Like the theme and accessibility settings it is per device; the value is
+ * Per-user value in localStorage, keyed by role and user id so a shared computer never mixes
+ * two people's data. Used as the local copy of account settings (see usePersonalization); the value is
  * validated on every read, so a corrupt or outdated entry falls back instead of breaking the page.
  */
 const PREFIX = "tapiz:pref";
