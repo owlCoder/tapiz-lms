@@ -13,6 +13,7 @@ import {
 import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 import { finalizeExpiredAttempts } from "./quizSubmitExpiredAttemptFinalizer";
 import { flushScoreCells } from "./quizSubmitScoreSync";
+import { isForeignKeyError } from "../../shared/databaseErrors";
 
 export interface FlushResult {
   flushed: number;
@@ -22,31 +23,87 @@ export interface FlushResult {
 export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlushDeps): Promise<FlushResult> {
   await finalizeExpiredAttempts(deps);
 
-  const keys = await valkey.smembers(pendingSubmitsSetKey());
+  const setKey = pendingSubmitsSetKey();
+  const keys = await valkey.smembers(setKey);
   if (keys.length === 0) {
     await markFlushRun("quiz-submit");
     return { flushed: 0, skipped: 0 };
   }
 
   const rawValues = await valkey.mget(...keys);
-  const entries: PendingSubmission[] = rawValues.flatMap((value) => {
-    if (value === null) return [];
+  const entries: PendingSubmission[] = [];
+  const unusable: string[] = [];
+  keys.forEach((key, index) => {
+    const value = rawValues[index];
+    if (value === null) { unusable.push(key); return; }
     const entry = parsePendingSubmission(value);
     if (!entry) {
-      deps.logger.warn("QuizSubmitBuffer ignored malformed pending entry");
-      return [];
+      // Unregistered but NOT deleted: the raw submission stays in Valkey for manual inspection.
+      deps.logger.error("QuizSubmitBuffer left a malformed pending entry for inspection", { key });
+      unusable.push(key);
+      return;
     }
-    return [entry];
+    entries.push(entry);
   });
-
+  // Remove only these members, never the whole set: a submission buffered after SMEMBERS must stay registered.
+  if (unusable.length > 0) await valkey.srem(setKey, ...unusable).catch(() => {});
   if (entries.length === 0) {
-    await valkey.del(pendingSubmitsSetKey()).catch(() => {});
     await markFlushRun("quiz-submit");
-    return { flushed: 0, skipped: 0 };
+    return { flushed: 0, skipped: unusable.length };
   }
 
-  const db = deps.db;
+  const { persisted, discarded } = await persistIsolatingMissingRows(entries, deps);
 
+  const pipeline = valkey.pipeline();
+  const done = [...persisted, ...discarded];
+  pipeline.srem(setKey, ...done.map((entry) => pendingSubmitKey(entry.attemptId)));
+  for (const entry of done) {
+    pipeline.del(pendingSubmitKey(entry.attemptId));
+    pipeline.del(attemptCounterKey(entry.quizId, entry.studentId));
+    pipeline.set(committedSubmitKey(entry.attemptId), "1", "EX", COMMITTED_TTL_S);
+  }
+  await pipeline.exec();
+
+  await markFlushRun("quiz-submit");
+  deps.logger.info(`QuizSubmitBuffer flush: flushed=${persisted.length}`);
+  return { flushed: persisted.length, skipped: unusable.length + discarded.length };
+}
+
+/**
+ * Commits a batch. If it hits a missing foreign key (the attempt or a question was deleted while the
+ * submission waited), retries entry by entry so only those are discarded; any other error
+ * propagates and leaves every entry pending for the next run. Each statement is idempotent, so
+ * re-running a partly applied entry is safe.
+ */
+async function persistIsolatingMissingRows(
+  entries: PendingSubmission[],
+  deps: QuizSubmitFlushDeps,
+): Promise<{ persisted: PendingSubmission[]; discarded: PendingSubmission[] }> {
+  try {
+    await persistEntries(entries, deps);
+    return { persisted: entries, discarded: [] };
+  } catch (error) {
+    if (!isForeignKeyError(error)) throw error;
+  }
+  const persisted: PendingSubmission[] = [];
+  const discarded: PendingSubmission[] = [];
+  for (const entry of entries) {
+    try {
+      await persistEntries([entry], deps);
+      persisted.push(entry);
+    } catch (error) {
+      if (!isForeignKeyError(error)) throw error;
+      discarded.push(entry);
+    }
+  }
+  deps.logger.warn("QuizSubmitBuffer discarded submissions whose attempt or question no longer exists", {
+    attemptIds: discarded.map((entry) => entry.attemptId),
+  });
+  return { persisted, discarded };
+}
+
+async function persistEntries(entries: PendingSubmission[], deps: QuizSubmitFlushDeps): Promise<void> {
+  const db = deps.db;
   await db.execute(sql`
     UPDATE quiz_attempts AS qa
     JOIN JSON_TABLE(${JSON.stringify(entries.map((entry) => ({
@@ -89,19 +146,4 @@ export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlu
   }
 
   await flushScoreCells(entries, deps);
-
-  const pipeline = valkey.pipeline();
-  const pendingKeys = entries.map((entry) => pendingSubmitKey(entry.attemptId));
-  pipeline.srem(pendingSubmitsSetKey(), ...pendingKeys);
-  for (const entry of entries) {
-    pipeline.del(pendingSubmitKey(entry.attemptId));
-    pipeline.del(attemptCounterKey(entry.quizId, entry.studentId));
-    pipeline.set(committedSubmitKey(entry.attemptId), "1", "EX", COMMITTED_TTL_S);
-  }
-  await pipeline.exec();
-
-  const flushed = entries.length;
-  await markFlushRun("quiz-submit");
-  deps.logger.info(`QuizSubmitBuffer flush: flushed=${flushed}`);
-  return { flushed, skipped: keys.length - rawValues.filter((value) => value !== null).length };
 }

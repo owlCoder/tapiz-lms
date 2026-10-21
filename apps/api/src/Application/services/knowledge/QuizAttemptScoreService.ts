@@ -8,6 +8,7 @@ import type { IScoreCellRepository } from "../../../Domain/repositories/scoreshe
 import type { QuizSubmitDto, AttemptResultDto, AttemptStudentScope } from "../../../Domain/dto/knowledge/QuizDto";
 import { toAttemptResultDto } from "./quizScoringHelper";
 import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
+import { flushQuizSubmissionsSoon } from "../../../Infrastructure/cache/quizSubmitFlush";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import {
   buildCounterTtlSeconds, getAttemptExpiryDate, getAttemptOrder, scoreAttemptQuestions
@@ -78,6 +79,7 @@ export class QuizAttemptScoreService {
         return this.getAttemptResult(scope);
       }
       // "ok" or "already_pending": score is in buffer (or already buffered), return immediately.
+      if (bufferResult === "ok") flushQuizSubmissionsSoon();
       return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, submittedAt));
     } catch {
       // Valkey down — synchronous DB fallback so the submission is never lost.

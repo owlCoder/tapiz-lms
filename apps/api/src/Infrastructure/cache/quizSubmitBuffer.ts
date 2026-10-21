@@ -1,8 +1,8 @@
 import { getValkeyClient } from "./valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
 
-// TTL for buffered submission — must outlive external cron delay + one failed flush.
-const PENDING_TTL_S = 72 * 3600;
+// Buffered submissions never expire: a pending entry is removed only after the flush committed it
+// to MySQL. A TTL silently dropped submissions whenever the flush was broken for long enough.
 // TTL for committed marker — must outlive the window where a student could replay a submit.
 const COMMITTED_TTL_S = 72 * 3600;
 
@@ -61,11 +61,11 @@ export type BufferResult = "ok" | "already_pending" | "already_committed";
 //   KEYS[3] = pendingSubmitsSetKey()
 //   KEYS[4] = attemptCounterKey(quizId, studentId)
 //   ARGV[1] = serialized PendingSubmission JSON
-//   ARGV[2] = pending TTL seconds
+//   ARGV[2] = unused (formerly the pending TTL; kept so argument positions stay stable)
 //   ARGV[3] = attempt counter TTL seconds
 const BUFFER_SCRIPT = `
 if redis.call('EXISTS', KEYS[2]) == 1 then return "already_committed" end
-local set = redis.call('SET', KEYS[1], ARGV[1], 'EX', tonumber(ARGV[2]), 'NX')
+local set = redis.call('SET', KEYS[1], ARGV[1], 'NX')
 if not set then return "already_pending" end
 redis.call('SADD', KEYS[3], KEYS[1])
 redis.call('INCR', KEYS[4])
@@ -86,7 +86,7 @@ export async function bufferSubmission(
     pendingSubmitsSetKey(),
     attemptCounterKey(entry.quizId, entry.studentId),
     JSON.stringify(entry),
-    String(PENDING_TTL_S),
+    "0",
     String(counterTtlSeconds),
   ) as string;
   return result as BufferResult;

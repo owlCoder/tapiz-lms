@@ -4,6 +4,8 @@ import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 import { flushPendingSubmissions, type FlushResult } from "./quizSubmitPersister";
 import { backfillScoreCellsForQuiz, type BackfillResult } from "./quizSubmitScoreSync";
 import { QuizSubmitFlushWorker } from "./quizSubmitWorker";
+import { scheduleWriteBehindFlush } from "./writeBehindFlush";
+import { pendingSubmitsSetKey } from "./quizSubmitBuffer";
 
 export type { QuizSubmitFlushDeps, FlushResult, BackfillResult };
 
@@ -48,4 +50,26 @@ export class QuizSubmitFlushService {
   stopWorker(): Promise<void> {
     return this.worker.stop();
   }
+}
+
+/** Wait after a submission before committing the buffer, so a burst becomes one batch. */
+const SUBMIT_FLUSH_DELAY_MS = 2000;
+let registeredFlush: QuizSubmitFlushService | null = null;
+
+/** Wired once by the DI container; services built before it only need `flushQuizSubmissionsSoon`. */
+export function registerQuizSubmitFlush(service: QuizSubmitFlushService): void {
+  registeredFlush = service;
+}
+
+/** Commits buffered submissions seconds after they arrive (see writeBehindFlush.ts). */
+export function flushQuizSubmissionsSoon(): void {
+  const service = registeredFlush;
+  if (!service) return;
+  scheduleWriteBehindFlush({
+    label: "quiz-submit-flush",
+    claimKey: cacheKey("quiz", "submit", "flush", "due"),
+    delayMs: SUBMIT_FLUSH_DELAY_MS,
+    flush: () => service.flushQuizSubmissions(),
+    pending: () => getValkeyClient().scard(pendingSubmitsSetKey()),
+  });
 }

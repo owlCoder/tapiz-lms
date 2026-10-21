@@ -25,7 +25,6 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
   const label = `mysql-attendance-${uuid}`;
   process.env.JWT_SECRET = "attendance-integration-secret";
   process.env.CACHE_PREFIX = namespace;
-  process.env.ATTENDANCE_FLUSH_THRESHOLD = "50";
   const { db, pool, closeDb } = await mysqlTestContext();
   const { AttendanceBaseRepository } = await import("../src/Infrastructure/repositories/attendance/AttendanceBaseRepository");
   const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");

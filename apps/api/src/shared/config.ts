@@ -71,7 +71,8 @@ export const QR_ROTATE_INTERVAL_MIN_SEC = 10;
 export const QR_ROTATE_INTERVAL_MAX_SEC = 300;
 export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
-export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
+/** Wait after a scan before committing the session's buffered scans, so a burst becomes one insert. */
+export const ATTENDANCE_FLUSH_DELAY_MS = getIntEnv("ATTENDANCE_FLUSH_DELAY_MS", 2000, 0);
 export const QUIZ_SUBMIT_FLUSH_INTERVAL_MS = getIntEnv("QUIZ_SUBMIT_FLUSH_INTERVAL_MS", 60000, 1000);
 
 /**

@@ -14,6 +14,7 @@ import { shuffle } from "./quizScoringHelper";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
 import { bufferSubmission, isSubmissionCommitted } from "../../../Infrastructure/cache/quizSubmitBuffer";
+import { flushQuizSubmissionsSoon } from "../../../Infrastructure/cache/quizSubmitFlush";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import {
   buildDraftSubmitDto,
@@ -327,6 +328,7 @@ export class QuizAttemptStartService {
           },
           counterTtlSeconds,
         );
+        flushQuizSubmissionsSoon();
         scoredFromDraft = true;
       }
     } catch {

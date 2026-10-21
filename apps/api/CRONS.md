@@ -14,7 +14,7 @@ tokom serverless perioda). Nikada ne hardkodirati `api.tapiz.site` u novom workf
 **Endpoint:** `POST /api/attendance/flush`
 **Auth:** `Authorization: Bearer <CRON_SECRET>`
 
-Flushuje attendance buffer iz Valkey cache-a u PostgreSQL bazu. Isti flush se triggeruje i automatski kada broj pending unosa po sesiji dostigne `ATTENDANCE_FLUSH_THRESHOLD`, i periodično od strane in-process worker-a na VPS-u (`ATTENDANCE_FLUSH_INTERVAL_MS`, default 5min). Na serverless runtime-u (bez persistent worker-a) ovaj GitHub cron je primarni flush trigger; na VPS-u je backstop uz in-process worker.
+Rezervni flush attendance buffer-a iz Valkey-ja u MySQL. Glavni put je u samom zahtevu: svako prihvaćeno skeniranje zakazuje flush svoje sesije posle `ATTENDANCE_FLUSH_DELAY_MS` (default 2 s) kroz Vercel `waitUntil` (`Infrastructure/cache/writeBehindFlush.ts`), pa skeniranja ne čekaju cron. Isto važi za predaje kvizova. Ovaj cron i in-process worker na VPS-u (`ATTENDANCE_FLUSH_INTERVAL_MS`) hvataju samo ono što je glavni put propustio (npr. MySQL nedostupan tokom naleta). GitHub preskače i odlaže zakazane pokretanje, pa cron nikada ne sme biti jedini put.
 
 ## Quiz Submit Flush
 
@@ -83,9 +83,11 @@ Ostaje kao manuelni fallback dok `digest-weekly.yml` ne odradi čist produkcioni
 **Fajl:** `.github/workflows/retention-cron.yml`
 **Raspored:** `0 3 * * 0` (nedelja 03:00 UTC)
 **Endpoint:** `POST /api/retention/run` (podržava `?dryRun=1`)
-**Auth:** `Authorization: Bearer <CRON_SECRET>`
+**Auth:** `Authorization: Bearer <CRON_SECRET>` (GitHub secret `CRON_SECRET_PROD`, kao ostali cron-ovi; do 2026-10-21 je workflow koristio `CRON_SECRET` i svaki run je padao sa 401)
 
 Petlja do 5 puta dok `done: true` ne dobije u odgovoru — vidi `RETENTION.md`.
+
+Drugi korak istog workflow-a: `POST /api/retention/document-content-gc` (`?dryRun=1`, `&cursor=`) briše objekte sa sadržajem dokumenata u Storage-u na koje nijedan dokument ne pokazuje. Nastavlja se po `nextCursor`; `failures > 0` obara job.
 
 ### GitHub repository variable
 

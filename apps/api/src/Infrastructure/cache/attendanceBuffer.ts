@@ -1,5 +1,4 @@
 export {
-  FLUSH_THRESHOLD,
   pendingKey,
   sessionsSetKey,
   sessionPendingSetKey,

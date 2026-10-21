@@ -1,10 +1,8 @@
 import { getValkeyClient } from "./valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
-import { ATTENDANCE_FLUSH_THRESHOLD } from "../../shared/config";
 import { attendanceAssistantLockKey, ASSISTANT_LOCK_TTL_S } from "./scanCache";
 import { SessionType } from "../../Domain/types";
 
-export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
 // Accepted scans never expire: a pending entry is removed only after the flush has committed it to
 // MySQL. A TTL here would silently drop attendance when the flush is broken for long enough; with
 // `noeviction` Valkey refuses new writes instead, and the scan falls back to the DB path.

@@ -2,7 +2,7 @@ import type { Db } from "../db/index";
 import { buildRepositories } from "./repositories";
 import { buildServices } from "./services";
 import { configureAttendanceBuffer, startAttendanceFlushWorker } from "../cache/attendanceBuffer";
-import { QuizSubmitFlushService } from "../cache/quizSubmitFlush";
+import { QuizSubmitFlushService, registerQuizSubmitFlush } from "../cache/quizSubmitFlush";
 import { createLogger } from "../logging/logger";
 import { setAppLogger } from "../logging/appLogger";
 import { setValkeyLogger } from "../cache/valkeyClient";
@@ -39,6 +39,7 @@ export function buildContainer(db: Db): AppContainer {
     logger: services.logger,
     scoreCellRepo: repos.cellRepo,
   });
+  registerQuizSubmitFlush(quizSubmitFlush);
   const routers = buildAppRouters(services, repos, quizSubmitFlush);
   routers.sessionRevocationCron = createSessionRevocationCronRouter(revocationReconciler);
 

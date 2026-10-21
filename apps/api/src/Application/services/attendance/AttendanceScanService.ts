@@ -11,7 +11,7 @@ import type { ScannedStudent, ScanStudentResult } from "../../../Domain/dto/atte
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { SessionType } from "../../../Domain/types";
 import {
-  atomicAssistantScan, atomicScan, FLUSH_THRESHOLD, flushForSession, hasPendingOrCommitted, pendingCountForSession
+  atomicAssistantScan, atomicScan, flushForSession, hasPendingOrCommitted, pendingCountForSession
 } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
   addEnrolledStudent, cacheAssistantAccess, enrollmentCacheExists, enrollmentSetKey, getSessionMetaCache, getSessionScanCache, isAssistantAccessCached, isEnrolledCached, sessionScanKey, setSessionMetaCache, setSessionScanCache, warmEnrollmentCache
@@ -23,21 +23,26 @@ import {
   attendanceLockedToOtherAssistant, duplicateAttendance, expiredQr, invalidQr, notEnrolled, successScan, successStudentScan
 } from "./attendanceShared";
 import { verifyStudentQrToken } from "./studentQrToken";
-import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
+import { scheduleWriteBehindFlush } from "../../../Infrastructure/cache/writeBehindFlush";
+import { ATTENDANCE_FLUSH_DELAY_MS } from "../../../shared/config";
+import { cacheKey } from "../../../shared/cacheKey";
 
 /** In-flight enrollment-set loads, shared by concurrent scans on this instance. */
 const enrollmentWarmups = new Map<number, Promise<boolean>>();
 
 /**
- * Starts a threshold flush once enough scans are pending. Runs through `runInBackground` so on
- * Vercel the invocation stays alive until the batch insert commits: a bare promise was frozen
- * mid-transaction with the response, holding a Postgres connection and the flush lock for
- * minutes. A missed flush is still non-critical; the external cron is the authoritative trigger.
+ * Commits this session's buffered scans a couple of seconds after the burst instead of waiting for
+ * a threshold or the hourly cron (see writeBehindFlush.ts). Small groups used to stay in Valkey
+ * until the session was closed or the cron ran.
  */
-function flushWhenThresholdReached(sessionId: number): void {
-  runInBackground("attendance-threshold-flush", pendingCountForSession(sessionId).then(async (count) => {
-    if (count >= FLUSH_THRESHOLD) await flushForSession(sessionId);
-  }));
+function flushSoon(sessionId: number): void {
+  scheduleWriteBehindFlush({
+    label: "attendance-flush",
+    claimKey: cacheKey("attendance", "flush", "due", sessionId),
+    delayMs: ATTENDANCE_FLUSH_DELAY_MS,
+    flush: () => flushForSession(sessionId),
+    pending: () => pendingCountForSession(sessionId),
+  });
 }
 
 export class AttendanceScanService {
@@ -106,7 +111,7 @@ export class AttendanceScanService {
         const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, cachedSession);
         if (scanned && "refusal" in scanned) return scanned.refusal;
         if (scanned) {
-          if (scanned.result === "ok") flushWhenThresholdReached(dto.sessionId);
+          if (scanned.result === "ok") flushSoon(dto.sessionId);
           return this.handleAtomicResult(scanned.result, cachedSession.sessionNumber);
         }
         cachedSession = null;
@@ -157,7 +162,7 @@ export class AttendanceScanService {
         const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, { subjectId, sessionType, assistantId });
         if (scanned && "refusal" in scanned) return scanned.refusal;
         if (scanned) {
-          if (scanned.result === "ok") flushWhenThresholdReached(dto.sessionId);
+          if (scanned.result === "ok") flushSoon(dto.sessionId);
           return this.handleAtomicResult(scanned.result, sessionNumber);
         }
       } catch (e) {
@@ -251,7 +256,7 @@ export class AttendanceScanService {
       if (result === "not_enrolled") return notEnrolled();
       if (result === "duplicate") return duplicateAttendance();
       if (result === "locked_to_other_assistant") return attendanceLockedToOtherAssistant();
-      flushWhenThresholdReached(dto.sessionId);
+      flushSoon(dto.sessionId);
       return successStudentScan(sessionNumber, new Date(), student);
     } catch (e) {
       this.logger.warn("[AttendanceScanService.scanStudent] Valkey unavailable, falling back to DB path", {
