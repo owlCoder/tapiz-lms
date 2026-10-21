@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { ExamPaperQuestionSnapshot } from "../src/Domain/dto/exam/ExamDto";
-import { examContractManifest } from "../src/Presentation/contracts/exam/examContracts";
+import { examContractManifest } from "../src/presentation/contracts/exam/examContracts";
 import { createExamPaperPackageSchema } from "../src/presentation/schemas/exam/examSchemas";
 import {
   buildAssessmentBlueprint,

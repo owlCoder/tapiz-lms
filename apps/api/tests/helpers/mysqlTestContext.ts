@@ -10,6 +10,8 @@ export async function mysqlTestContext() {
   assert.equal(process.env.DB_PORT, "13306");
   assert.equal(process.env.DB_USER, "tapiz_runtime_test");
   assert.equal(process.env.DB_NAME, "tapiz_runtime_test");
+  // Repositories pull in shared/config, which requires a JWT secret even where no token is issued.
+  process.env.JWT_SECRET ??= "mysql-integration-test-secret";
   const context = await import("../../src/Infrastructure/db/index");
   const [[identity]] = await context.pool.query<any[]>("SELECT DATABASE() db, CURRENT_USER() user, VERSION() version");
   assert.equal(identity.db, "tapiz_runtime_test");
