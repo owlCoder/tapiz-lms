@@ -42,6 +42,7 @@ Dodatno: lokalni Docker (MySQL, Valkey, MinIO, API, web), lokalna selektivna kop
 | Produkcioni Storage: obrisano globalno pravilo 365 dana, dozvoljeni `json`/`webp` (uz odobrenje, jedna proverena transakcija) | gotovo | (21.10) |
 | Smanjenje testova: jedan generički test 401/403 za sve bearer rute umesto 168 kopija, uklonjeno 43 testa koji ponavljaju manifest i meta-test „svaka ruta ima test" (1.694 → 1.484) | gotovo | (21.10) |
 | Dokumentacija: `CLAUDE.md` → `AGENTS.md` (osim zamrznutog Android-a), mape, VALKEY-CONFIG, plan prelaska `docs/modernization/CUTOVER.md` | gotovo | (21.10) |
+| CI zelen na GitHub-u (ručni run, CI je inače samo za PR): web testovi bez lokalnog `.env`, `src/Presentation` → `src/presentation` (Linux), JWT u MySQL test kontekstu, trka testova nad zajedničkom bazom, build i budžeti nad pravom aplikacijom (`app.html` → `dist-app`) dok je `index.html` obaveštenje | gotovo | (21.10) |
 | 7 Celokupna proba i plan prelaska | delimično (lokalni smoke, integracioni testovi) | — |
 
 Migracije (`apps/api/drizzle`): `0000_mysql_baseline`, `0001_remove_retired_modules`, `0002_student_approver`, `0003_session_occurrence` (backfill `heldOn` po Europe/Belgrade sa UTC rezervom), `0004_document_content_pointer` (samo dodate kolone + indeks).

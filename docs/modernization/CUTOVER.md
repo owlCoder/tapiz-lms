@@ -60,7 +60,8 @@ time it is run.
    retention dry run (`POST /retention/run?dryRun=1`), document GC dry run.
 8. Lift the web notice: restore the real entry as `index.html`, then drop `app.html`,
    the `mysql-local` app-entry plugin/`dist-app` build in `apps/web/vite.config.ts`
-   and the `build:app`/`audit:bundle:app` CI step (back to `audit:bundle`).
+   and the `build:app`/`audit:bundle:app`/`audit:login:app` CI steps (back to
+   `audit:bundle`/`audit:login`).
    Re-enable the safety-net crons.
 
 ## Rollback
