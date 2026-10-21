@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Run retention
         env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET_PROD }}
           API_URL: ${{ vars.LMS_API_BASE_URL }}/api
           DRY_RUN: ${{ inputs.dryRun && '1' || '0' }}
         run: |
@@ -38,3 +38,28 @@ jobs:
           done
           echo "Retention did not drain in 5 passes — investigate table sizes (see RETENTION.md scaling note)."
           exit 1
+      # Deletes document body objects in storage that no document points at (RETENTION.md).
+      - name: Document content GC
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET_PROD }}
+          API_URL: ${{ vars.LMS_API_BASE_URL }}/api
+          DRY_RUN: ${{ inputs.dryRun && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          CURSOR=""
+          FAILURES=0
+          for i in $(seq 1 20); do
+            QUERY="?cursor=$(printf '%s' "$CURSOR" | jq -sRr @uri)"
+            if [ "$DRY_RUN" = "1" ]; then QUERY="$QUERY&dryRun=1"; fi
+            RESPONSE=$(curl -sS -f -X POST "$API_URL/retention/document-content-gc$QUERY" \
+              -H "Authorization: Bearer $CRON_SECRET")
+            echo "$RESPONSE"
+            FAILURES=$((FAILURES + $(echo "$RESPONSE" | jq '.failures')))
+            if [ "$(echo "$RESPONSE" | jq '.done')" = "true" ]; then break; fi
+            CURSOR=$(echo "$RESPONSE" | jq -r '.nextCursor // ""')
+            sleep 5
+          done
+          if [ "$FAILURES" -gt 0 ]; then
+            echo "Document content GC hit $FAILURES storage failure(s); the sweep is not clean."
+            exit 1
+          fi

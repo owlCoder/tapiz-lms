@@ -38,6 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The Android guard diffs against the frozen base commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -53,8 +56,13 @@ jobs:
 
       - run: npm ci
 
+      # TypeScript only: Android (apps + generated Kotlin SDK) is frozen during the modernization,
+      # so the Kotlin client is deliberately NOT regenerated (it would drift from the frozen copy).
       - name: Check generated contracts are committed
-        run: npm run generate:contracts:check
+        run: npm run generate:contracts:ts:check
+
+      - name: Android code and generated Kotlin SDK are unchanged
+        run: npm run check:android-unchanged -- --base 5d18e2098
 
   api:
     name: API
