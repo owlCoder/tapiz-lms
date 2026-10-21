@@ -45,7 +45,10 @@
       "table": "Táblázat",
       "insights": "Elemzés",
       "safety": "Védelem"
-    }
+    },
+    "rename": "Táblázat átnevezése",
+    "renameLabel": "Táblázat neve",
+    "renameHint": "Dupla kattintás az átnevezéshez"
   },
   "history": {
     "title": "Változástörténet",
@@ -162,7 +165,8 @@
     "importError": "Nem sikerült importálni a hallgatókat.",
     "copyColumnsDone": "{{count}} oszlop átmásolva.",
     "copyColumnsPartial": "{{copied}} oszlop átmásolva, {{skipped}} duplikátum kihagyva.",
-    "copyColumnsNone": "Minden oszlop már létezik ebben a táblázatban."
+    "copyColumnsNone": "Minden oszlop már létezik ebben a táblázatban.",
+    "sheetRenamed": "A táblázat átnevezve."
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",

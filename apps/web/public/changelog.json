@@ -1,5 +1,48 @@
 [
   {
+    "version": "2.211026-w",
+    "date": "2026-10-21",
+    "tag": "release",
+    "changes": [
+      {
+        "key": "v2_211026_domain",
+        "type": "improved"
+      },
+      {
+        "key": "v2_211026_platform",
+        "type": "improved"
+      },
+      {
+        "key": "v2_211026_terms",
+        "type": "fix"
+      },
+      {
+        "key": "v2_211026_term_panel",
+        "type": "improved"
+      },
+      {
+        "key": "v2_211026_sync",
+        "type": "new"
+      },
+      {
+        "key": "v2_211026_idle_lock",
+        "type": "new"
+      },
+      {
+        "key": "v2_211026_sheet_rename",
+        "type": "new"
+      },
+      {
+        "key": "v2_211026_student_points",
+        "type": "improved"
+      },
+      {
+        "key": "v2_211026_icons",
+        "type": "fix"
+      }
+    ]
+  },
+  {
     "version": "2.181026.1-w",
     "date": "2026-10-18",
     "tag": "release",

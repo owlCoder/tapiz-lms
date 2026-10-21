@@ -7,15 +7,21 @@ interface ScoreSheetTabsProps {
   activeSheetId: number | null;
   onSelectSheet: (id: number) => void;
   onNewSheet: () => void;
+  /** Double-click on the active tab renames it, as in spreadsheet apps. */
+  onRenameActive?: () => void;
 }
 
-export function ScoreSheetTabs({ sheets, activeSheetId, onSelectSheet, onNewSheet }: ScoreSheetTabsProps) {
+export function ScoreSheetTabs({ sheets, activeSheetId, onSelectSheet, onNewSheet, onRenameActive }: ScoreSheetTabsProps) {
   const { t } = useNamespace("scoresheet");
   const items = sheets.map((sheet) => ({
     id: String(sheet.id),
     icon: <Table size={13} />,
     label: (
-      <span className="flex items-center gap-1.5">
+      <span
+        className="flex items-center gap-1.5"
+        onDoubleClick={sheet.id === activeSheetId ? onRenameActive : undefined}
+        title={sheet.id === activeSheetId && onRenameActive ? t("workspace.renameHint") : undefined}
+      >
         <span>{sheet.name}</span>
         <span className="text-2xs font-normal text-txt-3">{sheet.academicYear}</span>
       </span>

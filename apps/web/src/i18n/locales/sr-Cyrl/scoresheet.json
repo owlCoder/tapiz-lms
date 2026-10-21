@@ -45,7 +45,10 @@
       "table": "Табела",
       "insights": "Увид",
       "safety": "Заштита"
-    }
+    },
+    "rename": "Преименуј табелу",
+    "renameLabel": "Назив табеле",
+    "renameHint": "Двоклик за преименовање"
   },
   "history": {
     "title": "Историја измена",
@@ -173,7 +176,8 @@
     "importError": "Грешка при увозу студената.",
     "copyColumnsDone": "Копирано {{count}} колона.",
     "copyColumnsPartial": "Копирано {{copied}} колона, прескочено {{skipped}} дупликата.",
-    "copyColumnsNone": "Све колоне већ постоје у овој табели."
+    "copyColumnsNone": "Све колоне већ постоје у овој табели.",
+    "sheetRenamed": "Табела је преименована."
   },
   "confirm": {
     "deleteColTitle": "Брисање колоне",

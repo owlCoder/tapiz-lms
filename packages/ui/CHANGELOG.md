@@ -13,6 +13,7 @@ The format is based on Keep a Changelog. Since 3.2.0 (2026-10-16) the package is
 - Overlay surface utilities `tapiz-backdrop`, `tapiz-dialog`, `tapiz-dialog-head` and `tapiz-dialog-foot`: the card recipe (card radius, hairline card border, card shadow) for dialogs and panels, a quiet accent glow on the header band and a muted footer band.
 
 ### Changed
+- `tapiz-icon-tile` sets the color of the icon inside it. Dialog and panel headers passed icons with a muted text class (`text-txt-3`), which put grey on the ink tile and made the glyph almost invisible.
 - Dark palette: the ink ramp, borders and secondary text are neutral black/graphite instead of blue navy. The blue accent stays for links, focus, charts and small highlights.
 - Dark theme: the PageHeader/hero glow is halved (accent 8%, signal 4%), edge glyphs are monochrome ink (6% / 4%) instead of the accent, and the interactive card hover border is ink instead of accent.
 - `btn-secondary` and `Button variant="outline-secondary"` use new `--tapiz-btn-secondary-bg` / `--tapiz-btn-secondary-bg-hover` tokens: on dark they sit one step above the surface (they read as holes in dialog footers before); light is unchanged.

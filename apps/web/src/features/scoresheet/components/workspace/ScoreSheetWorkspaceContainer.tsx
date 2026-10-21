@@ -183,6 +183,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
             onToggleFullscreen: fullscreen.toggle,
             onSelectSheet: setActiveSheetId,
             onNewSheet: () => actions.setShowNewSheet(true),
+            onRenameSheet: actions.handleRenameSheet,
             actionBar: {
               onExcelExport: actions.handleExcelExport,
               onPdfExport: actions.handlePdfExport,

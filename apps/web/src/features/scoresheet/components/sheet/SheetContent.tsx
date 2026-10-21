@@ -32,6 +32,8 @@ interface SheetLayoutProps {
   onToggleFullscreen?: () => void;
   onSelectSheet?: (id: number) => void;
   onNewSheet?: () => void;
+  /** Renames the active sheet; without it the sheet name is read-only (product tour demo). */
+  onRenameSheet?: (name: string) => Promise<void> | void;
   actionBar?: SheetWorkspaceActions;
 }
 
@@ -184,6 +186,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
         onToggleFullscreen={layout.onToggleFullscreen ?? noop}
         onSelectSheet={layout.onSelectSheet ?? noop}
         onNewSheet={layout.onNewSheet ?? noop}
+        onRenameSheet={layout.onRenameSheet}
         contentLoading={layout.contentLoading ?? false}
         canUndo={layout.canUndo ?? false}
         canRedo={layout.canRedo ?? false}

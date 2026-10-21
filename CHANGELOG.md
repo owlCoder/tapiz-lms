@@ -7,6 +7,33 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.211026-w] - 2026-10-21
+
+### Changed
+
+- Production runs on Aiven MySQL 8.4 (versioned Drizzle migrations, runtime user without DDL
+  rights). The verified copy covers institutions, users, subjects, enrollments, score sheets with
+  formulas, licenses and plans; everyone signs in again. The public address is
+  tapizlms.vercel.app.
+- Attendance terms: a term is (type, number) and every session is one realization of it.
+  Statistics, absences, the matrix, reports, weekly trend, faculty analytics, the student
+  summary and the session summary email count distinct terms; the heatmap expects each
+  realization's share of the class. The per-term panel merges all realizations.
+- Students' mobile bar: My points replaces My week.
+
+### Added
+
+- Pinned pages and home layout are stored on the account (`user_personalization`).
+- Assistants choose the inactivity lock (5 min to 8 h, `assistants.idle_lock_minutes`).
+- Renaming a score sheet from the workspace header or by double-clicking its tab.
+- Empty states on the per-term attendance tab.
+
+### Fixed
+
+- Dialog and panel header icons: `tapiz-icon-tile` owns the glyph color, so muted icon classes
+  no longer put grey on the ink tile.
+- The landing page no longer links to retired ecosystem products.
+
 ## [2.140826-w] - 2026-08-14
 
 ### Added

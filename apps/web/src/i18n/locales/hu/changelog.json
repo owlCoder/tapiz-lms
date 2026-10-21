@@ -1,4 +1,13 @@
 {
+  "v2_211026_domain": "A Tapiz LMS mostantól a tapizlms.vercel.app címen érhető el",
+  "v2_211026_platform": "A Tapiz új, gyorsabb adatalapra költözött; jelentkezzen be még egyszer, és folytassa ott, ahol abbahagyta",
+  "v2_211026_terms": "A több asszisztens által vagy több napon megtartott óra egyszer számít, így a jelenlét, a hiányzások és a jelentések nem rögzítenek téves hiányzást",
+  "v2_211026_term_panel": "Az óránkénti nézet egyesíti ugyanannak az órának minden csoportját, és az első órához vezet, ha még nincs",
+  "v2_211026_sync": "A kitűzött oldalak és a testreszabott kezdőlap minden eszközén elkísérik",
+  "v2_211026_idle_lock": "Az asszisztensek megadhatják, mennyi tétlenség után zárolódjon az alkalmazás, 5 perctől 8 óráig",
+  "v2_211026_sheet_rename": "Nevezze át a pontozótáblát a fejlécből vagy a fülére duplán kattintva",
+  "v2_211026_student_points": "Telefonon a hallgatók a Pontjaim oldalt egy érintéssel elérik az alsó sávban",
+  "v2_211026_icons": "A párbeszédablakok és panelek fejlécében lévő ikonok ismét jól láthatók",
   "v2_181026_1_scan_create": "Hozzon létre alkalmat közvetlenül a beolvasóból, majd folytassa a jelenlét rögzítését",
   "v2_181026_1_scan_roster": "Tekintse meg az alkalom összes rögzített hallgatóját, az éppen elfogadott QR-kódokkal együtt",
   "v2_181026_editor_save": "A dokumentumok és prezentációk lassú mentés közben is megőrzik a módosításokat, és kilépés előtt megerősítik a mentést",

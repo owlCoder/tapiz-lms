@@ -45,7 +45,10 @@
       "table": "Table",
       "insights": "Insights",
       "safety": "Safety"
-    }
+    },
+    "rename": "Rename sheet",
+    "renameLabel": "Sheet name",
+    "renameHint": "Double-click to rename"
   },
   "history": {
     "title": "Change history",
@@ -173,7 +176,8 @@
     "importError": "Failed to import students.",
     "copyColumnsDone": "Copied {{count}} columns.",
     "copyColumnsPartial": "Copied {{copied}} columns, skipped {{skipped}} duplicates.",
-    "copyColumnsNone": "All columns already exist in this sheet."
+    "copyColumnsNone": "All columns already exist in this sheet.",
+    "sheetRenamed": "Sheet renamed."
   },
   "confirm": {
     "deleteColTitle": "Delete column",

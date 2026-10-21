@@ -60,6 +60,17 @@ export function useSheetMutations({
     } catch (err) { reportError(err); }
   }, [qc, activeSheetId, reportError]);
 
+  const handleRenameSheet = useCallback(async (rawName: string) => {
+    const name = rawName.trim();
+    if (!activeSheetId || !name || name === sheet?.name) return;
+    try {
+      await scoreSheetService.rename(activeSheetId, name);
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (p) => p ? { ...p, name } : p);
+      if (subjectId) qc.setQueryData<SheetSummary[]>(qk.sheets(subjectId), (list) => list?.map((s) => s.id === activeSheetId ? { ...s, name } : s));
+      showToast(t("toasts.sheetRenamed"), true);
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, subjectId, sheet?.name, showToast, t, reportError]);
+
   const handleToggleHide = useCallback(async (id: number, isHidden: boolean) => {
     try {
       await scoreSheetService.updateColumn(id, { isHidden });
@@ -245,7 +256,7 @@ export function useSheetMutations({
 
   return {
     showToast,
-    handleRenameCol, handleToggleHide,
+    handleRenameCol, handleRenameSheet, handleToggleHide,
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
     handleCopyColumns, handleCreateSheet,

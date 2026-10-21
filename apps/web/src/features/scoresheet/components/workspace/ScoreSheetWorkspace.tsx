@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { SheetSummary } from "../../../../shared/models/SheetSummary";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
 import { ScoreSheetCommandBar, type ScoreSheetCommandBarProps } from "./ScoreSheetCommandBar";
@@ -23,6 +23,7 @@ interface ScoreSheetWorkspaceProps {
   onToggleFullscreen: () => void;
   onSelectSheet: (id: number) => void;
   onNewSheet: () => void;
+  onRenameSheet?: (name: string) => Promise<void> | void;
   contentLoading: boolean;
   canUndo: boolean;
   canRedo: boolean;
@@ -48,6 +49,7 @@ export function ScoreSheetWorkspace({
   onToggleFullscreen,
   onSelectSheet,
   onNewSheet,
+  onRenameSheet,
   contentLoading,
   canUndo,
   canRedo,
@@ -57,6 +59,10 @@ export function ScoreSheetWorkspace({
   commands,
   children,
 }: ScoreSheetWorkspaceProps) {
+  const [renaming, setRenaming] = useState(false);
+  const canRename = Boolean(onRenameSheet) && !isLocked;
+  const startRename = canRename ? () => setRenaming(true) : undefined;
+
   return (
     <section
       data-scoresheet-workspace="true"
@@ -79,6 +85,10 @@ export function ScoreSheetWorkspace({
         onUndo={onUndo}
         onRedo={onRedo}
         onSave={onSave}
+        renaming={renaming && canRename}
+        onStartRename={startRename}
+        onCancelRename={() => setRenaming(false)}
+        onRename={async (name) => { setRenaming(false); await onRenameSheet?.(name); }}
       />
       <ScoreSheetCommandBar {...commands} />
       <ScoreSheetStatusBar isLocked={isLocked} filterActive={filterActive} />
@@ -92,6 +102,7 @@ export function ScoreSheetWorkspace({
         activeSheetId={activeSheetId}
         onSelectSheet={onSelectSheet}
         onNewSheet={onNewSheet}
+        onRenameActive={startRename}
       />
     </section>
   );

@@ -45,7 +45,10 @@
       "table": "Tabela",
       "insights": "Uvid",
       "safety": "Zaštita"
-    }
+    },
+    "rename": "Preimenuj tabelu",
+    "renameLabel": "Naziv tabele",
+    "renameHint": "Dvoklik za preimenovanje"
   },
   "history": {
     "title": "Istorija izmena",
@@ -173,7 +176,8 @@
     "importError": "Greška pri uvozu studenata.",
     "copyColumnsDone": "Kopirano {{count}} kolona.",
     "copyColumnsPartial": "Kopirano {{copied}} kolona, preskočeno {{skipped}} duplikata.",
-    "copyColumnsNone": "Sve kolone već postoje u ovoj tabeli."
+    "copyColumnsNone": "Sve kolone već postoje u ovoj tabeli.",
+    "sheetRenamed": "Tabela je preimenovana."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",

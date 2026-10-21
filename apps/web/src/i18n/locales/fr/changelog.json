@@ -1,4 +1,13 @@
 {
+  "v2_211026_domain": "Tapiz LMS est désormais à l'adresse tapizlms.vercel.app",
+  "v2_211026_platform": "Tapiz fonctionne sur une nouvelle base de données plus rapide ; reconnectez-vous une fois et reprenez là où vous en étiez",
+  "v2_211026_terms": "Une séance assurée par plusieurs assistants ou sur plusieurs jours compte une seule fois : présences, absences et rapports n'enregistrent plus de fausses absences",
+  "v2_211026_term_panel": "La vue par séance réunit tous les groupes d'une même séance et vous guide vers votre première séance s'il n'y en a pas encore",
+  "v2_211026_sync": "Les pages épinglées et votre page d'accueil personnalisée vous suivent sur tous vos appareils",
+  "v2_211026_idle_lock": "Les assistants choisissent après combien de temps d'inactivité l'application se verrouille, de 5 minutes à 8 heures",
+  "v2_211026_sheet_rename": "Renommez une feuille de points depuis son en-tête ou par un double-clic sur son onglet",
+  "v2_211026_student_points": "Sur téléphone, les étudiants retrouvent Mes points directement dans la barre du bas",
+  "v2_211026_icons": "Les icônes des en-têtes de dialogues et de panneaux sont de nouveau bien visibles",
   "v2_181026_1_scan_create": "Créez une séance depuis le scanner et poursuivez l’enregistrement des présences",
   "v2_181026_1_scan_roster": "Consultez toutes les présences de la séance, y compris les QR codes qui viennent d’être acceptés",
   "v2_181026_editor_save": "Les documents et présentations conservent les modifications pendant un enregistrement lent et confirment la sauvegarde avant de quitter",

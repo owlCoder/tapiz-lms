@@ -1,4 +1,4 @@
-import { Button, Lock, Maximize, Minimize, Save, TableProperties } from "@tapizlabs/ui";
+import { Button, Edit, Lock, Maximize, Minimize, Save, TableProperties } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
 
@@ -16,6 +16,11 @@ interface ScoreSheetWorkspaceHeaderProps {
   onUndo: () => void;
   onRedo: () => void;
   onSave: () => void;
+  renaming?: boolean;
+  /** Absent when the sheet cannot be renamed (locked, or a read-only demo). */
+  onStartRename?: () => void;
+  onCancelRename?: () => void;
+  onRename?: (name: string) => void;
 }
 
 function UndoGlyph() {
@@ -40,6 +45,10 @@ export function ScoreSheetWorkspaceHeader({
   onUndo,
   onRedo,
   onSave,
+  renaming = false,
+  onStartRename,
+  onCancelRename,
+  onRename,
 }: ScoreSheetWorkspaceHeaderProps) {
   const { t } = useNamespace("scoresheet");
   const fullscreenLabel = nativeFullscreenSupported
@@ -53,7 +62,28 @@ export function ScoreSheetWorkspaceHeader({
       </span>
       <div className="min-w-0">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-sm font-semibold text-txt-1" title={name}>{name}</span>
+          {renaming ? (
+            <input
+              autoFocus
+              defaultValue={name}
+              maxLength={100}
+              aria-label={t("workspace.renameLabel")}
+              className="h-7 w-56 max-w-full rounded-md border border-border bg-ink-000 px-2 text-sm font-semibold text-txt-1 outline-none focus:border-primary-300"
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") onRename?.(e.currentTarget.value);
+                if (e.key === "Escape") onCancelRename?.();
+              }}
+              onBlur={(e) => onRename?.(e.currentTarget.value)}
+            />
+          ) : (
+            <span className="truncate text-sm font-semibold text-txt-1" title={name} onDoubleClick={onStartRename}>{name}</span>
+          )}
+          {onStartRename && !renaming && (
+            <button type="button" className="scoresheet-header-tool" onClick={onStartRename} title={t("workspace.rename")} aria-label={t("workspace.rename")}>
+              <Edit size={13} />
+            </button>
+          )}
           <span className="hidden shrink-0 rounded-md bg-ink-200 px-1.5 py-0.5 text-2xs font-medium text-txt-3 sm:inline-flex">{academicYear}</span>
         </div>
         <p className="mt-0.5 truncate text-2xs text-txt-4 sm:hidden">{academicYear}</p>

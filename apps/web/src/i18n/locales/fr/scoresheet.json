@@ -45,7 +45,10 @@
       "table": "Tableau",
       "insights": "Analyse",
       "safety": "Protection"
-    }
+    },
+    "rename": "Renommer la feuille",
+    "renameLabel": "Nom de la feuille",
+    "renameHint": "Double-cliquez pour renommer"
   },
   "history": {
     "title": "Historique des modifications",
@@ -162,7 +165,8 @@
     "importError": "Échec de l'importation des étudiants.",
     "copyColumnsDone": "{{count}} colonnes copiées.",
     "copyColumnsPartial": "{{copied}} colonnes copiées, {{skipped}} doublons ignorés.",
-    "copyColumnsNone": "Toutes les colonnes existent déjà dans ce tableau."
+    "copyColumnsNone": "Toutes les colonnes existent déjà dans ce tableau.",
+    "sheetRenamed": "Feuille renommée."
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",

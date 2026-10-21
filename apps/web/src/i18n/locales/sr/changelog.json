@@ -1,4 +1,13 @@
 {
+  "v2_211026_domain": "Tapiz LMS je sada na adresi tapizlms.vercel.app",
+  "v2_211026_platform": "Tapiz radi na novoj, bržoj osnovi za podatke; prijavite se ponovo jednom i nastavite gde ste stali",
+  "v2_211026_terms": "Termin koji drži više asistenata ili se održava u više dana računa se jednom, pa prisustvo, izostanci i izveštaji više ne beleže lažne izostanke",
+  "v2_211026_term_panel": "Prikaz po terminu objedinjuje sve grupe istog termina i vodi vas do prvog termina kada ga još nema",
+  "v2_211026_sync": "Zakačene stranice i prilagođena početna strana prate vas na svakom uređaju",
+  "v2_211026_idle_lock": "Asistenti biraju posle koliko vremena neaktivnosti se aplikacija zaključava, od 5 minuta do 8 sati",
+  "v2_211026_sheet_rename": "Preimenujte tabelu poena iz zaglavlja ili dvoklikom na njen jezičak",
+  "v2_211026_student_points": "Studenti na telefonu imaju Moje poene na dohvat ruke u donjem meniju",
+  "v2_211026_icons": "Ikonice u zaglavljima dijaloga i panela ponovo su jasno vidljive",
   "v2_181026_1_scan_create": "Napravite termin direktno iz skeniranja i odmah nastavite evidenciju prisustva",
   "v2_181026_1_scan_roster": "Pregledajte sve evidentirane studente za izabrani termin, uključujući upravo prihvaćene QR skenove",
   "v2_181026_editor_save": "Dokumenti i prezentacije čuvaju izmene tokom sporog snimanja i potvrđuju snimanje pre izlaska",

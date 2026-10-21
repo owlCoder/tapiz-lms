@@ -1,4 +1,13 @@
 {
+  "v2_211026_domain": "Tapiz LMS now lives at tapizlms.vercel.app",
+  "v2_211026_platform": "Tapiz runs on a new, faster data foundation; sign in once more and pick up where you left off",
+  "v2_211026_terms": "A class held by several assistants or on several days counts once, so attendance, absences and reports no longer record phantom absences",
+  "v2_211026_term_panel": "The by-class view brings all groups of the same class together and points you to your first class when there is none yet",
+  "v2_211026_sync": "Pinned pages and your customized home page follow you to every device",
+  "v2_211026_idle_lock": "Assistants choose how long the app may stay idle before it locks, from 5 minutes to 8 hours",
+  "v2_211026_sheet_rename": "Rename a points sheet from its header or by double-clicking its tab",
+  "v2_211026_student_points": "Students on phones have My points one tap away in the bottom bar",
+  "v2_211026_icons": "Icons in dialog and panel headers are clearly visible again",
   "v2_181026_1_scan_create": "Create a session directly from the scanner and continue recording attendance",
   "v2_181026_1_scan_roster": "See every recorded student for the selected session, including newly accepted QR scans",
   "v2_181026_editor_save": "Documents and presentations keep pending edits during slow saves and confirm saving before leaving",
