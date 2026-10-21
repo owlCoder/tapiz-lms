@@ -88,7 +88,8 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     if (assignments.length === 0) return Ok(undefined);
     try {
       const questionIds = assignments.map(a => a.questionId);
-      const allValues = assignments.flatMap(a => a.tagIds.map(tag_id => ({ question_id: a.questionId, tag_id })));
+      // (question_id, tag_id) is the primary key: a repeated tag id in the request must not fail the insert.
+      const allValues = assignments.flatMap(a => [...new Set(a.tagIds)].map(tag_id => ({ question_id: a.questionId, tag_id })));
       await this.db.transaction(async (tx) => {
         await tx.delete(questionTagAssignments).where(inArray(questionTagAssignments.question_id, questionIds));
         if (allValues.length > 0) {
@@ -106,7 +107,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     try {
       await this.db.delete(questionTagAssignments).where(eq(questionTagAssignments.question_id, questionId));
       if (tagIds.length > 0) {
-        await this.db.insert(questionTagAssignments).values(tagIds.map(tag_id => ({ question_id: questionId, tag_id })));
+        await this.db.insert(questionTagAssignments).values([...new Set(tagIds)].map(tag_id => ({ question_id: questionId, tag_id })));
       }
       return Ok(undefined);
     } catch (err) {

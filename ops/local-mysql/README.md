@@ -133,3 +133,56 @@ npx drizzle-kit push --force && node scripts/seed-local.mjs
 `storage.env` and the API's `STORAGE_SERVICE_SECRET` share one fresh random
 secret; the admin plane shares the local API's `JWT_SECRET`. Nothing points at
 production storage or R2.
+
+## Production-shaped profile (Aiven free tier + Vercel)
+
+`npm run dev:local` is one long-lived Node process with a 10-connection pool
+and a roomy MySQL. Production is different: Vercel Fluid compute (read from the
+project settings 2026-10-21: fra1, 2 GB, Node 24) with `DB_POOL_MAX=1` per
+instance, against a shared Aiven MySQL free-tier server. This profile reproduces
+those limits locally.
+
+`compose.aiven-free.yaml` overlays the values read from production
+(`SHOW GLOBAL VARIABLES` / Valkey `INFO`, read only, 2026-10-21):
+
+- MySQL: 1 CPU, 1 GB, `innodb_buffer_pool_size=32M`, `max_connections=76`
+  (shared with boards, whiteboard, specs, cloud-status, sentinel and vault),
+  Aiven's ANSI `sql_mode` (`ANSI_QUOTES`, `PIPES_AS_CONCAT`, `IGNORE_SPACE`,
+  `STRICT_ALL_TABLES`), `sql_require_primary_key=ON`, server collation
+  `utf8mb4_0900_ai_ci`, binlog with `sync_binlog=1`, verified TLS.
+- Valkey: `maxmemory 298mb`, `noeviction`, RDB snapshots only (no AOF),
+  300 s idle timeout.
+
+```sh
+node ops/local-mysql/init-tls.mjs        # once: local CA + server cert (gitignored tls/)
+docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml \
+  -f ops/local-mysql/compose.aiven-free.yaml up -d mysql valkey
+docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml restart gateway
+```
+
+Restart the gateway after recreating MySQL or Valkey: Nginx keeps the old
+container addresses. Run `up -d` without the second `-f` to return to the
+defaults; the data volumes are the same. With ANSI quotes on, string literals
+in ad hoc SQL must use single quotes (`'Threads_connected'`, not `"..."`).
+
+The Vercel side is `apps/api/scripts/modernization/serverless/vercelEmulator.ts`
+(behaviour documented in its header): the compiled `dist/api/index.js` per
+instance process, freeze after each invocation (SIGSTOP, honoring `waitUntil`),
+60 s limit, 4.5 MB body limit, idle eviction that leaves server-side MySQL
+connections open, per-instance TCP relays with added latency and connection
+counting, verified TLS to MySQL. Scenarios use real identities from `tapiz_app`
+with tokens minted from the local `JWT_SECRET`:
+
+```sh
+npm run build --workspace=apps/api
+npm run local:serverless --workspace=apps/api -- --quiet [--concurrency 30] [--prewarm 20]
+npm run local:smoke --workspace=apps/api        # every GET route x role
+npm run local:class-burst --workspace=apps/api  # app open + QR burst + roster polling
+npm run local:quiz-burst --workspace=apps/api   # quiz start + simultaneous submit
+curl -s localhost:3001/__emu/stats
+```
+
+`--concurrency 1` is classic one-request-per-instance (worst case for MySQL
+connections). Dozens of instances booting at once saturate this machine's CPU,
+which a Vercel instance (own vCPU) does not; `--prewarm N` boots and loads N
+instances first so that artifact does not leak into the measurements.

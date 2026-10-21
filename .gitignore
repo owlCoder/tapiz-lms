@@ -45,6 +45,7 @@ apps/web/e2e/*-snapshots/
 # Local modernization stack: generated credentials stay local.
 ops/local-mysql/api.env
 ops/local-mysql/storage.env
+ops/local-mysql/tls/
 # Local modernization templates contain placeholders only.
 !ops/local-mysql/.env.example
 !apps/web/.env.mysql-local

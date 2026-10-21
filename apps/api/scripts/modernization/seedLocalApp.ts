@@ -1,4 +1,5 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
+import Redis from "ioredis";
 import { resolve } from "node:path";
 import { escape } from "mysql2";
 import { verifyFormulas } from "./formulaVerification";
@@ -28,6 +29,32 @@ async function resetApp(app: LocalMysqlTarget): Promise<void> {
   // Every table was proven to belong to the marked local runtime schema; FK checks are off only for
   // this session because the 126-table graph has no simple child-first order.
   await app.run(["SET SESSION foreign_key_checks = 0;", ...tables.map(name => `DROP TABLE \`${name}\`;`), "SET SESSION foreign_key_checks = 1;"].join("\n"));
+}
+
+/**
+ * The rebuilt database reuses the same ids (sessions 1, 2, ...), so cache entries and write-behind
+ * buffers left in the local Valkey from the previous tapiz_app would attach to the new rows: stale
+ * dedup keys answer "already recorded" and old pending scans flush into a new session with a
+ * colliding id. Clears only the local API's own key prefix, on a loopback Valkey.
+ */
+async function clearLocalCache(): Promise<number> {
+  const env = Object.fromEntries((await readFile(resolve(__dirname, "../../../../ops/local-mysql/api.env"), "utf8"))
+    .split("\n").map(line => /^([A-Z_]+)=(.*)$/.exec(line)).filter((m): m is RegExpExecArray => m !== null).map(m => [m[1], m[2]]));
+  const url = new URL(env.VALKEY_URL);
+  if (!["127.0.0.1", "localhost"].includes(url.hostname) || env.TAPIZ_LOCAL_STACK !== "tapiz-mysql-local" || !env.CACHE_PREFIX) {
+    throw new Error("Refusing to clear a non-local cache.");
+  }
+  const client = new Redis(env.VALKEY_URL, { lazyConnect: true, maxRetriesPerRequest: 2 });
+  await client.connect();
+  let removed = 0;
+  try {
+    for await (const keys of client.scanStream({ match: `${env.CACHE_PREFIX}:*`, count: 500 }) as AsyncIterable<string[]>) {
+      if (keys.length) removed += await client.del(...keys);
+    }
+  } finally {
+    client.disconnect();
+  }
+  return removed;
 }
 
 async function main(): Promise<void> {
@@ -66,8 +93,10 @@ async function main(): Promise<void> {
     productionConnection: false, comparisons, formulas, verified, applicationReady: verified,
   };
   if (verified) await app.run("UPDATE `_tapiz_local_migration` SET state='verified' WHERE id=1;");
+  stage = "clear-local-cache";
+  const cacheKeysRemoved = await clearLocalCache();
   if (reportPath) await writeFile(resolve(reportPath), JSON.stringify(report, null, 2) + "\n", { flag: "wx", mode: 0o600 });
-  process.stdout.write(JSON.stringify({ verified, tables: comparisons.length, formulas: { matches: formulas.matches } }) + "\n");
+  process.stdout.write(JSON.stringify({ verified, tables: comparisons.length, formulas: { matches: formulas.matches }, cacheKeysRemoved }) + "\n");
   if (!verified) process.exitCode = 1;
 }
 

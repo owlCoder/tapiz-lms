@@ -128,10 +128,12 @@ export async function importQuestionBankGraph(
       insertedTags.forEach((tag) => tagIdByKey.set(tag.name.trim().toLowerCase(), tag.id));
     }
 
+    // Tag names match case-insensitively, so "Algebra" and "algebra" on one question are one tag;
+    // (question_id, tag_id) is the primary key.
     const assignments = insertedQuestions.flatMap((qRow, qi) =>
-      (dto.questions[qi].tags ?? [])
+      [...new Set((dto.questions[qi].tags ?? [])
         .map((tag) => tagIdByKey.get(tag.name.trim().toLowerCase()))
-        .filter((tagId): tagId is number => tagId !== undefined)
+        .filter((tagId): tagId is number => tagId !== undefined))]
         .map((tag_id) => ({ question_id: qRow.id, tag_id })),
     );
     if (assignments.length > 0) {

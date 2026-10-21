@@ -622,7 +622,8 @@ CREATE TABLE `question_options` (
 --> statement-breakpoint
 CREATE TABLE `question_tag_assignments` (
 	`question_id` int NOT NULL,
-	`tag_id` int NOT NULL
+	`tag_id` int NOT NULL,
+	CONSTRAINT `question_tag_assignments_question_id_tag_id_pk` PRIMARY KEY(`question_id`,`tag_id`)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 --> statement-breakpoint
 CREATE TABLE `question_tags` (

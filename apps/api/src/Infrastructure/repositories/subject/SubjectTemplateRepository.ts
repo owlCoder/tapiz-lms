@@ -269,10 +269,14 @@ export class SubjectTemplateRepository implements ISubjectTemplateRepository {
     }
     const copiedTags = await insertEachId(tx, questionTags, sourceTags.map((tag) => ({ bank_id: bankIdMap.get(tag.bank_id)!, name: tag.name, color: tag.color })));
     const tagIdMap = new Map(sourceTags.map((tag, index) => [tag.id, copiedTags[index]]).filter((entry): entry is [number, number] => entry[1] !== undefined));
+    // Rows copied from before the (question_id, tag_id) primary key may repeat a pair.
+    const copiedPairs = new Set<string>();
     const copiedAssignments = sourceAssignments.flatMap((assignment) => {
       const questionId = questionIdMap.get(assignment.question_id);
       const tagId = tagIdMap.get(assignment.tag_id);
-      return questionId && tagId ? [{ question_id: questionId, tag_id: tagId }] : [];
+      if (!questionId || !tagId || copiedPairs.has(`${questionId}:${tagId}`)) return [];
+      copiedPairs.add(`${questionId}:${tagId}`);
+      return [{ question_id: questionId, tag_id: tagId }];
     });
     if (copiedAssignments.length > 0) await tx.insert(questionTagAssignments).values(copiedAssignments);
     const copiedQuizzes = await insertEachId(tx, quizzes, sourceQuizzes.map((quiz) => ({

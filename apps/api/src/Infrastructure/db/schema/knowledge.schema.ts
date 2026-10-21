@@ -1,4 +1,4 @@
-import { mysqlTable, int, varchar, boolean, longtext, double, smallint, json, datetime, index, uniqueIndex } from "drizzle-orm/mysql-core";
+import { mysqlTable, int, varchar, boolean, longtext, double, smallint, json, datetime, index, uniqueIndex, primaryKey } from "drizzle-orm/mysql-core";
 import { sql } from "drizzle-orm";
 import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
@@ -223,6 +223,8 @@ export const questionTagAssignments = mysqlTable("question_tag_assignments", {
   question_id: int("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
   tag_id:      int("tag_id").notNull().references(() => questionTags.id, { onDelete: "cascade" }),
 }, (t) => [
+  // Aiven MySQL enforces sql_require_primary_key: a table without one cannot even be created.
+  primaryKey({ columns: [t.question_id, t.tag_id] }),
   index("idx_question_tag_assignments_question").on(t.question_id),
   index("idx_question_tag_assignments_tag").on(t.tag_id),
 ]);

@@ -93,7 +93,7 @@ export async function openLocalMysqlTarget(database: LocalDatabase = "tapiz_loca
   };
   const [identity] = await rows("SELECT JSON_OBJECT('database',DATABASE(),'version',VERSION(),'fk',@@foreign_key_checks,'mode',@@sql_mode);");
   if (identity?.database !== database || !String(identity.version).startsWith("8.4.") || identity.fk !== 1
-    || String(identity.mode).includes("NO_BACKSLASH_ESCAPES") || !String(identity.mode).includes("STRICT_TRANS_TABLES")) {
+    || String(identity.mode).includes("NO_BACKSLASH_ESCAPES") || !/STRICT_(TRANS|ALL)_TABLES/.test(String(identity.mode))) {
     throw new Error("Local target identity, SQL mode or FK validation failed.");
   }
   return { run, rows };

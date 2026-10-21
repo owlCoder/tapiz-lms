@@ -43,6 +43,7 @@ Dodatno: lokalni Docker (MySQL, Valkey, MinIO, API, web), lokalna selektivna kop
 | Smanjenje testova: jedan generički test 401/403 za sve bearer rute umesto 168 kopija, uklonjeno 43 testa koji ponavljaju manifest i meta-test „svaka ruta ima test" (1.694 → 1.484) | gotovo | (21.10) |
 | Dokumentacija: `CLAUDE.md` → `AGENTS.md` (osim zamrznutog Android-a), mape, VALKEY-CONFIG, plan prelaska `docs/modernization/CUTOVER.md` | gotovo | (21.10) |
 | CI zelen na GitHub-u (ručni run, CI je inače samo za PR): web testovi bez lokalnog `.env`, `src/Presentation` → `src/presentation` (Linux), JWT u MySQL test kontekstu, trka testova nad zajedničkom bazom, build i budžeti nad pravom aplikacijom (`app.html` → `dist-app`) dok je `index.html` obaveštenje | gotovo | (21.10) |
+| Proba u produkcijskom obliku (21.10): `compose.aiven-free.yaml` (Aiven free tier: 1 CPU, 1 GB, buffer pool 32 MB, 76 konekcija, ANSI `sql_mode`, `sql_require_primary_key`, TLS; Valkey 298 MB bez AOF-a, timeout 300 s), Vercel emulator (Fluid, zamrzavanje, `waitUntil`, 60 s, relay sa latencijom), scenariji čas/kolokvijum; ispravljen PK `question_tag_assignments` (bez njega `db:migrate` pada na Aiven-u) | gotovo | (21.10) |
 | 7 Celokupna proba i plan prelaska | delimično (lokalni smoke, integracioni testovi) | — |
 
 Migracije (`apps/api/drizzle`): `0000_mysql_baseline`, `0001_remove_retired_modules`, `0002_student_approver`, `0003_session_occurrence` (backfill `heldOn` po Europe/Belgrade sa UTC rezervom), `0004_document_content_pointer` (samo dodate kolone + indeks).
@@ -50,6 +51,22 @@ Migracije (`apps/api/drizzle`): `0000_mysql_baseline`, `0001_remove_retired_modu
 Storage (`tapiz-services`, `dev` = `main`): uklonjen podrazumevani globalni `expire_after_days: 365` (seed-ovi ga sada brišu ako postoji), WebP potpis + JSON kao tekst, globalna lista dozvoljenih tipova dobija `webp`/`json`, v2 list podržava `descendants=true`.
 
 Verifikovano na poslednjem `dev` (21.10): API typecheck/lint/build, 1.484 testa (0 pada, 10 preskočenih bez MySQL/Valkey env-a), MySQL+Valkey integracioni 18/18, lokalni QR nalet 184 istovremena skena (sve 200, p95 70 ms, sve u MySQL-u za 2,1 s, najviše 2 API konekcije) i mala grupa od 7 (2,0 s), GET smoke 364 poziva bez 5xx osim servisa koji lokalno nisu pokrenuti (mailbox, Storage usage), web lint/typecheck/locale/cycles/dead + 252 testa, SDK 16, TS contracts drift, Android nepromenjen. Lokalno uživo sa pravim Storage servisom: kreiranje/izmena/konflikt 409/čitanje/kopija/izvoz/brisanje dokumenta, GC nalazi i briše objekat dokumenta nestalog kaskadom. Selektivna kopija ponovljena 21.10 sa `plan_definitions` (19 tabela, sve identično, formule identične; izveštaj `_local/qa/tapiz-selective-copy-20261021-1.json`).
+
+### Proba u produkcijskom obliku (21.10)
+
+Uputstvo: `ops/local-mysql/README.md` („Production-shaped profile“). Vercel podešavanja pročitana preko API-ja: Fluid compute, fra1, 2 GB, Node 24. Aiven vrednosti pročitane samo čitanjem (`SHOW GLOBAL VARIABLES`, Valkey `INFO`).
+
+| Provera | Rezultat |
+|---|---|
+| GET smoke, 364 poziva po ulogama, ANSI `sql_mode` | bez novih 5xx (samo mailbox/Storage usage koji lokalno ne rade) |
+| Migracije 0000–0004 na praznoj bazi sa Aiven podešavanjima | padale na `question_tag_assignments` (bez PK) → ispravljeno kompozitnim PK; 121 tabela; integracioni 18/18 |
+| `local:seed` pod Aiven podešavanjima | 19 tabela i formule identične (guard sada prihvata `STRICT_ALL_TABLES`) |
+| Čas, 185 studenata, Fluid (30 po instanci) | sve 200; sken p95 69–161 ms; sve u MySQL-u za 2,2–2,5 s; najviše 6 MySQL konekcija; nijedna zamrznuta instanca ne drži konekciju |
+| Isto, hladni start desetina instanci | uspešno, ali p95 do 3–7 s: učitavanje aplikacije na prvom zahtevu (~1,2 s) pomnoženo zagušenjem CPU-a na jednom Mac-u (na Vercel-u svaka instanca ima svoj vCPU) |
+| Klasični režim (1 zahtev po instanci, 70 instanci) | MySQL dostiže 77 niti > `max_connections=76`: 10× 500 „Too many connections“; skenovi svi 200 |
+| Instance zamrznute 330 s (> Valkey timeout 300 s) | bez grešaka, ioredis se sam povezuje |
+| Kolokvijum, 185 studenata, svi predaju istovremeno | sve 200, predaja p95 124 ms, sve u MySQL-u za 2,4 s; start kviza p95 ~2 s |
+| Pad Valkey-ja (SIGKILL) u ~2 s posle naleta | **svih 60 prihvaćenih skenova izgubljeno** (Aiven Valkey nema AOF); posle pada sistem radi |
 
 ## Lokalni rad (bez produkcije)
 
@@ -84,6 +101,9 @@ npm run local:smoke --workspace=apps/api     # GET smoke svih ruta po ulogama, s
 11. **Valkey write-behind**: prisustvo i predaje kvizova sada idu u MySQL ~2 s posle upisa (`writeBehindFlush.ts`, Vercel `waitUntil`); GitHub cron je samo rezerva (20.10 je od 13 zakazanih satnih runova izvršio 3). Preostali rizik: Aiven Valkey čuva podatke RDB snapshot-ovima (bez AOF), pa restart Valkey-ja u tih par sekundi može izgubiti tek prihvaćene upise. Proveriti na Aiven-u `maxmemory_policy=noeviction` i `frequent_snapshots` (`apps/api/ops/vps/VALKEY-CONFIG.md`).
 12. **Prelazak: konfiguracione tabele.** Bez `plan_definitions` svaka ruta sa proverom plana vraća 403 (dokumenti su npr. samo u planu `institution`); sada je u kopiji. Ostale „review" tabele (83) proveriti na isti način pre završnog prenosa.
 13. **Stari web klijenti** posle deploy-a šalju izmenu sadržaja bez `baseContentVersion` i dobijaju 400 dok ne osveže stranicu (editor ostaje u stanju „nesačuvano").
+14. **Pad Valkey-ja u write-behind prozoru** (izmereno 21.10): skenovi i predaje prihvaćeni u ~2 s pre pada nestaju (Aiven Valkey čuva samo RDB). Verovatnoća je mala (prozor 2 s, jedan čvor); predlog: Aiven maintenance prozor van nastave, asistent u prikazu bafera vidi da skenovi nedostaju i studenti mogu ponovo da skeniraju. Alternativa (write-through za skenove) je odluka.
+15. **`max_connections=76` je deljen** sa boards/whiteboard/specs/cloud-status/sentinel/vault. U Fluid režimu LMS pod naletom koristi ≤ 10, ali ako Vercel podigne mnogo instanci istovremeno, konekcije se mogu potrošiti (izmereno u klasičnom režimu). Opcija: kratak retry na `ER_CON_COUNT_ERROR` pri otvaranju konekcije.
+16. **Lokalni reseed i Valkey**: seed ponovo koristi iste ID-jeve, pa su stari dedup/pending ključevi iz Valkey-ja „lepili“ stare skenove na nove sesije. `local:seed` sada briše lokalni prefiks keša. Na produkciji se ID-jevi ne ponavljaju; CUTOVER korak 3 ionako briše keš namespace.
 
 ## Šta sledi (redosled)
 
