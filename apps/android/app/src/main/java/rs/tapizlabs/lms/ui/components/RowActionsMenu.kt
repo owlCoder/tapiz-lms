@@ -42,7 +42,7 @@ fun RowActionsMenu(actions: List<RowAction>, contentDescription: String? = null)
     var expanded by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
     Box {
-        CircleIconButton(Icons.Outlined.MoreVert, onClick = { expanded = true }, contentDescription = contentDescription)
+        CircleIconButton(Icons.Outlined.MoreVert, onClick = { expanded = true }, contentDescription = contentDescription ?: rs.tapizlabs.lms.ui.i18n.LocalStrings.current.actionMore)
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },

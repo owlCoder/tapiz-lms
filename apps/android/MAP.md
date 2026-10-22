@@ -71,3 +71,7 @@ UI polish (2026-10-22): use ContentCard for vertical card content; GlassCard is 
 multiple direct children overlap. NavigationCard owns title/metadata/chevron for tappable lists.
 Shared buttons expose disabled semantics and let long labels wrap. Notification preference
 Save is fixed below its list; snooze mutations never mark a category draft as saved.
+
+Navigation/score refinement (2026-10-22): SegmentedTabs also owns settings pickers;
+selectable controls expose tab/radio semantics. ScoreOverview.kt mirrors web display summaries
+without evaluating formulas or double-counting them; score cells remain API-computed.

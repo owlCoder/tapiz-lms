@@ -1,21 +1,12 @@
 package rs.tapizlabs.lms.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -27,18 +18,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.data.local.ThemePref
 import rs.tapizlabs.lms.ui.i18n.AppLanguage
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
  * Shared settings primitives so the student and assistant settings screens render identically —
@@ -57,9 +45,8 @@ val ThemePref.icon: ImageVector
 data class SegmentedOption(val icon: ImageVector, val label: String)
 
 /**
- * Segmented picker with a sliding highlight: options render as icon + label on a single row, and
- * the accent pill *slides* between options instead of snapping. Shared by the theme and language
- * pickers in all Tapiz Android apps.
+ * Settings use the same neutral segmented geometry as screen tabs, with radio selection semantics.
+ * Labels wrap and every option in a row shares the tallest measured height.
  */
 @Composable
 fun SegmentedPickerCard(
@@ -68,65 +55,13 @@ fun SegmentedPickerCard(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val rowHeight = 40.dp
-    GlassCard(
-        modifier = modifier.fillMaxWidth(),
-        withBorder = true,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-    ) {
-        BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight)) {
-            val gap = 8.dp
-            val optionWidth = (maxWidth - gap * (options.size - 1)) / options.size
-            val pillOffset by
-                animateDpAsState(
-                    targetValue = (optionWidth + gap) * selectedIndex,
-                    animationSpec = Motion.tabPillSpring(),
-                    label = "segmented_pill",
-                )
-            // Sliding highlight behind the selected option.
-            Box(
-                Modifier.offset(x = pillOffset)
-                    .size(optionWidth, rowHeight)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.selectedSoft)
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                options.forEachIndexed { index, option ->
-                    val selected = index == selectedIndex
-                    val tint by
-                        animateColorAsState(
-                            if (selected) AppColors.textPrimary else AppColors.textMuted,
-                            Motion.enterTween(Motion.Normal),
-                            label = "segmented_tint",
-                        )
-                    Row(
-                        modifier =
-                            Modifier.weight(1f)
-                                .height(rowHeight)
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickableNoRipple { onSelect(index) },
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
-                    ) {
-                        Icon(
-                            option.icon,
-                            contentDescription = option.label,
-                            tint = tint,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(7.dp))
-                        Text(
-                            option.label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = tint,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
-        }
-    }
+    SegmentedTabs(
+        tabs = options.map { SegmentTab(it.label, it.icon) },
+        selectedIndex = selectedIndex,
+        onSelect = onSelect,
+        modifier = modifier,
+        role = androidx.compose.ui.semantics.Role.RadioButton,
+    )
 }
 
 /** The three-up theme picker card (icon + label in one row), shared by both settings screens. */

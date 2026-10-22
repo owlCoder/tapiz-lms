@@ -7,6 +7,19 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.2-a] — 2026-10-22
+
+### Changed
+- Share neutral subject filters, theme and language controls, with selected-state semantics, wrapping labels and equal option heights.
+- Let bottom navigation grow for larger labels; label profile/menu actions and remove duplicate click targets from cards and icon buttons.
+- Keep score details readable with long names, explicit expanded/collapsed state and a header-only collapse action.
+- Match the web score overview: summarize capped numeric inputs only when the teacher has no formula, retain server-computed cells and use the same effective pass thresholds.
+- Restrict the existing pull-request CI gate to main; preview/dev delivery is retired.
+
+### Fixed
+- Avoid counting formula results again in an Android-only total.
+- Preserve explicit zero thresholds, decimal points and large point values; show an explicit message before scores are entered.
+
 ## [1.221026.1-a] — 2026-10-22
 
 ### Changed

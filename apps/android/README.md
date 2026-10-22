@@ -22,7 +22,8 @@ Debug and release builds default to production at
 - **Subjects** — enrolled + self-enrollable lists; subject detail with attendance
   summary, **Termini** (filterable by session type / status, real recorded
   date-time), materials (download via FileProvider), quizzes, office hours.
-- **Moji poeni** — score sheets per subject (read-only, server-computed cells).
+- **Moji poeni** — readable score sheets with server-computed cells, web-matched display summaries
+  and pass thresholds; teacher formula results are never added to their inputs again.
 - **Asistentski poeni** — izmena postojećih ćelija studenta direktno iz roster
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).

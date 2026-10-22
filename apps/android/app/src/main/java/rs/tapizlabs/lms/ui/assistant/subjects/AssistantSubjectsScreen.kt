@@ -183,7 +183,7 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                 Text(
                     subject.smer.ifBlank { subject.code }.take(2).uppercase().ifBlank { "PR" },
                     style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.primary,
+                    color = AppColors.textPrimary,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -196,6 +196,7 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
                 )
+                if (subject.code.isNotBlank()) Text(subject.code, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,

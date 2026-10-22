@@ -7,6 +7,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -29,13 +30,28 @@ class LocalUiJourneyTest {
     }
 
     private fun capture(name: String) {
+        // Theme system-bar updates use a delayed Compose effect; settle its virtual clock too.
+        compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        instrumentation.waitForIdleSync()
+        instrumentation.uiAutomation.waitForIdle(250, 2_000)
         val bitmap = instrumentation.uiAutomation.takeScreenshot()
         androidx.test.platform.io.PlatformTestStorageRegistry.getInstance().openOutputFile("screenshots/$name.png").use {
             bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
         }
 
+    }
+    private fun assertBottomLabelsFit() {
+        val labels = listOf(CurrentStrings.value.navHomeTab, CurrentStrings.value.navScoresTab, CurrentStrings.value.navAttendanceTitle, CurrentStrings.value.navSettingsTitle, CurrentStrings.value.attendanceTabScan)
+        labels.forEach { label ->
+            compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag("bottom-scan") or hasTestTag("bottom-tab:home") or hasTestTag("bottom-tab:scores") or hasTestTag("bottom-tab:attendance") or hasTestTag("bottom-tab:settings")), useUnmergedTree = true)
+                .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { getLayout ->
+                    val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                    check(getLayout(layouts) && layouts.isNotEmpty())
+                    check(layouts.none { it.hasVisualOverflow }) { "Bottom navigation label is clipped: $label, " + layouts.joinToString { "size=${it.size}, input=${it.layoutInput.constraints}, widthOverflow=${it.didOverflowWidth}, heightOverflow=${it.didOverflowHeight}, lines=${it.lineCount}, lastWidth=${it.getLineRight(it.lineCount-1)}" } }
+                }
+        }
     }
     private fun waitTag(tag: String) { compose.waitUntil(30_000) { compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() } }
     private fun fixtureSubject() = runBlocking {
@@ -76,9 +92,13 @@ class LocalUiJourneyTest {
             val consultation = compose.onNodeWithTag("subject-action:Konsultacije").fetchSemanticsNode().boundsInRoot
             val practical = compose.onNodeWithTag("subject-action:Prakticni").fetchSemanticsNode().boundsInRoot
             check(kotlin.math.abs(consultation.height - practical.height) < 1f) { "Subject navigation tiles must align even when a label wraps" }
+            compose.onNodeWithText(CurrentStrings.value.navHomeTab).assertIsSelected()
+            compose.onNode(hasContentDescription(CurrentStrings.value.profileTitle, substring = true) and hasClickAction()).assertExists()
+            assertBottomLabelsFit()
             capture("student-home-light")
             compose.onNodeWithText(CurrentStrings.value.navScoresTab).performClick()
             waitFor(CurrentStrings.value.scoresTitle)
+            compose.onNodeWithText(CurrentStrings.value.navScoresTab).assertIsSelected()
             compose.onNodeWithText(CurrentStrings.value.scoresTitle).assertIsDisplayed()
             capture("student-scores-light")
             compose.onNodeWithText(CurrentStrings.value.navHomeTab).performClick()
@@ -88,12 +108,70 @@ class LocalUiJourneyTest {
         }
     }
 
+    @Test fun studentScoresShowServerCellsAndCollapseOnlyFromTheHeader() {
+        login("student01@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val sheet = runBlocking {
+            (deps.scores().subjects() as Outcome.Success).data.filter { it.subject.code.startsWith("DEMO-") }.flatMap { it.sheets }
+                .first { ref -> (deps.scores().sheet(ref.id) as Outcome.Success).data.row != null }
+        }
+        val detail = runBlocking { (deps.scores().sheet(sheet.id) as Outcome.Success).data }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitFor(CurrentStrings.value.navScoresTab)
+            compose.onNodeWithText(CurrentStrings.value.navScoresTab).performClick()
+            waitTag("score-sheet:${sheet.id}")
+            compose.onNodeWithTag("scores-list").performScrollToNode(hasTestTag("score-sheet:${sheet.id}"))
+            compose.onNodeWithTag("score-sheet:${sheet.id}").performClick()
+            detail.columns.firstOrNull()?.let { column ->
+                waitTag("score-cell:${column.id}")
+                compose.onNodeWithTag("score-sheet:${sheet.id}").assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, CurrentStrings.value.accessibilityExpanded))
+                val value = detail.row?.computedCells?.get(column.id).orEmpty().ifBlank { "–" }
+                compose.onNode(hasText(value) and hasAnyAncestor(hasTestTag("score-cell:${column.id}")), useUnmergedTree = true).assertExists()
+                // Reading/tapping a result is not a collapse gesture.
+                compose.onNodeWithTag("score-cell:${column.id}", useUnmergedTree = true).performScrollTo().performTouchInput { click() }
+                compose.onNodeWithTag("score-cell:${column.id}", useUnmergedTree = true).assertExists()
+                if (detail.columns.any { it.type == "formula" }) compose.onNodeWithTag("score-overview").assertDoesNotExist()
+                capture("student-scores-expanded")
+            }
+            compose.onNodeWithTag("score-sheet:${sheet.id}").performScrollTo().performClick()
+            compose.onNodeWithTag("score-sheet:${sheet.id}").assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, CurrentStrings.value.accessibilityCollapsed))
+        }
+    }
+
+    @Test fun languageAndThemeSelectionStayReadableInEnglish() {
+        login("student01@demo.tapiz.local")
+        val store = rs.tapizlabs.lms.data.local.LanguageStore(ApplicationProvider.getApplicationContext<Context>())
+        val original = runBlocking { store.language.first() }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                waitFor(CurrentStrings.value.navSettingsTitle)
+                compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
+                compose.onNodeWithText(CurrentStrings.value.languageEnglish).performScrollTo().performClick()
+                compose.waitUntil(20_000) { CurrentStrings.value === rs.tapizlabs.lms.ui.i18n.EnStrings }
+                compose.onNodeWithText(CurrentStrings.value.languageEnglish).assertIsSelected()
+                capture("settings-english")
+                compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick().assertIsSelected()
+                compose.onNodeWithText(CurrentStrings.value.navHomeTab).performClick().assertIsSelected()
+                waitTag("subject-action:Objave")
+                assertBottomLabelsFit()
+                capture("student-home-english-dark")
+                compose.onNodeWithText(CurrentStrings.value.navScoresTab).performClick().assertIsSelected()
+                waitFor(CurrentStrings.value.scoresTitle)
+            }
+        } finally { runBlocking { store.set(original) } }
+    }
+
     @Test fun assistantDashboardAndSubjects() {
         login("asistent@demo.tapiz.local")
         ActivityScenario.launch(MainActivity::class.java).use {
             waitFor(CurrentStrings.value.navSubjectsTab)
             compose.onNodeWithText(CurrentStrings.value.navSubjectsTab).performClick()
             compose.waitUntil(20_000) { compose.onAllNodes(hasText("Demo", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(CurrentStrings.value.assistantSubjectsTabActive).assertIsSelected()
+            capture("assistant-subjects-active")
+            compose.onNodeWithText(CurrentStrings.value.assistantSubjectsTabArchived).performClick().assertIsSelected()
+            capture("assistant-subjects-archived")
+            compose.onNodeWithText(CurrentStrings.value.assistantSubjectsTabActive).performClick().assertIsSelected()
         }
     }
 
@@ -155,17 +233,25 @@ class LocalUiJourneyTest {
 
     @Test fun settingsApplyDarkThemeAndRemainNavigable() {
         login("student01@demo.tapiz.local")
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor(CurrentStrings.value.navSettingsTitle)
             compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
             waitFor(CurrentStrings.value.themeDark)
-            compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick()
+            compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick().assertIsSelected()
+            capture("settings-theme-dark")
             compose.onNodeWithText(CurrentStrings.value.navHomeTab).performClick()
             waitFor(CurrentStrings.value.navScoresTab)
             waitTag("subject-action:Objave")
             capture("student-home-dark")
             compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
-            compose.onNodeWithText(CurrentStrings.value.themeLight).performScrollTo().performClick()
+            compose.onNodeWithText(CurrentStrings.value.themeLight).performScrollTo().performClick().assertIsSelected()
+            compose.mainClock.advanceTimeBy(1_000)
+            var lightBars = false
+            compose.waitUntil(5_000) {
+                scenario.onActivity { activity -> lightBars = androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView).isAppearanceLightStatusBars }
+                lightBars
+            }
+            capture("settings-theme-light")
         }
     }
     @Test fun studentReadsFullPostAndPracticalWorkNatively() {

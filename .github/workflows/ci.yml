@@ -4,7 +4,7 @@ name: CI
 # apps/web/CLAUDE.md). Jobs are split so a failure names the layer that broke
 # rather than one opaque red X.
 #
-# PR-only (not on every push to dev/main) and trimmed to the fast, essential jobs — GitHub Actions
+# PR-only (not on every push to main) and trimmed to the fast, essential jobs — GitHub Actions
 # minutes are a paid, shared quota (GitHub Pro plan), and Vercel already builds/deploys independently
 # on push, so this workflow only needs to gate merges, not run on every commit. Removed from here
 # (still runnable manually via workflow_dispatch or locally):
@@ -16,7 +16,7 @@ name: CI
 #     locally when doing cleanup work.
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [main]
   workflow_dispatch:
 
 # A new push to the same branch makes the previous run obsolete.

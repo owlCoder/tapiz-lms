@@ -100,3 +100,16 @@ rules and navigation.
   source for press feedback, click and disabled semantics, with room for wrapped labels.
 - Local QA uses the isolated loopback API, Storage and DEMO identities. Release signing stays
   ignored; Gradle calls with local/production properties must run sequentially.
+
+
+## Navigation and score refinement (2026-10-22, 1.221026.2-a / versionCode 46)
+
+- Theme/language and subject filters use one SegmentedTabs primitive. Radio/tab semantics,
+  full labels, neutral selection and intrinsic row heights are shared across both roles.
+- Cards and icon buttons own one press/click target; profile and overflow actions are labeled.
+  Bottom tabs expose selection and allow larger labels to wrap.
+- Score sheets collapse only from their header. Cells stay server-computed; display summaries
+  mirror web grades/SheetCard: no summary when a formula exists, otherwise capped numeric columns
+  only (at least two). Effective thresholds use explicit values or rounded 51% of max points.
+- All delivery is on main. The existing PR-only CI gate now targets only main, retaining local
+  Android checks and the combined TS/Kotlin contract-drift check.

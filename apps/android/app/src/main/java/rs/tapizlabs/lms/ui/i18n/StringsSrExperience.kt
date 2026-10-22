@@ -1,6 +1,16 @@
 package rs.tapizlabs.lms.ui.i18n
 
 internal fun applySrExperience(s: Strings) = with(s) {
+    actionMore = "Više opcija"
+    accessibilityExpanded = "Prošireno"
+    accessibilityCollapsed = "Skupljeno"
+    scoresMaximum = { "Najviše $it" }
+    scoresOverview = "Pregled poena"
+    scoresRequirementsMet = "Svi uslovi su ispunjeni"
+    scoresRequirementsMissing = { missing, total -> "Neispunjeni uslovi: $missing / $total" }
+    scoresThresholdMet = "Uslov je ispunjen"
+    scoresNotEntered = "Poeni još nisu uneti."
+    scoresThresholdMissing = "Uslov nije ispunjen"
     settingsThemeKeyword = "Tema"
     settingsHomeKeyword = "Početna"
     toolsTitle = "Alati"

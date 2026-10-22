@@ -1,6 +1,16 @@
 package rs.tapizlabs.lms.ui.i18n
 
 internal fun applyEnExperience(s: Strings) = with(s) {
+    actionMore = "More options"
+    accessibilityExpanded = "Expanded"
+    accessibilityCollapsed = "Collapsed"
+    scoresMaximum = { "Maximum $it" }
+    scoresOverview = "Score overview"
+    scoresRequirementsMet = "All requirements met"
+    scoresRequirementsMissing = { missing, total -> "Unmet requirements: $missing / $total" }
+    scoresThresholdMet = "Requirement met"
+    scoresNotEntered = "Scores have not been entered yet."
+    scoresThresholdMissing = "Requirement not met"
     settingsThemeKeyword = "Theme"
     settingsHomeKeyword = "Home"
     toolsTitle = "Tools"

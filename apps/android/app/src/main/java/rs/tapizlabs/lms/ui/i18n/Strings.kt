@@ -105,6 +105,16 @@ class Strings internal constructor() {
     lateinit var aboutAppTitle: String
     lateinit var aboutAppSubtitle: String
     // Shared actions
+    lateinit var actionMore: String
+    lateinit var accessibilityExpanded: String
+    lateinit var accessibilityCollapsed: String
+    lateinit var scoresMaximum: (String) -> String
+    lateinit var scoresOverview: String
+    lateinit var scoresRequirementsMet: String
+    lateinit var scoresRequirementsMissing: (Int, Int) -> String
+    lateinit var scoresThresholdMet: String
+    lateinit var scoresNotEntered: String
+    lateinit var scoresThresholdMissing: String
     lateinit var actionCancel: String
     lateinit var actionSave: String
     lateinit var actionRetry: String

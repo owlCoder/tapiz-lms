@@ -30,6 +30,9 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -65,7 +68,7 @@ fun BackArrowButton(
     tint: Color = AppColors.textPrimary,
 ) {
     Box(
-        modifier = modifier.size(44.dp).pressScale().clip(CircleShape).clickableNoRipple(onClick),
+        modifier = modifier.size(44.dp).buttonClick(onClick = onClick).clip(CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -90,11 +93,10 @@ fun CircleIconButton(
         Box(
             modifier =
                 Modifier.size(44.dp)
-                    .pressScale()
+                    .buttonClick(onClick = onClick)
                     .clip(CircleShape)
                     .background(AppColors.card)
-                    .border(1.dp, AppColors.stroke, CircleShape)
-                    .clickableNoRipple(onClick),
+                    .border(1.dp, AppColors.stroke, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = contentDescription, tint = tint)
@@ -137,19 +139,20 @@ fun InitialsAvatar(
             .joinToString("")
             .ifBlank { "?" }
 
+    val profileLabel = "${LocalStrings.current.profileTitle}: $name"
     Box(
         modifier =
             modifier
                 .size(size)
-                .pressScale()
+                .then(if (onClick != null) Modifier.buttonClick(onClick = onClick).semantics { contentDescription = profileLabel } else Modifier)
                 .clip(CircleShape)
                 .background(AppColors.selectedSoft)
-                .border(1.dp, AppColors.stroke, CircleShape)
-                .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier),
+                .border(1.dp, AppColors.stroke, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             initials,
+            modifier = if (onClick != null) Modifier.clearAndSetSemantics { } else Modifier,
             color = AppColors.textPrimary,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,

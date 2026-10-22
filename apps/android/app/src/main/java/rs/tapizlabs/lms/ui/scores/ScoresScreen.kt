@@ -3,13 +3,13 @@ package rs.tapizlabs.lms.ui.scores
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -21,22 +21,29 @@ import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import rs.tapizlabs.lms.ui.components.SkeletonLines
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.ScoreColumn
 import rs.tapizlabs.lms.data.model.ScoreSheetRef
-import rs.tapizlabs.lms.data.model.StudentScoreSubject
+import rs.tapizlabs.lms.data.model.scoreOverview
+import rs.tapizlabs.lms.data.model.effectivePassThreshold
+import rs.tapizlabs.lms.data.model.displayPoints
 import rs.tapizlabs.lms.data.model.StudentSheetView
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -44,7 +51,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.components.buttonClick
 import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -58,7 +65,7 @@ fun ScoresScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh, modifier = Modifier.systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag("scores-list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp,
             ),
@@ -99,7 +106,7 @@ fun ScoresScreen(
 }
 
 @Composable
-private fun SheetCard(
+internal fun SheetCard(
     sheet: ScoreSheetRef,
     expanded: Boolean,
     loading: Boolean,
@@ -107,23 +114,25 @@ private fun SheetCard(
     onToggle: () -> Unit,
 ) {
     val strings = LocalStrings.current
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onToggle) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("score-sheet:${sheet.id}")
+                .buttonClick(onClick = onToggle)
+                .semantics { stateDescription = if (expanded) strings.accessibilityExpanded else strings.accessibilityCollapsed },
+                verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         sheet.name,
                         style = MaterialTheme.typography.titleMedium,
                         color = AppColors.textPrimary,
                         fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     if (sheet.academicYear.isNotBlank()) {
                         Text(sheet.academicYear, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                     }
                 }
-                // Show a running total chip once the detail is loaded.
-                detail?.let { TotalChip(it) }
                 Spacer(Modifier.size(8.dp))
                 Icon(
                     if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
@@ -133,7 +142,8 @@ private fun SheetCard(
             }
 
             AnimatedVisibility(visible = expanded) {
-                Column(Modifier.padding(top = 12.dp)) {
+                Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    HorizontalDivider(color = AppColors.stroke)
                     when {
                         loading -> SkeletonLines(lines = 3, modifier = Modifier.padding(vertical = 4.dp))
 
@@ -143,14 +153,26 @@ private fun SheetCard(
                             color = AppColors.textMuted,
                         )
 
+                        detail.row == null -> Text(strings.scoresNotEntered, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+
                         detail.columns.isEmpty() -> Text(
                             strings.scoresNoColumnsYet,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
 
-                        else -> detail.columns.sortedBy { it.position }.forEach { col ->
-                            ScoreCellRow(col, detail.cellValue(col.id))
+                        else -> {
+                            detail.scoreOverview()?.let { overview ->
+                                Column(Modifier.fillMaxWidth().testTag("score-overview").clip(RoundedCornerShape(12.dp)).background(AppColors.cardSubtle).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(strings.scoresOverview, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                                    Text("${overview.earned.displayPoints()} / ${overview.maximum.displayPoints()}", style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary)
+                                    if (overview.requirements > 0) Text(
+                                        if (overview.missing == 0) strings.scoresRequirementsMet else strings.scoresRequirementsMissing(overview.missing, overview.requirements),
+                                        style = MaterialTheme.typography.bodyMedium, color = if (overview.missing == 0) AppColors.mint else AppColors.warning,
+                                    )
+                                }
+                            }
+                            detail.columns.sortedBy { it.position }.forEach { col -> ScoreCellRow(col, detail.cellValue(col.id)) }
                         }
                     }
                 }
@@ -162,7 +184,8 @@ private fun SheetCard(
 /** One column → value row inside an expanded sheet. */
 @Composable
 private fun ScoreCellRow(col: ScoreColumn, value: String) {
-    val passed = col.passThreshold?.let { thr ->
+    val strings = LocalStrings.current
+    val passed = col.effectivePassThreshold()?.let { thr ->
         value.toDoubleOrNull()?.let { it >= thr }
     }
     val valueColor = when (passed) {
@@ -173,16 +196,19 @@ private fun ScoreCellRow(col: ScoreColumn, value: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp)
+            .testTag("score-cell:${col.id}")
+            .semantics(mergeDescendants = true) {
+                if (passed != null) stateDescription = if (passed) strings.scoresThresholdMet else strings.scoresThresholdMissing
+            }
             .clip(RoundedCornerShape(12.dp))
             .background(AppColors.cardSubtle)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(col.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, maxLines = 1)
+            Text(col.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary)
             col.maxPoints?.let {
-                Text("max ${it.trimNumber()}", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                Text(strings.scoresMaximum(it.displayPoints()), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
             }
         }
         Text(
@@ -190,31 +216,12 @@ private fun ScoreCellRow(col: ScoreColumn, value: String) {
             style = MaterialTheme.typography.titleMedium,
             color = valueColor,
             fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.widthIn(max = 128.dp).padding(start = 12.dp),
         )
     }
-}
-
-/** Sum of numeric cell values, shown as a quick total chip on the sheet header. */
-@Composable
-private fun TotalChip(detail: StudentSheetView) {
-    val total = detail.columns.sumOf { detail.cellValue(it.id).toDoubleOrNull() ?: 0.0 }
-    if (total <= 0.0) return
-    Text(
-        "${total.trimNumber()} b",
-        style = MaterialTheme.typography.labelMedium,
-        color = AppColors.primary,
-        fontWeight = FontWeight.Bold,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(AppColors.accentSoft)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-    )
 }
 
 /** Reads a column's computed value for the student's row (empty when no row). */
 private fun StudentSheetView.cellValue(columnId: Int): String =
     row?.computedCells?.get(columnId).orEmpty()
-
-/** "12.0" → "12", "7.5" → "7.5" — drop trailing ".0" for clean point display. */
-private fun Double.trimNumber(): String =
-    if (this % 1.0 == 0.0) toInt().toString() else toString()

@@ -45,8 +45,7 @@ fun GlassCard(
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
-    val press = if (onClick != null) Modifier.pressScale(0.98f) else Modifier
-    val click = if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
+    val click = if (onClick != null) Modifier.buttonClick(onClick = onClick) else Modifier
     val border = if (withBorder) Modifier.border(1.dp, c.stroke, shape) else Modifier
 
     // Ink & Ember card recipe: `card` fill, 12dp radius (--radius-lg). Web's
@@ -60,7 +59,7 @@ fun GlassCard(
     Box(
         modifier =
             modifier
-                .then(press)
+                .then(click)
                 .shadow(
                     elevation = elevation,
                     shape = shape,
@@ -70,7 +69,6 @@ fun GlassCard(
                 .clip(shape)
                 .background(c.card)
                 .then(border)
-                .then(click)
                 .padding(contentPadding)
     ) {
         content()

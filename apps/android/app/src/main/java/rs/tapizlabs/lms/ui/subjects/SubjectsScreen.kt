@@ -8,7 +8,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -170,12 +168,7 @@ fun SubjectsScreen(
     }
 }
 
-/**
- * Two-tab control (Upisano / Dostupno) matching the subject-detail tab style:
- * a `card` container with a hairline border, each tab an icon + label, and the
- * active tab filled with the soft accent + a thin primary ring so it reads
- * clearly instead of blending in. A count badge sits next to the label.
- */
+/** Student and assistant subject filters share the same neutral, accessible control. */
 @Composable
 private fun SubjectsTabs(
     selected: SubjectsTab,
@@ -184,82 +177,14 @@ private fun SubjectsTabs(
     onSelect: (SubjectsTab) -> Unit,
 ) {
     val strings = LocalStrings.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        TabSegment(
-            label = strings.subjectsTabEnrolled,
-            count = enrolledCount,
-            icon = Icons.AutoMirrored.Outlined.MenuBook,
-            selected = selected == SubjectsTab.Enrolled,
-            modifier = Modifier.weight(1f),
-        ) { onSelect(SubjectsTab.Enrolled) }
-        TabSegment(
-            label = strings.subjectsTabAvailable,
-            count = availableCount,
-            icon = Icons.Outlined.Add,
-            selected = selected == SubjectsTab.Available,
-            modifier = Modifier.weight(1f),
-        ) { onSelect(SubjectsTab.Available) }
-    }
-}
-
-@Composable
-private fun TabSegment(
-    label: String,
-    count: Int,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    selected: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val content = if (selected) AppColors.primary else AppColors.textSecondary
-    // Icon + label + count badge all on one row, with breathing room between.
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) AppColors.accentSoft else Color.Transparent)
-            .border(
-                width = if (selected) 1.dp else 0.dp,
-                color = if (selected) AppColors.primary.copy(alpha = 0.25f) else Color.Transparent,
-                shape = RoundedCornerShape(12.dp),
-            )
-            .clickableNoRipple(onClick)
-            .padding(vertical = 10.dp, horizontal = 12.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, contentDescription = label, tint = content, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.size(8.dp))
-        Text(
-            label,
-            style = MaterialTheme.typography.labelLarge,
-            color = content,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            maxLines = 1,
-        )
-        Spacer(Modifier.size(8.dp))
-        // Count badge.
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(if (selected) AppColors.primary else AppColors.stroke)
-                .padding(horizontal = 8.dp, vertical = 1.dp),
-        ) {
-            Text(
-                count.toString(),
-                style = MaterialTheme.typography.labelMedium,
-                color = if (selected) AppColors.onPrimary else AppColors.textMuted,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-    }
+    rs.tapizlabs.lms.ui.components.SegmentedTabs(
+        tabs = listOf(
+            rs.tapizlabs.lms.ui.components.SegmentTab(strings.subjectsTabEnrolled, Icons.AutoMirrored.Outlined.MenuBook, enrolledCount),
+            rs.tapizlabs.lms.ui.components.SegmentTab(strings.subjectsTabAvailable, Icons.Outlined.Add, availableCount),
+        ),
+        selectedIndex = selected.ordinal,
+        onSelect = { onSelect(SubjectsTab.entries[it]) },
+    )
 }
 
 @Composable
@@ -273,7 +198,7 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
                 Text(
                     subject.code.take(2).uppercase().ifBlank { "PR" },
                     style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.primary,
+                    color = AppColors.textPrimary,
                     fontWeight = FontWeight.Bold,
                 )
             }
