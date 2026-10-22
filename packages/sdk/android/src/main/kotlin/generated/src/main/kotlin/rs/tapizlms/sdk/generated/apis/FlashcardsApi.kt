@@ -13,6 +13,9 @@ import rs.tapizlms.sdk.generated.models.FlashcardList200ResponseInner
 import rs.tapizlms.sdk.generated.models.FlashcardSetCreateRequest
 import rs.tapizlms.sdk.generated.models.FlashcardSetList200ResponseInner
 import rs.tapizlms.sdk.generated.models.FlashcardSetUpdateRequest
+import rs.tapizlms.sdk.generated.models.FlashcardShareLinkCreate201Response
+import rs.tapizlms.sdk.generated.models.FlashcardShareLinkCreateRequest
+import rs.tapizlms.sdk.generated.models.FlashcardShareLinkGet200Response
 import rs.tapizlms.sdk.generated.models.FlashcardUpdateRequest
 import rs.tapizlms.sdk.generated.models.NewsDelete200Response
 import rs.tapizlms.sdk.generated.models.StudentPublishedFlashcardCards200ResponseInner
@@ -136,6 +139,56 @@ interface FlashcardsApi {
      */
     @PATCH("flashcards/sets/{id}")
     suspend fun flashcardSetUpdate(@Path("id") id: kotlin.Int, @Body flashcardSetUpdateRequest: FlashcardSetUpdateRequest): Response<FlashcardSetList200ResponseInner>
+
+    /**
+     * POST flashcards/sets/{id}/share
+     * 
+     * 
+     * Responses:
+     *  - 201: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @param flashcardShareLinkCreateRequest 
+     * @return [FlashcardShareLinkCreate201Response]
+     */
+    @POST("flashcards/sets/{id}/share")
+    suspend fun flashcardShareLinkCreate(@Path("id") id: kotlin.Int, @Body flashcardShareLinkCreateRequest: FlashcardShareLinkCreateRequest): Response<FlashcardShareLinkCreate201Response>
+
+    /**
+     * GET flashcards/sets/{id}/share
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @return [FlashcardShareLinkGet200Response]
+     */
+    @GET("flashcards/sets/{id}/share")
+    suspend fun flashcardShareLinkGet(@Path("id") id: kotlin.Int): Response<FlashcardShareLinkGet200Response>
+
+    /**
+     * DELETE flashcards/sets/{id}/share
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @return [NewsDelete200Response]
+     */
+    @DELETE("flashcards/sets/{id}/share")
+    suspend fun flashcardShareLinkRevoke(@Path("id") id: kotlin.Int): Response<NewsDelete200Response>
 
     /**
      * PATCH flashcards/sets/{id}/cards/{cardId}

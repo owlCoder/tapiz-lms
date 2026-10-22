@@ -27,7 +27,8 @@ Debug and release builds default to production at
 - **Asistentski poeni** — izmena postojećih ćelija studenta direktno iz roster
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
-- **Learning** — exam registration/conflicts, personal and published flashcards, syllabus,
+- **Learning** — exam registration/conflicts, personal and published flashcards, revocable public
+  links for personal sets (create/copy/renew/revoke), syllabus,
   team, academic calendar and study overview. Heavy editors and transcript PDF stay on the web.
 - **Posts, materials and practical work** — full content/polls, assistant editing, bounded
   file uploads, student submissions and assistant grading.

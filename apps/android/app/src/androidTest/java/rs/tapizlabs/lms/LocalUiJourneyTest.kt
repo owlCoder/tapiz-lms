@@ -36,6 +36,8 @@ class LocalUiJourneyTest {
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         instrumentation.waitForIdleSync()
         instrumentation.uiAutomation.waitForIdle(250, 2_000)
+        // Allow SurfaceFlinger to present the settled Compose frame before the screenshot.
+        android.os.SystemClock.sleep(600)
         val bitmap = instrumentation.uiAutomation.takeScreenshot()
         androidx.test.platform.io.PlatformTestStorageRegistry.getInstance().openOutputFile("screenshots/$name.png").use {
             bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
@@ -78,7 +80,7 @@ class LocalUiJourneyTest {
         if (BuildConfig.LOCAL_TEST_MODE) {
             val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
             if (deps.auth().login("student01@demo.tapiz.local", "DemoLozinka123!") is Outcome.Success) {
-                (deps.learning().sets() as? Outcome.Success)?.data?.filter { it.name.startsWith("Android UI QA") }?.forEach { deps.learning().deleteSet(it.id) }
+                (deps.flashcards().sets() as? Outcome.Success)?.data?.filter { it.name.startsWith("Android UI QA") }?.forEach { deps.flashcards().deleteSet(it.id) }
                 (deps.learning().exams() as? Outcome.Success)?.data?.filter { it.name.startsWith("Android QA Ispit") && it.isRegistered }?.forEach { deps.learning().unregisterExam(it.id) }
             }
         }
@@ -212,6 +214,107 @@ class LocalUiJourneyTest {
             compose.waitUntil(20_000) { compose.onAllNodesWithTag("study-card", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
             waitFor("Android UI QA Preimenovan set")
             capture("student-flashcard-sets")
+        }
+    }
+
+    @Test fun flashcardsSharingCanBeCopiedCancelledRevokedAndRecreated() {
+        login("student01@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val subject = runBlocking { (deps.student().enrolledSubjects() as Outcome.Success).data.first { it.code.startsWith("DEMO-") } }
+        val set = runBlocking {
+            (deps.flashcards().createSet(subject.id, "Android UI QA Share ${System.currentTimeMillis()}") as Outcome.Success).data.also {
+                check(deps.flashcards().saveCard(it.id, null, "Share question", "Share answer") is Outcome.Success)
+            }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            waitFor(CurrentStrings.value.navScoresTab)
+            openTool("flashcards")
+            pickSubject("learning-subject-picker", subject.name)
+            waitFor(set.name)
+            compose.onNodeWithTag("learning-list").performScrollToNode(hasText(set.name))
+            compose.onNodeWithText(set.name).performClick()
+            waitFor(CurrentStrings.value.learning.showAnswer)
+            compose.onNodeWithContentDescription(CurrentStrings.value.learning.setActions).performScrollTo().performClick()
+            compose.onNodeWithText(CurrentStrings.value.learning.share).performClick()
+            waitTag("flashcards-create-link")
+            compose.onNodeWithText(CurrentStrings.value.learning.shareHint).assertIsDisplayed()
+            compose.onNodeWithTag("flashcards-create-link").performScrollTo().performClick()
+            waitTag("flashcards-share-url")
+            val firstLink = runBlocking { (deps.flashcards().shareLink(set.id) as Outcome.Success).data!! }
+            val url = firstLink.publicUrl(BuildConfig.WEB_BASE_URL)
+            compose.onNodeWithText(url).assertIsDisplayed()
+            capture("student-flashcards-sharing")
+            scenario.recreate()
+            waitTag("flashcards-share-url")
+            compose.onNodeWithText(url).assertIsDisplayed()
+            compose.onNodeWithTag("flashcards-revoke-link").performScrollTo().performClick()
+            waitFor(CurrentStrings.value.learning.revokeTitle)
+            capture("student-flashcards-revoke-confirmation")
+            compose.onAllNodesWithText(CurrentStrings.value.actionCancel).onLast().performClick()
+            compose.onNodeWithText(url).assertIsDisplayed()
+            compose.onNodeWithTag("flashcards-revoke-link").performScrollTo().performClick()
+            waitTag("destructive-confirm-action")
+            compose.onNodeWithTag("destructive-confirm-action").performClick()
+            waitTag("flashcards-create-link")
+            check(runBlocking { (deps.flashcards().shareLink(set.id) as Outcome.Success).data } == null)
+            compose.onNodeWithTag("flashcards-create-link").performScrollTo().performClick()
+            waitTag("flashcards-share-url")
+            val secondLink = runBlocking { (deps.flashcards().shareLink(set.id) as Outcome.Success).data!! }
+            check(secondLink.token != firstLink.token)
+            // Back closes the sharing sheet first and preserves the study card beneath it.
+            androidx.test.espresso.Espresso.pressBack()
+            waitTag("study-card")
+            compose.waitUntil(20_000) { compose.onAllNodesWithTag("flashcards-share-url", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+            compose.onNodeWithTag("study-card", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithContentDescription(CurrentStrings.value.learning.setActions).performScrollTo().performClick()
+            compose.onNodeWithText(CurrentStrings.value.learning.share).performClick()
+            waitTag("flashcards-copy-link")
+            compose.onNodeWithTag("flashcards-copy-link").performScrollTo().performClick()
+            scenario.onActivity { activity ->
+                val clipboard = activity.getSystemService(android.content.ClipboardManager::class.java)
+                check(clipboard.primaryClip?.getItemAt(0)?.text.toString() == secondLink.publicUrl(BuildConfig.WEB_BASE_URL))
+            }
+        }
+    }
+
+    @Test fun expiredFlashcardLinkCanBeRenewedInEnglishDarkTheme() {
+        login("student01@demo.tapiz.local")
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val deps = EntryPointAccessors.fromApplication(context, LocalTestDependencies::class.java)
+        val languages = rs.tapizlabs.lms.data.local.LanguageStore(context)
+        val previousLanguage = runBlocking { languages.language.first() }
+        val subject = runBlocking { (deps.student().enrolledSubjects() as Outcome.Success).data.first { it.code.startsWith("DEMO-") } }
+        val set = runBlocking {
+            (deps.flashcards().createSet(subject.id, "Android UI QA Expired share") as Outcome.Success).data.also {
+                check(deps.flashcards().createShareLink(it.id, "2020-01-01T00:00:00.000Z") is Outcome.Success)
+                languages.set(rs.tapizlabs.lms.ui.i18n.AppLanguage.EN)
+                deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Dark)
+            }
+        }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                compose.waitUntil(20_000) { CurrentStrings.value === rs.tapizlabs.lms.ui.i18n.EnStrings }
+                waitFor(CurrentStrings.value.navScoresTab)
+                openTool("flashcards")
+                pickSubject("learning-subject-picker", subject.name)
+                waitFor(set.name)
+                compose.onNodeWithTag("learning-list").performScrollToNode(hasText(set.name))
+                compose.onNodeWithText(set.name).performClick()
+                waitFor(CurrentStrings.value.learning.addCard)
+                compose.onNodeWithContentDescription(CurrentStrings.value.learning.setActions).performScrollTo().performClick()
+                compose.onNodeWithText(CurrentStrings.value.learning.share).performClick()
+                waitTag("flashcards-create-link")
+                compose.onNodeWithText(CurrentStrings.value.learning.linkExpired, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+                compose.onNodeWithTag("flashcards-copy-link").assertDoesNotExist()
+                capture("student-flashcards-sharing-expired-english-dark")
+                compose.onNodeWithTag("flashcards-create-link").performScrollTo().performClick()
+                waitTag("flashcards-copy-link")
+                compose.onNodeWithTag("flashcards-copy-link").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithText(CurrentStrings.value.learning.linkNeverExpires, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+                capture("student-flashcards-sharing-renewed-english-dark")
+            }
+        } finally {
+            runBlocking { languages.set(previousLanguage); deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Light) }
         }
     }
 

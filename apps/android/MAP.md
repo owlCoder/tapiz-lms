@@ -8,7 +8,7 @@
 - `app/src/main/java/rs/tapizlabs/lms/`
   - `core/` — `Outcome`, `TtlCache`, `DateFormat`, `AttachmentDownloader`, Hilt DI.
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
-  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), nullable `myTeamRaw`/`mySubmissionRaw`/`myFormResponse`, multipart practical/material file uploads, `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
+  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), nullable `flashcardShareRaw`/`myTeamRaw`/`mySubmissionRaw`/`myFormResponse`, multipart practical/material file uploads, `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
   - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
   - `ui/<feature>/` — `auth`, `home`, `agenda` (student seven-day API agenda), `learning` (exams/cards/syllabus/team/study overview/academic calendar), `posts` (full posts/polls and assistant actions), `materials` (paged reads and uploads), `practical` (student submissions and assistant grading), `personalization` (shared role tools/pins/home customization), `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
 - `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md` and historical decision notes.
@@ -75,3 +75,12 @@ Save is fixed below its list; snooze mutations never mark a category draft as sa
 Navigation/score refinement (2026-10-22): SegmentedTabs also owns settings pickers;
 selectable controls expose tab/radio semantics. ScoreOverview.kt mirrors web display summaries
 without evaluating formulas or double-counting them; score cells remain API-computed.
+
+Flashcard sharing (2026-10-22): `FlashcardRepository` owns sets/cards/share operations, with
+60-second list and 30-second content caches registered in `CacheModule` for session cleanup.
+Personal and published IDs use separate cache keys. Sharing always reads live state;
+`ShareFlashcardsOverlay` creates/copies/revokes links and renews expired ones, with a
+confirmation before revoke. URLs derive from `WEB_BASE_URL`, including the local QA origin.
+Only affected cards/counts reload after a mutation; the top-right Refresh bypasses caches.
+`LocalApiJourneyTest` checks anonymous public reads, ownership, expiry and immediate revoke;
+`LocalUiJourneyTest` covers copying, cancellation, recreation and SR/light + EN/dark.

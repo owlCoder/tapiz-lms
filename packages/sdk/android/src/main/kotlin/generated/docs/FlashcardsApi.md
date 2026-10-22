@@ -11,6 +11,9 @@ All URIs are relative to */api*
 | [**flashcardSetDelete**](FlashcardsApi.md#flashcardSetDelete) | **DELETE** flashcards/sets/{id} |  |
 | [**flashcardSetList**](FlashcardsApi.md#flashcardSetList) | **GET** flashcards/sets |  |
 | [**flashcardSetUpdate**](FlashcardsApi.md#flashcardSetUpdate) | **PATCH** flashcards/sets/{id} |  |
+| [**flashcardShareLinkCreate**](FlashcardsApi.md#flashcardShareLinkCreate) | **POST** flashcards/sets/{id}/share |  |
+| [**flashcardShareLinkGet**](FlashcardsApi.md#flashcardShareLinkGet) | **GET** flashcards/sets/{id}/share |  |
+| [**flashcardShareLinkRevoke**](FlashcardsApi.md#flashcardShareLinkRevoke) | **DELETE** flashcards/sets/{id}/share |  |
 | [**flashcardUpdate**](FlashcardsApi.md#flashcardUpdate) | **PATCH** flashcards/sets/{id}/cards/{cardId} |  |
 | [**studentPublishedFlashcardCards**](FlashcardsApi.md#studentPublishedFlashcardCards) | **GET** published-flashcards/study/{id}/cards |  |
 | [**studentPublishedFlashcardSetList**](FlashcardsApi.md#studentPublishedFlashcardSetList) | **GET** published-flashcards/subject/{subjectId} |  |
@@ -297,6 +300,128 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(FlashcardsApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+val flashcardShareLinkCreateRequest : FlashcardShareLinkCreateRequest =  // FlashcardShareLinkCreateRequest | 
+
+launch(Dispatchers.IO) {
+    val result : FlashcardShareLinkCreate201Response = webService.flashcardShareLinkCreate(id, flashcardShareLinkCreateRequest)
+}
+```
+
+### Parameters
+| **id** | **kotlin.Int**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **flashcardShareLinkCreateRequest** | [**FlashcardShareLinkCreateRequest**](FlashcardShareLinkCreateRequest.md)|  | |
+
+### Return type
+
+[**FlashcardShareLinkCreate201Response**](FlashcardShareLinkCreate201Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(FlashcardsApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+
+launch(Dispatchers.IO) {
+    val result : FlashcardShareLinkGet200Response = webService.flashcardShareLinkGet(id)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.Int**|  | |
+
+### Return type
+
+[**FlashcardShareLinkGet200Response**](FlashcardShareLinkGet200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(FlashcardsApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+
+launch(Dispatchers.IO) {
+    val result : NewsDelete200Response = webService.flashcardShareLinkRevoke(id)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.Int**|  | |
+
+### Return type
+
+[**NewsDelete200Response**](NewsDelete200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

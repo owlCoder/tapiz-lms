@@ -7,6 +7,18 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.3-a] — 2026-10-22
+
+### Added
+- Native sharing of personal flashcard sets: create and copy a public web link, inspect its expiry, renew an expired link and confirm revocation. Published assistant sets remain read-only.
+- Serbian/English sharing screens in both themes, with selectable wrapping URLs, independent loading/errors and state retained across activity recreation.
+
+### Changed
+- Cache flashcard lists for 60 seconds and card contents for 30 seconds; concurrent readers share requests. Logout and explicit refresh clear all flashcard caches.
+- Refresh only affected cards/counts after edits; renaming no longer reloads cards, and creating a set no longer starts the same card request twice.
+- Expose the existing three sharing operations to the generated Kotlin SDK; preserve the raw-body workaround for a top-level JSON null.
+- Release 1.221026.3-a, versionCode 47; delivery on main.
+
 ## [1.221026.2-a] — 2026-10-22
 
 ### Changed

@@ -72,6 +72,7 @@ internal fun FlashcardOverlay(state: LearningState, vm: LearningViewModel) {
                     if (card == null) GlassButton(copy.addCard, addCard, modifier = Modifier.weight(1f), enabled = !state.busy, icon = Icons.Outlined.Add)
                     else GlassGhostButton(copy.addCard, addCard, modifier = Modifier.weight(1f), enabled = !state.busy, icon = Icons.Outlined.Add)
                     if (!state.busy) RowActionsMenu(listOf(
+                        RowAction(copy.share, Icons.Outlined.Link, vm::showSharing),
                         RowAction(copy.editSet, Icons.Outlined.DriveFileRenameOutline, { name = state.openSet?.name.orEmpty(); renaming = true }),
                         RowAction(copy.deleteSet, Icons.Outlined.DeleteForever, { deletingSet = true }, AppColors.coral),
                     ), contentDescription = copy.setActions)
@@ -99,6 +100,7 @@ internal fun FlashcardOverlay(state: LearningState, vm: LearningViewModel) {
             GlassButton(s.actionSave, { vm.renameSet(name) }, enabled = name.isNotBlank() && name.length <= 200 && !state.busy, loading = state.busy)
         }
     }
+    ShareFlashcardsOverlay(state, vm)
     DestructiveConfirmationOverlay(deletingSet, copy.deleteSet, state.openSet?.name.orEmpty(), copy.deleteSet,
         onConfirm = { state.openSet?.let(vm::deleteSet) }, onDismiss = { if (!state.busy) deletingSet = false })
     DestructiveConfirmationOverlay(deletingCard != null, copy.deleteCard, deletingCard?.question.orEmpty(), copy.deleteCard,

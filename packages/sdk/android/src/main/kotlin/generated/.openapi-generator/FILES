@@ -119,6 +119,9 @@ docs/FlashcardList200ResponseInner.md
 docs/FlashcardSetCreateRequest.md
 docs/FlashcardSetList200ResponseInner.md
 docs/FlashcardSetUpdateRequest.md
+docs/FlashcardShareLinkCreate201Response.md
+docs/FlashcardShareLinkCreateRequest.md
+docs/FlashcardShareLinkGet200Response.md
 docs/FlashcardUpdateRequest.md
 docs/FlashcardsApi.md
 docs/FormCreate201Response.md
@@ -433,6 +436,9 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardList200ResponseInner.k
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetCreateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetList200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetUpdateRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkCreate201Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkCreateRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkGet200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FlashcardUpdateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FormCreate201Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/FormCreateRequest.kt
@@ -702,6 +708,9 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardList200ResponseInnerTe
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetCreateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetList200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardSetUpdateRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkCreate201ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkCreateRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardShareLinkGet200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FlashcardUpdateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FormCreate201ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/FormCreateRequestQuestionsInnerConditionTest.kt

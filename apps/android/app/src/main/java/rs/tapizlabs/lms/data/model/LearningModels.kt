@@ -1,6 +1,7 @@
 package rs.tapizlabs.lms.data.model
 
 import kotlinx.serialization.Serializable
+import okhttp3.HttpUrl.Companion.toHttpUrl
 
 @Serializable
 data class ExamTerm(
@@ -40,3 +41,10 @@ data class AttendanceSummary(
 
 @Serializable
 data class AcademicEvent(val id: Int, val name: String, val startsAt: String, val endsAt: String, val kind: String = "", val blackout: Boolean = false)
+
+/** A revocable public read link; tokens stay in memory and are never logged. */
+@Serializable
+data class StudyShareLink(val token: String, val expiresAt: String? = null) {
+    fun publicUrl(webBaseUrl: String): String = webBaseUrl.toHttpUrl().newBuilder()
+        .addPathSegments("public/flashcard-sets").addPathSegment(token).build().toString()
+}

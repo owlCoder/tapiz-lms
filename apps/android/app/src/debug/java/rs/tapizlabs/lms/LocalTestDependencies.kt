@@ -14,6 +14,7 @@ interface LocalTestDependencies {
     fun notifications(): NotificationRepository
     fun theme(): rs.tapizlabs.lms.data.local.ThemeStore
     fun tokens(): rs.tapizlabs.lms.data.local.TokenStore
+    fun flashcards(): FlashcardRepository
     fun learning(): LearningRepository
     fun auth(): AuthRepository
     fun student(): StudentRepository

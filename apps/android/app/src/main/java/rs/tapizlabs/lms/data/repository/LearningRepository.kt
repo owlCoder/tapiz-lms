@@ -16,7 +16,6 @@ import javax.inject.Singleton
 @Singleton
 class LearningRepository @Inject constructor(
     private val exams: ExamsApi,
-    private val cards: FlashcardsApi,
     private val syllabus: SyllabusApi,
     private val raw: rs.tapizlabs.lms.data.remote.TapizApi,
     private val attendance: AttendanceApi,
@@ -38,31 +37,6 @@ class LearningRepository @Inject constructor(
     }
     suspend fun unregisterExam(id: Int): Outcome<Unit> = apiCall {
         exams.examUnregister(id).bodyOrThrow(); Unit
-    }
-    suspend fun sets(): Outcome<List<StudySet>> = apiCall {
-        cards.flashcardSetList().bodyOrThrow().map { it.model() }
-    }
-    suspend fun publishedSets(subjectId: Int): Outcome<List<StudySet>> = apiCall {
-        cards.studentPublishedFlashcardSetList(subjectId).bodyOrThrow().map { it.model() }
-    }
-    suspend fun cards(id: Int, published: Boolean): Outcome<List<StudyCard>> = apiCall {
-        if (published) cards.studentPublishedFlashcardCards(id).bodyOrThrow().map { it.model() }
-        else cards.flashcardList(id).bodyOrThrow().map { it.model() }
-    }
-    suspend fun createSet(subjectId: Int, name: String): Outcome<StudySet> = apiCall {
-        cards.flashcardSetCreate(FlashcardSetCreateRequest(name.trim(), subjectId)).bodyOrThrow().model()
-    }
-    suspend fun renameSet(id: Int, name: String): Outcome<Unit> = apiCall {
-        cards.flashcardSetUpdate(id, FlashcardSetUpdateRequest(name.trim())).bodyOrThrow(); Unit
-    }
-    suspend fun deleteSet(id: Int): Outcome<Unit> = apiCall { cards.flashcardSetDelete(id).bodyOrThrow(); Unit }
-    suspend fun saveCard(setId: Int, cardId: Int?, question: String, answer: String): Outcome<Unit> = apiCall {
-        if (cardId == null) cards.flashcardCreate(setId, FlashcardCreateRequest(question.trim(), answer.trim())).bodyOrThrow()
-        else cards.flashcardUpdate(setId, cardId, FlashcardUpdateRequest(question.trim(), answer.trim())).bodyOrThrow()
-        Unit
-    }
-    suspend fun deleteCard(setId: Int, cardId: Int): Outcome<Unit> = apiCall {
-        cards.flashcardDelete(setId, cardId).bodyOrThrow(); Unit
     }
     suspend fun syllabus(subjectId: Int): Outcome<List<SyllabusWeek>> = apiCall {
         syllabus.syllabusList(subjectId).bodyOrThrow().map { it.model() }

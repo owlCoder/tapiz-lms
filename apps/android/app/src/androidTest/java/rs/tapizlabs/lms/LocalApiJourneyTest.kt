@@ -144,8 +144,8 @@ class LocalApiJourneyTest {
         val fixtureSubject = exams.first { it.name.startsWith("Android QA") }.subjectId
         assertTrue(deps.learning().syllabus(fixtureSubject).ok().isNotEmpty())
         assertNotNull(deps.learning().team(fixtureSubject).ok())
-        val published = deps.learning().publishedSets(fixtureSubject).ok().first { it.name.startsWith("Android QA") }
-        assertTrue(deps.learning().cards(published.id, true).ok().isNotEmpty())
+        val published = deps.flashcards().publishedSets(fixtureSubject).ok().first { it.name.startsWith("Android QA") }
+        assertTrue(deps.flashcards().cards(published.id, true).ok().isNotEmpty())
     }
 
     @Test fun examRegistrationConflictConfirmationAndUnregistration(): Unit = runBlocking {
@@ -168,17 +168,67 @@ class LocalApiJourneyTest {
     @Test fun personalFlashcardLifecycle(): Unit = runBlocking {
         student()
         val subject = deps.student().enrolledSubjects().ok().first { it.code.startsWith("DEMO-") }
-        val set = deps.learning().createSet(subject.id, "Android QA personal ${System.currentTimeMillis()}").ok()
+        val set = deps.flashcards().createSet(subject.id, "Android QA personal ${System.currentTimeMillis()}").ok()
         try {
-            deps.learning().saveCard(set.id, null, "2 + 2?", "4").ok()
-            val card = deps.learning().cards(set.id, false).ok().single()
-            deps.learning().saveCard(set.id, card.id, "3 + 3?", "6").ok()
-            assertEquals("6", deps.learning().cards(set.id, false).ok().single().answer)
-            deps.learning().renameSet(set.id, "Android QA renamed").ok()
-            assertEquals("Android QA renamed", deps.learning().sets().ok().first { it.id == set.id }.name)
-            deps.learning().deleteCard(set.id, card.id).ok()
-            assertTrue(deps.learning().cards(set.id, false).ok().isEmpty())
-        } finally { deps.learning().deleteSet(set.id).ok() }
+            deps.flashcards().saveCard(set.id, null, "2 + 2?", "4").ok()
+            val card = deps.flashcards().cards(set.id, false).ok().single()
+            deps.flashcards().saveCard(set.id, card.id, "3 + 3?", "6").ok()
+            assertEquals("6", deps.flashcards().cards(set.id, false).ok().single().answer)
+            deps.flashcards().renameSet(set.id, "Android QA renamed").ok()
+            assertEquals("Android QA renamed", deps.flashcards().sets().ok().first { it.id == set.id }.name)
+            deps.flashcards().deleteCard(set.id, card.id).ok()
+            assertTrue(deps.flashcards().cards(set.id, false).ok().isEmpty())
+        } finally { deps.flashcards().deleteSet(set.id).ok() }
+    }
+
+    @Test fun personalFlashcardsPublicLinkCanBeCreatedReadRevokedAndReplaced(): Unit = runBlocking {
+        student()
+        val repo = deps.flashcards()
+        val subject = deps.student().enrolledSubjects().ok().first { it.code.startsWith("DEMO-") }
+        val set = repo.createSet(subject.id, "Android QA share ${System.currentTimeMillis()}").ok()
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard())
+            .followRedirects(false).followSslRedirects(false).build()
+        fun readPublic(token: String, expected: Int): String {
+            val url = BuildConfig.API_BASE_URL.toHttpUrl().newBuilder().addPathSegments("public/flashcard-sets").addPathSegment(token).build()
+            return client.newCall(okhttp3.Request.Builder().url(url).build()).execute().use {
+                assertEquals(expected, it.code); requireNotNull(it.body).string()
+            }
+        }
+        try {
+            repo.saveCard(set.id, null, "Local public question", "Local public answer").ok()
+            assertNull(repo.shareLink(set.id).ok())
+            val link = repo.createShareLink(set.id).ok()
+            assertNull(link.expiresAt)
+            assertEquals(link, repo.shareLink(set.id).ok())
+            val body = readPublic(link.token, 200)
+            assertTrue(body.contains("Local public answer"))
+            assertFalse(body.contains("studentId"))
+            // Another seeded demo student cannot manage this student's private sharing link.
+            deps.auth().logout()
+            deps.auth().login("student02@demo.tapiz.local", "DemoLozinka123!").ok()
+            assertTrue(repo.shareLink(set.id) is Outcome.Failure)
+            assertTrue(repo.revokeShareLink(set.id) is Outcome.Failure)
+            deps.auth().logout(); student()
+            repo.revokeShareLink(set.id).ok()
+            assertNull(repo.shareLink(set.id).ok())
+            readPublic(link.token, 404)
+            val replacement = repo.createShareLink(set.id).ok()
+            assertNotEquals(link.token, replacement.token)
+            readPublic(link.token, 404)
+            readPublic(replacement.token, 200)
+            val expired = repo.createShareLink(set.id, "2020-01-01T00:00:00.000Z").ok()
+            assertNotNull(repo.shareLink(set.id).ok()?.expiresAt)
+            readPublic(expired.token, 410)
+            val renewed = repo.createShareLink(set.id).ok()
+            assertNull(renewed.expiresAt)
+            readPublic(expired.token, 404)
+            readPublic(renewed.token, 200)
+        } finally {
+            deps.auth().logout(); student()
+            repo.revokeShareLink(set.id).ok()
+            repo.deleteSet(set.id).ok()
+            client.connectionPool.evictAll()
+        }
     }
 
     @Test fun assistantFormStudentSubmissionAndResponseStats(): Unit = runBlocking {

@@ -37,6 +37,7 @@ fun DestructiveConfirmationOverlay(
     confirmText: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    loading: Boolean = false,
 ) {
     BackHandler(enabled = visible) { onDismiss() }
     val strings = LocalStrings.current
@@ -75,13 +76,16 @@ fun DestructiveConfirmationOverlay(
                     text = strings.actionCancel,
                     icon = Icons.Outlined.Close,
                     onClick = onDismiss,
+                    enabled = !loading,
                     modifier = Modifier.weight(1f),
                 )
                 GlassDangerButton(
                     text = confirmText,
                     icon = Icons.Outlined.WarningAmber,
                     onClick = onConfirm,
-                    modifier = Modifier.weight(1f),
+                    enabled = !loading,
+                    loading = loading,
+                    modifier = Modifier.weight(1f).testTag("destructive-confirm-action"),
                 )
             }
         }

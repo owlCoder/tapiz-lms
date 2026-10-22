@@ -139,7 +139,7 @@ export const flashcardShareLinkGetContract = defineContract({
   path: "/sets/:id/share",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: flashcardSetIdParamSchema },
   responses: withErrors({
     200: { json: flashcardShareLinkSchema.nullable() },
@@ -153,7 +153,7 @@ export const flashcardShareLinkCreateContract = defineContract({
   path: "/sets/:id/share",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createFlashcardShareLinkBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
   responses: withErrors({
     201: { json: flashcardShareLinkSchema },
@@ -167,7 +167,7 @@ export const flashcardShareLinkRevokeContract = defineContract({
   path: "/sets/:id/share",
   security: studentSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: flashcardSetIdParamSchema },
   responses: withErrors({
     200: { json: flashcardOkResultSchema },

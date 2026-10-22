@@ -136,6 +136,9 @@ All URIs are relative to */api*
 | *FlashcardsApi* | [**flashcardSetDelete**](docs/FlashcardsApi.md#flashcardsetdelete) | **DELETE** flashcards/sets/{id} |  |
 | *FlashcardsApi* | [**flashcardSetList**](docs/FlashcardsApi.md#flashcardsetlist) | **GET** flashcards/sets |  |
 | *FlashcardsApi* | [**flashcardSetUpdate**](docs/FlashcardsApi.md#flashcardsetupdate) | **PATCH** flashcards/sets/{id} |  |
+| *FlashcardsApi* | [**flashcardShareLinkCreate**](docs/FlashcardsApi.md#flashcardsharelinkcreate) | **POST** flashcards/sets/{id}/share |  |
+| *FlashcardsApi* | [**flashcardShareLinkGet**](docs/FlashcardsApi.md#flashcardsharelinkget) | **GET** flashcards/sets/{id}/share |  |
+| *FlashcardsApi* | [**flashcardShareLinkRevoke**](docs/FlashcardsApi.md#flashcardsharelinkrevoke) | **DELETE** flashcards/sets/{id}/share |  |
 | *FlashcardsApi* | [**flashcardUpdate**](docs/FlashcardsApi.md#flashcardupdate) | **PATCH** flashcards/sets/{id}/cards/{cardId} |  |
 | *FlashcardsApi* | [**studentPublishedFlashcardCards**](docs/FlashcardsApi.md#studentpublishedflashcardcards) | **GET** published-flashcards/study/{id}/cards |  |
 | *FlashcardsApi* | [**studentPublishedFlashcardSetList**](docs/FlashcardsApi.md#studentpublishedflashcardsetlist) | **GET** published-flashcards/subject/{subjectId} |  |
@@ -379,6 +382,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.FlashcardSetCreateRequest](docs/FlashcardSetCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.FlashcardSetList200ResponseInner](docs/FlashcardSetList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.FlashcardSetUpdateRequest](docs/FlashcardSetUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardShareLinkCreate201Response](docs/FlashcardShareLinkCreate201Response.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardShareLinkCreateRequest](docs/FlashcardShareLinkCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FlashcardShareLinkGet200Response](docs/FlashcardShareLinkGet200Response.md)
  - [rs.tapizlms.sdk.generated.models.FlashcardUpdateRequest](docs/FlashcardUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.FormCreate201Response](docs/FormCreate201Response.md)
  - [rs.tapizlms.sdk.generated.models.FormCreateRequest](docs/FormCreateRequest.md)

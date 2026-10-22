@@ -1,6 +1,9 @@
 package rs.tapizlabs.lms.ui.i18n
 
 data class LearningStrings(
+    val refresh: String, val share: String, val shareHint: String, val generateLink: String, val copyLink: String,
+    val revokeLink: String, val revokeTitle: String, val revokeHint: String, val linkNeverExpires: String,
+    val linkExpires: (String) -> String, val linkExpired: String,
     val cardCount: (Int) -> String, val calendar: String, val calendarHint: String, val noCalendar: String,
     val exams: String, val examsHint: String, val noExams: String,
     val closed: String, val full: String, val ineligible: String,
@@ -17,6 +20,11 @@ data class LearningStrings(
 )
 
 val SrLearning = LearningStrings(
+    refresh = "Osveži",
+    share = "Podeli set", shareHint = "Svako ko ima link može da čita pitanja i odgovore bez prijave. Link možeš da opozoveš u bilo kom trenutku.",
+    generateLink = "Napravi javni link", copyLink = "Kopiraj link", revokeLink = "Opozovi link",
+    revokeTitle = "Opozvati javni link?", revokeHint = "Postojeći link više neće otvarati kartice. Novi link će imati drugu adresu.",
+    linkNeverExpires = "Važi dok ga ne opozoveš.", linkExpires = { "Važi do $it" }, linkExpired = "Ovaj link je istekao. Napravi novi da ponovo podeliš set.",
     cardCount = { "Broj kartica: $it" },
     closed = "Rok za prijavu je istekao.", full = "Nema slobodnih mesta u ovom terminu.", ineligible = "Nisu ispunjeni uslovi za prijavu ovog ispita.",
     calendar = "Radni kalendar", calendarHint = "Nastavni periodi i neradni dani ustanove.", noCalendar = "Kalendar još nije objavljen",
@@ -34,6 +42,11 @@ val SrLearning = LearningStrings(
     transcript = "Pregled studija", transcriptHint = "Prisustvo, liste poena i prijavljeni ispiti kroz sve predmete.", sheets = "Liste poena",
 )
 val EnLearning = LearningStrings(
+    refresh = "Refresh",
+    share = "Share set", shareHint = "Anyone with the link can read the questions and answers without signing in. You can revoke access at any time.",
+    generateLink = "Create public link", copyLink = "Copy link", revokeLink = "Revoke link",
+    revokeTitle = "Revoke public link?", revokeHint = "The existing link will stop opening these cards. A new link will have a different address.",
+    linkNeverExpires = "Valid until you revoke it.", linkExpires = { "Valid until $it" }, linkExpired = "This link has expired. Create a new one to share this set again.",
     cardCount = { "Cards: $it" },
     closed = "Registration has closed.", full = "No seats remain for this date.", ineligible = "The eligibility requirements for this exam are not met.",
     calendar = "Academic calendar", calendarHint = "Teaching periods and non-working days at your institution.", noCalendar = "The calendar has not been published yet",

@@ -72,16 +72,18 @@ fun LearningPanel(
     val listModifier = if (onBack != null) Modifier.fillMaxSize().systemBarsPadding() else Modifier.fillMaxWidth().heightIn(max = 640.dp)
     Box(Modifier.fillMaxWidth()) {
         LazyColumn(
-            modifier = listModifier,
+            modifier = listModifier.testTag("learning-list"),
             contentPadding = PaddingValues(horizontal = if (onBack != null) 20.dp else 0.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (onBack != null) item("header") {
-                StatusStylePageHeaderRow(title = title, subtitle = hint, onBack = onBack)
+                StatusStylePageHeaderRow(title = title, subtitle = hint, onBack = onBack, trailing = {
+                    CircleIconButton(Icons.Outlined.Refresh, { vm.load(mode, refresh = true) }, contentDescription = copy.refresh)
+                })
             }
             state.error?.let { message -> item("error") {
                 ErrorBanner(message)
-                GlassGhostButton(s.actionRetry, { vm.load(mode) }, icon = Icons.Outlined.Refresh)
+                GlassGhostButton(s.actionRetry, { vm.load(mode, refresh = true) }, icon = Icons.Outlined.Refresh)
             } }
             if (state.loading) item("loading") { SkeletonList(3) }
             else {

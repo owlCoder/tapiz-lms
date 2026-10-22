@@ -1,6 +1,6 @@
 # Tapiz LMS Android — project memory
 
-Current state (2026-10-21): one role-aware Kotlin/Compose app in this monorepo,
+Current state (2026-10-22): one role-aware Kotlin/Compose app in this monorepo,
 package/application ID `rs.tapizlabs.lms`. Students and assistants share the
 shell; managers and admins use `apps/android-admin` or the web console.
 
@@ -113,3 +113,20 @@ rules and navigation.
   only (at least two). Effective thresholds use explicit values or rounded 51% of max points.
 - All delivery is on main. The existing PR-only CI gate now targets only main, retaining local
   Android checks and the combined TS/Kotlin contract-drift check.
+
+## Flashcard sharing and request reduction (2026-10-22, 1.221026.3-a / versionCode 47)
+
+- Web parity: students can create/copy a public link for their personal set, see its expiry,
+  renew an expired link and revoke access with a confirmation. The warning explicitly states
+  that anyone with the link can read questions and answers without signing in. No messaging
+  is automatic; copying uses the native clipboard. Assistant-published sets stay read-only.
+- `FlashcardRepository` separates this domain from the other learning reads. Generated SDK
+  handles mutations; only nullable GET uses raw-body decoding. Share state is never cached.
+- Sets/published lists cache for 60 seconds, contents for 30; simultaneous readers coalesce.
+  Clear through `CacheModule` on logout, or the explicit Refresh button. Creating/deleting cards
+  invalidates counts; editing invalidates contents only; renaming keeps card contents. The VM
+  reloads only affected data and no longer issues duplicate card reads after set creation.
+- Regression tests use MockWebServer request counts and the local DEMO MySQL/API. They verify
+  null JSON, ownership, anonymous reads, immediate revoke, replacement token, expiry/renewal,
+  clipboard, cancel, back hierarchy and activity recreation. Functional tests never use production.
+- Detailed release evidence: `docs/QA_2026-10-22_FLASHCARD_SHARING.md`.

@@ -38,6 +38,8 @@ import rs.tapizlabs.lms.data.model.Verify2faRequest
 interface TapizApi {
 
     // Nullable top-level JSON needs a raw body: generated Retrofit DTOs cannot decode literal null.
+    @GET("flashcards/sets/{id}/share")
+    suspend fun flashcardShareRaw(@Path("id") id: Int): retrofit2.Response<ResponseBody>
     @GET("teams/subjects/{subjectId}/my")
     suspend fun myTeamRaw(@Path("subjectId") subjectId: Int): retrofit2.Response<ResponseBody>
     @GET("knowledge/practical/{activityId}/my-submission")
