@@ -13,6 +13,7 @@ val SrStrings: Strings = Strings().apply {
     quizHistory = SrQuizHistory
     teams = SrTeams
     accountAccess = SrAccountAccess
+    settingsLayout = SrSettingsLayout
     learning = SrLearning
     posts = SrPosts
     webEditors = SrWebEditors

@@ -103,7 +103,7 @@ retired eight-skin / accent-chrome guidance. Canonical values are in
 - One neutral light/dark palette; legacy skin preferences resolve to it without resetting user data.
 - Bundled Inter for body/controls, serif `Editorial` for page titles and dashboard greetings.
 - `GlassCard` is a solid 16dp surface, primary buttons use inverse ink/white, and selections use
-  `selectedSoft`. Blue is for links, focus and charts, status colors keep their meaning.
+  `selectedSoft`. Blue is for links and charts; shared input focus outlines, cursors and selection handles use neutral `primary` (ink/white). Status colors keep their meaning.
 - Shared `EditorialHeader`, `DashboardHero`, neutral tabs/forms/rows, large standalone empty-state
   glyphs and consistent 80% sheets. No page-local alternative control geometry.
 - Bottom navigation keeps all labels visible and features a complete raised QR scan disc. Do not

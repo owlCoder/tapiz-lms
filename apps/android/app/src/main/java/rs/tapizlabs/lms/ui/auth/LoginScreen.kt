@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -143,6 +144,7 @@ internal fun LoginCredentialsForm(
             email,
             onEmailChange,
             strings.emailLabel,
+            modifier = Modifier.testTag("login-email"),
             keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Next,
             leadingIcon = Icons.Filled.Email,
@@ -152,6 +154,7 @@ internal fun LoginCredentialsForm(
             password,
             onPasswordChange,
             strings.passwordLabel,
+            modifier = Modifier.testTag("login-password"),
             isPassword = true,
             imeAction = ImeAction.Done,
             onImeAction = onSubmit,

@@ -14,6 +14,7 @@ fun AssistantSettingsScreen(
     onOpenNotificationPreferences: () -> Unit,
     onOpenAccountAccess: () -> Unit,
     appLockVm: AppLockSettingsViewModel,
+    onOverlayVisibilityChanged: (Boolean) -> Unit = {},
 ) {
-    SettingsScreen(onOpenAccountAccess = onOpenAccountAccess, onOpenAbout = onOpenAbout, onScanLogin = onScanLogin, onOpenProfile = onOpenProfile, assistant = true, onOpenNotificationPreferences = onOpenNotificationPreferences, onOpenLicense = onOpenLicense, appLockVm = appLockVm)
+    SettingsScreen(onOverlayVisibilityChanged = onOverlayVisibilityChanged, onOpenAccountAccess = onOpenAccountAccess, onOpenAbout = onOpenAbout, onScanLogin = onScanLogin, onOpenProfile = onOpenProfile, assistant = true, onOpenNotificationPreferences = onOpenNotificationPreferences, onOpenLicense = onOpenLicense, appLockVm = appLockVm)
 }

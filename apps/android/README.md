@@ -40,8 +40,10 @@ Debug and release builds default to production at
 - **Sign-ins and devices** — shared settings entry for both roles, active/current devices,
   individual or bulk sign-out with confirmation and sign-in history. Search locally; read live
   state on opening/resume, with no disk activity cache. Ending this device clears local login data.
-- **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery, searchable settings, theme,
-  compact spacing, high contrast, home customization, "O aplikaciji" (identity and build information).
+- **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery and searchable grouped
+  settings for both roles. Theme/language stay directly accessible; compact spacing, high contrast
+  and home customization use compact panels. Shared fields use neutral focus in both themes.
+  "O aplikaciji" shows identity and build information.
 
 ## Tech stack
 

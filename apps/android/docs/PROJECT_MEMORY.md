@@ -195,3 +195,12 @@ rules and navigation.
 - MaterialModels owns direct projections shared by grouped, paginated and detail reads. Existing StudentRepository offline invalidation and session cache cleanup stay in place; signed URLs are fetched only on tap.
 - MaterialsScreen uses a lazy attachment list, an explicit refresh action and the shared destructive confirmation. MaterialsEnvironment supplies role/viewer dependencies; MaterialAccess keeps ViewModel request-budget/race tests independent of Android services.
 - Desktop cleanup archives release AAB/QA items only, preserving personal files. Local archive: `_local/artifacts/android-releases/{lms,admin}/<version>/`; new QA reports go under the LMS version's `qa/`, with only the newest LMS AAB on Desktop.
+
+## Settings and input focus (2026-10-22, 1.221026.9-a / versionCode 53)
+
+- User requested neutral focus instead of the blue login ring and a clearer Settings page. Shared GlassTextField now uses primary for outline/cursor/selection handles, with a low-opacity primary selection fill; link/chart colors stay separate.
+- Settings uses shared SettingsGroup / inGroup SettingsNavRow rows. Theme/language remain directly accessible, while density/contrast and home sections move into short wrap-content sheets capped by shared SheetOverlay. Standalone profile rows keep their existing geometry.
+- Query and panel selection survive recreation. Search resolves individual account actions, and all existing role-specific callbacks, PIN/biometric configuration and licensing behavior remain wired.
+- SettingsScreen reports panel visibility through the student NavHost and assistant wrapper. Each scaffold tracks it independently of Home overlays so floating navigation cannot overlap or intercept the panel; disposal restores the normal bar.
+- SettingsAppearanceUiTest uses real MainActivity with local DEMO sign-ins, focus pixel checks in both themes, IME Next, preference changes/restoration, panel recreation/Back, search/no-results, assistant licensing and device navigation. Account/notification tests retain real action checks; scrolling centers rows above the floating bar.
+- Release AAB is the only current Tapiz AAB on Desktop. QA and old packages stay under `_local/artifacts/android-releases/lms/<version>/`.

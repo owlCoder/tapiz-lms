@@ -2,6 +2,8 @@ package rs.tapizlabs.lms.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +16,7 @@ import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -105,7 +108,22 @@ fun LanguagePickerCard(
     )
 }
 
-/** A tappable settings row: tinted icon chip + title/subtitle + chevron. */
+/** A single calm surface for related preferences and navigation rows. */
+@Composable
+fun SettingsGroup(title: String, icon: ImageVector, modifier: Modifier = Modifier, subtitle: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    GlassCard(modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SectionHeader(title, icon)
+            if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+            content()
+        }
+    }
+}
+
+@Composable
+fun SettingsDivider() = HorizontalDivider(color = AppColors.stroke.copy(alpha = 0.65f))
+
+/** Framed standalone row or a quiet row inside [SettingsGroup], shared by both roles. */
 @Composable
 fun SettingsNavRow(
     icon: ImageVector,
@@ -113,40 +131,26 @@ fun SettingsNavRow(
     subtitle: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    inGroup: Boolean = false,
 ) {
-    GlassCard(modifier = modifier.fillMaxWidth(), withBorder = true, onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier =
-                    Modifier.size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(AppColors.selectedSoft),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = AppColors.textPrimary,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.textPrimary,
-                )
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-            Icon(
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = AppColors.textMuted,
-            )
+    if (inGroup) {
+        SettingsRowContent(icon, title, subtitle, modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickableNoRipple(onClick).padding(vertical = 10.dp), inGroup = true)
+    } else GlassCard(modifier = modifier.fillMaxWidth(), withBorder = true, onClick = onClick) {
+        SettingsRowContent(icon, title, subtitle, Modifier.fillMaxWidth(), inGroup = false)
+    }
+}
+
+@Composable
+private fun SettingsRowContent(icon: ImageVector, title: String, subtitle: String, modifier: Modifier, inGroup: Boolean) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (inGroup) Icon(icon, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(22.dp))
+        else Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.selectedSoft), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(20.dp))
         }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(title, style = if (inGroup) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
+            if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+        }
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(if (inGroup) 18.dp else 24.dp))
     }
 }

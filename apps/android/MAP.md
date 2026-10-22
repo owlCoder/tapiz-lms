@@ -120,3 +120,10 @@ reconcile one detail after mutations and patch loaded pages for same-folder chan
 Folder moves/create/delete reload page 1 to preserve API order/membership. MaterialModels
 shares direct grouped/page/detail projections; MaterialRepository no longer serializes DTOs
 through JSON. Attachment sheets are lazy, retry failed reads and use destructive confirmation.
+
+Settings refresh (2026-10-22): `SettingsGroup`, in-group `SettingsNavRow` and dividers
+compose the shared student/assistant SettingsScreen. Display and home preferences use
+compact SheetOverlay panels; callbacks to both scaffolds hide floating navigation while
+open and restore it on dismissal/disposal. Search and panel state use rememberSaveable;
+account actions filter individually. GlassTextField focus/cursor/selection use neutral
+primary ink/white. SettingsAppearanceUiTest checks actual focus pixels and both-role flows.

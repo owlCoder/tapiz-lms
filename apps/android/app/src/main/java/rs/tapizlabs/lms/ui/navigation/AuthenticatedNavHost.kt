@@ -39,6 +39,7 @@ internal fun AuthenticatedNavHost(
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
     onHomeOverlayVisibilityChanged: (Boolean) -> Unit,
+    onSettingsOverlayVisibilityChanged: (Boolean) -> Unit,
     appLockVm: AppLockSettingsViewModel,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
@@ -82,9 +83,10 @@ internal fun AuthenticatedNavHost(
                 onOpenAbout = onOpenAbout,
                 onScanLogin = onScanLogin,
                 onOpenProfile = onOpenProfile,
-                    onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
+                onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
                 onOpenAccountAccess = { navController.navigate(Routes.ACCOUNT_ACCESS) },
                 appLockVm = appLockVm,
+                onOverlayVisibilityChanged = onSettingsOverlayVisibilityChanged,
             )
         }
 

@@ -81,7 +81,8 @@ internal fun AssistantScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
-    val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
+    var settingsOverlayOpen by remember { mutableStateOf(false) }
+    val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen && !settingsOverlayOpen
     val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
@@ -180,6 +181,7 @@ internal fun AssistantScaffold(
                     onOpenAccountAccess = { navController.navigate(Routes.ACCOUNT_ACCESS) },
                     onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
                     appLockVm = appLockVm,
+                    onOverlayVisibilityChanged = { settingsOverlayOpen = it },
                 )
             }
 

@@ -321,11 +321,10 @@ fun GlassTextField(
     val focus = LocalFocusManager.current
     val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
 
-    // Animate the focus affordance: border thickens and warms to primary, so the
-    // active field reads clearly without a jarring snap.
+    // A neutral ink/white outline stays visible in both themes without adding a blue ring.
     val borderWidth by animateDpAsState(if (focused) 1.8.dp else 1.dp, label = "fieldBorder")
     val borderColor by animateColorAsState(
-        if (focused) AppColors.link else AppColors.strokeStrong,
+        if (focused) AppColors.primary else AppColors.strokeStrong,
         label = "fieldBorderColor",
     )
     val textFieldColors = OutlinedTextFieldDefaults.colors(
@@ -337,7 +336,7 @@ fun GlassTextField(
         focusedBorderColor = Color.Transparent,
         unfocusedBorderColor = Color.Transparent,
         disabledBorderColor = Color.Transparent,
-        cursorColor = AppColors.link,
+        cursorColor = AppColors.primary,
     )
 
     Row(
@@ -347,61 +346,68 @@ fun GlassTextField(
             .onFocusChanged { focused = it.hasFocus },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        androidx.compose.foundation.text.BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            enabled = enabled,
-            singleLine = singleLine,
-            textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
-            cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.link),
-            visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
-                imeAction = imeAction,
-            ),
-            keyboardActions = KeyboardActions(
-                onNext = { focus.moveFocus(FocusDirection.Down) },
-                onDone = { focus.clearFocus(); onImeAction?.invoke() },
-                onGo = { onImeAction?.invoke() },
-                onSend = { onImeAction?.invoke() },
-            ),
-            interactionSource = interactionSource,
-            modifier = Modifier.weight(1f),
-        ) { innerTextField ->
-            OutlinedTextFieldDefaults.DecorationBox(
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.foundation.text.selection.LocalTextSelectionColors provides
+                androidx.compose.foundation.text.selection.TextSelectionColors(
+                    handleColor = AppColors.primary, backgroundColor = AppColors.primary.copy(alpha = 0.18f),
+                ),
+        ) {
+            androidx.compose.foundation.text.BasicTextField(
                 value = value,
-                innerTextField = innerTextField,
+                onValueChange = onValueChange,
                 enabled = enabled,
                 singleLine = singleLine,
+                textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.primary),
                 visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
+                    imeAction = imeAction,
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = { focus.moveFocus(FocusDirection.Down) },
+                    onDone = { focus.clearFocus(); onImeAction?.invoke() },
+                    onGo = { onImeAction?.invoke() },
+                    onSend = { onImeAction?.invoke() },
+                ),
                 interactionSource = interactionSource,
-                placeholder = { Text(label, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium) },
-                leadingIcon = leadingIcon?.let {
-                    { Icon(imageVector = it, contentDescription = null, tint = AppColors.textMuted) }
-                },
-                trailingIcon = if (isPassword) {
-                    {
-                        IconButton(onClick = { visible = !visible }) {
-                            Icon(
-                                imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = null,
-                                tint = AppColors.textMuted,
-                            )
+                modifier = Modifier.weight(1f),
+            ) { innerTextField ->
+                OutlinedTextFieldDefaults.DecorationBox(
+                    value = value,
+                    innerTextField = innerTextField,
+                    enabled = enabled,
+                    singleLine = singleLine,
+                    visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+                    interactionSource = interactionSource,
+                    placeholder = { Text(label, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium) },
+                    leadingIcon = leadingIcon?.let {
+                        { Icon(imageVector = it, contentDescription = null, tint = AppColors.textMuted) }
+                    },
+                    trailingIcon = if (isPassword) {
+                        {
+                            IconButton(onClick = { visible = !visible }) {
+                                Icon(
+                                    imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                    contentDescription = null,
+                                    tint = AppColors.textMuted,
+                                )
+                            }
                         }
-                    }
-                } else null,
-                colors = textFieldColors,
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                container = {
-                    OutlinedTextFieldDefaults.Container(
-                        enabled = enabled,
-                        isError = false,
-                        interactionSource = interactionSource,
-                        colors = textFieldColors,
-                        shape = shape,
-                    )
-                },
-            )
+                    } else null,
+                    colors = textFieldColors,
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                    container = {
+                        OutlinedTextFieldDefaults.Container(
+                            enabled = enabled,
+                            isError = false,
+                            interactionSource = interactionSource,
+                            colors = textFieldColors,
+                            shape = shape,
+                        )
+                    },
+                )
+            }
         }
     }
 }

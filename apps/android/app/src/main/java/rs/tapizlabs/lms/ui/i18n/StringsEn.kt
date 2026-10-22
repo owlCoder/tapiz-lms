@@ -14,6 +14,7 @@ val EnStrings: Strings = Strings().apply {
     quizHistory = EnQuizHistory
     teams = EnTeams
     accountAccess = EnAccountAccess
+    settingsLayout = EnSettingsLayout
     learning = EnLearning
     posts = EnPosts
     webEditors = EnWebEditors

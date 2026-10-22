@@ -93,7 +93,8 @@ private fun StudentScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     var homeOverlayOpen by remember { mutableStateOf(false) }
-    val showBar = currentRoute in studentTabs.map { it.route } && !homeOverlayOpen
+    var settingsOverlayOpen by remember { mutableStateOf(false) }
+    val showBar = currentRoute in studentTabs.map { it.route } && !homeOverlayOpen && !settingsOverlayOpen
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
     val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
@@ -184,6 +185,7 @@ private fun StudentScaffold(
                 onOpenProfile = { profileOpen = true },
                 onOpenAbout = { aboutOpen = true },
                 onHomeOverlayVisibilityChanged = { homeOverlayOpen = it },
+                onSettingsOverlayVisibilityChanged = { settingsOverlayOpen = it },
                 appLockVm = appLockVm,
             )
 

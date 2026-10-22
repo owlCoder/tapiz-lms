@@ -29,6 +29,7 @@ class Strings internal constructor() {
     lateinit var accountAccess: AccountAccessStrings
     lateinit var teams: TeamsStrings
     lateinit var quizHistory: QuizHistoryStrings
+    lateinit var settingsLayout: SettingsLayoutStrings
     lateinit var learning: LearningStrings
     lateinit var posts: PostStrings
     lateinit var webEditors: WebEditorStrings

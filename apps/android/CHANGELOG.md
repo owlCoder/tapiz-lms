@@ -7,6 +7,15 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.9-a] — 2026-10-22
+
+### Changed
+- Shared text fields now use a neutral ink/white focus outline, cursor and selection handles in both themes, including login and PIN forms.
+- Redesigned Settings into grouped appearance/language, account, home, security and about surfaces with quieter rows and dividers. Search filters individual account actions.
+- Display/readability and home customization open compact shared sheets; selection/search/panel state survives activity recreation. Bottom navigation hides while these panels are open and returns on dismissal for both roles.
+- Preserve theme/language, density, contrast, profile/security, device sessions, notification preferences, web-login QR, PIN/biometrics, assistant license and about actions.
+- Release 1.221026.9-a, versionCode 53; newest signed LMS AAB on Desktop, QA and previous bundles in the local archive.
+
 ## [1.221026.8-a] — 2026-10-22
 
 ### Changed

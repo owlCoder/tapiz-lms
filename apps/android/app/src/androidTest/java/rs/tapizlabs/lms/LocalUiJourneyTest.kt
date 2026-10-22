@@ -86,6 +86,14 @@ class LocalUiJourneyTest {
         compose.onNodeWithTag("feature-hub-list", useUnmergedTree = true).performScrollToNode(hasTestTag("tool:$id"))
         compose.onNodeWithTag("tool:$id", useUnmergedTree = true).performClick()
     }
+    private fun clickSettingsRow(tag: String) {
+        val list = compose.onNodeWithTag("settings-list")
+        list.performScrollToNode(hasTestTag(tag))
+        val viewport = list.fetchSemanticsNode().boundsInRoot
+        val row = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        list.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, row.center.y - viewport.center.y) }
+        compose.onNodeWithTag(tag).assertIsDisplayed().performClick()
+    }
     @After fun cleanUpUiFixtures() = runBlocking {
         if (BuildConfig.LOCAL_TEST_MODE) {
             val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
@@ -505,9 +513,7 @@ class LocalUiJourneyTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitFor(CurrentStrings.value.navSettingsTitle)
             compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
-            compose.onNodeWithTag("settings-list").performScrollToNode(hasText(CurrentStrings.value.notificationPreferences.title))
-            compose.onNodeWithTag("settings-list").performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.55f) }
-            compose.onNodeWithText(CurrentStrings.value.notificationPreferences.title).performClick()
+            clickSettingsRow("settings-notifications")
             waitFor(CurrentStrings.value.notificationPreferences.general)
             compose.onNodeWithText(CurrentStrings.value.notificationPreferences.general).assertIsDisplayed()
             capture("student-notification-preferences")
@@ -523,9 +529,7 @@ class LocalUiJourneyTest {
             ActivityScenario.launch(MainActivity::class.java).use {
                 waitFor(CurrentStrings.value.navSettingsTitle)
                 compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
-                compose.onNodeWithTag("settings-list").performScrollToNode(hasText(CurrentStrings.value.notificationPreferences.title))
-                compose.onNodeWithTag("settings-list").performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.55f) }
-                compose.onNodeWithText(CurrentStrings.value.notificationPreferences.title).performClick()
+                clickSettingsRow("settings-notifications")
                 waitTag("notification-preferences-save")
                 compose.onNodeWithTag("notification-preferences-save").assertIsDisplayed().assertIsNotEnabled()
                 compose.onAllNodes(isToggleable()).onFirst().performClick()
