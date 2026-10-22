@@ -15,12 +15,22 @@ async function request(path: string, token?: string, method = "GET", body?: unkn
     method, redirect: "error", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  if (!response.ok) throw new Error(`${method} ${path}: HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = z.object({ code: z.string().optional() }).safeParse(await response.json().catch(() => ({})));
+    throw new Error(`${method} ${path}: HTTP ${response.status} (${error.success ? error.data.code ?? "unknown" : "unknown"})`);
+  }
   return response.json();
 }
 async function rows(path: string, token: string) {
   const result = rowList.parse(await request(path, token));
   return Array.isArray(result) ? result : result.data;
+}
+async function waitForSubmitted(quizId: number, studentToken: string, expected: number) {
+  for (let retry = 0; retry < 20; retry++) {
+    if ((await rows(`/knowledge/quizzes/${quizId}/my-attempts`, studentToken)).length >= expected) return;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error("Local demo quiz history did not flush");
 }
 async function signIn(email: string) {
   return z.object({ token: z.string() }).parse(await request("/auth/login", undefined, "POST", { email, password: "DemoLozinka123!" })).token;
@@ -95,6 +105,29 @@ async function main() {
   const quiz = quizzes.find((row) => row.title === quizBody.title);
   if (!quiz) await request(`/knowledge/quizzes/subject/${subjectId}`, assistant, "POST", quizBody);
   else await request(`/knowledge/quizzes/${identified.parse(quiz).id}`, assistant, "PATCH", quizBody);
+  // Submitted histories for the Android read-only review flow. All belong to the same DEMO subject.
+  const attemptSchema = z.object({ attemptId: z.int(), questions: z.array(z.object({
+    id: z.int(), options: z.array(z.object({ id: z.int(), text: z.string() })),
+  })) });
+  for (const variant of ["Istorija zatvorena", "Odloženi detalji", "Istorija prazna"]) {
+    const title = `${marker} ${variant}`;
+    const body = { ...quizBody, title, opensAt: future(-3), showResultsAfter: variant === "Odloženi detalji" ? "closing" : "submission" };
+    const found = quizzes.find((row) => row.title === title);
+    const id = identified.parse(found ?? await request(`/knowledge/quizzes/subject/${subjectId}`, assistant, "POST", body)).id;
+    await request(`/knowledge/quizzes/${id}`, assistant, "PATCH", body);
+    const count = variant === "Istorija zatvorena" ? 2 : variant === "Odloženi detalji" ? 1 : 0;
+    const previous = await rows(`/knowledge/quizzes/${id}/my-attempts`, student);
+    for (let i = previous.length; i < count; i++) {
+      const attempt = attemptSchema.parse(await request(`/knowledge/quizzes/${id}/start`, student, "POST"));
+      await request(`/knowledge/attempts/${attempt.attemptId}/submit`, student, "POST", {
+        answers: attempt.questions.map((question) => ({ questionId: question.id,
+          selectedOptions: [question.options.find((option) => option.text === (i === 0 && count === 2 ? "5" : "4"))!.id] })),
+      });
+      // A second start must wait for the submitted attempt to leave the write-behind buffer.
+      await waitForSubmitted(id, student, i + 1);
+    }
+    if (variant === "Istorija zatvorena") await request(`/knowledge/quizzes/${id}`, assistant, "PATCH", { closesAt: future(-1) });
+  }
   const published = await rows("/published-flashcards/mine", assistant);
   let set = published.find((row) => row.name === `${marker} Objavljene kartice`);
   if (!set) set = identified.parse(await request(`/published-flashcards/bank/${bankId}`, assistant, "POST", {

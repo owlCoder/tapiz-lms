@@ -26,7 +26,7 @@ class QuizRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
     private val draftStore: QuizDraftStore,
-) : ClearableCache {
+) : ClearableCache, QuizHistoryReader {
     private val listCache = TtlCache<Int, List<QuizSummary>>(ttlMillis = 30_000)
 
     suspend fun quizzes(subjectId: Int): Outcome<List<QuizSummary>> =
@@ -39,7 +39,7 @@ class QuizRepository @Inject constructor(
     suspend fun startAttempt(quizId: Int): Outcome<QuizAttemptStart> =
         apiCall { api.startQuizAttempt(quizId) }
 
-    suspend fun myAttempts(quizId: Int): Outcome<List<AttemptResult>> =
+    override suspend fun myAttempts(quizId: Int): Outcome<List<AttemptResult>> =
         apiCall { api.myQuizAttempts(quizId) }
 
     /** Best-effort draft autosave; answers keyed by question id. */

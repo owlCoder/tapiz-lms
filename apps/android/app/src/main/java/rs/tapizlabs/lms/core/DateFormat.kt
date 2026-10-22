@@ -3,6 +3,9 @@ package rs.tapizlabs.lms.core
 import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 /**
  * Lightweight formatting for the ISO-8601 timestamps the REST API returns
@@ -10,6 +13,7 @@ import java.time.LocalDate
  * partial/blank input so a missing time degrades to just the date.
  */
 object DateFormat {
+    private val localDateTimePattern = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm")
 
     /** "21.06.2026." from an ISO date/timestamp, or the raw prefix if unparseable. */
     fun date(iso: String?): String {
@@ -30,6 +34,12 @@ object DateFormat {
         val t = time(iso)
         return if (t.isNotEmpty()) "$d $t" else d
     }
+
+    /** A server instant rendered in the device timezone, as on the web. */
+    fun localDateTime(iso: String?, zone: ZoneId = ZoneId.systemDefault()): String =
+        runCatching {
+            OffsetDateTime.parse(iso).atZoneSameInstant(zone).format(localDateTimePattern)
+        }.getOrElse { dateTime(iso) }
 
     /**
      * True when [iso] is a parseable instant strictly in the future. Used to tell

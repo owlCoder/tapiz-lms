@@ -21,14 +21,12 @@ class TtlCache<K : Any, V>(
 ) {
     private data class Entry<V>(val value: V, val expiresAt: Long)
     private data class Load<V>(
-        val generation: Long,
         val result: CompletableDeferred<Outcome<V>>,
     )
 
     private val mutex = Mutex()
     private val store = HashMap<K, Entry<V>>()
     private val inFlight = HashMap<K, Load<V>>()
-    private var generation = 0L
 
     /**
      * Returns a fresh value, sharing one loader between concurrent callers.
@@ -42,8 +40,7 @@ class TtlCache<K : Any, V>(
                 if (entry.expiresAt > now()) return Outcome.Success(entry.value)
                 stale = entry
             }
-            inFlight[key]?.takeIf { it.generation == generation } ?: Load<V>(
-                generation = generation,
+            inFlight[key] ?: Load<V>(
                 result = CompletableDeferred(),
             ).also {
                 inFlight[key] = it
@@ -63,10 +60,12 @@ class TtlCache<K : Any, V>(
                 refreshed
             }
             mutex.withLock {
-                if (load.generation == generation && refreshed is Outcome.Success) {
-                    store[key] = Entry(refreshed.data, now() + ttlMillis)
+                // Only the request still registered for this key may publish. Invalidating
+                // another key must not break coalescing or discard this request's result.
+                if (inFlight[key] === load) {
+                    if (refreshed is Outcome.Success) store[key] = Entry(refreshed.data, now() + ttlMillis)
+                    inFlight.remove(key)
                 }
-                if (inFlight[key] === load) inFlight.remove(key)
             }
             load.result.complete(delivered)
             delivered
@@ -83,7 +82,6 @@ class TtlCache<K : Any, V>(
     /** Drops a single key (e.g. after a mutation invalidates it). */
     suspend fun invalidate(key: K) {
         mutex.withLock {
-            generation++
             store.remove(key)
             inFlight.remove(key)
         }
@@ -92,7 +90,6 @@ class TtlCache<K : Any, V>(
     /** Clears everything (call on logout). */
     suspend fun clear() {
         mutex.withLock {
-            generation++
             store.clear()
             inFlight.clear()
         }

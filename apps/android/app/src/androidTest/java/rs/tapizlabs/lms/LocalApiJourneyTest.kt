@@ -280,6 +280,28 @@ class LocalApiJourneyTest {
         assertEquals(result.score, deps.quizzes().result(attempt.attemptId).ok().score, 0.001)
     }
 
+    @Test fun quizHistoryRespectsOwnershipClosingAndDetailedFeedbackPolicy(): Unit = runBlocking {
+        student()
+        val subject = deps.learning().exams().ok().first { it.name.startsWith("Android QA") }.subjectId
+        val quizzes = deps.quizzes().quizzes(subject).ok()
+        val closed = quizzes.first { it.title == "Android QA Istorija zatvorena" }
+        assertEquals("closed", closed.status)
+        val attempts = deps.quizzes().myAttempts(closed.id).ok()
+        assertEquals(2, attempts.size)
+        assertTrue(attempts.all { it.submittedAt != null && it.maxScore == 1.5 && it.answers.single().points == 1.5 })
+        assertEquals(listOf(0.0, 1.5), attempts.map { it.score }.sorted())
+        assertTrue(attempts.any { it.answers.single().isCorrect })
+        assertTrue(attempts.any { !it.answers.single().isCorrect })
+        val deferred = quizzes.first { it.title == "Android QA Odloženi detalji" }
+        val hidden = deps.quizzes().myAttempts(deferred.id).ok().single()
+        assertEquals(1.5, hidden.score, 0.0)
+        assertTrue("The server must withhold detailed answers until closing", hidden.answers.isEmpty())
+        assertTrue(deps.quizzes().myAttempts(quizzes.first { it.title == "Android QA Istorija prazna" }.id).ok().isEmpty())
+        deps.auth().logout()
+        deps.auth().login("student02@demo.tapiz.local", "DemoLozinka123!").ok()
+        assertTrue("Another student's history must never be returned", deps.quizzes().myAttempts(closed.id).ok().isEmpty())
+    }
+
     @Test fun assistantScoreWritesAndPartialFailuresRefreshTheSheet(): Unit = runBlocking {
         assistant()
         val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }

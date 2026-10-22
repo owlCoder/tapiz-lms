@@ -7,6 +7,18 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.4-a] — 2026-10-22
+
+### Added
+- Native quiz history for open and closed quizzes, with the best server-calculated result, submission dates in the device timezone and expandable released feedback.
+- Clear empty/unreleased states, live refresh, Serbian/English copy and state retained across activity recreation. Viewing history never starts a new attempt.
+
+### Changed
+- Load history only for the selected quiz; expand answers from the same response without per-attempt requests or persistent feedback caches.
+- Invalidate only the matching in-flight cache entry. Other subjects keep sharing their requests, while old loads cannot overwrite newer data or repopulate a cleared session.
+- Improve quiz cards with wrapping titles and separate Start/My attempts actions; retain fractional and large point values in the final result.
+- Release 1.221026.4-a, versionCode 48; delivery on main.
+
 ## [1.221026.3-a] — 2026-10-22
 
 ### Added

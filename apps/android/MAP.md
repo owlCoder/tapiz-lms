@@ -84,3 +84,11 @@ confirmation before revoke. URLs derive from `WEB_BASE_URL`, including the local
 Only affected cards/counts reload after a mutation; the top-right Refresh bypasses caches.
 `LocalApiJourneyTest` checks anonymous public reads, ownership, expiry and immediate revoke;
 `LocalUiJourneyTest` covers copying, cancellation, recreation and SR/light + EN/dark.
+
+Quiz history (2026-10-22): `ui/quiz/QuizHistoryViewModel` / `QuizHistoryOverlay` uses the
+`QuizHistoryReader` projection of QuizRepository. History always reads live state for one
+selected quiz and expands feedback already supplied in that response; never persist answers
+or infer unpublished feedback. The My attempts action is available for closed quizzes too.
+`DateFormat.localDateTime` converts submission timestamps to the device timezone. The shared
+TtlCache uses in-flight request identity per key, so invalidating A preserves B's shared load;
+invalidation/clear still prevents an obsolete request from publishing into the cache.

@@ -10,6 +10,7 @@ val SrStrings: Strings = Strings().apply {
     applySr2(this)
     applySr3(this)
     applySrExperience(this)
+    quizHistory = SrQuizHistory
     learning = SrLearning
     posts = SrPosts
     webEditors = SrWebEditors

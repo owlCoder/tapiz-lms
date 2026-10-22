@@ -11,6 +11,7 @@ val EnStrings: Strings = Strings().apply {
     applyEn2(this)
     applyEn3(this)
     applyEnExperience(this)
+    quizHistory = EnQuizHistory
     learning = EnLearning
     posts = EnPosts
     webEditors = EnWebEditors

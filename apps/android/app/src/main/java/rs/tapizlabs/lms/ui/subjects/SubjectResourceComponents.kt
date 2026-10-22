@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +39,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
@@ -51,6 +54,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -81,24 +85,19 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
-internal fun QuizRow(quiz: rs.tapizlabs.lms.data.model.QuizSummary, onClick: () -> Unit) {
+internal fun QuizRow(quiz: rs.tapizlabs.lms.data.model.QuizSummary, onClick: () -> Unit, onHistory: () -> Unit) {
     val open = quiz.status == "open"
     val strings = LocalStrings.current
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = if (open) onClick else null) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Quiz, contentDescription = null, tint = AppColors.primary) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(quiz.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(
-                    strings.quizQuestionsCountFormat(quiz.questionCount) + (quiz.durationMinutes?.let { " · ${strings.quizMinutesFormat(it)}" } ?: ""),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-            StatusChip(if (open) strings.quizOpenStatus else strings.quizClosedStatus, if (open) ChipTone.Success else ChipTone.Muted)
+    rs.tapizlabs.lms.ui.components.ContentCard(Modifier.testTag("quiz-row:${quiz.id}")) {
+        Text(quiz.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+        StatusChip(if (open) strings.quizOpenStatus else strings.quizClosedStatus, if (open) ChipTone.Success else ChipTone.Muted)
+        Text(strings.quizQuestionsCountFormat(quiz.questionCount) + (quiz.durationMinutes?.let { " · ${strings.quizMinutesFormat(it)}" } ?: ""),
+            style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            rs.tapizlabs.lms.ui.components.GlassButton(strings.quizStartAction, onClick,
+                icon = Icons.Outlined.Quiz, enabled = open, modifier = Modifier.weight(1f).fillMaxHeight().testTag("quiz-start:${quiz.id}"))
+            rs.tapizlabs.lms.ui.components.GlassGhostButton(strings.quizHistory.title, onHistory,
+                icon = Icons.Outlined.History, modifier = Modifier.weight(1f).fillMaxHeight().testTag("quiz-history-open:${quiz.id}"))
         }
     }
 }

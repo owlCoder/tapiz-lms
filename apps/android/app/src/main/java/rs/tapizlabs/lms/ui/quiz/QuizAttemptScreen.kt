@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.data.model.displayPoints
 import rs.tapizlabs.lms.data.model.AttemptQuestion
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -357,7 +358,7 @@ private fun QuizResultView(
                     ) { Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(34.dp)) }
                     Text("${result.percentage.toInt()}%", style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
                     Text(
-                        strings.quizScoreFormat(trim(result.score), trim(result.maxScore)),
+                        strings.quizScoreFormat(result.score.displayPoints(), result.maxScore.displayPoints()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textSecondary,
                     )
@@ -375,7 +376,7 @@ private fun QuizResultView(
                             Spacer(Modifier.size(8.dp))
                             StatusChip(if (a.isCorrect) strings.quizAnswerCorrect else strings.quizAnswerIncorrect, if (a.isCorrect) ChipTone.Success else ChipTone.Danger)
                         }
-                        Text(strings.quizPointsFormat(trim(a.earnedPoints), a.points), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                        Text(strings.quizPointsFormat(a.earnedPoints.displayPoints(), a.points), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
                         a.explanation?.takeIf { it.isNotBlank() }?.let {
                             Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                         }
@@ -390,7 +391,3 @@ private fun QuizResultView(
     }
     }
 }
-
-/** Drops a trailing .0 so "3.0" shows as "3" but "2.5" stays. */
-private fun trim(value: Double): String =
-    if (value % 1.0 == 0.0) value.toInt().toString() else value.toString()

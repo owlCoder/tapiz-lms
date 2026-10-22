@@ -130,3 +130,19 @@ rules and navigation.
   null JSON, ownership, anonymous reads, immediate revoke, replacement token, expiry/renewal,
   clipboard, cancel, back hierarchy and activity recreation. Functional tests never use production.
 - Detailed release evidence: `docs/QA_2026-10-22_FLASHCARD_SHARING.md`.
+
+## Quiz history and concurrent caching (2026-10-22, 1.221026.4-a / versionCode 48)
+
+- Subject quizzes now have separate Start/My attempts actions. Closed quizzes allow history
+  without starting an attempt. The sheet shows the best API percentage, decimal point totals,
+  local submission timestamps and one expandable attempt. Backend omission of detailed answers
+  remains authoritative; the app shows an explicit unavailable message. Empty history is distinct.
+- QuizHistoryViewModel loads only on opening/refresh. Expanding answers uses the returned data,
+  with no additional HTTP calls. No result cache persists potentially withdrawn feedback. Refresh
+  clears old detail state; switching/closing cancels the previous request. The VM survives recreation.
+- TtlCache no longer increments a global generation on every key invalidation. A request may
+  publish only while it is still the registered request for its own key. Unrelated requests keep
+  coalescing; superseded requests cannot overwrite a fresh value or remove a new session's request.
+- Local demo fixtures include a closed quiz with two submitted scores, deferred feedback and an
+  empty history. Fixtures wait for normal write-behind persistence before starting another attempt.
+- Regression evidence: docs/QA_2026-10-22_QUIZ_HISTORY.md; release checks use local DEMO data only.

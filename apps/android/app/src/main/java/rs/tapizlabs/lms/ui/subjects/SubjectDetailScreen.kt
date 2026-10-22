@@ -69,6 +69,9 @@ import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.quiz.QuizHistoryViewModel
+import rs.tapizlabs.lms.ui.quiz.QuizHistoryOverlay
+import androidx.compose.ui.platform.testTag
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -83,8 +86,10 @@ fun SubjectDetailScreen(
     onOpenPosts: (Int) -> Unit,
     initialTab: String = "Termini",
     vm: SubjectDetailViewModel = hiltViewModel(),
+    historyVm: QuizHistoryViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val historyState by historyVm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     LaunchedEffect(subjectId) { vm.load(subjectId) }
 
@@ -122,7 +127,7 @@ fun SubjectDetailScreen(
     Box(modifier = Modifier.fillMaxSize()) {
       Box(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag("subject-detail-list"),
             // Match the spacing under the header used by the tab pages, so the gap
             // between header and content is consistent across screens.
             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp),
@@ -253,7 +258,7 @@ fun SubjectDetailScreen(
                                             onUpsell = { upsellFeature = FeatureKeys.QUIZZES },
                                         )
                                         state.quizzes.isEmpty() -> EmptyState(strings.subjectsEmptyQuizzesTitle, strings.subjectsEmptyQuizzesSubtitle, icon = Icons.Outlined.Quiz)
-                                        else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
+                                        else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }, onHistory = { historyVm.open(quiz) }) }
                                     }
                                     SubjectTab.Forme -> when {
                                         state.forms.isEmpty() -> EmptyState(strings.subjectsEmptyFormsTitle, strings.subjectsEmptyFormsSubtitle, icon = Icons.AutoMirrored.Outlined.Assignment)
@@ -308,6 +313,8 @@ fun SubjectDetailScreen(
                 )
             }
         }
+
+        QuizHistoryOverlay(historyState, historyVm)
 
         // Upsell for a tab whose feature isn't in the plan (materials/quizzes).
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })

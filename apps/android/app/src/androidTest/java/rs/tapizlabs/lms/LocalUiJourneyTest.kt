@@ -29,6 +29,12 @@ class LocalUiJourneyTest {
         compose.waitUntil(20_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    private fun waitSelected(text: String) {
+        // DataStore writes finish on IO after Compose is idle; wait on the actual selection.
+        compose.waitUntil(20_000) { compose.onAllNodes(hasText(text) and isSelected()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(text).assertIsSelected()
+    }
+
     private fun capture(name: String) {
         // Theme system-bar updates use a delayed Compose effect; settle its virtual clock too.
         compose.mainClock.advanceTimeBy(500)
@@ -152,7 +158,8 @@ class LocalUiJourneyTest {
                 compose.waitUntil(20_000) { CurrentStrings.value === rs.tapizlabs.lms.ui.i18n.EnStrings }
                 compose.onNodeWithText(CurrentStrings.value.languageEnglish).assertIsSelected()
                 capture("settings-english")
-                compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick().assertIsSelected()
+                compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick()
+                waitSelected(CurrentStrings.value.themeDark)
                 compose.onNodeWithText(CurrentStrings.value.navHomeTab).performClick().assertIsSelected()
                 waitTag("subject-action:Objave")
                 assertBottomLabelsFit()
@@ -318,6 +325,97 @@ class LocalUiJourneyTest {
         }
     }
 
+    private fun openStudentQuizzes() {
+        waitTag("subject-action:Objave")
+        pickSubject("home-subject-picker", fixtureSubject())
+        compose.onNodeWithTag("student-home-list").performScrollToNode(hasTestTag("subject-action:Kvizovi"))
+        compose.onNodeWithTag("student-home-list").performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.6f) }
+        compose.onNodeWithTag("subject-action:Kvizovi").performClick()
+        waitTag("subject-detail-list")
+    }
+    private fun demoQuizzes() = runBlocking {
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val subject = (deps.learning().exams() as Outcome.Success).data.first { it.name.startsWith("Android QA") }.subjectId
+        (deps.quizzes().quizzes(subject) as Outcome.Success).data
+    }
+
+    @Test fun closedQuizHistoryShowsBestScoreAndDetailsWithoutStartingAnAttempt() {
+        login("student01@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val quiz = demoQuizzes().first { it.title == "Android QA Istorija zatvorena" }
+        val attempts = runBlocking { (deps.quizzes().myAttempts(quiz.id) as Outcome.Success).data }
+        val best = attempts.maxBy { it.percentage }
+        val incorrect = attempts.first { it.answers.any { answer -> !answer.isCorrect } }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            waitFor(CurrentStrings.value.navScoresTab)
+            openStudentQuizzes()
+            waitTag("quiz-history-open:${quiz.id}")
+            compose.onNodeWithTag("quiz-start:${quiz.id}").assertIsNotEnabled()
+            compose.onNodeWithTag("quiz-history-open:${quiz.id}").performScrollTo()
+            capture("student-quiz-list")
+            compose.onNodeWithTag("quiz-history-open:${quiz.id}").performClick()
+            waitTag("quiz-history-best")
+            compose.onNode(hasText(CurrentStrings.value.quizScoreFormat("1.5", "1.5")) and hasAnyAncestor(hasTestTag("quiz-history-best")), useUnmergedTree = true).assertIsDisplayed()
+            capture("student-quiz-history-best")
+            val list = compose.onNodeWithTag("quiz-history-list", useUnmergedTree = true)
+            list.performScrollToNode(hasTestTag("quiz-history-toggle:${best.attemptId}"))
+            compose.onNodeWithTag("quiz-history-toggle:${best.attemptId}").performClick()
+            compose.onNodeWithTag("quiz-history-toggle:${best.attemptId}").assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, CurrentStrings.value.accessibilityExpanded))
+            list.performScrollToNode(hasTestTag("quiz-history-answer:${best.attemptId}:${best.answers.first().questionId}"))
+            capture("student-quiz-history-correct")
+            list.performScrollToNode(hasTestTag("quiz-history-toggle:${incorrect.attemptId}"))
+            compose.onNodeWithTag("quiz-history-toggle:${incorrect.attemptId}").performClick()
+            val answerTag = "quiz-history-answer:${incorrect.attemptId}:${incorrect.answers.first().questionId}"
+            list.performScrollToNode(hasTestTag(answerTag))
+            compose.onNodeWithText(CurrentStrings.value.quizAnswerIncorrect, useUnmergedTree = true).assertIsDisplayed()
+            capture("student-quiz-history-incorrect")
+            scenario.recreate()
+            waitTag("quiz-history-list")
+            compose.onNodeWithTag("quiz-history-list", useUnmergedTree = true).performScrollToNode(hasTestTag(answerTag))
+            compose.onNodeWithTag(answerTag, useUnmergedTree = true).assertIsDisplayed()
+            androidx.test.espresso.Espresso.pressBack()
+            compose.waitUntil(20_000) { compose.onAllNodesWithTag("quiz-history-list", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+            compose.onNodeWithTag("quiz-start:${quiz.id}").assertIsNotEnabled()
+        }
+        check(runBlocking { (deps.quizzes().myAttempts(quiz.id) as Outcome.Success).data.size } == attempts.size)
+    }
+
+    @Test fun quizHistoryKeepsDeferredAnswersHiddenAndShowsEmptyStateInEnglishDark() {
+        login("student01@demo.tapiz.local")
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val deps = EntryPointAccessors.fromApplication(context, LocalTestDependencies::class.java)
+        val languages = rs.tapizlabs.lms.data.local.LanguageStore(context)
+        val original = runBlocking { languages.language.first() }
+        val quizzes = demoQuizzes()
+        val deferred = quizzes.first { it.title == "Android QA Odloženi detalji" }
+        val empty = quizzes.first { it.title == "Android QA Istorija prazna" }
+        runBlocking { languages.set(rs.tapizlabs.lms.ui.i18n.AppLanguage.EN); deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Dark) }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                compose.waitUntil(20_000) { CurrentStrings.value === rs.tapizlabs.lms.ui.i18n.EnStrings }
+                waitFor(CurrentStrings.value.navScoresTab)
+                openStudentQuizzes()
+                waitTag("quiz-history-open:${deferred.id}")
+                compose.onNodeWithTag("quiz-history-open:${deferred.id}").performScrollTo().performClick()
+                waitTag("quiz-history-best")
+                compose.onNodeWithTag("quiz-history-list", useUnmergedTree = true).performScrollToNode(hasText(CurrentStrings.value.quizHistory.feedbackUnavailable))
+                compose.onNodeWithText(CurrentStrings.value.quizHistory.feedbackUnavailable, useUnmergedTree = true).assertIsDisplayed()
+                compose.onNodeWithText("Android QA: 2 + 2?", useUnmergedTree = true).assertDoesNotExist()
+                capture("student-quiz-history-feedback-hidden-english-dark")
+                compose.onNodeWithTag("quiz-history-list", useUnmergedTree = true).performScrollToNode(hasTestTag("quiz-history-refresh"))
+                compose.onNodeWithTag("quiz-history-refresh").performClick()
+                waitTag("quiz-history-best")
+                androidx.test.espresso.Espresso.pressBack()
+                compose.waitUntil(20_000) { compose.onAllNodesWithTag("quiz-history-list", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+                compose.onNodeWithTag("quiz-history-open:${empty.id}").performScrollTo().performClick()
+                waitFor(CurrentStrings.value.quizHistory.empty)
+                compose.onNodeWithText(CurrentStrings.value.quizHistory.empty, useUnmergedTree = true).assertIsDisplayed()
+                compose.onNodeWithTag("quiz-history-best", useUnmergedTree = true).assertDoesNotExist()
+                capture("student-quiz-history-empty-english-dark")
+            }
+        } finally { runBlocking { languages.set(original); deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Light) } }
+    }
+
     @Test fun examCanBeRegisteredFromTheUi() {
         login("student01@demo.tapiz.local")
         ActivityScenario.launch(MainActivity::class.java).use {
@@ -340,14 +438,16 @@ class LocalUiJourneyTest {
             waitFor(CurrentStrings.value.navSettingsTitle)
             compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
             waitFor(CurrentStrings.value.themeDark)
-            compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick().assertIsSelected()
+            compose.onNodeWithText(CurrentStrings.value.themeDark).performScrollTo().performClick()
+            waitSelected(CurrentStrings.value.themeDark)
             capture("settings-theme-dark")
             compose.onNodeWithText(CurrentStrings.value.navHomeTab).performClick()
             waitFor(CurrentStrings.value.navScoresTab)
             waitTag("subject-action:Objave")
             capture("student-home-dark")
             compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
-            compose.onNodeWithText(CurrentStrings.value.themeLight).performScrollTo().performClick().assertIsSelected()
+            compose.onNodeWithText(CurrentStrings.value.themeLight).performScrollTo().performClick()
+            waitSelected(CurrentStrings.value.themeLight)
             compose.mainClock.advanceTimeBy(1_000)
             var lightBars = false
             compose.waitUntil(5_000) {

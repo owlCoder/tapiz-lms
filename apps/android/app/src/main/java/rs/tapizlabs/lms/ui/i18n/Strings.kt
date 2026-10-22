@@ -26,6 +26,7 @@ enum class AppLanguage(val code: String) {
  * on first read.
  */
 class Strings internal constructor() {
+    lateinit var quizHistory: QuizHistoryStrings
     lateinit var learning: LearningStrings
     lateinit var posts: PostStrings
     lateinit var webEditors: WebEditorStrings

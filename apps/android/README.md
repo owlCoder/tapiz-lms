@@ -21,7 +21,7 @@ Debug and release builds default to production at
   matching subject tab or native practical/exam flow.
 - **Subjects** — enrolled + self-enrollable lists; subject detail with attendance
   summary, **Termini** (filterable by session type / status, real recorded
-  date-time), materials (download via FileProvider), quizzes, office hours.
+  date-time), materials (download via FileProvider), quizzes with native attempt history/released feedback, office hours.
 - **Moji poeni** — readable score sheets with server-computed cells, web-matched display summaries
   and pass thresholds; teacher formula results are never added to their inputs again.
 - **Asistentski poeni** — izmena postojećih ćelija studenta direktno iz roster

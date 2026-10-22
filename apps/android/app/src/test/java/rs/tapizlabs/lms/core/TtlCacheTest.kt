@@ -107,4 +107,43 @@ class TtlCacheTest {
         } catch (actual: kotlinx.coroutines.CancellationException) { org.junit.Assert.assertSame(cancellation, actual) }
     }
 
+    @Test fun `invalidating one key preserves another key's shared in-flight load`() = runTest {
+        val cache = TtlCache<String, Int>(1_000)
+        val release = CompletableDeferred<Unit>()
+        var loads = 0
+        val first = async { cache.getOrLoad("B") { loads++; release.await(); Outcome.Success(2) } }
+        testScheduler.runCurrent()
+        cache.invalidate("A")
+        val second = async { cache.getOrLoad("B") { loads++; Outcome.Success(99) } }
+        testScheduler.runCurrent()
+        release.complete(Unit)
+        assertEquals(Outcome.Success(2), first.await())
+        assertEquals(Outcome.Success(2), second.await())
+        assertEquals(Outcome.Success(2), cache.getOrLoad("B") { loads++; Outcome.Success(99) })
+        assertEquals(1, loads)
+    }
+    @Test fun `an invalidated request cannot overwrite a newer value for that key`() = runTest {
+        val cache = TtlCache<String, Int>(1_000)
+        val release = CompletableDeferred<Unit>()
+        val old = async { cache.getOrLoad("A") { release.await(); Outcome.Success(1) } }
+        testScheduler.runCurrent()
+        cache.invalidate("A")
+        assertEquals(Outcome.Success(2), cache.getOrLoad("A") { Outcome.Success(2) })
+        release.complete(Unit); old.await()
+        assertEquals(Outcome.Success(2), cache.getOrLoad("A") { Outcome.Success(99) })
+    }
+    @Test fun `clearing cache separates new session requests from old in-flight loads`() = runTest {
+        val cache = TtlCache<String, Int>(1_000)
+        val oldRelease = CompletableDeferred<Unit>()
+        val newRelease = CompletableDeferred<Unit>()
+        val old = async { cache.getOrLoad("A") { oldRelease.await(); Outcome.Success(1) } }
+        testScheduler.runCurrent(); cache.clear()
+        val fresh = async { cache.getOrLoad("A") { newRelease.await(); Outcome.Success(2) } }
+        testScheduler.runCurrent()
+        oldRelease.complete(Unit); old.await()
+        val follower = async { cache.getOrLoad("A") { Outcome.Success(99) } }
+        testScheduler.runCurrent(); newRelease.complete(Unit)
+        assertEquals(Outcome.Success(2), fresh.await())
+        assertEquals(Outcome.Success(2), follower.await())
+    }
 }
