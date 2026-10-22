@@ -15,6 +15,8 @@ data class LearningStrings(
     val createSet: String, val setName: String, val noCards: String, val addCard: String,
     val question: String, val answer: String, val showAnswer: String, val showQuestion: String,
     val previous: String, val syllabus: String, val syllabusHint: String, val noSyllabus: String,
+    val week: (Int) -> String, val loadingMaterials: String, val retryMaterials: String,
+    val noAttachments: String, val openAttachment: String,
     val team: String, val teamHint: String, val noTeam: String,
     val transcript: String, val transcriptHint: String, val sheets: String,
 )
@@ -38,6 +40,8 @@ val SrLearning = LearningStrings(
     noCards = "Još nema kartica", addCard = "Dodaj karticu", question = "Pitanje", answer = "Odgovor",
     showAnswer = "Prikaži odgovor", showQuestion = "Prikaži pitanje", previous = "Prethodna",
     syllabus = "Plan rada", syllabusHint = "Teme i materijali po nedeljama.", noSyllabus = "Program još nije objavljen",
+    week = { "Nedelja $it" }, loadingMaterials = "Učitavanje materijala…", retryMaterials = "Učitaj materijale ponovo",
+    noAttachments = "Uz ovaj materijal još nema priloga.", openAttachment = "Otvori prilog",
     team = "Moj tim", teamHint = "Članovi tima na izabranom predmetu.", noTeam = "Još nisi u timu za ovaj predmet",
     transcript = "Pregled studija", transcriptHint = "Prisustvo, liste poena i prijavljeni ispiti kroz sve predmete.", sheets = "Liste poena",
 )
@@ -60,6 +64,8 @@ val EnLearning = LearningStrings(
     noCards = "No cards yet", addCard = "Add card", question = "Question", answer = "Answer",
     showAnswer = "Show answer", showQuestion = "Show question", previous = "Previous",
     syllabus = "Syllabus", syllabusHint = "Weekly topics and materials.", noSyllabus = "The syllabus has not been published yet",
+    week = { "Week $it" }, loadingMaterials = "Loading materials…", retryMaterials = "Retry materials",
+    noAttachments = "This material has no attachments yet.", openAttachment = "Open attachment",
     team = "My team", teamHint = "Team members for the selected subject.", noTeam = "You have not joined a team for this subject yet",
     transcript = "Study overview", transcriptHint = "Attendance, score sheets and registered exams across all subjects.", sheets = "Score sheets",
 )

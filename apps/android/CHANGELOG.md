@@ -7,6 +7,17 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.7-a] — 2026-10-22
+
+### Added
+- Open linked materials directly from each syllabus week, with native descriptions and all attachment actions, including materials without files. Serbian/English, light/dark and restored detail selection.
+
+### Changed
+- Resolve links using one subject-wide materials read, shared with the existing materials cache; skip the read when no week has links. Missing and unpublished links are omitted like the web.
+- Preserve material folder/publication fields, index linked materials once, map syllabus DTOs directly, coalesce refresh/download taps and cancel work when changing subjects or closing a detail. Failed materials reads can retry without reloading weeks.
+- Keep plan-gated materials locked while syllabus topics remain readable. Fetch signed attachment URLs only on tap.
+- Release 1.221026.7-a, versionCode 51; delivery on main.
+
 ## [1.221026.6-a] — 2026-10-22
 
 ### Added

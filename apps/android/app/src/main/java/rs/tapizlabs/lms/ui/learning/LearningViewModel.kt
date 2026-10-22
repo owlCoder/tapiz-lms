@@ -22,7 +22,7 @@ data class LearningState(
     val calendar: List<AcademicEvent> = emptyList(),
     val subjects: List<Subject> = emptyList(), val subjectId: Int? = null,
     val exams: List<ExamTerm> = emptyList(), val personal: List<StudySet> = emptyList(),
-    val published: List<StudySet> = emptyList(), val weeks: List<SyllabusWeek> = emptyList(),
+    val published: List<StudySet> = emptyList(),
     val team: StudyTeam? = null, val attendance: List<AttendanceSummary> = emptyList(),
     val sheetCounts: Map<Int, Int> = emptyMap(), val conflict: ExamTerm? = null,
     val openSet: StudySet? = null, val openPublished: Boolean = false,
@@ -50,7 +50,7 @@ class LearningViewModel @Inject constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             if (refresh && mode == "flashcards") flashcards.refreshFlashcards()
-            _state.update { it.copy(loading = true, error = null, weeks = emptyList(), team = null, published = emptyList()) }
+            _state.update { it.copy(loading = true, error = null, team = null, published = emptyList()) }
             if (mode == "academic-calendar") {
                 repo.academicCalendar().applyResult { copy(calendar = it) }
                 _state.update { it.copy(loading = false) }
@@ -72,7 +72,6 @@ class LearningViewModel @Inject constructor(
                     personal.await().applyResult { copy(personal = it) }
                     published.await()?.applyResult { copy(published = it) }
                 }
-                "syllabus" -> selected?.let { repo.syllabus(it).applyResult { copy(weeks = it) } }
                 "team" -> selected?.let { repo.team(it).applyResult { copy(team = it) } }
                 "transcript" -> {
                     val attendance = async { repo.attendanceSummary() }

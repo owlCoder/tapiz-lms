@@ -61,14 +61,14 @@ android {
         minSdk = 26
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 50
+        versionCode = 51
         // Versioning scheme: major is always 1, followed by build date DDMMYY,
         // plus a platform suffix — "-a" for Android, "-w" for web — e.g.
         // "1.120726-a" for 2026-07-12. An optional ".N" same-day build counter
         // is added for a same-day re-release, e.g. "1.120726.1-a". versionCode
         // still increments normally (Play Store requires a monotonically
         // increasing integer regardless of versionName format).
-        versionName = "1.221026.6-a"
+        versionName = "1.221026.7-a"
 
     }
 

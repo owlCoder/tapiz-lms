@@ -226,6 +226,8 @@ private fun toMaterial(row: MaterialGetBySubjectGrouped200ResponseInner): Materi
     title = row.title,
     description = row.description,
     category = row.folder,
+    folder = row.folder,
+    isPublished = row.isPublished,
     isVisible = row.isPublished,
     createdAt = row.createdAt,
     attachments = row.attachments.map(::toMaterialAttachment),

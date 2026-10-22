@@ -179,3 +179,10 @@ rules and navigation.
   device descriptions, new-device flags and truncated network prefixes.
 - LocalDeviceSession is an instrumentation-only independent client for DEMO browser sessions;
   tests verify actual access/refresh rejection and ownership instead of just hiding a row.
+
+## Syllabus linked materials (2026-10-22, 1.221026.7-a / versionCode 51)
+
+- The existing student subject Plan rada entry opens `ui/syllabus`, retaining standalone and embedded layout support. Weekly cards now expose the web's material links through a native description/attachments sheet.
+- `SyllabusAccess` / `SyllabusRepository` reuse enrolled subjects, generated syllabus reads, the existing student grouped materials cache and the material signed-URL endpoint. Fetch materials only if weeks contain links; index once and never fetch details individually. Direct syllabus mapping replaces JSON round trips.
+- ViewModel coalesces active refresh/download work, cancels obsolete subject/detail jobs, retains selection through SavedStateHandle and refreshes only materials on partial retry. A 403 drops linked material data and displays the shared LockedPanel/UpsellSheet; weekly topics remain visible.
+- Instrumentation fixtures create their own DEMO materials/week, use local storage and remove exact created IDs. External viewer handoff is captured by an ActivityMonitor after a real signed-URL request; a separate test downloads both PDF bodies.

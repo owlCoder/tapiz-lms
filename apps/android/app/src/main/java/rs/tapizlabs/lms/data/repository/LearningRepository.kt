@@ -39,7 +39,7 @@ class LearningRepository @Inject constructor(
         exams.examUnregister(id).bodyOrThrow(); Unit
     }
     suspend fun syllabus(subjectId: Int): Outcome<List<SyllabusWeek>> = apiCall {
-        syllabus.syllabusList(subjectId).bodyOrThrow().map { it.model() }
+        syllabus.syllabusList(subjectId).bodyOrThrow().map { it.toSyllabusWeek() }
     }
     suspend fun team(subjectId: Int): Outcome<StudyTeam?> = apiCall {
         val response = raw.myTeamRaw(subjectId)

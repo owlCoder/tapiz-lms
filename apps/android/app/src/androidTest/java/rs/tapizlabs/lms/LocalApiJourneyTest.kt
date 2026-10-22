@@ -500,6 +500,25 @@ class LocalApiJourneyTest {
         assertNotEquals(refresh, deps.tokens().currentRefreshToken())
     }
 
+    @Test fun syllabusLinksResolveVisibleMaterialsAndEveryLocalAttachment(): Unit = runBlocking {
+        LocalSyllabusFixture(deps).use { fixture ->
+            fixture.create()
+            deps.auth().logout(); student()
+            val week = deps.syllabus().weeks(fixture.subjectId).ok().single { it.id == fixture.weekId }
+            assertTrue(week.materialIds.containsAll(listOf(fixture.linked.id, fixture.textOnly.id, fixture.hidden, fixture.deleted)))
+            val visible = deps.syllabus().materials(fixture.subjectId, refresh = true).ok()
+            assertTrue(visible.any { it.id == fixture.textOnly.id && it.attachments.isEmpty() })
+            assertTrue(visible.none { it.id == fixture.hidden || it.id == fixture.deleted })
+            assertEquals("Android QA Plan", visible.single { it.id == fixture.linked.id }.folder)
+            val files = visible.single { it.id == fixture.linked.id }.attachments
+            assertEquals(2, files.size)
+            files.forEach { file ->
+                val url = deps.materials().download(file.id).ok()
+                assertTrue(downloadedBytes(url).decodeToString().startsWith("%PDF"))
+            }
+        }
+    }
+
     @Test fun assistantMaterialUploadIsVisibleToStudentAndCanBeDeleted(): Unit = runBlocking {
         assistant()
         val subject = deps.subjects().subjects(false).ok().first { it.code.startsWith("DEMO-") }

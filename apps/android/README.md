@@ -28,7 +28,7 @@ Debug and release builds default to production at
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Learning** — exam registration/conflicts, personal and published flashcards, revocable public
-  links for personal sets (create/copy/renew/revoke), syllabus,
+  links for personal sets (create/copy/renew/revoke), syllabus with linked material descriptions and all attachments,
   team, academic calendar and study overview. Heavy editors and transcript PDF stay on the web.
 - **Assistant teams** — create/rename/delete teams, inspect member indices, search and bulk-add
   unassigned enrolled students, remove members with confirmation. Available from subject details

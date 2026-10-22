@@ -5,7 +5,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -27,7 +26,8 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
 fun LearningScreen(mode: String, onBack: () -> Unit, subjectId: Int? = null) {
-    LearningPanel(mode, subjectId, onBack)
+    if (mode == "syllabus") rs.tapizlabs.lms.ui.syllabus.SyllabusPanel(subjectId, onBack)
+    else LearningPanel(mode, subjectId, onBack)
 }
 
 /** A bounded list also works inside a subject tab; each mode/subject gets its own state. */
@@ -43,7 +43,6 @@ fun LearningPanel(
     val title = when (mode) {
         "academic-calendar" -> copy.calendar
         "flashcards" -> copy.flashcards
-        "syllabus" -> copy.syllabus
         "team" -> copy.team
         "transcript" -> copy.transcript
         else -> copy.exams
@@ -51,7 +50,6 @@ fun LearningPanel(
     val hint = when (mode) {
         "academic-calendar" -> copy.calendarHint
         "flashcards" -> copy.cardsHint
-        "syllabus" -> copy.syllabusHint
         "team" -> copy.teamHint
         "transcript" -> copy.transcriptHint
         else -> copy.examsHint
@@ -59,7 +57,6 @@ fun LearningPanel(
     val icon = when (mode) {
         "flashcards" -> Icons.Outlined.Style
         "team" -> Icons.Outlined.Groups
-        "syllabus" -> Icons.AutoMirrored.Outlined.MenuBook
         "transcript" -> Icons.Outlined.Description
         else -> Icons.Outlined.Event
     }
@@ -117,13 +114,6 @@ fun LearningPanel(
                         items(state.published, key = { "published:${it.id}" }) { set ->
                             NavigationCard(set.name, copy.cardCount(set.cardCount), { vm.open(set, true) })
                         }
-                    }
-                    "syllabus" -> {
-                        if (state.weeks.isEmpty()) item { EmptyState(copy.noSyllabus, copy.syllabusHint, icon) }
-                        items(state.weeks.sortedBy { it.weekNumber }, key = { "week:${it.id}" }) { week -> ContentCard {
-                            Text("${week.weekNumber}. ${week.title}", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                            if (week.description.isNotBlank()) HtmlText(week.description)
-                        } }
                     }
                     "team" -> {
                         val team = state.team

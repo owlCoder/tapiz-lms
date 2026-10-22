@@ -48,3 +48,7 @@ data class StudyShareLink(val token: String, val expiresAt: String? = null) {
     fun publicUrl(webBaseUrl: String): String = webBaseUrl.toHttpUrl().newBuilder()
         .addPathSegments("public/flashcard-sets").addPathSegment(token).build().toString()
 }
+
+internal fun rs.tapizlms.sdk.generated.models.SyllabusList200ResponseInner.toSyllabusWeek() = SyllabusWeek(
+    id, weekNumber, title, description, materialIds,
+)

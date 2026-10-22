@@ -10,7 +10,7 @@
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
   - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. A small fallback surface (~160 lines) for endpoints not in the generated client: 2FA/TOTP, `licenseCurrentRaw` (raw-body workaround), nullable `flashcardShareRaw`/`myTeamRaw`/`mySubmissionRaw`/`myFormResponse`, multipart practical/material file uploads, `downloadAttachment`, the `knowledge` (quiz) domain, `renameDocument`, and student forms (`studentFormView`/`myFormResponse`/`submitFormAuth`). Everything else is on the generated `:sdk-android` client (same `Retrofit`/`OkHttpClient` instance — `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` also stay hand-written — their legacy number-or-numeric-string request bodies aren't representable in Kotlin codegen (see root `tapiz-lms/MAP.md` codegen gotchas).
   - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
-  - `ui/<feature>/` — `auth`, `home`, `agenda` (student seven-day API agenda), `learning` (exams/cards/syllabus/team/study overview/academic calendar), `posts` (full posts/polls and assistant actions), `materials` (paged reads and uploads), `practical` (student submissions and assistant grading), `personalization` (shared role tools/pins/home customization), `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
+  - `ui/<feature>/` — `auth`, `home`, `agenda` (student seven-day API agenda), `learning` (exams/cards/team/study overview/academic calendar), `syllabus` (weekly topics with linked materials and attachment actions), `posts` (full posts/polls and assistant actions), `materials` (paged reads and uploads), `practical` (student submissions and assistant grading), `personalization` (shared role tools/pins/home customization), `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`, the single current web palette), bundled `res/font/inter_variable.ttf`.
 - `docs/` (+ `docs/archive/`) — `PROJECT_MEMORY.md` and historical decision notes.
 - `gradle/` + `gradle/wrapper/` — this app's own Gradle wrapper.
 - `play-store-assets/`
@@ -108,3 +108,9 @@ A successful other-device revoke performs one authoritative list refresh. Curren
 AuthRepository.logout through SessionCleaner, including profile and session cache cleanup, with no
 post-revoke protected read. `AndroidClientIdentity` marks API and authenticator refresh requests with
 coarse app identity. `ApiUuidSerializer` handles generated contextual session UUIDs in NetworkModule.
+
+## Syllabus material links (2026-10-22)
+
+- `ui/syllabus/SyllabusPanel` / `SyllabusViewModel` handle the existing syllabus learning route.
+- `SyllabusRepository` combines generated syllabus reads with StudentRepository's shared subject materials cache and MaterialRepository's uncached signed attachment URLs. There are no per-week or material-detail reads.
+- Links resolve only against the student-visible subject response; unknown/deleted/draft IDs are skipped. Materials failures/locks do not hide the weekly topics. Explicit refresh invalidates only this subject's materials.
