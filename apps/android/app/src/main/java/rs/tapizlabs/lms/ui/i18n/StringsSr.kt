@@ -12,6 +12,7 @@ val SrStrings: Strings = Strings().apply {
     applySrExperience(this)
     quizHistory = SrQuizHistory
     teams = SrTeams
+    accountAccess = SrAccountAccess
     learning = SrLearning
     posts = SrPosts
     webEditors = SrWebEditors

@@ -12,7 +12,8 @@ fun AssistantSettingsScreen(
     onOpenLicense: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenNotificationPreferences: () -> Unit,
+    onOpenAccountAccess: () -> Unit,
     appLockVm: AppLockSettingsViewModel,
 ) {
-    SettingsScreen(onOpenAbout, onScanLogin, onOpenProfile, assistant = true, onOpenNotificationPreferences = onOpenNotificationPreferences, onOpenLicense = onOpenLicense, appLockVm = appLockVm)
+    SettingsScreen(onOpenAccountAccess = onOpenAccountAccess, onOpenAbout = onOpenAbout, onScanLogin = onScanLogin, onOpenProfile = onOpenProfile, assistant = true, onOpenNotificationPreferences = onOpenNotificationPreferences, onOpenLicense = onOpenLicense, appLockVm = appLockVm)
 }

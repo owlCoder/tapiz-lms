@@ -37,6 +37,9 @@ Debug and release builds default to production at
   file uploads, student submissions and assistant grading.
 - **Notifications** — bottom-sheet inbox, unread badge and native destinations; category/channel
   preferences with a persistent Save action, unsaved draft indication and independent snooze.
+- **Sign-ins and devices** — shared settings entry for both roles, active/current devices,
+  individual or bulk sign-out with confirmation and sign-in history. Search locally; read live
+  state on opening/resume, with no disk activity cache. Ending this device clears local login data.
 - **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery, searchable settings, theme,
   compact spacing, high contrast, home customization, "O aplikaciji" (identity and build information).
 

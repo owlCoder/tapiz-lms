@@ -25,6 +25,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val NOTIFICATION_PREFERENCES = "notification-preferences"
     const val NEWS = "news"
+    const val ACCOUNT_ACCESS = "account-access"
     const val SECURITY = "security"
     const val SCORES = "scores"
     const val PRACTICAL = "practical/{subjectId}"

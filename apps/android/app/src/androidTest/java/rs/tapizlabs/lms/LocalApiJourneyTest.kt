@@ -98,6 +98,50 @@ class LocalApiJourneyTest {
         assertEquals(before.associateBy { it.id }, deps.teams().teams(subject.id).ok().associateBy { it.id })
     }
 
+    @Test fun accountDevicesRevokeOtherBulkCurrentAndRejectForeignOwner(): Unit = runBlocking {
+        deps.auth().login("student24@demo.tapiz.local", "DemoLozinka123!").ok()
+        assertEquals("student24@demo.tapiz.local", deps.auth().profile().ok().email)
+        LocalDeviceSession.open("student24@demo.tapiz.local").use { extra ->
+            LocalDeviceSession.open("student23@demo.tapiz.local").use { foreign ->
+                val rows = deps.accountAccess().sessions().ok()
+                val current = rows.single { it.isCurrent }
+                assertEquals("Android app", current.clientName)
+                assertTrue(rows.any { it.id == extra.id && !it.isCurrent })
+                val history = deps.accountAccess().history().ok()
+                assertTrue(history.any { it.device == "Tapiz aplikacija" && it.method == "password" })
+                assertTrue(history.map { it.id }.toSet().intersect(foreign.historyIds()).isEmpty())
+                assertEquals(403, (deps.accountAccess().revoke(rs.tapizlabs.lms.data.model.DeviceSession(foreign.id)) as Outcome.Failure).code)
+                assertEquals(200, foreign.status())
+                deps.accountAccess().revoke(rows.single { it.id == extra.id }).ok()
+                assertEquals(401, extra.status()); assertEquals(401, extra.refreshStatus())
+                LocalDeviceSession.open("student24@demo.tapiz.local").use { second ->
+                    LocalDeviceSession.open("student24@demo.tapiz.local", firefox = true).use { third ->
+                        deps.accountAccess().revokeOthers().ok()
+                        assertEquals(401, second.status()); assertEquals(401, third.status())
+                        val remaining = deps.accountAccess().sessions().ok()
+                        assertEquals(1, remaining.size); assertEquals(current.id, remaining.single().id)
+                        assertTrue(remaining.single().isCurrent)
+                    }
+                }
+                deps.accountAccess().revoke(current).ok()
+                assertNull(deps.tokens().current()); assertNull(deps.tokens().currentRefreshToken())
+                deps.auth().login("student23@demo.tapiz.local", "DemoLozinka123!").ok()
+                assertEquals("student23@demo.tapiz.local", deps.auth().profile().ok().email)
+            }
+        }
+    }
+
+    @Test fun assistantAccountDevicesAndHistoryUseTheSameNativeContracts(): Unit = runBlocking {
+        assistant()
+        LocalDeviceSession.open("asistent@demo.tapiz.local").use { extra ->
+            val rows = deps.accountAccess().sessions().ok()
+            assertEquals("Android app", rows.single { it.isCurrent }.clientName)
+            assertTrue(deps.accountAccess().history().ok().isNotEmpty())
+            deps.accountAccess().revoke(rows.single { it.id == extra.id }).ok()
+            assertEquals(401, extra.status()); assertTrue(deps.accountAccess().sessions().ok().any { it.isCurrent })
+        }
+    }
+
     @Test fun studentSubjectsAttendanceAndProfile(): Unit = runBlocking {
         student()
         assertTrue(deps.auth().profile().ok().email.orEmpty().endsWith("@demo.tapiz.local"))

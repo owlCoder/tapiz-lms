@@ -102,10 +102,14 @@ All URIs are relative to */api*
 | *AuthApi* | [**authGetAdminProfile**](docs/AuthApi.md#authgetadminprofile) | **GET** auth/admin-profile |  |
 | *AuthApi* | [**authGetStudentEmailPreferences**](docs/AuthApi.md#authgetstudentemailpreferences) | **GET** auth/student-email-preferences |  |
 | *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** auth/student-profile |  |
+| *AuthApi* | [**authListActiveSessions**](docs/AuthApi.md#authlistactivesessions) | **GET** auth/sessions |  |
 | *AuthApi* | [**authLogin**](docs/AuthApi.md#authlogin) | **POST** auth/login |  |
 | *AuthApi* | [**authRefresh**](docs/AuthApi.md#authrefresh) | **POST** auth/refresh |  |
 | *AuthApi* | [**authRegister**](docs/AuthApi.md#authregister) | **POST** auth/register |  |
 | *AuthApi* | [**authRequestPasswordReset**](docs/AuthApi.md#authrequestpasswordreset) | **POST** auth/request-password-reset |  |
+| *AuthApi* | [**authRevokeActiveSession**](docs/AuthApi.md#authrevokeactivesession) | **DELETE** auth/sessions/{id} |  |
+| *AuthApi* | [**authRevokeOtherActiveSessions**](docs/AuthApi.md#authrevokeotheractivesessions) | **POST** auth/sessions/revoke-others |  |
+| *AuthApi* | [**authSignInHistory**](docs/AuthApi.md#authsigninhistory) | **GET** auth/sign-ins |  |
 | *AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** auth/toggle-2fa |  |
 | *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** auth/2fa-status |  |
 | *AuthApi* | [**authUpdateStudentEmailPreferences**](docs/AuthApi.md#authupdatestudentemailpreferences) | **PATCH** auth/student-email-preferences |  |
@@ -341,6 +345,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthGetStudentEmailPreferences200Response](docs/AuthGetStudentEmailPreferences200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AuthListActiveSessions200ResponseInner](docs/AuthListActiveSessions200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.AuthLogin200Response](docs/AuthLogin200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthLogin200ResponseOneOf](docs/AuthLogin200ResponseOneOf.md)
  - [rs.tapizlms.sdk.generated.models.AuthLogin200ResponseOneOf1](docs/AuthLogin200ResponseOneOf1.md)
@@ -353,6 +358,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AuthRegisterRequest](docs/AuthRegisterRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthRegisterRequestIndexNumber](docs/AuthRegisterRequestIndexNumber.md)
  - [rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest](docs/AuthRequestPasswordResetRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AuthSignInHistory200ResponseInner](docs/AuthSignInHistory200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.AuthToggle2faRequest](docs/AuthToggle2faRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthUpdateStudentEmailPreferencesRequest](docs/AuthUpdateStudentEmailPreferencesRequest.md)

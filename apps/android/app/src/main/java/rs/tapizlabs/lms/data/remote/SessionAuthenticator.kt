@@ -25,7 +25,7 @@ class SessionAuthenticator @Inject constructor(
     private val json: Json,
 ) : Authenticator {
     private val refreshLock = Any()
-    private val refreshClient = OkHttpClient.Builder().apply {
+    private val refreshClient = OkHttpClient.Builder().addInterceptor(AndroidClientIdentity).apply {
         if (BuildConfig.LOCAL_TEST_MODE) {
             addInterceptor(rs.tapizlabs.lms.core.LocalTestNetworkGuard())
             followRedirects(false)

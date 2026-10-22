@@ -12,6 +12,7 @@ import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest
 import rs.tapizlms.sdk.generated.models.AuthGetAdminProfile200Response
 import rs.tapizlms.sdk.generated.models.AuthGetStudentEmailPreferences200Response
 import rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response
+import rs.tapizlms.sdk.generated.models.AuthListActiveSessions200ResponseInner
 import rs.tapizlms.sdk.generated.models.AuthLogin200Response
 import rs.tapizlms.sdk.generated.models.AuthLoginRequest
 import rs.tapizlms.sdk.generated.models.AuthRefreshRequest
@@ -19,6 +20,7 @@ import rs.tapizlms.sdk.generated.models.AuthRegister201Response
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.AuthRegisterRequest
 import rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest
+import rs.tapizlms.sdk.generated.models.AuthSignInHistory200ResponseInner
 import rs.tapizlms.sdk.generated.models.AuthToggle2faRequest
 import rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response
 import rs.tapizlms.sdk.generated.models.AuthUpdateStudentEmailPreferencesRequest
@@ -101,6 +103,20 @@ interface AuthApi {
     suspend fun authGetStudentProfile(): Response<AuthGetStudentProfile200Response>
 
     /**
+     * GET auth/sessions
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [kotlin.collections.List<AuthListActiveSessions200ResponseInner>]
+     */
+    @GET("auth/sessions")
+    suspend fun authListActiveSessions(): Response<kotlin.collections.List<AuthListActiveSessions200ResponseInner>>
+
+    /**
      * POST auth/login
      * 
      * 
@@ -157,6 +173,51 @@ interface AuthApi {
      */
     @POST("auth/request-password-reset")
     suspend fun authRequestPasswordReset(@Body authRequestPasswordResetRequest: AuthRequestPasswordResetRequest): Response<AuthRegister201Response>
+
+    /**
+     * DELETE auth/sessions/{id}
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param id 
+     * @return [AuthRegister201Response]
+     */
+    @DELETE("auth/sessions/{id}")
+    suspend fun authRevokeActiveSession(@Path("id") id: java.util.UUID): Response<AuthRegister201Response>
+
+    /**
+     * POST auth/sessions/revoke-others
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/sessions/revoke-others")
+    suspend fun authRevokeOtherActiveSessions(): Response<AuthRegister201Response>
+
+    /**
+     * GET auth/sign-ins
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 500: Error
+     *
+     * @return [kotlin.collections.List<AuthSignInHistory200ResponseInner>]
+     */
+    @GET("auth/sign-ins")
+    suspend fun authSignInHistory(): Response<kotlin.collections.List<AuthSignInHistory200ResponseInner>>
 
     /**
      * POST auth/toggle-2fa

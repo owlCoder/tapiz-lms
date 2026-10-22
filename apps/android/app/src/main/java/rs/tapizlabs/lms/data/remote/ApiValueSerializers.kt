@@ -31,3 +31,10 @@ object ApiDateTimeSerializer : KSerializer<OffsetDateTime> {
     override fun deserialize(decoder: Decoder): OffsetDateTime = OffsetDateTime.parse(decoder.decodeString())
     override fun serialize(encoder: Encoder, value: OffsetDateTime) = encoder.encodeString(value.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
 }
+
+/** UUID fields in generated auth sessions are contextual, just like the date/decimal values. */
+object ApiUuidSerializer : kotlinx.serialization.KSerializer<java.util.UUID> {
+    override val descriptor = kotlinx.serialization.descriptors.PrimitiveSerialDescriptor("UUID", kotlinx.serialization.descriptors.PrimitiveKind.STRING)
+    override fun serialize(encoder: kotlinx.serialization.encoding.Encoder, value: java.util.UUID) = encoder.encodeString(value.toString())
+    override fun deserialize(decoder: kotlinx.serialization.encoding.Decoder): java.util.UUID = java.util.UUID.fromString(decoder.decodeString())
+}

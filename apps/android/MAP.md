@@ -100,3 +100,11 @@ use SavedStateHandle. List reads coalesce for 30 seconds; CacheModule clears the
 Mutations patch the visible list from API responses and invalidate only that subject's cache.
 The enrollment roster loads on picker opening; explicit picker refresh clears the roster cache.
 Bulk additions never move students from another team, and deletions preserve subject enrollment.
+
+Account access (2026-10-22): `ui/accountaccess` / `AccountAccessRepository` consume four generated
+AuthApi operations. Both Settings routes expose Sign-ins and devices. Screen-local tab snapshots
+load lazily, share active refreshes and revalidate the selected tab on resume; no disk/TTL activity cache.
+A successful other-device revoke performs one authoritative list refresh. Current-device revoke uses
+AuthRepository.logout through SessionCleaner, including profile and session cache cleanup, with no
+post-revoke protected read. `AndroidClientIdentity` marks API and authenticator refresh requests with
+coarse app identity. `ApiUuidSerializer` handles generated contextual session UUIDs in NetworkModule.

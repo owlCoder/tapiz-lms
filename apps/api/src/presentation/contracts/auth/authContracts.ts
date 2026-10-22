@@ -366,7 +366,7 @@ export const listActiveSessionsContract = defineContract({
   path: "/sessions",
   security: { type: "bearer", roles: ["student", "assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({ 200: { json: z.array(activeSessionSchema) } }, [401, 403]),
 });
@@ -378,7 +378,7 @@ export const revokeActiveSessionContract = defineContract({
   path: "/sessions/:id",
   security: { type: "bearer", roles: ["student", "assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: sessionFamilyParamSchema },
   responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
 });
@@ -390,7 +390,7 @@ export const revokeOtherActiveSessionsContract = defineContract({
   path: "/sessions/revoke-others",
   security: { type: "bearer", roles: ["student", "assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
 });

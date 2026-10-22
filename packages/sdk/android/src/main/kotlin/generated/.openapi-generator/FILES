@@ -69,6 +69,7 @@ docs/AuthDeactivateStudentAccountRequest.md
 docs/AuthGetAdminProfile200Response.md
 docs/AuthGetStudentEmailPreferences200Response.md
 docs/AuthGetStudentProfile200Response.md
+docs/AuthListActiveSessions200ResponseInner.md
 docs/AuthLogin200Response.md
 docs/AuthLogin200ResponseOneOf.md
 docs/AuthLogin200ResponseOneOf1.md
@@ -81,6 +82,7 @@ docs/AuthRegister400Response.md
 docs/AuthRegisterRequest.md
 docs/AuthRegisterRequestIndexNumber.md
 docs/AuthRequestPasswordResetRequest.md
+docs/AuthSignInHistory200ResponseInner.md
 docs/AuthToggle2faRequest.md
 docs/AuthTwoFAStatus200Response.md
 docs/AuthUpdateStudentEmailPreferencesRequest.md
@@ -394,6 +396,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountReq
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthGetAdminProfile200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentEmailPreferences200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentProfile200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthListActiveSessions200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200ResponseOneOf.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200ResponseOneOf1.kt
@@ -406,6 +409,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister400Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestIndexNumber.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthRequestPasswordResetRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthSignInHistory200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthToggle2faRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthTwoFAStatus200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthUpdateStudentEmailPreferencesRequest.kt
@@ -671,6 +675,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountReq
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetAdminProfile200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentEmailPreferences200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentProfile200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthListActiveSessions200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200ResponseOneOf1Test.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200ResponseOneOf2Test.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthLogin200ResponseOneOfTest.kt
@@ -683,6 +688,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegister400ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestIndexNumberTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRegisterRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthRequestPasswordResetRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthSignInHistory200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthToggle2faRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthTwoFAStatus200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthUpdateStudentEmailPreferencesRequestTest.kt

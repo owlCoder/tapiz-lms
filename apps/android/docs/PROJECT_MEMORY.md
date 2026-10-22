@@ -161,3 +161,21 @@ rules and navigation.
 - The assistant catalog/pins and subject details both navigate natively to Teams. Archived
   subject links remain bound to that subject; labels include academic year/program.
 - Team randomization and team score tables remain on the web, using the same contracts.
+
+## Sign-ins and devices (2026-10-22, 1.221026.6-a / versionCode 50)
+
+- Both roles open `ui/accountaccess` from shared Settings. Active devices and sign-in history
+  use separate lazy tabs, search and explicit refresh, with confirmation for sign-outs.
+- `isCurrent` comes only from the API. Bulk sign-out is shown only with a current marker and
+  another active session. A current-device revoke clears local auth/profile/session caches
+  using the existing AuthRepository.logout flow, then root navigation returns to login.
+- `AccountAccessRepository` maps generated DTOs directly in `data/model/AccountAccessModels`;
+  no encode/decode round trip and no persisted activity. AuthApi UUIDs require ApiUuidSerializer.
+- `AccountAccessViewModel` shares in-flight reads, reuses only its current screen's tab snapshot,
+  and revalidates on resume. Other-device mutations reconcile once because their envelopes
+  contain no remaining-device data; current-device revoke never reloads a revoked identity.
+- API and refresh clients use AndroidClientIdentity (x-tapiz-client=android and a coarse app
+  User-Agent). No hardware/device identifier is added. History displays only API-provided
+  device descriptions, new-device flags and truncated network prefixes.
+- LocalDeviceSession is an instrumentation-only independent client for DEMO browser sessions;
+  tests verify actual access/refresh rejection and ownership instead of just hiding a row.

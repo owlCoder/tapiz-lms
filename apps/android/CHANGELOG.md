@@ -7,6 +7,19 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.6-a] — 2026-10-22
+
+### Added
+- Native Sign-ins and devices for students and assistants: active devices, last activity/expiry, current-device badge, individual/bulk sign-out with confirmation, and sign-in history.
+- Search by device/network/method, independent loading/error/empty states, state retained across activity recreation, Serbian/English screens and shared settings navigation.
+
+### Changed
+- Load each security tab only when opened; coalesce refreshes, refresh the selected tab on resume and reconcile devices once after revoking another session. Activity is never cached on disk.
+- Map generated activity DTOs directly to display models. Register the generated UUID serializer and expose four existing auth operations to the Kotlin SDK.
+- Identify LMS Android requests and refreshes with a coarse app header, so sign-ins are recognized as the Android app rather than a web browser.
+- Revoking this device uses the existing local logout cleanup, including the cached profile, and returns to login without an extra request under the revoked identity.
+- Release 1.221026.6-a, versionCode 50; delivery on main.
+
 ## [1.221026.5-a] — 2026-10-22
 
 ### Added

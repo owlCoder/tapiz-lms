@@ -83,6 +83,7 @@ internal fun AuthenticatedNavHost(
                 onScanLogin = onScanLogin,
                 onOpenProfile = onOpenProfile,
                     onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
+                onOpenAccountAccess = { navController.navigate(Routes.ACCOUNT_ACCESS) },
                 appLockVm = appLockVm,
             )
         }
@@ -100,6 +101,7 @@ internal fun AuthenticatedNavHost(
             }
         }
 
+        composable(Routes.ACCOUNT_ACCESS) { rs.tapizlabs.lms.ui.accountaccess.AccountAccessScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.NOTIFICATION_PREFERENCES) {
                 rs.tapizlabs.lms.ui.notifications.NotificationPreferencesScreen(onBack = { navController.popBackStack() })
             }

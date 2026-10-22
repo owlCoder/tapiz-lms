@@ -177,11 +177,13 @@ internal fun AssistantScaffold(
                     onScanLogin = { scanLoginOpen = true },
                     onOpenLicense = { licenseOpen = true },
                     onOpenProfile = { profileOpen = true },
+                    onOpenAccountAccess = { navController.navigate(Routes.ACCOUNT_ACCESS) },
                     onOpenNotificationPreferences = { navController.navigate(Routes.NOTIFICATION_PREFERENCES) },
                     appLockVm = appLockVm,
                 )
             }
 
+            composable(Routes.ACCOUNT_ACCESS) { rs.tapizlabs.lms.ui.accountaccess.AccountAccessScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.LEARNING) {
                 rs.tapizlabs.lms.ui.learning.LearningScreen("academic-calendar", { navController.popBackStack() })
             }

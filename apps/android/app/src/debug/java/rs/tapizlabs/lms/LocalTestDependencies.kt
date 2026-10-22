@@ -9,6 +9,7 @@ import rs.tapizlabs.lms.data.repository.*
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface LocalTestDependencies {
+    fun accountAccess(): AccountAccessRepository
     fun teams(): TeamsRepository
     fun materials(): MaterialRepository
     fun practical(): PracticalRepository

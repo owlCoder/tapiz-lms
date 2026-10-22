@@ -9,10 +9,14 @@ All URIs are relative to */api*
 | [**authGetAdminProfile**](AuthApi.md#authGetAdminProfile) | **GET** auth/admin-profile |  |
 | [**authGetStudentEmailPreferences**](AuthApi.md#authGetStudentEmailPreferences) | **GET** auth/student-email-preferences |  |
 | [**authGetStudentProfile**](AuthApi.md#authGetStudentProfile) | **GET** auth/student-profile |  |
+| [**authListActiveSessions**](AuthApi.md#authListActiveSessions) | **GET** auth/sessions |  |
 | [**authLogin**](AuthApi.md#authLogin) | **POST** auth/login |  |
 | [**authRefresh**](AuthApi.md#authRefresh) | **POST** auth/refresh |  |
 | [**authRegister**](AuthApi.md#authRegister) | **POST** auth/register |  |
 | [**authRequestPasswordReset**](AuthApi.md#authRequestPasswordReset) | **POST** auth/request-password-reset |  |
+| [**authRevokeActiveSession**](AuthApi.md#authRevokeActiveSession) | **DELETE** auth/sessions/{id} |  |
+| [**authRevokeOtherActiveSessions**](AuthApi.md#authRevokeOtherActiveSessions) | **POST** auth/sessions/revoke-others |  |
+| [**authSignInHistory**](AuthApi.md#authSignInHistory) | **GET** auth/sign-ins |  |
 | [**authToggle2fa**](AuthApi.md#authToggle2fa) | **POST** auth/toggle-2fa |  |
 | [**authTwoFAStatus**](AuthApi.md#authTwoFAStatus) | **GET** auth/2fa-status |  |
 | [**authUpdateStudentEmailPreferences**](AuthApi.md#authUpdateStudentEmailPreferences) | **PATCH** auth/student-email-preferences |  |
@@ -222,6 +226,43 @@ Configure bearerAuth:
 //import rs.tapizlms.sdk.generated.models.*
 
 val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : kotlin.collections.List<AuthListActiveSessions200ResponseInner> = webService.authListActiveSessions()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**kotlin.collections.List&lt;AuthListActiveSessions200ResponseInner&gt;**](AuthListActiveSessions200ResponseInner.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
 val webService = apiClient.createWebservice(AuthApi::class.java)
 val authLoginRequest : AuthLoginRequest =  // AuthLoginRequest | 
 
@@ -363,6 +404,120 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+
+launch(Dispatchers.IO) {
+    val result : AuthRegister201Response = webService.authRevokeActiveSession(id)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **java.util.UUID**|  | |
+
+### Return type
+
+[**AuthRegister201Response**](AuthRegister201Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AuthRegister201Response = webService.authRevokeOtherActiveSessions()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AuthRegister201Response**](AuthRegister201Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : kotlin.collections.List<AuthSignInHistory200ResponseInner> = webService.authSignInHistory()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**kotlin.collections.List&lt;AuthSignInHistory200ResponseInner&gt;**](AuthSignInHistory200ResponseInner.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

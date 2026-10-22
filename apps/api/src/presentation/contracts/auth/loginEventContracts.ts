@@ -19,7 +19,7 @@ export const authSignInHistoryContract = defineContract({
     roles: ["student", "assistant", "faculty_manager", "super_admin"],
   },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
     200: { json: loginEventListSchema },

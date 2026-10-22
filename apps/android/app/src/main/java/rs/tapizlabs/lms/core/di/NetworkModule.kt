@@ -39,6 +39,8 @@ import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import rs.tapizlms.sdk.generated.apis.TodosApi
 import rs.tapizlabs.lms.data.remote.ApiDecimalSerializer
 import rs.tapizlabs.lms.data.remote.ApiDateTimeSerializer
+import java.util.UUID
+import rs.tapizlabs.lms.data.remote.ApiUuidSerializer
 import java.math.BigDecimal
 import java.time.OffsetDateTime
 import java.util.concurrent.TimeUnit
@@ -63,6 +65,7 @@ object NetworkModule {
         // scoresheet maxPoints/passThreshold/absenceThreshold. OffsetDateTime: office-hours
         // create/update slot request bodies (startsAt/endsAt).
         serializersModule = SerializersModule {
+            contextual(UUID::class, ApiUuidSerializer)
             contextual(BigDecimal::class, ApiDecimalSerializer)
             contextual(OffsetDateTime::class, ApiDateTimeSerializer)
         }
@@ -99,6 +102,7 @@ object NetworkModule {
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
+            .addInterceptor(rs.tapizlabs.lms.data.remote.AndroidClientIdentity)
             .addInterceptor(authInterceptor)
             .authenticator(sessionAuthenticator)
             .addInterceptor(logging)

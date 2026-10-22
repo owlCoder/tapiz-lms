@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Home
@@ -71,6 +72,7 @@ fun SettingsScreen(
     assistant: Boolean = false,
     onOpenNotificationPreferences: (() -> Unit)? = null,
     onOpenLicense: (() -> Unit)? = null,
+    onOpenAccountAccess: (() -> Unit)? = null,
     experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     appLockVm: AppLockSettingsViewModel,
     themeVm: ThemeViewModel = hiltViewModel(),
@@ -86,7 +88,7 @@ fun SettingsScreen(
         rs.tapizlabs.lms.core.matchesSearch(settingsQuery, *labels)
 
     val appearance = matches(strings.settingsThemeKeyword, strings.sectionAppearance, strings.sectionLanguage, strings.themeAuto, strings.themeLight, strings.themeDark, strings.displayDensity, strings.displayCompact, strings.displayContrast)
-    val account = matches(strings.sectionAccount, strings.scanQrLoginTitle, strings.scanQrLoginSubtitle, strings.settingsProfile, strings.settingsProfileHint, strings.notificationPreferences.title, strings.notificationPreferences.hint)
+    val account = matches(strings.sectionAccount, strings.scanQrLoginTitle, strings.scanQrLoginSubtitle, strings.settingsProfile, strings.settingsProfileHint, strings.notificationPreferences.title, strings.notificationPreferences.hint, strings.accountAccess.title, strings.accountAccess.hint)
     val lock = matches(strings.appLockSectionTitle, strings.appLockSectionSubtitle, strings.appLockBiometricSwitchLabel, "PIN")
     val home = matches(strings.settingsHomeKeyword, strings.dashboardCustomize, strings.dashboardCustomizeHint, strings.toolsPinned)
     val license = assistant && matches(strings.sectionLicense)
@@ -170,6 +172,10 @@ fun SettingsScreen(
 
                 item {
                     SettingsNavRow(Icons.Outlined.AccountCircle, strings.settingsProfile, strings.settingsProfileHint, onOpenProfile)
+                }
+                if (onOpenAccountAccess != null) item {
+                    SettingsNavRow(Icons.Outlined.Devices, strings.accountAccess.title, strings.accountAccess.hint,
+                        onOpenAccountAccess, modifier = Modifier.testTag("settings-account-access"))
                 }
                 if (onOpenNotificationPreferences != null) item {
                     SettingsNavRow(Icons.Outlined.Notifications, strings.notificationPreferences.title, strings.notificationPreferences.hint, onOpenNotificationPreferences)
