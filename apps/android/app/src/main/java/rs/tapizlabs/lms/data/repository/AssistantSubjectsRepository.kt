@@ -161,6 +161,8 @@ class AssistantSubjectsRepository @Inject constructor(
         offlineCache.invalidate("assistant:subjects")
     }
 
+    suspend fun refreshEnrolledStudents(subjectId: Int) = invalidateRoster(subjectId)
+
     private suspend fun invalidateRoster(subjectId: Int) {
         rosterCache.invalidate(subjectId)
         offlineCache.invalidate("assistant:roster:$subjectId")

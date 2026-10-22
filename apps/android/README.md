@@ -30,6 +30,9 @@ Debug and release builds default to production at
 - **Learning** — exam registration/conflicts, personal and published flashcards, revocable public
   links for personal sets (create/copy/renew/revoke), syllabus,
   team, academic calendar and study overview. Heavy editors and transcript PDF stay on the web.
+- **Assistant teams** — create/rename/delete teams, inspect member indices, search and bulk-add
+  unassigned enrolled students, remove members with confirmation. Available from subject details
+  and the pinnable Teams tool. Large team grading tables and randomization stay on the web.
 - **Posts, materials and practical work** — full content/polls, assistant editing, bounded
   file uploads, student submissions and assistant grading.
 - **Notifications** — bottom-sheet inbox, unread badge and native destinations; category/channel

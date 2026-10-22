@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -86,6 +87,7 @@ fun AssistantDashboardScreen(
     onAvatar: () -> Unit,
     onOpenNews: () -> Unit,
     onOpenCalendar: () -> Unit,
+    onOpenTeams: () -> Unit,
     experienceVm: rs.tapizlabs.lms.ui.personalization.ExperienceViewModel = hiltViewModel(),
     onOverlayVisibilityChanged: (Boolean) -> Unit = {},
     vm: AssistantSubjectsViewModel = hiltViewModel(),
@@ -106,6 +108,7 @@ fun AssistantDashboardScreen(
     var toolsOpen by remember { mutableStateOf(false) }
     val lockedTools = buildSet { if (!formsUnlocked) add("forms"); if (!analyticsUnlocked) add("reports") }
     val openTool: (String) -> Unit = { id -> when (id) {
+        "teams" -> onOpenTeams()
         "todos" -> onOpenTodos()
         "office_hours" -> onOpenOfficeHours()
         "forms" -> if (formsUnlocked) onOpenForms() else onFormsLocked()
@@ -176,7 +179,7 @@ fun AssistantDashboardScreen(
         ) { innerPadding ->
         Box(Modifier.fillMaxSize()) {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
+                modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState).then(Modifier.testTag("assistant-home-list")),
                 contentPadding = PaddingValues(
                     start = 20.dp, end = 20.dp,
                     top = innerPadding.calculateTopPadding() + 12.dp,

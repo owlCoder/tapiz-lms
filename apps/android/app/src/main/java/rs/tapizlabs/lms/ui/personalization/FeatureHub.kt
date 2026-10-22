@@ -31,6 +31,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 
 private data class Tool(val id: String, val label: String, val hint: String, val icon: ImageVector)
 private fun tools(assistant: Boolean, s: Strings): List<Tool> = if (assistant) listOf(
+    Tool("teams", s.teams.title, s.teams.hint, Icons.Outlined.Groups),
     Tool("todos", s.assistantQuickActionTodos, s.toolsTodosHint, Icons.Outlined.CheckCircle),
     Tool("office_hours", s.assistantQuickActionOfficeHours, s.toolsOfficeHoursHint, Icons.AutoMirrored.Outlined.EventNote),
     Tool("forms", s.subjectTabForms, s.toolsFormsHint, Icons.AutoMirrored.Outlined.Assignment),

@@ -146,3 +146,18 @@ rules and navigation.
 - Local demo fixtures include a closed quiz with two submitted scores, deferred feedback and an
   empty history. Fixtures wait for normal write-behind persistence before starting another attempt.
 - Regression evidence: docs/QA_2026-10-22_QUIZ_HISTORY.md; release checks use local DEMO data only.
+
+## Assistant teams (2026-10-22, 1.221026.5-a / versionCode 49)
+
+- Teams are a daily native assistant workflow: list, create/rename/delete, bulk member selection
+  and individual removal with confirmation. Student My team stays read-only.
+- `TeamsRepository` consumes six existing generated operations. Rename omits scoreColumnId so
+  a web-linked score column survives. Bulk results preserve added/duplicates and use one request.
+- List caching is 30 seconds, coalesced and registered in CacheModule; writes invalidate only
+  the affected subject and update UI from returned teams. No mutation-triggered list GET.
+- Roster reads are deferred to the add-member picker; explicit refresh invalidates enrollment
+  cache/offline data. Filters exclude assigned students, selection is capped at 200, and
+  SavedStateHandle retains editor drafts and member selections.
+- The assistant catalog/pins and subject details both navigate natively to Teams. Archived
+  subject links remain bound to that subject; labels include academic year/program.
+- Team randomization and team score tables remain on the web, using the same contracts.

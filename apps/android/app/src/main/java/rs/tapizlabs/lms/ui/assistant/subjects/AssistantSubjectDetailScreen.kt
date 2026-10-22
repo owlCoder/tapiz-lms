@@ -40,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +79,7 @@ fun AssistantSubjectDetailScreen(
     onOpenPosts: () -> Unit,
     onOpenMaterials: () -> Unit,
     onOpenPractical: () -> Unit,
+    onOpenTeams: () -> Unit,
     onOpenAttendance: (year: String) -> Unit,
     onOpenAnalytics: () -> Unit,
     onAnalyticsLocked: () -> Unit,
@@ -111,7 +113,7 @@ fun AssistantSubjectDetailScreen(
 
     Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag("assistant-subject-detail-list"),
             // Extra top gap so content sits clearly below the header.
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -136,7 +138,7 @@ fun AssistantSubjectDetailScreen(
             }
 
             // Detalji — subject info card + edit / archive actions.
-            item { SectionHeader(strings.assistantSubjectDetailsHeader, Icons.Outlined.Tune) }
+            item { SectionHeader(strings.assistantSubjectDetailsHeader, Icons.Outlined.Tune, modifier = Modifier.testTag("assistant-subject-ready")) }
             item {
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -211,6 +213,7 @@ fun AssistantSubjectDetailScreen(
             item {
                 ViewRow(Icons.Outlined.Campaign, strings.subjectTabPosts, strings.posts.open, unlocked = true, onClick = onOpenPosts, onLocked = {})
             }
+            item { ViewRow(Icons.Outlined.Group, strings.teams.title, strings.teams.hint, unlocked = true, onClick = onOpenTeams, onLocked = {}) }
             item { ViewRow(Icons.Outlined.Description, strings.subjectTabMaterials, strings.subjectsEmptyMaterialsSubtitle, unlocked = true, onClick = onOpenMaterials, onLocked = {}) }
             item { ViewRow(Icons.Outlined.Description, strings.practical.title, strings.practical.hint, unlocked = true, onClick = onOpenPractical, onLocked = {}) }
             item("web-editors") { rs.tapizlabs.lms.ui.components.WebEditorsCard(subjectId) }

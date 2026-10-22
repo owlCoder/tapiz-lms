@@ -9,7 +9,7 @@
 | **name** | **kotlin.String** |  |  |
 | **scoreColumnId** | **kotlin.Int** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
-| **members** | [**kotlin.collections.List&lt;TeamMyTeam200ResponseMembersInner&gt;**](TeamMyTeam200ResponseMembersInner.md) |  |  |
+| **members** | [**kotlin.collections.List&lt;TeamList200ResponseInnerMembersInner&gt;**](TeamList200ResponseInnerMembersInner.md) |  |  |
 
 
 

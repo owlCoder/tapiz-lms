@@ -76,6 +76,9 @@ object Routes {
     fun assistantFormDetail(id: Int, title: String) =
         "a/forms/$id/${Uri.encode(title.ifBlank { "Forma" })}"
 
+    const val A_TEAMS = "a/teams?subjectId={subjectId}"
+    fun assistantTeams(subjectId: Int = 0) = "a/teams?subjectId=$subjectId"
+
     const val A_TODOS = "a/todos"
     const val A_OFFICE_HOURS = "a/office-hours"
     const val A_REPORTS = "a/reports"

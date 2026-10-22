@@ -31,38 +31,14 @@ import kotlinx.serialization.Contextual
 /**
  * 
  *
- * @param studentId 
- * @param firstName 
- * @param lastName 
- * @param indexNumber 
- * @param enrollmentYear 
- * @param smer 
- * @param joinedAt 
+ * @param studentIds 
  */
 @Serializable
 
-data class TeamMyTeam200ResponseMembersInner (
+data class TeamAddMembersBulkRequest (
 
-    @SerialName(value = "studentId")
-    val studentId: kotlin.Int,
-
-    @SerialName(value = "firstName")
-    val firstName: kotlin.String,
-
-    @SerialName(value = "lastName")
-    val lastName: kotlin.String,
-
-    @SerialName(value = "indexNumber")
-    val indexNumber: kotlin.Int,
-
-    @SerialName(value = "enrollmentYear")
-    val enrollmentYear: kotlin.Int,
-
-    @SerialName(value = "smer")
-    val smer: kotlin.String,
-
-    @SerialName(value = "joinedAt")
-    val joinedAt: kotlin.String
+    @SerialName(value = "studentIds")
+    val studentIds: kotlin.collections.List<kotlin.Int>
 
 ) {
 

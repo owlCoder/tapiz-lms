@@ -264,7 +264,13 @@ All URIs are relative to */api*
 | *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** maintenance/start |  |
 | *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** maintenance/status |  |
 | *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** maintenance/stop |  |
+| *TeamsApi* | [**teamAddMembersBulk**](docs/TeamsApi.md#teamaddmembersbulk) | **POST** teams/{teamId}/members/bulk |  |
+| *TeamsApi* | [**teamCreate**](docs/TeamsApi.md#teamcreate) | **POST** teams/subjects/{subjectId} |  |
+| *TeamsApi* | [**teamDelete**](docs/TeamsApi.md#teamdelete) | **DELETE** teams/{teamId} |  |
+| *TeamsApi* | [**teamList**](docs/TeamsApi.md#teamlist) | **GET** teams/subjects/{subjectId} |  |
 | *TeamsApi* | [**teamMyTeam**](docs/TeamsApi.md#teammyteam) | **GET** teams/subjects/{subjectId}/my |  |
+| *TeamsApi* | [**teamRemoveMember**](docs/TeamsApi.md#teamremovemember) | **DELETE** teams/{teamId}/members/{studentId} |  |
+| *TeamsApi* | [**teamRename**](docs/TeamsApi.md#teamrename) | **PATCH** teams/{teamId} |  |
 | *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** todos |  |
 | *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** todos/{id} |  |
 | *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** todos |  |
@@ -508,8 +514,13 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.SyllabusList200ResponseInner](docs/SyllabusList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TeamAddMembersBulk200Response](docs/TeamAddMembersBulk200Response.md)
+ - [rs.tapizlms.sdk.generated.models.TeamAddMembersBulkRequest](docs/TeamAddMembersBulkRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TeamCreateRequest](docs/TeamCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TeamList200ResponseInner](docs/TeamList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TeamList200ResponseInnerMembersInner](docs/TeamList200ResponseInnerMembersInner.md)
  - [rs.tapizlms.sdk.generated.models.TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
- - [rs.tapizlms.sdk.generated.models.TeamMyTeam200ResponseMembersInner](docs/TeamMyTeam200ResponseMembersInner.md)
+ - [rs.tapizlms.sdk.generated.models.TeamRenameRequest](docs/TeamRenameRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoCreateRequest](docs/TodoCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.TodoUpdateRequest](docs/TodoUpdateRequest.md)

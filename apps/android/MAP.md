@@ -92,3 +92,11 @@ or infer unpublished feedback. The My attempts action is available for closed qu
 `DateFormat.localDateTime` converts submission timestamps to the device timezone. The shared
 TtlCache uses in-flight request identity per key, so invalidating A preserves B's shared load;
 invalidation/clear still prevents an obsolete request from publishing into the cache.
+
+Assistant teams (2026-10-22): `ui/assistant/teams` / `TeamsRepository` use six generated
+TeamsApi operations, with tolerant `AssistantTeamModels`. The tool can be pinned and subject
+links pass the exact subject ID (including archived subjects). Name/search/selection drafts
+use SavedStateHandle. List reads coalesce for 30 seconds; CacheModule clears them on logout.
+Mutations patch the visible list from API responses and invalidate only that subject's cache.
+The enrollment roster loads on picker opening; explicit picker refresh clears the roster cache.
+Bulk additions never move students from another team, and deletions preserve subject enrollment.

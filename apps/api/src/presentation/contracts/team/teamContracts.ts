@@ -19,7 +19,7 @@ export const teamListContract = defineContract({
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: teamSubjectIdParamSchema },
   responses: withErrors({
     200: { json: teamListSchema },
@@ -33,7 +33,7 @@ export const teamCreateContract = defineContract({
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createTeamSchema, contentType: "application/json", params: teamSubjectIdParamSchema },
   responses: withErrors({
     201: { json: teamSchema },
@@ -75,7 +75,7 @@ export const teamRenameContract = defineContract({
   path: "/:teamId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateTeamSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: withErrors({
     200: { json: teamSchema },
@@ -89,7 +89,7 @@ export const teamDeleteContract = defineContract({
   path: "/:teamId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: teamIdParamSchema },
   responses: withErrors({
     200: { json: teamOkResultSchema },
@@ -117,7 +117,7 @@ export const teamAddMembersBulkContract = defineContract({
   path: "/:teamId/members/bulk",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: addTeamMembersBulkSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: withErrors({
     200: { json: teamAddMembersBulkResultSchema },
@@ -131,7 +131,7 @@ export const teamRemoveMemberContract = defineContract({
   path: "/:teamId/members/:studentId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: teamMemberParamSchema },
   responses: withErrors({
     200: { json: teamSchema },

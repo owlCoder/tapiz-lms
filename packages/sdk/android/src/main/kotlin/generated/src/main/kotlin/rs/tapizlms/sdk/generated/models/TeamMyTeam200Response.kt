@@ -23,7 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
-import rs.tapizlms.sdk.generated.models.TeamMyTeam200ResponseMembersInner
+import rs.tapizlms.sdk.generated.models.TeamList200ResponseInnerMembersInner
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -59,7 +59,7 @@ data class TeamMyTeam200Response (
     val createdAt: kotlin.String,
 
     @SerialName(value = "members")
-    val members: kotlin.collections.List<TeamMyTeam200ResponseMembersInner>
+    val members: kotlin.collections.List<TeamList200ResponseInnerMembersInner>
 
 ) {
 

@@ -56,6 +56,48 @@ class LocalApiJourneyTest {
     private suspend fun student() = deps.auth().login("student01@demo.tapiz.local", "DemoLozinka123!").ok()
     private suspend fun assistant() = deps.auth().login("asistent@demo.tapiz.local", "DemoLozinka123!").ok()
 
+    @Test fun assistantTeamLifecycleBulkDuplicatesAndStudentRead(): Unit = runBlocking {
+        val identity = deps.auth().login("student02@demo.tapiz.local", "DemoLozinka123!").ok()
+        val freeSubjects = deps.student().enrolledSubjects().ok().filter { it.code.startsWith("DEMO-") && deps.learning().team(it.id).ok() == null }.map { it.id }
+        deps.auth().logout(); assistant()
+        val subject = deps.subjects().subjects(false).ok().first { it.id in freeSubjects }
+        val before = deps.teams().teams(subject.id).ok()
+        val assigned = before.flatMap { it.members }.map { it.studentId }.toSet()
+        val available = deps.subjects().enrolledStudents(subject.id).ok().map { it.student }.filterNot { it.id in assigned }.sortedBy { if (it.fullName == identity.displayName) 0 else 1 }
+        assertEquals(identity.displayName, available.first().fullName)
+        assertTrue("Need two unassigned DEMO students", available.size >= 2)
+        val team = deps.teams().create(subject.id, "Android API QA Tim ${System.currentTimeMillis()}").ok()
+        try {
+            val added = deps.teams().addMembers(subject.id, team.id, available.take(2).map { it.id }).ok()
+            assertEquals(2, added.added.size); assertTrue(added.duplicates.isEmpty())
+            assertEquals(2, added.team.members.size)
+            deps.auth().logout(); deps.auth().login("student02@demo.tapiz.local", "DemoLozinka123!").ok()
+            assertEquals(team.id, deps.learning().team(subject.id).ok()?.id)
+            deps.auth().logout(); assistant()
+            val duplicate = deps.teams().addMembers(subject.id, team.id, listOf(available.first().id)).ok()
+            assertTrue(duplicate.added.isEmpty()); assertEquals(listOf(available.first().id), duplicate.duplicates)
+            assigned.firstOrNull()?.let { otherTeamMember ->
+                val crossTeam = deps.teams().addMembers(subject.id, team.id, listOf(otherTeamMember)).ok()
+                assertTrue(crossTeam.added.isEmpty()); assertEquals(listOf(otherTeamMember), crossTeam.duplicates)
+                assertTrue(crossTeam.team.members.none { it.studentId == otherTeamMember })
+            }
+            val renamed = deps.teams().rename(subject.id, team.id, "Android API QA Tim A & B").ok()
+            assertEquals("Android API QA Tim A & B", renamed.name); assertEquals(2, renamed.members.size)
+            assertEquals(1, deps.teams().removeMember(subject.id, team.id, available.first().id).ok().members.size)
+            val rosterAfter = deps.subjects().enrolledStudents(subject.id).ok().map { it.student.id }.toSet()
+            assertTrue(available.take(2).all { it.id in rosterAfter })
+            deps.auth().logout(); student()
+            assertEquals(403, (deps.teams().create(subject.id, "Forbidden") as Outcome.Failure).code)
+            assertEquals(403, (deps.teams().addMembers(subject.id, team.id, listOf(available.first().id)) as Outcome.Failure).code)
+            deps.auth().logout(); assistant()
+        } finally {
+            // Only the team created by this test is removed. Existing DEMO memberships are preserved.
+            assistant(); deps.teams().delete(subject.id, team.id).ok()
+        }
+        assertTrue(deps.teams().teams(subject.id).ok().none { it.id == team.id })
+        assertEquals(before.associateBy { it.id }, deps.teams().teams(subject.id).ok().associateBy { it.id })
+    }
+
     @Test fun studentSubjectsAttendanceAndProfile(): Unit = runBlocking {
         student()
         assertTrue(deps.auth().profile().ok().email.orEmpty().endsWith("@demo.tapiz.local"))

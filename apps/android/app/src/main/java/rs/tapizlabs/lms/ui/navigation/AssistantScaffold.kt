@@ -149,9 +149,16 @@ internal fun AssistantScaffold(
                     onOpenReports = { navController.navigate(Routes.A_REPORTS) },
                     onReportsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                     onAvatar = { profileOpen = true },
+                    onOpenTeams = { navController.navigate(Routes.assistantTeams()) },
                     onOpenCalendar = { navController.navigate(Routes.learning("academic-calendar")) },
                     onOpenNews = { navController.navigate(Routes.NEWS) },
                     onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
+                )
+            }
+            composable(Routes.A_TEAMS, arguments = listOf(navArgument("subjectId") { type = NavType.IntType; defaultValue = 0 })) { entry ->
+                rs.tapizlabs.lms.ui.assistant.teams.AssistantTeamsScreen(
+                    initialSubjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    onBack = { navController.popBackStack() },
                 )
             }
             composable(Routes.A_SUBJECTS) {
@@ -207,6 +214,7 @@ internal fun AssistantScaffold(
                     subjectId = id,
                     subjectName = name,
                     onBack = { navController.popBackStack() },
+                    onOpenTeams = { navController.navigate(Routes.assistantTeams(id)) },
                     onOpenPractical = { navController.navigate(Routes.practical(id)) },
                     onOpenMaterials = { navController.navigate(Routes.materials(id)) },
                     onOpenPosts = { navController.navigate(Routes.posts(id)) },

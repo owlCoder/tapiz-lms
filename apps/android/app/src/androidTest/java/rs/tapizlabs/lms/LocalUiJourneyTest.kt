@@ -26,7 +26,11 @@ class LocalUiJourneyTest {
         check(deps.auth().login(email, "DemoLozinka123!") is Outcome.Success)
     }
     private fun waitFor(text: String) {
-        compose.waitUntil(20_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        try { compose.waitUntil(20_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() } }
+        catch (failure: androidx.compose.ui.test.ComposeTimeoutException) {
+            capture("failure-wait-for-text")
+            throw failure
+        }
     }
 
     private fun waitSelected(text: String) {
@@ -560,6 +564,145 @@ class LocalUiJourneyTest {
         }
     }
 
+    private fun openAssistantSubjectTool(label: String) {
+        waitTag("assistant-subject-ready")
+        // Lazy content below the viewport is not composed until the parent is scrolled.
+        compose.onNodeWithTag("assistant-subject-detail-list").performScrollToNode(hasText(label))
+        compose.onNodeWithText(label).performClick()
+    }
+
+    private fun openAssistantTeams() {
+        waitTag("assistant-home-list")
+        waitFor(CurrentStrings.value.toolsAll)
+        compose.onNodeWithTag("assistant-home-list").performScrollToIndex(0)
+        compose.onNodeWithText(CurrentStrings.value.toolsAll).assertIsDisplayed().performClick()
+        waitTag("feature-hub-list")
+        compose.onNodeWithTag("feature-hub-list", useUnmergedTree = true).performScrollToNode(hasTestTag("tool:teams"))
+        compose.onNodeWithTag("tool:teams", useUnmergedTree = true).performClick()
+        waitTag("team-create")
+    }
+    private fun teamInput(tag: String) = compose.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+    private fun teamMenu(id: Int, action: String) {
+        compose.onNodeWithTag("teams-list").performScrollToNode(hasTestTag("team-$id"))
+        compose.onNode(hasContentDescription(CurrentStrings.value.actionMore) and hasAnyAncestor(hasTestTag("team-$id")), useUnmergedTree = true).performClick()
+        compose.onNodeWithText(action).performClick()
+    }
+
+    @Test fun assistantTeamsCreateBulkAddRenameRemoveAndDeleteWithRecreation() {
+        login("asistent@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val subject = runBlocking { (deps.subjects().subjects(false) as Outcome.Success).data.first { it.code.startsWith("DEMO-") } }
+        val candidates = runBlocking {
+            val assigned = (deps.teams().teams(subject.id) as Outcome.Success).data.flatMap { it.members }.map { it.studentId }.toSet()
+            (deps.subjects().enrolledStudents(subject.id) as Outcome.Success).data.map { it.student }.filterNot { it.id in assigned }.take(2)
+        }
+        check(candidates.size == 2)
+        val title = "Android UI QA Tim ${System.currentTimeMillis()}"
+        var teamId = 0
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                openAssistantTeams(); pickSubject("teams-subject", subject.name)
+                waitTag("team-create"); compose.onNodeWithTag("team-create").performClick()
+                teamInput("team-name").performTextInput(title)
+                androidx.test.espresso.Espresso.closeSoftKeyboard(); scenario.recreate()
+                waitFor(title); teamInput("team-name").assertTextEquals(title)
+                compose.onNodeWithTag("team-save", useUnmergedTree = true).performClick()
+                compose.waitUntil(20_000) { compose.onAllNodesWithTag("team-name", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+                teamId = runBlocking { (deps.teams().teams(subject.id) as Outcome.Success).data.first { it.name == title }.id }
+                compose.onNodeWithTag("teams-list").performScrollToNode(hasTestTag("team-$teamId"))
+                compose.onNodeWithTag("team-$teamId").performClick(); waitTag("team-add-open")
+                compose.onNodeWithTag("team-add-open", useUnmergedTree = true).performClick()
+                waitTag("team-student-${candidates.first().id}")
+                teamInput("team-student-search").performTextInput(candidates.first().indexLabel!!)
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.onNodeWithTag("team-student-${candidates.first().id}", useUnmergedTree = true).performClick().assertIsOn()
+                scenario.recreate(); waitTag("team-student-${candidates.first().id}")
+                compose.onNodeWithTag("team-student-${candidates.first().id}", useUnmergedTree = true).assertIsOn()
+                teamInput("team-student-search").performTextClearance()
+                compose.onNodeWithTag("team-available-list", useUnmergedTree = true).performScrollToNode(hasTestTag("team-student-${candidates.last().id}"))
+                compose.onNodeWithTag("team-student-${candidates.last().id}", useUnmergedTree = true).performClick().assertIsOn()
+                capture("assistant-teams-member-picker-light")
+                compose.onNodeWithTag("team-add-save", useUnmergedTree = true).performClick()
+                waitTag("team-members"); waitFor(candidates.first().fullName)
+                capture("assistant-teams-members-light")
+                compose.onNodeWithTag("team-remove-${candidates.first().id}", useUnmergedTree = true).onChildren().filter(hasClickAction()).onFirst().performClick()
+                waitTag("destructive-confirm-action"); compose.onNodeWithText(CurrentStrings.value.actionCancel).performClick()
+                waitTag("team-members"); compose.onNodeWithText(candidates.first().fullName).assertIsDisplayed()
+                compose.onNodeWithTag("team-remove-${candidates.first().id}", useUnmergedTree = true).onChildren().filter(hasClickAction()).onFirst().performClick()
+                waitTag("destructive-confirm-action"); compose.onNodeWithTag("destructive-confirm-action", useUnmergedTree = true).performClick()
+                waitTag("team-members")
+                compose.waitUntil(20_000) { compose.onAllNodesWithTag("team-remove-${candidates.first().id}", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+                androidx.test.espresso.Espresso.pressBack()
+                teamMenu(teamId, CurrentStrings.value.actionEdit)
+                teamInput("team-name").performTextReplacement("$title A & B")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.onNodeWithTag("team-save", useUnmergedTree = true).performClick()
+                waitFor("$title A & B"); capture("assistant-teams-list-light")
+                teamMenu(teamId, CurrentStrings.value.actionDelete)
+                waitTag("destructive-confirm-action"); capture("assistant-teams-delete-confirmation-light")
+                compose.onNodeWithText(CurrentStrings.value.actionCancel).performClick()
+                compose.onNodeWithTag("team-$teamId").assertExists()
+                teamMenu(teamId, CurrentStrings.value.actionDelete)
+                waitTag("destructive-confirm-action"); compose.onNodeWithTag("destructive-confirm-action", useUnmergedTree = true).performClick()
+                compose.waitUntil(20_000) { compose.onAllNodesWithTag("team-$teamId").fetchSemanticsNodes().isEmpty() }
+                check(runBlocking { (deps.teams().teams(subject.id) as Outcome.Success).data.none { it.id == teamId } })
+            }
+        } finally { runBlocking {
+            (deps.teams().teams(subject.id) as? Outcome.Success)?.data?.filter { it.name.startsWith(title) }?.forEach { deps.teams().delete(subject.id, it.id) }
+        } }
+    }
+
+    @Test fun assistantSubjectTeamsShortcutKeepsTheSelectedSubject() {
+        login("asistent@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val subject = runBlocking { (deps.subjects().subjects(false) as Outcome.Success).data.last { it.code.startsWith("DEMO-") } }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitFor(CurrentStrings.value.navSubjectsTab)
+            compose.onNodeWithText(CurrentStrings.value.navSubjectsTab).performClick()
+            waitFor(subject.name); compose.onAllNodesWithText(subject.name).onFirst().performClick()
+            openAssistantSubjectTool(CurrentStrings.value.teams.title)
+            waitTag("team-create")
+            compose.onNode(hasText(subject.name, substring = true) and hasAnyAncestor(hasTestTag("teams-subject")), useUnmergedTree = true).assertIsDisplayed()
+            compose.onNodeWithTag("team-create").performClick()
+            compose.onNodeWithTag("team-save", useUnmergedTree = true).assertIsNotEnabled()
+            teamInput("team-name").performTextInput("   ")
+            compose.onNodeWithTag("team-save", useUnmergedTree = true).assertIsNotEnabled()
+            androidx.test.espresso.Espresso.closeSoftKeyboard(); androidx.test.espresso.Espresso.pressBack()
+            waitTag("team-create")
+            capture("assistant-teams-exact-subject-light")
+        }
+    }
+
+    @Test fun assistantTeamsEnglishDarkPickerAndEmptyMembers() {
+        login("asistent@demo.tapiz.local")
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val deps = EntryPointAccessors.fromApplication(context, LocalTestDependencies::class.java)
+        val languages = rs.tapizlabs.lms.data.local.LanguageStore(context)
+        val previousLanguage = runBlocking { languages.language.first() }
+        val subject = runBlocking { (deps.subjects().subjects(false) as Outcome.Success).data.first { it.code.startsWith("DEMO-") } }
+        val team = runBlocking { (deps.teams().create(subject.id, "Android UI QA English team") as Outcome.Success).data }
+        runBlocking { languages.set(rs.tapizlabs.lms.ui.i18n.AppLanguage.EN); deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Dark) }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                compose.waitUntil(20_000) { CurrentStrings.value === rs.tapizlabs.lms.ui.i18n.EnStrings }
+                openAssistantTeams(); pickSubject("teams-subject", subject.name)
+                compose.onNodeWithTag("teams-list").performScrollToNode(hasTestTag("team-${team.id}"))
+                compose.onNodeWithTag("team-${team.id}").performClick()
+                waitFor(CurrentStrings.value.teams.noMembers)
+                compose.onNodeWithText(CurrentStrings.value.teams.noMembers).assertIsDisplayed()
+                capture("assistant-teams-empty-english-dark")
+                compose.onNodeWithTag("team-add-open", useUnmergedTree = true).performClick()
+                waitTag("team-student-search"); teamInput("team-student-search").performTextInput("NoSuchDemoStudent")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                waitFor(CurrentStrings.value.searchNoResultsTitle); capture("assistant-teams-search-empty-english-dark")
+                compose.onNodeWithTag("team-add-save", useUnmergedTree = true).assertIsNotEnabled()
+            }
+        } finally { runBlocking {
+            languages.set(previousLanguage); deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Light)
+            deps.teams().delete(subject.id, team.id)
+        } }
+    }
+
     @Test fun assistantPostDraftSurvivesRecreationAndPreservesSpecialCharacters() {
         login("asistent@demo.tapiz.local")
         val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
@@ -572,8 +715,7 @@ class LocalUiJourneyTest {
                 compose.onNodeWithText(CurrentStrings.value.navSubjectsTab).performClick()
                 waitFor(subject.name)
                 compose.onAllNodesWithText(subject.name).onFirst().performClick()
-                waitFor(CurrentStrings.value.subjectTabPosts)
-                compose.onNodeWithText(CurrentStrings.value.subjectTabPosts).performScrollTo().performClick()
+                openAssistantSubjectTool(CurrentStrings.value.subjectTabPosts)
                 waitFor(CurrentStrings.value.posts.create)
                 compose.onNodeWithText(CurrentStrings.value.posts.create).performClick()
                 compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput(title)
@@ -604,8 +746,7 @@ class LocalUiJourneyTest {
                 compose.onNodeWithText(CurrentStrings.value.navSubjectsTab).performClick()
                 waitFor(subject.name)
                 compose.onAllNodesWithText(subject.name).onFirst().performClick()
-                waitFor(CurrentStrings.value.subjectTabMaterials)
-                compose.onNodeWithText(CurrentStrings.value.subjectTabMaterials).performScrollTo().performClick()
+                openAssistantSubjectTool(CurrentStrings.value.subjectTabMaterials)
                 waitFor(CurrentStrings.value.materials.create)
                 compose.onNodeWithText(CurrentStrings.value.materials.create).performClick()
                 compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput(title)

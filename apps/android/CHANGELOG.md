@@ -7,6 +7,18 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.5-a] — 2026-10-22
+
+### Added
+- Native assistant teams: create, rename, delete, inspect members, add up to 200 enrolled/unassigned students in one bulk operation, and remove members with confirmation.
+- Search members by name/index, retain name/search/selection drafts across activity recreation, Serbian/English screens and a pinnable Teams tool plus subject-detail shortcut.
+
+### Changed
+- Apply API mutation responses directly instead of refetching the team list. Load the enrollment roster only when the member picker opens; share list reads in a 30-second, logout-cleared cache.
+- Preserve web-linked score columns during rename, explain partial bulk results and preserve subject enrollment when removing teams/members.
+- Expose six existing team operations to the generated Kotlin SDK; team randomization and grading tables remain on the web.
+- Release 1.221026.5-a, versionCode 49; delivery on main.
+
 ## [1.221026.4-a] — 2026-10-22
 
 ### Added
