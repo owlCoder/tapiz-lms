@@ -29,6 +29,7 @@ class LocalUiJourneyTest {
     }
 
     private fun capture(name: String) {
+        compose.waitForIdle()
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         val bitmap = instrumentation.uiAutomation.takeScreenshot()
         androidx.test.platform.io.PlatformTestStorageRegistry.getInstance().openOutputFile("screenshots/$name.png").use {
@@ -72,6 +73,9 @@ class LocalUiJourneyTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitFor(CurrentStrings.value.navScoresTab)
             waitTag("subject-action:Objave")
+            val consultation = compose.onNodeWithTag("subject-action:Konsultacije").fetchSemanticsNode().boundsInRoot
+            val practical = compose.onNodeWithTag("subject-action:Prakticni").fetchSemanticsNode().boundsInRoot
+            check(kotlin.math.abs(consultation.height - practical.height) < 1f) { "Subject navigation tiles must align even when a label wraps" }
             capture("student-home-light")
             compose.onNodeWithText(CurrentStrings.value.navScoresTab).performClick()
             waitFor(CurrentStrings.value.scoresTitle)
@@ -111,6 +115,25 @@ class LocalUiJourneyTest {
             compose.onNodeWithText(CurrentStrings.value.learning.showAnswer).performScrollTo().performClick()
             compose.onNodeWithText("Android UI QA odgovor").assertIsDisplayed()
             capture("student-flashcards")
+            compose.onNodeWithText(CurrentStrings.value.learning.previous).assertIsNotEnabled()
+            compose.onNodeWithText(CurrentStrings.value.actionNext).assertIsNotEnabled()
+            compose.onNodeWithText(CurrentStrings.value.learning.editCard).performScrollTo().performClick()
+            compose.onAllNodes(hasSetTextAction()).onLast().performTextReplacement("Izmenjen odgovor")
+            compose.onAllNodesWithText(CurrentStrings.value.actionSave).onLast().performScrollTo().performClick()
+            compose.waitUntil(20_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+            waitFor(CurrentStrings.value.learning.showAnswer)
+            compose.onNodeWithText(CurrentStrings.value.learning.showAnswer).performScrollTo().performClick()
+            compose.onNodeWithText("Izmenjen odgovor").assertIsDisplayed()
+            compose.onNodeWithContentDescription(CurrentStrings.value.learning.setActions).performScrollTo().performClick()
+            compose.onNodeWithText(CurrentStrings.value.learning.editSet).performClick()
+            compose.onAllNodes(hasSetTextAction()).onLast().performTextReplacement("Android UI QA Preimenovan set")
+            compose.onAllNodesWithText(CurrentStrings.value.actionSave).onLast().performScrollTo().performClick()
+            compose.waitUntil(20_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+            waitFor("Android UI QA Preimenovan set")
+            androidx.test.espresso.Espresso.pressBack()
+            compose.waitUntil(20_000) { compose.onAllNodesWithTag("study-card", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+            waitFor("Android UI QA Preimenovan set")
+            capture("student-flashcard-sets")
         }
     }
 
@@ -178,6 +201,12 @@ class LocalUiJourneyTest {
             waitFor(CurrentStrings.value.navScoresTab)
             openTool("academic-calendar")
             waitFor("Android QA Nastava")
+            val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+            val event = runBlocking { (deps.learning().academicCalendar() as Outcome.Success).data.first { it.name == "Android QA Nastava" } }
+            val dates = "${rs.tapizlabs.lms.core.DateFormat.date(event.startsAt)} – ${rs.tapizlabs.lms.core.DateFormat.date(event.endsAt)}"
+            val titleBounds = compose.onNodeWithText(event.name).fetchSemanticsNode().boundsInRoot
+            val dateBounds = compose.onNodeWithText(dates).fetchSemanticsNode().boundsInRoot
+            check(dateBounds.top >= titleBounds.bottom) { "Calendar metadata overlaps its title" }
             capture("student-academic-calendar")
         }
         ActivityScenario.launch(MainActivity::class.java).use {
@@ -190,6 +219,39 @@ class LocalUiJourneyTest {
             compose.onNodeWithText(CurrentStrings.value.notificationPreferences.general).assertIsDisplayed()
             capture("student-notification-preferences")
         }
+    }
+
+    @Test fun notificationDraftHasPersistentSaveAndSnoozeDoesNotMarkItSaved() {
+        login("student01@demo.tapiz.local")
+        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val original = runBlocking { (deps.notifications().preferences() as Outcome.Success).data }
+        val originalSnooze = runBlocking { (deps.notifications().snooze() as Outcome.Success).data }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                waitFor(CurrentStrings.value.navSettingsTitle)
+                compose.onNodeWithText(CurrentStrings.value.navSettingsTitle).performClick()
+                compose.onNodeWithTag("settings-list").performScrollToNode(hasText(CurrentStrings.value.notificationPreferences.title))
+                compose.onNodeWithTag("settings-list").performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.55f) }
+                compose.onNodeWithText(CurrentStrings.value.notificationPreferences.title).performClick()
+                waitTag("notification-preferences-save")
+                compose.onNodeWithTag("notification-preferences-save").assertIsDisplayed().assertIsNotEnabled()
+                compose.onAllNodes(isToggleable()).onFirst().performClick()
+                waitFor(CurrentStrings.value.notificationPreferences.unsaved)
+                compose.onNodeWithTag("notification-preferences-save").assertIsEnabled()
+                compose.onNodeWithTag("notification-preferences-list").performScrollToNode(hasText(CurrentStrings.value.notificationPreferences.hour))
+                compose.onNodeWithText(CurrentStrings.value.notificationPreferences.hour).performClick()
+                waitFor(CurrentStrings.value.notificationPreferences.resume)
+                compose.onNodeWithText(CurrentStrings.value.notificationPreferences.unsaved).assertIsDisplayed()
+                compose.onNodeWithTag("notification-preferences-save").assertIsEnabled().performClick()
+                waitFor(CurrentStrings.value.notificationPreferences.saved)
+                compose.onNodeWithTag("notification-preferences-save").assertIsNotEnabled()
+                capture("student-notification-preferences-saved")
+                check(runBlocking { (deps.notifications().preferences() as Outcome.Success).data } != original)
+            }
+        } finally { runBlocking {
+            check(deps.notifications().savePreferences(original) is Outcome.Success)
+            check(deps.notifications().setSnooze(originalSnooze?.let(java.time.OffsetDateTime::parse)) is Outcome.Success)
+        } }
     }
 
     @Test fun loginFormUsesLocalDemoIdentity() {

@@ -2,6 +2,8 @@ package rs.tapizlabs.lms.ui.personalization
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -15,8 +17,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -130,13 +130,13 @@ fun FeatureHubOverlay(
 }
 
 @Composable
-fun ExperienceToggle(title: String, hint: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+fun ExperienceToggle(title: String, hint: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
             if (hint.isNotBlank()) Text(hint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
         }
-        Switch(checked, onChange, colors = tapizSwitchColors(), modifier = Modifier.semantics { contentDescription = title })
+        Switch(checked, null, enabled = enabled, colors = tapizSwitchColors())
     }
 }
 
@@ -147,8 +147,8 @@ fun CustomizeHomeCard(assistant: Boolean, vm: ExperienceViewModel = hiltViewMode
     GlassCard {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(s.dashboardCustomizeHint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
-            ExperienceToggle(s.dashboardInsights, s.dashboardInsightsHint, prefs.insights(assistant)) { vm.setSection(assistant, true, it) }
-            ExperienceToggle(s.dashboardActivity, s.dashboardActivityHint, prefs.activity(assistant)) { vm.setSection(assistant, false, it) }
+            ExperienceToggle(s.dashboardInsights, s.dashboardInsightsHint, prefs.insights(assistant), { vm.setSection(assistant, true, it) })
+            ExperienceToggle(s.dashboardActivity, s.dashboardActivityHint, prefs.activity(assistant), { vm.setSection(assistant, false, it) })
             GlassGhostButton(s.dashboardReset, onClick = { vm.resetDashboard(assistant) }, icon = Icons.Outlined.RestartAlt)
         }
     }

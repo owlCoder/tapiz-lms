@@ -91,7 +91,7 @@ fun PostsScreen(subjectId: Int, onBack: () -> Unit, vm: PostsViewModel = hiltVie
                         GlassButton(s.actionEdit, { edit() }, icon = Icons.Outlined.Edit, enabled = !state.busy)
                         GlassGhostButton(if (detail.isPublished) copy.unpublish else copy.publish, { vm.publish(detail) }, enabled = !state.busy, icon = Icons.Outlined.Campaign)
                         GlassGhostButton(if (detail.pinnedAt == null) copy.pin else copy.unpin, { vm.pin(detail) }, enabled = !state.busy, icon = Icons.Outlined.PushPin)
-                        GlassGhostButton(s.actionDelete, { deleting = true }, enabled = !state.busy, icon = Icons.Outlined.Delete)
+                        GlassDangerButton(s.actionDelete, { deleting = true }, enabled = !state.busy, icon = Icons.Outlined.Delete)
                     }
                 }
             }

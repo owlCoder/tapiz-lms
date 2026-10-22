@@ -81,3 +81,22 @@ rules and navigation.
 - Student bottom navigation exposes Scores second; Subjects is available in Home tools and
   as a pin, while My week remains in All tools. Existing score pins are filtered out.
 - Signing files remain local and ignored; release bundles require a signing configuration.
+
+
+## Native web parity and UI polish (2026-10-22, 1.221026.1-a / versionCode 45)
+
+- Main is the delivery branch. Only LMS Android is in scope; Admin stays untouched.
+- Everyday student/assistant flows are native: posts/polls, materials/uploads, practical
+  submissions/grading, exams/conflicts, cards, syllabus, team, academic calendar and study overview.
+  Large editors and transcript PDF have explicit web handoffs.
+- Use ContentCard for vertical content and NavigationCard for list destinations. GlassCard
+  itself uses a Box; unwrapped direct text/actions would overlap. MetadataRow shares readable
+  icon/text alignment. Dashboard navigation uses quiet left-aligned NavigationTiles.
+- Flashcard study controls precede management, with explicit card/set labels and a set menu.
+  Previous/next arrows match their direction; destructive actions use the shared danger treatment.
+- Notification preferences track the last persisted category snapshot. Save stays visible while
+  scrolling and enables only for changes. Updating snooze cannot mark a category draft saved.
+- Full switch rows are tappable and expose one switch target. Shared buttons use one interaction
+  source for press feedback, click and disabled semantics, with room for wrapped labels.
+- Local QA uses the isolated loopback API, Storage and DEMO identities. Release signing stays
+  ignored; Gradle calls with local/production properties must run sequentially.

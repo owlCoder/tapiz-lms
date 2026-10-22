@@ -28,8 +28,8 @@ internal fun StudentSubjectHub(
     val selected = state.subjects.firstOrNull { it.id == selectedId } ?: state.subjects.firstOrNull()
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionHeader(s.navSubjectsTitle, Icons.AutoMirrored.Outlined.MenuBook)
-        GlassCard {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        GlassCard(contentPadding = PaddingValues(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (selected == null) {
                     EmptyState(s.subjectsEmptyEnrolledTitle, s.subjectsEmptyEnrolledSubtitle, Icons.AutoMirrored.Outlined.MenuBook)
                 } else {
@@ -46,21 +46,21 @@ internal fun StudentSubjectHub(
                         Triple(s.subjectTabForms, "Forme", Icons.AutoMirrored.Outlined.Assignment),
                         Triple(s.learning.exams, "@exams", Icons.Outlined.Event),
                         Triple(s.learning.team, "@team", Icons.Outlined.Groups),
-                        Triple(s.learning.syllabus, "@syllabus", Icons.AutoMirrored.Outlined.MenuBook),
+                        Triple(s.learning.syllabus, "@syllabus", Icons.Outlined.ViewWeek),
                         Triple(s.subjectTabTermini, "Termini", Icons.Outlined.CheckCircle),
                     )
                     activities.chunked(2).forEach { row ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             row.forEach { (label, tab, icon) ->
-                                GlassGhostButton(label, {
+                                NavigationTile(label, icon, {
                                     onOpen(selected, when (tab) { "@exams" -> "Ispiti"; "@team" -> "Tim"; "@syllabus" -> "Program"; else -> tab })
-                                }, icon = icon, modifier = Modifier.weight(1f).testTag("subject-action:$tab"))
+                                }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("subject-action:$tab"))
                             }
                             if (row.size == 1) Spacer(Modifier.weight(1f))
                         }
                     }
                 }
-                GlassButton(s.homeQuickActionSubjects, onSubjects, icon = Icons.AutoMirrored.Outlined.MenuBook)
+                GlassGhostButton(s.homeQuickActionSubjects, onSubjects, icon = Icons.Outlined.ArrowOutward)
             }
         }
     }

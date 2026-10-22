@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -43,17 +46,17 @@ fun <T> GlassDropdown(
     enabled: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    // Web input-field geometry: radius-sm (4dp) + border-strong at rest.
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(12.dp)
 
     Box(modifier = modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 52.dp)
                 .clip(shape)
                 .background(AppColors.cardSubtle)
-                .border(1.dp, if (expanded) AppColors.primary else AppColors.strokeStrong, shape)
-                .let { if (enabled) it.clickableNoRipple { expanded = true } else it }
+                .border(1.dp, if (expanded) AppColors.link else AppColors.strokeStrong, shape)
+                .buttonClick(enabled) { expanded = true }
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -61,18 +64,21 @@ fun <T> GlassDropdown(
                 text = selected?.let(label) ?: placeholder,
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (selected != null) AppColors.textPrimary else AppColors.textMuted,
-                maxLines = 1,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
+            Spacer(Modifier.width(8.dp))
             Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.textMuted)
         }
 
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier
-                .background(AppColors.card)
-                .heightIn(max = 360.dp),
+            shape = shape,
+            containerColor = AppColors.card,
+            tonalElevation = 0.dp,
+            modifier = Modifier.heightIn(max = 360.dp),
         ) {
             options.forEach { option ->
                 DropdownMenuItem(

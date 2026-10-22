@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import rs.tapizlabs.lms.ui.theme.Motion
 
 /** Click without the default Material ripple — keeps the glass look clean. */
@@ -19,6 +20,18 @@ fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed {
         indication = null,
         onClick = onClick,
     )
+}
+
+/** One click target owns both press feedback and accessibility, including disabled state. */
+fun Modifier.buttonClick(enabled: Boolean = true, onClick: () -> Unit): Modifier = composed {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        if (pressed && enabled) 0.985f else 1f,
+        animationSpec = Motion.enterTween(Motion.Fast), label = "buttonPress",
+    )
+    graphicsLayer { scaleX = scale; scaleY = scale }
+        .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
 }
 
 /**

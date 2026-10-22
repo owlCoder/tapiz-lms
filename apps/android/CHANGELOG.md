@@ -7,6 +7,20 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.1-a] — 2026-10-22
+
+### Changed
+- Tighten the dashboard greeting and subject grid; share readable navigation cards and metadata rows.
+- Give study actions priority in flashcards, explicit card/set action labels, correct previous/next arrows and a set action menu.
+- Show exam registration status, dates, seats and deadlines clearly; distinguish unregister and delete actions with a soft danger tone.
+- Keep notification Save visible while scrolling, show unsaved changes and make complete switch rows tappable.
+- Let buttons and subject pickers accommodate long labels and larger system fonts; expose disabled buttons correctly to accessibility services.
+
+### Fixed
+- Prevent overlapping titles, metadata and actions in calendar, materials, syllabus, study overview and practical submission cards.
+- Keep notification category drafts unsaved when only changing notification snooze.
+- Reset a saved flashcard to its question consistently, including when the local API responds within one UI frame.
+
 ## [1.221026-a] — 2026-10-22
 
 ### Added

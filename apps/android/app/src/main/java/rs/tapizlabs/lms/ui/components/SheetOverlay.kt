@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.DarkColors
@@ -151,6 +152,8 @@ fun SheetOverlay(
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = AppColors.textPrimary,
                                 fontWeight = FontWeight.Normal,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
                             )
                             if (subtitle != null) {
                                 Text(

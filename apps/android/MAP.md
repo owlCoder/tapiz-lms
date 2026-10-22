@@ -29,7 +29,7 @@
 | Home shortcuts, density, contrast and sections | `data/local/ExperienceStore.kt`, `ui/personalization/`, `ui/settings/SettingsScreen.kt` (shared by both roles) |
 | Student agenda / safe deep links | `data/model/AgendaModels.kt`, `AgendaRepository.kt`, `ui/agenda/`; `ApiQueryConverters.kt` keeps required datetime seconds in Retrofit query values |
 | Feature gating / entitlements | `ui/gating/` (`LocalEntitlements`, `LockableNavRow`, `UpsellSheet`), `EntitlementsRepository` |
-| Design language (current LMS web palette, Inter + serif headings, solid surfaces — `Glass*` names are historical) | `ui/components/` (`GlassCard`, `GradientBackground`, etc.) + `CLAUDE.md` "Design language" section |
+| Design language (current LMS web palette, Inter + serif headings, solid surfaces — `Glass*` names are historical) | `ui/components/` (`GlassCard`, vertical `ContentCard`, `NavigationCard`/`NavigationTile`, `MetadataRow`, etc.) + `CLAUDE.md` "Design language" section |
 | Build/run gotchas (Windows) | `CLAUDE.md` "Build & run" section — `local.properties` forward slashes, `unset ANDROID_HOME` |
 
 This map is intentionally hand-maintained. The retired `scripts/gen-map.mjs`
@@ -66,3 +66,8 @@ before another device run replaces the output. The release QA report also covers
 Native editors retain their draft fields on activity recreation; assignment uploads use the lower
 of the assignment limit and the API production request ceiling (4 MB plus multipart framing).
 Large editors use explicit web links; no authentication token is put in a URL.
+
+UI polish (2026-10-22): use ContentCard for vertical card content; GlassCard is a Box and
+multiple direct children overlap. NavigationCard owns title/metadata/chevron for tappable lists.
+Shared buttons expose disabled semantics and let long labels wrap. Notification preference
+Save is fixed below its list; snooze mutations never mark a category draft as saved.

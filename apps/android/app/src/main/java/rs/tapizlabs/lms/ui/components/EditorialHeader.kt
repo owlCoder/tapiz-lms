@@ -70,9 +70,9 @@ fun DashboardHero(
     GlassCard(
         modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        contentPadding = PaddingValues(22.dp),
+        contentPadding = PaddingValues(20.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -81,7 +81,7 @@ fun DashboardHero(
                 Text(date, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
             }
             Text(
-                "${greeting.lowercase().replaceFirstChar { it.titlecase() }},\n$name.",
+                "${greeting.lowercase().replaceFirstChar { it.titlecase() }}, $name.",
                 style = MaterialTheme.typography.headlineLarge,
                 fontFamily = Editorial,
                 color = AppColors.textPrimary,

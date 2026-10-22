@@ -45,6 +45,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -55,7 +56,7 @@ import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 /**
- * Primary action — solid Tapiz-cyan pill. Always pairs a leading [icon] with the
+ * Primary action in the inverse surface tone. Always pairs a leading [icon] with the
  * label (brand convention: no text-only buttons). Defaults to an arrow so callers
  * that don't pass one still get an icon.
  */
@@ -70,11 +71,7 @@ fun GlassButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    // Web btn-primary geometry (theme.css: height 44, radius 4/--radius-sm),
-    // tightened to 40dp on Android per product feedback (less vertical padding).
-    // Radius bumped to 8dp/--radius-md on Android only (rounder than web's 4dp
-    // per product feedback 2026-07-10) — never pill-shaped, everything else
-    // (flat fill, no offset/glow shadow) still matches @tapizlabs/ui exactly.
+    // Shared control geometry: 44dp minimum, expanding only when the label wraps.
     val shape = RoundedCornerShape(12.dp)
     // Web btn-primary fill is the inverse-surface pair (ink on light, white on
     // dark) — NOT the purple `primary` accent, which is reserved for smaller
@@ -92,17 +89,16 @@ fun GlassButton(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 44.dp)
-            .pressScale(0.985f)
             // 2.0 btn-primary is flat — no offset/glow shadow, even active.
             .clip(shape)
             .background(fill)
             .let { if (!active) it.border(1.dp, c.stroke, shape) else it }
-            .let { if (active) it.clickableNoRipple(onClick) else it },
+            .buttonClick(active, onClick),
         contentAlignment = Alignment.Center,
     ) {
         // Loading and idle share the same icon+label layout, so the button keeps
         // its size; only the leading glyph swaps to a small spinner.
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             if (loading) {
                 CircularProgressIndicator(color = contentColor, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             } else {
@@ -114,12 +110,14 @@ fun GlassButton(
                 color = contentColor,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f, fill = false),
             )
         }
     }
 }
 
-/** Secondary action — surface fill with a strong border, leading [icon] + label. */
+/** Secondary action: a quiet surface and hairline border, with a leading icon. */
 @Composable
 fun GlassGhostButton(
     text: String,
@@ -130,7 +128,6 @@ fun GlassGhostButton(
 ) {
     // Match GlassButton's geometry for a consistent button language.
     val shape = RoundedCornerShape(12.dp)
-    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
     // Web btn-secondary: `card` fill (not `cardSubtle`, which reads as a flat grey
     // box against the mostly-white screens this button sits on) + a subtle
     // `stroke` border — just enough definition to read as a distinct button.
@@ -139,20 +136,20 @@ fun GlassGhostButton(
             .fillMaxWidth()
             .heightIn(min = 44.dp)
             .alpha(if (enabled) 1f else 0.55f)
-            .pressScale(0.985f)
             .clip(shape)
             .background(AppColors.card)
             .border(1.dp, AppColors.stroke, shape)
-            .then(clickable),
+            .buttonClick(enabled, onClick),
         contentAlignment = Alignment.Center,
     ) {
         Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
             Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelMedium)
+            Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         }
     }
 }
@@ -189,12 +186,7 @@ fun LoadMoreButton(loading: Boolean, onClick: () -> Unit, modifier: Modifier = M
     }
 }
 
-/**
- * Destructive action — outline pill (transparent fill, coral border) with a
- * leading [icon] + label. Mirrors tapiz-cloud-status/android's `GlassGhostButton`
- * outline geometry so actions like "Odjavi se" read as a bordered secondary
- * action rather than a filled pill.
- */
+/** Destructive secondary action: a soft danger surface, border and matching icon/label. */
 @Composable
 fun GlassDangerButton(
     text: String,
@@ -208,26 +200,25 @@ fun GlassDangerButton(
     val c = AppColors
     val shape = RoundedCornerShape(12.dp)
     val active = enabled && !loading
-    val clickable = if (active) Modifier.clickableNoRipple(onClick) else Modifier
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 44.dp)
             .alpha(if (active) 1f else 0.55f)
-            .pressScale(0.985f)
             .clip(shape)
-            .border(1.dp, c.coral, shape)
-            .then(clickable),
+            .background(c.coral.copy(alpha = 0.07f))
+            .border(1.dp, c.coral.copy(alpha = 0.35f), shape)
+            .buttonClick(active, onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             if (loading) {
                 CircularProgressIndicator(color = c.coral, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             } else {
                 Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(8.dp))
-            Text(if (loading) loadingText else text, color = c.coral, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+            Text(if (loading) loadingText else text, color = c.coral, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         }
     }
 }

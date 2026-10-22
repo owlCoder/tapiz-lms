@@ -48,10 +48,9 @@ fun PracticalScreen(subjectId: Int, onBack: () -> Unit, vm: PracticalViewModel =
                 if (state.loading) item { SkeletonList(3) }
                 else {
                     if (state.activities.isEmpty()) item { EmptyState(copy.empty, copy.hint, Icons.Outlined.UploadFile) }
-                    items(state.activities, key = { it.id }) { activity -> GlassCard(onClick = { vm.open(activity.id) }) {
-                        Text(activity.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                        activity.uploadsCloseAt?.let { Text("${copy.closes}: ${DateFormat.dateTime(it)}", color = AppColors.textSecondary) }
-                    } }
+                    items(state.activities, key = { it.id }) { activity ->
+                        NavigationCard(activity.title, activity.uploadsCloseAt?.let { "${copy.closes}: ${DateFormat.dateTime(it)}" }.orEmpty(), { vm.open(activity.id) })
+                    }
                 }
             }
             SheetOverlay(state.activity != null || state.detailLoading, state.activity?.title ?: copy.title, vm::close) {
@@ -68,12 +67,12 @@ fun PracticalScreen(subjectId: Int, onBack: () -> Unit, vm: PracticalViewModel =
                         if (state.manager) {
                             SectionHeader(copy.submissions, Icons.Outlined.Groups)
                             if (state.submissions.isEmpty()) EmptyState(copy.noSubmission, icon = Icons.Outlined.UploadFile)
-                            state.submissions.forEach { submission -> GlassCard {
+                            state.submissions.forEach { submission -> ContentCard {
                                 Text("${submission.studentName} · ${submission.indexNumber}", color = AppColors.textPrimary)
                                 Text("${copy.score}: ${submission.score ?: "—"}", color = AppColors.textSecondary)
                                 submission.comment?.let { Text(it, color = AppColors.textSecondary) }
                                 submission.files.forEach { file -> GlassGhostButton(file.fileName, { vm.download(file, true) }, icon = Icons.Outlined.Download) }
-                                GlassButton(s.actionEdit, { gradingId = submission.id; score = submission.score?.toString().orEmpty(); comment = submission.comment.orEmpty() }, enabled = !state.busy)
+                                GlassButton(s.actionEdit, { gradingId = submission.id; score = submission.score?.toString().orEmpty(); comment = submission.comment.orEmpty() }, enabled = !state.busy, icon = Icons.Outlined.Edit)
                             } }
                         } else {
                             val open = (activity.uploadsOpenAt?.let { !DateFormat.isFuture(it) } ?: true) && (activity.uploadsCloseAt?.let { DateFormat.isFuture(it) } ?: true)
@@ -85,9 +84,9 @@ fun PracticalScreen(subjectId: Int, onBack: () -> Unit, vm: PracticalViewModel =
                             submission?.let {
                                 Text("${copy.score}: ${it.score ?: "—"}", color = AppColors.textPrimary)
                                 it.comment?.let { text -> Text(text, color = AppColors.textSecondary) }
-                                it.files.forEach { file -> GlassCard {
+                                it.files.forEach { file -> ContentCard {
                                     GlassGhostButton(file.fileName, { vm.download(file, true) }, icon = Icons.Outlined.Download)
-                                    GlassGhostButton(s.actionDelete, { deleting = file }, enabled = open && !state.busy, icon = Icons.Outlined.Delete)
+                                    GlassDangerButton(s.actionDelete, { deleting = file }, enabled = open && !state.busy, icon = Icons.Outlined.Delete)
                                 } }
                             }
                         }

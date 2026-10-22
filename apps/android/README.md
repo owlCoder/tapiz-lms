@@ -18,7 +18,7 @@ Debug and release builds default to production at
   live QR controls and key metrics; detailed report tables are optional.
 - **My week** (student) — unified seven-day agenda from the existing web API: teaching, quizzes,
   forms, practical deadlines, exams and office-hours bookings. Native destinations open the
-  matching subject tab; practical/exam workflows open the fixed production web route.
+  matching subject tab or native practical/exam flow.
 - **Subjects** — enrolled + self-enrollable lists; subject detail with attendance
   summary, **Termini** (filterable by session type / status, real recorded
   date-time), materials (download via FileProvider), quizzes, office hours.
@@ -26,7 +26,12 @@ Debug and release builds default to production at
 - **Asistentski poeni** — izmena postojećih ćelija studenta direktno iz roster
   overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
-- **Notifications** — bottom-sheet overlay with unread badge + mark-read.
+- **Learning** — exam registration/conflicts, personal and published flashcards, syllabus,
+  team, academic calendar and study overview. Heavy editors and transcript PDF stay on the web.
+- **Posts, materials and practical work** — full content/polls, assistant editing, bounded
+  file uploads, student submissions and assistant grading.
+- **Notifications** — bottom-sheet inbox, unread badge and native destinations; category/channel
+  preferences with a persistent Save action, unsaved draft indication and independent snooze.
 - **Profile & settings** — inline profile edit, bound 2FA/TOTP/recovery, searchable settings, theme,
   compact spacing, high contrast, home customization, "O aplikaciji" (identity and build information).
 
@@ -53,7 +58,7 @@ app/src/main/java/rs/tapizlabs/lms/
 │  └─ repository/   AuthRepository, StudentRepository
 └─ ui/
    ├─ theme/        LMS web palette, bundled Inter, editorial headings
-   ├─ components/   GradientBackground, GlassCard, GlassButton, GlassTextField …
+   ├─ components/   GlassCard, ContentCard, NavigationCard/Tile, MetadataRow, shared controls …
    ├─ auth/         Login + Register + AuthViewModel
    ├─ home/         Home tab
    ├─ subjects/     Subjects list + Subject detail (materials/attendance)

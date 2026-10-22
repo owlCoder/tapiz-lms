@@ -47,29 +47,27 @@ fun MaterialsScreen(subjectId: Int, onBack: () -> Unit, vm: MaterialsViewModel =
             if (state.loading) item { SkeletonList(3) }
             else {
                 if (state.materials.isEmpty()) item { EmptyState(s.subjectsEmptyMaterialsTitle, s.subjectsEmptyMaterialsSubtitle, Icons.Outlined.Description) }
-                items(state.materials, key = { it.id }) { material -> GlassCard(onClick = { vm.open(material.id) }) {
-                    Text(material.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                    if (material.folder.isNotBlank()) Text(material.folder, color = AppColors.textMuted)
-                    Text(s.materials.fileCount(material.attachments.size), color = AppColors.textSecondary)
-                } }
+                items(state.materials, key = { it.id }) { material ->
+                    NavigationCard(material.title, listOf(material.folder, s.materials.fileCount(material.attachments.size)).filter { it.isNotBlank() }.joinToString(" · "), { vm.open(material.id) })
+                }
                 if (state.page < state.totalPages) item { LoadMoreButton(state.loadingMore, { vm.load(true) }) }
             }
         }
-        SheetOverlay(state.detail != null || state.detailLoading, state.detail?.title ?: s.subjectTabMaterials, vm::close) {
+        SheetOverlay(state.detail != null || state.detailLoading, state.detail?.title ?: s.subjectTabMaterials, vm::close, icon = Icons.Outlined.Description) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 state.error?.let { ErrorBanner(it) }
                 if (state.detailLoading) SkeletonList(2)
                 state.detail?.let { material ->
                     HtmlText(material.description.orEmpty())
-                    material.attachments.forEach { file -> GlassCard {
+                    material.attachments.forEach { file -> ContentCard {
                         GlassGhostButton(file.fileName, { vm.download(file) }, icon = Icons.Outlined.Download)
-                        if (state.manager) GlassGhostButton(s.actionDelete, { deleteAttachment = file }, enabled = !state.busy, icon = Icons.Outlined.Delete)
+                        if (state.manager) GlassDangerButton(s.actionDelete, { deleteAttachment = file }, enabled = !state.busy, icon = Icons.Outlined.Delete)
                     } }
                     if (state.manager) {
                         Text(s.materials.uploadHint, color = AppColors.textMuted)
                         GlassButton(s.materials.upload, { picker.launch(arrayOf("*/*")) }, enabled = !state.busy, loading = state.busy, icon = Icons.Outlined.UploadFile)
                         GlassGhostButton(s.actionEdit, { edit(false) }, enabled = !state.busy, icon = Icons.Outlined.Edit)
-                        GlassGhostButton(s.actionDelete, { delete = true }, enabled = !state.busy, icon = Icons.Outlined.Delete)
+                        GlassDangerButton(s.actionDelete, { delete = true }, enabled = !state.busy, icon = Icons.Outlined.Delete)
                     }
                 }
             }

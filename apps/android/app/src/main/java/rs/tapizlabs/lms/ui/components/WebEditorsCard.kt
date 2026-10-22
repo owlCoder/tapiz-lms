@@ -2,6 +2,7 @@ package rs.tapizlabs.lms.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +24,7 @@ fun WebEditorsCard(subjectId: Int) {
             Text(copy.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
             Text(copy.hint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
             listOf(copy.assessments to "/assessments", copy.documents to "/docs", copy.slides to "/decks", copy.scores to "/scoresheets").forEach { (label, path) ->
-                GlassGhostButton(label, { uri.openUri("${BuildConfig.WEB_BASE_URL}$path?subjectId=$subjectId") }, icon = Icons.Outlined.OpenInNew)
+                GlassGhostButton(label, { uri.openUri("${BuildConfig.WEB_BASE_URL}$path?subjectId=$subjectId") }, icon = Icons.AutoMirrored.Outlined.OpenInNew)
             }
         }
     }
