@@ -122,3 +122,10 @@ The app covers student and assistant workflows. Heavy authoring/reporting flows
 such as quiz/form builders, the full scoresheet editor and PDF reports remain
 web-first by design; the Android client exposes the supported read-only or
 response flows.
+
+## Release delivery
+
+Keep only the latest signed `tapiz-lms-<version>.aab` directly on Desktop. Store QA
+reports and screenshots under `../../../_local/artifacts/android-releases/lms/<version>/qa/`;
+move previous release packages into the matching version folder. Preserve existing
+files and unrelated Desktop documents. Signing files remain local and gitignored.

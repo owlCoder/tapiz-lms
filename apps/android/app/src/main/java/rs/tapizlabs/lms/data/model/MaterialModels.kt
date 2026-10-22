@@ -30,3 +30,18 @@ data class MaterialAttachment(
 )
 
 data class MaterialPage(val materials: List<Material>, val page: Int, val totalPages: Int)
+
+/** Shared direct projections for paginated/grouped reads and full material details. */
+internal fun rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner.toMaterial() = Material(
+    id = id, title = title, folder = folder, category = folder, description = description,
+    isPublished = isPublished, isVisible = isPublished, createdAt = createdAt,
+    attachments = attachments.map { it.toMaterialAttachment() },
+)
+internal fun rs.tapizlms.sdk.generated.models.MaterialGetById200Response.toMaterial() = Material(
+    id = id, title = title, folder = folder, category = folder, description = description,
+    isPublished = isPublished, isVisible = isPublished, createdAt = createdAt,
+    attachments = attachments.map { it.toMaterialAttachment() },
+)
+private fun rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner.toMaterialAttachment() = MaterialAttachment(
+    id = id, fileName = fileName, mimeType = mimeType, sizeBytes = propertySize.toLong(),
+)

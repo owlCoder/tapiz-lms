@@ -114,3 +114,9 @@ coarse app identity. `ApiUuidSerializer` handles generated contextual session UU
 - `ui/syllabus/SyllabusPanel` / `SyllabusViewModel` handle the existing syllabus learning route.
 - `SyllabusRepository` combines generated syllabus reads with StudentRepository's shared subject materials cache and MaterialRepository's uncached signed attachment URLs. There are no per-week or material-detail reads.
 - Links resolve only against the student-visible subject response; unknown/deleted/draft IDs are skipped. Materials failures/locks do not hide the weekly topics. Explicit refresh invalidates only this subject's materials.
+
+Material optimization (2026-10-22): `MaterialsViewModel` / `MaterialAccess` coalesce reads,
+reconcile one detail after mutations and patch loaded pages for same-folder changes.
+Folder moves/create/delete reload page 1 to preserve API order/membership. MaterialModels
+shares direct grouped/page/detail projections; MaterialRepository no longer serializes DTOs
+through JSON. Attachment sheets are lazy, retry failed reads and use destructive confirmation.

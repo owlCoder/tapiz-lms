@@ -186,3 +186,12 @@ rules and navigation.
 - `SyllabusAccess` / `SyllabusRepository` reuse enrolled subjects, generated syllabus reads, the existing student grouped materials cache and the material signed-URL endpoint. Fetch materials only if weeks contain links; index once and never fetch details individually. Direct syllabus mapping replaces JSON round trips.
 - ViewModel coalesces active refresh/download work, cancels obsolete subject/detail jobs, retains selection through SavedStateHandle and refreshes only materials on partial retry. A 403 drops linked material data and displays the shared LockedPanel/UpsellSheet; weekly topics remain visible.
 - Instrumentation fixtures create their own DEMO materials/week, use local storage and remove exact created IDs. External viewer handoff is captured by an ActivityMonitor after a real signed-URL request; a separate test downloads both PDF bodies.
+
+## Material request optimization (2026-10-22, 1.221026.8-a / versionCode 52)
+
+- MaterialsViewModel binds once per subject, coalesces active list/detail/download reads and guards mutations before launch. Subject changes and detail closure cancel stale work.
+- Successful same-folder edits/uploads/attachment removals do one detail read and patch loaded list rows in place. Only create/delete and folder changes reload page 1: API ordering uses folder, sortOrder and createdAt, so folder moves must not be patched as if ordering stayed fixed.
+- A committed mutation is counted once even if detail reconciliation fails; retry reads only the detail. Selected-id state keeps failed detail sheets open. Duplicate detail-opening paths after save are removed.
+- MaterialModels owns direct projections shared by grouped, paginated and detail reads. Existing StudentRepository offline invalidation and session cache cleanup stay in place; signed URLs are fetched only on tap.
+- MaterialsScreen uses a lazy attachment list, an explicit refresh action and the shared destructive confirmation. MaterialsEnvironment supplies role/viewer dependencies; MaterialAccess keeps ViewModel request-budget/race tests independent of Android services.
+- Desktop cleanup archives release AAB/QA items only, preserving personal files. Local archive: `_local/artifacts/android-releases/{lms,admin}/<version>/`; new QA reports go under the LMS version's `qa/`, with only the newest LMS AAB on Desktop.

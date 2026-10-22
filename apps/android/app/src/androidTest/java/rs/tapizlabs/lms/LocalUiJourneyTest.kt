@@ -735,13 +735,35 @@ class LocalUiJourneyTest {
         } }
     }
 
-    @Test fun assistantCreatesAndEditsMaterialFromTheUi() {
+    @Test fun assistantCreatesAndEditsMaterialFromTheUi() = materialJourney(false)
+    @Test fun assistantMaterialFolderMoveAndDeleteInEnglishDark() = materialJourney(true)
+
+    private fun materialJourney(english: Boolean) {
         login("asistent@demo.tapiz.local")
-        val deps = EntryPointAccessors.fromApplication(ApplicationProvider.getApplicationContext<Context>(), LocalTestDependencies::class.java)
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val deps = EntryPointAccessors.fromApplication(context, LocalTestDependencies::class.java)
+        val languages = rs.tapizlabs.lms.data.local.LanguageStore(context)
+        runBlocking {
+            languages.set(if (english) rs.tapizlabs.lms.ui.i18n.AppLanguage.EN else rs.tapizlabs.lms.ui.i18n.AppLanguage.SR)
+            deps.theme().set(if (english) rs.tapizlabs.lms.data.local.ThemePref.Dark else rs.tapizlabs.lms.data.local.ThemePref.Light)
+        }
         val subject = runBlocking { (deps.subjects().subjects(false) as Outcome.Success).data.first { it.code.startsWith("DEMO-") } }
-        val title = "Android UI QA Materijal ${System.currentTimeMillis()}"
+        val title = "Android UI QA Materijal ${System.currentTimeMillis() % 100000}"
+        var createdId: Int? = null
+        fun detailList() = compose.onNodeWithTag("material-detail-list", useUnmergedTree = true)
+        fun edit(titleValue: String, folderValue: String, descriptionValue: String) {
+            detailList().performScrollToNode(hasTestTag("material-edit"))
+            compose.onNodeWithTag("material-edit", useUnmergedTree = true).performClick()
+            compose.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(titleValue)
+            compose.onAllNodes(hasSetTextAction())[1].performTextReplacement(descriptionValue)
+            compose.onAllNodes(hasSetTextAction()).onLast().performTextReplacement(folderValue)
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            compose.onAllNodesWithText(CurrentStrings.value.actionSave).onLast().performScrollTo().performClick()
+            compose.waitUntil(20_000) { compose.onAllNodesWithText(descriptionValue, substring = true).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(descriptionValue, substring = true).assertIsDisplayed()
+        }
         try {
-            ActivityScenario.launch(MainActivity::class.java).use {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 waitFor(CurrentStrings.value.navSubjectsTab)
                 compose.onNodeWithText(CurrentStrings.value.navSubjectsTab).performClick()
                 waitFor(subject.name)
@@ -756,10 +778,47 @@ class LocalUiJourneyTest {
                 compose.onAllNodesWithText(CurrentStrings.value.actionSave).onLast().performScrollTo().performClick()
                 waitFor(CurrentStrings.value.materials.upload)
                 compose.onNodeWithText("Materijal A & B < C > D", substring = true).assertIsDisplayed()
-                capture("assistant-material-detail")
+                createdId = runBlocking {
+                    var page = 1
+                    var found: Int? = null
+                    do {
+                        val result = (deps.materials().page(subject.id, page) as Outcome.Success).data
+                        found = result.materials.find { it.title == title }?.id
+                        if (found != null || page >= result.totalPages) break
+                        page++
+                    } while (true)
+                    checkNotNull(found)
+                }
+                val suffix = if (english) "english-dark" else "serbian-light"
+                capture("assistant-material-created-$suffix")
+                val renamed = "$title izmenjen"
+                edit(renamed, "Android QA", "Izmenjen opis A & B < C > D")
+                scenario.recreate(); waitTag("material-detail-list")
+                compose.onNodeWithText("Izmenjen opis A & B < C > D", substring = true).assertIsDisplayed()
+                capture("assistant-material-edited-$suffix")
+                androidx.test.espresso.Espresso.pressBack(); waitTag("materials-list")
+                compose.onNodeWithTag("materials-list").performScrollToNode(hasTestTag("material-row:$createdId"))
+                compose.onNodeWithTag("material-row:$createdId").assertTextContains(renamed).performClick()
+                waitTag("material-detail-list")
+                edit(renamed, "Android QA Preseljeno", "Materijal u novoj fascikli")
+                runBlocking { check((deps.materials().detail(requireNotNull(createdId)) as Outcome.Success).data.folder == "Android QA Preseljeno") }
+                capture("assistant-material-folder-moved-$suffix")
+                detailList().performScrollToNode(hasTestTag("material-delete"))
+                compose.onNodeWithTag("material-delete", useUnmergedTree = true).performClick()
+                waitTag("destructive-confirm-action")
+                compose.onNodeWithText(CurrentStrings.value.actionCancel).performClick()
+                detailList().performScrollToNode(hasTestTag("material-delete"))
+                compose.onNodeWithTag("material-delete", useUnmergedTree = true).performClick()
+                waitTag("destructive-confirm-action")
+                compose.onNodeWithTag("destructive-confirm-action", useUnmergedTree = true).performClick()
+                compose.waitUntil(20_000) { compose.onAllNodesWithTag("material-detail-list", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+                runBlocking { check(deps.materials().detail(requireNotNull(createdId)) is Outcome.Failure) }
+                createdId = null
             }
         } finally { runBlocking {
-            (deps.materials().page(subject.id, 1) as? Outcome.Success)?.data?.materials?.filter { it.title == title }?.forEach { deps.materials().delete(subject.id, it.id) }
+            createdId?.let { deps.materials().delete(subject.id, it) }
+            languages.set(rs.tapizlabs.lms.ui.i18n.AppLanguage.SR)
+            deps.theme().set(rs.tapizlabs.lms.data.local.ThemePref.Light)
         } }
     }
 

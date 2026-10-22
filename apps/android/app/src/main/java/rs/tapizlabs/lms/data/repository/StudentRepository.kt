@@ -14,15 +14,13 @@ import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.remote.TapizApi
 import rs.tapizlabs.lms.data.local.OfflineCache
 import kotlinx.serialization.builtins.ListSerializer
-import rs.tapizlabs.lms.data.model.MaterialAttachment
+import rs.tapizlabs.lms.data.model.toMaterial
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInner
 import rs.tapizlms.sdk.generated.models.AttendanceScanRequest
-import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner
-import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner
 import rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -137,7 +135,7 @@ class StudentRepository @Inject constructor(
                     val response = materialsApi.materialGetBySubjectGrouped(subjectId)
                     if (!response.isSuccessful) throw HttpException(response)
                     requireNotNull(response.body()) { "materialGetBySubjectGrouped: successful response with null body" }
-                        .map(::toMaterial)
+                        .map { it.toMaterial() }
                 }
             }
         }
@@ -219,23 +217,4 @@ private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
 private fun toAttendanceRecord(row: AttendanceMy200ResponseAttendancesInner): AttendanceRecord = AttendanceRecord(
     recordedAt = row.recordedAt,
     session = SessionRef(id = row.session.id, sessionNumber = row.session.sessionNumber, sessionType = row.session.sessionType.value),
-)
-
-private fun toMaterial(row: MaterialGetBySubjectGrouped200ResponseInner): Material = Material(
-    id = row.id,
-    title = row.title,
-    description = row.description,
-    category = row.folder,
-    folder = row.folder,
-    isPublished = row.isPublished,
-    isVisible = row.isPublished,
-    createdAt = row.createdAt,
-    attachments = row.attachments.map(::toMaterialAttachment),
-)
-
-private fun toMaterialAttachment(row: MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner): MaterialAttachment = MaterialAttachment(
-    id = row.id,
-    fileName = row.fileName,
-    mimeType = row.mimeType,
-    sizeBytes = row.propertySize.toLong(),
 )

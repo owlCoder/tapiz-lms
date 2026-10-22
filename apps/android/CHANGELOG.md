@@ -7,6 +7,15 @@ with product versions in the workspace `M.DDMMYY[.N]-a` scheme.
 
 ## [Unreleased]
 
+## [1.221026.8-a] — 2026-10-22
+
+### Changed
+- Material edits, uploads and attachment removals reconcile one detail and patch already loaded pages. Create/delete and folder moves still refresh list membership/order from the API.
+- Coalesce duplicate reads/downloads, retain pages on activity recreation, block consecutive mutations immediately and cancel obsolete work when changing subjects or closing details.
+- Map paginated/grouped/detail material DTOs directly with one shared projection, avoiding JSON round trips.
+- Render material attachments lazily, retain failed detail sheets with a read-only retry and use the shared destructive confirmation for deletion.
+- Release 1.221026.8-a, versionCode 52; only the latest signed LMS AAB is delivered to Desktop. Historical packages and QA outputs live under the local Android release archive.
+
 ## [1.221026.7-a] — 2026-10-22
 
 ### Added
