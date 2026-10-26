@@ -51,10 +51,13 @@ local sess_raw = redis.call('GET', KEYS[1])
 if not sess_raw then return "no_session" end
 
 local sess = cjson.decode(sess_raw)
-if sess.token ~= ARGV[1] then return "bad_token" end
 local expiresAtUnix = tonumber(sess.expiresAtUnix)
 if not expiresAtUnix then return "expired" end
 if expiresAtUnix < tonumber(ARGV[3]) then return "expired" end
+if sess.token ~= ARGV[1] then
+  local previousUntil = sess.previousTokens and tonumber(sess.previousTokens[ARGV[1]])
+  if not previousUntil or previousUntil < tonumber(ARGV[3]) then return "bad_token" end
+end
 
 if ARGV[7] == "1" then
   -- A subject with nobody enrolled is cached as a "__empty__" string; SISMEMBER on it is a

@@ -7,18 +7,27 @@ import type { PerTypeData } from "./types";
 
 export function buildStudentAttendanceByType(
   attendances: MyAttendance[],
-  sessions: Array<{ sessionType: string }>,
+  sessions: Array<{ id: number; sessionType: string; sessionNumber: number }>,
   selectedSubject: Subject | null,
   primaryColor: string,
   translate: (key: string) => string,
 ): PerTypeData[] {
   const available = new Set(sessions.map((session) => session.sessionType as SessionType));
-  const totals: Record<string, number> = {};
-  for (const session of sessions) totals[session.sessionType] = (totals[session.sessionType] ?? 0) + 1;
+  // A term may have several realizations (different assistants/groups/days).
+  // Attending any realization satisfies that term; the others are not absences.
+  const termsByType = new Map<string, Set<number>>();
+  for (const session of sessions) {
+    const terms = termsByType.get(session.sessionType) ?? new Set<number>();
+    terms.add(session.sessionNumber);
+    termsByType.set(session.sessionType, terms);
+  }
   return ALL_SESSION_TYPES.filter((type) => available.has(type)).map((type) => {
-    const typed = attendances.filter((attendance) => attendance.session.sessionType === type);
-    const totalSessions = totals[type] ?? 0;
-    const stats = computeStats(typed, totalSessions, selectedSubject, type);
+    const terms = termsByType.get(type)!;
+    const typed = [...new Map(attendances
+      .filter((attendance) => attendance.session.sessionType === type && terms.has(attendance.session.sessionNumber))
+      .map((attendance) => [attendance.session.sessionNumber, attendance])).values()];
+    const totalSessions = terms.size;
+    const stats = computeStats(typed, totalSessions, selectedSubject, type, terms);
     return {
       type,
       attendances: typed,

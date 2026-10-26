@@ -58,6 +58,7 @@
       "syllabus": "Work plan"
     },
     "bento": {
+      "recorded": "{{attended}} of {{total}} sessions attended",
       "status": "Status",
       "atRisk": "Attendance below requirement",
       "allGood": "Attendance on track"
@@ -74,6 +75,8 @@
       "officeHours": "Office Hours"
     },
     "attendance": {
+      "loadError": "Attendance could not be loaded. Try again.",
+      "retry": "Try again",
       "attendanceCard": "Attendance",
       "presentAbsent": "Present / absent",
       "recordedSessions": "Recorded sessions",

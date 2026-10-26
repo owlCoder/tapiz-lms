@@ -7,26 +7,16 @@ export function getPrimaryColor(shade: number): string {
   return getPrimary(shade);
 }
 
-// Streak is computed per session-type so that sessions from other types
-// don't break the sequence when a student attends only some types.
-function computeStreak(attendances: MyAttendance[], sessionTypeFilter?: string | null): number {
-  if (!attendances.length) return 0;
-  const filtered = sessionTypeFilter
-    ? attendances.filter(a => a.session.sessionType === sessionTypeFilter)
-    : attendances;
-  if (!filtered.length) return 0;
-  const sorted = [...filtered].sort(
-    (a, b) => b.session.sessionNumber - a.session.sessionNumber,
-  );
-  let s = 0;
-  let expected = sorted[0].session.sessionNumber;
-  for (const a of sorted) {
-    if (a.session.sessionNumber === expected) {
-      s++;
-      expected--;
-    } else break;
+// Evaluate the latest held terms, including absences. Looking only at attendance
+// records would keep showing a streak even after the student missed the latest class.
+function computeStreak(attendances: MyAttendance[], sessionNumbers: ReadonlySet<number>): number {
+  const attended = new Set(attendances.map(attendance => attendance.session.sessionNumber));
+  let streak = 0;
+  for (const number of [...sessionNumbers].sort((a, b) => b - a)) {
+    if (!attended.has(number)) break;
+    streak++;
   }
-  return s;
+  return streak;
 }
 
 export function buildChartData(
@@ -76,18 +66,18 @@ export function computeStats(
   totalSessions: number,
   selectedSubject: Subject | null,
   sessionTypeFilter?: string | null,
-  sessionTypeLimits?: Record<string, number>,
+  sessionNumbers: ReadonlySet<number> = new Set(attendances.map(attendance => attendance.session.sessionNumber)),
 ) {
   const attended = attendances.length;
   const pct = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
   const missing = totalSessions - attended;
-  const limits = sessionTypeLimits ?? selectedSubject?.sessionTypeLimits ?? {};
+  const limits = selectedSubject?.sessionTypeLimits ?? {};
   const typeLimit = sessionTypeFilter ? limits[sessionTypeFilter] : undefined;
-  const absenceThreshold = (typeLimit != null && typeLimit > 0) ? typeLimit : (selectedSubject?.absenceThreshold ?? 5);
+  const absenceThreshold = (typeLimit != null && typeLimit >= 0) ? typeLimit : (selectedSubject?.absenceThreshold ?? 5);
   const remainingAbsences = Math.max(0, absenceThreshold - missing);
   const meetsRequirement = missing <= absenceThreshold;
   const needed = Math.max(0, missing - absenceThreshold);
-  const streak = computeStreak(attendances, sessionTypeFilter);
+  const streak = computeStreak(attendances, sessionNumbers);
   const examEligibility = computeExamEligibility(missing, totalSessions, selectedSubject?.minAttendancePct ?? null);
 
   return {
@@ -125,7 +115,7 @@ export function computeExamEligibility(
   minAttendancePct: number | null,
 ): ExamEligibilityStats | null {
   if (minAttendancePct == null || totalSessions <= 0) return null;
-  const maxAbsencesAllowed = Math.floor(totalSessions * (1 - minAttendancePct / 100));
+  const maxAbsencesAllowed = totalSessions - Math.ceil(totalSessions * minAttendancePct / 100);
   const remainingAbsences = Math.max(0, maxAbsencesAllowed - missing);
   const isEligible = missing <= maxAbsencesAllowed;
   return { minAttendancePct, maxAbsencesAllowed, remainingAbsences, isEligible };

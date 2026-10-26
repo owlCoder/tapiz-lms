@@ -14,7 +14,7 @@ import {
   atomicAssistantScan, atomicScan, flushForSession, hasPendingOrCommitted, pendingCountForSession
 } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
-  addEnrolledStudent, cacheAssistantAccess, enrollmentCacheExists, enrollmentSetKey, getSessionMetaCache, getSessionScanCache, isAssistantAccessCached, isEnrolledCached, sessionScanKey, setSessionMetaCache, setSessionScanCache, warmEnrollmentCache
+  addEnrolledStudent, cacheAssistantAccess, enrollmentCacheExists, enrollmentSetKey, getSessionMetaCache, getSessionScanCache, matchesSessionQrToken, isAssistantAccessCached, isEnrolledCached, sessionScanKey, setSessionMetaCache, setSessionScanCache, warmEnrollmentCache
 } from "../../../Infrastructure/cache/scanCache";
 import type { Result } from "../../../shared/result";
 import { ErrCode, Ok } from "../../../shared/result";
@@ -110,10 +110,12 @@ export class AttendanceScanService {
       if (cachedSession) {
         const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, cachedSession);
         if (scanned && "refusal" in scanned) return scanned.refusal;
-        if (scanned) {
+        if (scanned && scanned.result !== "bad_token") {
           if (scanned.result === "ok") flushSoon(dto.sessionId);
           return this.handleAtomicResult(scanned.result, cachedSession.sessionNumber);
         }
+        // A rotation/backfill can race this cache read. Recheck a mismatch against
+        // the authoritative row instead of rejecting a current QR from a stale cache.
         cachedSession = null;
       }
     } catch (e) {
@@ -126,7 +128,7 @@ export class AttendanceScanService {
     let assistantId: number | undefined;
 
     if (cachedSession) {
-      if (cachedSession.token !== dto.token) return invalidQr();
+      if (!matchesSessionQrToken(cachedSession, dto.token, nowSeconds)) return invalidQr();
       if (nowSeconds > cachedSession.expiresAtUnix) return expiredQr();
       sessionNumber = cachedSession.sessionNumber;
       subjectId = cachedSession.subjectId;
@@ -138,13 +140,13 @@ export class AttendanceScanService {
       const session = sessionResult.value;
       if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       if (session.qrToken !== dto.token) return invalidQr();
-      if (new Date() > session.qrExpiresAt) return expiredQr();
+      if (session.isActive === false || new Date() > session.qrExpiresAt) return expiredQr();
       sessionNumber = session.sessionNumber;
       subjectId = session.subject?.id;
       sessionType = session.sessionType;
       assistantId = session.assistant?.id;
       if (subjectId !== undefined && assistantId !== undefined) {
-        setSessionScanCache(dto.sessionId, {
+        await setSessionScanCache(dto.sessionId, {
           token: session.qrToken,
           expiresAt: session.qrExpiresAt.toISOString(),
           subjectId,

@@ -1,8 +1,10 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 // Student page for scanning a QR code to mark attendance via camera.
+import { useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../shared/queryKeys";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance";
 import { Button } from "@tapizlabs/ui";
 import { Camera, Check, X, Scan, ArrowLeft, QrCode, Shield, Smartphone } from "@tapizlabs/ui";
@@ -23,7 +25,8 @@ function parseScanPayload(raw: string) {
 }
 
 export default function ScanPage() {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
+  const queryClient = useQueryClient();
   const { resolveApiError } = useApiError();
   const [scanState, setScanState] = useState<ScanState>("idle");
   const [message, setMessage] = useState("");
@@ -72,6 +75,9 @@ export default function ScanPage() {
           try {
             const res = await attendanceService.scan(data.sessionId, data.token);
             if (generationRef.current !== generation) return;
+            void queryClient.invalidateQueries({ queryKey: ["attendances", "my"] });
+            void queryClient.invalidateQueries({ queryKey: qk.attendanceMyAll() });
+            void queryClient.invalidateQueries({ queryKey: ["sessions", "student"] });
             setScanState("success");
             setMessage(res.data.message);
           } catch (e: unknown) {
@@ -148,7 +154,7 @@ export default function ScanPage() {
                 <Button
                   variant="secondary"
                   fullWidth
-                  onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
+                  onClick={() => navigate(`/dashboard?tab=attendance${subjectId ? `&subjectId=${encodeURIComponent(subjectId)}` : ""}`)}
                   icon={<ArrowLeft size={14} />}
                   className="mt-1"
                 >
@@ -220,7 +226,7 @@ export default function ScanPage() {
               <Button
                 variant="secondary"
                 fullWidth
-                onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
+                onClick={() => navigate(`/dashboard?tab=attendance${subjectId ? `&subjectId=${encodeURIComponent(subjectId)}` : ""}`)}
                 icon={<ArrowLeft size={14} />}
               >
                 {t("notFound.back")}

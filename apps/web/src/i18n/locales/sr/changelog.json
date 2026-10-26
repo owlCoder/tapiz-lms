@@ -1,4 +1,7 @@
 {
+  "v2_261026_qr": "Pouzdanija QR prijava pri osvežavanju koda na času.",
+  "v2_261026_attendance": "Tačan pregled prisustva po terminima i pravilima izabranog predmeta.",
+  "v2_261026_mobile": "Prisustvo se otvara odmah, a sve kartice predmeta su vidljive na telefonu.",
   "v2_211026_domain": "Tapiz LMS je sada na adresi tapizlms.vercel.app",
   "v2_211026_platform": "Tapiz radi na novoj, bržoj osnovi za podatke; prijavite se ponovo jednom i nastavite gde ste stali",
   "v2_211026_terms": "Termin koji drži više asistenata ili se održava u više dana računa se jednom, pa prisustvo, izostanci i izveštaji više ne beleže lažne izostanke",

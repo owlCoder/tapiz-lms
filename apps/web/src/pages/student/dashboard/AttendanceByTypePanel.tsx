@@ -35,7 +35,7 @@ export function AttendanceByTypePanel({
       <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border/60 bg-ink-300/45 p-1.5 sm:flex sm:flex-wrap">
         {perTypeDataList.map((d, i) => {
           const isActive = d.type === resolvedTab;
-          const hasWarning = !d.meetsRequirement;
+          const hasWarning = !d.meetsRequirement || d.examEligibility?.isEligible === false;
           const isOddLast = perTypeDataList.length % 2 !== 0 && i === perTypeDataList.length - 1;
 
           return (

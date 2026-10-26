@@ -60,15 +60,15 @@ export class AttendanceBaseService implements IAttendanceBaseService {
   }
 
   async getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> {
-    // The session count comes from the shared per-subject session cache (same rows as a COUNT(*)),
-    // so a dashboard load costs one query here instead of two.
+    // Count teaching terms, as in the all-subject summary: parallel groups and repeat
+    // realizations of the same (type, number) must not create additional absences.
     const [attendancesResult, sessionsResult] = await Promise.all([
       this.attendanceBaseRepo.findByStudentAndSubject(studentId, subjectId),
       this.sessionRepo.findStudentViewBySubject(subjectId),
     ]);
     if (!attendancesResult.ok) return attendancesResult;
     if (!sessionsResult.ok) return sessionsResult;
-    return Ok({ attendances: attendancesResult.value, totalSessions: sessionsResult.value.length });
+    return Ok({ attendances: attendancesResult.value, totalSessions: new Set(sessionsResult.value.map(session => `${session.sessionType}:${session.sessionNumber}`)).size });
   }
 
   async getMyAllAttendance(studentId: number) {

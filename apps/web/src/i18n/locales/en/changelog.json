@@ -1,4 +1,7 @@
 {
+  "v2_261026_qr": "More reliable QR check-in when the classroom code refreshes.",
+  "v2_261026_attendance": "Accurate attendance by teaching term and the selected subject’s requirements.",
+  "v2_261026_mobile": "Attendance opens first, with all subject tabs visible on phones.",
   "v2_211026_domain": "Tapiz LMS now lives at tapizlms.vercel.app",
   "v2_211026_platform": "Tapiz runs on a new, faster data foundation; sign in once more and pick up where you left off",
   "v2_211026_terms": "A class held by several assistants or on several days counts once, so attendance, absences and reports no longer record phantom absences",

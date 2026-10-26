@@ -6,7 +6,7 @@ import { QRImagePanel } from "./QRImagePanel";
 import { RollingQRActions } from "./RollingQRActions";
 import { RollingQRHeader } from "./RollingQRHeader";
 import { RollingTokenStrip } from "./RollingTokenStrip";
-import { DEFAULT_ROLL_INTERVAL_MS, PREFETCH_MS } from "./constants";
+import { DEFAULT_ROLL_INTERVAL_MS } from "./constants";
 import type { RollingQRCardProps } from "./types";
 
 /** m:ss under an hour, h:mm:ss above it (minutes alone turned a long session into "413100:38"). */
@@ -23,11 +23,12 @@ export const RollingQRCard = memo(function RollingQRCard({
   onInvalidated,
 }: RollingQRCardProps) {
   const { t } = useTranslation("attendance");
-  // Freeze the initial value - we never want prop changes (e.g. from React Query
-  // refetch) to reset the countdown. All updates flow through `rotate()` instead.
+  // Session expiry and cadence stay fixed, while polling must update the image when
+  // another projector rotates this same session.
   const initialRef = useRef(initial);
   // subjectId and sessionType kept in Props for callers - rotation now uses sessionId directly
-  const [current, setCurrent] = useState(initialRef.current);
+  const [rotation, setRotation] = useState({ source: initial.qrDataUrl, qrDataUrl: initial.qrDataUrl });
+  const current = { ...initial, qrDataUrl: rotation.source === initial.qrDataUrl ? rotation.qrDataUrl : initial.qrDataUrl };
   const [rotating, setRotating] = useState(false);
   const [invalidating, setInvalidating] = useState(false);
   // Revoking ends a live session for everyone still scanning and cannot be undone, and the
@@ -76,6 +77,7 @@ export const RollingQRCard = memo(function RollingQRCard({
   const rotate = useCallback(async () => {
     // Guard: never rotate if session has already expired
     if (isExpiredRef.current || rotatingRef.current) return;
+    rotatingRef.current = true;
     setRotating(true);
     setError(null);
     try {
@@ -85,16 +87,17 @@ export const RollingQRCard = memo(function RollingQRCard({
       // After the async call, re-check expiry - session may have expired while waiting
       if (isExpiredRef.current) return;
       // Only update the QR image - session expiry stays frozen at creation time
-      setCurrent((prev) => ({ ...prev, qrDataUrl: res.data.qrDataUrl }));
+      setRotation({ source: initial.qrDataUrl, qrDataUrl: res.data.qrDataUrl });
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + rollIntervalMsRef.current;
     } catch {
       setError(t("qrCard.rotateError"));
       nextRotationTimeRef.current = Date.now() + rollIntervalMsRef.current;
     } finally {
+      rotatingRef.current = false;
       setRotating(false);
     }
-  }, [current.sessionId, onRotated, t]);
+  }, [current.sessionId, initial.qrDataUrl, onRotated, t]);
 
   // -- invalidate session -----------------------------------------------------
   const handleInvalidate = useCallback(async () => {
@@ -163,7 +166,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     return () => clearInterval(interval);
   }, []);
 
-  // -- rolling token UI + auto-rotate (with 5 s prefetch) -------------------
+  // -- rolling token UI + auto-rotate -------------------
   const rotateRef = useRef(rotate);
   rotateRef.current = rotate;
 
@@ -187,9 +190,8 @@ export const RollingQRCard = memo(function RollingQRCard({
         const percent = (remainingMs / rollIntervalMsRef.current) * 100;
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
       }
-      // Prefetch: start rotating 5 s before the scheduled time so the new
-      // QR is ready exactly when the countdown hits zero.
-      if (remainingMs <= PREFETCH_MS && !rotatingRef.current) rotateRef.current();
+      // Rotation changes server validity immediately, so it cannot be prefetched.
+      if (remainingMs === 0 && !rotatingRef.current) void rotateRef.current();
     };
 
     updateRollingUI();

@@ -1,4 +1,7 @@
 {
+  "v2_261026_qr": "Pointage QR plus fiable lors du renouvellement du code en cours.",
+  "v2_261026_attendance": "Présences précises par séance et selon les règles de la matière sélectionnée.",
+  "v2_261026_mobile": "Les présences s’ouvrent en premier et tous les onglets sont visibles sur téléphone.",
   "v2_211026_domain": "Tapiz LMS est désormais à l'adresse tapizlms.vercel.app",
   "v2_211026_platform": "Tapiz fonctionne sur une nouvelle base de données plus rapide ; reconnectez-vous une fois et reprenez là où vous en étiez",
   "v2_211026_terms": "Une séance assurée par plusieurs assistants ou sur plusieurs jours compte une seule fois : présences, absences et rapports n'enregistrent plus de fausses absences",

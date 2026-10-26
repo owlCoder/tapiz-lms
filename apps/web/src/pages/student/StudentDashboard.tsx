@@ -5,11 +5,10 @@ import { useAuth } from "../../features/auth";
 import "../../lib/chartSetup";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { getPrimaryColor } from "../../utils/attendance";
-import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, UserPlus, ChevronDown, Icons } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, UserPlus, ChevronDown, Icons, InfoBanner, Button, RefreshCw } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { usePlan } from "../../features/plan";
@@ -42,7 +41,7 @@ export default function StudentDashboard() {
   const { t } = useNamespace("dashboard");
   const { user } = useAuth();
   const { hasFeature } = usePlan();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const notificationFocus = useMemo(() => notificationTargetFocus(searchParams), [searchParams]);
   const agendaFocus = useMemo(() => agendaDashboardFocus(searchParams), [searchParams]);
   const agendaEntityId = (key: "activityId" | "formId" | "officeHoursSlotId" | "examId") => {
@@ -50,9 +49,7 @@ export default function StudentDashboard() {
     return Number.isSafeInteger(value) && value > 0 ? value : undefined;
   };
   const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
-  const [activeContentTab, setActiveContentTab] = useState<string | null>(null);
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const [enrollmentMounted, setEnrollmentMounted] = useState(false);
   const now = useMemo(() => new Date(), []);
@@ -66,12 +63,13 @@ export default function StudentDashboard() {
     : notificationFocus?.type === "office_hour" ? "officeHours"
       : notificationFocus?.type === "exam" ? "exams"
         : agendaFocus?.tab ?? searchParams.get("tab");
-  const focusedContentTab = ["practical", "forms", "exams", "officeHours"].includes(requestedContentTab ?? "") ? requestedContentTab : null;
+  const focusedContentTab = ["attendance", "announcements", "materials", "quizzes", "practical", "forms", "exams", "officeHours", "team", "syllabus"].includes(requestedContentTab ?? "") ? requestedContentTab : null;
   const effectiveSubjectId = focusedSubjectId ?? subjectId;
-  const effectiveContentTab = focusedContentTab ?? activeContentTab;
+  const effectiveContentTab = focusedContentTab;
+  const selectedSubject = enrolledSubjects.find((subject) => subject.id === effectiveSubjectId) ?? null;
   const { data: profile } = useStudentMe();
-  const { data: attendanceData, isLoading: loading } = useMyAttendance(effectiveSubjectId);
-  const { data: allSessions = [] } = useStudentSessions(effectiveSubjectId);
+  const { data: attendanceData, isLoading: loading, isError: attendanceError, refetch: refetchAttendance } = useMyAttendance(effectiveSubjectId);
+  const { data: allSessions = [], isLoading: sessionsLoading, isError: sessionsError, refetch: refetchSessions } = useStudentSessions(effectiveSubjectId);
 
   const allAttendances = useMemo(() => attendanceData?.attendances ?? [], [attendanceData]);
 
@@ -101,7 +99,17 @@ export default function StudentDashboard() {
   const handleSubjectChange = useCallback((id: number) => {
     setSubjectId(id);
     setActiveTab(null);
-  }, []);
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.set("subjectId", String(id));
+      for (const key of ["activityId", "formId", "officeHoursSlotId", "examId"]) next.delete(key);
+      return next;
+    }, { replace: true });
+  }, [setSearchParams]);
+
+  const handleContentChange = (tab: string) => {
+    setSearchParams({ ...(effectiveSubjectId ? { subjectId: String(effectiveSubjectId) } : {}), tab }, { replace: true });
+  };
 
   const dayName = t(`greetings.days.${now.getDay()}`);
   const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
@@ -121,6 +129,18 @@ export default function StudentDashboard() {
   // ── Content tabs (replace the old vertical stack of sections) ──────────────
   type TabDescriptor = { id: string; enabled: boolean; label: string; icon: React.ReactNode; render: () => React.ReactNode };
   const tabDescriptors: TabDescriptor[] = [
+    {
+      id: "attendance", enabled: true, icon: <Calendar size={14} />,
+      label: t("student.sections.attendanceByType"),
+      render: () => (
+        <AttendanceByTypePanel
+          perTypeDataList={perTypeDataList}
+          resolvedTab={resolvedTab}
+          activeData={activeData}
+          onTabChange={setActiveTab}
+        />
+      ),
+    },
     {
       id: "announcements", enabled: hasPosts, icon: <Clipboard size={14} />,
       label: t("student.sections.announcements"),
@@ -166,18 +186,6 @@ export default function StudentDashboard() {
       label: t("student.sections.syllabus"),
       render: () => <div className="p-3 sm:p-4.5"><StudentSyllabusPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
-    {
-      id: "attendance", enabled: true, icon: <Calendar size={14} />,
-      label: t("student.sections.attendanceByType"),
-      render: () => (
-        <AttendanceByTypePanel
-          perTypeDataList={perTypeDataList}
-          resolvedTab={resolvedTab}
-          activeData={activeData}
-          onTabChange={setActiveTab}
-        />
-      ),
-    },
   ];
 
   const enabledTabs = tabDescriptors.filter((d) => d.enabled);
@@ -205,7 +213,6 @@ export default function StudentDashboard() {
             <SubjectSelector
               value={effectiveSubjectId}
               onChange={handleSubjectChange}
-              onSubjectChange={setSelectedSubject}
               role="student"
               className="w-full"
             />
@@ -256,7 +263,15 @@ export default function StudentDashboard() {
       id: "overview",
       title: t("student.sections.overview"),
       render: () => {
-        if (loading) return <StudentDashboardLoading />;
+        if (loading || sessionsLoading) return <StudentDashboardLoading />;
+        if (attendanceError || sessionsError) return (
+          <div className="space-y-3" role="alert">
+            <InfoBanner variant="warn" text={t("student.attendance.loadError")} />
+            <Button variant="secondary" size="sm" icon={<RefreshCw size={14} />} onClick={() => { void refetchAttendance(); void refetchSessions(); }}>
+              {t("student.attendance.retry")}
+            </Button>
+          </div>
+        );
         if (!effectiveSubjectId) return null;
         return (
           <div className="flex flex-col gap-4">
@@ -268,7 +283,7 @@ export default function StudentDashboard() {
               <DashboardTabs
                 items={tabItems}
                 activeId={activeContent}
-                onChange={setActiveContentTab}
+                onChange={handleContentChange}
                 label={t("student.sections.overview")}
               />
             )}

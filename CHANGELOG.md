@@ -7,6 +7,37 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.261026-w] - 2026-10-26
+
+### Fixed
+
+- QR rotations allow a bounded 10-second overlap for frames already being scanned, without
+  extending session expiry or revocation. Token-specific image caches prevent a delayed poll
+  from replacing the current QR image. Projectors follow refreshed images from other screens.
+- Student attendance counts distinct (type, number) terms, including repeat/parallel realizations,
+  and uses the selected subject's current requirements, including zero allowed absences and the
+  minimum exam percentage. Current streaks include missed held terms. Request failures no longer
+  appear as healthy or empty attendance.
+- Successful student scans invalidate attendance/session queries; the subject overview refreshes
+  attendance every 15 seconds to pick up buffered writes and staff corrections.
+
+### Changed
+
+- Attendance is the first and default student subject tab. All subject destinations appear in a
+  wrapping mobile grid, with keyboard navigation, instead of a hidden horizontal scroller.
+- Attendance links and switching tabs/subjects retain the intended selection.
+
+### Verification (2026-10-26)
+
+- Web: 266 tests, six Playwright scenarios (320/390/768/1280px, subject switching, failure state),
+  lint, TypeScript/build, locale audit and cycle audit passed. Mobile layout visually reviewed.
+- API: 62 attendance/rotation/contract/total tests passed, including the real Lua paths on a
+  disposable local Valkey; TypeScript/build passed. Live classroom cameras and production were
+  not exercised, and no deployment or database migration was performed.
+- The broader API suite has one existing failure in `knowledgePracticalContracts.test.ts:363`:
+  it expects TypeScript-only targets for a contract already tagged for Android. Those contracts
+  and that test are unchanged here.
+
 ## [2.211026-w] - 2026-10-21
 
 ### Changed

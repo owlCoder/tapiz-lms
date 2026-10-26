@@ -1,4 +1,7 @@
 {
+  "v2_261026_qr": "Megbízhatóbb QR-kódos jelenlétrögzítés az órai kód frissítésekor.",
+  "v2_261026_attendance": "Pontos jelenlét az órák és a kiválasztott tantárgy követelményei alapján.",
+  "v2_261026_mobile": "A jelenlét nyílik meg először, és minden tantárgylap látható a telefonon.",
   "v2_211026_domain": "A Tapiz LMS mostantól a tapizlms.vercel.app címen érhető el",
   "v2_211026_platform": "A Tapiz új, gyorsabb adatalapra költözött; jelentkezzen be még egyszer, és folytassa ott, ahol abbahagyta",
   "v2_211026_terms": "A több asszisztens által vagy több napon megtartott óra egyszer számít, így a jelenlét, a hiányzások és a jelentések nem rögzítenek téves hiányzást",

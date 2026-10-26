@@ -1,5 +1,24 @@
 [
   {
+    "version": "2.261026-w",
+    "date": "2026-10-26",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "fix",
+        "key": "v2_261026_qr"
+      },
+      {
+        "type": "fix",
+        "key": "v2_261026_attendance"
+      },
+      {
+        "type": "improved",
+        "key": "v2_261026_mobile"
+      }
+    ]
+  },
+  {
     "version": "2.211026-w",
     "date": "2026-10-21",
     "tag": "release",

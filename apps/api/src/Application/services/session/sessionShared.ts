@@ -15,7 +15,7 @@ export const VALID_SESSION_TYPES: SessionType[] = [
   "Konsultacije",
 ];
 
-export const qrImageKey = (sessionId: number) => cacheKey("session", "qr", sessionId);
+export const qrImageKey = (sessionId: number, token: string) => cacheKey("session", "qr", sessionId, token);
 
 export type SessionQrPayload = {
   sessionId: number;

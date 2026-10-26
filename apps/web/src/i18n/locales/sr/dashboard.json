@@ -58,6 +58,7 @@
       "syllabus": "Plan rada"
     },
     "bento": {
+      "recorded": "Prisustvo na {{attended}} od {{total}} termina",
       "status": "Status",
       "atRisk": "Prisustvo ispod uslova",
       "allGood": "Prisustvo u redu"
@@ -74,6 +75,8 @@
       "officeHours": "Konsultacije"
     },
     "attendance": {
+      "loadError": "Prisustvo nije moguće učitati. Pokušajte ponovo.",
+      "retry": "Pokušaj ponovo",
       "attendanceCard": "Prisustvo",
       "presentAbsent": "Prisutan / izostao",
       "recordedSessions": "Evidentirani termini",

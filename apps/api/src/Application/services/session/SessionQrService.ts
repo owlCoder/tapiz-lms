@@ -5,13 +5,14 @@ import {
   deleteSessionScanCache,
   enrollmentSetKey,
   setSessionScanCache,
+  QR_ROTATION_GRACE_SECONDS,
   warmEnrollmentCache,
 } from "../../../Infrastructure/cache/scanCache";
 import type { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { Session } from "../../../Domain/models/Session";
 import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
-import { qrImageKey } from "./sessionShared";
+import { qrImageKey, resolveRotateIntervalSeconds } from "./sessionShared";
 
 export class SessionQrService {
   constructor(
@@ -23,7 +24,6 @@ export class SessionQrService {
     await Promise.all([
       flushForSession(sessionId).catch((e) => this.logger.error(`[Buffer] flush before ${actionLabel}`, e)),
       deleteSessionScanCache(sessionId),
-      getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
   }
 
@@ -32,8 +32,9 @@ export class SessionQrService {
     token: string,
     expiresAt: Date,
     subjectId: number,
+    previousToken?: string,
   ): Promise<{ qrDataUrl: string; secondsLeft: number }> {
-    const secondsLeft = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
+    const secondsLeft = Math.max(1, Math.floor((expiresAt.getTime() - Date.now()) / 1000));
     const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber: session.sessionNumber });
     const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
 
@@ -45,8 +46,8 @@ export class SessionQrService {
         sessionNumber: session.sessionNumber,
         sessionType: session.sessionType,
         assistantId: session.assistant.id,
-      }),
-      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
+      }, previousToken),
+      getValkeyClient().setex(qrImageKey(session.id, token), Math.min(secondsLeft, resolveRotateIntervalSeconds(session) + QR_ROTATION_GRACE_SECONDS), qrDataUrl).catch(() => {}),
     ]);
 
     return { qrDataUrl, secondsLeft };
@@ -54,8 +55,8 @@ export class SessionQrService {
 
   async getQrDataUrl(session: Session, secondsLeft: number): Promise<string> {
     return cacheWithFallback<string>({
-      key: qrImageKey(session.id),
-      ttlSeconds: secondsLeft,
+      key: qrImageKey(session.id, session.qrToken),
+      ttlSeconds: Math.min(secondsLeft, resolveRotateIntervalSeconds(session) + QR_ROTATION_GRACE_SECONDS),
       serialize: (value) => value,
       deserialize: (raw) => raw,
       fetch: () => {

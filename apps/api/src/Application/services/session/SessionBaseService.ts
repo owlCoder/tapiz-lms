@@ -122,13 +122,14 @@ export class SessionBaseService implements ISessionBaseService {
     const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
     if (secondsLeft <= 0) return ErrCode(MessageCode.SESSION_EXPIRED);
 
+    const previousToken = session.qrToken;
     session.qrToken = crypto.randomUUID();
     // Token only: a full update() would invalidate every enrolled student's cached session list on
     // each rotation, re-loading it from the DB while the whole lecture hall is scanning.
     const updateResult = await this.sessionRepo.updateQrToken(session.id, session.qrToken);
     if (!updateResult.ok) return updateResult;
 
-    const { qrDataUrl } = await this.qrService.buildAndCacheQR(session, session.qrToken, new Date(session.qrExpiresAt), session.subject.id);
+    const { qrDataUrl } = await this.qrService.buildAndCacheQR(session, session.qrToken, new Date(session.qrExpiresAt), session.subject.id, previousToken);
 
     return Ok(toSessionQrPayload(session, qrDataUrl, session.qrExpiresAt, secondsLeft));
   }

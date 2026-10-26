@@ -98,7 +98,9 @@ export function useMyAttendance(subjectId: number | null) {
     queryKey: qk.attendanceMy(subjectId!),
     queryFn: () => attendanceService.getMy(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    // Scans commit shortly after acceptance; also refresh changes made by staff or another device.
+    refetchInterval: 15_000,
   });
 }
 

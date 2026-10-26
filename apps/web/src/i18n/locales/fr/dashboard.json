@@ -58,6 +58,7 @@
       "syllabus": "Plan de travail"
     },
     "bento": {
+      "recorded": "Présence à {{attended}} séances sur {{total}}",
       "status": "Statut",
       "atRisk": "Présence sous le seuil requis",
       "allGood": "Présence conforme"
@@ -74,6 +75,8 @@
       "officeHours": "Heures de consultation"
     },
     "attendance": {
+      "loadError": "Impossible de charger les présences. Réessayez.",
+      "retry": "Réessayer",
       "attendanceCard": "Présence",
       "presentAbsent": "Présent / absent",
       "recordedSessions": "Séances enregistrées",

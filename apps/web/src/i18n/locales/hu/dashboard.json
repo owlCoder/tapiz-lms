@@ -58,6 +58,7 @@
       "syllabus": "Munkaterv"
     },
     "bento": {
+      "recorded": "Jelenlét: {{attended}} / {{total}} alkalom",
       "status": "Állapot",
       "atRisk": "Jelenlét a követelmény alatt",
       "allGood": "Jelenlét rendben"
@@ -74,6 +75,8 @@
       "officeHours": "Fogadóórák"
     },
     "attendance": {
+      "loadError": "A jelenlét nem tölthető be. Próbálja újra.",
+      "retry": "Újra",
       "attendanceCard": "Jelenlét",
       "presentAbsent": "Jelen / hiányzik",
       "recordedSessions": "Rögzített alkalmak",

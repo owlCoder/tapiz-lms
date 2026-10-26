@@ -33,6 +33,7 @@ export { ASSISTANT_LOCK_TTL_S };
 
 export interface SessionScanCache {
   token: string;
+  previousTokens?: Record<string, number>;
   expiresAt: string;
   expiresAtUnix: number; // unix seconds — used by Lua atomic scan script
   subjectId: number;
@@ -41,11 +42,50 @@ export interface SessionScanCache {
   assistantId: number;
 }
 
-export async function setSessionScanCache(sessionId: number, data: Omit<SessionScanCache, "expiresAtUnix">): Promise<void> {
+// A decoded frame can reach the API just after rotation. The overlap is bounded and never
+// extends the session expiry; revocation still deletes the entire scan key.
+export const QR_ROTATION_GRACE_SECONDS = 10;
+
+const ROTATE_SESSION_SCAN_SCRIPT = `
+local next = cjson.decode(ARGV[1])
+local now = tonumber(ARGV[2])
+local previous = {}
+local raw = redis.call('GET', KEYS[1])
+if raw then
+  local current = cjson.decode(raw)
+  if current.previousTokens then
+    for token, untilTime in pairs(current.previousTokens) do
+      if tonumber(untilTime) >= now then previous[token] = untilTime end
+    end
+  end
+  if current.token ~= next.token then previous[current.token] = now + tonumber(ARGV[3]) end
+end
+previous[ARGV[4]] = now + tonumber(ARGV[3])
+previous[next.token] = nil
+next.previousTokens = previous
+redis.call('SET', KEYS[1], cjson.encode(next), 'EX', ARGV[5])
+`;
+
+export function matchesSessionQrToken(session: SessionScanCache, token: string, nowSeconds: number): boolean {
+  return session.token === token || (session.previousTokens?.[token] ?? -1) >= nowSeconds;
+}
+
+export async function setSessionScanCache(
+  sessionId: number,
+  data: Omit<SessionScanCache, "expiresAtUnix" | "previousTokens">,
+  previousToken?: string,
+): Promise<void> {
   const expiresAtUnix = Math.floor(new Date(data.expiresAt).getTime() / 1000);
-  const ttl = Math.max(1, expiresAtUnix - Math.floor(Date.now() / 1000));
+  const now = Math.floor(Date.now() / 1000);
+  const ttl = Math.max(1, expiresAtUnix - now);
   const full: SessionScanCache = { ...data, expiresAtUnix };
-  await getValkeyClient().setex(sessionScanKey(sessionId), ttl, JSON.stringify(full));
+  const client = getValkeyClient();
+  if (previousToken && previousToken !== data.token) {
+    await client.eval(ROTATE_SESSION_SCAN_SCRIPT, 1, sessionScanKey(sessionId),
+      JSON.stringify(full), String(now), String(QR_ROTATION_GRACE_SECONDS), previousToken, String(ttl));
+  } else {
+    await client.setex(sessionScanKey(sessionId), ttl, JSON.stringify(full));
+  }
 }
 
 export async function getSessionScanCache(sessionId: number): Promise<SessionScanCache | null> {
