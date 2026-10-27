@@ -489,20 +489,21 @@ html:not(.dark) {
    specificity (`html:root`) is deliberate: the ramps above are the 2.x
    Ink & Ember defaults and must not win. Status colors stay as declared above. */
 
-/* Dark ink is neutral black/graphite (no blue cast, since 2026-10-18): the
-   interface is black and white, the blue accent is reserved for details. */
+/* Dark surfaces use cool graphite with distinct steps for the frame, sheet,
+   cards and controls. Keep chrome monochrome; blue stays an accent for details. */
 html:root {
-  --color-ink-000: #08080a;
-  --color-ink-100: #0c0c0e;
-  --color-ink-200: #121214;
-  --color-ink-300: #19191c;
-  --color-ink-400: #232327;
-  --color-ink-500: #2d2d32;
-  --color-border: #242428;
-  --color-border-hi: #36363c;
-  --color-txt-2: #d4d4d8;
-  --color-txt-3: #a1a1aa;
-  --color-txt-4: #71717a;
+  --color-ink-000: #090b0e;
+  --color-ink-100: #101317;
+  --color-ink-200: #191d23;
+  --color-ink-300: #22272f;
+  --color-ink-400: #2c333d;
+  --color-ink-500: #39424e;
+  --color-border: #343c47;
+  --color-border-hi: #4a5564;
+  --color-txt-1: #f4f6f8;
+  --color-txt-2: #d5dbe3;
+  --color-txt-3: #acb5c2;
+  --color-txt-4: #8b97a8;
 
   --color-primary-50: #eff6ff;
   --color-primary-100: #e0edfe;
@@ -525,6 +526,15 @@ html:root {
   /* Neutral icon chip (MetricCard, FeatureCard); tailwind-theme.css still declares the
      2.x purple value later in the cascade, so the palette block has to own it. */
   --color-icon-bg: color-mix(in srgb, var(--color-txt-1) 6%, var(--color-ink-300));
+}
+
+html:root.dark {
+  /* The sheet is the recessed canvas, not another card. Using the card fill
+     for both erased the surface hierarchy throughout authenticated pages. */
+  --tapiz-bg-sheet: var(--color-ink-100);
+  --tapiz-header-bg: linear-gradient(135deg,
+    var(--color-ink-300) 0%,
+    var(--color-ink-200) 75%);
 }
 
 html:root:not(.dark) {
