@@ -489,17 +489,17 @@ html:not(.dark) {
    specificity (`html:root`) is deliberate: the ramps above are the 2.x
    Ink & Ember defaults and must not win. Status colors stay as declared above. */
 
-/* Dark surfaces use cool graphite with distinct steps for the frame, sheet,
-   cards and controls. Keep chrome monochrome; blue stays an accent for details. */
+/* Dark surfaces stay close to the sidebar's near-black frame. Keep the steps
+   between sheets, cards and controls quiet; blue stays an accent for details. */
 html:root {
   --color-ink-000: #090b0e;
-  --color-ink-100: #101317;
-  --color-ink-200: #191d23;
-  --color-ink-300: #22272f;
-  --color-ink-400: #2c333d;
-  --color-ink-500: #39424e;
-  --color-border: #343c47;
-  --color-border-hi: #4a5564;
+  --color-ink-100: #0b0d10;
+  --color-ink-200: #101317;
+  --color-ink-300: #13171c;
+  --color-ink-400: #1a2027;
+  --color-ink-500: #222a33;
+  --color-border: #262c34;
+  --color-border-hi: #353e49;
   --color-txt-1: #f4f6f8;
   --color-txt-2: #d5dbe3;
   --color-txt-3: #acb5c2;
@@ -532,9 +532,18 @@ html:root.dark {
   /* The sheet is the recessed canvas, not another card. Using the card fill
      for both erased the surface hierarchy throughout authenticated pages. */
   --tapiz-bg-sheet: var(--color-ink-100);
-  --tapiz-header-bg: linear-gradient(135deg,
-    var(--color-ink-300) 0%,
-    var(--color-ink-200) 75%);
+  --tapiz-header-bg: var(--tapiz-card-bg);
+  /* White overlays made nested panels and controls read as grey patches even
+     after darkening the ink ramp. Use the same near-black surfaces directly. */
+  --color-tint-lavender: var(--color-ink-100);
+  --color-icon-bg: var(--color-ink-300);
+  --tapiz-bg-surface-raised: var(--color-ink-200);
+  --tapiz-info-soft: var(--color-ink-300);
+  --tapiz-panel-gradient: var(--tapiz-card-bg);
+  --tapiz-glass: var(--color-ink-200);
+  --tapiz-tile-bg: var(--color-ink-300);
+  --tapiz-btn-secondary-bg: var(--color-ink-200);
+  --tapiz-btn-secondary-bg-hover: var(--color-ink-300);
 }
 
 html:root:not(.dark) {
