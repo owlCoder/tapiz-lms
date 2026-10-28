@@ -1,4 +1,4 @@
-import type { SessionRefreshRole } from "../../types";
+import type { SessionRefreshRole, UserRole } from "../../types";
 import type { Result } from "../../../shared/result";
 import type { LoginResult } from "../../dto/auth/LoginResult";
 import type { RegisterStudentDto } from "../../dto/auth/RegisterStudentDto";
@@ -46,6 +46,7 @@ export interface IAuthService {
   getStudentEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
   updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 
+  verifySessionPassword(userId: number, role: UserRole, password: string): Promise<Result<void>>;
   login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>>;
   verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
   refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;

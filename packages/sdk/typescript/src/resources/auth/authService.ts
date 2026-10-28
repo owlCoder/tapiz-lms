@@ -71,6 +71,10 @@ export const authService = {
   login: (email: string, password: string) =>
     authApi.authLogin({ email, password }) as unknown as Promise<{ data: LoginResult }>,
 
+  /** Rechecks the current session password without starting a new login or 2FA challenge. */
+  unlockSession: (password: string) =>
+    apiClient.post<{ ok: true }>("/auth/unlock-session", { password }),
+
   verify2FA: (email: string, code: string, challengeToken: string) =>
     authApi.authVerify2fa({ email, code, challengeToken }) as unknown as Promise<{ data: LoginResult }>,
 

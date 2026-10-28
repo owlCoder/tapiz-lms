@@ -17,7 +17,7 @@ import { ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ActiveSessionDto } from "../../../Domain/dto/auth/ActiveSessionDto";
 import jwt from "jsonwebtoken";
-import { ANDROID_ADMIN_CLIENT, type SessionRefreshRole } from "../../../Domain/types";
+import { ANDROID_ADMIN_CLIENT, type SessionRefreshRole, type UserRole } from "../../../Domain/types";
 import { JWT_EXPIRY, JWT_SECRET } from "../../../shared/config";
 
 /** Students and assistants always get a refresh session; a super admin only on the Android admin app. */
@@ -37,6 +37,9 @@ export class AuthService implements IAuthService {
   ) {}
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
+  verifySessionPassword(userId: number, role: UserRole, password: string): Promise<Result<void>> {
+    return this.loginService.verifySessionPassword(userId, role, password);
+  }
   async login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>> {
     return await this.withRefreshToken(await this.loginService.login(email, password), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
