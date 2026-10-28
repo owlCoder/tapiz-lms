@@ -53,6 +53,19 @@ export const loginContract = defineContract({
   },
 });
 
+/** Password-only unlock requires an already authenticated, unexpired access token. */
+export const unlockSessionContract = defineContract({
+  operationId: "authUnlockSession",
+  tags: ["auth"],
+  method: "post",
+  path: "/unlock-session",
+  security: { type: "bearer", roles: ["assistant", "faculty_manager", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: z.object({ password: z.string().min(1) }), contentType: "application/json" },
+  responses: withErrors({ 200: { json: z.object({ ok: z.literal(true) }) } }, [400, 401, 403]),
+});
+
 export const verify2faContract = defineContract({
   operationId: "authVerify2fa",
   tags: ["auth"],
@@ -444,6 +457,7 @@ export const authContractManifest = defineContractRouter({
   routes: [
     registerContract,
     loginContract,
+    unlockSessionContract,
     verify2faContract,
     twoFAStatusContract,
     toggle2faContract,

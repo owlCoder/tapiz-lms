@@ -93,12 +93,11 @@ export function useIdleLock() {
     };
   }, [enabled, locked, user, idleLimitMs]);
 
-  // Re-verifies the password against the login endpoint; a resolved call
-  // (token or a 2FA challenge) proves the password is correct. Throws on 401.
+  // Recheck the current session without creating a login/2FA challenge.
+  // Expired or revoked sessions are rejected by the API and handled by the SDK.
   const unlock = useCallback(async (password: string) => {
     if (!user) return;
-    const { email } = jwtDecode<{ email: string }>(user.token);
-    await authService.login(email, password);
+    await authService.unlockSession(password);
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
     setLocked(false);
   }, [user]);

@@ -17,6 +17,7 @@ import {
   getAssistantProfileContract,
   getStudentProfileContract,
   loginContract,
+  unlockSessionContract,
   listActiveSessionsContract,
   refreshContract,
   twoFAStatusContract,
@@ -94,6 +95,14 @@ export function createAuthRouter(
       await recordSignIn(c, loginAnomalyService, result.value, "password");
       setTokenResponseNoStore(c);
       return respond(c, loginContract, 200, assertLoginResultShape(result.value));
+    },
+
+    authUnlockSession: async (c, { body }) => {
+      const user = c.get("user");
+      const result = await svc.verifySessionPassword(user.sub, user.role, body.password);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      c.header("Cache-Control", "no-store");
+      return respond(c, unlockSessionContract, 200, { ok: true });
     },
 
     authVerify2fa: async (c, { body }) => {

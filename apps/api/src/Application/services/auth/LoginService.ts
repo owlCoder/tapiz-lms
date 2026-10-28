@@ -1,7 +1,7 @@
-import type { SessionRefreshRole } from "../../../Domain/types";
+import type { SessionRefreshRole, UserRole } from "../../../Domain/types";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import { MessageCode } from "../../../shared/errorCode";
-import { type Result, ErrCode } from "../../../shared/result";
+import { type Result, ErrCode, Err, Ok, structuredError } from "../../../shared/result";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
@@ -68,6 +68,25 @@ export class LoginService implements ILoginService {
       assistant: assistantStrategy,
       student: studentStrategy,
     };
+  }
+
+  /** Recheck only the authenticated account; never issue tokens or start a 2FA challenge. */
+  async verifySessionPassword(userId: number, role: UserRole, password: string): Promise<Result<void>> {
+    if (role !== "assistant" && role !== "faculty_manager" && role !== "super_admin") {
+      return ErrCode(MessageCode.UNSUPPORTED_ROLE);
+    }
+    const repo = role === "assistant" ? this.assistantRepo
+      : role === "faculty_manager" ? this.facultyManagerRepo : this.superAdminRepo;
+    const result = await repo.findById(userId);
+    if (!result.ok) return result;
+    const account = result.value;
+    const matches = await this.tokenBuilder.comparePasswordOrDummy(password, account?.passwordHash);
+    if (!account || !matches) {
+      // A wrong unlock password must not trigger the SDK's expired-session 401 handling.
+      return Err(structuredError(MessageCode.INVALID_CREDENTIALS), 400);
+    }
+    if (!account.isActive) return ErrCode(MessageCode.ACCOUNT_DEACTIVATED);
+    return Ok(undefined);
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
