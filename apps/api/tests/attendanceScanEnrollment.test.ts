@@ -38,6 +38,7 @@ function buildService(opts: {
   enrolled?: boolean | "error";
   students?: Array<{ student: { id: number } }> | "error";
   existingAttendance?: boolean;
+  existingTerm?: boolean;
 } = {}) {
   const calls: Calls = { enrollmentChecked: 0, saved: 0 };
 
@@ -60,7 +61,7 @@ function buildService(opts: {
 
   const attendanceBaseRepo = {
     findByStudentAndSession: async () => ({ ok: true, value: opts.existingAttendance ? { id: 1 } : null }),
-    findConflictingAssistantAttendance: async () => ({ ok: true, value: null }),
+    findByStudentAndTerm: async () => ({ ok: true, value: opts.existingTerm ?? false }),
     saveOrSkipDuplicate: async () => {
       calls.saved += 1;
       return { ok: true, value: { recordedAt: new Date() } };
@@ -148,4 +149,14 @@ test("scan: a student already recorded for this session is not recorded twice", 
 
   assert.equal(result.ok, false);
   assert.equal(calls.saved, 0);
+});
+
+test("scan: another assistant is allowed for a new term, but not a duplicate of the same term", async () => {
+  const accepted = await scan({ enrolled: true, existingTerm: false });
+  assert.equal(accepted.result.ok, true);
+  assert.equal(accepted.calls.saved, 1);
+  const duplicate = await scan({ enrolled: true, existingTerm: true });
+  assert.equal(duplicate.result.ok, false);
+  if (!duplicate.result.ok) assert.equal(duplicate.result.error.code, "ATTENDANCE_ALREADY_RECORDED");
+  assert.equal(duplicate.calls.saved, 0);
 });

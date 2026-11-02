@@ -8,28 +8,18 @@ const ENROLLMENT_TTL_S = 24 * 3600;
 const SESSION_META_TTL_S = 12 * 3600;
 const ASSISTANT_ACCESS_TTL_S = 6 * 3600;
 
-const ASSISTANT_LOCK_TTL_S = 200 * 24 * 3600; // ~one academic year — outlives a single semester's attendance window
+const TERM_CLAIM_TTL_S = 200 * 24 * 3600; // Outlives a semester's teaching terms
 
 export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
 export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
 export const sessionMetaKey = (sessionId: number) => cacheKey("session", "meta", sessionId);
 export const assistantAccessKey = (assistantId: number, subjectId: number) =>
   cacheKey("subject", "assistant-access", subjectId, assistantId);
-/** Tracks which assistant a student first scanned for a given (subject, sessionType) — first-scan-wins lock. */
-export const attendanceAssistantLockKey = (studentId: number, subjectId: number, sessionType: SessionType) =>
-  cacheKey("attendance", "assistant-lock", subjectId, sessionType, studentId);
+/** One attendance claim per student and numbered term, independent of the assistant. */
+export const attendanceTermClaimKey = (studentId: number, subjectId: number, sessionType: SessionType, sessionNumber: number) =>
+  cacheKey("attendance", "term-claim", subjectId, sessionType, sessionNumber, studentId);
 
-/** Non-atomic read of the current lock (if any) — callers needing atomicity use the Lua scripts in attendanceScan.ts instead. */
-export async function getAttendanceAssistantLock(studentId: number, subjectId: number, sessionType: SessionType): Promise<number | null> {
-  try {
-    const raw = await getValkeyClient().get(attendanceAssistantLockKey(studentId, subjectId, sessionType));
-    return raw === null ? null : Number(raw);
-  } catch {
-    return null;
-  }
-}
-
-export { ASSISTANT_LOCK_TTL_S };
+export { TERM_CLAIM_TTL_S };
 
 export interface SessionScanCache {
   token: string;

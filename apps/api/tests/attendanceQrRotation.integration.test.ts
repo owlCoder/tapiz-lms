@@ -16,7 +16,7 @@ test("rotating QR: in-flight scans overlap briefly, images follow their token, e
   const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
   const { setSessionScanCache, getSessionScanCache, deleteSessionScanCache, sessionScanKey, enrollmentSetKey,
     warmEnrollmentCache, QR_ROTATION_GRACE_SECONDS } = await import("../src/Infrastructure/cache/scanCache");
-  const { atomicScan } = await import("../src/Infrastructure/cache/attendanceScan");
+  const { atomicScan, atomicAssistantScan } = await import("../src/Infrastructure/cache/attendanceScan");
   const { AttendanceScanService } = await import("../src/Application/services/attendance/AttendanceScanService");
   const { cacheKey } = await import("../src/shared/cacheKey");
   const { Ok } = await import("../src/shared/result");
@@ -28,10 +28,11 @@ test("rotating QR: in-flight scans overlap briefly, images follow their token, e
     qrToken: "first", qrExpiresAt: new Date(Date.now() + 60_000), assistant: { id: 1 }, subject: { id: 1 } } as Session;
   const logger: ILogger = { info() {}, warn() {}, error() {}, debug() {} };
   const qr = new SessionQrService({} as never, logger);
-  const scan = (studentId: number, token: string, nowSeconds = Math.floor(Date.now() / 1000)) => atomicScan({
-    entry: { sessionId: 1, studentId, tokenAtScan: token, recordedAt: new Date().toISOString() }, token,
-    sessionScanKey: sessionScanKey(1), enrollmentKey: enrollmentSetKey(1), enrollmentKeyPopulated: true,
-    nowSeconds, subjectId: 1, sessionType: "Predavanja", assistantId: 1,
+  const scan = (studentId: number, token: string, nowSeconds = Math.floor(Date.now() / 1000),
+    term = { sessionId: 1, sessionNumber: 1 }) => atomicScan({
+    entry: { sessionId: term.sessionId, studentId, tokenAtScan: token, recordedAt: new Date().toISOString() }, token,
+    sessionScanKey: sessionScanKey(term.sessionId), enrollmentKey: enrollmentSetKey(1), enrollmentKeyPopulated: true,
+    nowSeconds, subjectId: 1, sessionType: "Predavanja", sessionNumber: term.sessionNumber,
   });
   try {
     await warmEnrollmentCache(1, [1, 2, 3, 4, 5, 6]);
@@ -46,6 +47,28 @@ test("rotating QR: in-flight scans overlap briefly, images follow their token, e
     assert.equal(await scan(1, "first"), "ok");
     assert.equal(await scan(1, "second"), "duplicate");
     assert.equal(await scan(2, "second"), "ok");
+    // Parallel assistant, same term: neither QR flow can award duplicate attendance.
+    await setSessionScanCache(2, { token: "other-assistant", expiresAt: session.qrExpiresAt.toISOString(),
+      subjectId: 1, sessionNumber: 1, sessionType: "Predavanja", assistantId: 2 });
+    assert.equal(await scan(1, "other-assistant", undefined, { sessionId: 2, sessionNumber: 1 }), "duplicate");
+    assert.equal(await atomicAssistantScan({
+      entry: { sessionId: 2, studentId: 2, tokenAtScan: "assistant:2", recordedAt: new Date().toISOString() },
+      enrollmentKey: enrollmentSetKey(1), enforceEnrollment: true,
+      subjectId: 1, sessionType: "Predavanja", sessionNumber: 1,
+    }), "duplicate");
+    // A different assistant may record the next numbered term.
+    await setSessionScanCache(3, { token: "next-term", expiresAt: session.qrExpiresAt.toISOString(),
+      subjectId: 1, sessionNumber: 2, sessionType: "Predavanja", assistantId: 2 });
+    assert.equal(await scan(1, "next-term", undefined, { sessionId: 3, sessionNumber: 2 }), "ok");
+    // Assistant-initiated first scan also blocks a duplicate student self-scan.
+    assert.equal(await atomicAssistantScan({
+      entry: { sessionId: 4, studentId: 4, tokenAtScan: "assistant:2", recordedAt: new Date().toISOString() },
+      enrollmentKey: enrollmentSetKey(1), enforceEnrollment: true,
+      subjectId: 1, sessionType: "Predavanja", sessionNumber: 3,
+    }), "ok");
+    await setSessionScanCache(5, { token: "third-term", expiresAt: session.qrExpiresAt.toISOString(),
+      subjectId: 1, sessionNumber: 3, sessionType: "Predavanja", assistantId: 1 });
+    assert.equal(await scan(4, "third-term", undefined, { sessionId: 5, sessionNumber: 3 }), "duplicate");
     assert.equal(await scan(3, "unknown"), "bad_token");
     assert.equal(await scan(999, "second"), "not_enrolled");
     const cache = await getSessionScanCache(1);

@@ -15,10 +15,8 @@ export interface IAttendanceBaseRepository {
   findAllBySubjectPaged(subjectId: number, page: number, limit: number): Promise<Result<{ rows: Attendance[]; total: number }>>;
   findByStudentAndSession(studentId: number, sessionId: number): Promise<Result<Attendance | null>>;
   findById(id: number): Promise<Result<Attendance | null>>;
-  /** True if this student already has an attendance row for a DIFFERENT session of the same
-   * (subject, sessionType) owned by a DIFFERENT assistant than `excludeAssistantId` — enforces
-   * the "student locks to first-scanned assistant" rule on the DB-fallback path. */
-  findConflictingAssistantAttendance(studentId: number, subjectId: number, sessionType: SessionType, excludeAssistantId: number): Promise<Result<boolean>>;
+  /** True if this student already attended the numbered term with any assistant. */
+  findByStudentAndTerm(studentId: number, subjectId: number, sessionType: SessionType, sessionNumber: number): Promise<Result<boolean>>;
   save(student: Student, session: Session): Promise<Result<Attendance>>;
   saveOrSkipDuplicate(student: Student, session: Session): Promise<Result<Attendance>>;
   saveBulk(studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[] }>>;

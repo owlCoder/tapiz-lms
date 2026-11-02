@@ -1,5 +1,5 @@
 import type { SessionRosterEntry, PendingRosterScan } from "../../../Domain/dto/attendance/SessionRosterEntry";
-import { eq, and, ne, desc, sql, inArray, count } from "drizzle-orm";
+import { eq, and, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/attendance/Attendance";
@@ -159,8 +159,8 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
     });
   }
 
-  findConflictingAssistantAttendance(studentId: number, subjectId: number, sessionType: SessionType, excludeAssistantId: number): Promise<Result<boolean>> {
-    return repoTry("AttendanceBaseRepository.findConflictingAssistantAttendance", MessageCode.INTERNAL_ERROR, async () => {
+  findByStudentAndTerm(studentId: number, subjectId: number, sessionType: SessionType, sessionNumber: number): Promise<Result<boolean>> {
+    return repoTry("AttendanceBaseRepository.findByStudentAndTerm", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ id: attendances.id })
         .from(attendances)
@@ -169,7 +169,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
           eq(attendances.student_id, studentId),
           eq(sessions.subject_id, subjectId),
           eq(sessions.sessionType, sessionType),
-          ne(sessions.assistant_id, excludeAssistantId),
+          eq(sessions.sessionNumber, sessionNumber),
         ))
         .limit(1);
       return rows.length > 0;
