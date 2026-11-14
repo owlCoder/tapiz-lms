@@ -472,7 +472,7 @@ const { status, data } = await apiInstance.postTemplateCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postTemplateDelete**
-> NewsDelete200Response postTemplateDelete()
+> AuthUnlockSession200Response postTemplateDelete()
 
 
 ### Example
@@ -502,7 +502,7 @@ const { status, data } = await apiInstance.postTemplateDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

@@ -166,6 +166,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authSignInHistory**](docs/AuthApi.md#authsigninhistory) | **GET** /auth/sign-ins |
 *AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** /auth/toggle-2fa |
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status |
+*AuthApi* | [**authUnlockSession**](docs/AuthApi.md#authunlocksession) | **POST** /auth/unlock-session |
 *AuthApi* | [**authUpdateAssistantEmailPreferences**](docs/AuthApi.md#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences |
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile |
 *AuthApi* | [**authUpdateAssistantSessionLock**](docs/AuthApi.md#authupdateassistantsessionlock) | **PATCH** /auth/assistant-session-lock |
@@ -750,7 +751,6 @@ Class | Method | HTTP request | Description
  - [AuthApproveStudentsRequest](docs/AuthApproveStudentsRequest.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
  - [AuthConfirmPasswordResetRequest](docs/AuthConfirmPasswordResetRequest.md)
- - [AuthDeactivateAccountRequest](docs/AuthDeactivateAccountRequest.md)
  - [AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
  - [AuthGetAssistantEmailPreferences200Response](docs/AuthGetAssistantEmailPreferences200Response.md)
  - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
@@ -776,6 +776,8 @@ Class | Method | HTTP request | Description
  - [AuthSignInHistory200ResponseInner](docs/AuthSignInHistory200ResponseInner.md)
  - [AuthToggle2faRequest](docs/AuthToggle2faRequest.md)
  - [AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
+ - [AuthUnlockSession200Response](docs/AuthUnlockSession200Response.md)
+ - [AuthUnlockSessionRequest](docs/AuthUnlockSessionRequest.md)
  - [AuthUpdateAssistantEmailPreferencesRequest](docs/AuthUpdateAssistantEmailPreferencesRequest.md)
  - [AuthUpdateAssistantProfileRequest](docs/AuthUpdateAssistantProfileRequest.md)
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
@@ -1126,7 +1128,6 @@ Class | Method | HTTP request | Description
  - [MaterialScheduleRequest](docs/MaterialScheduleRequest.md)
  - [MaterialUpdateRequest](docs/MaterialUpdateRequest.md)
  - [NewsCreateRequest](docs/NewsCreateRequest.md)
- - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [NewsUpdateRequest](docs/NewsUpdateRequest.md)
  - [NotificationGetPreferences200Response](docs/NotificationGetPreferences200Response.md)

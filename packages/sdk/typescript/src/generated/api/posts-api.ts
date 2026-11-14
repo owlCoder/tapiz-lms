@@ -24,9 +24,9 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { DraftDelete200Response } from '../model';
+import type { AuthUnlockSession200Response } from '../model';
 // @ts-ignore
-import type { NewsDelete200Response } from '../model';
+import type { DraftDelete200Response } from '../model';
 // @ts-ignore
 import type { PostAttachmentDownload200Response } from '../model';
 // @ts-ignore
@@ -728,7 +728,7 @@ export const PostsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postTemplateDelete(templateId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PostsApi.postTemplateDelete']?.[localVarOperationServerIndex]?.url;
@@ -888,7 +888,7 @@ export const PostsApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.postTemplateDelete(templateId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1020,7 +1020,7 @@ export interface PostsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { AuthUnlockSession200Response } from '../model';
+// @ts-ignore
 import type { DocumentAcquireLease200Response } from '../model';
 // @ts-ignore
 import type { DocumentAcquireLeaseRequest } from '../model';
@@ -61,8 +63,6 @@ import type { DocumentUpdateRequest } from '../model';
 import type { FormListShares200ResponseInner } from '../model';
 // @ts-ignore
 import type { FormShareRequest } from '../model';
-// @ts-ignore
-import type { NewsDelete200Response } from '../model';
 /**
  * DocumentsApi - axios parameter creator
  */
@@ -1133,7 +1133,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentDelete']?.[localVarOperationServerIndex]?.url;
@@ -1194,7 +1194,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentFolderDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentFolderDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentFolderDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentFolderDelete']?.[localVarOperationServerIndex]?.url;
@@ -1220,7 +1220,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentFolderShare(id, formShareRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentFolderShare']?.[localVarOperationServerIndex]?.url;
@@ -1233,7 +1233,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentFolderUnshare(id, assistantId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentFolderUnshare']?.[localVarOperationServerIndex]?.url;
@@ -1309,7 +1309,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentReleaseLease(id, documentAcquireLeaseRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentReleaseLease']?.[localVarOperationServerIndex]?.url;
@@ -1322,7 +1322,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentShare(id, formShareRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentShare']?.[localVarOperationServerIndex]?.url;
@@ -1346,7 +1346,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateDelete']?.[localVarOperationServerIndex]?.url;
@@ -1407,7 +1407,7 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentUnshare(id, assistantId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentUnshare']?.[localVarOperationServerIndex]?.url;
@@ -1460,7 +1460,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1506,7 +1506,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentFolderDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1526,7 +1526,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentFolderShare(id, formShareRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1536,7 +1536,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentFolderUnshare(id, assistantId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1594,7 +1594,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentReleaseLease(id, documentAcquireLeaseRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1604,7 +1604,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentShare(id, formShareRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1622,7 +1622,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentTemplateDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1668,7 +1668,7 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.documentUnshare(id, assistantId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1711,7 +1711,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1752,7 +1752,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1770,7 +1770,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1779,7 +1779,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1831,7 +1831,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1840,7 +1840,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1856,7 +1856,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1897,7 +1897,7 @@ export interface DocumentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    documentUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

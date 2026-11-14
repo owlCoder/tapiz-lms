@@ -146,7 +146,7 @@ const { status, data } = await apiInstance.documentCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentDelete**
-> NewsDelete200Response documentDelete()
+> AuthUnlockSession200Response documentDelete()
 
 
 ### Example
@@ -176,7 +176,7 @@ const { status, data } = await apiInstance.documentDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -426,7 +426,7 @@ const { status, data } = await apiInstance.documentFolderCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentFolderDelete**
-> NewsDelete200Response documentFolderDelete()
+> AuthUnlockSession200Response documentFolderDelete()
 
 
 ### Example
@@ -456,7 +456,7 @@ const { status, data } = await apiInstance.documentFolderDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -540,7 +540,7 @@ const { status, data } = await apiInstance.documentFolderMove(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentFolderShare**
-> NewsDelete200Response documentFolderShare(formShareRequest)
+> AuthUnlockSession200Response documentFolderShare(formShareRequest)
 
 
 ### Example
@@ -574,7 +574,7 @@ const { status, data } = await apiInstance.documentFolderShare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -599,7 +599,7 @@ const { status, data } = await apiInstance.documentFolderShare(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentFolderUnshare**
-> NewsDelete200Response documentFolderUnshare()
+> AuthUnlockSession200Response documentFolderUnshare()
 
 
 ### Example
@@ -632,7 +632,7 @@ const { status, data } = await apiInstance.documentFolderUnshare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -944,7 +944,7 @@ const { status, data } = await apiInstance.documentRefreshLease(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentReleaseLease**
-> NewsDelete200Response documentReleaseLease(documentAcquireLeaseRequest)
+> AuthUnlockSession200Response documentReleaseLease(documentAcquireLeaseRequest)
 
 
 ### Example
@@ -978,7 +978,7 @@ const { status, data } = await apiInstance.documentReleaseLease(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1003,7 +1003,7 @@ const { status, data } = await apiInstance.documentReleaseLease(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentShare**
-> NewsDelete200Response documentShare(formShareRequest)
+> AuthUnlockSession200Response documentShare(formShareRequest)
 
 
 ### Example
@@ -1037,7 +1037,7 @@ const { status, data } = await apiInstance.documentShare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1119,7 +1119,7 @@ const { status, data } = await apiInstance.documentTemplateCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentTemplateDelete**
-> NewsDelete200Response documentTemplateDelete()
+> AuthUnlockSession200Response documentTemplateDelete()
 
 
 ### Example
@@ -1149,7 +1149,7 @@ const { status, data } = await apiInstance.documentTemplateDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1390,7 +1390,7 @@ const { status, data } = await apiInstance.documentTree(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentUnshare**
-> NewsDelete200Response documentUnshare()
+> AuthUnlockSession200Response documentUnshare()
 
 
 ### Example
@@ -1423,7 +1423,7 @@ const { status, data } = await apiInstance.documentUnshare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

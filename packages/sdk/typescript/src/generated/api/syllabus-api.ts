@@ -24,7 +24,7 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { NewsDelete200Response } from '../model';
+import type { AuthUnlockSession200Response } from '../model';
 // @ts-ignore
 import type { SyllabusCreateRequest } from '../model';
 // @ts-ignore
@@ -222,7 +222,7 @@ export const SyllabusApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async syllabusDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async syllabusDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.syllabusDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SyllabusApi.syllabusDelete']?.[localVarOperationServerIndex]?.url;
@@ -278,7 +278,7 @@ export const SyllabusApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        syllabusDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        syllabusDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.syllabusDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -322,7 +322,7 @@ export interface SyllabusApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    syllabusDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    syllabusDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

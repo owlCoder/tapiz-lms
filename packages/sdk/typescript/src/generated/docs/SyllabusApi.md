@@ -69,7 +69,7 @@ const { status, data } = await apiInstance.syllabusCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **syllabusDelete**
-> NewsDelete200Response syllabusDelete()
+> AuthUnlockSession200Response syllabusDelete()
 
 
 ### Example
@@ -99,7 +99,7 @@ const { status, data } = await apiInstance.syllabusDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

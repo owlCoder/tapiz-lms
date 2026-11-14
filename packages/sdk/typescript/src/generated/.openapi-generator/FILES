@@ -159,7 +159,6 @@ docs/AuthApproveStudents200Response.md
 docs/AuthApproveStudentsRequest.md
 docs/AuthChangePasswordRequest.md
 docs/AuthConfirmPasswordResetRequest.md
-docs/AuthDeactivateAccountRequest.md
 docs/AuthGetAdminProfile200Response.md
 docs/AuthGetAssistantEmailPreferences200Response.md
 docs/AuthGetAssistantProfile200Response.md
@@ -185,6 +184,8 @@ docs/AuthResetStudentPasswordRequestStudentId.md
 docs/AuthSignInHistory200ResponseInner.md
 docs/AuthToggle2faRequest.md
 docs/AuthTwoFAStatus200Response.md
+docs/AuthUnlockSession200Response.md
+docs/AuthUnlockSessionRequest.md
 docs/AuthUpdateAssistantEmailPreferencesRequest.md
 docs/AuthUpdateAssistantProfileRequest.md
 docs/AuthUpdateAssistantProfileRequestEmail.md
@@ -558,7 +559,6 @@ docs/MaterialUpdateRequest.md
 docs/MaterialsApi.md
 docs/NewsApi.md
 docs/NewsCreateRequest.md
-docs/NewsDelete200Response.md
 docs/NewsListPublic200ResponseInner.md
 docs/NewsUpdateRequest.md
 docs/NotificationGetPreferences200Response.md
@@ -854,7 +854,6 @@ model/auth-approve-students-request.ts
 model/auth-approve-students200-response.ts
 model/auth-change-password-request.ts
 model/auth-confirm-password-reset-request.ts
-model/auth-deactivate-account-request.ts
 model/auth-get-admin-profile200-response.ts
 model/auth-get-assistant-email-preferences200-response.ts
 model/auth-get-assistant-profile200-response.ts
@@ -880,6 +879,8 @@ model/auth-reset-student-password200-response.ts
 model/auth-sign-in-history200-response-inner.ts
 model/auth-toggle2fa-request.ts
 model/auth-two-fastatus200-response.ts
+model/auth-unlock-session-request.ts
+model/auth-unlock-session200-response.ts
 model/auth-update-assistant-email-preferences-request.ts
 model/auth-update-assistant-profile-request-email.ts
 model/auth-update-assistant-profile-request.ts
@@ -1231,7 +1232,6 @@ model/material-reorder-request.ts
 model/material-schedule-request.ts
 model/material-update-request.ts
 model/news-create-request.ts
-model/news-delete200-response.ts
 model/news-list-public200-response-inner.ts
 model/news-update-request.ts
 model/notification-get-preferences200-response-preferences-inner.ts

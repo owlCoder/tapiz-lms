@@ -14,7 +14,7 @@
 
 
 
-export interface NewsDelete200Response {
+export interface AuthUnlockSession200Response {
     'ok': boolean;
 }
 

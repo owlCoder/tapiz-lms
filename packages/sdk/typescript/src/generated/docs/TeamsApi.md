@@ -192,7 +192,7 @@ const { status, data } = await apiInstance.teamCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamDelete**
-> NewsDelete200Response teamDelete()
+> AuthUnlockSession200Response teamDelete()
 
 
 ### Example
@@ -222,7 +222,7 @@ const { status, data } = await apiInstance.teamDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

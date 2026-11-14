@@ -26,9 +26,11 @@ const readmePath = path.join(OUT_DIR, "README.md");
 const readme = readFileSync(readmePath, "utf8");
 writeFileSync(readmePath, readme.replace(/[ \t]+$/gm, ""), "utf8");
 
-// Normalize the touched attendance API template, including blank JSDoc lines.
-const attendanceApiPath = path.join(OUT_DIR, "api", "attendance-api.ts");
-writeFileSync(attendanceApiPath, readFileSync(attendanceApiPath, "utf8").replace(/[ \t]+$/gm, ""), "utf8");
+// Normalize trailing whitespace in JSDoc for the attendance and auth APIs.
+for (const apiFile of ["attendance-api.ts", "auth-api.ts"]) {
+  const apiPath = path.join(OUT_DIR, "api", apiFile);
+  writeFileSync(apiPath, readFileSync(apiPath, "utf8").replace(/[ \t]+$/gm, ""), "utf8");
+}
 
 // The template leaves `createRequestFunction`'s return type inferred. Since axios 1.20, that type
 // mentions axios' private `unique symbol` default for `request<T, R>`, which a declaration file

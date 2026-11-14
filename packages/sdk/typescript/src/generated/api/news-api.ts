@@ -24,9 +24,9 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { NewsCreateRequest } from '../model';
+import type { AuthUnlockSession200Response } from '../model';
 // @ts-ignore
-import type { NewsDelete200Response } from '../model';
+import type { NewsCreateRequest } from '../model';
 // @ts-ignore
 import type { NewsListPublic200ResponseInner } from '../model';
 // @ts-ignore
@@ -242,7 +242,7 @@ export const NewsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async newsDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async newsDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.newsDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NewsApi.newsDelete']?.[localVarOperationServerIndex]?.url;
@@ -307,7 +307,7 @@ export const NewsApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        newsDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        newsDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.newsDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -357,7 +357,7 @@ export interface NewsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    newsDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    newsDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

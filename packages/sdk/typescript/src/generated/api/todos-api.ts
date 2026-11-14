@@ -24,7 +24,7 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { NewsDelete200Response } from '../model';
+import type { AuthUnlockSession200Response } from '../model';
 // @ts-ignore
 import type { TodoCreateRequest } from '../model';
 // @ts-ignore
@@ -213,7 +213,7 @@ export const TodosApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async todoDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async todoDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.todoDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TodosApi.todoDelete']?.[localVarOperationServerIndex]?.url;
@@ -267,7 +267,7 @@ export const TodosApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        todoDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        todoDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.todoDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -309,7 +309,7 @@ export interface TodosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    todoDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    todoDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

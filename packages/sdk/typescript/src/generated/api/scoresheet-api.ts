@@ -24,13 +24,13 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { AuthUnlockSession200Response } from '../model';
+// @ts-ignore
 import type { BulkGradeImportCommit200Response } from '../model';
 // @ts-ignore
 import type { BulkGradeImportCommitRequest } from '../model';
 // @ts-ignore
 import type { BulkGradeImportPreview200Response } from '../model';
-// @ts-ignore
-import type { NewsDelete200Response } from '../model';
 // @ts-ignore
 import type { ScoreSheetAddColumnRequest } from '../model';
 // @ts-ignore
@@ -1176,7 +1176,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetDelete']?.[localVarOperationServerIndex]?.url;
@@ -1188,7 +1188,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetDeleteColumn(colId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetDeleteColumn']?.[localVarOperationServerIndex]?.url;
@@ -1200,7 +1200,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetDeleteRow(rowId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetDeleteRow']?.[localVarOperationServerIndex]?.url;
@@ -1261,7 +1261,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetLock(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetLock(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetLock(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetLock']?.[localVarOperationServerIndex]?.url;
@@ -1274,7 +1274,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetRename(id, scoreSheetRenameRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetRename']?.[localVarOperationServerIndex]?.url;
@@ -1287,7 +1287,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetReorderColumns(id, scoreSheetReorderColumnsRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetReorderColumns']?.[localVarOperationServerIndex]?.url;
@@ -1299,7 +1299,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetSetCell(scoreSheetSetCellRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetSetCell']?.[localVarOperationServerIndex]?.url;
@@ -1346,7 +1346,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetUnlock(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetUnlock']?.[localVarOperationServerIndex]?.url;
@@ -1359,7 +1359,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetUpdateColumn(colId, scoreSheetUpdateColumnRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetUpdateColumn']?.[localVarOperationServerIndex]?.url;
@@ -1372,7 +1372,7 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetUpdateRow(rowId, scoreSheetUpdateRowRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetUpdateRow']?.[localVarOperationServerIndex]?.url;
@@ -1485,7 +1485,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1494,7 +1494,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetDeleteColumn(colId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1503,7 +1503,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetDeleteRow(rowId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1549,7 +1549,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetLock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetLock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetLock(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1559,7 +1559,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetRename(id, scoreSheetRenameRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1569,7 +1569,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetReorderColumns(id, scoreSheetReorderColumnsRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1578,7 +1578,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetSetCell(scoreSheetSetCellRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1613,7 +1613,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetUnlock(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1623,7 +1623,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetUpdateColumn(colId, scoreSheetUpdateColumnRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1633,7 +1633,7 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.scoreSheetUpdateRow(rowId, scoreSheetUpdateRowRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1726,7 +1726,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1734,7 +1734,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetDeleteColumn(colId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1742,7 +1742,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetDeleteRow(rowId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1783,7 +1783,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetLock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetLock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1792,7 +1792,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetRename(id: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1801,7 +1801,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetReorderColumns(id: number, scoreSheetReorderColumnsRequest: ScoreSheetReorderColumnsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1809,7 +1809,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetSetCell(scoreSheetSetCellRequest: ScoreSheetSetCellRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1840,7 +1840,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetUnlock(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1849,7 +1849,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetUpdateColumn(colId: number, scoreSheetUpdateColumnRequest: ScoreSheetUpdateColumnRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1858,7 +1858,7 @@ export interface ScoresheetApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    scoreSheetUpdateRow(rowId: number, scoreSheetUpdateRowRequest: ScoreSheetUpdateRowRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

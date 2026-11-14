@@ -145,7 +145,7 @@ const { status, data } = await apiInstance.deckCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckDelete**
-> NewsDelete200Response deckDelete()
+> AuthUnlockSession200Response deckDelete()
 
 
 ### Example
@@ -175,7 +175,7 @@ const { status, data } = await apiInstance.deckDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -427,7 +427,7 @@ const { status, data } = await apiInstance.deckFolderCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckFolderDelete**
-> NewsDelete200Response deckFolderDelete()
+> AuthUnlockSession200Response deckFolderDelete()
 
 
 ### Example
@@ -457,7 +457,7 @@ const { status, data } = await apiInstance.deckFolderDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -541,7 +541,7 @@ const { status, data } = await apiInstance.deckFolderMove(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckFolderShare**
-> NewsDelete200Response deckFolderShare(formShareRequest)
+> AuthUnlockSession200Response deckFolderShare(formShareRequest)
 
 
 ### Example
@@ -575,7 +575,7 @@ const { status, data } = await apiInstance.deckFolderShare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -600,7 +600,7 @@ const { status, data } = await apiInstance.deckFolderShare(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckFolderUnshare**
-> NewsDelete200Response deckFolderUnshare()
+> AuthUnlockSession200Response deckFolderUnshare()
 
 
 ### Example
@@ -633,7 +633,7 @@ const { status, data } = await apiInstance.deckFolderUnshare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -948,7 +948,7 @@ const { status, data } = await apiInstance.deckRefreshLease(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckReleaseLease**
-> NewsDelete200Response deckReleaseLease(documentAcquireLeaseRequest)
+> AuthUnlockSession200Response deckReleaseLease(documentAcquireLeaseRequest)
 
 
 ### Example
@@ -982,7 +982,7 @@ const { status, data } = await apiInstance.deckReleaseLease(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1066,7 +1066,7 @@ const { status, data } = await apiInstance.deckSetLock(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckShare**
-> NewsDelete200Response deckShare(formShareRequest)
+> AuthUnlockSession200Response deckShare(formShareRequest)
 
 
 ### Example
@@ -1100,7 +1100,7 @@ const { status, data } = await apiInstance.deckShare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1179,7 +1179,7 @@ const { status, data } = await apiInstance.deckTree(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckUnshare**
-> NewsDelete200Response deckUnshare()
+> AuthUnlockSession200Response deckUnshare()
 
 
 ### Example
@@ -1212,7 +1212,7 @@ const { status, data } = await apiInstance.deckUnshare(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

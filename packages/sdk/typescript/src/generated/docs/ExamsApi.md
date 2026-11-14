@@ -524,7 +524,7 @@ const { status, data } = await apiInstance.examPaperPackageList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examRegister**
-> NewsDelete200Response examRegister(examRegisterRequest)
+> AuthUnlockSession200Response examRegister(examRegisterRequest)
 
 
 ### Example
@@ -558,7 +558,7 @@ const { status, data } = await apiInstance.examRegister(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -808,7 +808,7 @@ const { status, data } = await apiInstance.examTermCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examTermDelete**
-> NewsDelete200Response examTermDelete()
+> AuthUnlockSession200Response examTermDelete()
 
 
 ### Example
@@ -838,7 +838,7 @@ const { status, data } = await apiInstance.examTermDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -976,7 +976,7 @@ const { status, data } = await apiInstance.examTermUpdate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examUnregister**
-> NewsDelete200Response examUnregister()
+> AuthUnlockSession200Response examUnregister()
 
 
 ### Example
@@ -1006,7 +1006,7 @@ const { status, data } = await apiInstance.examUnregister(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

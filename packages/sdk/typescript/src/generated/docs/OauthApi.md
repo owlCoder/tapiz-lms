@@ -109,7 +109,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **oauthConnectionRevoke**
-> NewsDelete200Response oauthConnectionRevoke()
+> AuthUnlockSession200Response oauthConnectionRevoke()
 
 
 ### Example
@@ -139,7 +139,7 @@ const { status, data } = await apiInstance.oauthConnectionRevoke(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

@@ -376,7 +376,7 @@ const { status, data } = await apiInstance.scoreSheetCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetDelete**
-> NewsDelete200Response scoreSheetDelete()
+> AuthUnlockSession200Response scoreSheetDelete()
 
 
 ### Example
@@ -406,7 +406,7 @@ const { status, data } = await apiInstance.scoreSheetDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -431,7 +431,7 @@ const { status, data } = await apiInstance.scoreSheetDelete(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetDeleteColumn**
-> NewsDelete200Response scoreSheetDeleteColumn()
+> AuthUnlockSession200Response scoreSheetDeleteColumn()
 
 
 ### Example
@@ -461,7 +461,7 @@ const { status, data } = await apiInstance.scoreSheetDeleteColumn(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -487,7 +487,7 @@ const { status, data } = await apiInstance.scoreSheetDeleteColumn(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetDeleteRow**
-> NewsDelete200Response scoreSheetDeleteRow()
+> AuthUnlockSession200Response scoreSheetDeleteRow()
 
 
 ### Example
@@ -517,7 +517,7 @@ const { status, data } = await apiInstance.scoreSheetDeleteRow(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -766,7 +766,7 @@ const { status, data } = await apiInstance.scoreSheetList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetLock**
-> NewsDelete200Response scoreSheetLock()
+> AuthUnlockSession200Response scoreSheetLock()
 
 
 ### Example
@@ -796,7 +796,7 @@ const { status, data } = await apiInstance.scoreSheetLock(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -821,7 +821,7 @@ const { status, data } = await apiInstance.scoreSheetLock(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetRename**
-> NewsDelete200Response scoreSheetRename(scoreSheetRenameRequest)
+> AuthUnlockSession200Response scoreSheetRename(scoreSheetRenameRequest)
 
 
 ### Example
@@ -855,7 +855,7 @@ const { status, data } = await apiInstance.scoreSheetRename(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -880,7 +880,7 @@ const { status, data } = await apiInstance.scoreSheetRename(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetReorderColumns**
-> NewsDelete200Response scoreSheetReorderColumns(scoreSheetReorderColumnsRequest)
+> AuthUnlockSession200Response scoreSheetReorderColumns(scoreSheetReorderColumnsRequest)
 
 
 ### Example
@@ -914,7 +914,7 @@ const { status, data } = await apiInstance.scoreSheetReorderColumns(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -940,7 +940,7 @@ const { status, data } = await apiInstance.scoreSheetReorderColumns(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetSetCell**
-> NewsDelete200Response scoreSheetSetCell(scoreSheetSetCellRequest)
+> AuthUnlockSession200Response scoreSheetSetCell(scoreSheetSetCellRequest)
 
 
 ### Example
@@ -971,7 +971,7 @@ const { status, data } = await apiInstance.scoreSheetSetCell(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1154,7 +1154,7 @@ const { status, data } = await apiInstance.scoreSheetTransfer(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetUnlock**
-> NewsDelete200Response scoreSheetUnlock()
+> AuthUnlockSession200Response scoreSheetUnlock()
 
 
 ### Example
@@ -1184,7 +1184,7 @@ const { status, data } = await apiInstance.scoreSheetUnlock(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1209,7 +1209,7 @@ const { status, data } = await apiInstance.scoreSheetUnlock(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetUpdateColumn**
-> NewsDelete200Response scoreSheetUpdateColumn(scoreSheetUpdateColumnRequest)
+> AuthUnlockSession200Response scoreSheetUpdateColumn(scoreSheetUpdateColumnRequest)
 
 
 ### Example
@@ -1243,7 +1243,7 @@ const { status, data } = await apiInstance.scoreSheetUpdateColumn(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -1269,7 +1269,7 @@ const { status, data } = await apiInstance.scoreSheetUpdateColumn(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **scoreSheetUpdateRow**
-> NewsDelete200Response scoreSheetUpdateRow(scoreSheetUpdateRowRequest)
+> AuthUnlockSession200Response scoreSheetUpdateRow(scoreSheetUpdateRowRequest)
 
 
 ### Example
@@ -1303,7 +1303,7 @@ const { status, data } = await apiInstance.scoreSheetUpdateRow(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

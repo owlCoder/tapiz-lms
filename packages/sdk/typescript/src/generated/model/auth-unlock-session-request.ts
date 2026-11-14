@@ -14,7 +14,7 @@
 
 
 
-export interface AuthDeactivateAccountRequest {
+export interface AuthUnlockSessionRequest {
     'password': string;
 }
 

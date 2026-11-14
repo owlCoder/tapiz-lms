@@ -1,4 +1,4 @@
-# AuthDeactivateAccountRequest
+# AuthUnlockSessionRequest
 
 
 ## Properties
@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthDeactivateAccountRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthUnlockSessionRequest } from '@tapizlabs/sdk-generated-ts';
 
-const instance: AuthDeactivateAccountRequest = {
+const instance: AuthUnlockSessionRequest = {
     password,
 };
 ```

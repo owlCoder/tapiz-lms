@@ -83,7 +83,7 @@ const { status, data } = await apiInstance.flashcardCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **flashcardDelete**
-> NewsDelete200Response flashcardDelete()
+> AuthUnlockSession200Response flashcardDelete()
 
 
 ### Example
@@ -116,7 +116,7 @@ const { status, data } = await apiInstance.flashcardDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -248,7 +248,7 @@ const { status, data } = await apiInstance.flashcardSetCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **flashcardSetDelete**
-> NewsDelete200Response flashcardSetDelete()
+> AuthUnlockSession200Response flashcardSetDelete()
 
 
 ### Example
@@ -278,7 +278,7 @@ const { status, data } = await apiInstance.flashcardSetDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -516,7 +516,7 @@ const { status, data } = await apiInstance.flashcardShareLinkGet(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **flashcardShareLinkRevoke**
-> NewsDelete200Response flashcardShareLinkRevoke()
+> AuthUnlockSession200Response flashcardShareLinkRevoke()
 
 
 ### Example
@@ -546,7 +546,7 @@ const { status, data } = await apiInstance.flashcardShareLinkRevoke(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 
@@ -796,7 +796,7 @@ const { status, data } = await apiInstance.publishedFlashcardSetCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **publishedFlashcardSetDelete**
-> NewsDelete200Response publishedFlashcardSetDelete()
+> AuthUnlockSession200Response publishedFlashcardSetDelete()
 
 
 ### Example
@@ -826,7 +826,7 @@ const { status, data } = await apiInstance.publishedFlashcardSetDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

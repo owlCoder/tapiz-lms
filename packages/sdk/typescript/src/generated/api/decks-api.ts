@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { AuthUnlockSession200Response } from '../model';
+// @ts-ignore
 import type { DeckCreate201Response } from '../model';
 // @ts-ignore
 import type { DeckCreateRequest } from '../model';
@@ -55,8 +57,6 @@ import type { DocumentMoveRequest } from '../model';
 import type { FormListShares200ResponseInner } from '../model';
 // @ts-ignore
 import type { FormShareRequest } from '../model';
-// @ts-ignore
-import type { NewsDelete200Response } from '../model';
 /**
  * DecksApi - axios parameter creator
  */
@@ -982,7 +982,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckDelete']?.[localVarOperationServerIndex]?.url;
@@ -1043,7 +1043,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckFolderDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckFolderDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckFolderDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckFolderDelete']?.[localVarOperationServerIndex]?.url;
@@ -1069,7 +1069,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckFolderShare(id, formShareRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckFolderShare']?.[localVarOperationServerIndex]?.url;
@@ -1082,7 +1082,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckFolderUnshare(id, assistantId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckFolderUnshare']?.[localVarOperationServerIndex]?.url;
@@ -1158,7 +1158,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckReleaseLease(id, documentAcquireLeaseRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckReleaseLease']?.[localVarOperationServerIndex]?.url;
@@ -1184,7 +1184,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckShare(id, formShareRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckShare']?.[localVarOperationServerIndex]?.url;
@@ -1209,7 +1209,7 @@ export const DecksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckUnshare(id, assistantId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckUnshare']?.[localVarOperationServerIndex]?.url;
@@ -1262,7 +1262,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1308,7 +1308,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckFolderDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1328,7 +1328,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckFolderShare(id, formShareRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1338,7 +1338,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckFolderUnshare(id, assistantId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1396,7 +1396,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckReleaseLease(id, documentAcquireLeaseRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1416,7 +1416,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckShare(id, formShareRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1435,7 +1435,7 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.deckUnshare(id, assistantId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1478,7 +1478,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1519,7 +1519,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckFolderDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1537,7 +1537,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckFolderShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1546,7 +1546,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckFolderUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1598,7 +1598,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckReleaseLease(id: number, documentAcquireLeaseRequest: DocumentAcquireLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1616,7 +1616,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1633,7 +1633,7 @@ export interface DecksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    deckUnshare(id: number, assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

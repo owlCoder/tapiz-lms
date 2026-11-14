@@ -66,7 +66,7 @@ const { status, data } = await apiInstance.newsCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **newsDelete**
-> NewsDelete200Response newsDelete()
+> AuthUnlockSession200Response newsDelete()
 
 
 ### Example
@@ -96,7 +96,7 @@ const { status, data } = await apiInstance.newsDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

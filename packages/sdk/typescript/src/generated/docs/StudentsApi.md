@@ -14,7 +14,7 @@ All URIs are relative to */api*
 |[**studentUpdate**](#studentupdate) | **PUT** /students/{id} | |
 
 # **studentDelete**
-> NewsDelete200Response studentDelete()
+> AuthUnlockSession200Response studentDelete()
 
 
 ### Example
@@ -44,7 +44,7 @@ const { status, data } = await apiInstance.studentDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { AuthUnlockSession200Response } from '../model';
+// @ts-ignore
 import type { FlashcardCreateRequest } from '../model';
 // @ts-ignore
 import type { FlashcardList200ResponseInner } from '../model';
@@ -41,8 +43,6 @@ import type { MaterialCreatePublicToken201Response } from '../model';
 import type { MaterialCreatePublicTokenRequest } from '../model';
 // @ts-ignore
 import type { MaterialGetPublicToken200Response } from '../model';
-// @ts-ignore
-import type { NewsDelete200Response } from '../model';
 // @ts-ignore
 import type { PublicFlashcardSetGet200Response } from '../model';
 // @ts-ignore
@@ -819,7 +819,7 @@ export const FlashcardsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.flashcardDelete(id, cardId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.flashcardDelete']?.[localVarOperationServerIndex]?.url;
@@ -855,7 +855,7 @@ export const FlashcardsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.flashcardSetDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.flashcardSetDelete']?.[localVarOperationServerIndex]?.url;
@@ -916,7 +916,7 @@ export const FlashcardsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.flashcardShareLinkRevoke(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.flashcardShareLinkRevoke']?.[localVarOperationServerIndex]?.url;
@@ -979,7 +979,7 @@ export const FlashcardsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetDelete']?.[localVarOperationServerIndex]?.url;
@@ -1059,7 +1059,7 @@ export const FlashcardsApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.flashcardDelete(id, cardId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1086,7 +1086,7 @@ export const FlashcardsApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.flashcardSetDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1132,7 +1132,7 @@ export const FlashcardsApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.flashcardShareLinkRevoke(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1180,7 +1180,7 @@ export const FlashcardsApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.publishedFlashcardSetDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1242,7 +1242,7 @@ export interface FlashcardsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    flashcardDelete(id: number, cardId: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1266,7 +1266,7 @@ export interface FlashcardsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    flashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1307,7 +1307,7 @@ export interface FlashcardsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    flashcardShareLinkRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1350,7 +1350,7 @@ export interface FlashcardsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

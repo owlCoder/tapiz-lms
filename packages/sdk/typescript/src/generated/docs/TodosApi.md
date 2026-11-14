@@ -65,7 +65,7 @@ const { status, data } = await apiInstance.todoCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **todoDelete**
-> NewsDelete200Response todoDelete()
+> AuthUnlockSession200Response todoDelete()
 
 
 ### Example
@@ -95,7 +95,7 @@ const { status, data } = await apiInstance.todoDelete(
 
 ### Return type
 
-**NewsDelete200Response**
+**AuthUnlockSession200Response**
 
 ### Authorization
 

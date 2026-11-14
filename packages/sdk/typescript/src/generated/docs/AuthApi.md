@@ -28,6 +28,7 @@ All URIs are relative to */api*
 |[**authSignInHistory**](#authsigninhistory) | **GET** /auth/sign-ins | |
 |[**authToggle2fa**](#authtoggle2fa) | **POST** /auth/toggle-2fa | |
 |[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
+|[**authUnlockSession**](#authunlocksession) | **POST** /auth/unlock-session | |
 |[**authUpdateAssistantEmailPreferences**](#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | |
 |[**authUpdateAssistantProfile**](#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | |
 |[**authUpdateAssistantSessionLock**](#authupdateassistantsessionlock) | **PATCH** /auth/assistant-session-lock | |
@@ -309,7 +310,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authDeactivateAccount**
-> AuthRegister201Response authDeactivateAccount(authDeactivateAccountRequest)
+> AuthRegister201Response authDeactivateAccount(authUnlockSessionRequest)
 
 
 ### Example
@@ -318,16 +319,16 @@ No authorization required
 import {
     AuthApi,
     Configuration,
-    AuthDeactivateAccountRequest
+    AuthUnlockSessionRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
 
-let authDeactivateAccountRequest: AuthDeactivateAccountRequest; //
+let authUnlockSessionRequest: AuthUnlockSessionRequest; //
 
 const { status, data } = await apiInstance.authDeactivateAccount(
-    authDeactivateAccountRequest
+    authUnlockSessionRequest
 );
 ```
 
@@ -335,7 +336,7 @@ const { status, data } = await apiInstance.authDeactivateAccount(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **authDeactivateAccountRequest** | **AuthDeactivateAccountRequest**|  | |
+| **authUnlockSessionRequest** | **AuthUnlockSessionRequest**|  | |
 
 
 ### Return type
@@ -363,7 +364,7 @@ const { status, data } = await apiInstance.authDeactivateAccount(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authDeactivateStudentAccount**
-> AuthRegister201Response authDeactivateStudentAccount(authDeactivateAccountRequest)
+> AuthRegister201Response authDeactivateStudentAccount(authUnlockSessionRequest)
 
 
 ### Example
@@ -372,16 +373,16 @@ const { status, data } = await apiInstance.authDeactivateAccount(
 import {
     AuthApi,
     Configuration,
-    AuthDeactivateAccountRequest
+    AuthUnlockSessionRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
 
-let authDeactivateAccountRequest: AuthDeactivateAccountRequest; //
+let authUnlockSessionRequest: AuthUnlockSessionRequest; //
 
 const { status, data } = await apiInstance.authDeactivateStudentAccount(
-    authDeactivateAccountRequest
+    authUnlockSessionRequest
 );
 ```
 
@@ -389,7 +390,7 @@ const { status, data } = await apiInstance.authDeactivateStudentAccount(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **authDeactivateAccountRequest** | **AuthDeactivateAccountRequest**|  | |
+| **authUnlockSessionRequest** | **AuthUnlockSessionRequest**|  | |
 
 
 ### Return type
@@ -1234,6 +1235,60 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authUnlockSession**
+> AuthUnlockSession200Response authUnlockSession(authUnlockSessionRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthUnlockSessionRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authUnlockSessionRequest: AuthUnlockSessionRequest; //
+
+const { status, data } = await apiInstance.authUnlockSession(
+    authUnlockSessionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authUnlockSessionRequest** | **AuthUnlockSessionRequest**|  | |
+
+
+### Return type
+
+**AuthUnlockSession200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 

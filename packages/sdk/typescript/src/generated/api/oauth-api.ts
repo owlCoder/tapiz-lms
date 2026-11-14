@@ -24,7 +24,7 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { NewsDelete200Response } from '../model';
+import type { AuthUnlockSession200Response } from '../model';
 // @ts-ignore
 import type { OauthAuthorize200Response } from '../model';
 // @ts-ignore
@@ -246,7 +246,7 @@ export const OauthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.oauthConnectionRevoke(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['OauthApi.oauthConnectionRevoke']?.[localVarOperationServerIndex]?.url;
@@ -306,7 +306,7 @@ export const OauthApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.oauthConnectionRevoke(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -353,7 +353,7 @@ export interface OauthApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 

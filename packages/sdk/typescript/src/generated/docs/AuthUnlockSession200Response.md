@@ -1,4 +1,4 @@
-# NewsDelete200Response
+# AuthUnlockSession200Response
 
 
 ## Properties
@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsDelete200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthUnlockSession200Response } from '@tapizlabs/sdk-generated-ts';
 
-const instance: NewsDelete200Response = {
+const instance: AuthUnlockSession200Response = {
     ok,
 };
 ```

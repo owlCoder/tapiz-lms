@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { AuthUnlockSession200Response } from '../model';
+// @ts-ignore
 import type { ExamAssignSlotRequest } from '../model';
 // @ts-ignore
 import type { ExamEligibilityList200ResponseInner } from '../model';
@@ -51,8 +53,6 @@ import type { ExamTermCreateRequest } from '../model';
 import type { ExamTermList200ResponseInner } from '../model';
 // @ts-ignore
 import type { ExamTermUpdateRequest } from '../model';
-// @ts-ignore
-import type { NewsDelete200Response } from '../model';
 /**
  * ExamsApi - axios parameter creator
  */
@@ -881,7 +881,7 @@ export const ExamsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.examRegister(id, examRegisterRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ExamsApi.examRegister']?.[localVarOperationServerIndex]?.url;
@@ -942,7 +942,7 @@ export const ExamsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async examTermDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async examTermDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.examTermDelete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ExamsApi.examTermDelete']?.[localVarOperationServerIndex]?.url;
@@ -979,7 +979,7 @@ export const ExamsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async examUnregister(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+        async examUnregister(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUnlockSession200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.examUnregister(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ExamsApi.examUnregister']?.[localVarOperationServerIndex]?.url;
@@ -1085,7 +1085,7 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.examRegister(id, examRegisterRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1131,7 +1131,7 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        examTermDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        examTermDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.examTermDelete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1159,7 +1159,7 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        examUnregister(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+        examUnregister(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response> {
             return localVarFp.examUnregister(id, options).then((request) => request(axios, basePath));
         },
     };
@@ -1251,7 +1251,7 @@ export interface ExamsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    examRegister(id: number, examRegisterRequest: ExamRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1292,7 +1292,7 @@ export interface ExamsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    examTermDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    examTermDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
     /**
      * 
@@ -1317,7 +1317,7 @@ export interface ExamsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    examUnregister(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+    examUnregister(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthUnlockSession200Response>;
 
 }
 
