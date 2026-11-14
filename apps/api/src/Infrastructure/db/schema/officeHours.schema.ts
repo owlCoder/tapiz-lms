@@ -12,7 +12,7 @@ export const officeHoursSlots = mysqlTable("office_hours_slots", {
   location:    varchar("location", { length: 200 }).notNull().default(""),
   maxBookings: smallint("max_bookings").notNull().default(1),
   isActive:    boolean("is_active").notNull().default(true),
-  notes:       longtext("notes").notNull().default(sql`('')`),
+  notes:       longtext("notes").notNull().default(sql`('')`).$defaultFn(() => ""),
   createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [
   index("idx_ohs_assistant").on(t.assistantId),
@@ -25,7 +25,7 @@ export const officeHoursBookings = mysqlTable("office_hours_bookings", {
   slotId:      int("slot_id").notNull().references(() => officeHoursSlots.id, { onDelete: "cascade" }),
   studentId:   int("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
   status:      varchar("status", { length: 20 }).notNull().default("confirmed"), // confirmed | cancelled
-  note:        longtext("note").notNull().default(sql`('')`),
+  note:        longtext("note").notNull().default(sql`('')`).$defaultFn(() => ""),
   bookedAt:    datetime("booked_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   cancelledAt: datetime("cancelled_at", { mode: "date", fsp: 6 }),
 }, (t) => [

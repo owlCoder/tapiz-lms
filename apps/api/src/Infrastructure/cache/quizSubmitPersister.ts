@@ -14,6 +14,10 @@ import type { QuizSubmitFlushDeps } from "./quizSubmitFlushContext";
 import { finalizeExpiredAttempts } from "./quizSubmitExpiredAttemptFinalizer";
 import { flushScoreCells } from "./quizSubmitScoreSync";
 import { isForeignKeyError } from "../../shared/databaseErrors";
+import { attemptAnswers } from "../db/schema/knowledge.schema";
+
+const ATTEMPT_BATCH_SIZE = 100;
+const ANSWER_BATCH_SIZE = 500;
 
 export interface FlushResult {
   flushed: number;
@@ -72,78 +76,71 @@ export async function flushPendingSubmissions(valkey: Redis, deps: QuizSubmitFlu
 /**
  * Commits a batch. If it hits a missing foreign key (the attempt or a question was deleted while the
  * submission waited), retries entry by entry so only those are discarded; any other error
- * propagates and leaves every entry pending for the next run. Each statement is idempotent, so
- * re-running a partly applied entry is safe.
+ * propagates and leaves the entries pending. Committed batches can be replayed safely.
  */
 async function persistIsolatingMissingRows(
   entries: PendingSubmission[],
   deps: QuizSubmitFlushDeps,
 ): Promise<{ persisted: PendingSubmission[]; discarded: PendingSubmission[] }> {
-  try {
-    await persistEntries(entries, deps);
-    return { persisted: entries, discarded: [] };
-  } catch (error) {
-    if (!isForeignKeyError(error)) throw error;
-  }
   const persisted: PendingSubmission[] = [];
   const discarded: PendingSubmission[] = [];
-  for (const entry of entries) {
+  for (let offset = 0; offset < entries.length; offset += ATTEMPT_BATCH_SIZE) {
+    const batch = entries.slice(offset, offset + ATTEMPT_BATCH_SIZE);
     try {
-      await persistEntries([entry], deps);
-      persisted.push(entry);
+      await persistEntries(batch, deps);
+      persisted.push(...batch);
+      continue;
     } catch (error) {
       if (!isForeignKeyError(error)) throw error;
-      discarded.push(entry);
+    }
+    for (const entry of batch) {
+      try {
+        await persistEntries([entry], deps);
+        persisted.push(entry);
+      } catch (error) {
+        if (!isForeignKeyError(error)) throw error;
+        discarded.push(entry);
+      }
     }
   }
-  deps.logger.warn("QuizSubmitBuffer discarded submissions whose attempt or question no longer exists", {
-    attemptIds: discarded.map((entry) => entry.attemptId),
-  });
+  if (discarded.length > 0) {
+    deps.logger.warn("QuizSubmitBuffer discarded submissions whose attempt or question no longer exists", {
+      attemptIds: discarded.map((entry) => entry.attemptId),
+    });
+  }
+  await flushScoreCells(persisted, deps);
   return { persisted, discarded };
 }
 
 async function persistEntries(entries: PendingSubmission[], deps: QuizSubmitFlushDeps): Promise<void> {
-  const db = deps.db;
-  await db.execute(sql`
-    UPDATE quiz_attempts AS qa
-    JOIN JSON_TABLE(${JSON.stringify(entries.map((entry) => ({
+  const ids = sql.join(entries.map(({ attemptId }) => sql`${attemptId}`), sql`, `);
+  const submittedDates = sql.join(entries.map(({ attemptId, submittedAt }) => {
+    // Pending submissions store UTC ISO timestamps. SQL datetime strings retain fractional precision.
+    const utcDateTime = submittedAt.replace("T", " ").replace(/Z$/, "");
+    return sql`WHEN ${attemptId} THEN CAST(${utcDateTime} AS DATETIME(6))`;
+  }), sql` `);
+  const scores = sql.join(entries.map(({ attemptId, score }) => sql`WHEN ${attemptId} THEN ${score}`), sql` `);
+  const maxScores = sql.join(entries.map(({ attemptId, maxScore }) => sql`WHEN ${attemptId} THEN ${maxScore}`), sql` `);
+  const answers = entries.flatMap((entry) =>
+    entry.answers.map(({ questionId, selectedOptions }) => ({
       attempt_id: entry.attemptId,
-      submitted_at: entry.submittedAt,
-      score: entry.score,
-      max_score: entry.maxScore,
-    })))}, '$[*]' COLUMNS (
-      attempt_id INT PATH '$.attempt_id',
-      submitted_at DATETIME(6) PATH '$.submitted_at',
-      score DOUBLE PATH '$.score',
-      max_score DOUBLE PATH '$.max_score'
-    )) AS v ON qa.id = v.attempt_id
-    SET qa.submittedAt = v.submitted_at,
-        qa.score = v.score,
-        qa.maxScore = v.max_score,
-        qa.draftAnswers = NULL
-    WHERE qa.submittedAt IS NULL
-  `);
-
-  const allAnswers = entries.flatMap((entry) =>
-    entry.answers.map((answer) => ({
-      attempt_id: entry.attemptId,
-      question_id: answer.questionId,
-      selected_options: answer.selectedOptions,
+      question_id: questionId,
+      selectedOptions,
     })),
   );
 
-  if (allAnswers.length > 0) {
-    await db.execute(sql`
-      INSERT INTO attempt_answers (attempt_id, question_id, selectedOptions)
-      SELECT v.attempt_id, v.question_id, v.selected_options
-      FROM JSON_TABLE(${JSON.stringify(allAnswers)}, '$[*]' COLUMNS (
-        attempt_id INT PATH '$.attempt_id',
-        question_id INT PATH '$.question_id',
-        selected_options JSON PATH '$.selected_options'
-      )) AS v
-      ON DUPLICATE KEY UPDATE selectedOptions = attempt_answers.selectedOptions
+  await deps.db.transaction(async (tx) => {
+    await tx.execute(sql`
+      UPDATE quiz_attempts
+      SET submittedAt = CASE id ${submittedDates} END,
+          score = CASE id ${scores} END,
+          maxScore = CASE id ${maxScores} END,
+          draftAnswers = NULL
+      WHERE submittedAt IS NULL AND id IN (${ids})
     `);
-  }
-
-  await flushScoreCells(entries, deps);
+    for (let offset = 0; offset < answers.length; offset += ANSWER_BATCH_SIZE) {
+      await tx.insert(attemptAnswers).values(answers.slice(offset, offset + ANSWER_BATCH_SIZE))
+        .onDuplicateKeyUpdate({ set: { selectedOptions: sql`${attemptAnswers.selectedOptions}` } });
+    }
+  });
 }

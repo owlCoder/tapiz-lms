@@ -25,7 +25,7 @@ export const invoices = mysqlTable("billing_invoices", {
   buyerLegalName:       longtext("buyer_legal_name"),
   buyerAddress:         longtext("buyer_address"),
   buyerCity:            longtext("buyer_city"),
-  buyerCountry:         longtext("buyer_country").default(sql`('Serbia')`),
+  buyerCountry:         longtext("buyer_country").default(sql`('Serbia')`).$defaultFn(() => "Serbia"),
   buyerPib:             varchar("buyer_pib", { length: 16 }),
   buyerVatId:           varchar("buyer_vat_id", { length: 24 }),
   buyerRegistrationNo:  varchar("buyer_registration_no", { length: 32 }),

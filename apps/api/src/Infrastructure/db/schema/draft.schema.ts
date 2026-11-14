@@ -13,7 +13,7 @@ export const contentDrafts = mysqlTable("content_drafts", {
   content:     json("content").notNull().default({}), // { title?, body?, fields?, etc. }
   createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   updatedAt:   datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
-  expiresAt:   datetime("expires_at", { mode: "date", fsp: 6 }).notNull().default(sql`(CURRENT_TIMESTAMP(6) + INTERVAL 7 DAY)`),
+  expiresAt:   datetime("expires_at", { mode: "date", fsp: 6 }).notNull().default(sql`(CURRENT_TIMESTAMP(6) + INTERVAL 7 DAY)`).$defaultFn(() => new Date(Date.now() + 7 * 86_400_000)),
 }, (t) => [
   // NULL entity_id needs two partial uniques (PostgreSQL NULL ≠ NULL in UNIQUE).
   uniqueIndex("uq_content_drafts_entity_non_null").on(t.entityType, t.entityId, t.assistantId),

@@ -19,7 +19,7 @@ export const examTerms = mysqlTable("exam_terms", {
   // When null the term is open for (un)registration until `examAt`.
   registrationDeadline: datetime("registration_deadline", { mode: "date", fsp: 6 }),
   maxSeats:             int("max_seats"),
-  notes:                longtext("notes").notNull().default(sql`('')`),
+  notes:                longtext("notes").notNull().default(sql`('')`).$defaultFn(() => ""),
   created_by:           int("created_by").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   createdAt:            datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [

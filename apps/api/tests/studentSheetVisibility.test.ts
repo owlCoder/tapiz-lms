@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import type { ScoreSheet } from "../src/Domain/models/ScoreSheet";
 import type { StudentSheetView } from "../src/Domain/dto/scoresheet/ScoreSheetViewDto";
 
 process.env.JWT_SECRET = "test-secret";
+process.env.CACHE_PREFIX = `test:student-sheet-visibility:${randomUUID()}`;
 
 /**
  * Per-column student visibility (#22). Three independent staff-controlled gates decide whether a
@@ -56,6 +58,8 @@ function buildSheet(columns: ColumnStub[], cellValues: Record<number, string>): 
   } as unknown as ScoreSheet;
 }
 
+let nextSheetId = SHEET_ID;
+
 async function viewFor(sheet: ScoreSheet): Promise<StudentSheetView> {
   // Imported lazily: the module graph reads shared/config at import time, which requires
   // JWT_SECRET to already be set (same pattern as the *Contracts.test.ts files).
@@ -65,7 +69,7 @@ async function viewFor(sheet: ScoreSheet): Promise<StudentSheetView> {
     { getSheetFull: async () => ({ ok: true, value: sheet }) } as never,
     { findEnrollment: async () => ({ ok: true, value: { id: 1 } }) } as never,
   );
-  const result = await service.getSheetForStudent(STUDENT_ID, SHEET_ID);
+  const result = await service.getSheetForStudent(STUDENT_ID, nextSheetId++);
   assert.equal(result.ok, true);
   return (result as { ok: true; value: StudentSheetView }).value;
 }

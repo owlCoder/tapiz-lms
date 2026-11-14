@@ -208,20 +208,28 @@ export class DataQualityRemediationRepository implements IDataQualityRemediation
 
   async process(batchSize: number): Promise<Result<{ processed: number; runs: number }>> {
     return repoTry("DataQualityRemediationRepository.process", MessageCode.INTERNAL_ERROR, async () => {
-      const candidates = await this.db.transaction(async (tx) => {
-        const rows = mysqlRows<{ id: number; university_id: number | null; faculty_id: number | null; created_by: number }>(await tx.execute(sql`SELECT id, university_id, faculty_id, created_by FROM data_quality_remediation_runs
-          WHERE status IN ('approved', 'applying') AND (lease_until IS NULL OR lease_until < now())
-          ORDER BY created_at LIMIT ${Math.min(batchSize, 10)} FOR UPDATE SKIP LOCKED`));
-        for (const row of rows) await tx.execute(sql`UPDATE data_quality_remediation_runs SET lease_until = TIMESTAMPADD(SECOND, 30, UTC_TIMESTAMP(6)), updated_at = UTC_TIMESTAMP(6) WHERE id = ${row.id}`);
-        return rows;
-      });
+      const available = sql`status IN ('approved', 'applying') AND (lease_until IS NULL OR lease_until < UTC_TIMESTAMP(6))`;
+      const candidates = mysqlRows<{ id: number; university_id: number | null; faculty_id: number | null; created_by: number }>(await this.db.execute(sql`
+        SELECT id, university_id, faculty_id, created_by FROM data_quality_remediation_runs
+        WHERE ${available}
+        ORDER BY created_at, id LIMIT ${Math.min(batchSize, 10)}
+      `));
       let processed = 0;
+      let runs = 0;
       for (const candidate of candidates) {
+        // The conditional update is the claim. A competing worker may have selected the same run.
+        const claimed = await this.db.execute(sql`
+          UPDATE data_quality_remediation_runs
+          SET lease_until = TIMESTAMPADD(SECOND, 30, UTC_TIMESTAMP(6)), updated_at = UTC_TIMESTAMP(6)
+          WHERE id = ${candidate.id} AND ${available}
+        `);
+        if (mysqlAffectedRows(claimed) !== 1) continue;
+        runs += 1;
         const scope: DataQualityScope = candidate.faculty_id !== null ? { facultyId: Number(candidate.faculty_id) } : { universityId: Number(candidate.university_id) };
         const result = await this.apply(scope, Number(candidate.id), Number(candidate.created_by));
         if (result.ok && result.value) processed += result.value.items.filter((item) => item.status === "applied").length;
       }
-      return { processed, runs: candidates.length };
+      return { processed, runs };
     });
   }
 

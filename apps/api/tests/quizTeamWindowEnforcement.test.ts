@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import "./testLifecycle";
 import type { ResolvedTeamWindow } from "../src/Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 
 process.env.JWT_SECRET = "test-secret";
+process.env.CACHE_PREFIX = `test:quiz-team-window-enforcement:${randomUUID()}`;
 
 /**
  * Server-side enforcement of per-team quiz availability windows (proposal #52).

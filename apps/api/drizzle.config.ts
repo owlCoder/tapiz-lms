@@ -26,7 +26,7 @@ export default defineConfig({
     password: databaseUrl ? decodeURIComponent(databaseUrl.password) : process.env.DB_PASSWORD ?? "",
     database: databaseUrl ? decodeURIComponent(databaseUrl.pathname.slice(1)) : process.env.DB_NAME ?? "",
     ssl: process.env.DB_SSL === "true"
-      ? { ca: process.env.DB_SSL_CA?.replace(/\\n/g, "\n"), rejectUnauthorized: true }
+      ? { ca: process.env.DB_SSL_CA?.replace(/\\n/g, "\n"), rejectUnauthorized: true, verifyIdentity: true }
       : undefined,
   },
 });

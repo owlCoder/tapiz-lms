@@ -33,7 +33,7 @@ const connectionOptions: PoolOptions = {
   ...(useTls
     ? {
         // Require a CA for remote TLS. Never silently accept an unverifiable server.
-        ssl: sslCa ? { ca: sslCa, rejectUnauthorized: true } : { rejectUnauthorized: true },
+        ssl: { ca: sslCa, rejectUnauthorized: true, verifyIdentity: true },
       }
     : {}),
 };

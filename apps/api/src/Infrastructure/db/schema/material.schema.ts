@@ -6,7 +6,7 @@ import { subjects } from "./subject.schema";
 export const materials = mysqlTable("materials", {
   id:          int("id").autoincrement().primaryKey(),
   title:       varchar("title", { length: 300 }).notNull(),
-  description: longtext("description").notNull().default(sql`('')`),
+  description: longtext("description").notNull().default(sql`('')`).$defaultFn(() => ""),
   folder:      varchar("folder", { length: 200 }).notNull().default(""),
   sortOrder:   int("sortOrder").notNull().default(0),
   subject_id:  int("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),

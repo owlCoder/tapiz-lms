@@ -1,13 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
 
 import { mysqlIntegrationEnabled, mysqlTestContext } from "./helpers/mysqlTestContext";
+import { apiKeys, dataQualityRemediationRuns } from "../src/Infrastructure/db/schema";
+import { DATA_QUALITY_REMEDIATION_ACTIONS } from "../src/Domain/models/DataQualityRemediation";
 
 // Hand-written SQL: a wrong column name only shows up when the statement runs.
 test("hand-written retention and API usage queries run on MySQL without deleting shared fixtures", { skip: !mysqlIntegrationEnabled }, async () => {
   const { db, closeDb } = await mysqlTestContext();
   const { RetentionRepository } = await import("../src/Infrastructure/repositories/maintenance/RetentionRepository");
   const { ApiUsageRepository } = await import("../src/Infrastructure/repositories/apiUsage/ApiUsageRepository");
+  const { DataQualityRemediationRepository } = await import("../src/Infrastructure/repositories/dataQuality/DataQualityRemediationRepository");
+  let keyId: number | undefined;
+  let runId: number | undefined;
   try {
     // The per-university joins (activity/audit logs -> faculties -> universities) in both the
     // counts and the deletes. A 100-year cutoff runs every statement without deleting anything,
@@ -30,7 +37,36 @@ test("hand-written retention and API usage queries run on MySQL without deleting
       assert.ok((await usage.getSummary({ ...scope, from, to })).ok, `summary ${JSON.stringify(scope)}`);
       assert.ok((await usage.getSeries({ ...scope, from, to })).ok, `series ${JSON.stringify(scope)}`);
     }
+    const marker = randomUUID();
+    const [key] = await db.insert(apiKeys).values({
+      name: marker, keyHash: marker, keyPrefix: marker.slice(0, 16), scopes: [], createdBy: 1,
+    }).$returningId();
+    keyId = key.id;
+    assert.equal((await usage.upsertQuota(keyId, 101, [50, 75, 90], true, 1)).ok, true);
+    assert.equal((await usage.upsertHourly([{
+      apiKeyId: keyId, universityId: null, facultyId: null, bucketStart: new Date("2098-01-02T00:00:00Z"),
+      operationId: "test", statusClass: "2xx", requestCount: 76, latencySumMs: 0, latencyMaxMs: 0,
+    }])).ok, true);
+    const alerts = await usage.createCrossedThresholdAlerts([keyId], "2098-01-01");
+    if (!alerts.ok) throw alerts.error.cause;
+    assert.equal(alerts.value, 2);
+    assert.equal((await usage.createCrossedThresholdAlerts([keyId], "2098-01-01")).ok, true);
+    const stored = await usage.listAlerts({}, keyId);
+    assert.ok(stored.ok);
+    assert.deepEqual(stored.value.map((alert) => alert.threshold).sort((a, b) => a - b), [50, 75]);
+
+    const [run] = await db.insert(dataQualityRemediationRuns).values({
+      createdBy: 1, actionCode: DATA_QUALITY_REMEDIATION_ACTIONS[0], ruleVersion: "test", status: "approved",
+      idempotencyKey: marker, requestHash: marker,
+    }).$returningId();
+    runId = run.id;
+    const remediation = new DataQualityRemediationRepository(db);
+    const results = await Promise.all([remediation.process(1), remediation.process(1)]);
+    for (const result of results) assert.ok(result.ok);
+    assert.deepEqual(results.map((result) => result.ok ? result.value.runs : -1).sort(), [0, 1]);
   } finally {
+    if (runId !== undefined) await db.delete(dataQualityRemediationRuns).where(eq(dataQualityRemediationRuns.id, runId));
+    if (keyId !== undefined) await db.delete(apiKeys).where(eq(apiKeys.id, keyId));
     await closeDb();
   }
 });

@@ -84,7 +84,7 @@ export async function writeScoreCellsForColumn(
   const studentIdList = sql.join(studentIds.map((id) => sql`${id}`), sql`, `);
 
   await db.execute(sql`
-    INSERT INTO score_rows (sheet_id, "studentId", "studentName", "indexNumber", position)
+    INSERT INTO score_rows (sheet_id, studentId, studentName, indexNumber, position)
     SELECT ${sheetId}, s.id,
            CONCAT(s.firstName, ' ', s.lastName),
            CAST(s.indexNumber AS CHAR),

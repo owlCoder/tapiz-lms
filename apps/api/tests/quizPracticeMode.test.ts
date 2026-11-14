@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import "./testLifecycle";
 import type { CreateQuizDto, UpdateQuizDto } from "../src/Domain/dto/knowledge/QuizDto";
 
 process.env.JWT_SECRET = "test-secret";
+process.env.CACHE_PREFIX = `test:quiz-practice-mode:${randomUUID()}`;
 
 /**
  * Practice mode (#42): ungraded self-study quizzes with unlimited retries. Two independent

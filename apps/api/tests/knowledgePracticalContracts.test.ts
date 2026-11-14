@@ -353,14 +353,20 @@ test("knowledgeQuestionTagsSet: returns the preserved Serbian message as 200", a
 
 // ── Client targeting ────────────────────────────────────────────────────────────
 
-test("practicalContractManifest + submissionContractManifest + tagContractManifest: every route is typescript-only (no android target)", async () => {
+test("practical and submission contracts expose the supported Android operations", async () => {
   const { practicalContractManifest } = await import("../src/presentation/contracts/knowledge/practicalContracts");
   const { submissionContractManifest } = await import("../src/presentation/contracts/knowledge/submissionContracts");
   const { tagContractManifest } = await import("../src/presentation/contracts/knowledge/tagContracts");
 
+  const androidOperations = new Set([
+    "knowledgePracticalBySubject", "knowledgePracticalDetail", "knowledgePracticalAttachmentDownload",
+    "knowledgeSubmissionsList", "knowledgeGradingQueue", "knowledgeMySubmission",
+    "knowledgeSubmissionFileDelete", "knowledgeSubmissionFileDownload", "knowledgeSubmissionGrade",
+  ]);
   for (const manifest of [practicalContractManifest, submissionContractManifest, tagContractManifest]) {
     for (const route of manifest.routes) {
-      assert.deepEqual(route.clientTargets, ["typescript"]);
+      assert.deepEqual(route.clientTargets, androidOperations.delete(route.operationId) ? ["typescript", "android"] : ["typescript"]);
     }
   }
+  assert.equal(androidOperations.size, 0);
 });

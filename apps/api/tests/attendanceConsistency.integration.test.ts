@@ -84,7 +84,8 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
     const session = { id: s1, sessionNumber: 1, sessionType: SESSION_TYPE, qrToken,
       qrExpiresAt: expiresAt, subject: { id: ownSubjectId }, assistant: { id: colleague.id } };
     const enrollment = { isStudentEnrolled: async (id: number) => Ok(enrolledIds.has(id)) };
-    const sessionRepo = { findById: async (id: number) => Ok({ ...session, id }) };
+    const sessionFixtures = new Map([[s1, session]]);
+    const sessionRepo = { findById: async (id: number) => Ok(sessionFixtures.get(id) ?? null) };
     const studentRepo = { findByIdFull: async (id: number) => Ok({ id }) };
     const access = { hasAccess: async () => Ok(true) };
     const enrolled = { findSubjectStudents: async () => Ok(studentIds.map(id => ({ student: { id } }))) };
@@ -141,15 +142,17 @@ test("attendance: both QR flows, buffered roster, batch flush, co-assistant read
     // All of these enter the cold-session retry path. It must schedule the same
     // threshold flush as the warm path, without waiting for an external cron.
     setValkeyClient(valkey);
+    const secondQrToken = `${label}-session-token-2`;
     const [secondSession] = await db.insert(sessions).values({
       subject_id: ownSubjectId, assistant_id: colleague.id, sessionNumber: 2, sessionType: SESSION_TYPE,
-      qrToken: `${label}-session-token-2`, qrExpiresAt: expiresAt, heldOn: "2026-10-20",
+      qrToken: secondQrToken, qrExpiresAt: expiresAt, heldOn: "2026-10-20",
     }).$returningId();
     sessionIds.push(secondSession.id);
     const s2 = secondSession.id;
+    sessionFixtures.set(s2, { ...session, id: s2, sessionNumber: 2, qrToken: secondQrToken });
     for (let n = 1; n <= 55; n++) {
       await deleteSessionScanCache(s2);
-      assert((await service.scan(sid(n), { sessionId: s2, token: qrToken })).ok);
+      assert((await service.scan(sid(n), { sessionId: s2, token: secondQrToken })).ok);
     }
     await drainBackgroundTasks();
     assert(await countAttendances(s2) >= 50, "a cold-session self-scan must flush at the threshold");

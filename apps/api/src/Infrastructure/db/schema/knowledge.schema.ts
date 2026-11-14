@@ -153,7 +153,7 @@ export const practicalActivities = mysqlTable("practical_activities", {
   assistant_id:     int("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   title:            varchar("title", { length: 300 }).notNull(),
   activityType:     varchar("activityType", { length: 100 }).notNull().default("kolokvijum"),
-  description:      longtext("description").notNull().default(sql`('')`),
+  description:      longtext("description").notNull().default(sql`('')`).$defaultFn(() => ""),
   visibleFrom:      datetime("visibleFrom", { mode: "date", fsp: 6 }),
   uploadsOpenAt:    datetime("uploadsOpenAt", { mode: "date", fsp: 6 }),
   uploadsCloseAt:   datetime("uploadsCloseAt", { mode: "date", fsp: 6 }),

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { inArray } from "drizzle-orm";
+import { inArray, sql } from "drizzle-orm";
+import Redis from "ioredis";
 
 import { mysqlIntegrationEnabled, mysqlTestContext } from "./helpers/mysqlTestContext";
 import {
@@ -115,7 +116,7 @@ test("CourseHealth MySQL aggregates quiz correctness and enforces tenant scope",
     }).$returningId();
     quizId = quiz.id;
 
-    for (const submittedAt of [now, now, now, null] as const) {
+    for (const submittedAt of [now, now, now, now, null] as const) {
       const [attempt] = await db.insert(quizAttempts).values({
         quiz_id: quizId,
         student_id: studentId,
@@ -125,10 +126,11 @@ test("CourseHealth MySQL aggregates quiz correctness and enforces tenant scope",
       attemptIds.push(attempt.id);
     }
     await db.insert(attemptAnswers).values([
-      { attempt_id: attemptIds[0], question_id: questionId, selectedOptions: [correctOptionId] },
+      { attempt_id: attemptIds[0], question_id: questionId, selectedOptions: [correctOptionId, correctOptionId] },
       { attempt_id: attemptIds[1], question_id: questionId, selectedOptions: [wrongOptionId] },
       { attempt_id: attemptIds[2], question_id: questionId, selectedOptions: [] },
-      { attempt_id: attemptIds[3], question_id: questionId, selectedOptions: [correctOptionId] },
+      { attempt_id: attemptIds[3], question_id: questionId, selectedOptions: [correctOptionId, 2_147_483_647] },
+      { attempt_id: attemptIds[4], question_id: questionId, selectedOptions: [correctOptionId] },
     ]);
 
     const { CourseHealthRepository } = await import("../src/Infrastructure/repositories/courseHealth/CourseHealthRepository");
@@ -148,11 +150,11 @@ test("CourseHealth MySQL aggregates quiz correctness and enforces tenant scope",
       opensAt: null,
       closesAt,
       durationMinutes: null,
-      startedAttempts: 4,
-      submittedAttempts: 3,
+      startedAttempts: 5,
+      submittedAttempts: 4,
       abandonedAttempts: 1,
-      answeredQuestions: 3,
-      wrongAnswers: 2,
+      answeredQuestions: 4,
+      wrongAnswers: 3,
     });
     assert.ok(snapshot.quizzes[0].closesAt instanceof Date);
     assert.deepEqual(snapshot.activities, []);
@@ -171,6 +173,76 @@ test("CourseHealth MySQL aggregates quiz correctness and enforces tenant scope",
     const wrongUniversity = await repository.getSubjectSnapshot(subjectId, { universityId: universityId + 1_000_000, facultyId });
     assert.equal(wrongUniversity.ok, true);
     if (wrongUniversity.ok) assert.equal(wrongUniversity.value, null);
+
+    const valkeyUrl = process.env.TAPIZ_TEST_VALKEY_URL;
+    if (!valkeyUrl) return;
+    assert.match(valkeyUrl, /^redis:\/\/127\.0\.0\.1:\d+\/?$/);
+    const { getValkeyClient, setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
+    const { bufferSubmission, committedSubmitKey, pendingSubmitKey, attemptCounterKey, pendingSubmitsSetKey } = await import("../src/Infrastructure/cache/quizSubmitBuffer");
+    const { flushPendingSubmissions } = await import("../src/Infrastructure/cache/quizSubmitPersister");
+    const redis = new Redis(valkeyUrl, { db: 5 });
+    const bufferKeys: string[] = [];
+    setValkeyClient(redis);
+    try {
+      await db.delete(quizAttempts).where(inArray(quizAttempts.id, [attemptIds[4]]));
+      // Extend this fixture with two fresh attempts for the actual buffer-to-SQL path.
+      const [newQuiz] = await db.insert(quizzes).values({
+        title: `${label} buffer quiz`, subject_id: subjectId, assistant_id: assistantId,
+      }).$returningId();
+      const [first] = await db.insert(quizAttempts).values({
+        quiz_id: newQuiz.id, student_id: studentId,
+      }).$returningId();
+      attemptIds.push(first.id);
+      const [otherQuiz] = await db.insert(quizzes).values({
+        title: `${label} buffer quiz 2`, subject_id: subjectId, assistant_id: assistantId,
+      }).$returningId();
+      const [second] = await db.insert(quizAttempts).values({
+        quiz_id: otherQuiz.id, student_id: studentId,
+      }).$returningId();
+      attemptIds.push(second.id);
+      const submission = {
+        attemptId: first.id, studentId, quizId: newQuiz.id, score: 0.5, maxScore: 1,
+        scoreColumnId: null, submittedAt: "2026-01-02T03:04:05.123456Z",
+        answers: [{ questionId, selectedOptions: [correctOptionId] }],
+      };
+      const invalid = {
+        ...submission, attemptId: second.id, quizId: otherQuiz.id,
+        answers: [{ questionId: 2_147_483_647, selectedOptions: [] }],
+      };
+      bufferKeys.push(
+        pendingSubmitKey(first.id), committedSubmitKey(first.id), attemptCounterKey(newQuiz.id, studentId),
+        pendingSubmitKey(second.id), committedSubmitKey(second.id), attemptCounterKey(otherQuiz.id, studentId),
+      );
+      assert.equal(await bufferSubmission(submission, 3600), "ok");
+      assert.equal(await bufferSubmission(invalid, 3600), "ok");
+      const { ScoreCellRepository } = await import("../src/Infrastructure/repositories/scoresheet/ScoreCellRepository");
+      const deps = { db, logger, scoreCellRepo: new ScoreCellRepository(db) };
+      assert.deepEqual(await flushPendingSubmissions(getValkeyClient(), deps), { flushed: 1, skipped: 1 });
+      assert.equal(await redis.get(pendingSubmitKey(first.id)), null);
+      await redis.del(committedSubmitKey(first.id), attemptCounterKey(newQuiz.id, studentId));
+      assert.equal(await bufferSubmission({
+        ...submission, score: 1, answers: [{ questionId, selectedOptions: [wrongOptionId] }],
+      }, 3600), "ok");
+      assert.deepEqual(await flushPendingSubmissions(getValkeyClient(), deps), { flushed: 1, skipped: 0 });
+      const [rows] = await db.execute(sql`
+        SELECT id, score, CAST(submittedAt AS CHAR) AS submitted
+        FROM quiz_attempts WHERE id IN (${first.id}, ${second.id}) ORDER BY id
+      `);
+      const data = rows as unknown as { id: number; score: number | null; submitted: string | null }[];
+      assert.deepEqual(data.map(({ score, submitted }) => [score, submitted]), [[0.5, "2026-01-02 03:04:05.123456"], [null, null]]);
+      const [answer] = await db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, [first.id]));
+      assert.deepEqual(answer?.selectedOptions, [correctOptionId]);
+    } finally {
+      try {
+        if (bufferKeys.length) {
+          await redis.srem(pendingSubmitsSetKey(), ...bufferKeys);
+          await redis.del(...bufferKeys);
+        }
+      } finally {
+        redis.disconnect();
+        setValkeyClient(null);
+      }
+    }
   } finally {
     // The repository uses the application pool, so fixtures are committed and explicitly
     // removed in child-first order instead of relying on an unrelated transaction rollback.
@@ -181,7 +253,7 @@ test("CourseHealth MySQL aggregates quiz correctness and enforces tenant scope",
     if (studentId !== undefined && subjectId !== undefined) {
       await db.delete(studentSubjects).where(inArray(studentSubjects.student_id, [studentId]));
     }
-    if (quizId !== undefined) await db.delete(quizzes).where(inArray(quizzes.id, [quizId]));
+    if (subjectId !== undefined) await db.delete(quizzes).where(inArray(quizzes.subject_id, [subjectId]));
     if (questionId !== undefined) await db.delete(questionOptions).where(inArray(questionOptions.question_id, [questionId]));
     if (questionId !== undefined) await db.delete(questions).where(inArray(questions.id, [questionId]));
     if (bankId !== undefined) await db.delete(questionBanks).where(inArray(questionBanks.id, [bankId]));

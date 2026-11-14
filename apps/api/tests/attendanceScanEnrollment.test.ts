@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 process.env.JWT_SECRET = "test-secret";
+// Force the fallback even when the full suite has an isolated Valkey available.
+process.env.VALKEY_URL = "redis://127.0.0.1:1";
 
 /**
  * Characterization tests for the enrollment gate in `AttendanceScanService.scan`.

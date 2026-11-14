@@ -6,7 +6,7 @@ import type { ApiUsageAlert, ApiUsageBucket, ApiUsageFilter, ApiUsageQuota, ApiU
 import { MessageCode } from "../../../shared/errorCode";
 import { type Result } from "../../../shared/result";
 import { repoTry } from "../repoTry";
-import { updateAndReturn } from "../shared/mysqlWrites";
+import { mysqlAffectedRows, updateAndReturn } from "../shared/mysqlWrites";
 import { mysqlDate } from "../shared/mysqlDates";
 
 const scopeWhere = (scope: ApiUsageScope, alias = "ak") => {
@@ -180,14 +180,34 @@ export class ApiUsageRepository implements IApiUsageRepository {
       if (apiKeyIds.length === 0) return 0;
       const result = await this.db.execute(sql`
         INSERT INTO api_usage_alerts (api_key_id, period_start, threshold, observed_requests, budget)
-        SELECT q.api_key_id, CAST(${periodStart} AS DATE), threshold.threshold, u.observed_requests, q.monthly_request_budget
-        FROM api_usage_quotas q
-        JOIN (SELECT api_key_id, SUM(request_count) observed_requests FROM api_usage_hourly WHERE bucket_start >= CAST(${periodStart} AS DATE) AND bucket_start < DATE_ADD(CAST(${periodStart} AS DATE), INTERVAL 1 MONTH) AND api_key_id IN (${sql.join(apiKeyIds.map((id) => sql`${id}`), sql`, `)}) GROUP BY api_key_id) u ON u.api_key_id = q.api_key_id
-        CROSS JOIN JSON_TABLE(q.warning_thresholds, '$[*]' COLUMNS (threshold INT PATH '$')) AS threshold
-        WHERE q.enabled AND u.observed_requests >= CEIL(q.monthly_request_budget * threshold.threshold / 100.0)
+        WITH RECURSIVE usage_by_key AS (
+          SELECT api_key_id, SUM(request_count) AS observed_requests
+          FROM api_usage_hourly
+          WHERE bucket_start >= CAST(${periodStart} AS DATE)
+            AND bucket_start < DATE_ADD(CAST(${periodStart} AS DATE), INTERVAL 1 MONTH)
+            AND api_key_id IN (${sql.join(apiKeyIds.map((id) => sql`${id}`), sql`, `)})
+          GROUP BY api_key_id
+        ), threshold_positions (api_key_id, threshold_index, threshold_count) AS (
+          SELECT q.api_key_id, 0, JSON_LENGTH(q.warning_thresholds)
+          FROM api_usage_quotas q JOIN usage_by_key u ON u.api_key_id = q.api_key_id
+          WHERE q.enabled AND JSON_TYPE(q.warning_thresholds) = 'ARRAY'
+            AND JSON_LENGTH(q.warning_thresholds) > 0
+          UNION ALL
+          SELECT api_key_id, threshold_index + 1, threshold_count
+          FROM threshold_positions WHERE threshold_index + 1 < threshold_count
+        ), thresholds AS (
+          SELECT q.api_key_id, q.monthly_request_budget, u.observed_requests,
+            CAST(JSON_UNQUOTE(JSON_EXTRACT(q.warning_thresholds, CONCAT('$[', p.threshold_index, ']'))) AS SIGNED) AS threshold
+          FROM threshold_positions p
+          JOIN api_usage_quotas q ON q.api_key_id = p.api_key_id
+          JOIN usage_by_key u ON u.api_key_id = p.api_key_id
+        )
+        SELECT api_key_id, CAST(${periodStart} AS DATE), threshold, observed_requests, monthly_request_budget
+        FROM thresholds
+        WHERE observed_requests >= CEIL(monthly_request_budget * threshold / 100.0)
         ON DUPLICATE KEY UPDATE api_key_id = VALUES(api_key_id)
       `);
-      return (result as unknown as [{ affectedRows: number }, unknown])[0].affectedRows;
+      return mysqlAffectedRows(result);
     });
   }
 }

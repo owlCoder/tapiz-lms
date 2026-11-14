@@ -105,28 +105,15 @@ export class CourseHealthRepository implements ICourseHealthRepository {
           INNER JOIN quizzes q ON q.id = qa.quiz_id
           WHERE q.subject_id = ${subjectId}
           GROUP BY qa.quiz_id
-        ), scored_answers AS (
+        ), answer_options AS (
           SELECT
             qa.quiz_id,
-            aa.id,
-            NOT EXISTS (
-              SELECT 1
-              FROM JSON_TABLE(
-                COALESCE(aa.selectedOptions, JSON_ARRAY()),
-                '$[*]' COLUMNS (option_id INT PATH '$' ERROR ON EMPTY ERROR ON ERROR)
-              ) AS selected
-              LEFT JOIN question_options selected_option
-                ON selected_option.id = selected.option_id
-               AND selected_option.question_id = aa.question_id
-              WHERE COALESCE(selected_option.is_correct, false) = false
-            )
-            AND NOT EXISTS (
-              SELECT 1
-              FROM question_options correct_option
-              WHERE correct_option.question_id = aa.question_id
-                AND correct_option.is_correct = true
-                AND JSON_CONTAINS(COALESCE(aa.selectedOptions, JSON_ARRAY()), CAST(correct_option.id AS JSON), '$') = 0
-            ) AS is_correct
+            COALESCE(aa.selectedOptions, JSON_ARRAY()) AS selected_options,
+            COALESCE((
+              SELECT JSON_ARRAYAGG(option_row.id)
+              FROM question_options option_row
+              WHERE option_row.question_id = aa.question_id AND option_row.is_correct = true
+            ), JSON_ARRAY()) AS correct_options
           FROM quiz_attempts qa
           INNER JOIN attempt_answers aa ON aa.attempt_id = qa.id
           INNER JOIN quizzes q ON q.id = qa.quiz_id
@@ -136,8 +123,12 @@ export class CourseHealthRepository implements ICourseHealthRepository {
           SELECT
             quiz_id,
             COUNT(*) AS answered_questions,
-            SUM(CASE WHEN is_correct = false THEN 1 ELSE 0 END) AS wrong_answers
-          FROM scored_answers
+            SUM(CASE WHEN
+              JSON_TYPE(selected_options) = 'ARRAY'
+              AND JSON_CONTAINS(selected_options, correct_options)
+              AND JSON_CONTAINS(correct_options, selected_options)
+              THEN 0 ELSE 1 END) AS wrong_answers
+          FROM answer_options
           GROUP BY quiz_id
         )
         SELECT

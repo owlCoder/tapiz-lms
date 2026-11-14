@@ -7,7 +7,7 @@ export const syllabusWeeks = mysqlTable("syllabus_weeks", {
   subject_id:  int("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   weekNumber:  int("week_number").notNull(),
   title:       varchar("title", { length: 200 }).notNull(),
-  description: longtext("description").notNull().default(sql`('')`),
+  description: longtext("description").notNull().default(sql`('')`).$defaultFn(() => ""),
   // Ids of `materials` rows linked to this week (soft links — a deleted material
   // id is simply skipped when the week is rendered).
   materialIds: json("material_ids").notNull().default([]),
