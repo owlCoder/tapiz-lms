@@ -61,7 +61,7 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
     studentUpdate: async (c, { params, body }) => {
       const facultyId = c.get("user").facultyId;
       if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-      const result = await svc.updateStudent(params.id, body, facultyId);
+      const result = await svc.updateStudent(params.id, body, facultyId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, studentUpdateContract, 200, result.value);
     },

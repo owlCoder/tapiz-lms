@@ -329,10 +329,14 @@ test("studentMe: a service error (STUDENT_NOT_FOUND) surfaces with its mapped 40
 test("studentUpdate: an assistant gets a schema-valid 200 with authentication secrets stripped", async () => {
   let receivedId: number | undefined;
   let receivedBody: unknown;
+  let receivedFacultyId: number | undefined;
+  let receivedAssistantId: number | undefined;
   const app = await buildApp({
-    updateStudent: async (id, body) => {
+    updateStudent: async (id, body, facultyId, assistantId) => {
       receivedId = id;
       receivedBody = body;
+      receivedFacultyId = facultyId;
+      receivedAssistantId = assistantId;
       return { ok: true, value: sampleFullStudent };
     },
   });
@@ -357,6 +361,8 @@ test("studentUpdate: an assistant gets a schema-valid 200 with authentication se
   assert.equal(serialized.includes("recovery-codes-value"), false);
   assert.equal(receivedId, 1);
   assert.deepEqual(receivedBody, { firstName: "Petar" });
+  assert.equal(receivedFacultyId, 3);
+  assert.equal(receivedAssistantId, 7);
 });
 
 test("studentUpdate: a non-numeric id param is rejected with 400 before reaching the service", async () => {

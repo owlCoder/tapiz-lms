@@ -64,8 +64,12 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const castCond = sql`CAST(${students.indexNumber} AS CHAR) LIKE ${prefix + "%"}`;
           searchCondition = searchSmer ? and(castCond, eq(students.smer, searchSmer)) : castCond;
         } else {
-          const term = `%${trimmed}%`;
-          searchCondition = or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
+          // Match each word against any searchable identity field so both
+          // "Marko Petrović" and "Petrović Marko" find the same student.
+          searchCondition = and(...trimmed.split(/\s+/).map((word) => {
+            const term = `%${word}%`;
+            return or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
+          }));
         }
       }
 
