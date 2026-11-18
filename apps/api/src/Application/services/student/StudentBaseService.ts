@@ -1,12 +1,16 @@
 import type { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Student } from "../../../Domain/models/Student";
 import { Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class StudentBaseService implements IStudentBaseService {
-  constructor(private readonly studentRepo: IStudentBaseRepository) { }
+  constructor(
+    private readonly studentRepo: IStudentBaseRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+  ) { }
 
   async getAllStudents(): Promise<Result<Student[]>> { return this.studentRepo.findAll(); }
 
@@ -26,10 +30,17 @@ export class StudentBaseService implements IStudentBaseService {
 
   async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }
 
-  async updateStudent(id: number, data: Partial<Student>, facultyId: number): Promise<Result<Student>> {
+  async updateStudent(id: number, data: Partial<Student>, facultyId: number, assistantId: number): Promise<Result<Student>> {
     const found = await this.studentRepo.findByIdFull(id);
     if (!found.ok) return found;
-    if (found.value.facultyId !== facultyId) return ErrCode(MessageCode.STUDENT_NOT_IN_FACULTY);
+    if (found.value.facultyId !== facultyId) {
+      // Collaborators can work on students enrolled in their assigned subjects, even
+      // when their personal faculty differs from the subject owner's faculty.
+      // Never grant cross-faculty access solely from a student ID in the request.
+      const access = await this.subjectAssistantRepo.isAssistantOfStudent(assistantId, id);
+      if (!access.ok) return access;
+      if (!access.value) return ErrCode(MessageCode.STUDENT_NOT_IN_FACULTY);
+    }
     const allowed: (keyof Student)[] = ["firstName", "lastName", "email", "smer", "indexNumber", "enrollmentYear", "isActive", "grupa"];
     const updated = Object.assign(found.value, Object.fromEntries(
       Object.entries(data).filter(([k]) => allowed.includes(k as keyof Student))

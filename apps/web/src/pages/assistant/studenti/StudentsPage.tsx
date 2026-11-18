@@ -33,7 +33,7 @@ export default function StudentsPage() {
   const [sortField, setSortField] = useState<string | undefined>(undefined);
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
 
-  const debouncedSearch = useDebounce(search, 1500);
+  const debouncedSearch = useDebounce(search, 350);
   const { data: pageResult, isLoading, isFetching } = useStudents(page, LIMIT, debouncedSearch, undefined, undefined, sortField, sortDir);
   const { data: pendingStudents = [], isLoading: loadingPending } = usePendingStudents();
 

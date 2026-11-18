@@ -21,7 +21,7 @@ export function buildSubjectServices(
   "assistantService" | "studentService" | "subjectService"
 > {
   const assistantService = new AssistantBaseService(r.assistantRepo);
-  const studentService = new StudentBaseService(r.studentRepo);
+  const studentService = new StudentBaseService(r.studentRepo, r.subjectAssistantRepo);
   const subjectBaseSvc = new SubjectBaseService(r.subjectBaseRepo, r.assistantRepo, r.subjectAssistantRepo, planDefinitionService);
   const storageUsageClient = new HttpStorageUsageClient({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",

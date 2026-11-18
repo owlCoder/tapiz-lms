@@ -79,8 +79,12 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
-        const term = `%${search.toLowerCase()}%`;
-        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term))!);
+        // Allow multi-word names in either order and email searches in subject rosters.
+        const terms = search.trim().toLowerCase().split(/\s+/);
+        conditions.push(and(...terms.map((word) => {
+          const term = `%${word}%`;
+          return or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
+        }))!);
       }
       const where = and(...conditions)!;
 
@@ -155,8 +159,12 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
-        const term = `%${search.toLowerCase()}%`;
-        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term))!);
+        // Allow multi-word names in either order and email searches in subject rosters.
+        const terms = search.trim().toLowerCase().split(/\s+/);
+        conditions.push(and(...terms.map((word) => {
+          const term = `%${word}%`;
+          return or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
+        }))!);
       }
       const where = and(...conditions)!;
 
