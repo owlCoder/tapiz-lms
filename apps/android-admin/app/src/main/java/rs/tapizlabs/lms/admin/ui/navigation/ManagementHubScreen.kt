@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.History
@@ -56,7 +55,6 @@ import rs.tapizlabs.lms.admin.ui.audit.AuditScreen
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.institutions.InstitutionsScreen
-import rs.tapizlabs.lms.admin.ui.maintenance.MaintenanceScreen
 import rs.tapizlabs.lms.admin.ui.news.NewsScreen
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -79,7 +77,6 @@ private val hubItems = listOf(
     HubItem(R.string.navigation_hub_users_label, R.string.navigation_hub_users_subtitle, Icons.Filled.Group, "users"),
     HubItem(R.string.news_title, R.string.navigation_hub_news_subtitle, Icons.AutoMirrored.Filled.Article, "news"),
     HubItem(R.string.navigation_hub_audit_label, R.string.navigation_hub_audit_subtitle, Icons.Filled.History, "audit"),
-    HubItem(R.string.maintenance_title, R.string.maintenance_subtitle, Icons.Filled.Build, "maintenance"),
 )
 
 /** Hub landing screen for the "Postavke" bottom-nav tab — lists the remaining admin domains. */
@@ -140,7 +137,6 @@ fun ManagementHubScreen() {
                 "users" -> UsersScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
                 "news" -> NewsScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
                 "audit" -> AuditScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
-                "maintenance" -> MaintenanceScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
             }
         }
     }

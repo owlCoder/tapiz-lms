@@ -244,28 +244,6 @@
     "svcOperational": "Működő",
     "svcOutage": "Nem elérhető"
   },
-  "maintenance": {
-    "active": "Karbantartási mód aktív",
-    "inactive": "Rendszer karbantartási mód",
-    "remaining": "Hátralévő idő",
-    "duration": "Időtartam",
-    "stop": "Karbantartás leállítása",
-    "start": "Karbantartás indítása",
-    "confirm": "Karbantartás megerősítése",
-    "confirmQuestion": "Elindítja a karbantartást {{duration}} percre? Minden hallgató ki lesz jelentkeztetve.",
-    "confirmBtn": "Megerősítés",
-    "cancelBtn": "Mégse",
-    "scheduleTab": "Indítás most",
-    "scheduleForLaterTab": "Ütemezés későbbre",
-    "scheduledFor": "Ütemezett kezdés",
-    "scheduledMessageLabel": "Üzenet (opcionális)",
-    "scheduledMessagePlaceholder": "A hirdetési sávban jelenik meg",
-    "scheduleBtn": "Ütemezés",
-    "cancelScheduleBtn": "Ütemezés törlése",
-    "scheduledCountdown": "Kezdés eddig",
-    "bannerText": "Tervezett karbantartás: {{date}}, időtartam {{duration}} perc.",
-    "bannerDismiss": "Bezárás"
-  },
   "attendanceChart": {
     "title": "Jelenlét alkalmanként",
     "subtitle": "Heti jelenléti diagram",

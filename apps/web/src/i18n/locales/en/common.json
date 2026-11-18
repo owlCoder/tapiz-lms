@@ -438,7 +438,6 @@
     "EDIT_NOT_ALLOWED": "You have view-only access to this item.",
     "DEPARTMENT_DOES_NOT_BELONG": "This department belongs to another faculty.",
     "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "There are not enough questions to match the tag distribution you selected.",
-    "SCHEDULED_TIME_IN_PAST": "Pick a start time in the future.",
     "API_KEY_ALREADY_REVOKED": "This API key has already been revoked.",
     "API_KEY_BOUND_TARGET_REQUIRED": "Choose either a university or a faculty for this key, not both.",
     "API_KEY_INVALID": "This API key is not valid.",

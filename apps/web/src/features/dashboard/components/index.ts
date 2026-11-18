@@ -3,7 +3,6 @@ export { AppInfoCard } from "./AppInfoCard";
 export { SectionHeader } from "./SectionHeader";
 export { Sparkline } from "./Sparkline";
 export { SubjectRow } from "./SubjectRow";
-export { MaintenanceCard } from "./admin";
 export { AtRiskCard, TileDoodle } from "./card";
 export { AttendanceChart } from "./charts";
 export { DashboardHero, DashboardHeroActions, StatusBar } from "./hero";

@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { DashboardHero } from "../../features/dashboard";
 import { adminService, useUniversities } from "../../features/admin";
-import { MaintenanceCard } from "../../features/dashboard";
 import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "@tapizlabs/ui";
 import { DashboardSections, ShortcutCards, useDashboardCustomization, type DashboardSectionDef, type DashboardShortcut } from "../../features/personalization";
 import { AppInfoCard } from "../../features/dashboard";
@@ -57,7 +56,6 @@ export default function AdminDashboardPage() {
       render: () => (
         <div className="flex flex-col gap-3">
           <StatusBar />
-          <MaintenanceCard />
         </div>
       ),
     },

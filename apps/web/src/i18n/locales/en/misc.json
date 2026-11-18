@@ -122,8 +122,6 @@
       "integrations": "Supporting services"
     },
     "componentsIntro": "This view reports on the health of the key components currently used by Tapiz LMS.",
-    "maintenanceTitle": "Maintenance without surprises",
-    "maintenanceDescription": "We announce planned work and larger changes in advance whenever practical. Urgent security work can be shorter and require a faster response.",
     "incidentsTitle": "Incidents and history",
     "incidentsDescription": "Open the central status page for a fuller view of Tapiz products, past events, and notifications.",
     "affected": "Affected:",
@@ -173,8 +171,6 @@
     "managerFallback": "Manager",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobile device",
-    "maintenanceActive": "System is in maintenance mode",
-    "maintenanceInactive": "System maintenance mode",
     "sessionUnavailable": "Session data is not available.",
     "sessionActive": "Active",
     "loginLabel": "Login",
@@ -238,15 +234,6 @@
     "dismissButton": "Got it",
     "back": "Back",
     "next": "Next"
-  },
-  "maintenance": {
-    "title": "Tapiz system upgrade",
-    "description": "Tapiz regularly receives security and functional upgrades. Occasionally the scope is significant and microservices need to restart.",
-    "redirect": "Don't worry, you will be automatically redirected once the upgrade is complete.",
-    "estimatedTime": "Estimated remaining time",
-    "min": "min",
-    "sec": "sec",
-    "gameIntro": "Nothing to do but wait? Dodge some comets in the meantime."
   },
   "offline": {
     "title": "No connection",

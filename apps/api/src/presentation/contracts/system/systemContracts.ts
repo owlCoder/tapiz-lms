@@ -1,15 +1,10 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
-import { maintenanceScheduleBodySchema, maintenanceStartBodySchema } from "../../schemas/system/maintenanceSchemas";
 import {
   healthFullResultSchema,
   healthLiveResultSchema,
   healthReadyResultSchema,
   healthStatusResultSchema,
-  maintenanceScheduleCancelledResultSchema,
-  maintenanceScheduledResultSchema,
-  maintenanceStateResultSchema,
-  maintenanceStoppedResultSchema,
 } from "./systemResponses";
 
 // ---- health ----
@@ -89,93 +84,4 @@ export const healthStatusContract = defineContract({
 export const healthContractManifest = defineContractRouter({
   prefix: "/health",
   routes: [healthLiveContract, healthReadyContract, healthStatusContract],
-});
-
-// ---- maintenance ----
-
-export const maintenanceStatusContract = defineContract({
-  operationId: "maintenanceStatus",
-  tags: ["system"],
-  method: "get",
-  path: "/status",
-  security: { type: "none" },
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: {},
-  responses: {
-    200: { json: maintenanceStateResultSchema },
-  },
-});
-
-export const maintenanceStartContract = defineContract({
-  operationId: "maintenanceStart",
-  tags: ["system"],
-  method: "post",
-  path: "/start",
-  security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: { body: maintenanceStartBodySchema },
-  responses: withErrors({
-    201: { json: maintenanceStateResultSchema },
-  }, [400, 401, 403, 500]),
-});
-
-export const maintenanceStopContract = defineContract({
-  operationId: "maintenanceStop",
-  tags: ["system"],
-  method: "post",
-  path: "/stop",
-  security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: {},
-  responses: withErrors({
-    200: { json: maintenanceStoppedResultSchema },
-  }, [401, 403, 500]),
-});
-
-/**
- * Announces a future maintenance window (banner only — does not auto-start; a super_admin still
- * calls `maintenanceStartContract` manually when the window arrives). Registered before
- * `maintenanceStartContract`'s sibling `/start` path is unambiguous since both are literal
- * segments, not param routes.
- */
-export const maintenanceScheduleContract = defineContract({
-  operationId: "maintenanceSchedule",
-  tags: ["system"],
-  method: "post",
-  path: "/schedule",
-  security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: { body: maintenanceScheduleBodySchema },
-  responses: withErrors({
-    201: { json: maintenanceScheduledResultSchema },
-  }, [400, 401, 403, 500]),
-});
-
-export const maintenanceCancelScheduleContract = defineContract({
-  operationId: "maintenanceCancelSchedule",
-  tags: ["system"],
-  method: "post",
-  path: "/schedule/cancel",
-  security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: {},
-  responses: withErrors({
-    200: { json: maintenanceScheduleCancelledResultSchema },
-  }, [401, 403, 500]),
-});
-
-export const maintenanceContractManifest = defineContractRouter({
-  prefix: "/maintenance",
-  routes: [
-    maintenanceStatusContract,
-    maintenanceStartContract,
-    maintenanceStopContract,
-    maintenanceScheduleContract,
-    maintenanceCancelScheduleContract,
-  ],
 });

@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
-import { AppRoutes, MaintenanceGate, OfflineGate } from "./app/routing";
+import { AppRoutes, OfflineGate } from "./app/routing";
 import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
 import { AppErrorFallback } from "./app/AppErrorFallback";
-import { MaintenanceScheduleBanner } from "./shared/components/layout/MaintenanceScheduleBanner";
 import { ErrorBoundary, setConfirmDialogDefaults } from "@tapizlabs/ui";
 import { BootLoadingScreen } from "./app/BootLoadingScreen";
 import { RouteSeoPolicy } from "./shared/components/seo/RouteSeoPolicy";
@@ -22,12 +21,9 @@ export default function App() {
       <Suspense fallback={<BootLoadingScreen />}>
         <DevEnvironmentBadge />
         <OfflineGate>
-          <MaintenanceScheduleBanner />
-          <MaintenanceGate>
-            <PageLoadingScope>
-              <AppRoutes />
-            </PageLoadingScope>
-          </MaintenanceGate>
+          <PageLoadingScope>
+            <AppRoutes />
+          </PageLoadingScope>
         </OfflineGate>
       </Suspense>
     </ErrorBoundary>

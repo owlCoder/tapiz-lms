@@ -6,7 +6,6 @@ import { Provider as JotaiProvider } from "jotai";
 import { AuthProvider } from "../../contexts/AuthContext";
 import { ThemeProvider } from "../../contexts/ThemeContext";
 import { LanguageProvider } from "../../contexts/LanguageContext";
-import { MaintenanceProvider } from "../../contexts/MaintenanceContext";
 import { ToastProvider } from "@tapizlabs/ui";
 import { UndoProvider } from "../../contexts/UndoContext";
 import { queryClient } from "./queryClient";
@@ -24,11 +23,9 @@ export function AppProviders({ children }: AppProvidersProps) {
             <ThemeProvider>
               <LanguageProvider>
                 <AuthProvider>
-                  <MaintenanceProvider>
-                    <ToastProvider>
-                      <UndoProvider>{children}</UndoProvider>
-                    </ToastProvider>
-                  </MaintenanceProvider>
+                  <ToastProvider>
+                    <UndoProvider>{children}</UndoProvider>
+                  </ToastProvider>
                 </AuthProvider>
               </LanguageProvider>
             </ThemeProvider>

@@ -1,19 +1,19 @@
-# MaintenanceCancelSchedule200Response
+# FmActivateAssistantRequest
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**scheduled** | **boolean** |  | [default to undefined]
+**isActive** | **boolean** |  | [default to undefined]
 
 ## Example
 
 ```typescript
-import { MaintenanceCancelSchedule200Response } from '@tapizlabs/sdk-generated-ts';
+import { FmActivateAssistantRequest } from '@tapizlabs/sdk-generated-ts';
 
-const instance: MaintenanceCancelSchedule200Response = {
-    scheduled,
+const instance: FmActivateAssistantRequest = {
+    isActive,
 };
 ```
 

@@ -119,8 +119,6 @@
       "integrations": "Services auxiliaires"
     },
     "componentsIntro": "Cette vue présente l'état des composants essentiels actuellement utilisés par Tapiz LMS.",
-    "maintenanceTitle": "Une maintenance sans surprise",
-    "maintenanceDescription": "Nous annonçons les interventions planifiées et les changements importants à l'avance lorsque cela est possible. Les interventions de sécurité urgentes peuvent être plus brèves.",
     "incidentsTitle": "Incidents et historique",
     "incidentsDescription": "Consultez la page de statut centrale pour voir les produits Tapiz, les événements passés et les notifications.",
     "affected": "Concernés :",
@@ -200,8 +198,6 @@
     "managerFallback": "Responsable",
     "deviceTablet": "Tablette",
     "deviceMobile": "Appareil mobile",
-    "maintenanceActive": "Le système est en mode maintenance",
-    "maintenanceInactive": "Mode maintenance du système",
     "sessionUnavailable": "Les données de session ne sont pas disponibles.",
     "sessionActive": "Actif",
     "loginLabel": "Connexion",
@@ -265,15 +261,6 @@
     "dismissButton": "Compris",
     "back": "Retour",
     "next": "Suivant"
-  },
-  "maintenance": {
-    "title": "Mise à jour du système Tapiz",
-    "description": "Tapiz reçoit régulièrement des mises à jour de sécurité et fonctionnelles. Parfois la portée est importante et les microservices doivent redémarrer.",
-    "redirect": "Ne vous inquiétez pas, vous serez automatiquement redirigé une fois la mise à jour terminée.",
-    "estimatedTime": "Temps restant estimé",
-    "min": "min",
-    "sec": "sec",
-    "gameIntro": "Rien à faire en attendant ? Évitez quelques comètes en attendant."
   },
   "offline": {
     "title": "Aucune connexion",

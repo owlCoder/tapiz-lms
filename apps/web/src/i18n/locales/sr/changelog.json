@@ -1,4 +1,6 @@
 {
+  "v2_181126_login": "Otvaranje Tapiza vodi direktno na prijavu.",
+  "v2_181126_maintenance": "Uklonjen je režim održavanja i njegove automatske provere.",
   "v2_261026_qr": "Pouzdanija QR prijava pri osvežavanju koda na času.",
   "v2_261026_attendance": "Tačan pregled prisustva po terminima i pravilima izabranog predmeta.",
   "v2_261026_mobile": "Prisustvo se otvara odmah, a sve kartice predmeta su vidljive na telefonu.",

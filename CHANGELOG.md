@@ -7,6 +7,22 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.181126-w] - 2026-11-18
+
+### Changed
+
+- The web root redirects directly to sign-in; the landing-page source remains available.
+- Maintenance mode, its global polling, access gate, announcements and admin controls
+  were removed from the web/API and Android admin client. Both SDKs were regenerated.
+- Existing data-retention jobs and news announcement categories are retained.
+
+### Verification
+
+- Web: production build, lint, 266 tests, locale and cycle audits pass. Browser check:
+  root opens sign-in, no landing component and no maintenance requests over 70 seconds.
+- API: typecheck, build, lint and 16 system-contract/health tests pass.
+- Android admin: debug Kotlin compilation passes with the regenerated SDK.
+
 ## [2.261026-w] - 2026-10-26
 
 ### Fixed

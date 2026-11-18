@@ -12,16 +12,11 @@ import rs.tapizlms.sdk.generated.models.AdminUserResetManagerPassword200Response
 import rs.tapizlms.sdk.generated.models.AdminUserUpdateAssistantInstitutionRequest
 import rs.tapizlms.sdk.generated.models.AdminUserUpdateManagerRequest
 import rs.tapizlms.sdk.generated.models.AdminUserUpdateStudentFacultyRequest
-import rs.tapizlms.sdk.generated.models.MaintenanceStop200Response
+import rs.tapizlms.sdk.generated.models.AdminUserActivateManagerRequest
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Wraps [AdminUserApi]'s assistant/student/manager CRUD. Note the activate
- * endpoints share the generated `MaintenanceStop200Response` shape (`{isActive:
- * Boolean}`) as their request body — an artifact of the OpenAPI codegen
- * de-duping identical inline schemas, not an actual maintenance dependency.
- */
+/** Assistant, student and faculty-manager account administration. */
 @Singleton
 class UserAdminRepository @Inject constructor(
     private val api: AdminUserApi,
@@ -55,7 +50,7 @@ class UserAdminRepository @Inject constructor(
     }.toUnit()
 
     suspend fun activateAssistant(id: Int, isActive: Boolean): Outcome<Unit> = apiCall {
-        api.adminUserActivateAssistant(id, MaintenanceStop200Response(isActive = isActive))
+        api.adminUserActivateAssistant(id, AdminUserActivateManagerRequest(isActive = isActive))
     }.toUnit()
 
     // Students
@@ -71,7 +66,7 @@ class UserAdminRepository @Inject constructor(
     }
 
     suspend fun activateStudent(id: Int, isActive: Boolean): Outcome<Unit> = apiCall {
-        api.adminUserActivateStudent(id, MaintenanceStop200Response(isActive = isActive))
+        api.adminUserActivateStudent(id, AdminUserActivateManagerRequest(isActive = isActive))
     }.toUnit()
 
     suspend fun updateStudentFaculty(id: Int, universityId: Int?, facultyId: Int?): Outcome<Unit> = apiCall {
@@ -96,7 +91,7 @@ class UserAdminRepository @Inject constructor(
     }.toUnit()
 
     suspend fun activateManager(id: Int, isActive: Boolean): Outcome<Unit> = apiCall {
-        api.adminUserActivateManager(id, MaintenanceStop200Response(isActive = isActive))
+        api.adminUserActivateManager(id, AdminUserActivateManagerRequest(isActive = isActive))
     }.toUnit()
 
     suspend fun resetManagerPassword(id: Int): Outcome<AdminUserResetManagerPassword200Response> = apiCall {

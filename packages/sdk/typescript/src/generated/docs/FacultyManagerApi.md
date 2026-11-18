@@ -38,7 +38,7 @@ All URIs are relative to */api*
 |[**fmUpdateStudyProgram**](#fmupdatestudyprogram) | **PATCH** /faculty-manager/study-programs/{id} | |
 
 # **fmActivateAssistant**
-> DraftDelete200Response fmActivateAssistant(maintenanceStop200Response)
+> DraftDelete200Response fmActivateAssistant(fmActivateAssistantRequest)
 
 
 ### Example
@@ -47,18 +47,18 @@ All URIs are relative to */api*
 import {
     FacultyManagerApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.fmActivateAssistant(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -66,7 +66,7 @@ const { status, data } = await apiInstance.fmActivateAssistant(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -97,7 +97,7 @@ const { status, data } = await apiInstance.fmActivateAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmActivateStudent**
-> DraftDelete200Response fmActivateStudent(maintenanceStop200Response)
+> DraftDelete200Response fmActivateStudent(fmActivateAssistantRequest)
 
 
 ### Example
@@ -106,18 +106,18 @@ const { status, data } = await apiInstance.fmActivateAssistant(
 import {
     FacultyManagerApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.fmActivateStudent(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -125,7 +125,7 @@ const { status, data } = await apiInstance.fmActivateStudent(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -1403,7 +1403,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmSetStudyProgramActive**
-> InstitutionListStudyProgramsByFaculty200ResponseInner fmSetStudyProgramActive(maintenanceStop200Response)
+> InstitutionListStudyProgramsByFaculty200ResponseInner fmSetStudyProgramActive(fmActivateAssistantRequest)
 
 
 ### Example
@@ -1412,18 +1412,18 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.fmSetStudyProgramActive(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -1431,7 +1431,7 @@ const { status, data } = await apiInstance.fmSetStudyProgramActive(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 

@@ -30,7 +30,6 @@ import type { IQuizService }             from "../../Domain/services/knowledge/I
 import type { IAgendaService }           from "../../Domain/services/agenda/IAgendaService";
 import { AgendaService }                 from "../../Application/services/agenda/AgendaService";
 import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
-import type { IMaintenanceService }      from "../../Domain/services/maintenance/IMaintenanceService";
 import type { IMaterialPublicTokenService } from "../../Domain/services/material/IMaterialPublicTokenService";
 import type { IMaterialService }         from "../../Domain/services/material/IMaterialService";
 import type { IMaterialArchiveService }  from "../../Domain/services/material/IMaterialArchiveService";
@@ -132,7 +131,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   submissionService:       ISubmissionGradingService;
   reportService:           IReportBaseService;
   sheetVersionService:     IScoresheetVersionService;
-  maintenanceService:      IMaintenanceService;
   institutionService:      IInstitutionService;
   adminService:            IAdminService;
   fmService:               IFacultyManagerService;

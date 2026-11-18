@@ -23,7 +23,6 @@ import rs.tapizlms.sdk.generated.apis.BillingApi
 import rs.tapizlms.sdk.generated.apis.LicenseAdminApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.PlanAdminApi
-import rs.tapizlms.sdk.generated.apis.SystemApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
@@ -141,9 +140,4 @@ object NetworkModule {
     @Singleton
     fun provideAuditApi(retrofit: Retrofit): AuditApi = retrofit.create(AuditApi::class.java)
 
-    // Generated `:sdk-android` client (system domain — maintenance status/start/stop; health
-    // stays typescript-only).
-    @Provides
-    @Singleton
-    fun provideSystemApi(retrofit: Retrofit): SystemApi = retrofit.create(SystemApi::class.java)
 }

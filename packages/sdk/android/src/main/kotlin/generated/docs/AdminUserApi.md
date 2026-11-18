@@ -42,10 +42,10 @@ val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AdminUserApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
-val maintenanceStop200Response : MaintenanceStop200Response =  // MaintenanceStop200Response | 
+val adminUserActivateManagerRequest : AdminUserActivateManagerRequest =  // AdminUserActivateManagerRequest | 
 
 launch(Dispatchers.IO) {
-    val result : NotificationMarkAllRead200Response = webService.adminUserActivateAssistant(id, maintenanceStop200Response)
+    val result : NotificationMarkAllRead200Response = webService.adminUserActivateAssistant(id, adminUserActivateManagerRequest)
 }
 ```
 
@@ -53,7 +53,7 @@ launch(Dispatchers.IO) {
 | **id** | **kotlin.Int**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **maintenanceStop200Response** | [**MaintenanceStop200Response**](MaintenanceStop200Response.md)|  | |
+| **adminUserActivateManagerRequest** | [**AdminUserActivateManagerRequest**](AdminUserActivateManagerRequest.md)|  | |
 
 ### Return type
 
@@ -84,10 +84,10 @@ val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AdminUserApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
-val maintenanceStop200Response : MaintenanceStop200Response =  // MaintenanceStop200Response | 
+val adminUserActivateManagerRequest : AdminUserActivateManagerRequest =  // AdminUserActivateManagerRequest | 
 
 launch(Dispatchers.IO) {
-    val result : NotificationMarkAllRead200Response = webService.adminUserActivateManager(id, maintenanceStop200Response)
+    val result : NotificationMarkAllRead200Response = webService.adminUserActivateManager(id, adminUserActivateManagerRequest)
 }
 ```
 
@@ -95,7 +95,7 @@ launch(Dispatchers.IO) {
 | **id** | **kotlin.Int**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **maintenanceStop200Response** | [**MaintenanceStop200Response**](MaintenanceStop200Response.md)|  | |
+| **adminUserActivateManagerRequest** | [**AdminUserActivateManagerRequest**](AdminUserActivateManagerRequest.md)|  | |
 
 ### Return type
 
@@ -126,10 +126,10 @@ val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AdminUserApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
-val maintenanceStop200Response : MaintenanceStop200Response =  // MaintenanceStop200Response | 
+val adminUserActivateManagerRequest : AdminUserActivateManagerRequest =  // AdminUserActivateManagerRequest | 
 
 launch(Dispatchers.IO) {
-    val result : NotificationMarkAllRead200Response = webService.adminUserActivateStudent(id, maintenanceStop200Response)
+    val result : NotificationMarkAllRead200Response = webService.adminUserActivateStudent(id, adminUserActivateManagerRequest)
 }
 ```
 
@@ -137,7 +137,7 @@ launch(Dispatchers.IO) {
 | **id** | **kotlin.Int**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **maintenanceStop200Response** | [**MaintenanceStop200Response**](MaintenanceStop200Response.md)|  | |
+| **adminUserActivateManagerRequest** | [**AdminUserActivateManagerRequest**](AdminUserActivateManagerRequest.md)|  | |
 
 ### Return type
 

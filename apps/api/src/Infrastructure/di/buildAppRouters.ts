@@ -20,7 +20,6 @@ import { createStudentRouter } from "../../presentation/routes/student/studentRo
 import { createSubjectRouter } from "../../presentation/routes/subject/subjectRoutes";
 import { createSheetVersionRouter } from "../../presentation/routes/scoresheet/scoresheetVersionRoutes";
 import { createHealthRouter } from "../../presentation/routes/system/healthRoutes";
-import { createMaintenanceRouter } from "../../presentation/routes/system/maintenanceRoutes";
 import { createRetentionRouter } from "../../presentation/routes/system/retentionRoutes";
 import { createStorageQuotaAlertRouter } from "../../presentation/routes/storage/storageQuotaAlertRoutes";
 import { createWeeklyDigestCronRouter } from "../../presentation/routes/report/weeklyDigestCronRoutes";
@@ -123,7 +122,6 @@ export function buildAppRouters(
       services.logger,
       services.integrationHealthService,
     ),
-    maintenance: createMaintenanceRouter(services.maintenanceService),
     retention: createRetentionRouter(services.retentionService, services.documentContentGcService),
     storageQuotaAlert: createStorageQuotaAlertRouter(
       services.storageQuotaAlertService,

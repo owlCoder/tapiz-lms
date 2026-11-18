@@ -122,8 +122,6 @@
       "integrations": "Pomoćni servisi"
     },
     "componentsIntro": "Ovaj pregled prikazuje zdravlje ključnih komponenti koje Tapiz LMS koristi u ovom trenutku.",
-    "maintenanceTitle": "Održavanje bez iznenađenja",
-    "maintenanceDescription": "Planirani radovi i veće promene objavljuju se unapred kada je to moguće. Hitne bezbednosne intervencije mogu biti kraće i zahtevati brzu reakciju.",
     "incidentsTitle": "Incidenti i istorija",
     "incidentsDescription": "Za detaljniji pregled svih Tapiz proizvoda, prethodnih događaja i obaveštenja otvorite centralnu status stranicu.",
     "affected": "Pogođeno:",
@@ -173,8 +171,6 @@
     "managerFallback": "Menadžer",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobilni uređaj",
-    "maintenanceActive": "Sistem je u režimu održavanja",
-    "maintenanceInactive": "Režim održavanja sistema",
     "sessionUnavailable": "Podaci o sesiji nisu dostupni.",
     "sessionActive": "Aktivna",
     "loginLabel": "Prijava",
@@ -238,15 +234,6 @@
     "dismissButton": "Razumem",
     "back": "Nazad",
     "next": "Dalje"
-  },
-  "maintenance": {
-    "title": "Nadogradnja Tapiz sistema",
-    "description": "Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje. Povremeno je obim značajan pa je potrebno ponovo pokrenuti mikroservise.",
-    "redirect": "Bez brige, bićete automatski preusmereni čim nadogradnja bude gotova.",
-    "estimatedTime": "Procenjeno preostalo vreme",
-    "min": "min",
-    "sec": "sek",
-    "gameIntro": "Nemate šta drugo da radite dok čekate? Izbegavajte komete u međuvremenu."
   },
   "offline": {
     "title": "Nema veze",

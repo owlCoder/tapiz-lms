@@ -1,4 +1,6 @@
 {
+  "v2_181126_login": "Opening Tapiz takes you directly to sign-in.",
+  "v2_181126_maintenance": "Removed maintenance mode and its automatic checks.",
   "v2_261026_qr": "More reliable QR check-in when the classroom code refreshes.",
   "v2_261026_attendance": "Accurate attendance by teaching term and the selected subject’s requirements.",
   "v2_261026_mobile": "Attendance opens first, with all subject tabs visible on phones.",

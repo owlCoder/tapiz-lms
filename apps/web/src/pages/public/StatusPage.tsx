@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { Clock, Shield } from "@tapizlabs/ui";
+import { Clock } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import {
@@ -56,11 +56,6 @@ export default function StatusPage() {
                   <StatusComponentGroup label={t("status.sections.integrations")} keys={INTEGRATION_COMPONENTS} view={view} t={t} />
                 </div>
                 <aside className="st-aside">
-                  <StatusInfoCard
-                    icon={<Shield size={18} />}
-                    title={t("status.maintenanceTitle")}
-                    description={t("status.maintenanceDescription")}
-                  />
                   <StatusInfoCard
                     icon={<Clock size={18} />}
                     title={t("status.incidentsTitle")}

@@ -20,7 +20,7 @@ import { reportContractManifest } from "../contracts/report/reportContracts";
 import { studentContractManifest } from "../contracts/student/studentContracts";
 import { sessionContractManifest } from "../contracts/session/sessionContracts";
 import { oauthContractManifest } from "../contracts/oauth/oauthContracts";
-import { healthContractManifest, maintenanceContractManifest } from "../contracts/system/systemContracts";
+import { healthContractManifest } from "../contracts/system/systemContracts";
 import { billingContractManifest } from "../contracts/billing/billingContracts";
 import { postContractManifest } from "../contracts/post/postContracts";
 import { materialContractManifest, publicMaterialContractManifest } from "../contracts/material/materialContracts";
@@ -106,7 +106,6 @@ export const MANIFESTS: readonly ContractManifest[] = [
   sessionContractManifest,
   oauthContractManifest,
   healthContractManifest,
-  maintenanceContractManifest,
   billingContractManifest,
   postContractManifest,
   materialContractManifest,

@@ -14,7 +14,7 @@
 
 
 
-export interface MaintenanceStartRequest {
-    'durationMinutes': number;
+export interface FmActivateAssistantRequest {
+    'isActive': boolean;
 }
 

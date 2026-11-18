@@ -437,7 +437,6 @@
     "EDIT_NOT_ALLOWED": "Имате право само на преглед ове ставке.",
     "DEPARTMENT_DOES_NOT_BELONG": "Овај департман припада другом факултету.",
     "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "Нема довољно питања за расподелу тагова коју сте изабрали.",
-    "SCHEDULED_TIME_IN_PAST": "Изаберите време почетка у будућности.",
     "API_KEY_ALREADY_REVOKED": "Овај API кључ је већ опозван.",
     "API_KEY_BOUND_TARGET_REQUIRED": "Изаберите или универзитет или факултет за овај кључ, не оба.",
     "API_KEY_INVALID": "Овај API кључ није исправан.",

@@ -7,6 +7,7 @@ import okhttp3.RequestBody
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+import rs.tapizlms.sdk.generated.models.AdminUserActivateManagerRequest
 import rs.tapizlms.sdk.generated.models.AdminUserCreateManagerRequest
 import rs.tapizlms.sdk.generated.models.AdminUserCreateUniversityRequest
 import rs.tapizlms.sdk.generated.models.AdminUserGetAssistant200Response
@@ -23,7 +24,6 @@ import rs.tapizlms.sdk.generated.models.AdminUserUploadFacultyLogoRequest
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner
 import rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner
-import rs.tapizlms.sdk.generated.models.MaintenanceStop200Response
 import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
 
 interface AdminUserApi {
@@ -40,11 +40,11 @@ interface AdminUserApi {
      *  - 500: Error
      *
      * @param id 
-     * @param maintenanceStop200Response 
+     * @param adminUserActivateManagerRequest 
      * @return [NotificationMarkAllRead200Response]
      */
     @PATCH("admin/assistants/{id}/activate")
-    suspend fun adminUserActivateAssistant(@Path("id") id: kotlin.Int, @Body maintenanceStop200Response: MaintenanceStop200Response): Response<NotificationMarkAllRead200Response>
+    suspend fun adminUserActivateAssistant(@Path("id") id: kotlin.Int, @Body adminUserActivateManagerRequest: AdminUserActivateManagerRequest): Response<NotificationMarkAllRead200Response>
 
     /**
      * PATCH admin/faculty-managers/{id}/activate
@@ -59,11 +59,11 @@ interface AdminUserApi {
      *  - 500: Error
      *
      * @param id 
-     * @param maintenanceStop200Response 
+     * @param adminUserActivateManagerRequest 
      * @return [NotificationMarkAllRead200Response]
      */
     @PATCH("admin/faculty-managers/{id}/activate")
-    suspend fun adminUserActivateManager(@Path("id") id: kotlin.Int, @Body maintenanceStop200Response: MaintenanceStop200Response): Response<NotificationMarkAllRead200Response>
+    suspend fun adminUserActivateManager(@Path("id") id: kotlin.Int, @Body adminUserActivateManagerRequest: AdminUserActivateManagerRequest): Response<NotificationMarkAllRead200Response>
 
     /**
      * PATCH admin/students/{id}/activate
@@ -78,11 +78,11 @@ interface AdminUserApi {
      *  - 500: Error
      *
      * @param id 
-     * @param maintenanceStop200Response 
+     * @param adminUserActivateManagerRequest 
      * @return [NotificationMarkAllRead200Response]
      */
     @PATCH("admin/students/{id}/activate")
-    suspend fun adminUserActivateStudent(@Path("id") id: kotlin.Int, @Body maintenanceStop200Response: MaintenanceStop200Response): Response<NotificationMarkAllRead200Response>
+    suspend fun adminUserActivateStudent(@Path("id") id: kotlin.Int, @Body adminUserActivateManagerRequest: AdminUserActivateManagerRequest): Response<NotificationMarkAllRead200Response>
 
     /**
      * POST admin/faculty-managers

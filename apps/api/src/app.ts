@@ -90,7 +90,6 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
     }, databaseReady ? 200 : 503);
   });
   app.route("/health", routers.health);
-  app.route("/maintenance", routers.maintenance);
   app.route("/retention", routers.retention);
   app.route("/storage", routers.storageQuotaAlert);
   app.route("/auth/revocations", routers.sessionRevocationCron);

@@ -63,7 +63,6 @@ import {
   DocumentsPage,
   SlidesPage,
   IntegrationPage,
-  LandingPage,
   PrivacyPolicyPage,
   TermsOfServicePage,
   LoginPage,
@@ -124,7 +123,7 @@ function LegacyRouteRedirect({ to }: { to: string }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Suspense fallback={<BootLoadingScreen />}><LandingPage /></Suspense>} />
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/integration" element={<Suspense fallback={<BootLoadingScreen />}><IntegrationPage /></Suspense>} />
       <Route path="/product-tour" element={<Suspense fallback={<BootLoadingScreen />}><ProductTourPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

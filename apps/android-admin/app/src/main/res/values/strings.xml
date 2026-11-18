@@ -369,13 +369,6 @@
     <string name="audit_actor_entity_id_suffix"> #%1$s</string>
 
     <!-- Maintenance -->
-    <string name="maintenance_title">Održavanje</string>
-    <string name="maintenance_subtitle">Status sistemskog održavanja</string>
-    <string name="maintenance_status_active">Sistem je u režimu održavanja</string>
-    <string name="maintenance_status_normal">Sistem radi normalno</string>
-    <string name="maintenance_expires_in">Automatski se zaustavlja za %1$d min</string>
-    <string name="maintenance_refresh_button">Osveži</string>
-    <string name="maintenance_web_only_notice">Pokretanje i zaustavljanje održavanja moguće je samo preko web aplikacije.</string>
 
     <!-- News -->
     <string name="news_title">Vesti</string>

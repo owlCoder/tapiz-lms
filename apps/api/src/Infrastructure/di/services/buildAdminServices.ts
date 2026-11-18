@@ -1,5 +1,4 @@
 import { ReportBaseService } from "../../../Application/services/report/ReportBaseService";
-import { MaintenanceService } from "../../../Application/services/maintenance/MaintenanceService";
 import { InstitutionService } from "../../../Application/services/institution/InstitutionService";
 import { AdminService } from "../../../Application/services/admin/AdminService";
 import { DepartmentQuotaService } from "../../../Application/services/admin/DepartmentQuotaService";
@@ -16,10 +15,9 @@ export function buildAdminServices(
   emailService: IEmailService,
 ): Pick<
   AppServices,
-  "reportService" | "maintenanceService" | "institutionService" | "adminService" | "fmService" | "departmentQuotaService" | "studentImportService"
+  "reportService" | "institutionService" | "adminService" | "fmService" | "departmentQuotaService" | "studentImportService"
 > {
   const reportService = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo, logger);
-  const maintenanceService = new MaintenanceService();
   const institutionService = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);
   const adminService = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
   const fmService = new FacultyManagerService(
@@ -36,5 +34,5 @@ export function buildAdminServices(
   const departmentQuotaService = new DepartmentQuotaService(r.departmentQuotaRepo, r.departmentRepo, r.licenseRepo, r.planDefinitionRepo, r.studentRepo);
   const studentImportService = new StudentImportService(r.studentRepo, emailService, r.facultyRepo, logger);
 
-  return { reportService, maintenanceService, institutionService, adminService, fmService, departmentQuotaService, studentImportService };
+  return { reportService, institutionService, adminService, fmService, departmentQuotaService, studentImportService };
 }

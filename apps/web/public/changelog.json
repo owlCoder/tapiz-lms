@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.181126-w",
+    "date": "2026-11-18",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "improved",
+        "key": "v2_181126_login"
+      },
+      {
+        "type": "improved",
+        "key": "v2_181126_maintenance"
+      }
+    ]
+  },
+  {
     "version": "2.261026-w",
     "date": "2026-10-26",
     "tag": "release",

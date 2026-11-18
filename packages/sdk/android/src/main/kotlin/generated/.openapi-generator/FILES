@@ -20,6 +20,7 @@ docs/AdminInstitutionUpdateChairRequest.md
 docs/AdminInstitutionUpdateDepartmentRequest.md
 docs/AdminInstitutionUpdateFacultyRequest.md
 docs/AdminInstitutionUpdateUniversityRequest.md
+docs/AdminUserActivateManagerRequest.md
 docs/AdminUserApi.md
 docs/AdminUserCreateManagerRequest.md
 docs/AdminUserCreateUniversityRequest.md
@@ -162,12 +163,6 @@ docs/LicenseAdminRevokeRequest.md
 docs/LicenseAdminSendRequest.md
 docs/LicenseApi.md
 docs/LicenseCurrent200Response.md
-docs/MaintenanceCancelSchedule200Response.md
-docs/MaintenanceSchedule201Response.md
-docs/MaintenanceScheduleRequest.md
-docs/MaintenanceStartRequest.md
-docs/MaintenanceStatus200Response.md
-docs/MaintenanceStop200Response.md
 docs/MaterialCreate201Response.md
 docs/MaterialCreateRequest.md
 docs/MaterialGetById200Response.md
@@ -266,7 +261,6 @@ docs/SubjectUpdateRequest.md
 docs/SubjectsApi.md
 docs/SyllabusApi.md
 docs/SyllabusList200ResponseInner.md
-docs/SystemApi.md
 docs/TeamAddMembersBulk200Response.md
 docs/TeamAddMembersBulkRequest.md
 docs/TeamCreateRequest.md
@@ -315,7 +309,6 @@ src/main/kotlin/rs/tapizlms/sdk/generated/apis/SessionApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/StudentsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/SubjectsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/SyllabusApi.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/apis/SystemApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/TeamsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/TodosApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
@@ -352,6 +345,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateChairRequ
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateDepartmentRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateFacultyRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateUniversityRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserActivateManagerRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserCreateManagerRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserCreateUniversityRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AdminUserGetAssistant200Response.kt
@@ -480,12 +474,6 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminList200ResponseInne
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminRevokeRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminSendRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceCancelSchedule200Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceSchedule201Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceScheduleRequest.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStartRequest.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStatus200Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStop200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaterialCreate201Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaterialCreateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaterialGetById200Response.kt
@@ -611,7 +599,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/apis/SessionApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/StudentsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/SubjectsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/SyllabusApiTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/apis/SystemApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/TeamsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/TodosApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AcademicCalendarList200ResponseBlackoutsInnerTest.kt
@@ -631,6 +618,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateChairRequ
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateDepartmentRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateFacultyRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminInstitutionUpdateUniversityRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserActivateManagerRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserCreateManagerRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserCreateUniversityRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AdminUserGetAssistant200ResponseTest.kt
@@ -759,12 +747,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminList200ResponseInne
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminRevokeRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminSendRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceCancelSchedule200ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceSchedule201ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceScheduleRequestTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStartRequestTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStatus200ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStop200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaterialCreate201ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaterialCreateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaterialGetById200ResponseTest.kt

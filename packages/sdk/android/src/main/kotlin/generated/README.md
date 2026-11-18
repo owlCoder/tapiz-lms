@@ -263,11 +263,6 @@ All URIs are relative to */api*
 | *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
 | *SyllabusApi* | [**syllabusList**](docs/SyllabusApi.md#syllabuslist) | **GET** syllabus/subjects/{subjectId} |  |
-| *SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** maintenance/schedule/cancel |  |
-| *SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** maintenance/schedule |  |
-| *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** maintenance/start |  |
-| *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** maintenance/status |  |
-| *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** maintenance/stop |  |
 | *TeamsApi* | [**teamAddMembersBulk**](docs/TeamsApi.md#teamaddmembersbulk) | **POST** teams/{teamId}/members/bulk |  |
 | *TeamsApi* | [**teamCreate**](docs/TeamsApi.md#teamcreate) | **POST** teams/subjects/{subjectId} |  |
 | *TeamsApi* | [**teamDelete**](docs/TeamsApi.md#teamdelete) | **DELETE** teams/{teamId} |  |
@@ -301,6 +296,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionUpdateDepartmentRequest](docs/AdminInstitutionUpdateDepartmentRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionUpdateFacultyRequest](docs/AdminInstitutionUpdateFacultyRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionUpdateUniversityRequest](docs/AdminInstitutionUpdateUniversityRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AdminUserActivateManagerRequest](docs/AdminUserActivateManagerRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminUserCreateManagerRequest](docs/AdminUserCreateManagerRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminUserCreateUniversityRequest](docs/AdminUserCreateUniversityRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminUserGetAssistant200Response](docs/AdminUserGetAssistant200Response.md)
@@ -429,12 +425,6 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.LicenseAdminRevokeRequest](docs/LicenseAdminRevokeRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseAdminSendRequest](docs/LicenseAdminSendRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceCancelSchedule200Response](docs/MaintenanceCancelSchedule200Response.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceSchedule201Response](docs/MaintenanceSchedule201Response.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceScheduleRequest](docs/MaintenanceScheduleRequest.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
- - [rs.tapizlms.sdk.generated.models.MaintenanceStop200Response](docs/MaintenanceStop200Response.md)
  - [rs.tapizlms.sdk.generated.models.MaterialCreate201Response](docs/MaterialCreate201Response.md)
  - [rs.tapizlms.sdk.generated.models.MaterialCreateRequest](docs/MaterialCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.MaterialGetById200Response](docs/MaterialGetById200Response.md)

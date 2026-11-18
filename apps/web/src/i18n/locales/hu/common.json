@@ -437,7 +437,6 @@
     "EDIT_NOT_ALLOWED": "Ehhez az elemhez csak megtekintési joga van.",
     "DEPARTMENT_DOES_NOT_BELONG": "Ez a tanszék másik karhoz tartozik.",
     "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "Nincs elég kérdés a kiválasztott címkeeloszláshoz.",
-    "SCHEDULED_TIME_IN_PAST": "Válasszon jövőbeli kezdési időpontot.",
     "API_KEY_ALREADY_REVOKED": "Ezt az API-kulcsot már visszavonták.",
     "API_KEY_BOUND_TARGET_REQUIRED": "Válasszon egyetemet vagy kart ehhez a kulcshoz, de ne mindkettőt.",
     "API_KEY_INVALID": "Ez az API-kulcs érvénytelen.",

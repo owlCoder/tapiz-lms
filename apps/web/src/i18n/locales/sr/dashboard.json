@@ -245,28 +245,6 @@
     "svcOperational": "Radi",
     "svcOutage": "Nedostupno"
   },
-  "maintenance": {
-    "active": "Režim održavanja aktivan",
-    "inactive": "Režim održavanja sistema",
-    "remaining": "Preostalo",
-    "duration": "Trajanje",
-    "stop": "Zaustavi održavanje",
-    "start": "Pokreni održavanje",
-    "confirm": "Potvrdi održavanje",
-    "confirmQuestion": "Pokrenuti održavanje u trajanju od {{duration}} min? Svi studenti biće odjavljeni.",
-    "confirmBtn": "Potvrdi",
-    "cancelBtn": "Odustani",
-    "scheduleTab": "Pokreni odmah",
-    "scheduleForLaterTab": "Zakaži za kasnije",
-    "scheduledFor": "Zakazan početak",
-    "scheduledMessageLabel": "Poruka (opciono)",
-    "scheduledMessagePlaceholder": "Prikazuje se u najavi",
-    "scheduleBtn": "Zakaži",
-    "cancelScheduleBtn": "Otkaži najavu",
-    "scheduledCountdown": "Počinje za",
-    "bannerText": "Zakazano održavanje {{date}}, u trajanju od {{duration}} min.",
-    "bannerDismiss": "Zatvori"
-  },
   "attendanceChart": {
     "title": "Prisustvo po terminima",
     "subtitle": "Sedmični grafik prisustva",

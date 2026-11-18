@@ -31,14 +31,14 @@ import kotlinx.serialization.Contextual
 /**
  * 
  *
- * @param scheduled 
+ * @param isActive 
  */
 @Serializable
 
-data class MaintenanceCancelSchedule200Response (
+data class AdminUserActivateManagerRequest (
 
-    @SerialName(value = "scheduled")
-    val scheduled: kotlin.Boolean
+    @SerialName(value = "isActive")
+    val isActive: kotlin.Boolean
 
 ) {
 

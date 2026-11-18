@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type Redis from "ioredis";
-import type { IMaintenanceService, MaintenanceState } from "../src/Domain/services/maintenance/IMaintenanceService";
 
 process.env.JWT_SECRET = "test-secret";
 // Force a fast, deterministic DB connection failure instead of hanging on an
@@ -15,16 +14,6 @@ process.env.DB_PORT = "1";
 
 function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
-}
-
-/** Response shape of `maintenanceStatus`/`maintenanceStart` — active state plus the announced window. */
-interface MaintenanceStatusBody {
-  isActive: boolean;
-  expiresAt: number | null;
-  activatedBy: number | null;
-  scheduledStartAt: number | null;
-  scheduledDurationMinutes: number | null;
-  scheduledMessage: string | null;
 }
 
 const superAdminToken = () => signToken({ sub: 1, email: "admin@example.com", role: "super_admin" });
@@ -68,15 +57,6 @@ async function buildHealthApp(healthStatusService?: { getSnapshot: () => Promise
   const app = new Hono();
   app.onError(errorHandler);
   app.route("/health", createHealthRouter(undefined, healthStatusService as never));
-  return app;
-}
-
-async function buildMaintenanceApp(maintenanceService: Partial<IMaintenanceService>) {
-  const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
-  const { createMaintenanceRouter } = await import("../src/presentation/routes/system/maintenanceRoutes");
-  const app = new Hono();
-  app.onError(errorHandler);
-  app.route("/maintenance", createMaintenanceRouter(maintenanceService as IMaintenanceService));
   return app;
 }
 
@@ -314,132 +294,6 @@ test("app.ts mount order: healthFull (sub-router GET /) is genuinely unreachable
   assert.equal(res.status, 404);
 });
 
-// ---- maintenance: /status ----
-
-test("maintenanceStatus: is public (no auth) and returns inactive shape when no state exists", async () => {
-  const app = await buildMaintenanceApp({ getState: async () => null, getScheduled: async () => null });
-
-  const res = await app.request("/maintenance/status");
-
-  assert.equal(res.status, 200);
-  const body = (await res.json()) as MaintenanceStatusBody;
-  assert.deepEqual(body, {
-    isActive: false,
-    expiresAt: null,
-    activatedBy: null,
-    scheduledStartAt: null,
-    scheduledDurationMinutes: null,
-    scheduledMessage: null,
-  });
-});
-
-test("maintenanceStatus: returns active shape with expiresAt/activatedBy when state exists", async () => {
-  const state: MaintenanceState = { expiresAt: 1234567890, activatedBy: 7 };
-  const app = await buildMaintenanceApp({ getState: async () => state, getScheduled: async () => null });
-
-  const res = await app.request("/maintenance/status");
-
-  assert.equal(res.status, 200);
-  const body = (await res.json()) as MaintenanceStatusBody;
-  assert.deepEqual(body, {
-    isActive: true,
-    expiresAt: 1234567890,
-    activatedBy: 7,
-    scheduledStartAt: null,
-    scheduledDurationMinutes: null,
-    scheduledMessage: null,
-  });
-});
-
-test("maintenanceStatus: surfaces a pending scheduled window alongside the active-state fields", async () => {
-  const app = await buildMaintenanceApp({
-    getState: async () => null,
-    getScheduled: async () => ({
-      scheduledStartAt: 1234567890,
-      scheduledDurationMinutes: 45,
-      message: "Planirano održavanje",
-      scheduledBy: 3,
-    }),
-  });
-
-  const res = await app.request("/maintenance/status");
-
-  assert.equal(res.status, 200);
-  const body = (await res.json()) as MaintenanceStatusBody;
-  assert.deepEqual(body, {
-    isActive: false,
-    expiresAt: null,
-    activatedBy: null,
-    scheduledStartAt: 1234567890,
-    scheduledDurationMinutes: 45,
-    scheduledMessage: "Planirano održavanje",
-  });
-});
-
-// ---- maintenance: /start ----
-
-test("maintenanceStart: an invalid body (durationMinutes out of range) is rejected with 400", async () => {
-  const app = await buildMaintenanceApp({
-    start: async () => ({ expiresAt: 1, activatedBy: 1 }),
-  });
-
-  const res = await app.request("/maintenance/start", {
-    method: "POST",
-    headers: { authorization: `Bearer ${superAdminToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ durationMinutes: 999 }),
-  });
-
-  assert.equal(res.status, 400);
-});
-
-test("maintenanceStart: super_admin with a valid body activates maintenance, 201, passes durationMinutes + activatedBy=sub", async () => {
-  let received: { durationMinutes: number; activatedBy: number } | undefined;
-  const app = await buildMaintenanceApp({
-    start: async (durationMinutes, activatedBy) => {
-      received = { durationMinutes, activatedBy };
-      return { expiresAt: 999999, activatedBy };
-    },
-  });
-
-  const res = await app.request("/maintenance/start", {
-    method: "POST",
-    headers: { authorization: `Bearer ${superAdminToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ durationMinutes: 15 }),
-  });
-
-  assert.equal(res.status, 201);
-  const body = (await res.json()) as MaintenanceStatusBody;
-  // `start()` activates immediately, so the announced-window fields are always null here.
-  assert.deepEqual(body, {
-    isActive: true,
-    expiresAt: 999999,
-    activatedBy: 1,
-    scheduledStartAt: null,
-    scheduledDurationMinutes: null,
-    scheduledMessage: null,
-  });
-  assert.deepEqual(received, { durationMinutes: 15, activatedBy: 1 });
-});
-
-// ---- maintenance: /stop ----
-
-test("maintenanceStop: super_admin deactivates maintenance and gets the exact legacy {isActive:false} shape", async () => {
-  let called = false;
-  const app = await buildMaintenanceApp({
-    stop: async () => { called = true; },
-  });
-
-  const res = await app.request("/maintenance/stop", {
-    method: "POST",
-    headers: { authorization: `Bearer ${superAdminToken()}` },
-  });
-
-  assert.equal(res.status, 200);
-  const body = (await res.json()) as { isActive: boolean };
-  assert.deepEqual(body, { isActive: false });
-  assert.equal(called, true);
-});
-
 // ---- manifest sanity ----
 
 test("systemContracts: healthContractManifest contains the three reachable public routes — healthFull is deliberately excluded", async () => {
@@ -460,24 +314,18 @@ test("systemContracts: healthFullContract is exported standalone (for the route 
   assert.ok(!healthContractManifest.routes.includes(healthFullContract));
 });
 
-test("systemContracts: maintenance mutation routes are super_admin-only, status read is public", async () => {
-  const { maintenanceContractManifest } = await import("../src/presentation/contracts/system/systemContracts");
-
-  const byId = Object.fromEntries(maintenanceContractManifest.routes.map((r) => [r.operationId, r]));
-  assert.deepEqual(byId.maintenanceStatus?.security, { type: "none" });
-  assert.deepEqual(byId.maintenanceStart?.security, { type: "bearer", roles: ["super_admin"] });
-  assert.deepEqual(byId.maintenanceStop?.security, { type: "bearer", roles: ["super_admin"] });
-});
-
-test("systemContracts: health stays typescript-only; all 3 maintenance routes are now Android-targeted", async () => {
-  const { healthContractManifest, maintenanceContractManifest } = await import(
-    "../src/presentation/contracts/system/systemContracts"
-  );
-
+test("systemContracts: health stays typescript-only", async () => {
+  const { healthContractManifest } = await import("../src/presentation/contracts/system/systemContracts");
   for (const route of healthContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
   }
-  for (const route of maintenanceContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
-  }
+});
+
+test("OpenAPI no longer advertises maintenance mode while retaining public health checks", async () => {
+  const { buildOpenApiDocument } = await import("../src/presentation/openapi/buildOpenApiDocument");
+  const spec = buildOpenApiDocument("test");
+  const paths = spec.paths as Record<string, unknown>;
+  assert.ok(paths["/health/ready"]);
+  assert.ok(paths["/health/status"]);
+  assert.ok(!Object.keys(paths).some((path) => path.startsWith("/maintenance")));
 });

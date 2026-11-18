@@ -1,4 +1,6 @@
 {
+  "v2_181126_login": "L’ouverture de Tapiz mène directement à la connexion.",
+  "v2_181126_maintenance": "Le mode maintenance et ses vérifications automatiques ont été supprimés.",
   "v2_261026_qr": "Pointage QR plus fiable lors du renouvellement du code en cours.",
   "v2_261026_attendance": "Présences précises par séance et selon les règles de la matière sélectionnée.",
   "v2_261026_mobile": "Les présences s’ouvrent en premier et tous les onglets sont visibles sur téléphone.",

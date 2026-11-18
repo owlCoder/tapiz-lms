@@ -360,8 +360,6 @@ export const MessageCode = {
   CSV_TOO_MANY_ROWS: "CSV_TOO_MANY_ROWS",
   /** A tag-weighted quiz draw asked for more unique questions than the bank can supply. */
   NOT_ENOUGH_QUESTIONS_FOR_TAGS: "NOT_ENOUGH_QUESTIONS_FOR_TAGS",
-  /** Maintenance was scheduled for a moment that has already passed. */
-  SCHEDULED_TIME_IN_PAST: "SCHEDULED_TIME_IN_PAST",
 
   // — Seasonal dual-runtime ownership ——————————————————————————————————
   /** This runtime is not the current ACTIVE_WRITE_RUNTIME — distinct from SERVICE_UNAVAILABLE (feature not deployed) so standby rejections are separable in monitoring/tests. */
@@ -687,7 +685,6 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   CSV_MISSING_COLUMNS: 400,
   CSV_TOO_MANY_ROWS: 400,
   NOT_ENOUGH_QUESTIONS_FOR_TAGS: 400,
-  SCHEDULED_TIME_IN_PAST: 400,
   RUNTIME_STANDBY: 503,
   CUTOVER_FREEZE: 503,
 };
@@ -1003,7 +1000,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   CSV_MISSING_COLUMNS: "The CSV is missing required columns (see params.columns)",
   CSV_TOO_MANY_ROWS: "Too many rows for one import (see params.max)",
   NOT_ENOUGH_QUESTIONS_FOR_TAGS: "Not enough unique questions to satisfy the requested tag distribution",
-  SCHEDULED_TIME_IN_PAST: "The scheduled start time is in the past",
   RUNTIME_STANDBY: "This runtime is not the active write owner (RUNTIME_KIND !== ACTIVE_WRITE_RUNTIME, or ownership env is missing/invalid) — retry against the authoritative runtime",
   CUTOVER_FREEZE: "This runtime is the active writer but CUTOVER_WRITE_FREEZE=true during a seasonal cutover — mutations are paused until the freeze is lifted",
 };

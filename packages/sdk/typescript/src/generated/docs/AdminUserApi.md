@@ -28,7 +28,7 @@ All URIs are relative to */api*
 |[**adminUserUploadFacultyLogo**](#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo | |
 
 # **adminUserActivateAssistant**
-> DraftDelete200Response adminUserActivateAssistant(maintenanceStop200Response)
+> DraftDelete200Response adminUserActivateAssistant(fmActivateAssistantRequest)
 
 
 ### Example
@@ -37,18 +37,18 @@ All URIs are relative to */api*
 import {
     AdminUserApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.adminUserActivateAssistant(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -56,7 +56,7 @@ const { status, data } = await apiInstance.adminUserActivateAssistant(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -87,7 +87,7 @@ const { status, data } = await apiInstance.adminUserActivateAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserActivateManager**
-> DraftDelete200Response adminUserActivateManager(maintenanceStop200Response)
+> DraftDelete200Response adminUserActivateManager(fmActivateAssistantRequest)
 
 
 ### Example
@@ -96,18 +96,18 @@ const { status, data } = await apiInstance.adminUserActivateAssistant(
 import {
     AdminUserApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.adminUserActivateManager(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -115,7 +115,7 @@ const { status, data } = await apiInstance.adminUserActivateManager(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -146,7 +146,7 @@ const { status, data } = await apiInstance.adminUserActivateManager(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminUserActivateStudent**
-> DraftDelete200Response adminUserActivateStudent(maintenanceStop200Response)
+> DraftDelete200Response adminUserActivateStudent(fmActivateAssistantRequest)
 
 
 ### Example
@@ -155,18 +155,18 @@ const { status, data } = await apiInstance.adminUserActivateManager(
 import {
     AdminUserApi,
     Configuration,
-    MaintenanceStop200Response
+    FmActivateAssistantRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
 
 let id: number; // (default to undefined)
-let maintenanceStop200Response: MaintenanceStop200Response; //
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
 
 const { status, data } = await apiInstance.adminUserActivateStudent(
     id,
-    maintenanceStop200Response
+    fmActivateAssistantRequest
 );
 ```
 
@@ -174,7 +174,7 @@ const { status, data } = await apiInstance.adminUserActivateStudent(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **maintenanceStop200Response** | **MaintenanceStop200Response**|  | |
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 

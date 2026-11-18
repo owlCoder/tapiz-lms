@@ -26,6 +26,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { FmActivateAssistantRequest } from '../model';
+// @ts-ignore
 import type { FmAssignAssistantToChairRequest } from '../model';
 // @ts-ignore
 import type { FmAssignSubjectDepartmentRequest } from '../model';
@@ -70,8 +72,6 @@ import type { InstitutionListDepartmentsByFaculty200ResponseInner } from '../mod
 // @ts-ignore
 import type { InstitutionListStudyProgramsByFaculty200ResponseInner } from '../model';
 // @ts-ignore
-import type { MaintenanceStop200Response } from '../model';
-// @ts-ignore
 import type { StudentUpdate200Response } from '../model';
 // @ts-ignore
 import type { SubjectGetAll200ResponseInner } from '../model';
@@ -83,15 +83,15 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmActivateAssistant: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fmActivateAssistant: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('fmActivateAssistant', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('fmActivateAssistant', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('fmActivateAssistant', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/faculty-manager/assistants/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -115,7 +115,7 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -125,15 +125,15 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmActivateStudent: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fmActivateStudent: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('fmActivateStudent', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('fmActivateStudent', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('fmActivateStudent', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/faculty-manager/students/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -157,7 +157,7 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1030,15 +1030,15 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmSetStudyProgramActive: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fmSetStudyProgramActive: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('fmSetStudyProgramActive', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('fmSetStudyProgramActive', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('fmSetStudyProgramActive', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/faculty-manager/study-programs/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -1062,7 +1062,7 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1291,12 +1291,12 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fmActivateAssistant(id, maintenanceStop200Response, options);
+        async fmActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmActivateAssistant(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmActivateAssistant']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1304,12 +1304,12 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fmActivateStudent(id, maintenanceStop200Response, options);
+        async fmActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmActivateStudent(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmActivateStudent']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1597,12 +1597,12 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fmSetStudyProgramActive(id, maintenanceStop200Response, options);
+        async fmSetStudyProgramActive(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmSetStudyProgramActive(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmSetStudyProgramActive']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1684,22 +1684,22 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
-            return localVarFp.fmActivateAssistant(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        fmActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.fmActivateAssistant(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
-            return localVarFp.fmActivateStudent(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        fmActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.fmActivateStudent(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1912,12 +1912,12 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner> {
-            return localVarFp.fmSetStudyProgramActive(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        fmSetStudyProgramActive(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner> {
+            return localVarFp.fmSetStudyProgramActive(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1979,20 +1979,20 @@ export interface FacultyManagerApiInterface {
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+    fmActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+    fmActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -2181,11 +2181,11 @@ export interface FacultyManagerApiInterface {
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>;
+    fmSetStudyProgramActive(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>;
 
     /**
      * 
@@ -2241,23 +2241,23 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public fmActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return FacultyManagerApiFp(this.configuration).fmActivateAssistant(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public fmActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmActivateAssistant(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public fmActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return FacultyManagerApiFp(this.configuration).fmActivateStudent(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public fmActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmActivateStudent(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2495,12 +2495,12 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return FacultyManagerApiFp(this.configuration).fmSetStudyProgramActive(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public fmSetStudyProgramActive(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmSetStudyProgramActive(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

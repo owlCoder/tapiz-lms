@@ -119,8 +119,6 @@
       "integrations": "Támogató szolgáltatások"
     },
     "componentsIntro": "Ez a nézet a Tapiz LMS által jelenleg használt legfontosabb összetevők állapotát mutatja.",
-    "maintenanceTitle": "Karbantartás meglepetések nélkül",
-    "maintenanceDescription": "A tervezett munkákat és nagyobb változásokat lehetőség szerint előre bejelentjük. A sürgős biztonsági beavatkozások rövidebb értesítést igényelhetnek.",
     "incidentsTitle": "Incidensek és előzmények",
     "incidentsDescription": "A központi állapotoldalon részletesebben megtekintheti a Tapiz termékeit, a korábbi eseményeket és az értesítéseket.",
     "affected": "Érintett:",
@@ -200,8 +198,6 @@
     "managerFallback": "Vezető",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobileszköz",
-    "maintenanceActive": "A rendszer karbantartási módban van",
-    "maintenanceInactive": "Rendszer karbantartási mód",
     "sessionUnavailable": "A munkamenet adatai nem érhetők el.",
     "sessionActive": "Aktív",
     "loginLabel": "Bejelentkezés",
@@ -265,15 +261,6 @@
     "dismissButton": "Értem",
     "back": "Vissza",
     "next": "Következő"
-  },
-  "maintenance": {
-    "title": "Tapiz rendszerfrissítés",
-    "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",
-    "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
-    "estimatedTime": "Becsült hátralévő idő",
-    "min": "perc",
-    "sec": "mp",
-    "gameIntro": "Nincs mit tennie várakozás közben? Kerülgessen néhány üstököst addig is."
   },
   "offline": {
     "title": "Nincs kapcsolat",

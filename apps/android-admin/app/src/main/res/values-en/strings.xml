@@ -369,13 +369,6 @@
     <string name="audit_actor_entity_id_suffix"> #%1$s</string>
 
     <!-- Maintenance -->
-    <string name="maintenance_title">Maintenance</string>
-    <string name="maintenance_subtitle">System maintenance status</string>
-    <string name="maintenance_status_active">The system is in maintenance mode</string>
-    <string name="maintenance_status_normal">The system is running normally</string>
-    <string name="maintenance_expires_in">Automatically stops in %1$d min</string>
-    <string name="maintenance_refresh_button">Refresh</string>
-    <string name="maintenance_web_only_notice">Starting and stopping maintenance is only possible from the web app.</string>
 
     <!-- News -->
     <string name="news_title">News</string>

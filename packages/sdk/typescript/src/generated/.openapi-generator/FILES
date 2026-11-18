@@ -377,6 +377,7 @@ docs/FlashcardSetList200ResponseInner.md
 docs/FlashcardSetUpdateRequest.md
 docs/FlashcardUpdateRequest.md
 docs/FlashcardsApi.md
+docs/FmActivateAssistantRequest.md
 docs/FmAssignAssistantToChairRequest.md
 docs/FmAssignSubjectDepartmentRequest.md
 docs/FmCreateAssistant201Response.md
@@ -538,12 +539,6 @@ docs/MailboxTestConnection200Response.md
 docs/MailboxTestConnectionRequest.md
 docs/MailboxTestConnectionRequestOneOf.md
 docs/MailboxTestConnectionRequestOneOf1.md
-docs/MaintenanceCancelSchedule200Response.md
-docs/MaintenanceSchedule201Response.md
-docs/MaintenanceScheduleRequest.md
-docs/MaintenanceStartRequest.md
-docs/MaintenanceStatus200Response.md
-docs/MaintenanceStop200Response.md
 docs/MaterialCreate201Response.md
 docs/MaterialCreatePublicToken201Response.md
 docs/MaterialCreatePublicTokenRequest.md
@@ -1059,6 +1054,7 @@ model/flashcard-set-create-request.ts
 model/flashcard-set-list200-response-inner.ts
 model/flashcard-set-update-request.ts
 model/flashcard-update-request.ts
+model/fm-activate-assistant-request.ts
 model/fm-assign-assistant-to-chair-request.ts
 model/fm-assign-subject-department-request.ts
 model/fm-create-assistant-request.ts
@@ -1213,12 +1209,6 @@ model/mailbox-test-connection-request-one-of.ts
 model/mailbox-test-connection-request-one-of1.ts
 model/mailbox-test-connection-request.ts
 model/mailbox-test-connection200-response.ts
-model/maintenance-cancel-schedule200-response.ts
-model/maintenance-schedule-request.ts
-model/maintenance-schedule201-response.ts
-model/maintenance-start-request.ts
-model/maintenance-status200-response.ts
-model/maintenance-stop200-response.ts
 model/material-create-public-token-request.ts
 model/material-create-public-token201-response.ts
 model/material-create-request.ts

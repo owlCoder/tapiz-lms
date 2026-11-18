@@ -48,6 +48,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { FmActivateAssistantRequest } from '../model';
+// @ts-ignore
 import type { FmCreateAssistant201Response } from '../model';
 // @ts-ignore
 import type { FmGetProfile200Response } from '../model';
@@ -55,8 +57,6 @@ import type { FmGetProfile200Response } from '../model';
 import type { InstitutionListFacultiesByUniversity200ResponseInner } from '../model';
 // @ts-ignore
 import type { InstitutionListUniversities200ResponseInner } from '../model';
-// @ts-ignore
-import type { MaintenanceStop200Response } from '../model';
 /**
  * AdminUserApi - axios parameter creator
  */
@@ -65,15 +65,15 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateAssistant: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminUserActivateAssistant: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminUserActivateAssistant', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('adminUserActivateAssistant', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('adminUserActivateAssistant', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/admin/assistants/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -97,7 +97,7 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -107,15 +107,15 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateManager: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminUserActivateManager: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminUserActivateManager', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('adminUserActivateManager', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('adminUserActivateManager', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/admin/faculty-managers/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -139,7 +139,7 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -149,15 +149,15 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateStudent: async (id: number, maintenanceStop200Response: MaintenanceStop200Response, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminUserActivateStudent: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminUserActivateStudent', 'id', id)
-            // verify required parameter 'maintenanceStop200Response' is not null or undefined
-            assertParamExists('adminUserActivateStudent', 'maintenanceStop200Response', maintenanceStop200Response)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('adminUserActivateStudent', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
             const localVarPath = `/admin/students/{id}/activate`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -181,7 +181,7 @@ export const AdminUserApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceStop200Response, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -972,12 +972,12 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateAssistant(id, maintenanceStop200Response, options);
+        async adminUserActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateAssistant(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserActivateAssistant']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -985,12 +985,12 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserActivateManager(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateManager(id, maintenanceStop200Response, options);
+        async adminUserActivateManager(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateManager(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserActivateManager']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -998,12 +998,12 @@ export const AdminUserApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminUserActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateStudent(id, maintenanceStop200Response, options);
+        async adminUserActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminUserActivateStudent(id, fmActivateAssistantRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUserApi.adminUserActivateStudent']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1260,32 +1260,32 @@ export const AdminUserApiFactory = function (configuration?: Configuration, base
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
-            return localVarFp.adminUserActivateAssistant(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        adminUserActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.adminUserActivateAssistant(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateManager(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
-            return localVarFp.adminUserActivateManager(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        adminUserActivateManager(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.adminUserActivateManager(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {number} id 
-         * @param {MaintenanceStop200Response} maintenanceStop200Response 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminUserActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
-            return localVarFp.adminUserActivateStudent(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
+        adminUserActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.adminUserActivateStudent(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1480,29 +1480,29 @@ export interface AdminUserApiInterface {
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+    adminUserActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserActivateManager(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+    adminUserActivateManager(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    adminUserActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+    adminUserActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -1677,34 +1677,34 @@ export class AdminUserApi extends BaseAPI implements AdminUserApiInterface {
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public adminUserActivateAssistant(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return AdminUserApiFp(this.configuration).adminUserActivateAssistant(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public adminUserActivateAssistant(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return AdminUserApiFp(this.configuration).adminUserActivateAssistant(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public adminUserActivateManager(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return AdminUserApiFp(this.configuration).adminUserActivateManager(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public adminUserActivateManager(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return AdminUserApiFp(this.configuration).adminUserActivateManager(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @param {number} id 
-     * @param {MaintenanceStop200Response} maintenanceStop200Response 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public adminUserActivateStudent(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig) {
-        return AdminUserApiFp(this.configuration).adminUserActivateStudent(id, maintenanceStop200Response, options).then((request) => request(this.axios, this.basePath));
+    public adminUserActivateStudent(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return AdminUserApiFp(this.configuration).adminUserActivateStudent(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

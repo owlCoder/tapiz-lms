@@ -631,11 +631,6 @@ Class | Method | HTTP request | Description
 *SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live |
 *SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready |
 *SystemApi* | [**healthStatus**](docs/SystemApi.md#healthstatus) | **GET** /health/status |
-*SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** /maintenance/schedule/cancel |
-*SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** /maintenance/schedule |
-*SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start |
-*SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** /maintenance/status |
-*SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** /maintenance/stop |
 *TeamsApi* | [**teamAddMember**](docs/TeamsApi.md#teamaddmember) | **POST** /teams/{teamId}/members |
 *TeamsApi* | [**teamAddMembersBulk**](docs/TeamsApi.md#teamaddmembersbulk) | **POST** /teams/{teamId}/members/bulk |
 *TeamsApi* | [**teamCreate**](docs/TeamsApi.md#teamcreate) | **POST** /teams/subjects/{subjectId} |
@@ -956,6 +951,7 @@ Class | Method | HTTP request | Description
  - [FlashcardSetList200ResponseInner](docs/FlashcardSetList200ResponseInner.md)
  - [FlashcardSetUpdateRequest](docs/FlashcardSetUpdateRequest.md)
  - [FlashcardUpdateRequest](docs/FlashcardUpdateRequest.md)
+ - [FmActivateAssistantRequest](docs/FmActivateAssistantRequest.md)
  - [FmAssignAssistantToChairRequest](docs/FmAssignAssistantToChairRequest.md)
  - [FmAssignSubjectDepartmentRequest](docs/FmAssignSubjectDepartmentRequest.md)
  - [FmCreateAssistant201Response](docs/FmCreateAssistant201Response.md)
@@ -1109,12 +1105,6 @@ Class | Method | HTTP request | Description
  - [MailboxTestConnectionRequest](docs/MailboxTestConnectionRequest.md)
  - [MailboxTestConnectionRequestOneOf](docs/MailboxTestConnectionRequestOneOf.md)
  - [MailboxTestConnectionRequestOneOf1](docs/MailboxTestConnectionRequestOneOf1.md)
- - [MaintenanceCancelSchedule200Response](docs/MaintenanceCancelSchedule200Response.md)
- - [MaintenanceSchedule201Response](docs/MaintenanceSchedule201Response.md)
- - [MaintenanceScheduleRequest](docs/MaintenanceScheduleRequest.md)
- - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
- - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
- - [MaintenanceStop200Response](docs/MaintenanceStop200Response.md)
  - [MaterialCreate201Response](docs/MaterialCreate201Response.md)
  - [MaterialCreatePublicToken201Response](docs/MaterialCreatePublicToken201Response.md)
  - [MaterialCreatePublicTokenRequest](docs/MaterialCreatePublicTokenRequest.md)
