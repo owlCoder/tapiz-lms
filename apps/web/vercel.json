@@ -1,7 +1,7 @@
 {
   "redirects": [{ "source": "/", "destination": "/login", "permanent": false }],
   "headers": [{
-    "source": "/assets/:path*",
+    "source": "/assets/:path+",
     "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
   }],
   "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/" }]
