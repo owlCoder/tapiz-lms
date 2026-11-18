@@ -20,7 +20,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   )
 
   useEffect(() => {
-    // config.ts fired loadAndSwitch(initialLang, ['common']); wait for changeLanguage to fire
+    // Bootstrap loads the shared namespace before the application is mounted.
     const onLangChanged = () => setReady(true)
     if (ready) return
     i18n.on('languageChanged', onLangChanged)
@@ -32,8 +32,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language])
 
   async function setLanguage(lang: Language) {
-    localStorage.setItem('ev-lang', lang)
     await loadAndSwitch(lang)
+    if (i18n.language !== lang) return
+    localStorage.setItem('ev-lang', lang)
     setLanguageState(lang)
   }
 

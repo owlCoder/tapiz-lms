@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+const { version: webVersion } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 
 // Fully synthetic account and responses: this regression never signs into a real service.
 const subject = {
@@ -14,15 +17,15 @@ const sessions = [
 ].map(row => ({ ...row, isActive: false, createdAt: "2026-10-20T10:00:00Z" }));
 
 async function prepare(page: Page, attendanceError = false) {
-  await page.addInitScript(() => {
+  await page.addInitScript((version) => {
     const claims = { sub: 1, role: "student", firstName: "Ana", lastName: "Student", plan: "pro", facultyId: 1, universityId: 1, exp: Math.floor(Date.now() / 1000) + 3600 };
     const token = `${btoa('{"alg":"HS256"}')}.${btoa(JSON.stringify(claims))}.synthetic`;
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify({ ...claims, token }));
     localStorage.setItem("ev-lang", "sr");
     localStorage.setItem("ev-theme", "dark");
-    localStorage.setItem("tapiz_whats_new_seen_version", "2.261026-w");
-  });
+    localStorage.setItem("tapiz_whats_new_seen_version", version);
+  }, webVersion);
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (!url.pathname.startsWith("/api/")) {

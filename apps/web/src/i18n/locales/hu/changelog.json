@@ -1,4 +1,7 @@
 {
+  "v2_181126_1_loading": "Gyorsabb indulás, csak a szükséges fordítások betöltésével.",
+  "v2_181126_1_cache": "Kevesebb adatforgalom az alkalmazás újbóli megnyitásakor.",
+  "v2_181126_1_mail": "A levelek automatikus frissítése szünetel a háttérben lévő lapokon, és visszatéréskor folytatódik.",
   "v2_181126_login": "A Tapiz megnyitásakor közvetlenül a bejelentkezési oldal jelenik meg.",
   "v2_181126_maintenance": "Megszűnt a karbantartási mód és annak automatikus ellenőrzése.",
   "v2_261026_qr": "Megbízhatóbb QR-kódos jelenlétrögzítés az órai kód frissítésekor.",

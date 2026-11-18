@@ -7,6 +7,24 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.181126.1-w] - 2026-11-18
+
+### Changed
+
+- Content-hashed build assets use a one-year immutable browser cache. Missing asset
+  URLs bypass the SPA rewrite so they cannot cache an HTML response as JavaScript.
+- Only shared/offline translations load at startup. Routes and nested translated
+  components load their namespaces through an i18next backend and React Suspense;
+  language switches retain Serbian fallback and the latest selection wins.
+- Mail IMAP sync pauses while the tab is hidden or offline, resumes when due on
+  return, and prevents overlapping automatic/manual requests.
+
+### Verification
+
+- Web production build, lint, locale and dependency-cycle audits pass; 277 unit tests.
+- Browser checks cover cold login in all five languages, language switching,
+  navigation/reload, offline recovery, and student attendance across four viewports.
+
 ## [2.181126-w] - 2026-11-18
 
 ### Changed

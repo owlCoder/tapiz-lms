@@ -222,52 +222,68 @@ function mergeWithFallback<T>(fallback: T, current: T): T {
   return merged as T
 }
 
-async function loadNamespace(lang: Lang, ns: Namespace) {
-  if (i18n.hasResourceBundle(lang, ns)) return
+// Remember only namespaces actually requested by a route or a mounted component.
+// Reuse in-flight imports when route preloading and react-i18next ask together.
+const requestedNamespaces = new Set<Namespace>(['common', 'misc'])
+const pendingLoads = new Map<string, Promise<void>>()
 
-  if (lang !== 'sr') {
-    await loadNamespace('sr', ns)
-  }
+function loadNamespace(lang: Lang, ns: Namespace): Promise<void> {
+  requestedNamespaces.add(ns)
+  if (i18n.hasResourceBundle(lang, ns)) return Promise.resolve()
+  const key = `${lang}:${ns}`
+  const existing = pendingLoads.get(key)
+  if (existing) return existing
 
-  const mod = await loaders[lang][ns]()
-  const currentBundle = (mod as { default: unknown }).default ?? mod
-  const mergedBundle = lang === 'sr'
-    ? currentBundle
-    : mergeWithFallback(i18n.getResourceBundle('sr', ns), currentBundle)
-
-  i18n.addResourceBundle(lang, ns, mergedBundle, true, true)
+  const pending = (async () => {
+    if (lang !== 'sr') await loadNamespace('sr', ns)
+    const mod = await loaders[lang][ns]()
+    const currentBundle = (mod as { default: unknown }).default ?? mod
+    const mergedBundle = lang === 'sr'
+      ? currentBundle
+      : mergeWithFallback(i18n.getResourceBundle('sr', ns), currentBundle)
+    i18n.addResourceBundle(lang, ns, mergedBundle, true, true)
+  })().finally(() => pendingLoads.delete(key))
+  pendingLoads.set(key, pending)
+  return pending
 }
 
-const ALL_NAMESPACES: Namespace[] = [
-  'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
-  'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
-  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'slides', 'mail',
-  'storageAdmin', 'integration', 'transcript', 'flashcards',
-  'productTour', 'agenda', 'coursePreview', 'courseDesign', 'contentLibrary',
-]
+let languageSwitch = 0
 
-export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {
+export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = [...requestedNamespaces]) {
+  const request = ++languageSwitch
   await Promise.all(namespaces.map(ns => loadNamespace(lang, ns)))
-  await i18n.changeLanguage(lang)
+  if (request === languageSwitch) await i18n.changeLanguage(lang)
 }
 
 export async function ensureNamespace(ns: Namespace) {
-  const lang = i18n.language as Lang
-  await loadNamespace(lang, ns)
+  await loadNamespace(languageSchema.parse(i18n.language), ns)
 }
 
-i18n.use(initReactI18next).init({
-  resources: {},
+// A backend also covers nested components that use useTranslation directly.
+// Suspense waits for their namespace instead of briefly rendering translation keys.
+const initialized = i18n.use({
+  type: 'backend' as const,
+  async read(language: string, namespace: string) {
+    const lang = languageSchema.parse(language)
+    if (!Object.prototype.hasOwnProperty.call(loaders.sr, namespace)) throw new Error(`Unknown namespace: ${namespace}`)
+    const ns = namespace as Namespace
+    await loadNamespace(lang, ns)
+    return i18n.getResourceBundle(lang, ns)
+  },
+}).use(initReactI18next).init({
   lng: initialLang,
   fallbackLng: 'sr',
+  supportedLngs: ['sr', 'sr-Cyrl', 'en', 'hu', 'fr'],
+  load: 'currentOnly',
   defaultNS: 'common',
   fallbackNS: 'common',
-  ns: ['common'],
+  // Offline/error screens must also work before another route has requested their copy.
+  ns: ['common', 'misc'],
   interpolation: { escapeValue: false },
-  react: { useSuspense: false },
+  react: { useSuspense: true },
 })
 
-// Bootstrap awaits this promise before rendering; consumers can also await it in alternate entry points.
-export const i18nReady = loadAndSwitch(initialLang)
+// Bootstrap loads shared/offline copy; each route requests its own namespaces.
+export const i18nReady = initialized
 
 export default i18n

@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
 import { quotePlainText, stripHtml } from "../utils/quoteText";
 import { useDeleteMailMessages, useMailAccounts, useMailFolders, useMailMessages, useSyncMailFolder } from "./useMailbox";
+import { useMailAutoSync } from "./useMailAutoSync";
 
 export const MAIL_PAGE_SIZE = 10;
-const AUTO_SYNC_INTERVAL_MS = 60_000;
 
 export function useMailWorkspaceController() {
   const { t } = useTranslation("mail");
@@ -23,24 +23,16 @@ export function useMailWorkspaceController() {
   const { data: folders = [] } = useMailFolders(selectedAccountId);
   const selectedFolderId = explicitFolderId ?? folders[0]?.id ?? null;
   const { data: messagesResult, isLoading: isLoadingMessages } = useMailMessages(selectedAccountId, selectedFolderId, page, MAIL_PAGE_SIZE);
-  const { mutate: syncFolder, isPending: isSyncing } = useSyncMailFolder();
+  const { mutateAsync: syncFolder, isPending: isSyncing } = useSyncMailFolder();
   const { mutate: deleteMessages, isPending: isBulkDeleting } = useDeleteMailMessages();
 
-  useEffect(() => {
-    if (selectedAccountId === null || selectedFolderId === null) return;
-    syncFolder({ accountId: selectedAccountId, folderId: selectedFolderId });
-    const interval = setInterval(() => syncFolder({ accountId: selectedAccountId, folderId: selectedFolderId }), AUTO_SYNC_INTERVAL_MS);
-    return () => clearInterval(interval);
-    // The selected account/folder identify the heartbeat; mutation identity is stable in the query layer.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedAccountId, selectedFolderId]);
+  const handleSync = useMailAutoSync(selectedAccountId, selectedFolderId, syncFolder, isSyncing);
 
   const messages = messagesResult?.messages ?? [];
   const selectedMessage = messages.find((message) => message.uid === selectedUid) ?? null;
   const resetMessageSelection = () => { setSelectedUid(null); setSelectedUids(new Set()); setPage(1); };
   const handleSelectAccount = (accountId: number) => { setExplicitAccountId(accountId); setExplicitFolderId(null); resetMessageSelection(); };
   const handleSelectFolder = (folderId: number) => { setExplicitFolderId(folderId); resetMessageSelection(); };
-  const handleSync = () => { if (selectedAccountId !== null && selectedFolderId !== null) syncFolder({ accountId: selectedAccountId, folderId: selectedFolderId }); };
   const handleToggleSelect = (uid: number) => setSelectedUids((previous) => { const next = new Set(previous); if (next.has(uid)) next.delete(uid); else next.add(uid); return next; });
   const handleToggleSelectAll = () => setSelectedUids((previous) => messages.length > 0 && messages.every((message) => previous.has(message.uid)) ? new Set() : new Set(messages.map((message) => message.uid)));
   const handleConfirmBulkDelete = () => {

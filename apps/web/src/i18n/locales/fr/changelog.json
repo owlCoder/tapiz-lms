@@ -1,4 +1,7 @@
 {
+  "v2_181126_1_loading": "L’application démarre plus vite en chargeant uniquement les traductions nécessaires.",
+  "v2_181126_1_cache": "Moins de données sont transférées à la réouverture de l’application.",
+  "v2_181126_1_mail": "L’actualisation automatique du courrier se met en pause dans les onglets en arrière-plan et reprend à votre retour.",
   "v2_181126_login": "L’ouverture de Tapiz mène directement à la connexion.",
   "v2_181126_maintenance": "Le mode maintenance et ses vérifications automatiques ont été supprimés.",
   "v2_261026_qr": "Pointage QR plus fiable lors du renouvellement du code en cours.",

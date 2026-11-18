@@ -1,4 +1,7 @@
 {
+  "v2_181126_1_loading": "Faster startup by loading only the translations you need.",
+  "v2_181126_1_cache": "Less data transferred when reopening the app.",
+  "v2_181126_1_mail": "Automatic mail refresh pauses in background tabs and resumes when you return.",
   "v2_181126_login": "Opening Tapiz takes you directly to sign-in.",
   "v2_181126_maintenance": "Removed maintenance mode and its automatic checks.",
   "v2_261026_qr": "More reliable QR check-in when the classroom code refreshes.",

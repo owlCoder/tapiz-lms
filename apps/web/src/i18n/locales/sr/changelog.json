@@ -1,4 +1,7 @@
 {
+  "v2_181126_1_loading": "Brže otvaranje aplikacije uz učitavanje samo potrebnih prevoda.",
+  "v2_181126_1_cache": "Manji prenos podataka pri ponovnom otvaranju aplikacije.",
+  "v2_181126_1_mail": "Automatsko osvežavanje pošte pauzira dok je kartica u pozadini i nastavlja kada se vratite.",
   "v2_181126_login": "Otvaranje Tapiza vodi direktno na prijavu.",
   "v2_181126_maintenance": "Uklonjen je režim održavanja i njegove automatske provere.",
   "v2_261026_qr": "Pouzdanija QR prijava pri osvežavanju koda na času.",
