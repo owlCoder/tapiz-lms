@@ -1,4 +1,4 @@
-import { flashcardsApi } from "../../client/generatedApi";
+import { flashcardsApi } from "../../client/flashcardsApi";
 
 export interface FlashcardSet {
   id: number;
@@ -95,7 +95,7 @@ export interface PublishFromBankPayload {
 export const MAX_PUBLISHED_FLASHCARD_QUESTIONS = 200;
 
 /**
- * Delegates to the generated `FlashcardsApi` client (`client/generatedApi.ts`). Methods return
+ * Delegates to the generated `FlashcardsApi` client (`client/<name>Api.ts`). Methods return
  * the raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)`
  * themselves, matching every other resource facade (see `examService.ts`).
  */

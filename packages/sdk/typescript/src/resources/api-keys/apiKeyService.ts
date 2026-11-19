@@ -1,5 +1,5 @@
 import type { ApiKey, ApiKeyScope, CreatedApiKey } from "../../shared/models/ApiKey";
-import { apiKeyApi } from "../../client/generatedApi";
+import { apiKeyApi } from "../../client/apiKeyApi";
 
 export interface CreateApiKeyPayload {
   name: string;

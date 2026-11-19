@@ -1,9 +1,9 @@
-import { oauthApi } from "../../client/generatedApi";
+import { oauthApi } from "../../client/oauthApi";
 import type { OAuthAuthorizeRequestDto, OAuthConnectionDto } from "../../contracts/oauth/models/OAuthDto";
 
 /**
  * LMS kao OAuth identity provider (SSO za Tapiz Boards). Delegates to the generated `OauthApi`
- * client (`client/generatedApi.ts`) — `oauthAuthorize` (Phase 14, see `apps/api/MIGRATIONPLAN.md`)
+ * client (`client/<name>Api.ts`) — `oauthAuthorize` (Phase 14, see `apps/api/MIGRATIONPLAN.md`)
  * — preserving the pre-existing public signature/return shape (raw `AxiosResponse`). No cast
  * needed: the generated `OauthAuthorizeRequest`/`OauthAuthorize200Response` models are
  * structurally identical to the hand-written `OAuthAuthorizeRequestDto`/`OAuthAuthorizeResponseDto`.

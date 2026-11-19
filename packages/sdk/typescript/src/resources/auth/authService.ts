@@ -1,7 +1,8 @@
 import { LoginResult } from "../../models/auth/LoginResult";
 import { RegisterDto } from "../../models/auth/RegisterDto";
 import apiClient from "../../client/apiClient";
-import { authApi, institutionsApi } from "../../client/generatedApi";
+import { authApi } from "../../client/authApi";
+import { institutionsApi } from "../../client/institutionsApi";
 import { getStoredRefreshToken, storeRefreshToken } from "../../client/tokenRefresh";
 import type {
   WebauthnLoginFinishRequest, WebauthnRegisterFinishRequest,
@@ -62,7 +63,7 @@ export interface TotpSetupResult {
 
 /**
  * Contract-covered methods (`auth`/`institution` RouteContract pilot) delegate to the generated
- * `AuthApi`/`InstitutionsApi` clients (`client/generatedApi.ts`) instead of raw `apiClient.*` —
+ * `AuthApi`/`InstitutionsApi` clients (`client/<name>Api.ts`) instead of raw `apiClient.*` —
  * this is what actually proves the generator output against a real consumer, not just typecheck.
  * Methods below this point (2FA TOTP, admin TOTP, QR) are not yet on the RouteContract pattern
  * and stay hand-written until their backend routes migrate.

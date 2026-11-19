@@ -1,4 +1,4 @@
-import { storageSettingsApi } from "../../client/generatedApi";
+import { storageSettingsApi } from "../../client/storageSettingsApi";
 
 export interface StorageSettingsStatus {
   byosStorageEnabled: boolean;

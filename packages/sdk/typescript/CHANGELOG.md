@@ -2,6 +2,11 @@
 
 All notable changes to `@tapizlabs/sdk` will be documented here.
 
+## Unreleased
+
+- Isolate each generated API client in its own hand-written module, keeping admin, mailbox
+  and exam clients out of unrelated lazy routes. Shared HTTP interceptors and public methods are unchanged.
+
 ## 0.1.22
 
 - Added `ApiSuccessCode` / `ApiSuccessBody` contracts (paired with rest-api `SuccessCode`), exported from the contracts barrel.

@@ -1,4 +1,4 @@
-import { officeHoursApi } from "../../client/generatedApi";
+import { officeHoursApi } from "../../client/officeHoursApi";
 
 export interface SlotDto {
   id:           number;
@@ -29,7 +29,7 @@ export interface BookingDto {
 }
 
 /**
- * Delegates to the generated `OfficeHoursApi` client (`client/generatedApi.ts`) — RouteContract
+ * Delegates to the generated `OfficeHoursApi` client (`client/<name>Api.ts`) — RouteContract
  * Phase 7, see `apps/api/MIGRATIONPLAN.md`. Methods return the raw `AxiosResponse` promise
  * (not unwrapped) because existing `apps/web` consumers call `.then(r => r.data)` themselves;
  * public method names/signatures are unchanged so those consumers need no changes.

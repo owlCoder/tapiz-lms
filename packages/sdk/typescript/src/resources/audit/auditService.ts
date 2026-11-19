@@ -1,4 +1,4 @@
-import { auditApi } from "../../client/generatedApi";
+import { auditApi } from "../../client/auditApi";
 import type { AuditGetAllActionEnum } from "../../generated/api/audit-api";
 
 export const auditService = {

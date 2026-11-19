@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const { version: webVersion } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
+const notificationCopy = JSON.parse(readFileSync(new URL("../src/i18n/locales/sr/notifications.json", import.meta.url), "utf8")).bell;
 
 // Fully synthetic account and responses: this regression never signs into a real service.
 const subject = {
@@ -52,6 +53,47 @@ async function prepare(page: Page, attendanceError = false) {
     return route.fulfill({ json: responses[path] ?? [] });
   });
 }
+
+test("the unread badge stays current while the notification list loads only on opening", async ({ page }) => {
+  await prepare(page);
+  await page.clock.install();
+  let listReads = 0;
+  let badgeReads = 0;
+  const message = "Termin konsultacija je izmenjen";
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/api/notifications**", route => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204 });
+    const path = new URL(route.request().url()).pathname;
+    if (path.endsWith("/unread-count")) {
+      badgeReads++;
+      return route.fulfill({ json: { count: 1 } });
+    }
+    if (path.endsWith("/snooze")) return route.fulfill({ json: { snoozedUntil: null } });
+    if (path === "/api/notifications") {
+      listReads++;
+      return route.fulfill({ json: { data: [{ id: 99, type: "INFO", message, isRead: false, createdAt: new Date().toISOString() }], totalPages: 1, page: 1, total: 1 } });
+    }
+    return route.abort();
+  });
+  await page.goto("/dashboard?subjectId=1");
+  const bell = page.getByTitle(notificationCopy.title, { exact: true }).and(page.locator("button:visible")).first();
+  await expect(bell).toBeVisible();
+  await expect.poll(() => badgeReads).toBeGreaterThan(0);
+  expect(listReads).toBe(0);
+  await bell.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(message)).toBeVisible();
+  expect(listReads).toBe(1);
+  await bell.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(message)).not.toBeVisible();
+  const previousBadgeReads = badgeReads;
+  await page.clock.fastForward(125_000);
+  await expect.poll(() => badgeReads).toBeGreaterThan(previousBadgeReads);
+  expect(listReads).toBe(1);
+  expect(errors).toEqual([]);
+});
 
 for (const width of [320, 390, 768, 1280]) {
   test(`student attendance is discoverable and fits a ${width}px screen`, async ({ page }, testInfo) => {

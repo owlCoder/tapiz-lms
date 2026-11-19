@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { notificationsApi } from "../src/client/generatedApi";
+import { notificationsApi } from "../src/client/notificationsApi";
 import { notificationService } from "../src/resources/notifications/notificationService";
 
 describe("notificationService.send", () => {

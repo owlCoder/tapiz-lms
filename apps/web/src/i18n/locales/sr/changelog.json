@@ -1,4 +1,7 @@
 {
+  "v2_191126_attendance": "Aktivni časovi se redovno osvežavaju, a ranije termine prisustva možete osvežiti dugmetom.",
+  "v2_191126_background": "Lista obaveštenja i status izvoza učitavaju se kada ih otvorite, uz redovno osvežavanje broja nepročitanih.",
+  "v2_191126_loading": "Brže otvaranje aplikacije uz manje nepotrebnih preuzimanja.",
   "v2_181126_1_loading": "Brže otvaranje aplikacije uz učitavanje samo potrebnih prevoda.",
   "v2_181126_1_cache": "Manji prenos podataka pri ponovnom otvaranju aplikacije.",
   "v2_181126_1_mail": "Automatsko osvežavanje pošte pauzira dok je kartica u pozadini i nastavlja kada se vratite.",

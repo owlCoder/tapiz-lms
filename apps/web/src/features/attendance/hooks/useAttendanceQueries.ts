@@ -21,7 +21,7 @@ export function useSessionRoster(sessionId: number | null) {
 }
 
 /** Pending-scan count and save health for the selected session; polled like the roster. */
-export function useSessionBuffer(sessionId: number | null) {
+export function useSessionBuffer(sessionId: number | null, shouldPoll: () => boolean = () => true) {
   return useQuery({
     queryKey: ["attendance", "session-buffer", sessionId],
     // Stamp the fetch time so the age of the oldest pending scan is computed without reading
@@ -29,7 +29,8 @@ export function useSessionBuffer(sessionId: number | null) {
     queryFn: () => attendanceService.getSessionBuffer(sessionId!).then((r) => ({ ...r.data, fetchedAt: Date.now() })),
     enabled: sessionId !== null,
     staleTime: 0,
-    refetchInterval: 10_000,
+    // Finish saving accepted scans even if the selected session has just closed.
+    refetchInterval: (query) => shouldPoll() || (query.state.data?.pending ?? 0) > 0 ? 10_000 : false,
   });
 }
 

@@ -1,5 +1,5 @@
 import type { NewsPost, NewsPostType } from "../../contracts/news/models/NewsPost";
-import { newsApi } from "../../client/generatedApi";
+import { newsApi } from "../../client/newsApi";
 
 type NewsPayload = {
   title: string;
@@ -26,7 +26,7 @@ function mapPost(row: {
 }
 
 /**
- * Delegates to the generated `NewsApi` client (`client/generatedApi.ts`), wired onto the same
+ * Delegates to the generated `NewsApi` client (`client/<name>Api.ts`), wired onto the same
  * `apiClient` singleton as `auth`/`institution` — this domain is on the RouteContract pilot, see
  * `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged from the
  * hand-written-only version so consumers (`apps/web`) need no changes.

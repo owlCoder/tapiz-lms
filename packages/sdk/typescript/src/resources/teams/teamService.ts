@@ -1,4 +1,4 @@
-import { teamsApi } from "../../client/generatedApi";
+import { teamsApi } from "../../client/teamsApi";
 
 /** Wire shape of one team member (`apps/api` `teamResponses.ts`). */
 export interface TeamMember {
@@ -33,7 +33,7 @@ export interface AddTeamMembersBulkResult {
 }
 
 /**
- * Delegates to the generated `TeamsApi` client (`client/generatedApi.ts`). Methods return the
+ * Delegates to the generated `TeamsApi` client (`client/<name>Api.ts`). Methods return the
  * raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)` themselves,
  * matching every other resource facade.
  */

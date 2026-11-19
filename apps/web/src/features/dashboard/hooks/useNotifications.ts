@@ -14,14 +14,14 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { PageResult } from "../../../types/pagination";
 
-export function useNotifications() {
+export function useNotifications(open = false) {
   const { user } = useAuth();
   const isStudent = user?.role === "student";
   const qc = useQueryClient();
   const { showToast } = useToast();
   const { t } = useNamespace("notifications");
 
-  const { data: pageResult, isLoading: loading } = useNotificationsQuery(isStudent);
+  const { data: pageResult, isLoading: loading } = useNotificationsQuery(isStudent && open);
   const notifications: AppNotification[] = pageResult?.data ?? [];
   const { data: unreadCount = 0 }                        = useUnreadCount(isStudent);
 

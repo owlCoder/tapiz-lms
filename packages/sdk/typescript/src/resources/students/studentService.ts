@@ -3,7 +3,7 @@ import type { AxiosResponse } from "axios";
 import { Student } from "../../shared/models/Student";
 import type { StudentFilterOptions } from "../../shared/types/studentFilterOptions";
 import apiClient from "../../client/apiClient";
-import { studentsApi } from "../../client/generatedApi";
+import { studentsApi } from "../../client/studentsApi";
 import type { PageResult } from "../../types/pagination";
 import { RegisterDto } from "../../models/auth/RegisterDto";
 import type { StudentListSortDirEnum } from "../../generated/api/students-api";

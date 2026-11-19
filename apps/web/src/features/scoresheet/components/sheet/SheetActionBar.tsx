@@ -5,8 +5,6 @@ export interface SheetExportControls {
   onPdfExport: () => void;
   exportingExcel: boolean;
   exportingPdf: boolean;
-  excelAvailable: boolean;
-  pdfAvailable: boolean;
 }
 
 export interface SheetWorkspaceActions extends SheetExportControls {
@@ -27,8 +25,6 @@ export function SheetActionBar({
   onPdfExport,
   exportingExcel,
   exportingPdf,
-  excelAvailable,
-  pdfAvailable,
 }: SheetExportControls) {
   return (
     <ExportDropdown
@@ -36,8 +32,6 @@ export function SheetActionBar({
       onPdfExport={onPdfExport}
       exportingExcel={exportingExcel}
       exportingPdf={exportingPdf}
-      excelAvailable={excelAvailable}
-      pdfAvailable={pdfAvailable}
     />
   );
 }

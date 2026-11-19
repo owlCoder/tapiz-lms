@@ -12,9 +12,9 @@ const SNOOZE_PRESET_HOURS = [1, 8, 24];
 
 export function NotificationBell({ className = "" }: { className?: string }) {
   const { t } = useNamespace('notifications');
-  const { notifications, unreadCount, snoozedUntil, setSnooze, markAllRead, markOneRead } = useNotifications();
-  const locale = dateLocale();
   const [open, setOpen] = useState(false);
+  const { notifications, unreadCount, snoozedUntil, setSnooze, markAllRead, markOneRead } = useNotifications(open);
+  const locale = dateLocale();
   const navigate = useNavigate();
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

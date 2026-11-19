@@ -7,6 +7,7 @@ import { attendanceService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useSessionBuffer } from "../../hooks/useAttendanceQueries";
+import { sessionAttendanceInterval } from "../../hooks/sessionAttendancePolling";
 import { useAuth } from "../../../auth";
 import { groupSessionsByNumberAndType } from "../sessions/types";
 import type { Session } from "../../../../shared/models/Session";
@@ -21,7 +22,7 @@ import { SessionBufferStatus } from "./session-panel/SessionBufferStatus";
 import { RealizationSelect } from "./session-panel/RealizationSelect";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
-import { Button, Calendar, EmptyState, FieldLabel, Spinner } from "@tapizlabs/ui";
+import { Button, Calendar, EmptyState, FieldLabel, RefreshCw, Spinner } from "@tapizlabs/ui";
 
 const STUDENTS_PER_PAGE = 20;
 
@@ -59,17 +60,23 @@ export function SessionAttendancePanel({
     ?? realizations.find((s) => s.assistant?.id === user?.sub)
     ?? realizations.reduce<Session | null>((latest, s) => (!latest || s.id > latest.id ? s : latest), null);
   const selectedSessionId = targetSession?.id ?? "";
+  const pollInterval = (session: Session) => sessionAttendanceInterval(
+    session,
+    queryClient.getQueryData<Attendance[]>(qk.attendanceBySession(session.id)),
+    queryClient.getQueryData<{ rows: { student: { id: number } }[] }>(qk.attendanceSessionRoster(session.id))?.rows,
+  );
 
   const sessionQueries = useQueries({
     queries: realizations.map((s) => ({
       queryKey: qk.attendanceBySession(s.id),
       queryFn: () => attendanceService.getBySession(s.id).then((r) => r.data),
       staleTime: 0,
-      refetchInterval: 10_000,
+      refetchInterval: () => pollInterval(s),
     })),
     combine: (results) => ({
       data: results.map((r) => r.data),
       pending: results.some((r) => r.isPending),
+      fetching: results.some((r) => r.isFetching),
       error: results.find((r) => r.error)?.error ?? null,
     }),
   });
@@ -78,17 +85,21 @@ export function SessionAttendancePanel({
   const rosterQueries = useQueries({
     queries: realizations.map((s) => ({
       queryKey: qk.attendanceSessionRoster(s.id),
-      queryFn: async () => ({ rows: (await attendanceService.getSessionRoster(s.id)).data, startedAt: Date.now() }),
+      queryFn: async () => {
+        const startedAt = Date.now();
+        return { rows: (await attendanceService.getSessionRoster(s.id)).data, startedAt };
+      },
       staleTime: 0,
-      refetchInterval: 10_000,
+      refetchInterval: () => pollInterval(s),
     })),
     combine: (results) => ({
       data: results.map((r) => r.data),
       pending: results.some((r) => r.isPending),
+      fetching: results.some((r) => r.isFetching),
       error: results.find((r) => r.error)?.error ?? null,
     }),
   });
-  const bufferQuery = useSessionBuffer(targetSession?.id ?? null);
+  const bufferQuery = useSessionBuffer(targetSession?.id ?? null, () => realizations.some(s => pollInterval(s) !== false));
 
   const attendanceByStudentId = useMemo(() => {
     // Prefer the record in the target realization, so a toggle removes what this assistant entered.
@@ -168,10 +179,13 @@ export function SessionAttendancePanel({
 
   const recordsLoading = sessionQueries.pending || rosterQueries.pending;
   const recordsError = sessionQueries.error ?? rosterQueries.error;
-  const retry = () => realizations.forEach((s) => {
-    void queryClient.refetchQueries({ queryKey: qk.attendanceBySession(s.id) });
-    void queryClient.refetchQueries({ queryKey: qk.attendanceSessionRoster(s.id) });
-  });
+  const retry = () => {
+    realizations.forEach((s) => {
+      void queryClient.refetchQueries({ queryKey: qk.attendanceBySession(s.id) });
+      void queryClient.refetchQueries({ queryKey: qk.attendanceSessionRoster(s.id) });
+    });
+    if (targetSession) void bufferQuery.refetch();
+  };
   const selectedSession = targetSession;
 
   return (
@@ -215,6 +229,9 @@ export function SessionAttendancePanel({
               <span className="text-txt-3">{t("panel.absentHeader", { count: absentCount })}</span>
             </div>
             <div className="flex items-center gap-2">
+              <Button variant="secondary" size="sm" icon={<RefreshCw size={14} />} loading={sessionQueries.fetching || rosterQueries.fetching} onClick={retry}>
+                {t("common.refresh", { ns: "common" })}
+              </Button>
               <BulkAddButton count={absentOnPage.length} onAddAll={handleAddAllAbsent} isLoading={bulkLoading || loadingIds.size > 0} />
             </div>
           </div>

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { focusManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SessionAttendancePanel } from "./SessionAttendancePanel";
 import { useAttendancePageActions } from "../../hooks/useAttendancePageActions";
@@ -7,7 +7,7 @@ import type { Session } from "../../../../shared/models/Session";
 import type { Student } from "../../../../shared/models/Student";
 import type { Attendance } from "../../../../shared/models/Attendance";
 
-const api = vi.hoisted(() => ({ getBySession: vi.fn(), getSessionRoster: vi.fn(), manualAdd: vi.fn(), manualAddBulk: vi.fn() }));
+const api = vi.hoisted(() => ({ getBySession: vi.fn(), getSessionRoster: vi.fn(), getSessionBuffer: vi.fn(), manualAdd: vi.fn(), manualAddBulk: vi.fn() }));
 vi.mock("@tapizlabs/sdk/attendance", () => ({ attendanceService: api }));
 vi.mock("react-i18next", async importOriginal => ({ ...await importOriginal<typeof import("react-i18next")>(), useTranslation: () => ({ t: (key: string, options?: { count?: number; number?: number }) =>
   options?.count !== undefined ? `${key}:${options.count}` : options?.number !== undefined ? `${key}:${options.number}` : key }) }));
@@ -29,11 +29,11 @@ const record = (student: Student, session = sessions[0]): Attendance => ({ id: s
 const translate = (key: string) => key;
 const clients: QueryClient[] = [];
 const onAdd = vi.fn(), onDelete = vi.fn();
-function mount(withActions = false) {
+function mount(withActions = false, panelSessions = sessions) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } }); clients.push(client);
   function Harness() {
     const actions = useAttendancePageActions({ subjectId: 7, t: translate as never, showToast: vi.fn(), resolveApiSuccess: () => "Saved" });
-    return <SessionAttendancePanel sessions={sessions} enrolledStudents={students} onAdd={withActions ? actions.handleManualAdd : onAdd}
+    return <SessionAttendancePanel sessions={panelSessions} enrolledStudents={students} onAdd={withActions ? actions.handleManualAdd : onAdd}
       onAddBulk={withActions ? actions.handleManualAddBulk : vi.fn()} onDeleteRequest={onDelete} />;
   }
   return render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
@@ -42,8 +42,13 @@ function mount(withActions = false) {
 function selectSession() { fireEvent.change(screen.getByLabelText("qr.page.numberLabel"), { target: { value: "1::Računarske vežbe" } }); }
 function findNatasa() { fireEvent.change(screen.getByLabelText("filters.searchPlaceholder"), { target: { value: "Nataša" } }); return screen.getByRole("button", { name: /Nataša/ }); }
 beforeEach(() => { Object.values(api).forEach(fn => fn.mockReset()); onAdd.mockReset(); onDelete.mockReset();
-  api.getBySession.mockResolvedValue({ data: [] }); api.getSessionRoster.mockResolvedValue({ data: [] }); });
-afterEach(() => clients.splice(0).forEach(client => client.clear()));
+  api.getBySession.mockResolvedValue({ data: [] }); api.getSessionRoster.mockResolvedValue({ data: [] });
+  api.getSessionBuffer.mockResolvedValue({ data: { pending: 0, cacheAvailable: true, lastFlushAt: null } }); });
+afterEach(() => {
+  clients.splice(0).forEach(client => client.clear());
+  vi.useRealTimers();
+  focusManager.setFocused(undefined);
+});
 
 describe("manual session attendance", () => {
   it("shows all 131 attendances and treats Nataša beyond the first 50 as present", async () => {
@@ -116,5 +121,53 @@ describe("manual session attendance", () => {
     mount(); selectSession(); await screen.findByText("panel.presentHeader:0");
     fireEvent.click(findNatasa());
     await waitFor(() => expect(onAdd).toHaveBeenCalledWith(130, 1));
+  });
+
+  it("leaves closed terms idle until explicitly refreshed", async () => {
+    vi.useFakeTimers(); focusManager.setFocused(true);
+    mount(); selectSession();
+    await act(async () => { await vi.advanceTimersByTimeAsync(50); });
+    expect(api.getBySession).toHaveBeenCalledTimes(2);
+    expect(api.getSessionRoster).toHaveBeenCalledTimes(2);
+    expect(api.getSessionBuffer).toHaveBeenCalledTimes(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(120_000); });
+    expect(api.getBySession).toHaveBeenCalledTimes(2);
+    expect(api.getSessionRoster).toHaveBeenCalledTimes(2);
+    expect(api.getSessionBuffer).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "common.refresh" }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(50); });
+    expect(api.getBySession).toHaveBeenCalledTimes(4);
+    expect(api.getSessionRoster).toHaveBeenCalledTimes(4);
+    expect(api.getSessionBuffer).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps live realizations refreshing and stops after expiry", async () => {
+    vi.useFakeTimers(); focusManager.setFocused(true);
+    const live = { ...sessions[0], isActive: true, qrExpiresAt: new Date(Date.now() + 25_000).toISOString() };
+    mount(false, [live, sessions[1]]); selectSession();
+    await act(async () => { await vi.advanceTimersByTimeAsync(21_000); });
+    expect(api.getBySession.mock.calls.filter(([id]) => id === 1)).toHaveLength(3);
+    expect(api.getBySession.mock.calls.filter(([id]) => id === 2)).toHaveLength(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(20_000); });
+    const calls = api.getBySession.mock.calls.length;
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+    expect(api.getBySession).toHaveBeenCalledTimes(calls);
+  });
+
+  it("keeps a closed term refreshing until accepted buffered scans are committed", async () => {
+    vi.useFakeTimers(); focusManager.setFocused(true);
+    let saved = false;
+    api.getBySession.mockImplementation(async () => ({ data: saved ? [record(students[0])] : [] }));
+    api.getSessionRoster.mockResolvedValue({ data: [{ student: students[0], recordedAt: "2026-10-19T12:00:00Z" }] });
+    api.getSessionBuffer.mockImplementation(async () => ({ data: { pending: saved ? 0 : 1, cacheAvailable: true } }));
+    mount(); selectSession();
+    await act(async () => { await vi.advanceTimersByTimeAsync(21_000); });
+    expect(api.getBySession.mock.calls.length).toBeGreaterThan(2);
+    saved = true;
+    await act(async () => { await vi.advanceTimersByTimeAsync(21_000); });
+    const calls = api.getBySession.mock.calls.length;
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+    expect(api.getBySession).toHaveBeenCalledTimes(calls);
+    expect(screen.getByText("panel.presentHeader:1")).toBeInTheDocument();
   });
 });

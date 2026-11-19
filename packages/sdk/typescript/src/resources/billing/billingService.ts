@@ -1,5 +1,5 @@
 import apiClient from "../../client/apiClient";
-import { billingApi } from "../../client/generatedApi";
+import { billingApi } from "../../client/billingApi";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   BillingCostSummaryDto, BillingUsageForecastDto, BillingUsageSnapshotDto, CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto,

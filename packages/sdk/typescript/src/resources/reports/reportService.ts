@@ -1,7 +1,7 @@
 // API calls for weekly and monthly attendance report data.
 import type { AxiosResponse } from "axios";
 import { ReportResponse } from "../../shared/models/ReportResponse";
-import { reportsApi } from "../../client/generatedApi";
+import { reportsApi } from "../../client/reportsApi";
 
 export const reportService = {
   // `studentsAtRisk` entries never actually carry subjectName/subjectCode/threshold at runtime

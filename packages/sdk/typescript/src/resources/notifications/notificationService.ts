@@ -1,11 +1,11 @@
 // API calls for notification listing and unread count.
-import { notificationsApi } from "../../client/generatedApi";
+import { notificationsApi } from "../../client/notificationsApi";
 import type {
   NotificationPreference, SendNotificationPayload,
 } from "../../contracts";
 
 /**
- * Delegates to the generated `NotificationsApi` client (`client/generatedApi.ts`), wired onto
+ * Delegates to the generated `NotificationsApi` client (`client/<name>Api.ts`), wired onto
  * the same `apiClient` singleton as `auth`/`institution`/`news` — this domain is on the
  * RouteContract pilot, see `apps/api/MIGRATIONPLAN.md`. Methods return the raw `AxiosResponse`
  * promise (not unwrapped) because existing `apps/web` consumers call `.then(r => r.data)`

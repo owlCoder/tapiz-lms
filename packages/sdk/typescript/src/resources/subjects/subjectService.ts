@@ -1,5 +1,5 @@
 import apiClient from "../../client/apiClient";
-import { assistantsApi } from "../../client/generatedApi";
+import { assistantsApi } from "../../client/assistantsApi";
 import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Subject } from "../../shared/models/Subject";
 import { StudentSubject } from "../../shared/models/StudentSubject";

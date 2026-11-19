@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import { draftsApi } from "../../client/generatedApi";
+import { draftsApi } from "../../client/draftsApi";
 
 export interface DraftContent {
   title?: string;
@@ -17,7 +17,7 @@ export interface DraftDto {
 }
 
 /**
- * Delegates to the generated `DraftsApi` client (`client/generatedApi.ts`) — RouteContract
+ * Delegates to the generated `DraftsApi` client (`client/<name>Api.ts`) — RouteContract
  * Phase 5, see `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged so
  * existing `apps/web` consumers (`useDraftAutosave`, `usePostFormManager`,
  * `useMaterialFormManager`) need no changes; they call `.save`/`.delete` fire-and-forget and

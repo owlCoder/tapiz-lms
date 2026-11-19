@@ -114,8 +114,6 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
     onHistory: noop,
     exportingExcel: false,
     exportingPdf: false,
-    excelAvailable: true,
-    pdfAvailable: true,
     bulkImportDisabled: false,
     importStudentsDisabled: false,
     copyColumnsDisabled: false,

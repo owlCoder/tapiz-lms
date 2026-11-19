@@ -24,8 +24,11 @@ export function resolveExportIntegrationAvailability(
   };
 }
 
-export function useExportIntegrationAvailability(): ExportIntegrationAvailability {
-  const { data, isError } = useSystemStatusQuery();
+export function useExportIntegrationAvailability() {
+  const { data, isError, refetch } = useSystemStatusQuery({ enabled: false, poll: false });
   const isStale = useSystemSnapshotStale(data);
-  return resolveExportIntegrationAvailability(data, isError, isStale);
+  return {
+    ...resolveExportIntegrationAvailability(data, isError, isStale),
+    checkAvailability: () => { void refetch(); },
+  };
 }

@@ -1,5 +1,5 @@
 // Public system readiness and dependency health checks.
-import { systemApi } from "../../client/generatedApi";
+import { systemApi } from "../../client/systemApi";
 import type {
   HealthStatus200Response,
   HealthStatus200ResponseComponentsApi,
@@ -17,7 +17,7 @@ export type SystemHealthComponent = HealthStatus200ResponseComponentsApi;
 export type SystemHealthStatusData = HealthStatus200Response;
 
 /**
- * Delegates to the generated `SystemApi` client (`client/generatedApi.ts`), wired onto the
+ * Delegates to the generated `SystemApi` client (`client/<name>Api.ts`), wired onto the
  * same `apiClient` singleton as `auth`/`institution`/`news` — bearer auth and baseURL are
  * already handled by `apiClient`'s interceptors, so callers don't need to read the token
  * from storage or set headers manually.

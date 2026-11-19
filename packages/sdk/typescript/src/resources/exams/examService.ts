@@ -1,4 +1,4 @@
-import { examsApi } from "../../client/generatedApi";
+import { examsApi } from "../../client/examsApi";
 import apiClient from "../../client/apiClient";
 
 /** Wire shape of one exam term (`apps/api` `examResponses.ts`). */
@@ -159,7 +159,7 @@ export interface ExamPaperPackage extends ExamPaperPackageSummary {
 }
 
 /**
- * Delegates to the generated `ExamsApi` client (`client/generatedApi.ts`). Methods return the
+ * Delegates to the generated `ExamsApi` client (`client/<name>Api.ts`). Methods return the
  * raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)` themselves,
  * matching every other resource facade.
  */

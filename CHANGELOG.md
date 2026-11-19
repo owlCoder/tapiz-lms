@@ -7,6 +7,27 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.191126-w] - 2026-11-19
+
+### Changed
+
+- Historical attendance realizations stop periodic reads once accepted scans are committed;
+  live sessions keep the 10-second interval. An explicit refresh reloads the full term.
+  Pending scans keep refreshing after session expiry until database records catch up.
+- The notification bell polls the unread count; its full list is fetched and refreshed only
+  while open. Export availability is checked on opening the export menu instead of every minute.
+- Hand-written SDK adapters isolate generated clients per domain. Admin plan/license clients
+  load on demand without changing public SDK method signatures or shared HTTP interceptors.
+
+### Verification
+
+- Web build/TypeScript, ESLint, locale/cycle audits and bundle budgets pass; 282 web
+  tests and 19 SDK tests pass. SDK and design-system typechecks also pass.
+- Fourteen browser scenarios cover five languages, language switching/offline recovery,
+  student attendance and notification demand loading with a live unread badge.
+- Cold login: 67 JS files, 1328 KiB raw, 395 KiB gzip (previously 1451 KiB raw,
+  401 KiB gzip). Login audit rejects admin-plan/license, mailbox and exam-paper clients.
+
 ## [2.181126.1-w] - 2026-11-18
 
 ### Changed

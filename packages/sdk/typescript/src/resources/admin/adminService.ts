@@ -1,5 +1,7 @@
 import apiClient from "../../client/apiClient";
-import { adminUserApi, departmentsApi, studentsApi } from "../../client/generatedApi";
+import { adminUserApi } from "../../client/adminUserApi";
+import { departmentsApi } from "../../client/departmentsApi";
+import { studentsApi } from "../../client/studentsApi";
 import type { StudentImportCommitDto, StudentImportPreviewDto } from "../../contracts/admin/models/studentImportModels";
 import type { DepartmentQuotaDto, UpsertDepartmentQuotaPayload } from "../../contracts/admin/models/departmentQuotaModels";
 import type { DepartmentUsageRowDto } from "../../contracts/admin/models/departmentUsageModels";

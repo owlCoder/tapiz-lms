@@ -1,5 +1,5 @@
 import apiClient from "../../client/apiClient";
-import { mailboxApi } from "../../client/generatedApi";
+import { mailboxApi } from "../../client/mailboxApi";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   MailboxCreateAccountRequest,
@@ -83,7 +83,7 @@ export type MailboxSendPayload = MailboxSendRequest;
 export type MailboxSetFlagsPayload = MailboxSetFlagsRequest;
 
 /**
- * Delegates to the generated `MailboxApi` client (`client/generatedApi.ts`) — thin relay to
+ * Delegates to the generated `MailboxApi` client (`client/<name>Api.ts`) — thin relay to
  * `tapiz-services/mailbox` via `apps/api`'s `mailbox` contract domain. Unwraps `.data` since
  * these are brand-new methods with no legacy raw-`AxiosResponse` consumers to preserve (unlike
  * `officeHoursService`/`licenseService`). `downloadAttachment` stays on a raw `apiClient` blob

@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import { activityLogApi } from "../../client/generatedApi";
+import { activityLogApi } from "../../client/activityLogApi";
 import type { PageResult } from "../../shared/types/pagination";
 
 export type ActivityEntity = "post" | "material" | "quiz" | "form" | "session" | "scoresheet" | "practical";
@@ -18,7 +18,7 @@ export interface ActivityLogDto {
 }
 
 /**
- * Delegates to the generated `ActivityLogApi` client (`client/generatedApi.ts`) — RouteContract
+ * Delegates to the generated `ActivityLogApi` client (`client/<name>Api.ts`) — RouteContract
  * Phase 6, see `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged so
  * existing `apps/web` consumers (`useMyActivity`, `useFacultyActivity`) need no changes; raw
  * `AxiosResponse` is preserved (matching the `notificationService.ts`/`todoService.ts` idiom)

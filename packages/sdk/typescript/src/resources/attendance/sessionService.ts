@@ -2,7 +2,7 @@
 import type { AxiosResponse } from "axios";
 import type { Session } from "../../shared/models/Session";
 import type { QRGenerateResponse } from "../../shared/models/QRGenerateResponse";
-import { sessionApi } from "../../client/generatedApi";
+import { sessionApi } from "../../client/sessionApi";
 import { SessionGenerateRequestSessionTypeEnum } from "../../generated/model/session-generate-request";
 
 export const sessionService = {

@@ -1,4 +1,4 @@
-import { syllabusApi } from "../../client/generatedApi";
+import { syllabusApi } from "../../client/syllabusApi";
 
 /** Wire shape of one syllabus week (`apps/api` `syllabusResponses.ts`). */
 export interface SyllabusWeek {
@@ -22,7 +22,7 @@ export interface CreateSyllabusWeekPayload {
 export type UpdateSyllabusWeekPayload = Partial<CreateSyllabusWeekPayload>;
 
 /**
- * Delegates to the generated `SyllabusApi` client (`client/generatedApi.ts`). Methods return the
+ * Delegates to the generated `SyllabusApi` client (`client/<name>Api.ts`). Methods return the
  * raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)` themselves,
  * matching every other resource facade.
  */

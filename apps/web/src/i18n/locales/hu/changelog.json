@@ -1,4 +1,7 @@
 {
+  "v2_191126_attendance": "Az aktív órák rendszeresen frissülnek, a korábbi jelenléti alkalmak pedig gombnyomással frissíthetők.",
+  "v2_191126_background": "Az értesítési lista és az exportálás elérhetősége megnyitáskor töltődik be, az olvasatlan értesítések száma pedig továbbra is rendszeresen frissül.",
+  "v2_191126_loading": "Gyorsabb indulás kevesebb felesleges letöltéssel.",
   "v2_181126_1_loading": "Gyorsabb indulás, csak a szükséges fordítások betöltésével.",
   "v2_181126_1_cache": "Kevesebb adatforgalom az alkalmazás újbóli megnyitásakor.",
   "v2_181126_1_mail": "A levelek automatikus frissítése szünetel a háttérben lévő lapokon, és visszatéréskor folytatódik.",

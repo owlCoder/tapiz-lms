@@ -1,4 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { useExportIntegrationAvailability } from "../../../status";
 import {
   ActionMenu,
   Download,
@@ -11,8 +12,6 @@ interface ExportDropdownProps {
   onPdfExport: () => void;
   exportingExcel: boolean;
   exportingPdf: boolean;
-  excelAvailable: boolean;
-  pdfAvailable: boolean;
 }
 
 export function ExportDropdown({
@@ -20,15 +19,15 @@ export function ExportDropdown({
   onPdfExport,
   exportingExcel,
   exportingPdf,
-  excelAvailable,
-  pdfAvailable,
 }: ExportDropdownProps) {
   const { t } = useNamespace("scoresheet");
+  const { excelAvailable, pdfAvailable, checkAvailability } = useExportIntegrationAvailability();
   const busy = exportingExcel || exportingPdf;
 
   return (
     <ActionMenu
       label={busy ? t("common.generating") : t("exportDropdown")}
+      onOpen={checkAvailability}
       icon={<Download size={14} />}
       buttonSize="sm"
       buttonVariant="secondary"

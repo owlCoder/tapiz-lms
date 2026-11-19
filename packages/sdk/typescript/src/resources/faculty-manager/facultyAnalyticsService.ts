@@ -1,5 +1,5 @@
 import apiClient from "../../client/apiClient";
-import { facultyManagerApi } from "../../client/generatedApi";
+import { facultyManagerApi } from "../../client/facultyManagerApi";
 import type { FmGetHealthScore200ResponseBandEnum } from "../../generated/model";
 
 export interface SubjectActivityKpi {

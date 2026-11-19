@@ -20,6 +20,8 @@ export interface ActionMenuItem {
 export interface ActionMenuProps {
   label: string;
   items: ActionMenuItem[];
+  /** Load optional menu data when its trigger opens it, including keyboard activation. */
+  onOpen?: () => void;
   icon?: ReactNode;
   buttonSize?: "xs" | "sm" | "md" | "lg" | "xl";
   buttonVariant?: "primary" | "secondary" | "danger" | "ghost" | "success" | "warning" | "info" | "muted-primary" | "outline-primary" | "outline-secondary" | "outline-danger" | "outline-success" | "link";
@@ -51,6 +53,7 @@ const iconBaseClass =
 export function ActionMenu({
   label,
   items,
+  onOpen,
   icon,
   buttonSize = "sm",
   buttonVariant = "secondary",
@@ -163,7 +166,10 @@ export function ActionMenu({
         iconRight={buttonIconOnly ? undefined : <ChevronDown size={12} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />}
         iconOnly={buttonIconOnly}
         title={buttonIconOnly ? label : undefined}
-        onClick={() => setOpen(value => !value)}
+        onClick={() => {
+          setOpen(!open);
+          if (!open) onOpen?.();
+        }}
         /*
          * Softer geometry than the stock secondary button: the menu surface it opens uses a large
          * radius and low-contrast borders, and a hard 4px-radius trigger with a full-strength

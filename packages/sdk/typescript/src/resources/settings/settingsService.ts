@@ -1,6 +1,6 @@
 import type { AxiosResponse } from "axios";
 import apiClient from "../../client/apiClient";
-import { personalizationApi } from "../../client/generatedApi";
+import { personalizationApi } from "../../client/personalizationApi";
 
 /** A home page customization: section order, hidden sections and chosen shortcuts. */
 export interface HomeLayoutDto {

@@ -1,4 +1,5 @@
-import { licenseAdminApi, licenseApi } from "../../client/generatedApi";
+import type { licenseAdminApi } from "../../client/licenseAdminApi";
+import { licenseApi } from "../../client/licenseApi";
 import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../../contracts/license/models/licenseModels";
 import type { PlanType } from "../../contracts/plan/models/planConfig";
 
@@ -38,28 +39,28 @@ export function applyEarlyRenewalDiscount(unitPriceMinor: number): number {
  * names/signatures are unchanged so existing `apps/web` consumers need no changes.
  */
 export const licenseService = {
-  list: (params?: { status?: LicenseStatus; plan?: PlanType; isTrial?: boolean; search?: string }) =>
-    licenseAdminApi.licenseAdminList(params?.status, params?.plan, params?.isTrial, params?.search)
+  list: async (params?: { status?: LicenseStatus; plan?: PlanType; isTrial?: boolean; search?: string }) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminList(params?.status, params?.plan, params?.isTrial, params?.search)
       .then((r) => r.data as unknown as LicenseDto[]),
-  issue: (payload: IssueLicensePayload) =>
-    licenseAdminApi.licenseAdminIssue(payload as Parameters<typeof licenseAdminApi.licenseAdminIssue>[0])
+  issue: async (payload: IssueLicensePayload) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminIssue(payload as Parameters<typeof licenseAdminApi.licenseAdminIssue>[0])
       .then((r) => r.data as unknown as LicenseActionResult),
-  send: (id: number, to?: string | null) =>
-    licenseAdminApi.licenseAdminSend(id, { to: to ?? null }).then((r) => r.data as unknown as LicenseActionResult),
-  revoke: (id: number, reason?: string | null) =>
-    licenseAdminApi.licenseAdminRevoke(id, { reason: reason ?? null }).then((r) => r.data as unknown as LicenseActionResult),
-  deactivate: (id: number) =>
-    licenseAdminApi.licenseAdminDeactivate(id).then((r) => r.data as unknown as LicenseActionResult),
-  reactivate: (id: number) =>
-    licenseAdminApi.licenseAdminReactivate(id).then((r) => r.data as unknown as LicenseActionResult),
-  extend: (id: number, payload: { expiresAt?: string | null; addDays?: number | null }) =>
-    licenseAdminApi.licenseAdminExtend(id, payload).then((r) => r.data as unknown as LicenseActionResult),
-  upgrade: (id: number, payload: IssueLicensePayload) =>
-    licenseAdminApi.licenseAdminUpgrade(id, payload as Parameters<typeof licenseAdminApi.licenseAdminUpgrade>[1])
+  send: async (id: number, to?: string | null) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminSend(id, { to: to ?? null }).then((r) => r.data as unknown as LicenseActionResult),
+  revoke: async (id: number, reason?: string | null) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminRevoke(id, { reason: reason ?? null }).then((r) => r.data as unknown as LicenseActionResult),
+  deactivate: async (id: number) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminDeactivate(id).then((r) => r.data as unknown as LicenseActionResult),
+  reactivate: async (id: number) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminReactivate(id).then((r) => r.data as unknown as LicenseActionResult),
+  extend: async (id: number, payload: { expiresAt?: string | null; addDays?: number | null }) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminExtend(id, payload).then((r) => r.data as unknown as LicenseActionResult),
+  upgrade: async (id: number, payload: IssueLicensePayload) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminUpgrade(id, payload as Parameters<typeof licenseAdminApi.licenseAdminUpgrade>[1])
       .then((r) => r.data as unknown as LicenseActionResult),
-  activateAsAdmin: (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
-    licenseAdminApi.licenseAdminActivate(payload).then((r) => r.data as unknown as LicenseActionResult),
-  delete: (id: number) => licenseAdminApi.licenseAdminDelete(id).then(() => undefined),
+  activateAsAdmin: async (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
+    (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminActivate(payload).then((r) => r.data as unknown as LicenseActionResult),
+  delete: async (id: number) => (await import("../../client/licenseAdminApi")).licenseAdminApi.licenseAdminDelete(id).then(() => undefined),
   current: () => licenseApi.licenseCurrent().then((r) => r.data as EffectiveLicenseSnapshot),
   activateForFaculty: (key: string) => licenseApi.licenseActivate({ key }).then((r) => r.data as LicenseActionResult),
 };

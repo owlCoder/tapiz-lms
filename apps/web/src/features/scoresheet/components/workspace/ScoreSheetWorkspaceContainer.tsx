@@ -18,7 +18,6 @@ import { useCellSaveQueue, useColumnDragDrop, useRowInfoSave } from "../../hooks
 import { useSheetFilter } from "../../hooks/useSheetFilter";
 import { useSheetActions } from "../../hooks/useSheetActions";
 import { useScoreSheetWorkspaceFullscreen } from "../../hooks/useScoreSheetWorkspaceFullscreen";
-import { useExportIntegrationAvailability } from "../../../status";
 
 const SHEET_LIVE_REFETCH_MS = 120_000;
 
@@ -86,7 +85,6 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
   const drag = useColumnDragDrop(sheet, activeSheetId);
   const actions = useSheetActions(activeSheetId, subjectId, sheet, setActiveSheetId);
   const fullscreen = useScoreSheetWorkspaceFullscreen();
-  const exportAvailability = useExportIntegrationAvailability();
   const { setShowHistory } = actions;
   const { reset: resetFilter } = filter;
 
@@ -194,8 +192,6 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
               onHistory: () => actions.setShowHistory(true),
               exportingExcel: actions.exportingExcel,
               exportingPdf: actions.exportingPdf,
-              excelAvailable: exportAvailability.excelAvailable,
-              pdfAvailable: exportAvailability.pdfAvailable,
               bulkImportDisabled: sheet.isLocked || numberCols.length === 0,
               importStudentsDisabled: sheet.isLocked,
               copyColumnsDisabled: sheet.isLocked,
