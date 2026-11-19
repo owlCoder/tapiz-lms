@@ -42,6 +42,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
       enrolledSubjectsKey(studentId),
       ENROLLED_SUBJECTS_TTL,
       () => this.subjectEnrollmentRepo.findStudentSubjects(studentId).then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; }),
+      { coalesce: true },
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectEnrollmentRepo.findStudentSubjects(studentId);

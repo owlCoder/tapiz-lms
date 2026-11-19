@@ -1,6 +1,7 @@
 import { getValkeyClient } from "./valkeyClient";
 import { getAppLogger } from "../logging/appLogger";
 import { cacheWithFallback } from "./cacheWithFallback";
+import { cacheFillKey } from "./sharedCacheLoad";
 
 function cacheKeyMetadata(key: string): { keyLength: number; namespace: string } {
   return { keyLength: key.length, namespace: key.split(":").slice(0, 2).join(":") };
@@ -14,13 +15,14 @@ export async function getOrSet<T>(
   key: string,
   ttlSeconds: number,
   fetchFn: () => Promise<T>,
+  options: { coalesce?: boolean; cachedValue?: string | null } = {},
 ): Promise<T> {
-  return cacheWithFallback({ key, ttlSeconds, fetch: fetchFn });
+  return cacheWithFallback({ key, ttlSeconds, fetch: fetchFn, ...options });
 }
 
 export async function invalidate(key: string): Promise<void> {
   try {
-    await getValkeyClient().del(key);
+    await getValkeyClient().del(key, cacheFillKey(key));
   } catch (error) {
     getAppLogger().warn("[cacheHelper] cache invalidation failed", { ...cacheKeyMetadata(key), error });
   }
@@ -30,7 +32,7 @@ export async function invalidate(key: string): Promise<void> {
 export async function invalidateMany(keys: string[]): Promise<void> {
   if (keys.length === 0) return;
   try {
-    await getValkeyClient().del(...keys);
+    await getValkeyClient().del(...new Set(keys.flatMap(key => [key, cacheFillKey(key)])));
   } catch (error) {
     getAppLogger().warn("[cacheHelper] cache invalidation failed", { keyCount: keys.length, error });
   }
@@ -47,7 +49,8 @@ export async function invalidatePattern(pattern: string): Promise<void> {
       cursor = next;
       collected.push(...keys);
     } while (cursor !== "0");
-    if (collected.length) await redis.del(...collected);
+    // Fill leases share their data key's prefix, so SCAN also sees in-progress misses.
+    if (collected.length) await redis.del(...new Set(collected.flatMap(key => [key, cacheFillKey(key)])));
   } catch (error) {
     getAppLogger().warn("[cacheHelper] cache pattern invalidation failed", { patternLength: pattern.length, error });
   }

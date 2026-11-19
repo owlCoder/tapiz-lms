@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import type { Release } from "../src/pages/public/changelog/types";
 
 const { version: webVersion } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 const notificationCopy = JSON.parse(readFileSync(new URL("../src/i18n/locales/sr/notifications.json", import.meta.url), "utf8")).bell;
@@ -17,16 +18,17 @@ const sessions = [
   { id: 3, sessionNumber: 2, sessionType: "Predavanja", assistant: { id: 1, firstName: "Ana", lastName: "Test" } },
 ].map(row => ({ ...row, isActive: false, createdAt: "2026-10-20T10:00:00Z" }));
 
-async function prepare(page: Page, attendanceError = false) {
-  await page.addInitScript((version) => {
+async function prepare(page: Page, attendanceError = false, showWhatsNew = false) {
+  await page.addInitScript(({ version, showWhatsNew }) => {
     const claims = { sub: 1, role: "student", firstName: "Ana", lastName: "Student", plan: "pro", facultyId: 1, universityId: 1, exp: Math.floor(Date.now() / 1000) + 3600 };
     const token = `${btoa('{"alg":"HS256"}')}.${btoa(JSON.stringify(claims))}.synthetic`;
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify({ ...claims, token }));
     localStorage.setItem("ev-lang", "sr");
     localStorage.setItem("ev-theme", "dark");
-    localStorage.setItem("tapiz_whats_new_seen_version", version);
-  }, webVersion);
+    if (showWhatsNew) localStorage.removeItem("tapiz_whats_new_seen_version");
+    else localStorage.setItem("tapiz_whats_new_seen_version", version);
+  }, { version: webVersion, showWhatsNew });
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (!url.pathname.startsWith("/api/")) {
@@ -53,6 +55,37 @@ async function prepare(page: Page, attendanceError = false) {
     return route.fulfill({ json: responses[path] ?? [] });
   });
 }
+
+test("What's New downloads only displayed illustrations and preserves slide navigation", async ({ page }) => {
+  await prepare(page, false, true);
+  const releases = JSON.parse(readFileSync(new URL("../public/changelog.json", import.meta.url), "utf8")) as Release[];
+  const featured = releases.find(release => (release.highlights?.length ?? 0) >= 2)!;
+  const misc = JSON.parse(readFileSync(new URL("../src/i18n/locales/sr/misc.json", import.meta.url), "utf8"));
+  const illustrations = new Set<string>();
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    if (/Illustration-[^/]+\.js$/.test(new URL(request.url()).pathname)) illustrations.add(request.url());
+  });
+  await page.route("**/changelog.json", route => route.fulfill({ json: [{
+    ...featured, version: webVersion, date: new Date().toISOString().slice(0, 10), highlights: featured.highlights!.slice(0, 2),
+  }] }));
+  await page.goto("/dashboard?subjectId=1");
+  const dialog = page.getByRole("dialog");
+  const art = dialog.locator('svg[viewBox="0 0 640 360"]:not([aria-hidden])');
+  await expect(art).toBeVisible();
+  expect(illustrations.size).toBe(1);
+  await dialog.getByRole("button", { name: misc.whatsNew.next, exact: true }).click();
+  await expect(art).toBeVisible();
+  await expect.poll(() => illustrations.size).toBe(2);
+  await dialog.getByRole("button", { name: misc.whatsNew.back, exact: true }).click();
+  await expect(art).toBeVisible();
+  expect(illustrations.size).toBe(2);
+  await dialog.getByRole("button", { name: misc.whatsNew.next, exact: true }).click();
+  await dialog.getByRole("button", { name: misc.whatsNew.dismissButton, exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  expect(errors).toEqual([]);
+});
 
 test("the unread badge stays current while the notification list loads only on opening", async ({ page }) => {
   await prepare(page);

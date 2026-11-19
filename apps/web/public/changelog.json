@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.191126.1-w",
+    "date": "2026-11-19",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "improved",
+        "key": "v2_191126_1_cache"
+      },
+      {
+        "type": "improved",
+        "key": "v2_191126_1_whats_new"
+      }
+    ]
+  },
+  {
     "version": "2.191126-w",
     "date": "2026-11-19",
     "tag": "release",

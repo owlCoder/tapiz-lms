@@ -10,6 +10,8 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import type { HttpStorageUsageClient } from "../../../Infrastructure/storage/HttpStorageUsageClient";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 
 export class SubjectAssistantService implements ISubjectAssistantService {
   constructor(
@@ -36,6 +38,7 @@ export class SubjectAssistantService implements ISubjectAssistantService {
     if (subjectResult.value.assistant.id !== ownerId) return ErrCode(MessageCode.ONLY_OWNER_CAN_ADD_ASSISTANTS);
     const result = await this.subjectAssistantRepo.assign(subjectId, assistantId);
     if (!result.ok) return result;
+    await invalidate(cacheKey("subjects", "assistant", assistantId));
     return Ok(undefined);
   }
 
@@ -44,7 +47,9 @@ export class SubjectAssistantService implements ISubjectAssistantService {
     if (!subjectResult.ok || !subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (subjectResult.value.assistant.id !== ownerId) return ErrCode(MessageCode.ONLY_OWNER_CAN_REMOVE_ASSISTANTS);
     if (targetAssistantId === ownerId) return ErrCode(MessageCode.CANNOT_REMOVE_SELF_AS_OWNER);
-    return this.subjectAssistantRepo.unassign(subjectId, targetAssistantId);
+    const result = await this.subjectAssistantRepo.unassign(subjectId, targetAssistantId);
+    if (result.ok) await invalidate(cacheKey("subjects", "assistant", targetAssistantId));
+    return result;
   }
 
   async getStorageUsage(requesterId: number, requesterRole: UserRole, subjectId: number): Promise<Result<SubjectStorageUsageDto>> {

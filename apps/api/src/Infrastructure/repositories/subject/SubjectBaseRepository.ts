@@ -1,9 +1,9 @@
 import { eq, and, asc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { subjects, assistants, subjectAssistants } from "../../db/schema";
+import { subjects, assistants, subjectAssistants, studentSubjects } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import { ISubjectBaseRepository, type SubjectRelatedUserIds } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
@@ -54,6 +54,24 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
 
 export class SubjectBaseRepository implements ISubjectBaseRepository {
   constructor(private readonly db: Db) {}
+
+  findRelatedUserIds(subjectIds: number[]): Promise<Result<SubjectRelatedUserIds>> {
+    return repoTry("SubjectBaseRepository.findRelatedUserIds", MessageCode.INTERNAL_ERROR, async () => {
+      if (!subjectIds.length) return { assistantIds: [], studentIds: [] };
+      // One bounded query for owners, collaborators and every enrolled student,
+      // including inactive accounts. Reordering may affect several subjects at once.
+      const rows = await this.db.select({ kind: sql<string>`'assistant'`, id: subjects.assistant_id })
+        .from(subjects).where(inArray(subjects.id, subjectIds))
+        .union(this.db.select({ kind: sql<string>`'assistant'`, id: subjectAssistants.assistant_id })
+          .from(subjectAssistants).where(inArray(subjectAssistants.subject_id, subjectIds)))
+        .union(this.db.select({ kind: sql<string>`'student'`, id: studentSubjects.student_id })
+          .from(studentSubjects).where(inArray(studentSubjects.subject_id, subjectIds)));
+      return {
+        assistantIds: rows.filter(row => row.kind === "assistant").map(row => Number(row.id)),
+        studentIds: rows.filter(row => row.kind === "student").map(row => Number(row.id)),
+      };
+    });
+  }
 
   findAll(): Promise<Result<Subject[]>> {
     return repoTry("SubjectBaseRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {

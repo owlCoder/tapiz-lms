@@ -6,7 +6,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
+import { getOrSet, invalidateMany, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
 import type { PlanType } from "../../../Domain/types";
@@ -43,6 +43,21 @@ export class SubjectBaseService implements ISubjectBaseService {
     private readonly planDefinitionService: IPlanDefinitionService,
   ) {}
 
+  private async invalidateLists(subjectIds: number[], actorId: number): Promise<void> {
+    try {
+      const related = await this.subjectRepo.findRelatedUserIds(subjectIds);
+      if (!related.ok) throw new Error(resultErrorMessage(related.error));
+      await invalidateMany([
+        cacheKey("subjects", "all"),
+        ...[...new Set([actorId, ...related.value.assistantIds])].map(id => cacheKey("subjects", "assistant", id)),
+        ...related.value.studentIds.map(id => cacheKey("subjects", "student", id)),
+      ]);
+    } catch {
+      // Unknown membership must not leave a former reader's list stale.
+      await invalidatePattern(cacheKey("subjects") + ":*");
+    }
+  }
+
   private async resolveMaxSubjects(plan: PlanType): Promise<number> {
     const result = await this.planDefinitionService.getPlanByName(plan);
     if (result.ok && result.value) {
@@ -53,7 +68,8 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async getAll(): Promise<Result<Subject[]>> {
     const data = await getOrSet(cacheKey("subjects", "all"), SUBJECT_TTL, () =>
-      this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; })
+      this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; }),
+      { coalesce: true },
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAll();
@@ -68,7 +84,8 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     const data = await getOrSet(cacheKey("subjects", "assistant", assistantId), SUBJECT_TTL, () =>
-      this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; })
+      this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; }),
+      { coalesce: true },
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAllByAssistant(assistantId);
@@ -121,7 +138,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     });
     if (!saveResult.ok) return saveResult;
     await this.subjectAssistantRepo.assign(saveResult.value.id, assistantId).catch(() => {});
-    await invalidatePattern(cacheKey("subjects") + ":*");
+    await invalidateMany([cacheKey("subjects", "all"), cacheKey("subjects", "assistant", assistantId)]);
     return saveResult;
   }
 
@@ -172,7 +189,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       subject.qrRotateIntervalSec = clampQrRotateInterval(dto.qrRotateIntervalSec);
     if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
-    if (updateResult.ok) await invalidatePattern(cacheKey("subjects") + ":*");
+    if (updateResult.ok) await this.invalidateLists([subjectId], assistantId);
     return updateResult;
   }
 
@@ -187,7 +204,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       return ErrCode(MessageCode.SUBJECT_DOES_NOT_BELONG);
 
     const result = await this.subjectRepo.reorder(assistantId, orderedIds);
-    if (result.ok) await invalidatePattern(cacheKey("subjects") + ":*");
+    if (result.ok) await this.invalidateLists(orderedIds, assistantId);
     return result;
   }
 
@@ -200,7 +217,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = false;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
-    await invalidatePattern(cacheKey("subjects") + ":*");
+    await this.invalidateLists([subjectId], assistantId);
     return Ok(undefined);
   }
 
@@ -222,7 +239,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
-    await invalidatePattern(cacheKey("subjects") + ":*");
+    await this.invalidateLists([subjectId], assistantId);
     return Ok(undefined);
   }
 

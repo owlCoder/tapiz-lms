@@ -6,7 +6,9 @@ import { INotificationBaseRepository } from "../../../Domain/repositories/notifi
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
-import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { getOrSet, invalidate, invalidateMany } from "../../../Infrastructure/cache/cacheHelper";
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { withTimeout } from "../../../shared/withTimeout";
 import { MessageCode } from "../../../shared/errorCode";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 import {
@@ -34,10 +36,14 @@ export class NotificationBaseService implements INotificationBaseService {
   }
 
   async getUnreadCount(studentId: number): Promise<Result<number>> {
+    let cached: Array<string | null> = [null, null];
+    try {
+      cached = await withTimeout(getValkeyClient().mget(snoozeKey(studentId), unreadKey(studentId)), 250, "notification cache read");
+    } catch { /* Known misses: fall back to the DB without retrying the failed cache read. */ }
     // Snooze mutes the badge only (#86). Notifications are still created and still listed, so
     // nothing is lost — the student just isn't nagged during exam week. Checked before the cache
     // read so an active snooze never has to wait out the 120s TTL.
-    const snoozed = await this.isSnoozed(studentId);
+    const snoozed = await this.isSnoozed(studentId, cached[0]);
     if (snoozed) return Ok(0);
 
     const count = await getOrSet(
@@ -47,6 +53,7 @@ export class NotificationBaseService implements INotificationBaseService {
         const r = await this.notificationRepo.getUnreadCount(studentId);
         return r.ok ? r.value : 0;
       },
+      { cachedValue: cached[1] },
     );
     return Ok(count);
   }
@@ -63,7 +70,7 @@ export class NotificationBaseService implements INotificationBaseService {
     const result = await this.notificationRepo.setSnoozedUntil(studentId, until);
     if (!result.ok) return result;
     // Both caches are 120s; drop them so un-snoozing shows the real number at once.
-    await Promise.all([invalidate(unreadKey(studentId)), invalidate(snoozeKey(studentId))]);
+    await invalidateMany([unreadKey(studentId), snoozeKey(studentId)]);
     return Ok({ snoozedUntil: until });
   }
 
@@ -73,7 +80,7 @@ export class NotificationBaseService implements INotificationBaseService {
    * cached value stays correct as the deadline passes instead of expiring "snoozed" late.
    * Invalidated explicitly by `setSnooze`.
    */
-  private async isSnoozed(studentId: number): Promise<boolean> {
+  private async isSnoozed(studentId: number, cachedValue: string | null): Promise<boolean> {
     const until = await getOrSet(
       snoozeKey(studentId),
       SNOOZE_TTL,
@@ -81,6 +88,7 @@ export class NotificationBaseService implements INotificationBaseService {
         const r = await this.notificationRepo.getSnoozedUntil(studentId);
         return r.ok && r.value ? r.value.getTime() : 0;
       },
+      { cachedValue },
     ).catch(() => 0); // Valkey down: fail open (show the badge) rather than mute it.
     return until > Date.now();
   }

@@ -1,7 +1,13 @@
 import { Result } from "../../../shared/result";
 import { Subject } from "../../models/Subject";
 
+export interface SubjectRelatedUserIds {
+  assistantIds: number[];
+  studentIds: number[];
+}
+
 export interface ISubjectBaseRepository {
+  findRelatedUserIds(subjectIds: number[]): Promise<Result<SubjectRelatedUserIds>>;
   findAll(): Promise<Result<Subject[]>>;
   findAllByAssistant(assistantId: number): Promise<Result<Subject[]>>;
   /** All subjects owned by an assistant in this faculty (via `assistant.facultyId` join) — FM-scoped listing, mirrors `IAssistantRepository.findByFaculty`. Optional `studyProgramId` scopes to one program. */

@@ -1,6 +1,7 @@
 import { getValkeyClient } from "./valkeyClient";
 import { getAppLogger } from "../logging/appLogger";
 import { withTimeout } from "../../shared/withTimeout";
+import { cacheWithSharedLoad } from "./sharedCacheLoad";
 
 // Mirror cacheHelper's per-op timeout so a slow/unavailable Valkey never blocks
 // the request: a queued command that resolves seconds later is worse than a miss.
@@ -21,6 +22,10 @@ export interface CacheWithFallbackOptions<T> {
   serialize?: (value: T) => string;
   /** Stored string -> value. Defaults to JSON.parse. May throw on bad data — treated as a miss. */
   deserialize?: (raw: string) => T;
+  /** Opt in where every invalidation removes the associated fill lease. */
+  coalesce?: boolean;
+  /** Snapshot already read by MGET. null is a known miss; undefined performs GET. */
+  cachedValue?: string | null;
 }
 
 /**
@@ -35,13 +40,16 @@ export interface CacheWithFallbackOptions<T> {
  * duplication across services while preserving exact keys and TTLs.
  */
 export async function cacheWithFallback<T>(opts: CacheWithFallbackOptions<T>): Promise<T> {
+  if (opts.coalesce) return cacheWithSharedLoad(opts);
   const { key, ttlSeconds, fetch } = opts;
   const serialize = opts.serialize ?? ((value: T) => JSON.stringify(value));
   const deserialize = opts.deserialize ?? ((raw: string) => JSON.parse(raw) as T);
   const redis = getValkeyClient();
 
   try {
-    const cached = await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS, "cache read");
+    const cached = opts.cachedValue !== undefined
+      ? opts.cachedValue
+      : await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS, "cache read");
     if (cached !== null) {
       try {
         return deserialize(cached);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { BaseModal, Button, ChevronLeft, ChevronRight, Megaphone, Check } from "@tapizlabs/ui";
@@ -50,7 +50,11 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
         <div className="flex flex-col gap-4">
           {(() => {
             const Illustration = illustrationMap[highlight.image];
-            return Illustration ? <Illustration /> : null;
+            return Illustration ? (
+              <Suspense fallback={<svg width="640" height="360" viewBox="0 0 640 360" className="w-full rounded-lg border border-border" aria-hidden="true" />}>
+                <Illustration />
+              </Suspense>
+            ) : null;
           })()}
           <div>
             <h3 className="font-display text-base font-semibold text-txt-1">

@@ -7,6 +7,33 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.191126.1-w] - 2026-11-19
+
+### Changed
+
+- Subject metadata changes resolve owners, collaborators and enrolled students in one query,
+  then invalidate their lists and the global catalog. Unrelated subject-list caches stay warm;
+  unknown membership retains broad invalidation as a fallback. Membership changes clear the
+  affected assistant's list. Multi-subject reorder uses one related-user query.
+- Subject list cache misses share in-flight reads within an instance. Short-lived Valkey leases
+  and atomic publish checks fence old fills after invalidation across instances; cache TTLs,
+  DB fallback, authorization and refresh intervals are unchanged. Other cache namespaces retain
+  their existing behavior.
+- Notification badge reads snooze and unread keys with one MGET, fetching only missing values.
+  Snooze changes invalidate both keys together; expiry and badge behavior are unchanged.
+- What's New lazy-loads the SVG for the displayed slide, preserving all 20 historical slides
+  and the carousel's navigation and dismissal behavior.
+- API internal version: 15.1.41. Public contracts and SDK shapes are unchanged.
+
+### Verification
+
+- API build, typecheck and lint pass. Full API suite: 1480 passed, 12 optional checks skipped.
+  Isolated local Valkey checks cover 40-read coalescing, user-key separation, invalidation
+  from another instance, expired leases, failures, targeted audience invalidation and snooze behavior.
+- Web build/typecheck/lint, locale/cycle audits, 283 unit tests and 15 browser scenarios pass.
+- Main What's New chunk: 55485 → 7168 raw bytes; 6774 → 2104 gzip bytes (about 69% less).
+  Cold login remains 67 JS files / 395 KiB gzip, without unrelated generated API clients.
+
 ## [2.191126-w] - 2026-11-19
 
 ### Changed
