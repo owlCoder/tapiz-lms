@@ -228,7 +228,7 @@ export function SessionAttendancePanel({
               <span className="text-txt-4">·</span>
               <span className="text-txt-3">{t("panel.absentHeader", { count: absentCount })}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="secondary" size="sm" icon={<RefreshCw size={14} />} loading={sessionQueries.fetching || rosterQueries.fetching} onClick={retry}>
                 {t("common.refresh", { ns: "common" })}
               </Button>
