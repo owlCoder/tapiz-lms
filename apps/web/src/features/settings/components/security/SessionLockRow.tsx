@@ -1,6 +1,6 @@
 import { Clock, FormError, Select } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { IDLE_LOCK_PRESETS_MINUTES, useAuth, useSessionLockSetting, useUpdateSessionLockSetting } from "../../../auth";
+import { IDLE_LOCK_DISABLED_MINUTES, IDLE_LOCK_PRESETS_MINUTES, useAuth, useSessionLockSetting, useUpdateSessionLockSetting } from "../../../auth";
 
 /** Assistant's inactivity lock: how long the app may stay idle before it asks for the password. */
 export function SessionLockRow() {
@@ -13,7 +13,7 @@ export function SessionLockRow() {
   const presets = IDLE_LOCK_PRESETS_MINUTES.filter((minutes) =>
     !data || (minutes >= data.minMinutes && minutes <= data.maxMinutes));
   // A value set outside the presets (still within the API bounds) stays selectable as itself.
-  const options = current !== undefined && !presets.some((minutes) => minutes === current)
+  const options = current !== undefined && current !== IDLE_LOCK_DISABLED_MINUTES && !presets.some((minutes) => minutes === current)
     ? [...presets, current].sort((a, b) => a - b)
     : [...presets];
   const label = (minutes: number) => minutes % 60 === 0
@@ -38,6 +38,7 @@ export function SessionLockRow() {
         onChange={(event) => mutation.mutate(Number(event.target.value))}
       >
         {current === undefined ? <option value="">{t("security.sessionLock.loading")}</option> : null}
+        <option value={IDLE_LOCK_DISABLED_MINUTES}>{t("security.sessionLock.off")}</option>
         {options.map((minutes) => <option key={minutes} value={minutes}>{label(minutes)}</option>)}
       </Select>
     </div>

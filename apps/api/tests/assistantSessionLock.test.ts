@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 // `AssistantAccountService` pulls in `shared/config`, which requires this at import time.
 process.env.JWT_SECRET = "test-secret";
 
-/** The inactivity lock is the assistant's own choice, bounded to 5 min .. 8 h by the service. */
 async function makeService(stored: number | null) {
   const writes: number[] = [];
   const repo = {
@@ -19,9 +18,9 @@ async function makeService(stored: number | null) {
 }
 
 test("returns the stored minutes with the bounds the client must respect", async () => {
-  const { service } = await makeService(30);
+  const { service } = await makeService(0);
   const result = await service.getSessionLock(1);
-  assert.deepEqual(result, { ok: true, value: { idleLockMinutes: 30, minMinutes: 5, maxMinutes: 480 } });
+  assert.deepEqual(result, { ok: true, value: { idleLockMinutes: 0, minMinutes: 5, maxMinutes: 480 } });
 });
 
 test("an unknown assistant is not found rather than a default", async () => {
@@ -30,9 +29,16 @@ test("an unknown assistant is not found rather than a default", async () => {
   assert.equal(result.ok, false);
 });
 
-test("accepts both bounds and rejects anything outside 5 min .. 8 h", async () => {
+test("accepts off and both timeout bounds, and rejects invalid values", async () => {
   const { service, writes } = await makeService(30);
-  for (const minutes of [5, 480]) assert.equal((await service.updateSessionLock(1, minutes)).ok, true);
-  for (const minutes of [4, 481, 720, 30.5]) assert.equal((await service.updateSessionLock(1, minutes)).ok, false);
-  assert.deepEqual(writes, [5, 480]);
+  const { updateAssistantSessionLockSchema } = await import("../src/presentation/schemas/auth/authSchemas");
+  for (const minutes of [0, 5, 480]) {
+    assert.equal(updateAssistantSessionLockSchema.safeParse({ idleLockMinutes: minutes }).success, true);
+    assert.equal((await service.updateSessionLock(1, minutes)).ok, true);
+  }
+  for (const minutes of [-1, 1, 4, 481, 720, 30.5]) {
+    assert.equal(updateAssistantSessionLockSchema.safeParse({ idleLockMinutes: minutes }).success, false);
+    assert.equal((await service.updateSessionLock(1, minutes)).ok, false);
+  }
+  assert.deepEqual(writes, [0, 5, 480]);
 });

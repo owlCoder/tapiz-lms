@@ -1,10 +1,9 @@
 // The assistant's own inactivity lock (Settings > Security), stored in the database. The value is
-// mirrored in localStorage per user so the lock check on a page refresh uses the chosen limit
-// immediately, before the request returns; otherwise an 8 h choice would lock at the 30 min default.
+// mirrored in localStorage per user so the lock check on a page refresh uses the chosen limit.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { authService } from "@tapizlabs/sdk/auth";
 
-export const DEFAULT_IDLE_LOCK_MINUTES = 30;
+export const IDLE_LOCK_DISABLED_MINUTES = 0;
 export const IDLE_LOCK_PRESETS_MINUTES = [5, 10, 15, 30, 60, 120, 240, 480] as const;
 
 export interface SessionLockSetting {
@@ -13,12 +12,15 @@ export interface SessionLockSetting {
   maxMinutes: number;
 }
 
-const queryKey = ["auth", "assistant-session-lock"] as const;
-const storageKey = (userId: number) => `idleLock:minutes:${userId}`;
+const sessionLockQueryKey = (userId: number | undefined) => ["auth", "assistant-session-lock", userId] as const;
+// Ignore the cached timeout from before existing accounts were reset to off.
+const storageKey = (userId: number) => `idleLock:setting:${userId}`;
 
 export function readStoredIdleLockMinutes(userId: number): number | null {
-  const stored = Number(localStorage.getItem(storageKey(userId)));
-  return Number.isInteger(stored) && stored > 0 ? stored : null;
+  const value = localStorage.getItem(storageKey(userId));
+  if (value === null) return null;
+  const stored = Number(value);
+  return Number.isInteger(stored) && stored >= 0 ? stored : null;
 }
 
 function storeIdleLockMinutes(userId: number, minutes: number): void {
@@ -27,7 +29,7 @@ function storeIdleLockMinutes(userId: number, minutes: number): void {
 
 export function useSessionLockSetting(userId: number | undefined, enabled: boolean) {
   return useQuery<SessionLockSetting>({
-    queryKey,
+    queryKey: sessionLockQueryKey(userId),
     enabled: enabled && userId !== undefined,
     queryFn: async () => {
       const { data } = await authService.getAssistantSessionLock();
@@ -40,6 +42,7 @@ export function useSessionLockSetting(userId: number | undefined, enabled: boole
 
 export function useUpdateSessionLockSetting(userId: number | undefined) {
   const qc = useQueryClient();
+  const queryKey = sessionLockQueryKey(userId);
   return useMutation({
     mutationFn: (minutes: number) => authService.updateAssistantSessionLock(minutes),
     // Optimistic with rollback, like the email preferences: the select springs back if it failed.

@@ -15,6 +15,9 @@
 
 
 export interface AuthUpdateAssistantSessionLockRequest {
+    /**
+     * 0 disables the inactivity lock. A timeout is 5 to 480 minutes.
+     */
     'idleLockMinutes': number;
 }
 

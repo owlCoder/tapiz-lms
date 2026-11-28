@@ -151,6 +151,7 @@
     "sessionLock": {
       "title": "Automatikus zárolás",
       "desc": "Ennyi inaktivitás után az alkalmazás zárolódik, és kéri a jelszavát.",
+      "off": "Kikapcsolva",
       "minutes": "{{count}} perc",
       "hours": "{{count}} óra",
       "saveError": "A beállítás nem lett mentve. Próbálja újra.",

@@ -151,6 +151,7 @@
     "sessionLock": {
       "title": "Automatsko zaključavanje",
       "desc": "Posle ovog vremena bez aktivnosti aplikacija se zaključava i traži lozinku.",
+      "off": "Isključeno",
       "minutes": "{{count}} min",
       "hours": "{{count}} h",
       "saveError": "Podešavanje nije sačuvano. Pokušajte ponovo.",

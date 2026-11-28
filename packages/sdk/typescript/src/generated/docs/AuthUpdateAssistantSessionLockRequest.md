@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**idleLockMinutes** | **number** |  | [default to undefined]
+**idleLockMinutes** | **number** | 0 disables the inactivity lock. A timeout is 5 to 480 minutes. | [default to undefined]
 
 ## Example
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DIGEST_CADENCES } from "../../../Domain/models/DigestCadence";
-import { IDLE_LOCK_MAX_MINUTES, IDLE_LOCK_MIN_MINUTES } from "../../../Domain/models/IdleLock";
+import { IDLE_LOCK_DISABLED_MINUTES, IDLE_LOCK_MAX_MINUTES, IDLE_LOCK_MIN_MINUTES, isValidIdleLockMinutes } from "../../../Domain/models/IdleLock";
 
 // Shared password rule. bcrypt reads only the first 72 *bytes* and silently ignores the rest, so the
 // limit is checked on the UTF-8 length: "ž" or Cyrillic letters take 2 bytes, emoji 4. max(72) stays
@@ -81,7 +81,12 @@ export const updateAssistantEmailPreferencesSchema = z.object({
 });
 
 export const updateAssistantSessionLockSchema = z.object({
-  idleLockMinutes: z.number().int().min(IDLE_LOCK_MIN_MINUTES).max(IDLE_LOCK_MAX_MINUTES),
+  idleLockMinutes: z.int().min(IDLE_LOCK_DISABLED_MINUTES).max(IDLE_LOCK_MAX_MINUTES)
+    .refine(isValidIdleLockMinutes)
+    .meta({
+      description: "0 disables the inactivity lock. A timeout is 5 to 480 minutes.",
+      not: { minimum: IDLE_LOCK_DISABLED_MINUTES + 1, maximum: IDLE_LOCK_MIN_MINUTES - 1 },
+    }),
 });
 
 /** Students have exactly one email preference today: how often they want their digest. */

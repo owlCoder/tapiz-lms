@@ -1,6 +1,5 @@
 // Locks the app for privileged roles after a period of inactivity, requiring a password re-entry.
-// Assistants choose the period in Settings (5 min to 8 h, stored in the database); faculty
-// managers and admins keep the 30 minute default.
+// Assistants can enable a timeout in Settings. Faculty managers and admins use 30 minutes.
 // Also locks proactively when the access token itself has expired (or is about to), so a staff
 // member who leaves a tab open for hours sees the same re-auth prompt on refocus instead of acting
 // on a stale dashboard and only discovering the dead token when a real request 401s.
@@ -9,9 +8,10 @@ import { jwtDecode } from "jwt-decode";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "./useAuth";
 import { STAFF_ROLES } from "../../../types/UserRole";
-import { DEFAULT_IDLE_LOCK_MINUTES, readStoredIdleLockMinutes, useSessionLockSetting } from "./useSessionLockSetting";
+import { IDLE_LOCK_DISABLED_MINUTES, readStoredIdleLockMinutes, useSessionLockSetting } from "./useSessionLockSetting";
 
 const CHECK_INTERVAL_MS = 30_000;
+const ADMIN_IDLE_LOCK_MINUTES = 30;
 const ACTIVITY_WRITE_THROTTLE_MS = 5_000;
 export const IDLE_LOCK_STORAGE_KEY = "idleLock:lastActivity";
 const STORAGE_KEY = IDLE_LOCK_STORAGE_KEY;
@@ -46,22 +46,27 @@ export function useIdleLock() {
   const isAssistant = user?.role === "assistant";
   const { data: setting } = useSessionLockSetting(user?.sub, enabled && isAssistant);
   const limitMinutes = isAssistant
-    ? setting?.idleLockMinutes ?? (user?.sub !== undefined ? readStoredIdleLockMinutes(user.sub) : null) ?? DEFAULT_IDLE_LOCK_MINUTES
-    : DEFAULT_IDLE_LOCK_MINUTES;
+    ? setting?.idleLockMinutes ?? (user?.sub !== undefined ? readStoredIdleLockMinutes(user.sub) : null) ?? IDLE_LOCK_DISABLED_MINUTES
+    : ADMIN_IDLE_LOCK_MINUTES;
   const idleLimitMs = limitMinutes * 60_000;
+  const idleLockEnabled = idleLimitMs > 0;
 
   // Locks immediately on load too, so a refresh can't bypass the lock.
-  const [locked, setLocked] = useState(() => {
-    if (!enabled) return false;
+  const [lockReason, setLockReason] = useState<"idle" | "expired" | null>(() => {
+    if (!enabled || !user) return null;
+    if (isTokenExpiredOrStale(user.token)) return "expired";
+    if (!idleLockEnabled) return null;
     const last = readLastActivity();
-    return (last !== null && Date.now() - last > idleLimitMs) || isTokenExpiredOrStale(user!.token);
+    return last !== null && Date.now() - last > idleLimitMs ? "idle" : null;
   });
+  if (!idleLockEnabled && lockReason === "idle") setLockReason(null);
+  const locked = lockReason === "expired" || (idleLockEnabled && lockReason === "idle");
   const lastWriteRef = useRef(0);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !user) return;
 
-    if (!locked) localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    if (idleLockEnabled && !locked) localStorage.setItem(STORAGE_KEY, String(Date.now()));
 
     const markActivity = () => {
       if (locked) return;
@@ -72,12 +77,13 @@ export function useIdleLock() {
     };
 
     const check = () => {
+      if (isTokenExpiredOrStale(user.token)) { setLockReason("expired"); return; }
+      if (!idleLockEnabled) return;
       const last = readLastActivity();
-      if (last !== null && Date.now() - last > idleLimitMs) { setLocked(true); return; }
-      if (user && isTokenExpiredOrStale(user.token)) setLocked(true);
+      if (last !== null && Date.now() - last > idleLimitMs) setLockReason("idle");
     };
 
-    ACTIVITY_EVENTS.forEach((ev) => window.addEventListener(ev, markActivity, { passive: true }));
+    if (idleLockEnabled) ACTIVITY_EVENTS.forEach((ev) => window.addEventListener(ev, markActivity, { passive: true }));
     const intervalId = setInterval(check, CHECK_INTERVAL_MS);
     // Tab-refocus is the actual failure mode being fixed: a background tab's `setInterval` is
     // throttled, so a 12h-idle tab would otherwise not notice its token died until the user
@@ -87,11 +93,11 @@ export function useIdleLock() {
     document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      ACTIVITY_EVENTS.forEach((ev) => window.removeEventListener(ev, markActivity));
+      if (idleLockEnabled) ACTIVITY_EVENTS.forEach((ev) => window.removeEventListener(ev, markActivity));
       clearInterval(intervalId);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [enabled, locked, user, idleLimitMs]);
+  }, [enabled, locked, user, idleLockEnabled, idleLimitMs]);
 
   // Recheck the current session without creating a login/2FA challenge.
   // Expired or revoked sessions are rejected by the API and handled by the SDK.
@@ -99,7 +105,7 @@ export function useIdleLock() {
     if (!user) return;
     await authService.unlockSession(password);
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
-    setLocked(false);
+    setLockReason(null);
   }, [user]);
 
   return { enabled, locked, unlock };

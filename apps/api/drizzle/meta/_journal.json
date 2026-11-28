@@ -50,6 +50,13 @@
       "when": 1792593836528,
       "tag": "0006_user_personalization",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1795893097286,
+      "tag": "0007_assistant_idle_lock_off_default",
+      "breakpoints": true
     }
   ]
 }

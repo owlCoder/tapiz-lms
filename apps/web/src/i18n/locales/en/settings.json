@@ -151,6 +151,7 @@
     "sessionLock": {
       "title": "Automatic lock",
       "desc": "After this much time without activity, the app locks and asks for your password.",
+      "off": "Off",
       "minutes": "{{count}} min",
       "hours": "{{count}} h",
       "saveError": "The setting was not saved. Please try again.",

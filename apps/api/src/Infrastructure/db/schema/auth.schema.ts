@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { mysqlTable, int, varchar, boolean, longtext, datetime, smallint, bigint, index, uniqueIndex } from "drizzle-orm/mysql-core";
+import { IDLE_LOCK_DISABLED_MINUTES } from "../../../Domain/models/IdleLock";
 import { faculties, universities, departments, chairs } from "./institution.schema";
 
 export const assistants = mysqlTable("assistants", {
@@ -34,8 +35,8 @@ export const assistants = mysqlTable("assistants", {
   // `sql/migrations/2026-07-29_digest_cadence.sql`; existing opted-in assistants are backfilled to
   // 'weekly' there, so nobody's digest changes on deploy.
   digestCadence:              varchar("digestCadence", { length: 10 }).notNull().default("off"),
-  // Minutes of inactivity before the web app locks (Domain/models/IdleLock.ts: 5 min to 8 h).
-  idleLockMinutes:            int("idle_lock_minutes").notNull().default(30),
+  // Minutes of inactivity before the web app locks, or zero for disabled.
+  idleLockMinutes:            int("idle_lock_minutes").notNull().default(IDLE_LOCK_DISABLED_MINUTES).$defaultFn(() => IDLE_LOCK_DISABLED_MINUTES),
 });
 
 export const students = mysqlTable("students", {
