@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "2.191126.1-w",
+  "version": "2.091226-w",
   "type": "module",
   "scripts": {
     "predev": "npm run build --workspace=@tapizlabs/ui",

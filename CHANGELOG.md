@@ -7,6 +7,13 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.091226-w] - 2026-12-09
+
+### Changed
+
+- Removed the session lock screen, inactivity timers and the automatic-lock setting for all web roles.
+- Removed the local token-expiry lock; API authentication and existing session refresh/revocation continue to govern session validity.
+
 ## [2.191126.1-w] - 2026-11-19
 
 ### Changed

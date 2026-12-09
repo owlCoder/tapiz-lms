@@ -1,4 +1,5 @@
 {
+  "v2_091226_session_lock_removed": "Megszűnt az automatikus munkamenetzárolás és a jelszó ismételt bekérése tétlenség után.",
   "v2_191126_1_cache": "Tantárgyak és értesítések gyorsabb megnyitása több felhasználó egyidejű munkája mellett.",
   "v2_191126_1_whats_new": "Az újdonságok gyorsabb megnyitása kevesebb letöltéssel.",
   "v2_191126_attendance": "Az aktív órák rendszeresen frissülnek, a korábbi jelenléti alkalmak pedig gombnyomással frissíthetők.",

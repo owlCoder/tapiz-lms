@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.091226-w",
+    "date": "2026-12-09",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "improved",
+        "key": "v2_091226_session_lock_removed"
+      }
+    ]
+  },
+  {
     "version": "2.191126.1-w",
     "date": "2026-11-19",
     "tag": "release",

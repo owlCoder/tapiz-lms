@@ -147,16 +147,7 @@
     "activityTitle": "Sessions and activity",
     "activityDesc": "Review the devices and locations where your account has been used.",
     "connectionsTitle": "Sign-in and connections",
-    "connectionsDesc": "Sign in on another device with a QR code and control connected app access.",
-    "sessionLock": {
-      "title": "Automatic lock",
-      "desc": "After this much time without activity, the app locks and asks for your password.",
-      "off": "Off",
-      "minutes": "{{count}} min",
-      "hours": "{{count}} h",
-      "saveError": "The setting was not saved. Please try again.",
-      "loading": "Loading…"
-    }
+    "connectionsDesc": "Sign in on another device with a QR code and control connected app access."
   },
   "sessions": {
     "current": "This device",

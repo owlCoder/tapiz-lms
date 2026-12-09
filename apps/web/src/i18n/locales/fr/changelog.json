@@ -1,4 +1,5 @@
 {
+  "v2_091226_session_lock_removed": "Suppression du verrouillage automatique de session et des demandes répétées de mot de passe après une période d’inactivité.",
   "v2_191126_1_cache": "Des matières et des notifications plus réactives lorsque plusieurs personnes utilisent Tapiz en même temps.",
   "v2_191126_1_whats_new": "Un accès plus rapide aux nouveautés avec moins de téléchargements.",
   "v2_191126_attendance": "Les cours actifs s’actualisent régulièrement ; les séances de présence passées peuvent être actualisées avec un bouton.",

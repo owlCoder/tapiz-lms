@@ -9,7 +9,6 @@ import { ConnectedAppsSection } from "../integrations/ConnectedAppsSection";
 import { PasskeysSection } from "./PasskeysSection";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { QrScannerModal } from "./QrScannerModal";
-import { SessionLockRow } from "./SessionLockRow";
 import { SignInHistorySection } from "./SignInHistorySection";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { SettingsDisclosure } from "../shared/SettingsDisclosure";
@@ -93,8 +92,6 @@ export function SecuritySection() {
           >
             <PasskeysSection />
           </SettingsDisclosure>
-
-          {isAssistant ? <SessionLockRow /> : null}
         </div>
       </SettingsPageSection>
 

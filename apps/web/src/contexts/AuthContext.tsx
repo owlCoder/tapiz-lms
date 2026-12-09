@@ -7,7 +7,6 @@ import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
 import { AuthContext } from "../features/auth/hooks/useAuth";
-import { IDLE_LOCK_STORAGE_KEY } from "../features/auth/hooks/useIdleLock";
 
 interface JwtClaims {
   sub: number;
@@ -108,10 +107,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("user", JSON.stringify(toStoredUser(authUser)));
     if (resolvedLogo) localStorage.setItem(FACULTY_LOGO_STORAGE_KEY, resolvedLogo);
     else localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
-    // A stale idle-lock timestamp from a previous session (one that ended without an explicit
-    // logout, e.g. token expiry or closing the tab) must not survive into a fresh login - otherwise
-    // useIdleLock's initializer reads that old timestamp and locks the app immediately post-login.
-    localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(authUser);
   };
 
@@ -122,9 +117,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // refresh present a credential belonging to a session the user deliberately ended.
     storeRefreshToken(null);
     localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
-    // Stale idle-lock timestamps must not survive a logout - otherwise the next login's
-    // useIdleLock initializer reads a leftover old timestamp and locks the app immediately.
-    localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(null);
   };
 

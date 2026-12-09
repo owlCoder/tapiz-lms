@@ -147,16 +147,7 @@
     "activityTitle": "Munkamenetek és aktivitás",
     "activityDesc": "Tekintse át az eszközöket és helyeket, ahol a fiókját használták.",
     "connectionsTitle": "Bejelentkezés és kapcsolatok",
-    "connectionsDesc": "Jelentkezzen be másik eszközön QR-kóddal, és kezelje a kapcsolt alkalmazásokat.",
-    "sessionLock": {
-      "title": "Automatikus zárolás",
-      "desc": "Ennyi inaktivitás után az alkalmazás zárolódik, és kéri a jelszavát.",
-      "off": "Kikapcsolva",
-      "minutes": "{{count}} perc",
-      "hours": "{{count}} óra",
-      "saveError": "A beállítás nem lett mentve. Próbálja újra.",
-      "loading": "Betöltés…"
-    }
+    "connectionsDesc": "Jelentkezzen be másik eszközön QR-kóddal, és kezelje a kapcsolt alkalmazásokat."
   },
   "sessions": {
     "current": "Ez az eszköz",

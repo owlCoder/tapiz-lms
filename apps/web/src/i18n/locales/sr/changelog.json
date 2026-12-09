@@ -1,4 +1,5 @@
 {
+  "v2_091226_session_lock_removed": "Uklonjeno je automatsko zaključavanje sesije i ponovno traženje lozinke posle neaktivnosti.",
   "v2_191126_1_cache": "Brže otvaranje predmeta i obaveštenja kada više korisnika radi istovremeno.",
   "v2_191126_1_whats_new": "Brže otvaranje novosti uz manje preuzimanja.",
   "v2_191126_attendance": "Aktivni časovi se redovno osvežavaju, a ranije termine prisustva možete osvežiti dugmetom.",

@@ -1,4 +1,5 @@
 {
+  "v2_091226_session_lock_removed": "Removed automatic session locking and repeated password prompts after inactivity.",
   "v2_191126_1_cache": "More responsive subject and notification views when many people are using Tapiz.",
   "v2_191126_1_whats_new": "Faster access to What’s New with fewer downloads.",
   "v2_191126_attendance": "Active classes refresh regularly, while past attendance sessions can be refreshed with a button.",

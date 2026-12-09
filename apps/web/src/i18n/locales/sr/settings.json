@@ -147,16 +147,7 @@
     "activityTitle": "Sesije i aktivnost",
     "activityDesc": "Proverite uređaje i mesta sa kojih je vaš nalog korišćen.",
     "connectionsTitle": "Prijava i povezivanja",
-    "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija.",
-    "sessionLock": {
-      "title": "Automatsko zaključavanje",
-      "desc": "Posle ovog vremena bez aktivnosti aplikacija se zaključava i traži lozinku.",
-      "off": "Isključeno",
-      "minutes": "{{count}} min",
-      "hours": "{{count}} h",
-      "saveError": "Podešavanje nije sačuvano. Pokušajte ponovo.",
-      "loading": "Učitavanje…"
-    }
+    "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija."
   },
   "sessions": {
     "current": "Ovaj uređaj",
