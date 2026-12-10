@@ -6,6 +6,7 @@ import type { ISuperAdminRepository } from "../../Domain/repositories/admin/ISup
 import { MessageCode } from "../../shared/errorCode";
 import { Result } from "../../shared/result";
 import { repoTry } from "./repoTry";
+import { hasUpdateValues } from "./shared/mysqlWrites";
 
 function rowToSuperAdmin(row: typeof superAdmins.$inferSelect): SuperAdmin {
   return {
@@ -64,7 +65,7 @@ export class SuperAdminRepository implements ISuperAdminRepository {
 
   update(id: number, data: Partial<Pick<SuperAdmin, "firstName" | "lastName" | "isActive">>): Promise<Result<void>> {
     return repoTry("SuperAdminRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(superAdmins).set(data).where(eq(superAdmins.id, id));
+      if (hasUpdateValues(data)) await this.db.update(superAdmins).set(data).where(eq(superAdmins.id, id));
       return;
     });
   }

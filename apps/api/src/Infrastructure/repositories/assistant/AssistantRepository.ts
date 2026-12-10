@@ -14,7 +14,7 @@ import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDt
 import { getAppLogger } from "../../logging/appLogger";
 import { rowToAssistant } from "../shared/domainRowMappers";
 import { repoTry } from "../repoTry";
-import { insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
+import { hasUpdateValues, insertAndReturn, updateAndReturn } from "../shared/mysqlWrites";
 
 export class AssistantRepository implements IAssistantRepository {
   constructor(private readonly db: Db) {}
@@ -101,7 +101,7 @@ export class AssistantRepository implements IAssistantRepository {
 
   updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>> {
     return repoTry("AssistantRepository.updateEmailPreferences", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(assistants).set(data).where(eq(assistants.id, id));
+      if (hasUpdateValues(data)) await this.db.update(assistants).set(data).where(eq(assistants.id, id));
       return;
     });
   }
@@ -191,7 +191,7 @@ export class AssistantRepository implements IAssistantRepository {
 
   updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
     return repoTry("AssistantRepository.updateInstitution", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(assistants).set(data).where(eq(assistants.id, id));
+      if (hasUpdateValues(data)) await this.db.update(assistants).set(data).where(eq(assistants.id, id));
       return;
     });
   }

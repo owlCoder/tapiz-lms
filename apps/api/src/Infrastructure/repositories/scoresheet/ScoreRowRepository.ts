@@ -9,7 +9,7 @@ import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
 import { MessageCode } from "../../../shared/errorCode";
 import { repoTry } from "../repoTry";
-import { insertAndReturn } from "../shared/mysqlWrites";
+import { hasUpdateValues, insertAndReturn } from "../shared/mysqlWrites";
 
 export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}
@@ -66,7 +66,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
 
   updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     return repoTry("ScoreRowRepository.updateRow", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
+      if (hasUpdateValues(data)) await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
       return;
     });
   }

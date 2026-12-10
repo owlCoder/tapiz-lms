@@ -1,5 +1,5 @@
 import { isDuplicateKeyError } from "../../shared/databaseErrors";
-import { insertAndReturn } from "./shared/mysqlWrites";
+import { hasUpdateValues, insertAndReturn } from "./shared/mysqlWrites";
 import { eq, asc } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { facultyManagers } from "../db/schema";
@@ -83,7 +83,7 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
 
   update(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>> {
     return repoTry("FacultyManagerRepository.update", MessageCode.INTERNAL_ERROR, async () => {
-      await this.db.update(facultyManagers).set(data).where(eq(facultyManagers.id, id));
+      if (hasUpdateValues(data)) await this.db.update(facultyManagers).set(data).where(eq(facultyManagers.id, id));
       return;
     });
   }

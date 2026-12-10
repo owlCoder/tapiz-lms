@@ -34,6 +34,11 @@ function idColumn<T extends MySqlTable>(table: T) {
   return id;
 }
 
+/** Drizzle skips `undefined` and throws "No values to set" when that leaves an update empty. */
+export function hasUpdateValues(data: object): boolean {
+  return Object.values(data).some((value) => value !== undefined);
+}
+
 /** Insert and re-read a row in one transaction using MySQL's generated id. */
 export async function insertAndReturn<T extends TableWithNumericId>(
   db: WriteHandle,
@@ -50,7 +55,10 @@ export async function insertAndReturn<T extends TableWithNumericId>(
   });
 }
 
-/** Lock matching rows, update by their captured ids, and re-read those ids before commit. */
+/**
+ * Lock matching rows, update by their captured ids, and re-read those ids before commit.
+ * With nothing to change the matching rows come back as they are.
+ */
 export async function updateAndReturn<T extends TableWithNumericId>(
   db: WriteHandle,
   table: T,
@@ -66,6 +74,7 @@ export async function updateAndReturn<T extends TableWithNumericId>(
   return db.transaction(async (tx) => {
     const rows = await tx.select().from(table).where(where).for("update");
     if (!rows.length) return [];
+    if (!hasUpdateValues(writable)) return rows as Row<T>[];
     const ids = rows.map((row) => signedId((row as Row<T> & { id: number }).id));
     await tx.update(table).set(writable).where(inArray(idColumn(table), ids));
     return await tx.select().from(table).where(inArray(idColumn(table), ids)) as Row<T>[];
