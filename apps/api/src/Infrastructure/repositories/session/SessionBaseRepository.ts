@@ -35,7 +35,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(and(eq(sessions.subject_id, subjectId), eq(sessions.isActive, true), gt(sessions.qrExpiresAt, sql`NOW()`)))
-        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType), asc(sessions.id));
       return rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined));
     });
   }
@@ -48,7 +48,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(sessions.subject_id, subjectId))
-        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+        .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType), asc(sessions.id));
       return rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined));
     });
   }
@@ -65,7 +65,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           .from(sessions)
           .innerJoin(assistants, eq(sessions.assistant_id, assistants.id))
           .where(eq(sessions.subject_id, subjectId))
-          .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
+          .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType), asc(sessions.id));
         return rows.map((r) => ({
           id: r.id, sessionNumber: r.sessionNumber, sessionType: r.sessionType as SessionType,
           isActive: r.isActive, createdAt: mysqlDate(r.createdAt).toISOString(),

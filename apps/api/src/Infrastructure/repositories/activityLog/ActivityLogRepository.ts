@@ -40,7 +40,7 @@ export class ActivityLogRepository implements IActivityLogRepository {
         .select()
         .from(activityLogs)
         .where(and(eq(activityLogs.assistantId, assistantId), gte(activityLogs.createdAt, since)))
-        .orderBy(desc(activityLogs.createdAt))
+        .orderBy(desc(activityLogs.createdAt), desc(activityLogs.id))
         .limit(query.limit)
         .offset(offset);
       return {
@@ -70,7 +70,7 @@ export class ActivityLogRepository implements IActivityLogRepository {
         .from(activityLogs)
         .innerJoin(assistants, eq(activityLogs.assistantId, assistants.id))
         .where(and(eq(assistants.facultyId, facultyId), gte(activityLogs.createdAt, since)))
-        .orderBy(desc(activityLogs.createdAt))
+        .orderBy(desc(activityLogs.createdAt), desc(activityLogs.id))
         .limit(query.limit)
         .offset(offset);
       return {

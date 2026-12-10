@@ -1,4 +1,4 @@
-import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
+import { and, asc, eq, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { decks, deckFolders, deckShares, assistants } from "../../db/schema";
 import type { Deck } from "../../../Domain/models/documents/Deck";
@@ -21,7 +21,7 @@ export class DeckRepository implements IDeckRepository {
   findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DeckTreeDto>> {
     return repoTry("DeckRepository.findTreeBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [folderRows, deckRows, folderShareRows, deckShareRows] = await Promise.all([
-        this.db.select().from(deckFolders).where(eq(deckFolders.subject_id, subjectId)),
+        this.db.select().from(deckFolders).where(eq(deckFolders.subject_id, subjectId)).orderBy(asc(deckFolders.sort_order), asc(deckFolders.id)),
         // The tree never needs slide bodies — only a count for the "N slajdova" label. Computing
         // it with JSON_LENGTH in SQL keeps the (potentially MB-sized) slides column out of
         // the result set entirely; loading it for every deck in the subject just to count would
@@ -43,7 +43,7 @@ export class DeckRepository implements IDeckRepository {
            */
           editing_by_assistant_id: sql<number | null>`CASE WHEN ${decks.editing_expires_at} > now() THEN ${decks.editing_by_assistant_id} END`,
           updatedAt: decks.updatedAt,
-        }).from(decks).where(eq(decks.subject_id, subjectId)),
+        }).from(decks).where(eq(decks.subject_id, subjectId)).orderBy(asc(decks.sort_order), asc(decks.id)),
         this.db
           .select({
             folder_id: deckShares.folder_id,

@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, inArray, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, count, eq, gt, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
   questionBanks,
@@ -159,7 +159,7 @@ export async function loadDeleteSummary(
     .where(inArray(quizQuestions.question_id, bankQuestionIds));
 
   const [{ total }] = await db
-    .select({ total: sql<number>`cast(count(*) as integer)` })
+    .select({ total: count() })
     .from(quizAttempts)
     .where(and(
       inArray(quizAttempts.quiz_id, quizIdsForBank),

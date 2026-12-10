@@ -10,7 +10,7 @@ export const contentDrafts = mysqlTable("content_drafts", {
   entityNullGuard: int("entity_null_guard").generatedAlwaysAs(sql`IF(entity_id IS NULL, 1, NULL)`, { mode: "virtual" }),
   assistantId: int("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   subjectId:   int("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
-  content:     json("content").notNull().default({}), // { title?, body?, fields?, etc. }
+  content:     json("content").notNull().default({}).$defaultFn(() => ({})), // { title?, body?, fields?, etc. }
   createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   updatedAt:   datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   expiresAt:   datetime("expires_at", { mode: "date", fsp: 6 }).notNull().default(sql`(CURRENT_TIMESTAMP(6) + INTERVAL 7 DAY)`).$defaultFn(() => new Date(Date.now() + 7 * 86_400_000)),

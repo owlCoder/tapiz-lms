@@ -13,6 +13,9 @@ test("hand-written retention and API usage queries run on MySQL without deleting
   const { RetentionRepository } = await import("../src/Infrastructure/repositories/maintenance/RetentionRepository");
   const { ApiUsageRepository } = await import("../src/Infrastructure/repositories/apiUsage/ApiUsageRepository");
   const { DataQualityRemediationRepository } = await import("../src/Infrastructure/repositories/dataQuality/DataQualityRemediationRepository");
+  const { NotificationBaseRepository } = await import("../src/Infrastructure/repositories/notification/NotificationBaseRepository");
+  const { writeScoreCellsForColumn } = await import("../src/Infrastructure/cache/quizSubmitScoreSync");
+  const { loadDeleteSummary } = await import("../src/Infrastructure/repositories/knowledge/questionBankMutationHelpers");
   let keyId: number | undefined;
   let runId: number | undefined;
   try {
@@ -29,6 +32,20 @@ test("hand-written retention and API usage queries run on MySQL without deleting
     assert.equal(await retention.deleteActivityLogsBatch(months, 10), 0);
     assert.equal(await retention.deleteAuditLogsBatch(months, 10), 0);
     assert.equal(await retention.deleteNotificationsBatch(months, 10), 0);
+
+    // INSERT ... SELECT upserts: ids that match nothing still make the server resolve every column.
+    const notifications = new NotificationBaseRepository(db);
+    for (const result of [await notifications.markAllRead(-1), await notifications.markOneRead(-1, -1)]) {
+      if (!result.ok) throw result.error.cause;
+    }
+
+    // A student who does not exist: the quiz score flush runs its INSERT ... SELECT and stops there.
+    const flushed = await writeScoreCellsForColumn(-1, -1, [{ studentId: -1, score: 1 }], {
+      db, scoreCellRepo: {} as never, logger: { warn: () => {}, error: () => {} } as never,
+    });
+    assert.equal(flushed.rowsResolved, 0);
+
+    assert.equal((await loadDeleteSummary(db, -1)).totalAttempts, 0);
 
     const usage = new ApiUsageRepository(db);
     const to = new Date();

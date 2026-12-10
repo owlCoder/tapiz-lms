@@ -101,14 +101,14 @@ export const quizAttempts = mysqlTable("quiz_attempts", {
   id:            int("id").autoincrement().primaryKey(),
   quiz_id:       int("quiz_id").notNull().references(() => quizzes.id, { onDelete: "cascade" }),
   student_id:    int("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
-  questionOrder: json("questionOrder").notNull().default([]),
-  optionOrders:  json("optionOrders").notNull().default({}),
+  questionOrder: json("questionOrder").notNull().default([]).$defaultFn(() => []),
+  optionOrders:  json("optionOrders").notNull().default({}).$defaultFn(() => ({})),
   startedAt:     datetime("startedAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   submittedAt:   datetime("submittedAt", { mode: "date", fsp: 6 }),
   activeAttemptGuard: int("active_attempt_guard").generatedAlwaysAs(sql`IF(submittedAt IS NULL, 1, NULL)`, { mode: "virtual" }),
   score:         double("score"),
   maxScore:      double("maxScore"),
-  draftAnswers:  json("draftAnswers").default({}),
+  draftAnswers:  json("draftAnswers").default({}).$defaultFn(() => ({})),
   /**
    * How many times the student left the attempt while lockdown mode was on (#41).
    *
@@ -129,7 +129,7 @@ export const quizAttempts = mysqlTable("quiz_attempts", {
    * max 1 per warm instance) is the binding constraint during an exam when the whole class is
    * active at once.
    */
-  focusEvents:   json("focusEvents").$type<AttemptFocusEvent[]>().notNull().default([]),
+  focusEvents:   json("focusEvents").$type<AttemptFocusEvent[]>().notNull().default([]).$defaultFn(() => []),
 }, (t) => [
   index("idx_quiz_attempts_student").on(t.student_id),
   uniqueIndex("uq_quiz_attempt_active").on(t.quiz_id, t.student_id, t.activeAttemptGuard),
@@ -141,7 +141,7 @@ export const attemptAnswers = mysqlTable("attempt_answers", {
   id:              int("id").autoincrement().primaryKey(),
   attempt_id:      int("attempt_id").notNull().references(() => quizAttempts.id, { onDelete: "cascade" }),
   question_id:     int("question_id").notNull().references(() => questions.id, { onDelete: "cascade" }),
-  selectedOptions: json("selectedOptions").notNull().default([]),
+  selectedOptions: json("selectedOptions").notNull().default([]).$defaultFn(() => []),
 }, (t) => [
   index("idx_attempt_answers_attempt").on(t.attempt_id),
   uniqueIndex("idx_attempt_answers_unique").on(t.attempt_id, t.question_id),
@@ -157,7 +157,7 @@ export const practicalActivities = mysqlTable("practical_activities", {
   visibleFrom:      datetime("visibleFrom", { mode: "date", fsp: 6 }),
   uploadsOpenAt:    datetime("uploadsOpenAt", { mode: "date", fsp: 6 }),
   uploadsCloseAt:   datetime("uploadsCloseAt", { mode: "date", fsp: 6 }),
-  allowedMimeTypes: json("allowedMimeTypes").notNull().default([]),
+  allowedMimeTypes: json("allowedMimeTypes").notNull().default([]).$defaultFn(() => []),
   maxFileSizeMb:    smallint("maxFileSizeMb").notNull().default(10),
   scoreColumnId:    int("scoreColumnId"),
   createdAt:        datetime("createdAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),

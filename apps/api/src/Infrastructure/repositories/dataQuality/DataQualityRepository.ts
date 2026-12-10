@@ -45,7 +45,7 @@ export class DataQualityRepository implements IDataQualityRepository {
 
   async findRunning(scope: DataQualityScope): Promise<Result<DataQualityRun | null>> {
     return repoTry("DataQualityRepository.findRunning", MessageCode.INTERNAL_ERROR, async () => {
-      const [row] = await this.db.select().from(dataQualityRuns).where(and(eq(dataQualityRuns.status, "running"), ...scopeConditions(scope))).orderBy(desc(dataQualityRuns.startedAt)).limit(1);
+      const [row] = await this.db.select().from(dataQualityRuns).where(and(eq(dataQualityRuns.status, "running"), ...scopeConditions(scope))).orderBy(desc(dataQualityRuns.startedAt), desc(dataQualityRuns.id)).limit(1);
       return row ? runModel(row) : null;
     });
   }
@@ -55,7 +55,7 @@ export class DataQualityRepository implements IDataQualityRepository {
       return this.db.transaction(async (tx) => {
         const [existing] = await tx.select().from(dataQualityRuns)
           .where(and(eq(dataQualityRuns.status, "running"), ...scopeConditions(scope)))
-          .orderBy(desc(dataQualityRuns.startedAt)).limit(1);
+          .orderBy(desc(dataQualityRuns.startedAt), desc(dataQualityRuns.id)).limit(1);
         if (existing) return { run: runModel(existing), created: false };
         try {
           const row = await insertAndReturn(tx, dataQualityRuns, { universityId: scope.universityId ?? null, facultyId: scope.facultyId ?? null, initiatedBy: actorId, status: "running" });
@@ -82,7 +82,7 @@ export class DataQualityRepository implements IDataQualityRepository {
     return repoTry("DataQualityRepository.listRuns", MessageCode.INTERNAL_ERROR, async () => {
       const where = scopeConditions(scope);
       const [{ count }] = await this.db.select({ count: sql<number>`count(*)` }).from(dataQualityRuns).where(and(...where));
-      const rows = await this.db.select().from(dataQualityRuns).where(and(...where)).orderBy(desc(dataQualityRuns.startedAt)).limit(limit).offset((page - 1) * limit);
+      const rows = await this.db.select().from(dataQualityRuns).where(and(...where)).orderBy(desc(dataQualityRuns.startedAt), desc(dataQualityRuns.id)).limit(limit).offset((page - 1) * limit);
       return { data: rows.map(runModel), total: count, page, limit, totalPages: Math.ceil(count / limit) };
     });
   }
@@ -188,7 +188,7 @@ export class DataQualityRepository implements IDataQualityRepository {
       if (filters.entityType) conditions.push(eq(dataQualityExceptions.entityType, filters.entityType));
       const where = and(...conditions);
       const [{ count }] = await this.db.select({ count: sql<number>`count(*)` }).from(dataQualityExceptions).where(where);
-      const rows = await this.db.select().from(dataQualityExceptions).where(where).orderBy(desc(dataQualityExceptions.lastSeenAt)).limit(filters.limit).offset((filters.page - 1) * filters.limit);
+      const rows = await this.db.select().from(dataQualityExceptions).where(where).orderBy(desc(dataQualityExceptions.lastSeenAt), desc(dataQualityExceptions.id)).limit(filters.limit).offset((filters.page - 1) * filters.limit);
       return { data: rows.map(exceptionModel), total: count, page: filters.page, limit: filters.limit, totalPages: Math.ceil(count / filters.limit) };
     });
   }

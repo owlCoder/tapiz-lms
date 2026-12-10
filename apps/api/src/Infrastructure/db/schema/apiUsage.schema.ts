@@ -30,7 +30,7 @@ export const apiUsageQuotas = mysqlTable("api_usage_quotas", {
   id: int("id").autoincrement().primaryKey(),
   apiKeyId: int("api_key_id").notNull().unique().references(() => apiKeys.id, { onDelete: "cascade" }),
   monthlyRequestBudget: bigint("monthly_request_budget", { mode: "number" }).notNull(),
-  warningThresholds: json("warning_thresholds").$type<number[]>().notNull().default([75, 90, 100]),
+  warningThresholds: json("warning_thresholds").$type<number[]>().notNull().default([75, 90, 100]).$defaultFn(() => [75, 90, 100]),
   enabled: boolean("enabled").notNull().default(true),
   createdBy: int("created_by").notNull(),
   createdAt: datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),

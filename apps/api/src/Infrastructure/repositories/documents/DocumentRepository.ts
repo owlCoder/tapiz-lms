@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, or, lt, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { documents, documentFolders, documentShares, assistants } from "../../db/schema";
 import type { Document } from "../../../Domain/models/documents/Document";
@@ -23,7 +23,8 @@ export class DocumentRepository implements IDocumentRepository {
   findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>> {
     return repoTry("DocumentRepository.findTreeBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [folderRows, docRows, folderShareRows, docShareRows] = await Promise.all([
-        this.db.select().from(documentFolders).where(eq(documentFolders.subject_id, subjectId)),
+        this.db.select().from(documentFolders).where(eq(documentFolders.subject_id, subjectId))
+          .orderBy(asc(documentFolders.sort_order), asc(documentFolders.id)),
         // Tree view only needs these 6 columns (see buildDocumentTree's docRows param) — the
         // jsonb content/header/footer/page config columns are large and unused here; loading
         // them for every document in the subject just to discard them is wasted I/O.
@@ -41,7 +42,8 @@ export class DocumentRepository implements IDocumentRepository {
            */
           editing_by_assistant_id: sql<number | null>`CASE WHEN ${documents.editing_expires_at} > now() THEN ${documents.editing_by_assistant_id} END`,
           updatedAt: documents.updatedAt,
-        }).from(documents).where(eq(documents.subject_id, subjectId)),
+        }).from(documents).where(eq(documents.subject_id, subjectId))
+          .orderBy(asc(documents.sort_order), asc(documents.id)),
         this.db
           .select({
             folder_id: documentShares.folder_id,

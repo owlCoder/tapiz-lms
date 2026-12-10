@@ -55,6 +55,8 @@ test("native MySQL writes, concurrency, collation and reviewed schema constraint
       assert.deepEqual(await db.select().from(probe).where(eq(probe.label, "rollback")), []);
     });
     await t.test("conditional uniqueness, FK actions and exam invariants are enforced by MySQL", async () => {
+      const [[server]] = await pool.query<any[]>("SELECT VERSION() version");
+      const checksEnforced = !String(server.version).includes("TiDB");
       const rollback = new Error("intentional schema rollback");
       await assert.rejects(db.transaction(async (tx) => {
         const owner = await insertAndReturn(tx, assistants, { email: "mysql-probe-owner@example.invalid", passwordHash: "synthetic", firstName: "Synthetic" });
@@ -76,7 +78,8 @@ test("native MySQL writes, concurrency, collation and reviewed schema constraint
         await assert.rejects(tx.delete(assistants).where(eq(assistants.id, finalizer.id)), isForeignKeyError);
         await tx.delete(courseDesigns).where(eq(courseDesigns.subjectId, subject.id));
         const paper = { subject_id: subject.id, title: "Synthetic", bank_id: -1, seed: "test", variant_count: 1, snapshot_hash: "test", export_metadata: { answerKey: { format: "json" as const, status: "pending" as const, contentHash: "", generatedAt: null }, printPackage: { format: "json" as const, status: "pending" as const, contentHash: "", generatedAt: null } }, created_by: owner.id };
-        await assert.rejects(insertAndReturn(tx, examPaperPackages, { ...paper, finalized_by: finalizer.id }));
+        // TiDB ignores CHECK constraints unless tidb_enable_check_constraint was on at CREATE TABLE.
+        if (checksEnforced) await assert.rejects(insertAndReturn(tx, examPaperPackages, { ...paper, finalized_by: finalizer.id }));
         const finalized = await insertAndReturn(tx, examPaperPackages, { ...paper, status: "finalized", finalized_by: finalizer.id, finalized_at: new Date() });
         await tx.delete(assistants).where(eq(assistants.id, finalizer.id));
         const [preserved] = await tx.select().from(examPaperPackages).where(eq(examPaperPackages.id, finalized.id));

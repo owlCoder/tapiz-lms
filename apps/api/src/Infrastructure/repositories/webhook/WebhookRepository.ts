@@ -120,7 +120,7 @@ export class WebhookRepository implements IWebhookRepository {
     return repoTry("WebhookRepository.listDeliveries", MessageCode.INTERNAL_ERROR, async () => {
       const endpoint = await this.db.select({ id: webhookEndpoints.id }).from(webhookEndpoints).where(and(scopeCondition(scope), eq(webhookEndpoints.id, endpointId))).limit(1);
       if (!endpoint.length) return { data: [], total: 0, page, limit, totalPages: 0 };
-      const rows = await this.db.select({ delivery: webhookDeliveries, event: outboxEvents }).from(webhookDeliveries).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(eq(webhookDeliveries.endpointId, endpointId)).orderBy(desc(webhookDeliveries.createdAt)).limit(limit).offset((page - 1) * limit);
+      const rows = await this.db.select({ delivery: webhookDeliveries, event: outboxEvents }).from(webhookDeliveries).innerJoin(outboxEvents, eq(webhookDeliveries.outboxEventId, outboxEvents.id)).where(eq(webhookDeliveries.endpointId, endpointId)).orderBy(desc(webhookDeliveries.createdAt), desc(webhookDeliveries.id)).limit(limit).offset((page - 1) * limit);
       const [{ count }] = await this.db.select({ count: sql<number>`count(*)` }).from(webhookDeliveries).where(eq(webhookDeliveries.endpointId, endpointId));
       return { data: rows.map(deliveryModel), total: count, page, limit, totalPages: Math.ceil(count / limit) };
     });

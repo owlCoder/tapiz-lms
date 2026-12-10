@@ -47,7 +47,7 @@ export class TeamRepository implements ITeamRepository {
       .from(projectTeamMembers)
       .innerJoin(students, eq(projectTeamMembers.student_id, students.id))
       .where(inArray(projectTeamMembers.team_id, teamIds))
-      .orderBy(asc(students.lastName), asc(students.firstName));
+      .orderBy(asc(students.lastName), asc(students.firstName), asc(students.id));
     for (const { teamId, ...member } of rows) {
       const list = byTeam.get(teamId) ?? [];
       list.push(member);

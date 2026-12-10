@@ -117,7 +117,7 @@ Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touc
 
 ## Migrations / schema state
 
-The API runs only on MySQL 8.4 (`utf8mb4_0900_bin`, case- and accent-sensitive like the old PostgreSQL text equality; DATETIME(6) in UTC). Drizzle schema files `src/Infrastructure/db/schema/*.ts` are the source of truth; **versioned migrations** in `drizzle/` are how schema reaches any shared database.
+Production behaves as **TiDB** (since 2026-12); local development and CI run MySQL 8.4, so every statement must work on both (`utf8mb4_0900_bin`, case- and accent-sensitive like the old PostgreSQL text equality; DATETIME(6) in UTC). Drizzle schema files `src/Infrastructure/db/schema/*.ts` are the source of truth; **versioned migrations** in `drizzle/` are how schema reaches any shared database.
 
 - Change the schema, then `npm run db:generate -- --name <change>` and review the generated SQL before committing it. Apply with `npm run db:migrate` (or Drizzle's `migrate()`); `__drizzle_migrations` records what ran.
 - `npm run db:push` is refused unless `DRIZZLE_PUSH=true` **and** the target is the local stack (`drizzle.config.ts`). Never use push against a shared database.
@@ -125,6 +125,8 @@ The API runs only on MySQL 8.4 (`utf8mb4_0900_bin`, case- and accent-sensitive l
 - MySQL specifics the repositories rely on: no `RETURNING` (use `insertAndReturn`/`updateAndReturn`/`deleteAndReturn` in `repositories/shared/mysqlWrites.ts`); no `ILIKE` (use `ilike` from `repositories/shared/mysqlSearch.ts`); raw `db.execute()` returns `[rows, fields]` (`mysqlRows`, `mysqlAffectedRows`) and DATETIME strings (`mysqlDate`); identifiers are unquoted or backticked, never PostgreSQL double quotes; conditional/partial uniques are generated guard columns.
 - Production moved from PostgreSQL to this MySQL schema on 2026-10-21 (19 core tables copied and verified; the rest started empty). The old PostgreSQL database is no longer used by any code.
 - Cleanup jobs run through `POST /retention/run` (see `RETENTION.md`). The former pg_cron jobs were removed with PostgreSQL; their stricter deletion windows were not reimplemented.
+
+TiDB differences that have broken production: no `SKIP LOCKED`, no subquery inside `JOIN ... ON`, no `utf8mb4_0900_as_ci`, no literal expression defaults on JSON/TEXT columns (give the column a `$defaultFn` as well), `CHECK` constraints ignored unless `tidb_enable_check_constraint` was on at table creation. Rows without `ORDER BY` come back in no particular order, so order every list and end paginated sorts on a unique column. `npm run test:tidb` (Docker, `mysql` client, `redis-server`) runs the integration tests and every route against a throwaway TiDB; run it after changing SQL or the schema.
 
 Checks for MySQL-specific behaviour: `TAPIZ_MYSQL_TEST=1` runs `tests/*.integration.test.ts` against the disposable `tapiz_runtime_test` database (CI starts one).
 

@@ -86,7 +86,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       const [[{ total }], rows] = await Promise.all([
         this.db.select({ total: count() }).from(students).where(where),
         this.db.select(PUBLIC_COLS).from(students).where(where)
-          .orderBy(primaryOrder, secondaryOrder)
+          .orderBy(primaryOrder, secondaryOrder, asc(students.id))
           .limit(query.limit).offset((query.page - 1) * query.limit),
       ]);
 

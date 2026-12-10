@@ -68,7 +68,7 @@ export class AuditRepository implements IAuditRepository {
         .select()
         .from(auditLogs)
         .where(where)
-        .orderBy(desc(auditLogs.createdAt))
+        .orderBy(desc(auditLogs.createdAt), desc(auditLogs.id))
         .limit(limit)
         .offset(offset);
 

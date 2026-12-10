@@ -51,14 +51,14 @@ export class AttendanceQueryService implements IReportQueryRepository {
                  COUNT(DISTINCT se.sessionType, se.sessionNumber) AS attended
           FROM student_subjects ss
           JOIN students st ON st.id = ss.student_id
-          LEFT JOIN attendances a
+          -- Nested join, not a subquery in ON: TiDB rejects the latter.
+          LEFT JOIN (attendances a INNER JOIN sessions se ON se.id = a.session_id)
             ON  a.student_id = st.id
-            AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = ${subjectId})
-          LEFT JOIN sessions se ON se.id = a.session_id
+            AND se.subject_id = ${subjectId}
           WHERE ss.subject_id = ${subjectId}
           GROUP BY st.id, st.firstName, st.lastName,
                    st.indexNumber, st.smer, st.enrollmentYear
-          ORDER BY attended ASC`,
+          ORDER BY attended ASC, st.lastName ASC, st.firstName ASC, st.id ASC`,
     );
     return (rows as unknown as Array<Record<string, unknown>>).map((r) => ({
       studentId: asNumber(r.studentId),
@@ -117,14 +117,14 @@ export class AttendanceQueryService implements IReportQueryRepository {
                  COUNT(DISTINCT se.sessionType, se.sessionNumber) AS attended
           FROM student_subjects ss
           JOIN students st ON st.id = ss.student_id
-          LEFT JOIN attendances a
+          -- Nested join, not a subquery in ON: TiDB rejects the latter.
+          LEFT JOIN (attendances a INNER JOIN sessions se ON se.id = a.session_id)
             ON  a.student_id = st.id
-            AND a.session_id IN (SELECT id FROM sessions WHERE subject_id = ss.subject_id)
-          LEFT JOIN sessions se ON se.id = a.session_id
+            AND se.subject_id = ss.subject_id
           WHERE ss.subject_id IN (${idList})
           GROUP BY ss.subject_id, st.id, st.firstName, st.lastName,
                    st.indexNumber, st.smer, st.enrollmentYear
-          ORDER BY attended ASC`,
+          ORDER BY attended ASC, st.lastName ASC, st.firstName ASC, st.id ASC`,
     );
     const map = new Map<number, EnrolledRow[]>();
     for (const r of rows as unknown as Array<Record<string, unknown>>) {

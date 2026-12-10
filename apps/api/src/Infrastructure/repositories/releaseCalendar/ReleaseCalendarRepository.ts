@@ -40,7 +40,7 @@ export class ReleaseCalendarRepository implements IReleaseCalendarRepository {
   async list(tenant: CalendarTenant, actor: ReleaseCalendarActor, range: { startsAt: Date; endsAt: Date; subjectId?: number }) {
     return dbTry("ReleaseCalendarRepository.list", async () => {
       const db = getDb(tenant);
-      const rows = await db.select({ entry: releaseCalendarEntries }).from(releaseCalendarEntries).innerJoin(subjects, eq(releaseCalendarEntries.subjectId, subjects.id)).innerJoin(assistants, eq(subjects.assistant_id, assistants.id)).where(and(subjectFilter(actor), gte(releaseCalendarEntries.releaseAt, range.startsAt), lte(releaseCalendarEntries.releaseAt, range.endsAt), range.subjectId === undefined ? undefined : eq(releaseCalendarEntries.subjectId, range.subjectId))).orderBy(asc(releaseCalendarEntries.releaseAt));
+      const rows = await db.select({ entry: releaseCalendarEntries }).from(releaseCalendarEntries).innerJoin(subjects, eq(releaseCalendarEntries.subjectId, subjects.id)).innerJoin(assistants, eq(subjects.assistant_id, assistants.id)).where(and(subjectFilter(actor), gte(releaseCalendarEntries.releaseAt, range.startsAt), lte(releaseCalendarEntries.releaseAt, range.endsAt), range.subjectId === undefined ? undefined : eq(releaseCalendarEntries.subjectId, range.subjectId))).orderBy(asc(releaseCalendarEntries.releaseAt), asc(releaseCalendarEntries.id));
       return rows.map(({ entry }) => model(entry));
     });
   }
@@ -91,7 +91,7 @@ export class ReleaseCalendarRepository implements IReleaseCalendarRepository {
         ...withType("practical", practicalRows),
         ...withType("document", documentRows),
         ...withType("deck", deckRows),
-      ].sort((a, b) => a.contentType.localeCompare(b.contentType) || a.title.localeCompare(b.title));
+      ].sort((a, b) => a.contentType.localeCompare(b.contentType) || a.title.localeCompare(b.title) || a.contentId - b.contentId);
     });
   }
 

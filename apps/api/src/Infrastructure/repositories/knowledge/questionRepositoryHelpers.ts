@@ -166,7 +166,7 @@ export async function loadPagedQuestionDetails(
   const [[{ total }], questionRows] = await Promise.all([
     db.select({ total: count(questions.id) }).from(questions).where(where),
     db.select().from(questions).where(where)
-      .orderBy(asc(questions.position))
+      .orderBy(asc(questions.position), asc(questions.id))
       .limit(query.limit)
       .offset((query.page - 1) * query.limit),
   ]);

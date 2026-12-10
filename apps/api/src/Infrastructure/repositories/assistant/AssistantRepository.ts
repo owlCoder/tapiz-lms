@@ -36,7 +36,7 @@ export class AssistantRepository implements IAssistantRepository {
         .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email })
         .from(assistants)
         .where(eq(assistants.isActive, true))
-        .orderBy(asc(assistants.lastName));
+        .orderBy(asc(assistants.lastName), asc(assistants.id));
       return rows;
     });
   }
@@ -169,7 +169,7 @@ export class AssistantRepository implements IAssistantRepository {
         })
           .from(assistants)
           .where(where)
-          .orderBy(asc(assistants.lastName))
+          .orderBy(asc(assistants.lastName), asc(assistants.id))
           .limit(query.limit)
           .offset((query.page - 1) * query.limit),
       ]);
@@ -184,7 +184,7 @@ export class AssistantRepository implements IAssistantRepository {
         .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email, isActive: assistants.isActive, departmentId: assistants.departmentId, chairId: assistants.chairId })
         .from(assistants)
         .where(eq(assistants.facultyId, facultyId))
-        .orderBy(asc(assistants.lastName));
+        .orderBy(asc(assistants.lastName), asc(assistants.id));
       return rows;
     });
   }

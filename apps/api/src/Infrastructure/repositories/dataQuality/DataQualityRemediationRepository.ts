@@ -201,7 +201,7 @@ export class DataQualityRemediationRepository implements IDataQualityRemediation
     return repoTry("DataQualityRemediationRepository.list", MessageCode.INTERNAL_ERROR, async () => {
       const where = scopeConditions(scope);
       const [{ count }] = await this.db.select({ count: sql<number>`count(*)` }).from(dataQualityRemediationRuns).where(and(...where));
-      const rows = await this.db.select().from(dataQualityRemediationRuns).where(and(...where)).orderBy(desc(dataQualityRemediationRuns.createdAt)).limit(limit).offset((page - 1) * limit);
+      const rows = await this.db.select().from(dataQualityRemediationRuns).where(and(...where)).orderBy(desc(dataQualityRemediationRuns.createdAt), desc(dataQualityRemediationRuns.id)).limit(limit).offset((page - 1) * limit);
       return { data: rows.map(runModel), total: count, page, limit, totalPages: Math.ceil(count / limit) };
     });
   }

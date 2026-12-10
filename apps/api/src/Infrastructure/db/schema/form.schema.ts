@@ -41,7 +41,7 @@ export const formQuestions = mysqlTable("form_questions", {
   label:     varchar("label", { length: 300 }).notNull(),
   type:      varchar("type", { length: 20 }).notNull().default("text"),
   required:  boolean("required").notNull().default(false),
-  options:   json("options").$type<string[]>().default([]),
+  options:   json("options").$type<string[]>().default([]).$defaultFn(() => []),
   position:  int("position").notNull().default(0),
   condition: json("condition").$type<QuestionCondition | null>(),
   createdAt: datetime("createdAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
@@ -54,7 +54,7 @@ export const formResponses = mysqlTable("form_responses", {
   formId:      int("form_id").notNull().references(() => forms.id, { onDelete: "cascade" }),
   // Set when an authenticated student submits (Google-Forms style); null for anonymous public-token submits.
   studentId:   int("student_id").references(() => students.id, { onDelete: "set null" }),
-  answers:     json("answers").notNull().default({}),
+  answers:     json("answers").notNull().default({}).$defaultFn(() => ({})),
   submittedAt: datetime("submittedAt", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   ip:          varchar("ip", { length: 45 }),
 }, (t) => [

@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src api",
     "test": "tsx --import ./tests/testLifecycle.ts --test \"tests/**/*.test.ts\"",
+    "test:tidb": "bash scripts/local/tidbCheck.sh",
     "test:e2e": "tsx --test tests/e2e/smoke.e2e.ts",
     "test:e2e:refresh-continuity": "tsx --test tests/e2e/refreshContinuityAcrossPromotion.e2e.ts",
     "check:env": "node scripts/checkRequiredEnv.mjs",

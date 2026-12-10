@@ -96,7 +96,7 @@ export class MaterialRepository implements IMaterialRepository {
           })
           .from(materials)
           .where(condition)
-          .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
+          .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt), desc(materials.id))
           .limit(limit)
           .offset((page - 1) * limit),
       ]);
@@ -137,7 +137,7 @@ export class MaterialRepository implements IMaterialRepository {
         })
         .from(materials)
         .where(condition)
-        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt));
+        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt), desc(materials.id));
 
       const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 

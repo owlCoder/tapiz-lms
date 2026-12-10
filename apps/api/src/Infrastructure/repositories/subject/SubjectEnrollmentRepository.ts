@@ -107,7 +107,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
           .from(studentSubjects)
           .innerJoin(students, eq(studentSubjects.student_id, students.id))
           .where(where)
-          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber), asc(students.id))
           .limit(query.limit).offset((query.page - 1) * query.limit),
       ]);
 
@@ -174,7 +174,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
           id: students.id, smer: students.smer, indexNumber: students.indexNumber,
           enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
         }).from(students).where(where)
-          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber), asc(students.id))
           .limit(query.limit).offset((query.page - 1) * query.limit),
       ]);
 

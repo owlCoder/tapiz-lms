@@ -139,7 +139,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
             JOIN students st ON st.id = ss.student_id
             LEFT JOIN (${presentTermsByStudent(subjectId)}) p ON p.student_id = st.id
             WHERE ss.subject_id = ${subjectId} ${searchCond}
-            ORDER BY ${orderExpr}
+            ORDER BY ${orderExpr}, st.id ASC
             LIMIT ${query.limit} OFFSET ${offset}`,
       );
 

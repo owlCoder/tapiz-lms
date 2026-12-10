@@ -5,7 +5,7 @@ export const planDefinitions = mysqlTable("plan_definitions", {
   id:              int("id").autoincrement().primaryKey(),
   name:            varchar("name", { length: 32 }).notNull(),
   label:           varchar("label", { length: 64 }).notNull(),
-  features:        json("features").notNull().$type<string[]>().default([]),
+  features:        json("features").notNull().$type<string[]>().default([]).$defaultFn(() => []),
   maxSubjects:     int("max_subjects"),
   maxStorageBytes: bigint("max_storage_bytes", { mode: "number" }),
   sortOrder:       int("sort_order").notNull().default(0),

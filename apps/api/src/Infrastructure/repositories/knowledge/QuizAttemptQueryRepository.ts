@@ -1,4 +1,4 @@
-import { eq, desc, inArray } from "drizzle-orm";
+import { asc, eq, desc, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, attemptAnswers, questions, questionOptions, students } from "../../db/schema";
 import type {
@@ -17,13 +17,15 @@ export class QuizAttemptQueryRepository {
 
   async findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>> {
     try {
-      const answers = await this.db.select().from(attemptAnswers).where(eq(attemptAnswers.attempt_id, attemptId));
+      const answers = await this.db.select().from(attemptAnswers).where(eq(attemptAnswers.attempt_id, attemptId))
+        .orderBy(asc(attemptAnswers.id));
       const questionIds = [...new Set(answers.map(a => a.question_id))];
       if (questionIds.length === 0) return Ok([]);
 
       const [qRows, optRows] = await Promise.all([
         this.db.select().from(questions).where(inArray(questions.id, questionIds)),
-        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds))
+          .orderBy(asc(questionOptions.position), asc(questionOptions.id)),
       ]);
 
       const qMap = new Map(qRows.map(q => [q.id, q]));
@@ -52,13 +54,15 @@ export class QuizAttemptQueryRepository {
   async findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>> {
     if (attemptIds.length === 0) return Ok(new Map());
     try {
-      const answers = await this.db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, attemptIds));
+      const answers = await this.db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, attemptIds))
+        .orderBy(asc(attemptAnswers.id));
       const questionIds = [...new Set(answers.map(a => a.question_id))];
       if (questionIds.length === 0) return Ok(new Map());
 
       const [allQ, allOpts] = await Promise.all([
         this.db.select().from(questions).where(inArray(questions.id, questionIds)),
-        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds))
+          .orderBy(asc(questionOptions.position), asc(questionOptions.id)),
       ]);
 
       const qMap = new Map(allQ.map(q => [q.id, q]));
@@ -92,13 +96,16 @@ export class QuizAttemptQueryRepository {
   async findQuestionAnalyticsData(attemptIds: number[]): Promise<Result<QuestionAnalyticsDataDto[]>> {
     if (attemptIds.length === 0) return Ok([]);
     try {
-      const answers = await this.db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, attemptIds));
+      const answers = await this.db.select().from(attemptAnswers).where(inArray(attemptAnswers.attempt_id, attemptIds))
+        .orderBy(asc(attemptAnswers.id));
       const questionIds = [...new Set(answers.map((answer) => answer.question_id))];
       if (questionIds.length === 0) return Ok([]);
 
       const [questionRows, optionRows] = await Promise.all([
-        this.db.select().from(questions).where(inArray(questions.id, questionIds)),
-        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds)),
+        this.db.select().from(questions).where(inArray(questions.id, questionIds))
+          .orderBy(asc(questions.position), asc(questions.id)),
+        this.db.select().from(questionOptions).where(inArray(questionOptions.question_id, questionIds))
+          .orderBy(asc(questionOptions.position), asc(questionOptions.id)),
       ]);
       const answersByQuestion = new Map<number, typeof answers>();
       for (const answer of answers) {

@@ -64,7 +64,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .where(and(eq(attendances.student_id, studentId), eq(subjects.id, subjectId)))
-        .orderBy(desc(attendances.recordedAt))
+        .orderBy(desc(attendances.recordedAt), desc(attendances.id))
         .limit(limit);
       return rows.map(r => buildAttendance(r.attendance, undefined, r.session));
     });
@@ -100,7 +100,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(sessions.id, sessionId))
-        .orderBy(desc(attendances.recordedAt));
+        .orderBy(desc(attendances.recordedAt), desc(attendances.id));
       return rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined));
     });
   }
@@ -115,7 +115,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(subjects.id, subjectId))
-        .orderBy(desc(attendances.recordedAt))
+        .orderBy(desc(attendances.recordedAt), desc(attendances.id))
         .limit(limit);
       return rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined));
     });
@@ -135,7 +135,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
           .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
           .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
           .where(condition)
-          .orderBy(desc(attendances.recordedAt))
+          .orderBy(desc(attendances.recordedAt), desc(attendances.id))
           .limit(limit)
           .offset(offset),
         this.db

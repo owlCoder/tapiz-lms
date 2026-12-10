@@ -103,7 +103,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           ),
         )
         .where(and(visible, inAppEnabledForStudent(studentId)))
-        .orderBy(desc(notifications.createdAt))
+        .orderBy(desc(notifications.createdAt), desc(notifications.id))
         .limit(query.limit)
         .offset((query.page - 1) * query.limit);
 
@@ -162,7 +162,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
               AND np.enabled = FALSE
               AND np.category = COALESCE(n.category, 'GENERAL')
           )
-        ON DUPLICATE KEY UPDATE notification_id = notification_id
+        ON DUPLICATE KEY UPDATE notification_reads.notification_id = notification_reads.notification_id
       `);
       return;
     });
@@ -191,7 +191,7 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
               AND np.enabled = FALSE
               AND np.category = COALESCE(n.category, 'GENERAL')
           )
-        ON DUPLICATE KEY UPDATE notification_id = notification_id
+        ON DUPLICATE KEY UPDATE notification_reads.notification_id = notification_reads.notification_id
       `);
       return;
     });

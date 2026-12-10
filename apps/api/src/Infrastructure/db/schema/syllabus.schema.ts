@@ -10,7 +10,7 @@ export const syllabusWeeks = mysqlTable("syllabus_weeks", {
   description: longtext("description").notNull().default(sql`('')`).$defaultFn(() => ""),
   // Ids of `materials` rows linked to this week (soft links — a deleted material
   // id is simply skipped when the week is rendered).
-  materialIds: json("material_ids").notNull().default([]),
+  materialIds: json("material_ids").notNull().default([]).$defaultFn(() => []),
   createdAt:   datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   updatedAt:   datetime("updated_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
 }, (t) => [

@@ -123,7 +123,7 @@ export class PostRepository implements IPostRepository {
           .where(condition)
           // Pinned first (most recently pinned wins), then newest. The boolean sort key puts
           // non-NULL timestamps first, then newest posts. Backed by idx_posts_subject_pinned.
-          .orderBy(sql`(${posts.pinnedAt} IS NULL) ASC`, desc(posts.pinnedAt), desc(posts.createdAt))
+          .orderBy(sql`(${posts.pinnedAt} IS NULL) ASC`, desc(posts.pinnedAt), desc(posts.createdAt), desc(posts.id))
           .limit(limit)
           .offset((page - 1) * limit),
       ]);

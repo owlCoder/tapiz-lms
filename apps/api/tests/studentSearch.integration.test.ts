@@ -10,7 +10,8 @@ test("student search covers first name, surname, email, full name and index", { 
   const { db, closeDb } = await mysqlTestContext();
   const { StudentBaseRepository } = await import("../src/Infrastructure/repositories/student/StudentBaseRepository");
   const repo = new StudentBaseRepository(db);
-  const suffix = randomUUID().replace(/-/g, "").slice(0, 10);
+  // Ends in a letter: a term ending in a digit is searched as an index number, not as a name.
+  const suffix = `${randomUUID().replace(/-/g, "").slice(0, 10)}x`;
   const firstName = `Marko${suffix}`;
   const lastName = `Petrović${suffix}`;
   const email = `student-search-${suffix}@example.invalid`;

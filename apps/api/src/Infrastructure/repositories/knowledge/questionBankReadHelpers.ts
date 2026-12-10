@@ -69,7 +69,7 @@ async function loadBankSummariesBySubjectQuery(
   query: PageQuery,
 ): Promise<QuestionBankSummaryDto[]> {
   const rows = await buildBankSummaryQuery(db, subjectId)
-    .orderBy(asc(questionBanks.createdAt)).limit(query.limit).offset((query.page - 1) * query.limit);
+    .orderBy(asc(questionBanks.createdAt), asc(questionBanks.id)).limit(query.limit).offset((query.page - 1) * query.limit);
   return rows.map((row) => mapBankSummaryRow({ ...row, questionCount: Number(row.questionCount), isLinked: Boolean(row.isLinked) }));
 }
 

@@ -13,7 +13,7 @@ export const dataQualityRuns = mysqlTable("data_quality_runs", {
   runningGuard: int("running_guard").generatedAlwaysAs(sql`IF(status = 'running', 1, NULL)`, { mode: "virtual" }),
   startedAt: datetime("started_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
   finishedAt: datetime("finished_at", { mode: "date", fsp: 6 }),
-  summary: json("summary").notNull().default({ total: 0, critical: 0, high: 0, medium: 0, low: 0 }),
+  summary: json("summary").notNull().default({ total: 0, critical: 0, high: 0, medium: 0, low: 0 }).$defaultFn(() => ({ total: 0, critical: 0, high: 0, medium: 0, low: 0 })),
   errorCode: varchar("error_code", { length: 80 }),
 }, (t) => [
   index("idx_data_quality_runs_scope_started").on(t.universityId, t.facultyId, t.startedAt),
@@ -32,7 +32,7 @@ export const dataQualityExceptions = mysqlTable("data_quality_exceptions", {
   entityId: int("entity_id"),
   fingerprint: varchar("fingerprint", { length: 64 }).notNull(),
   severity: varchar("severity", { length: 16 }).notNull(),
-  details: json("details").notNull().default({}),
+  details: json("details").notNull().default({}).$defaultFn(() => ({})),
   status: varchar("status", { length: 16 }).notNull().default("open"),
   assigneeId: int("assignee_id"),
   resolutionNote: longtext("resolution_note"),

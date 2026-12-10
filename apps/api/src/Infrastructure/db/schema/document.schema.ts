@@ -31,16 +31,16 @@ export const documents = mysqlTable("documents", {
    * configured, or the last storage write failed); otherwise it is the empty document and the body
    * lives in Tapiz Storage as one JSON object per saved version.
    */
-  content:                 json("content").notNull().default(EMPTY_TIPTAP_DOC),
+  content:                 json("content").notNull().default(EMPTY_TIPTAP_DOC).$defaultFn(() => EMPTY_TIPTAP_DOC),
   content_file_id:         varchar("content_file_id", { length: 64 }),
   /** Storage scope the object was written under; kept so a later subject move still finds it. */
   content_scope:           varchar("content_scope", { length: 255 }),
   /** Bumped by every content write. Clients send it back as `baseContentVersion` (conflict guard). */
   content_version:         int("content_version").notNull().default(0),
   content_bytes:           int("content_bytes"),
-  header_config:           json("header_config").notNull().default({}),
-  footer_config:           json("footer_config").notNull().default({}),
-  page_config:             json("page_config").notNull().default({}),
+  header_config:           json("header_config").notNull().default({}).$defaultFn(() => ({})),
+  footer_config:           json("footer_config").notNull().default({}).$defaultFn(() => ({})),
+  page_config:             json("page_config").notNull().default({}).$defaultFn(() => ({})),
   sort_order:              int("sort_order").notNull().default(0),
   editing_session_id:      varchar("editing_session_id", { length: 36 }),
   editing_by_assistant_id: int("editing_by_assistant_id").references(() => assistants.id, { onDelete: "set null" }),
@@ -90,15 +90,15 @@ export const documentTemplates = mysqlTable("document_templates", {
   faculty_id:         int("faculty_id").notNull(),
   name:               varchar("name", { length: 200 }).notNull(),
   description:        varchar("description", { length: 500 }),
-  content:            json("content").notNull().default(EMPTY_TIPTAP_DOC),
+  content:            json("content").notNull().default(EMPTY_TIPTAP_DOC).$defaultFn(() => EMPTY_TIPTAP_DOC),
   /*
    * Copied from the source document so a template reproduces its page setup, not just its body.
    * The built-in templates deliberately leave these alone; a saved template is a copy of a real
    * document, so keeping them preserves what the author actually saw.
    */
-  header_config:      json("header_config").notNull().default({}),
-  footer_config:      json("footer_config").notNull().default({}),
-  page_config:        json("page_config").notNull().default({}),
+  header_config:      json("header_config").notNull().default({}).$defaultFn(() => ({})),
+  footer_config:      json("footer_config").notNull().default({}).$defaultFn(() => ({})),
+  page_config:        json("page_config").notNull().default({}).$defaultFn(() => ({})),
   // Kept on author delete (set null) rather than cascading: a template outlives the person who
   // wrote it, and deleting a departing colleague's account must not remove the faculty's library.
   created_by:         int("created_by").references(() => assistants.id, { onDelete: "set null" }),

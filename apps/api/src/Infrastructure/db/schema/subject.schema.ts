@@ -10,7 +10,7 @@ export const subjects = mysqlTable("subjects", {
   academicYear:         varchar("academic_year", { length: 9 }).notNull().default(""),
   sortOrder:            int("sort_order").notNull().default(0),
   absenceThreshold:     int("absenceThreshold").notNull().default(5),
-  sessionTypeLimits:    json("sessionTypeLimits").notNull().default({}),
+  sessionTypeLimits:    json("sessionTypeLimits").notNull().default({}).$defaultFn(() => ({})),
   minAttendancePct:     int("minAttendancePct"),
   // Per-subject rotating-QR cadence, in seconds. Nullable on purpose: NULL means "use the
   // global QR_ROTATE_INTERVAL_SEC default", which is exactly what every existing subject did
@@ -34,7 +34,7 @@ export const subjects = mysqlTable("subjects", {
   // a real table.
   studyProgramId:       int("study_program_id").references(() => studyPrograms.id, { onDelete: "set null" }),
   // Weekly teaching-load fond ("fond časova", e.g. 2+2+0 hours/week), keyed by session type.
-  weeklyHours:          json("weekly_hours").notNull().default({}),
+  weeklyHours:          json("weekly_hours").notNull().default({}).$defaultFn(() => ({})),
 }, (t) => [
   index("idx_subjects_assistant_active").on(t.assistant_id, t.isActive),
   index("idx_subjects_sort_order").on(t.assistant_id, t.sortOrder),

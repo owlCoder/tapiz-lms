@@ -8,7 +8,7 @@ export const courseDesigns = mysqlTable("course_designs", {
   subjectId: int("subject_id").primaryKey().references(() => subjects.id, { onDelete: "cascade" }),
   publishedPlan: json("published_plan").$type<CourseDesignPlan>().notNull().default({
     prerequisites: [], estimates: [], scheduleChanges: [],
-  }),
+  }).$defaultFn(() => ({ prerequisites: [], estimates: [], scheduleChanges: [] })),
   draftPlan: json("draft_plan").$type<CourseDesignPlan>(),
   draftBaseVersion: int("draft_base_version"),
   version: int("version").notNull().default(1),

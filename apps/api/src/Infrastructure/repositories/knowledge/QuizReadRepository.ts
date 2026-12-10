@@ -94,7 +94,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
           .where(eq(quizzes.subject_id, subjectId))
           .groupBy(quizzes.id)
-          .orderBy(desc(quizzes.createdAt))
+          .orderBy(desc(quizzes.createdAt), desc(quizzes.id))
           .limit(query.limit)
           .offset((query.page - 1) * query.limit),
       ]);
