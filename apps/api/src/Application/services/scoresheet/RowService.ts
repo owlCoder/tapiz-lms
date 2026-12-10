@@ -43,8 +43,7 @@ export class RowService implements IRowService {
     if (!rowResult.value) return ErrCode(MessageCode.ROW_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    if (rowResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const { sheet, studentId } = rowResult.value;
     const result = await this.rowRepo.deleteRow(rowId);
     if (result.ok && studentId !== null)
@@ -61,8 +60,7 @@ export class RowService implements IRowService {
     if (!rowResult.value) return ErrCode(MessageCode.ROW_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    if (rowResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const patch: Partial<ScoreRow> = {};
     if (studentName !== undefined) patch.studentName = studentName;
     if (indexNumber !== undefined) patch.indexNumber = indexNumber;

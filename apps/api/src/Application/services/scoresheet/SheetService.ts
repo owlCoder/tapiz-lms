@@ -81,7 +81,7 @@ export class SheetService implements ISheetService {
   }
 
   async deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetHeader(sheetId);
     if (!sheetResult.ok) return sheetResult;
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
@@ -90,7 +90,7 @@ export class SheetService implements ISheetService {
   }
 
   async renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetHeader(sheetId);
     if (!sheetResult.ok) return sheetResult;
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
@@ -99,7 +99,7 @@ export class SheetService implements ISheetService {
   }
 
   async lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetHeader(sheetId);
     if (!sheetResult.ok) return sheetResult;
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
@@ -108,7 +108,7 @@ export class SheetService implements ISheetService {
   }
 
   async unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetHeader(sheetId);
     if (!sheetResult.ok) return sheetResult;
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))

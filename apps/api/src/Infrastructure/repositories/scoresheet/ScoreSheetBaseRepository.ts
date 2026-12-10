@@ -1,4 +1,4 @@
-import { eq, desc, asc, sql, inArray } from "drizzle-orm";
+import { and, eq, desc, asc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreSheets, scoreColumns, scoreRows, scoreCells, subjects } from "../../db/schema";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
@@ -49,17 +49,35 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
     });
   }
 
-  getSheetFull(sheetId: number): Promise<Result<ScoreSheet | null>> {
+  getSheetHeader(sheetId: number): Promise<Result<ScoreSheet | null>> {
+    return repoTry("ScoreSheetBaseRepository.getSheetHeader", MessageCode.INTERNAL_ERROR, async () => {
+      const rows = await this.db.select({ sheet: scoreSheets, subject: subjects })
+        .from(scoreSheets).leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
+        .where(eq(scoreSheets.id, sheetId)).limit(1);
+      if (!rows[0]) return null;
+      const sheet = Object.assign(new ScoreSheet(), rows[0].sheet);
+      if (rows[0].subject) sheet.subject = Object.assign(new Subject(), rows[0].subject);
+      return sheet;
+    });
+  }
+
+  getSheetFull(sheetId: number, options: { onlyStudentId?: number } = {}): Promise<Result<ScoreSheet | null>> {
     return repoTry("ScoreSheetBaseRepository.getSheetFull", MessageCode.INTERNAL_ERROR, async () => {
       const sheetRows = await this.db.select({ sheet: scoreSheets, subject: subjects })
         .from(scoreSheets).leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
         .where(eq(scoreSheets.id, sheetId)).limit(1);
       if (!sheetRows[0]) return null;
 
+      const { onlyStudentId } = options;
+      const rowFilter = onlyStudentId === undefined
+        ? eq(scoreRows.sheet_id, sheetId)
+        : and(eq(scoreRows.sheet_id, sheetId), eq(scoreRows.studentId, onlyStudentId));
+      const studentCells = onlyStudentId === undefined ? sql`` : sql` AND sr.studentId = ${onlyStudentId}`;
+
       const [cols, rows, cellsResultTuple] = await Promise.all([
         this.db.select().from(scoreColumns).where(eq(scoreColumns.sheet_id, sheetId)).orderBy(asc(scoreColumns.position)),
-        this.db.select().from(scoreRows).where(eq(scoreRows.sheet_id, sheetId)).orderBy(asc(scoreRows.position)),
-        this.db.execute(sql`SELECT sc.* FROM score_cells sc INNER JOIN score_rows sr ON sc.row_id = sr.id WHERE sr.sheet_id = ${sheetId}`),
+        this.db.select().from(scoreRows).where(rowFilter).orderBy(asc(scoreRows.position)),
+        this.db.execute(sql`SELECT sc.* FROM score_cells sc INNER JOIN score_rows sr ON sc.row_id = sr.id WHERE sr.sheet_id = ${sheetId}${studentCells}`),
       ]);
       const [cellsResult] = cellsResultTuple as unknown as [(typeof scoreCells.$inferSelect)[], unknown];
       const cells = cellsResult;

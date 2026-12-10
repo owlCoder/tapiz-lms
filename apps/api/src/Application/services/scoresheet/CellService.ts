@@ -3,7 +3,6 @@ import { Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
-import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { ICellService } from "../../../Domain/services/scoresheet/ICellService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 
@@ -12,7 +11,6 @@ export class CellService implements ICellService {
     private cellRepo: IScoreCellRepository,
     private rowRepo: IScoreRowRepository,
     private accessHelper: IAccessHelper,
-    private sheetBaseRepo: IScoreSheetBaseRepository,
   ) {}
 
   async setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> {
@@ -22,9 +20,9 @@ export class CellService implements ICellService {
     const row = rowResult.value;
     if (!(await this.accessHelper.checkAccess(assistantId, row.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(row.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked)
-      return ErrCode(MessageCode.SHEET_LOCKED);
+    // `findRowById` already joins the sheet. Never load the whole sheet here: this runs once per
+    // typed grade.
+    if (row.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
 
     const result = await this.cellRepo.upsertCell(rowId, columnId, value);
 

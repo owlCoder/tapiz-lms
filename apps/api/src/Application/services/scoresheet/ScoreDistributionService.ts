@@ -46,7 +46,7 @@ export class ScoreDistributionService implements IScoreDistributionService {
   ) {}
 
   async getDistribution(assistantId: number, sheetId: number, columnId?: number): Promise<Result<ScoreDistribution>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetHeader(sheetId);
     if (!sheetResult.ok) return sheetResult;
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))

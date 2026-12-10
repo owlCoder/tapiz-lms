@@ -61,7 +61,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
 
   /** Throws string-keyed errors so getOrSet propagates domain errors through the cache layer. */
   private async _fetchSheetView(studentId: number, sheetId: number): Promise<StudentSheetView> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId, { onlyStudentId: studentId });
     if (!sheetResult.ok) throw new Error(resultErrorMessage(sheetResult.error));
     const sheet = sheetResult.value;
     if (!sheet) throw new Error("NOT_FOUND");
@@ -75,7 +75,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
 
   /** Direct DB path — used as fallback when Valkey is unavailable. */
   private async _fetchSheetViewAsResult(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId, { onlyStudentId: studentId });
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
     if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);

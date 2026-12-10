@@ -150,8 +150,7 @@ export class ColumnService implements IColumnService {
     if (!colResult.value) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    if (colResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const result = await this.columnRepo.updateColumn(colId, updates);
     if (result.ok) bustSheetForAllStudents(colResult.value.sheet.id);
     return result;
@@ -177,8 +176,7 @@ export class ColumnService implements IColumnService {
     if (!colResult.value) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    if (colResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const result = await this.columnRepo.deleteColumn(colId);
     if (result.ok) bustSheetForAllStudents(colResult.value.sheet.id);
     return result;
