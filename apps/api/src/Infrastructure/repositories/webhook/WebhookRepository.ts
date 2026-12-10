@@ -163,7 +163,9 @@ export class WebhookRepository implements IWebhookRepository {
           ))
           .orderBy(asc(webhookDeliveries.nextAttemptAt), asc(webhookDeliveries.id))
           .limit(limit)
-          .for("update", { skipLocked: true });
+          // No SKIP LOCKED: TiDB rejects it. A second worker waits for this short transaction, then
+          // sees the rows as in_flight and passes them over.
+          .for("update");
         const ids = picked.map((row) => row.id);
         if (!ids.length) return [];
         await tx.update(webhookDeliveries).set({
