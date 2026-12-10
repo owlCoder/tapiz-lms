@@ -1,4 +1,4 @@
-import { eq, desc, asc, inArray } from "drizzle-orm";
+import { eq, desc, inArray } from "drizzle-orm";
 import type { Db } from "../db/index";
 import { Result, Ok, ErrCodeFrom } from "../../shared/result";
 import { getAppLogger } from "../logging/appLogger";
@@ -7,8 +7,8 @@ import { SheetVersion } from "../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
 import { CreateSheetVersionDto } from "../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import { sheetVersions, assistants } from "../db/schema";
-import { computePatch, applyPatch } from "../utils/jsonPatch";
-import type { Operation } from "fast-json-patch";
+import { computePatch } from "../utils/jsonPatch";
+import { planVersionPrune, reconstructSnapshot, type VersionRow } from "./shared/sheetVersionChain";
 import { repoTry } from "./repoTry";
 import { insertAndReturn } from "./shared/mysqlWrites";
 
@@ -30,48 +30,34 @@ function rowToVersion(row: typeof sheetVersions.$inferSelect, assistant?: Assist
 export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
   constructor(private readonly db: Db) {}
 
-  private async getLatestVersionEntity(sheetId: number): Promise<typeof sheetVersions.$inferSelect | null> {
-    const rows = await this.db.select().from(sheetVersions)
-      .where(eq(sheetVersions.sheet_id, sheetId)).orderBy(desc(sheetVersions.createdAt)).limit(1);
-    return rows[0] ?? null;
-  }
-
-  private async reconstructFullSnapshot(version: typeof sheetVersions.$inferSelect): Promise<object> {
-    if (version.isFullSnapshot) return version.snapshot as object;
-    if (!version.parentVersionId) return version.snapshot as object;
-    const parentRows = await this.db.select().from(sheetVersions).where(eq(sheetVersions.id, version.parentVersionId)).limit(1);
-    if (!parentRows[0]) throw new Error("Parent version not found");
-    const parentFull = await this.reconstructFullSnapshot(parentRows[0]);
-    return applyPatch(parentFull, version.snapshot as Operation[]);
+  /** Newest first. The version cap keeps this small, so one query beats walking parents one by one. */
+  private loadSheetVersions(sheetId: number): Promise<VersionRow[]> {
+    return this.db.select().from(sheetVersions)
+      .where(eq(sheetVersions.sheet_id, sheetId))
+      .orderBy(desc(sheetVersions.createdAt), desc(sheetVersions.id));
   }
 
   save(data: CreateSheetVersionDto): Promise<Result<SheetVersion>> {
     return repoTry("SheetVersionBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
-      const latest = await this.getLatestVersionEntity(data.sheetId);
-      let parentVersionId: number | undefined;
-      let isFullSnapshot = true;
-      let storedSnapshot: object | Operation[] = data.snapshot;
-
-      if (latest) {
-        const latestFull = await this.reconstructFullSnapshot(latest);
-        const patch = computePatch(latestFull, data.snapshot);
-        storedSnapshot = patch.length === 0 ? [] : patch;
-        parentVersionId = latest.id;
-        isFullSnapshot = false;
-      }
+      const versions = await this.loadSheetVersions(data.sheetId);
+      const latest = versions[0];
+      // A broken chain (parent pruned by an older release) must not block new versions: start a
+      // fresh full snapshot instead.
+      const latestFull = latest ? reconstructSnapshot(latest, versions) : null;
+      const isFullSnapshot = latestFull === null;
 
       const row = await insertAndReturn(this.db, sheetVersions, {
         label: data.label,
-        snapshot: storedSnapshot,
+        snapshot: latestFull === null ? data.snapshot : computePatch(latestFull, data.snapshot),
         isFullSnapshot,
-        parentVersionId: parentVersionId ?? null,
+        parentVersionId: isFullSnapshot ? null : latest.id,
         sheet_id: data.sheetId,
         assistant_id: data.assistantId,
       });
 
       const assistantRows = await this.db.select(ASSISTANT_NAME_COLS).from(assistants).where(eq(assistants.id, data.assistantId)).limit(1);
       const v = rowToVersion(row, assistantRows[0]);
-      v.snapshot = await this.reconstructFullSnapshot(row);
+      v.snapshot = data.snapshot;
       return v;
     });
   }
@@ -97,7 +83,12 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         .where(eq(sheetVersions.id, versionId)).limit(1);
       if (!rows[0]) return null;
       const v = rowToVersion(rows[0].version, rows[0].assistant ?? undefined);
-      v.snapshot = await this.reconstructFullSnapshot(rows[0].version);
+      const { version } = rows[0];
+      const full = version.isFullSnapshot
+        ? (version.snapshot as object)
+        : reconstructSnapshot(version, await this.loadSheetVersions(version.sheet_id));
+      if (full === null) throw new Error("Parent version not found");
+      v.snapshot = full;
       return v;
     });
   }
@@ -111,24 +102,21 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
     }
   }
 
-  deleteOldest(sheetId: number): Promise<Result<void>> {
-    return repoTry("SheetVersionBaseRepository.deleteOldest", MessageCode.INTERNAL_ERROR, async () => {
-      const oldest = await this.db.select({ id: sheetVersions.id }).from(sheetVersions)
-        .where(eq(sheetVersions.sheet_id, sheetId)).orderBy(asc(sheetVersions.createdAt)).limit(1);
-      if (oldest[0]) await this.db.delete(sheetVersions).where(eq(sheetVersions.id, oldest[0].id));
-      return;
-    });
-  }
-
   async deleteOldestN(sheetId: number, count: number): Promise<Result<void>> {
     if (count <= 0) return Ok(undefined);
     try {
-      const oldest = await this.db.select({ id: sheetVersions.id }).from(sheetVersions)
-        .where(eq(sheetVersions.sheet_id, sheetId)).orderBy(asc(sheetVersions.createdAt)).limit(count);
-      if (oldest.length > 0) {
-        const ids = oldest.map(r => r.id);
-        await this.db.delete(sheetVersions).where(inArray(sheetVersions.id, ids));
+      const versions = await this.loadSheetVersions(sheetId);
+      const { rewrites, doomedIds } = planVersionPrune(versions, count);
+      if (doomedIds.length === 0) return Ok(undefined);
+
+      // Rewrite survivors whose parent is about to disappear BEFORE deleting it.
+      for (const { id, snapshot } of rewrites) {
+        await this.db.update(sheetVersions)
+          .set({ snapshot, isFullSnapshot: true, parentVersionId: null })
+          .where(eq(sheetVersions.id, id));
       }
+
+      await this.db.delete(sheetVersions).where(inArray(sheetVersions.id, doomedIds));
       return Ok(undefined);
     } catch (e) {
       getAppLogger().error("[SheetVersionBaseRepository.deleteOldestN]", e);
