@@ -69,6 +69,7 @@ export function AttendanceFilters({
         <div className="flex-1 sm:flex-initial sm:w-40">
           <input
             type="date"
+            aria-label={t("filters.date")}
             value={filterDate}
             onChange={(e) => onDateChange(e.target.value)}
             className="input-field text-sm w-full"

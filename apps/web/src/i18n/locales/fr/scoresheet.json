@@ -391,5 +391,6 @@
     "formula": "Formule : la valeur est calculée automatiquement",
     "text": "Texte : saisie libre",
     "number": "Nombre : points ou note"
-  }
+  },
+  "columnOptions": "Options de la colonne"
 }

@@ -161,25 +161,27 @@ export function AccountSection() {
                 <Mail size={14} className="text-txt-3" />
                 {tDashboard("profileCard.email", { defaultValue: "Email" })}
               </dt>
-              <dd className="min-w-0 truncate text-sm font-semibold text-txt-1">{displayEmail}</dd>
-              <button
-                type="button"
-                className="grid size-8 place-items-center rounded-lg text-txt-3 outline-none transition-colors duration-150 hover:bg-ink-200 hover:text-primary-300 focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none"
-                aria-label={emailCopied
-                  ? tDashboard("profileCard.copied")
-                  : tDashboard("profileCard.copyEmail")}
-                title={emailCopied
-                  ? tDashboard("profileCard.copied")
-                  : tDashboard("profileCard.copyEmail")}
-                onClick={() => {
-                  void navigator.clipboard.writeText(displayEmail).then(() => {
-                    setEmailCopied(true);
-                    window.setTimeout(() => setEmailCopied(false), 1800);
-                  });
-                }}
-              >
-                {emailCopied ? <Check size={14} className="text-good" /> : <Copy size={13} />}
-              </button>
+              <dd className="col-span-2 flex min-w-0 items-center gap-2">
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-txt-1">{displayEmail}</span>
+                <button
+                  type="button"
+                  className="grid size-8 place-items-center rounded-lg text-txt-3 outline-none transition-colors duration-150 hover:bg-ink-200 hover:text-primary-300 focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none"
+                  aria-label={emailCopied
+                    ? tDashboard("profileCard.copied")
+                    : tDashboard("profileCard.copyEmail")}
+                  title={emailCopied
+                    ? tDashboard("profileCard.copied")
+                    : tDashboard("profileCard.copyEmail")}
+                  onClick={() => {
+                    void navigator.clipboard.writeText(displayEmail).then(() => {
+                      setEmailCopied(true);
+                      window.setTimeout(() => setEmailCopied(false), 1800);
+                    });
+                  }}
+                >
+                  {emailCopied ? <Check size={14} className="text-good" /> : <Copy size={13} />}
+                </button>
+              </dd>
             </div>
             {/* Student sign-ins are not stored per account, so the row would always read "never". */}
             {hasLastLogin ? (
@@ -265,7 +267,8 @@ export function AccountSection() {
         </div>
       </SettingsPageSection>
 
-      {(isSuperAdmin || isFacultyManager) ? <StorageSettingsSection /> : null}
+      {/* Storage is configured per faculty or university; a super admin bound to neither has nothing to configure. */}
+      {(isSuperAdmin || isFacultyManager) && (user?.facultyId || user?.universityId) ? <StorageSettingsSection /> : null}
 
       {canEditProfile ? (
         <SettingsPageSection

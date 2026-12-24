@@ -391,5 +391,6 @@
     "formula": "Formula: vrednost se automatski izračunava",
     "text": "Tekst: slobodan unos teksta",
     "number": "Broj: unos bodova ili ocene"
-  }
+  },
+  "columnOptions": "Opcije kolone"
 }

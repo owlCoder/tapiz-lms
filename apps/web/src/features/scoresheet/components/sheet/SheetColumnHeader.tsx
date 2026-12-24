@@ -124,9 +124,10 @@ export const ColHeader = memo(({
 
         {}
         <div className="relative shrink-0" ref={menuRef} onClick={e => e.stopPropagation()}>
-          <Tooltip text="Opcije kolone" position="bottom">
+          <Tooltip text={t("columnOptions")} position="bottom">
             <button
               onClick={() => setMenu(v => !v)}
+              aria-label={t("columnOptions")}
               className="w-5 h-5 flex items-center justify-center rounded hover:bg-ink-200 text-txt-3 hover:text-txt-1 transition-colors"
             >
               <Edit size={12} />

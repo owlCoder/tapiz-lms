@@ -33,6 +33,8 @@
     "clickDate": "Кликните на датум са терминима",
     "sessionNumber": "Термин #{{number}}",
     "attendanceRecorded": "Присуство евидентирано",
-    "noAttendance": "Нема присуства"
+    "noAttendance": "Нема присуства",
+    "previousMonth": "Претходни месец",
+    "nextMonth": "Следећи месец"
   }
 }

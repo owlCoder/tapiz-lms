@@ -391,5 +391,6 @@
     "formula": "Képlet: az érték automatikusan számítódik",
     "text": "Szöveg: szabad szöveges bevitel",
     "number": "Szám: pontszám vagy jegy"
-  }
+  },
+  "columnOptions": "Oszlop beállításai"
 }

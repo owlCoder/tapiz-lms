@@ -391,5 +391,6 @@
     "formula": "Formula: the value is calculated automatically",
     "text": "Text: free text entry",
     "number": "Number: points or a grade"
-  }
+  },
+  "columnOptions": "Column options"
 }

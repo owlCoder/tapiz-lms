@@ -117,6 +117,14 @@ export function Select({
   const selectedIndex = options.findIndex((option) => option.value === currentValue);
   const selected = selectedIndex >= 0 ? options[selectedIndex] : undefined;
 
+  // A combobox takes no name from its own content. When no <label> or aria attribute names it,
+  // fall back to the title or the shown value; a real label must keep precedence.
+  const [hasNativeLabel, setHasNativeLabel] = useState(true);
+  useEffect(() => {
+    setHasNativeLabel((triggerRef.current?.labels?.length ?? 0) > 0);
+  }, []);
+  const fallbackLabel = hasNativeLabel || ariaLabelledBy ? undefined : title || selected?.label || undefined;
+
   const close = useCallback(() => {
     setOpen(false);
     triggerRef.current?.focus();
@@ -280,7 +288,7 @@ export function Select({
         aria-controls={open ? listboxId : undefined}
         aria-haspopup="listbox"
         aria-invalid={invalid || undefined}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? fallbackLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
         disabled={disabled}

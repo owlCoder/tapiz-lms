@@ -51,6 +51,21 @@ export function useManagedSubjects(enabled = true) {
   });
 }
 
+/** The materials and posts endpoints refuse a larger page. */
+const PAGE_LIMIT = 50;
+const MAX_PAGES = 10;
+
+async function allPages<T>(
+  load: (page: number) => Promise<{ data: { data: T[]; totalPages: number } }>,
+): Promise<T[]> {
+  const first = await load(1);
+  const rows = [...first.data.data];
+  for (let page = 2; page <= Math.min(first.data.totalPages, MAX_PAGES); page += 1) {
+    rows.push(...(await load(page)).data.data);
+  }
+  return rows;
+}
+
 /**
  * Reads subject content that can be referenced by cross-product features.
  * A failing product endpoint does not make the whole catalog unusable; the remaining products
@@ -68,10 +83,10 @@ export function useContentSourceCatalog(subjectId: number | null) {
           documentService.tree(id).catch(() => null),
           deckService.tree(id).catch(() => null),
           formService.list().catch(() => null),
-          materialService.listBySubject(id, 1, 100).catch(() => null),
-          quizService.list(id, 1, 100).catch(() => null),
+          allPages((page) => materialService.listBySubject(id, page, PAGE_LIMIT)).catch(() => null),
+          allPages((page) => quizService.list(id, page, PAGE_LIMIT)).catch(() => null),
           practicalService.list(id).catch(() => null),
-          postService.listBySubject(id, 1, 100).catch(() => null),
+          allPages((page) => postService.listBySubject(id, page, PAGE_LIMIT)).catch(() => null),
         ]);
 
       const documentRows = documents
@@ -103,7 +118,7 @@ export function useContentSourceCatalog(subjectId: number | null) {
             }))
         : [];
       const materialRows = materials
-        ? materials.data.data.map((item) => ({
+        ? materials.map((item) => ({
             kind: "material" as const,
             id: item.id,
             title: item.title,
@@ -111,7 +126,7 @@ export function useContentSourceCatalog(subjectId: number | null) {
           }))
         : [];
       const quizRows = quizzes
-        ? quizzes.data.data.map((item) => ({
+        ? quizzes.map((item) => ({
             kind: "quiz" as const,
             id: item.id,
             title: item.title,
@@ -127,7 +142,7 @@ export function useContentSourceCatalog(subjectId: number | null) {
           }))
         : [];
       const postRows = posts
-        ? posts.data.data.map((item) => ({
+        ? posts.map((item) => ({
             kind: "post" as const,
             id: item.id,
             title: item.title,

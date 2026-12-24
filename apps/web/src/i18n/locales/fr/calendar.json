@@ -33,6 +33,8 @@
     "clickDate": "Cliquez sur une date avec des séances",
     "sessionNumber": "Séance n°{{number}}",
     "attendanceRecorded": "Présence enregistrée",
-    "noAttendance": "Aucune présence"
+    "noAttendance": "Aucune présence",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant"
   }
 }

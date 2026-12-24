@@ -89,7 +89,8 @@
     "allAssistants": "Svi asistenti",
     "sessionNumber": "Termin #{{number}}",
     "searchPlaceholder": "Pretražite studente...",
-    "clearFilters": "Poništi filtere"
+    "clearFilters": "Poništi filtere",
+    "date": "Datum"
   },
   "attendanceTable": {
     "colStudent": "Student",

@@ -8,6 +8,7 @@ export function SubjectActionButton({ tooltip, hoverClass, onClick, children }: 
         onClick={onClick}
         className={`flex cursor-pointer bg-transparent p-1.25 text-txt-4 transition-colors ${hoverClass}`}
         type="button"
+        aria-label={tooltip}
       >
         {children}
       </button>

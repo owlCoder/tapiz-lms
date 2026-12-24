@@ -46,10 +46,10 @@ export function CalendarHeader({
               {t("shared.today")}
             </button>
           )}
-          <button onClick={onPrev} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
+          <button onClick={onPrev} aria-label={t("shared.previousMonth")} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
             <ChevronLeft size={15} />
           </button>
-          <button onClick={onNext} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
+          <button onClick={onNext} aria-label={t("shared.nextMonth")} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1">
             <ChevronRight size={15} />
           </button>
         </div>

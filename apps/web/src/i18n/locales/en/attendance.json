@@ -88,7 +88,8 @@
     "allAssistants": "All assistants",
     "sessionNumber": "Session #{{number}}",
     "searchPlaceholder": "Search students...",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "date": "Date"
   },
   "attendanceTable": {
     "colStudent": "Student",

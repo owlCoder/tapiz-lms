@@ -89,7 +89,8 @@
     "allAssistants": "Сви асистенти",
     "sessionNumber": "Термин #{{number}}",
     "searchPlaceholder": "Претражите студенте...",
-    "clearFilters": "Поништи филтере"
+    "clearFilters": "Поништи филтере",
+    "date": "Датум"
   },
   "attendanceTable": {
     "colStudent": "Студент",

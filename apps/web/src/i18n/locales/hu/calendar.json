@@ -33,6 +33,8 @@
     "clickDate": "Kattintson egy foglalkozással rendelkező dátumra",
     "sessionNumber": "#{{number}}. foglalkozás",
     "attendanceRecorded": "Jelenlét rögzítve",
-    "noAttendance": "Nincs jelenlét"
+    "noAttendance": "Nincs jelenlét",
+    "previousMonth": "Előző hónap",
+    "nextMonth": "Következő hónap"
   }
 }
