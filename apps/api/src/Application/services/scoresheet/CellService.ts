@@ -2,6 +2,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { ICellService } from "../../../Domain/services/scoresheet/ICellService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
@@ -10,6 +11,7 @@ export class CellService implements ICellService {
   constructor(
     private cellRepo: IScoreCellRepository,
     private rowRepo: IScoreRowRepository,
+    private columnRepo: IScoreColumnRepository,
     private accessHelper: IAccessHelper,
   ) {}
 
@@ -23,6 +25,12 @@ export class CellService implements ICellService {
     // `findRowById` already joins the sheet. Never load the whole sheet here: this runs once per
     // typed grade.
     if (row.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+
+    // The column id comes from the client. A cell pointing into another sheet would write outside
+    // what was just authorized.
+    const column = await this.columnRepo.findColumnById(columnId);
+    if (!column.ok) return column;
+    if (!column.value || column.value.sheet?.id !== row.sheet.id) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
 
     const result = await this.cellRepo.upsertCell(rowId, columnId, value);
 

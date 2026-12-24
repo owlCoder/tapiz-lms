@@ -8,4 +8,5 @@ export interface IScoreRowRepository {
   deleteRow(rowId: number): Promise<Result<void>>;
   findRowById(rowId: number): Promise<Result<ScoreRow | null>>;
   findRowByStudentAndSheet(studentId: number, sheetId: number): Promise<Result<ScoreRow | null>>;
+  markTransferred(rowIds: number[], academicYear: string): Promise<Result<void>>;
 }

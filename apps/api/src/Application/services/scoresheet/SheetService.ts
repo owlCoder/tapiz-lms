@@ -86,6 +86,8 @@ export class SheetService implements ISheetService {
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
+    // Deleting takes every point and the whole version history with it, so a lock must cover it too.
+    if (sheetResult.value.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     return this.sheetBaseRepo.deleteSheet(sheetId);
   }
 

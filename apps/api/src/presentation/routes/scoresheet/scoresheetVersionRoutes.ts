@@ -33,14 +33,14 @@ export function createSheetVersionRouter(versionService: IScoresheetVersionServi
 
     // GET /?sheetId=N – list all versions of a sheet (newest first)
     scoresheetVersionList: async (c, { query }) => {
-      const result = await versionService.getVersionsBySheet(query.sheetId);
+      const result = await versionService.getVersionsBySheet(c.get("user").sub, query.sheetId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scoresheetVersionListContract, 200, result.value as unknown as z.infer<typeof sheetVersionListSchema>);
     },
 
     // GET /:id – get a single version by ID
     scoresheetVersionGet: async (c, { params }) => {
-      const result = await versionService.getVersionById(params.id);
+      const result = await versionService.getVersionById(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       if (result.value === null) {
         return sendError(c, structuredError(MessageCode.VERSION_NOT_FOUND), 404);

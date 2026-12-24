@@ -8,6 +8,7 @@ export class SheetVersion {
   parentVersionId?: number;
   isFullSnapshot: boolean = true;
   createdAt!: Date;
+  sheet_id!: number;
   sheet!: ScoreSheet;
   assistant!: Assistant;
   createdByName?: string;

@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq, and, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreRows, scoreSheets, subjects } from "../../db/schema";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -67,6 +67,13 @@ export class ScoreRowRepository implements IScoreRowRepository {
   updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     return repoTry("ScoreRowRepository.updateRow", MessageCode.INTERNAL_ERROR, async () => {
       if (hasUpdateValues(data)) await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
+      return;
+    });
+  }
+
+  markTransferred(rowIds: number[], academicYear: string): Promise<Result<void>> {
+    return repoTry("ScoreRowRepository.markTransferred", MessageCode.INTERNAL_ERROR, async () => {
+      if (rowIds.length > 0) await this.db.update(scoreRows).set({ transferredFromYear: academicYear }).where(inArray(scoreRows.id, rowIds));
       return;
     });
   }

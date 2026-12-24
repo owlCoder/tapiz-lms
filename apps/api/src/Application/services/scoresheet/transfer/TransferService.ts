@@ -1,6 +1,5 @@
 import { MessageCode } from "../../../../shared/errorCode";
 import { Ok, Result, ErrCode } from "../../../../shared/result";
-import { mapWithConcurrency } from "../../../../shared/mapWithConcurrency";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ITransferService } from "../../../../Domain/services/scoresheet/transfer/ITransferService";
 import { IScoreCellRepository } from "../../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -30,6 +29,12 @@ export class TransferService implements ITransferService {
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (!(await this.accessHelper.checkAccess(assistantId, tgt.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
+    if (tgt.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+
+    const sourceColumnIds = new Set(src.columns.map((c) => c.id));
+    const targetColumnIds = new Set(tgt.columns.map((c) => c.id));
+    if (columnMapping.some((m) => !sourceColumnIds.has(m.sourceColId) || !targetColumnIds.has(m.targetColId)))
+      return ErrCode(MessageCode.COLUMN_NOT_FOUND);
 
     const tgtRowByStudent = new Map(tgt.rows.filter(r => r.studentId).map(r => [r.studentId, r]));
     const selectedStudents = studentIds && studentIds.length > 0 ? new Set(studentIds) : null;
@@ -43,11 +48,9 @@ export class TransferService implements ITransferService {
       const tgtRow = tgtRowByStudent.get(srcRow.studentId);
       if (!tgtRow) continue;
       for (const { sourceColId, targetColId } of columnMapping) {
-        const srcCell = srcRow.cells.find(c => c.column.id === sourceColId);
+        const srcCell = srcRow.cells.find(c => c.column?.id === sourceColId);
         if (!srcCell?.value) continue;
         cellsToUpsert.push({ rowId: tgtRow.id, columnId: targetColId, value: srcCell.value });
-      }
-      if (cellsToUpsert.some(c => c.rowId === tgtRow.id)) {
         rowIdsToUpdate.add(tgtRow.id);
       }
     }
@@ -55,11 +58,8 @@ export class TransferService implements ITransferService {
     const upsertResult = await this.cellRepo.upsertCells(cellsToUpsert);
     if (!upsertResult.ok) return upsertResult;
 
-    await mapWithConcurrency(
-      Array.from(rowIdsToUpdate),
-      5,
-      id => this.rowRepo.updateRow(id, { transferredFromYear: src.academicYear }),
-    );
+    const markResult = await this.rowRepo.markTransferred(Array.from(rowIdsToUpdate), src.academicYear);
+    if (!markResult.ok) return markResult;
 
     return Ok({ transferred: cellsToUpsert.length });
   }
