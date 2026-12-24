@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { BaseModal } from "@tapizlabs/ui";
-import { PostEditor } from "./PostEditor";
+import { LazyPostEditor } from "./LazyPostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
 import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
@@ -73,7 +73,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
           </div>
 
           {/* Content - TipTap read-only */}
-          <PostEditor content={post.content} onChange={() => {}} readOnly />
+          <LazyPostEditor content={post.content} onChange={() => {}} readOnly />
 
           {/* Attachments */}
           {post.attachments.length > 0 && (

@@ -8,7 +8,7 @@ import { useApiError } from "../../../../shared/hooks/useApiError";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { postService } from "@tapizlabs/sdk/posts";
 import { PostAttachmentList } from "../PostAttachmentList";
-import { PostEditor } from "../PostEditor";
+import { LazyPostEditor } from "../LazyPostEditor";
 import { PREVIEW_LIMIT } from "./constants";
 import { extractPlainText, parsePostContent } from "./utils";
 import { dateLocale } from "../../../../utils/date";
@@ -67,7 +67,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
 
         <div className="pl-0 sm:pl-13">
           {showFull ? (
-            <PostEditor content={post.content} onChange={() => {}} readOnly />
+            <LazyPostEditor content={post.content} onChange={() => {}} readOnly />
           ) : (
             <p className="text-sm leading-relaxed text-txt-2">
               {plainText.slice(0, PREVIEW_LIMIT)}
