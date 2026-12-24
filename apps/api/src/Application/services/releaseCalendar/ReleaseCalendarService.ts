@@ -4,7 +4,9 @@ import type { IReleaseCalendarService, ReleaseCalendarActor, ReleaseCalendarQuer
 import { ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 
-const MAX_RELEASE_RANGE_DAYS = 366;
+// The academic calendar asks for a whole academic year including the next September exam term
+// (1 August to 1 October of the following year, up to 427 days).
+const MAX_RELEASE_RANGE_DAYS = 450;
 
 function validRange(query: ReleaseCalendarQuery): boolean {
   const length = query.endsAt.getTime() - query.startsAt.getTime();

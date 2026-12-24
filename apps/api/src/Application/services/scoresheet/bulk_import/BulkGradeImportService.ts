@@ -22,6 +22,8 @@ interface ImportContext {
   sheet: ScoreSheet;
   column: ColumnSpec;
   lookup: StudentLookup;
+  /** Display values for rows the import has to create, keyed by student id. */
+  students: Map<number, { studentName: string; indexNumber: string }>;
 }
 
 export class BulkGradeImportService implements IBulkGradeImportService {
@@ -52,7 +54,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
   ): Promise<Result<BulkGradeCommitResult>> {
     const ctxResult = await this.loadContext(assistantId, sheetId, columnId);
     if (!ctxResult.ok) return ctxResult;
-    const { sheet, column, lookup } = ctxResult.value;
+    const { sheet, column, lookup, students } = ctxResult.value;
 
     // Re-validate exactly as preview does — never trust client-supplied status.
     const validated = validateGradeRows(toRawRows(rows), column, lookup);
@@ -73,7 +75,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
         needsInsert.map((r, i) => ({
           sheet,
           studentId: r.resolvedStudentId!,
-          indexNumber: r.studentIdentifier,
+          ...students.get(r.resolvedStudentId!),
           position: sheet.rows.length + i,
         })),
       );
@@ -130,16 +132,22 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     if (!enrolledResult.ok) return enrolledResult;
 
     const enrolledByIndex = new Map<string, number>();
+    const students: ImportContext["students"] = new Map();
     for (const s of enrolledResult.value) {
       // CSV format: "PR 1/2024" — derived from smer, indexNumber, enrollmentYear
       const key = normalizeIdentifier(`${s.smer} ${s.indexNumber}/${s.enrollmentYear}`);
       enrolledByIndex.set(key, s.id);
+      students.set(s.id, {
+        studentName: `${s.lastName} ${s.firstName}`,
+        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+      });
     }
 
     return Ok({
       sheet,
       column: { id: col.id, name: col.name, maxPoints: col.maxPoints },
       lookup: { enrolledByIndex },
+      students,
     });
   }
 
