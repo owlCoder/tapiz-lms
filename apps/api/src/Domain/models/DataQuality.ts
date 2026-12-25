@@ -1,8 +1,8 @@
-const DATA_QUALITY_STATUSES = ["open", "acknowledged", "resolved", "ignored", "stale"] as const;
+export const DATA_QUALITY_STATUSES = ["open", "acknowledged", "resolved", "ignored", "stale"] as const;
 export type DataQualityStatus = (typeof DATA_QUALITY_STATUSES)[number];
-const DATA_QUALITY_SEVERITIES = ["low", "medium", "high", "critical"] as const;
+export const DATA_QUALITY_SEVERITIES = ["low", "medium", "high", "critical"] as const;
 type DataQualitySeverity = (typeof DATA_QUALITY_SEVERITIES)[number];
-const DATA_QUALITY_RUN_STATUSES = ["running", "completed", "failed"] as const;
+export const DATA_QUALITY_RUN_STATUSES = ["running", "completed", "failed"] as const;
 type DataQualityRunStatus = (typeof DATA_QUALITY_RUN_STATUSES)[number];
 
 export interface DataQualityScope {

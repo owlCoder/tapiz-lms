@@ -5,7 +5,7 @@ import {
   verifyAuthenticationResponse,
 } from "@simplewebauthn/server";
 import type {
-  RegistrationResponseJSON, AuthenticationResponseJSON, AuthenticatorTransportFuture,
+  RegistrationResponseJSON, AuthenticationResponseJSON, AuthenticatorTransport,
 } from "@simplewebauthn/server";
 import { MessageCode } from "../../../../shared/errorCode";
 import { Result, Ok, ErrCode } from "../../../../shared/result";
@@ -116,7 +116,7 @@ export class WebauthnService implements IWebauthnService {
       // rather than silently replacing the first.
       excludeCredentials: existing.map((c) => ({
         id: c.credentialId,
-        transports: c.transports as AuthenticatorTransportFuture[],
+        transports: c.transports as AuthenticatorTransport[],
       })),
       // "none" avoids collecting attestation we have no policy for and cannot act on.
       attestationType: "none",
@@ -223,7 +223,7 @@ export class WebauthnService implements IWebauthnService {
           id: stored.credentialId,
           publicKey: new Uint8Array(Buffer.from(stored.publicKey, "base64url")),
           counter: stored.counter,
-          transports: stored.transports as AuthenticatorTransportFuture[],
+          transports: stored.transports as AuthenticatorTransport[],
         },
         requireUserVerification: false,
       });

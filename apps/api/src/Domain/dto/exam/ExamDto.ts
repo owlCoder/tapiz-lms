@@ -85,10 +85,10 @@ export interface ExamSeatAssignmentDto {
   seatNumber: number;
 }
 
-const examPaperStatuses = ["draft", "finalized"] as const;
+export const examPaperStatuses = ["draft", "finalized"] as const;
 export type ExamPaperStatus = (typeof examPaperStatuses)[number];
 
-const examPaperDifficulties = ["unspecified", "easy", "medium", "hard"] as const;
+export const examPaperDifficulties = ["unspecified", "easy", "medium", "hard"] as const;
 export type ExamPaperDifficulty = (typeof examPaperDifficulties)[number];
 
 export interface ExamPaperOptionSnapshot {

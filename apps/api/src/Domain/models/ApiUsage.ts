@@ -1,4 +1,4 @@
-const API_USAGE_STATUS_CLASSES = ["2xx", "3xx", "4xx", "5xx"] as const;
+export const API_USAGE_STATUS_CLASSES = ["2xx", "3xx", "4xx", "5xx"] as const;
 export type ApiUsageStatusClass = (typeof API_USAGE_STATUS_CLASSES)[number];
 
 export interface ApiUsageScope {

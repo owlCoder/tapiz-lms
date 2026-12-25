@@ -3,13 +3,13 @@ import type {
   IntegrationHealthStatus,
 } from "../../ports/IIntegrationHealthProbe";
 
-const INTEGRATION_CATALOG_PROVIDERS = ["email", "storage", "pdf", "excel", "calendar"] as const;
+export const INTEGRATION_CATALOG_PROVIDERS = ["email", "storage", "pdf", "excel", "calendar"] as const;
 export type IntegrationCatalogProvider = (typeof INTEGRATION_CATALOG_PROVIDERS)[number];
 
-const INTEGRATION_CATALOG_KINDS = ["external_provider", "built_in_export"] as const;
+export const INTEGRATION_CATALOG_KINDS = ["external_provider", "built_in_export"] as const;
 export type IntegrationCatalogKind = (typeof INTEGRATION_CATALOG_KINDS)[number];
 
-const INTEGRATION_CONFIGURATION_STATES = ["configured", "not_configured", "not_applicable", "unknown"] as const;
+export const INTEGRATION_CONFIGURATION_STATES = ["configured", "not_configured", "not_applicable", "unknown"] as const;
 export type IntegrationConfigurationState = (typeof INTEGRATION_CONFIGURATION_STATES)[number];
 
 type IntegrationConnectionState =

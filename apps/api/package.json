@@ -28,39 +28,37 @@
     "generate:openapi": "tsx scripts/generate-openapi.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.1",
-    "@hono/swagger-ui": "^0.6.1",
-    "@simplewebauthn/server": "^13.3.2",
+    "@hono/node-server": "^2.2.0",
+    "@hono/swagger-ui": "^0.6.5",
+    "@simplewebauthn/server": "^14.2.1",
     "@tapizlabs/telemetry": "^0.2.1",
-    "@vercel/functions": "^3.9.3",
+    "@vercel/functions": "^4.0.8",
     "bcrypt": "^6.0.0",
-    "dotenv": "^17.4.2",
-    "drizzle-orm": "^0.45.2",
-    "fast-json-patch": "^3.1.1",
-    "fflate": "^0.8.3",
-    "hono": "^4.13.13",
-    "ioredis": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "fast-json-patch": "^3.2.0",
+    "fflate": "^0.8.4",
+    "hono": "^5.0.5",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.24.6",
-    "otpauth": "^9.5.1",
-    "pino": "^10.3.1",
+    "mysql2": "^3.27.0",
+    "otpauth": "^9.6.0",
+    "pino": "^10.4.0",
     "qrcode": "^1.5.4",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.2.0",
+    "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
-    "@typescript-eslint/eslint-plugin": "^8.67.0",
-    "@typescript-eslint/parser": "^8.67.0",
-    "drizzle-kit": "^0.31.10",
-    "eslint": "^9.39.4",
-    "eslint-plugin-import": "^2.32.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.23.12",
-    "typescript": "^5.8.0"
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
   },
   "description": "Hono REST API for Tapiz LMS, runnable as a standalone Node service or a Vercel-compatible function.",
   "directories": {
@@ -69,5 +67,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  }
 }

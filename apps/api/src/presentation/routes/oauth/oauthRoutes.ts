@@ -69,7 +69,7 @@ export function createOAuthRouter(
     oauthToken: async (c) => {
       const contentType = c.req.header("content-type") ?? "";
       const raw: Record<string, unknown> = contentType.includes("application/json")
-        ? await c.req.json().catch(() => ({}))
+        ? await c.req.json<Record<string, unknown>>().catch(() => ({}))
         : await c.req.parseBody().catch(() => ({}));
       const basic = parseBasicAuth(c.req.header("authorization"));
       if (basic) {

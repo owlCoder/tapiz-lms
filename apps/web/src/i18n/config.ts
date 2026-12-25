@@ -273,6 +273,9 @@ const initialized = i18n.use({
 }).use(initReactI18next).init({
   lng: initialLang,
   fallbackLng: 'sr',
+  // Some keys are empty on purpose (a heading line unused in a language); i18next 27
+  // would otherwise treat them as missing and print the key.
+  returnEmptyString: true,
   supportedLngs: ['sr', 'sr-Cyrl', 'en', 'hu', 'fr'],
   load: 'currentOnly',
   defaultNS: 'common',

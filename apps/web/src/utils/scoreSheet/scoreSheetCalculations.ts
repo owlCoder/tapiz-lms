@@ -22,8 +22,8 @@ export function sortRows(
     );
   }
   return filtered.sort((a, b) => {
-    let aVal: string | number = "";
-    let bVal: string | number = "";
+    let aVal: string | number;
+    let bVal: string | number;
     if (sortConfig.colId === "studentName") {
       aVal = a.studentName ?? "";
       bVal = b.studentName ?? "";

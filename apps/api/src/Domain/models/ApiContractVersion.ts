@@ -1,7 +1,7 @@
-const API_CONTRACT_STATUSES = ["current", "deprecated", "sunset"] as const;
+export const API_CONTRACT_STATUSES = ["current", "deprecated", "sunset"] as const;
 export type ApiContractStatus = (typeof API_CONTRACT_STATUSES)[number];
 
-const API_CHANGE_TYPES = ["added", "changed", "removed", "deprecated"] as const;
+export const API_CHANGE_TYPES = ["added", "changed", "removed", "deprecated"] as const;
 type ApiChangeType = (typeof API_CHANGE_TYPES)[number];
 
 export class ApiContractVersion {
