@@ -11,6 +11,8 @@ interface DesktopSidebarNavGroupProps {
   pathname: string;
   isOpen: boolean;
   onToggle: (key: string) => void;
+  /** Collapsed sidebar: widen it with this group open. */
+  onExpand: (key: string) => void;
 }
 
 export function DesktopSidebarNavGroup({
@@ -19,6 +21,7 @@ export function DesktopSidebarNavGroup({
   pathname,
   isOpen,
   onToggle,
+  onExpand,
 }: DesktopSidebarNavGroupProps) {
   const { t } = useTranslation("misc");
   const { hasFeature } = usePlan();
@@ -28,16 +31,18 @@ export function DesktopSidebarNavGroup({
   return (
     <div className="mb-1">
       {collapsed ? (
-        <Link
+        <button
+          type="button"
           data-nav-item
-          to={group.items[0]?.to ?? "#"}
+          onClick={() => onExpand(group.key)}
           title={group.label}
-          className={`mx-2.5 flex min-h-10 items-center justify-center rounded-xl border px-0 py-1.5 no-underline transition-[background-color,border-color,color,box-shadow] duration-150 ${
+          aria-label={group.label}
+          className={`mx-2.5 flex min-h-10 w-[calc(100%-1.25rem)] cursor-pointer items-center justify-center rounded-xl border px-0 py-1.5 transition-[background-color,border-color,color,box-shadow] duration-150 ${
             hasActive ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1" : groupLocked ? "border-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
           }`}
         >
           <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${hasActive ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : ""}`}>{group.icon}</span>
-        </Link>
+        </button>
       ) : (
         <button
           data-nav-item

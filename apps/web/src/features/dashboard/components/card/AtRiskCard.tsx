@@ -86,7 +86,7 @@ export function AtRiskCard({
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-2">
               {paginatedStudents.map((s, i) => (
                 <div
                   key={`${s.studentId}-${s.subjectName}`}
@@ -95,10 +95,10 @@ export function AtRiskCard({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-txt-1">
+                      <div className="text-sm font-semibold leading-snug text-txt-1">
                         {s.firstName} {s.lastName}
                       </div>
-                      <div className="truncate text-2xs font-semibold text-txt-4">
+                      <div className="line-clamp-2 text-2xs font-semibold text-txt-4">
                         {s.subjectName}
                       </div>
                     </div>

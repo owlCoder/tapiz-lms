@@ -156,7 +156,7 @@
     "remaining": "još {{count}} dozvoljeno"
   },
   "comparePage": {
-    "title": "Komparacija predmeta",
+    "title": "Poređenje predmeta",
     "subtitle": "Poređenje analitike prisustva između dva predmeta",
     "info": "Uporedite prisustvo, trend i rizične studente između dva predmeta. Korisno za otkrivanje razlika u pohađanju nastave.",
     "selectTitle": "Odaberite predmete",
