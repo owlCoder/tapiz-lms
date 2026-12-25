@@ -15,8 +15,30 @@ function toPinoMeta(meta?: unknown): object | undefined {
   return { ...base, meta };
 }
 
+/**
+ * Call sites pass a caught value as `{ error }`, but pino only expands `err`, so the
+ * reason was printed as `{}`. A failed Drizzle query carries the bound values (emails,
+ * hashes) in its message; the driver's own error is logged instead.
+ */
+export function describeError(value: unknown): unknown {
+  if (!(value instanceof Error)) return value;
+  const isQueryError = "query" in value && "params" in value;
+  const shown = isQueryError ? value.cause : value;
+  if (!(shown instanceof Error)) return { type: value.name, message: "Database query failed" };
+  const { code } = shown as { code?: unknown };
+  return { type: shown.name, message: shown.message, code, stack: shown.stack };
+}
+
+function createPino(options: LoggerOptions = {}): PinoLoggerInstance {
+  return pino({
+    level: resolveLogLevel(),
+    serializers: { err: describeError, error: describeError },
+    ...options,
+  });
+}
+
 class PinoLogger implements ILogger {
-  constructor(private readonly logger: PinoLoggerInstance = pino({ level: resolveLogLevel() })) {}
+  constructor(private readonly logger: PinoLoggerInstance = createPino()) {}
 
   info(message: string, meta?: unknown): void {
     const payload = toPinoMeta(meta);
@@ -40,5 +62,5 @@ class PinoLogger implements ILogger {
 }
 
 export function createLogger(options: LoggerOptions = {}): ILogger {
-  return new PinoLogger(pino({ level: resolveLogLevel(), ...options }));
+  return new PinoLogger(createPino(options));
 }
