@@ -544,6 +544,7 @@ Class | Method | HTTP request | Description
 *ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview |
 *ScoresheetApi* | [**scoreSheetAddColumn**](docs/ScoresheetApi.md#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns |
 *ScoresheetApi* | [**scoreSheetAddRow**](docs/ScoresheetApi.md#scoresheetaddrow) | **POST** /score-sheets/{id}/rows |
+*ScoresheetApi* | [**scoreSheetChanges**](docs/ScoresheetApi.md#scoresheetchanges) | **GET** /score-sheets/{id}/changes |
 *ScoresheetApi* | [**scoreSheetCopyColumns**](docs/ScoresheetApi.md#scoresheetcopycolumns) | **POST** /score-sheets/{id}/copy-columns |
 *ScoresheetApi* | [**scoreSheetCreate**](docs/ScoresheetApi.md#scoresheetcreate) | **POST** /score-sheets |
 *ScoresheetApi* | [**scoreSheetDelete**](docs/ScoresheetApi.md#scoresheetdelete) | **DELETE** /score-sheets/{id} |
@@ -1187,6 +1188,7 @@ Class | Method | HTTP request | Description
  - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
  - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)
  - [ScoreSheetAddRowRequest](docs/ScoreSheetAddRowRequest.md)
+ - [ScoreSheetChanges200ResponseInner](docs/ScoreSheetChanges200ResponseInner.md)
  - [ScoreSheetCopyColumns200Response](docs/ScoreSheetCopyColumns200Response.md)
  - [ScoreSheetCopyColumnsRequest](docs/ScoreSheetCopyColumnsRequest.md)
  - [ScoreSheetCreate201Response](docs/ScoreSheetCreate201Response.md)

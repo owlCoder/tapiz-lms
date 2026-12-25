@@ -11,12 +11,7 @@ import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
 import { VersionDiffModal } from "./versioning/VersionDiffPanel";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-
-function formatDate(iso: string) {
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
+import { formatDateTime } from "./history/formatDateTime";
 
 interface Props {
   sheet: SheetFull;
@@ -166,7 +161,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
                   versions={paginatedVersions}
                   deleting={null}
                   onDelete={undefined}
-                  formatDate={formatDate}
+                  formatDate={formatDateTime}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                   compareBase={compareBase}
@@ -177,7 +172,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
                   versions={paginatedVersions}
                   deleting={null}
                   onDelete={undefined}
-                  formatDate={formatDate}
+                  formatDate={formatDateTime}
                   vsCurrentLoading={vsCurrentLoading}
                   onVsCurrent={currentSheet ? handleVsCurrent : undefined}
                   compareBase={compareBase}

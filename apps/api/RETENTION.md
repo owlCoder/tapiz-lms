@@ -20,6 +20,7 @@
 | `quiz_attempts` in-progress JSON (`draftAnswers`, `questionOrder`, `optionOrders`) | Cleared 12 months after `submittedAt` | Batched `UPDATE` to `'{}'`/`'[]'` — **never** touches `score`/`maxScore` |
 | Completed practice `quiz_attempts` (+ `attempt_answers` via cascade) | Keep latest **10 per (student, quiz)**; purge older completed practice attempts | Batched ranked delete — active attempts and academic/non-practice attempts are excluded |
 | Grades / scoresheets (all `score_*`, versions) | **Forever — never purged** (academic record) | — |
+| Point change history (`score_cell_changes`: who, when, old and new value) | **Forever — never purged**. No foreign keys, so it outlives the sheet, row and student it describes | Written by `ScoreCellRepository` in the same transaction as the value |
 | Academic knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | —; practice attempts beyond the cap are the explicit exception |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
 | Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service, which keeps files until they are deleted, no default expiry) | — |

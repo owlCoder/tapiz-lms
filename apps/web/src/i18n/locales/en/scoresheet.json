@@ -52,7 +52,27 @@
   },
   "history": {
     "title": "Change history",
-    "subtitle": "Saved sheet version history"
+    "subtitle": "Point changes and sheet versions",
+    "tabs": {
+      "changes": "Changes",
+      "versions": "Versions"
+    },
+    "changes": {
+      "loading": "Loading changes…",
+      "loadError": "Changes could not be loaded.",
+      "empty": "No changes recorded yet",
+      "emptyHint": "Every change to a point is recorded here from now on.",
+      "search": "Search by student or column",
+      "noMatch": "No changes match this search.",
+      "unknownStudent": "Unknown student",
+      "limit": "Showing the latest 200 changes.",
+      "source": {
+        "manual": "Typed in",
+        "import": "Import",
+        "transfer": "Point transfer",
+        "quiz": "Quiz"
+      }
+    }
   },
   "newSheet": "New sheet",
   "sheetTab": "Sheet",

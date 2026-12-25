@@ -277,3 +277,17 @@ export const scoreDistributionSchema = z.object({
   sheetId: z.int(),
   columns: z.array(scoreColumnDistributionSchema),
 });
+
+export const scoreChangeListSchema = z.array(z.object({
+  id: z.number().int(),
+  rowId: z.number().int(),
+  columnId: z.number().int(),
+  columnName: z.string(),
+  indexNumber: z.string().nullable(),
+  studentName: z.string().nullable(),
+  oldValue: z.string().nullable(),
+  newValue: z.string().nullable(),
+  source: z.enum(["manual", "import", "transfer", "quiz"]),
+  changedByName: z.string().nullable(),
+  changedAt: z.string(),
+}));

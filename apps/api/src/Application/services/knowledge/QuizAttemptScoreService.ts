@@ -92,7 +92,7 @@ export class QuizAttemptScoreService {
       if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet && !colResult.value.sheet.isLocked) {
         const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
         if (rowResult.ok && rowResult.value) {
-          await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore));
+          await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore), { source: "quiz", changedBy: null });
         }
       }
       return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, submittedAt));

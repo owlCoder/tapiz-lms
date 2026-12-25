@@ -147,6 +147,7 @@ export async function writeScoreCellsForColumn(
 
   const upsertResult = await scoreCellRepo.upsertCells(
     cells.map((cell) => ({ rowId: cell.rowId, columnId: cell.columnId, value: String(cell.score) })),
+    { source: "quiz", changedBy: null },
   );
   if (!upsertResult.ok) {
     deps.logger.error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);

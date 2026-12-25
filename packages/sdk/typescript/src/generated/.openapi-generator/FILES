@@ -632,6 +632,7 @@ docs/ReportsApi.md
 docs/ScoreSheetAddColumnRequest.md
 docs/ScoreSheetAddRow201Response.md
 docs/ScoreSheetAddRowRequest.md
+docs/ScoreSheetChanges200ResponseInner.md
 docs/ScoreSheetCopyColumns200Response.md
 docs/ScoreSheetCopyColumnsRequest.md
 docs/ScoreSheetCreate201Response.md
@@ -1291,6 +1292,7 @@ model/report-weekly200-response.ts
 model/score-sheet-add-column-request.ts
 model/score-sheet-add-row-request.ts
 model/score-sheet-add-row201-response.ts
+model/score-sheet-changes200-response-inner.ts
 model/score-sheet-copy-columns-request.ts
 model/score-sheet-copy-columns200-response.ts
 model/score-sheet-create-request.ts

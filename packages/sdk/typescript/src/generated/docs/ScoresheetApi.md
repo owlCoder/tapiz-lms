@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**bulkGradeImportPreview**](#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | |
 |[**scoreSheetAddColumn**](#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | |
 |[**scoreSheetAddRow**](#scoresheetaddrow) | **POST** /score-sheets/{id}/rows | |
+|[**scoreSheetChanges**](#scoresheetchanges) | **GET** /score-sheets/{id}/changes | |
 |[**scoreSheetCopyColumns**](#scoresheetcopycolumns) | **POST** /score-sheets/{id}/copy-columns | |
 |[**scoreSheetCreate**](#scoresheetcreate) | **POST** /score-sheets | |
 |[**scoreSheetDelete**](#scoresheetdelete) | **DELETE** /score-sheets/{id} | |
@@ -255,6 +256,64 @@ const { status, data } = await apiInstance.scoreSheetAddRow(
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**423** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **scoreSheetChanges**
+> Array<ScoreSheetChanges200ResponseInner> scoreSheetChanges()
+
+
+### Example
+
+```typescript
+import {
+    ScoresheetApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ScoresheetApi(configuration);
+
+let id: number; // (default to undefined)
+let rowId: number; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.scoreSheetChanges(
+    id,
+    rowId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+| **rowId** | [**number**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<ScoreSheetChanges200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

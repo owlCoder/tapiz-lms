@@ -55,7 +55,7 @@ export class TransferService implements ITransferService {
       }
     }
 
-    const upsertResult = await this.cellRepo.upsertCells(cellsToUpsert);
+    const upsertResult = await this.cellRepo.upsertCells(cellsToUpsert, { source: "transfer", changedBy: assistantId });
     if (!upsertResult.ok) return upsertResult;
 
     const markResult = await this.rowRepo.markTransferred(Array.from(rowIdsToUpdate), src.academicYear);

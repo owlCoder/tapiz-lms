@@ -52,7 +52,27 @@
   },
   "history": {
     "title": "Istorija izmena",
-    "subtitle": "Sačuvane istorije verzija tabele"
+    "subtitle": "Izmene poena i verzije tabele",
+    "tabs": {
+      "changes": "Izmene",
+      "versions": "Verzije"
+    },
+    "changes": {
+      "loading": "Učitavanje izmena…",
+      "loadError": "Izmene nisu mogle da se učitaju.",
+      "empty": "Još nema zabeleženih izmena",
+      "emptyHint": "Svaka promena poena od sada se beleži ovde.",
+      "search": "Pretraga po studentu ili koloni",
+      "noMatch": "Nema izmena za ovu pretragu.",
+      "unknownStudent": "Nepoznat student",
+      "limit": "Prikazano je poslednjih 200 izmena.",
+      "source": {
+        "manual": "Ručni unos",
+        "import": "Uvoz",
+        "transfer": "Prenos poena",
+        "quiz": "Kviz"
+      }
+    }
   },
   "newSheet": "Nova tabela",
   "sheetTab": "Tabela",

@@ -57,6 +57,13 @@
       "when": 1795893097286,
       "tag": "0007_assistant_idle_lock_off_default",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1798191654220,
+      "tag": "0008_score_cell_changes",
+      "breakpoints": true
     }
   ]
 }

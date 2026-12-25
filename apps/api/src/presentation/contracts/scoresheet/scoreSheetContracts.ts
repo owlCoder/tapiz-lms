@@ -4,14 +4,14 @@ import { scoreSheetDistributionContract } from "./scoresheetDistributionContract
 import { withErrors } from "../envelopes";
 import {
   addColumnSchema, addRowSchema, columnIdParamSchema, copyColumnsSchema, reorderColumnsSchema,
-  renameSheetSchema, rowIdParamSchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
+  renameSheetSchema, rowIdParamSchema, scoreChangesQuerySchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
   studentSheetIdParamSchema, transferSchema, updateColumnSchema, updateRowSchema,
   createSheetSchema,
 } from "../../schemas/scoresheet/scoreSheetSchemas";
 import {
   copyColumnsResultSchema, importStudentsResultSchema, okResultSchema,
   scoreColumnSchema, scoreRowSchema, scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema,
-  studentSheetViewSchema, subjectWithSheetsListSchema, transferResultSchema,
+  studentSheetViewSchema, subjectWithSheetsListSchema, transferResultSchema, scoreChangeListSchema,
 } from "./scoreSheetResponses";
 
 // ── Student-facing queries ───────────────────────────────────────────────────────────────────
@@ -73,6 +73,20 @@ export const scoreSheetGetContract = defineContract({
   request: { params: sheetIdParamSchema },
   responses: withErrors({
     200: { json: sheetFullViewSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
+export const scoreSheetChangesContract = defineContract({
+  operationId: "scoreSheetChanges",
+  tags: ["scoresheet"],
+  method: "get",
+  path: "/:id/changes",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: sheetIdParamSchema, query: scoreChangesQuerySchema },
+  responses: withErrors({
+    200: { json: scoreChangeListSchema },
   }, [400, 401, 403, 404, 500]),
 });
 
@@ -322,6 +336,7 @@ export const scoreSheetContractManifest = defineContractRouter({
     scoreSheetDeleteRowContract,
     scoreSheetUpdateRowContract,
     scoreSheetGetContract,
+    scoreSheetChangesContract,
     scoreSheetCreateContract,
     scoreSheetRenameContract,
     scoreSheetDeleteContract,

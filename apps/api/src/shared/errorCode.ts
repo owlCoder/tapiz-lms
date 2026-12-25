@@ -79,6 +79,7 @@ export const MessageCode = {
   // — Score sheet ————————————————————————————————————————————————————————
   SHEET_LOCKED: "SHEET_LOCKED",
   POINTS_RETAINED: "POINTS_RETAINED",
+  SCORE_ROW_EXISTS: "SCORE_ROW_EXISTS",
   SHEET_ID_REQUIRED: "SHEET_ID_REQUIRED",
   VERSION_ID_REQUIRED: "VERSION_ID_REQUIRED",
   SHEET_ROW_ID_REQUIRED: "SHEET_ROW_ID_REQUIRED",
@@ -444,6 +445,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   // Score sheet
   SHEET_LOCKED: 423,
   POINTS_RETAINED: 409,
+  SCORE_ROW_EXISTS: 409,
   SHEET_ID_REQUIRED: 400,
   VERSION_ID_REQUIRED: 400,
   SHEET_ROW_ID_REQUIRED: 400,
@@ -760,6 +762,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   // Score sheet
   SHEET_LOCKED: "Score sheet is locked",
   POINTS_RETAINED: "Entered points must be kept and cannot be deleted",
+  SCORE_ROW_EXISTS: "This student already has a row in the sheet",
   SHEET_ID_REQUIRED: "Sheet ID is required",
   VERSION_ID_REQUIRED: "Version ID is required",
   SHEET_ROW_ID_REQUIRED: "Sheet row ID is required",

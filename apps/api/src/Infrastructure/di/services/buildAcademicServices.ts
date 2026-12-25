@@ -69,7 +69,7 @@ export function buildAcademicServices(
   const sheetSvc = new SheetService(r.sheetBaseRepo, r.subjectBaseRepo, r.assistantRepo, accessHelper, r.cellRepo);
   const columnSvc = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper, r.cellRepo);
   const rowSvc = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper, r.cellRepo);
-  const cellSvc = new CellService(r.cellRepo, r.rowRepo, r.columnRepo, accessHelper);
+  const cellSvc = new CellService(r.cellRepo, r.rowRepo, r.columnRepo, accessHelper, r.sheetBaseRepo);
   const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectEnrollmentRepo);
   const enrollmentSvc = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);

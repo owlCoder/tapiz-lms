@@ -100,7 +100,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     }
 
     if (toWrite.length > 0) {
-      const writeResult = await this.cellRepo.upsertCells(toWrite);
+      const writeResult = await this.cellRepo.upsertCells(toWrite, { source: "import", changedBy: assistantId });
       if (!writeResult.ok) return writeResult;
       await this.invalidateWrittenRows(sheet, toWrite);
     }

@@ -52,7 +52,27 @@
   },
   "history": {
     "title": "Változástörténet",
-    "subtitle": "Mentett lap-verzió előzmények"
+    "subtitle": "Pontmódosítások és verziók",
+    "tabs": {
+      "changes": "Módosítások",
+      "versions": "Verziók"
+    },
+    "changes": {
+      "loading": "Módosítások betöltése…",
+      "loadError": "A módosításokat nem sikerült betölteni.",
+      "empty": "Még nincs rögzített módosítás",
+      "emptyHint": "Mostantól minden pontmódosítás itt jelenik meg.",
+      "search": "Keresés hallgató vagy oszlop szerint",
+      "noMatch": "Nincs a keresésnek megfelelő módosítás.",
+      "unknownStudent": "Ismeretlen hallgató",
+      "limit": "A legutóbbi 200 módosítás látható.",
+      "source": {
+        "manual": "Kézi bevitel",
+        "import": "Importálás",
+        "transfer": "Pontátvitel",
+        "quiz": "Kvíz"
+      }
+    }
   },
   "newSheet": "Új lap",
   "sheetTab": "Lap",

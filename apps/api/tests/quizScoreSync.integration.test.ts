@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 
 import { mysqlIntegrationEnabled, mysqlTestContext } from "./helpers/mysqlTestContext";
-import { assistants, scoreCells, scoreColumns, scoreRows, scoreSheets, students, subjects } from "../src/Infrastructure/db/schema";
+import { assistants, scoreCellChanges, scoreCells, scoreColumns, scoreRows, scoreSheets, students, subjects } from "../src/Infrastructure/db/schema";
 
 // Quiz results write into the score sheet on their own, so they must not undo what a teacher did.
 test("quiz score sync leaves hand-corrected grades and locked sheets alone", { skip: !mysqlIntegrationEnabled }, async () => {
@@ -68,8 +68,30 @@ test("quiz score sync leaves hand-corrected grades and locked sheets alone", { s
     await db.update(scoreSheets).set({ isLocked: false }).where(eq(scoreSheets.id, sheetId!));
     await writeScoreCellsForColumn(sheetId!, column.id, scores, deps);
     assert.equal((await values()).get(ana)?.value, "4");
+
+    // A teacher's correction is recorded with their name; rewriting the same value is not a change.
+    const repo = deps.scoreCellRepo;
+    await repo.upsertCell(anaRow.id, column.id, "5", { source: "manual", changedBy: assistantId! });
+    await repo.upsertCell(anaRow.id, column.id, "5", { source: "manual", changedBy: assistantId! });
+    const history = await repo.listChanges(sheetId!, anaRow.id, 50);
+    assert.ok(history.ok);
+    assert.deepEqual(
+      history.value.map((change) => [change.oldValue, change.newValue, change.source, change.changedByName]),
+      [["4", "5", "manual", "Synthetic Assistant"], ["9.5", "4", "quiz", null]],
+    );
+    const whole = await repo.listChanges(sheetId!, undefined, 50);
+    assert.ok(whole.ok);
+    assert.equal(whole.value.length, 3);
+
+    // Points are retained for years: removing the sheet must not take the history with it.
+    await db.delete(scoreSheets).where(eq(scoreSheets.id, sheetId!));
+    const kept = await db.select({ id: scoreCellChanges.id }).from(scoreCellChanges).where(eq(scoreCellChanges.sheetId, sheetId!));
+    assert.equal(kept.length, 3);
   } finally {
-    if (sheetId) await db.delete(scoreSheets).where(eq(scoreSheets.id, sheetId));
+    if (sheetId) {
+      await db.delete(scoreCellChanges).where(eq(scoreCellChanges.sheetId, sheetId));
+      await db.delete(scoreSheets).where(eq(scoreSheets.id, sheetId));
+    }
     if (subjectId) await db.delete(subjects).where(eq(subjects.id, subjectId));
     if (studentIds.length) await db.delete(students).where(inArray(students.id, studentIds));
     if (assistantId) await db.delete(assistants).where(eq(assistants.id, assistantId));

@@ -52,7 +52,27 @@
   },
   "history": {
     "title": "Historique des modifications",
-    "subtitle": "Historique des versions de la feuille enregistrées"
+    "subtitle": "Modifications des points et versions",
+    "tabs": {
+      "changes": "Modifications",
+      "versions": "Versions"
+    },
+    "changes": {
+      "loading": "Chargement des modifications…",
+      "loadError": "Impossible de charger les modifications.",
+      "empty": "Aucune modification enregistrée",
+      "emptyHint": "Chaque changement de points est désormais consigné ici.",
+      "search": "Rechercher un étudiant ou une colonne",
+      "noMatch": "Aucune modification ne correspond.",
+      "unknownStudent": "Étudiant inconnu",
+      "limit": "Les 200 dernières modifications sont affichées.",
+      "source": {
+        "manual": "Saisie manuelle",
+        "import": "Importation",
+        "transfer": "Transfert de points",
+        "quiz": "Quiz"
+      }
+    }
   },
   "newSheet": "Nouvelle feuille",
   "sheetTab": "Feuille",

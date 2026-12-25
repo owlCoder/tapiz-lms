@@ -28,6 +28,9 @@ export class RowService implements IRowService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    // Two rows for one student split their points, and quiz sync or import would fill only one.
+    if (studentId !== null && sheet.rows.some((row) => row.studentId === studentId))
+      return ErrCode(MessageCode.SCORE_ROW_EXISTS);
     const result = await this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
       position: sheet.rows.length,

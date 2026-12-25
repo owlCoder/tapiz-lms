@@ -74,6 +74,10 @@ export const transferSchema = z.object({
   studentIds: z.array(z.number().int().positive()).optional(),
 });
 
+export const scoreChangesQuerySchema = z.object({
+  rowId: id.optional(),
+});
+
 export const sheetIdParamSchema = z.object({
   id,
 });
