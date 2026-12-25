@@ -279,6 +279,7 @@
     "LINK_NOT_FOUND": "A hivatkozás nem található.",
     "NO_SUBMISSION_FOR_ACTIVITY": "Nincs beküldése ehhez a tevékenységhez.",
     "SHEET_LOCKED": "A pontozótábla zárolva van.",
+    "POINTS_RETAINED": "A beírt pontokat meg kell őrizni, ezért ez nem törölhető.",
     "SHEET_ID_REQUIRED": "Hiba történt. Frissítse az oldalt, és próbálja újra.",
     "VERSION_ID_REQUIRED": "Hiba történt. Frissítse az oldalt, és próbálja újra.",
     "SHEET_ROW_ID_REQUIRED": "Hiba történt. Frissítse az oldalt, és próbálja újra.",

@@ -8,6 +8,7 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
+import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 
 export class SheetService implements ISheetService {
   constructor(
@@ -15,6 +16,7 @@ export class SheetService implements ISheetService {
     private subjectRepo: ISubjectBaseRepository,
     private assistantRepo: IAssistantRepository,
     private accessHelper: IAccessHelper,
+    private cellRepo: IScoreCellRepository,
   ) {}
 
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
@@ -88,6 +90,9 @@ export class SheetService implements ISheetService {
       return ErrCode(MessageCode.ACCESS_DENIED);
     // Deleting takes every point and the whole version history with it, so a lock must cover it too.
     if (sheetResult.value.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    const points = await this.cellRepo.hasValues({ sheetId });
+    if (!points.ok) return points;
+    if (points.value) return ErrCode(MessageCode.POINTS_RETAINED);
     return this.sheetBaseRepo.deleteSheet(sheetId);
   }
 

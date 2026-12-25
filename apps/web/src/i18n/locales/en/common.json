@@ -279,6 +279,7 @@
     "LINK_NOT_FOUND": "Link not found.",
     "NO_SUBMISSION_FOR_ACTIVITY": "You have no submission for this activity.",
     "SHEET_LOCKED": "Score sheet is locked.",
+    "POINTS_RETAINED": "Entered points must be kept, so this cannot be deleted.",
     "SHEET_ID_REQUIRED": "Something went wrong. Refresh the page and try again.",
     "VERSION_ID_REQUIRED": "Something went wrong. Refresh the page and try again.",
     "SHEET_ROW_ID_REQUIRED": "Something went wrong. Refresh the page and try again.",

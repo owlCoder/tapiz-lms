@@ -8,6 +8,7 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { ColumnUpdate, IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
 import { invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
+import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 
 // Structural changes affect every student's cached view of the sheet. Cold/admin path —
 // SCAN-based, acceptable here (rare assistant action), never on a student hot path.
@@ -20,6 +21,7 @@ export class ColumnService implements IColumnService {
     private columnRepo: IScoreColumnRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
     private accessHelper: IAccessHelper,
+    private cellRepo: IScoreCellRepository,
   ) {}
 
   async addColumn(
@@ -177,6 +179,9 @@ export class ColumnService implements IColumnService {
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (colResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    const points = await this.cellRepo.hasValues({ columnId: colId });
+    if (!points.ok) return points;
+    if (points.value) return ErrCode(MessageCode.POINTS_RETAINED);
     const result = await this.columnRepo.deleteColumn(colId);
     if (result.ok) bustSheetForAllStudents(colResult.value.sheet.id);
     return result;

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "./testLifecycle";
 import { CellService } from "../src/Application/services/scoresheet/CellService";
 import { SheetService } from "../src/Application/services/scoresheet/SheetService";
 import { TransferService } from "../src/Application/services/scoresheet/transfer/TransferService";
@@ -7,6 +8,8 @@ import { ScoresheetVersionBaseService } from "../src/Application/services/scores
 import { FormulaHelper } from "../src/Domain/utils/formulaHelper";
 import { MessageCode } from "../src/shared/errorCode";
 import type { Result } from "../src/shared/result";
+
+process.env.JWT_SECRET = "test-secret";
 
 /** Points are the data that cannot be recreated: these guard every way of overwriting or losing them. */
 
@@ -38,9 +41,46 @@ test("a cell cannot be written into a column of another sheet", async () => {
 test("a locked sheet cannot be deleted", async () => {
   const service = new SheetService(
     { getSheetHeader: async () => ok(sheet(1, { isLocked: true })) } as never,
-    {} as never, {} as never, allow as never,
+    {} as never, {} as never, allow as never, noWrites as never,
   );
   assertCode(await service.deleteSheet(7, 1), MessageCode.SHEET_LOCKED);
+});
+
+/** Points are kept by law: nothing that holds an entered value can be deleted. */
+const withPoints = { hasValues: async () => ok(true) };
+
+test("a sheet, row or column with entered points cannot be deleted", async () => {
+  const { ColumnService } = await import("../src/Application/services/scoresheet/ColumnService");
+  const { RowService } = await import("../src/Application/services/scoresheet/RowService");
+  const scopes: unknown[] = [];
+  const cells = { hasValues: async (scope: unknown) => (scopes.push(scope), withPoints.hasValues()) };
+  const sheets = new SheetService(
+    { getSheetHeader: async () => ok(sheet(1)), deleteSheet: async () => assert.fail("deleted") } as never,
+    {} as never, {} as never, allow as never, cells as never,
+  );
+  const rows = new RowService(
+    { findRowById: async () => ok({ sheet: sheet(1), studentId: 5 }), deleteRow: async () => assert.fail("deleted") } as never,
+    {} as never, allow as never, cells as never,
+  );
+  const columns = new ColumnService(
+    { findColumnById: async () => ok({ sheet: sheet(1) }), deleteColumn: async () => assert.fail("deleted") } as never,
+    {} as never, allow as never, cells as never,
+  );
+  assertCode(await sheets.deleteSheet(7, 1), MessageCode.POINTS_RETAINED);
+  assertCode(await rows.deleteRow(7, 2), MessageCode.POINTS_RETAINED);
+  assertCode(await columns.deleteColumn(7, 3), MessageCode.POINTS_RETAINED);
+  assert.deepEqual(scopes, [{ sheetId: 1 }, { rowId: 2 }, { columnId: 3 }]);
+});
+
+test("an empty row can still be removed", async () => {
+  const { RowService } = await import("../src/Application/services/scoresheet/RowService");
+  const deleted: number[] = [];
+  const rows = new RowService(
+    { findRowById: async () => ok({ sheet: sheet(1), studentId: null }), deleteRow: async (id: number) => (deleted.push(id), ok(undefined)) } as never,
+    {} as never, allow as never, { hasValues: async () => ok(false) } as never,
+  );
+  assert.equal((await rows.deleteRow(7, 2)).ok, true);
+  assert.deepEqual(deleted, [2]);
 });
 
 function transferService(target: Record<string, unknown>) {

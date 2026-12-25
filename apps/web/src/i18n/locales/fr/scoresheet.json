@@ -170,9 +170,9 @@
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
-    "deleteColDesc": "La colonne « {{name}} » et tous ses points seront supprimés définitivement.",
+    "deleteColDesc": "La colonne « {{name}} » sera supprimée. Une colonne contenant des points saisis ne peut pas être supprimée.",
     "deleteRowTitle": "Supprimer la ligne",
-    "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
+    "deleteRowDesc": "La ligne sera supprimée. Une ligne contenant des points saisis ne peut pas être supprimée.",
     "deleteSheetTitle": "Supprimer la feuille",
     "deleteSheetDesc": "Toute la feuille sera supprimée. Cette action est permanente."
   },

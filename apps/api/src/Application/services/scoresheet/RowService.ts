@@ -7,12 +7,14 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
+import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 
 export class RowService implements IRowService {
   constructor(
     private rowRepo: IScoreRowRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
     private accessHelper: IAccessHelper,
+    private cellRepo: IScoreCellRepository,
   ) {}
 
   async addRow(
@@ -45,6 +47,9 @@ export class RowService implements IRowService {
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (rowResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const { sheet, studentId } = rowResult.value;
+    const points = await this.cellRepo.hasValues({ rowId });
+    if (!points.ok) return points;
+    if (points.value) return ErrCode(MessageCode.POINTS_RETAINED);
     const result = await this.rowRepo.deleteRow(rowId);
     if (result.ok && studentId !== null)
       invalidate(cacheKey("sheet", sheet.id, "student", studentId)).catch(() => {});

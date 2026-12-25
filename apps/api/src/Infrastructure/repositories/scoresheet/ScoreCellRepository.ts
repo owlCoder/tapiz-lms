@@ -1,7 +1,7 @@
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { scoreCells } from "../../db/schema";
-import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import { scoreCells, scoreRows } from "../../db/schema";
+import { IScoreCellRepository, ScoreCellScope } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { ScoreCellValueDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
 import { getAppLogger } from "../../logging/appLogger";
@@ -17,6 +17,21 @@ export class ScoreCellRepository implements IScoreCellRepository {
         .values({ row_id: rowId, column_id: columnId, value })
         .onDuplicateKeyUpdate({ set: { value: sql`VALUES(value)` } });
       return;
+    });
+  }
+
+  hasValues(scope: ScoreCellScope): Promise<Result<boolean>> {
+    return repoTry("ScoreCellRepository.hasValues", MessageCode.INTERNAL_ERROR, async () => {
+      const inScope = "rowId" in scope ? eq(scoreCells.row_id, scope.rowId)
+        : "columnId" in scope ? eq(scoreCells.column_id, scope.columnId)
+        : eq(scoreRows.sheet_id, scope.sheetId);
+      const rows = await this.db.select({ id: scoreCells.id })
+        .from(scoreCells)
+        .innerJoin(scoreRows, eq(scoreCells.row_id, scoreRows.id))
+        // NULL and blank cells hold nothing; "0" is a grade and counts.
+        .where(and(inScope, sql`trim(${scoreCells.value}) <> ''`))
+        .limit(1);
+      return rows.length > 0;
     });
   }
 

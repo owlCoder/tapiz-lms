@@ -181,9 +181,9 @@
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
-    "deleteColDesc": "Kolona „{{name}}“ i svi njeni poeni biće trajno obrisani.",
+    "deleteColDesc": "Kolona „{{name}}“ biće obrisana. Kolona sa upisanim poenima ne može da se obriše.",
     "deleteRowTitle": "Brisanje reda",
-    "deleteRowDesc": "Biće obrisan red i sve vrednosti.",
+    "deleteRowDesc": "Red će biti obrisan. Red sa upisanim poenima ne može da se obriše.",
     "deleteSheetTitle": "Obriši tabelu",
     "deleteSheetDesc": "Biće obrisana cela tabela. Ova akcija je trajna."
   },

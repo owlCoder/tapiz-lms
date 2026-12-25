@@ -170,9 +170,9 @@
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
-    "deleteColDesc": "A(z) „{{name}}” oszlop és minden pontja véglegesen törlődik.",
+    "deleteColDesc": "A(z) „{{name}}” oszlop törlődik. Beírt pontokat tartalmazó oszlop nem törölhető.",
     "deleteRowTitle": "Sor törlése",
-    "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
+    "deleteRowDesc": "A sor törlődik. Beírt pontokat tartalmazó sor nem törölhető.",
     "deleteSheetTitle": "Lap törlése",
     "deleteSheetDesc": "Az egész lap törlésre kerül. Ez a művelet végleges."
   },

@@ -78,6 +78,7 @@ export const MessageCode = {
 
   // — Score sheet ————————————————————————————————————————————————————————
   SHEET_LOCKED: "SHEET_LOCKED",
+  POINTS_RETAINED: "POINTS_RETAINED",
   SHEET_ID_REQUIRED: "SHEET_ID_REQUIRED",
   VERSION_ID_REQUIRED: "VERSION_ID_REQUIRED",
   SHEET_ROW_ID_REQUIRED: "SHEET_ROW_ID_REQUIRED",
@@ -442,6 +443,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   NO_SUBMISSION_FOR_ACTIVITY: 404,
   // Score sheet
   SHEET_LOCKED: 423,
+  POINTS_RETAINED: 409,
   SHEET_ID_REQUIRED: 400,
   VERSION_ID_REQUIRED: 400,
   SHEET_ROW_ID_REQUIRED: 400,
@@ -757,6 +759,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   NO_SUBMISSION_FOR_ACTIVITY: "No submission found for this activity",
   // Score sheet
   SHEET_LOCKED: "Score sheet is locked",
+  POINTS_RETAINED: "Entered points must be kept and cannot be deleted",
   SHEET_ID_REQUIRED: "Sheet ID is required",
   VERSION_ID_REQUIRED: "Version ID is required",
   SHEET_ROW_ID_REQUIRED: "Sheet row ID is required",

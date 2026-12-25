@@ -279,6 +279,7 @@
     "LINK_NOT_FOUND": "Lien introuvable.",
     "NO_SUBMISSION_FOR_ACTIVITY": "Vous n'avez pas de soumission pour cette activité.",
     "SHEET_LOCKED": "La feuille de notes est verrouillée.",
+    "POINTS_RETAINED": "Les points saisis doivent être conservés : la suppression est impossible.",
     "SHEET_ID_REQUIRED": "Une erreur est survenue. Actualisez la page et réessayez.",
     "VERSION_ID_REQUIRED": "Une erreur est survenue. Actualisez la page et réessayez.",
     "SHEET_ROW_ID_REQUIRED": "Une erreur est survenue. Actualisez la page et réessayez.",
