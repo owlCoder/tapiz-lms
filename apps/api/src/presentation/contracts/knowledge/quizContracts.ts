@@ -121,7 +121,7 @@ export const quizSyncGradesContract = defineContract({
   request: { params: quizIdParamSchema },
   responses: withErrors({
     200: { json: syncGradesResultSchema },
-  }, [400, 401, 403, 404, 500]),
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const quizQuestionStatsContract = defineContract({

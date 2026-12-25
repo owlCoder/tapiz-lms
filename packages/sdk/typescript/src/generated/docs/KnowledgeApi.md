@@ -2376,6 +2376,7 @@ const { status, data } = await apiInstance.knowledgeQuizSyncGrades(
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**423** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

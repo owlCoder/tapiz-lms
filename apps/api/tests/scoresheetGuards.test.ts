@@ -83,6 +83,31 @@ test("an empty row can still be removed", async () => {
   assert.deepEqual(deleted, [2]);
 });
 
+test("students cannot be imported into a locked sheet", async () => {
+  const { EnrollmentService } = await import("../src/Application/services/scoresheet/shared/EnrollmentService");
+  const service = new EnrollmentService(
+    { getSheetFull: async () => ok(sheet(1, { isLocked: true })) } as never,
+    noWrites as never, noWrites as never, allow as never,
+  );
+  assertCode(await service.importStudents(7, 1), MessageCode.SHEET_LOCKED);
+});
+
+test("importing students adds the missing ones with a single insert", async () => {
+  const { EnrollmentService } = await import("../src/Application/services/scoresheet/shared/EnrollmentService");
+  const student = (id: number) => ({ id, firstName: "Ana", lastName: "Perić", smer: "PR", indexNumber: id, enrollmentYear: 2024 });
+  const inserts: unknown[][] = [];
+  const service = new EnrollmentService(
+    { getSheetFull: async () => ok(sheet(1, { rows: [{ id: 1, studentId: 5, studentName: "Perić Ana", indexNumber: "PR 5/2024" }] })) } as never,
+    { addRows: async (rows: unknown[]) => (inserts.push(rows), ok([])) } as never,
+    { findEnrolledStudents: async () => ok([student(5), student(6), student(7)]) } as never,
+    allow as never,
+  );
+  assert.deepEqual(await service.importStudents(7, 1), ok({ added: 2, updated: 0 }));
+  assert.equal(inserts.length, 1);
+  assert.deepEqual((inserts[0] as { studentName: string; indexNumber: string }[]).map((row) => [row.studentName, row.indexNumber]),
+    [["Perić Ana", "PR 6/2024"], ["Perić Ana", "PR 7/2024"]]);
+});
+
 function transferService(target: Record<string, unknown>) {
   return new TransferService(
     { getSheetFull: async (id: number) => ok(id === 1 ? sheet(1) : sheet(2, target)) } as never,

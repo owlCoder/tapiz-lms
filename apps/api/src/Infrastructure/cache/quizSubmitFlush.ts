@@ -39,8 +39,8 @@ export class QuizSubmitFlushService {
     }
   }
 
-  backfillScoreCellsForQuiz(quizId: number): Promise<BackfillResult> {
-    return backfillScoreCellsForQuiz(quizId, this.deps);
+  backfillScoreCellsForQuiz(quizId: number, options: { onlyEmpty?: boolean } = {}): Promise<BackfillResult> {
+    return backfillScoreCellsForQuiz(quizId, this.deps, options);
   }
 
   startWorker(): void {

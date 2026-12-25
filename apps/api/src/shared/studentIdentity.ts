@@ -8,3 +8,11 @@
 export function indexKey(smer: string, indexNumber: number, enrollmentYear: number): string {
   return `${smer.trim().toLowerCase()}|${indexNumber}|${enrollmentYear}`;
 }
+
+/** How a student is written on a score sheet row. The quiz flush builds the same two strings in SQL. */
+export function scoreRowLabels(student: { lastName: string; firstName: string; smer: string; indexNumber: number; enrollmentYear: number }): { studentName: string; indexNumber: string } {
+  return {
+    studentName: `${student.lastName} ${student.firstName}`,
+    indexNumber: `${student.smer} ${student.indexNumber}/${student.enrollmentYear}`,
+  };
+}

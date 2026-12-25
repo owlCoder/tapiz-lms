@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseParams, parseQuery } from "../../middleware/validate";
 import type { IQuizService } from "../../../Domain/services/knowledge/IQuizService";
 import type { IQuizAvailabilityService } from "../../../Domain/services/knowledge/IQuizAvailabilityService";
@@ -116,8 +118,9 @@ export function createQuizRouter(
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       // Ownership is enforced by getResults above. Now reconcile the score sheet from submitted
       // attempts so grades land even for submissions that flushed before the score-cell write was
-      // correct, or students added to the sheet later. Idempotent, best-effort.
-      try { await quizSubmitFlush?.backfillScoreCellsForQuiz(params.quizId); } catch { /* non-fatal */ }
+      // correct, or students added to the sheet later. Only empty cells: opening the results must
+      // never replace a grade the teacher corrected by hand. Best-effort.
+      try { await quizSubmitFlush?.backfillScoreCellsForQuiz(params.quizId, { onlyEmpty: true }); } catch { /* non-fatal */ }
       return respond(c, quizResultsContract, 200, result.value);
     },
 
@@ -126,7 +129,8 @@ export function createQuizRouter(
       const owner = await quizService.getResults(params.quizId, c.get("user").sub);
       if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
       await drainBufferBeforeRead();
-      const { written } = await quizSubmitFlush!.backfillScoreCellsForQuiz(params.quizId);
+      const { written, locked } = await quizSubmitFlush!.backfillScoreCellsForQuiz(params.quizId);
+      if (locked) return sendError(c, structuredError(MessageCode.SHEET_LOCKED), 423);
       return respond(c, quizSyncGradesContract, 200, { written });
     },
 

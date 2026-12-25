@@ -1,5 +1,6 @@
 import { MessageCode } from "../../../../shared/errorCode";
 import { mapWithConcurrency } from "../../../../shared/mapWithConcurrency";
+import { scoreRowLabels } from "../../../../shared/studentIdentity";
 import { Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IScoreRowRepository } from "../../../../Domain/repositories/scoresheet/IScoreRowRepository";
@@ -22,6 +23,7 @@ export class EnrollmentService implements IEnrollmentService {
     if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
 
     const enrolledResult = await this.enrollmentQueryRepo.findEnrolledStudents(sheet.subject.id);
     if (!enrolledResult.ok) return enrolledResult;
@@ -31,36 +33,21 @@ export class EnrollmentService implements IEnrollmentService {
     const existingIds = new Set(existingRows.map(r => r.studentId as number));
     const toAdd = enrolledResult.value.filter(s => !existingIds.has(s.id));
 
-    // Add missing students (bounded concurrency: avoid firing 100+ concurrent
-    // writes at the single-connection pg.Pool on a serverless instance)
-    const addResults = await mapWithConcurrency(toAdd, 5, (s, i) =>
-      this.rowRepo.addRow({
-        sheet,
-        studentId: s.id,
-        studentName: `${s.lastName} ${s.firstName}`,
-        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-        position: sheet.rows.length + i,
-      }),
+    const added = await this.rowRepo.addRows(
+      toAdd.map((student, i) => ({ sheet, studentId: student.id, ...scoreRowLabels(student), position: sheet.rows.length + i })),
     );
-    const failed = addResults.find(r => !r.ok);
-    if (failed && !failed.ok) return failed;
+    if (!added.ok) return added;
 
     // Sync name/index for rows that are linked to an enrolled student but may have stale data
-    const rowsToSync = existingRows.filter(r => {
-      if (!enrolledById.has(r.studentId as number)) return false;
-      const s = enrolledById.get(r.studentId as number)!;
-      const freshName = `${s.lastName} ${s.firstName}`;
-      const freshIndex = `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`;
-      return r.studentName !== freshName || r.indexNumber !== freshIndex;
+    const rowsToSync = existingRows.flatMap((row) => {
+      const student = enrolledById.get(row.studentId as number);
+      if (!student) return [];
+      const labels = scoreRowLabels(student);
+      return row.studentName !== labels.studentName || row.indexNumber !== labels.indexNumber ? [{ id: row.id, labels }] : [];
     });
 
-    await mapWithConcurrency(rowsToSync, 5, r => {
-      const s = enrolledById.get(r.studentId as number)!;
-      return this.rowRepo.updateRow(r.id, {
-        studentName: `${s.lastName} ${s.firstName}`,
-        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-      });
-    });
+    // Bounded concurrency: a serverless instance has a single pooled connection.
+    await mapWithConcurrency(rowsToSync, 5, (row) => this.rowRepo.updateRow(row.id, row.labels));
 
     return Ok({ added: toAdd.length, updated: rowsToSync.length });
   }

@@ -89,7 +89,7 @@ export class QuizAttemptScoreService {
         quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
       ]);
       if (!submitResult.ok) return submitResult;
-      if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet) {
+      if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet && !colResult.value.sheet.isLocked) {
         const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
         if (rowResult.ok && rowResult.value) {
           await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore));

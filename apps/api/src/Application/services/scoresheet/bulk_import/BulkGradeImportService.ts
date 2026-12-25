@@ -1,3 +1,4 @@
+import { scoreRowLabels } from "../../../../shared/studentIdentity";
 import { MessageCode, StatusByMessageCode } from "../../../../shared/errorCode";
 import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
@@ -137,10 +138,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
       // CSV format: "PR 1/2024" — derived from smer, indexNumber, enrollmentYear
       const key = normalizeIdentifier(`${s.smer} ${s.indexNumber}/${s.enrollmentYear}`);
       enrolledByIndex.set(key, s.id);
-      students.set(s.id, {
-        studentName: `${s.lastName} ${s.firstName}`,
-        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-      });
+      students.set(s.id, scoreRowLabels(s));
     }
 
     return Ok({

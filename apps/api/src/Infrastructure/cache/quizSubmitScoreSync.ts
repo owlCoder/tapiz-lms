@@ -1,5 +1,5 @@
-import { sql, inArray, eq } from "drizzle-orm";
-import { scoreColumns, scoreSheets } from "../db/schema";
+import { sql, inArray, eq, and } from "drizzle-orm";
+import { scoreCells, scoreColumns, scoreSheets } from "../db/schema";
 import { ScoreColumn } from "../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../Domain/models/ScoreSheet";
 import type { PendingSubmission } from "./quizSubmitBuffer";
@@ -9,6 +9,8 @@ export interface ScoreCellWriteResult {
   written: number;
   rowsResolved: number;
   reason?: string;
+  /** The sheet is locked, so nothing was written. The scores stay on the quiz attempts. */
+  locked?: boolean;
 }
 
 export interface BackfillResult {
@@ -19,6 +21,7 @@ export interface BackfillResult {
   submittedAttempts: number;
   rowsResolved: number;
   reason?: string;
+  locked?: boolean;
 }
 
 export async function flushScoreCells(entries: PendingSubmission[], deps: QuizSubmitFlushDeps): Promise<void> {
@@ -74,20 +77,27 @@ export async function writeScoreCellsForColumn(
   columnId: number,
   scores: Array<{ studentId: number; score: number }>,
   deps: QuizSubmitFlushDeps,
+  options: { onlyEmpty?: boolean } = {},
 ): Promise<ScoreCellWriteResult> {
   const scoreCellRepo = deps.scoreCellRepo;
   if (!scoreCellRepo) return { written: 0, rowsResolved: 0, reason: "flush not configured (scoreCellRepo missing)" };
   if (scores.length === 0) return { written: 0, rowsResolved: 0 };
 
   const db = deps.db;
+  const [sheet] = await db.select({ isLocked: scoreSheets.isLocked }).from(scoreSheets).where(eq(scoreSheets.id, sheetId)).limit(1);
+  if (sheet?.isLocked) {
+    deps.logger.warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: sheet is locked, ${scores.length} score(s) not written`);
+    return { written: 0, rowsResolved: 0, reason: "sheet is locked", locked: true };
+  }
+
   const studentIds = scores.map((score) => score.studentId);
   const studentIdList = sql.join(studentIds.map((id) => sql`${id}`), sql`, `);
 
   await db.execute(sql`
     INSERT INTO score_rows (sheet_id, studentId, studentName, indexNumber, position)
     SELECT ${sheetId}, s.id,
-           CONCAT(s.firstName, ' ', s.lastName),
-           CAST(s.indexNumber AS CHAR),
+           CONCAT(s.lastName, ' ', s.firstName),
+           CONCAT(s.smer, ' ', s.indexNumber, '/', s.enrollmentYear),
            COALESCE((SELECT MAX(position) FROM score_rows WHERE sheet_id = ${sheetId}), -1)
              + ROW_NUMBER() OVER (ORDER BY s.id)
     FROM students s
@@ -110,13 +120,25 @@ export async function writeScoreCellsForColumn(
     rowMap.set(Number(row.student_id), Number(row.row_id));
   }
 
-  const cells = scores
+  let cells = scores
     .map((score) => ({ rowId: rowMap.get(score.studentId), columnId, score: score.score }))
     .filter((cell): cell is { rowId: number; columnId: number; score: number } => cell.rowId !== undefined);
 
   const missing = scores.length - cells.length;
   if (missing > 0) {
     deps.logger.warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: ${missing} score(s) had no resolvable student row`);
+  }
+  const rowsResolved = cells.length;
+
+  if (options.onlyEmpty && cells.length > 0) {
+    const filled = await db.select({ rowId: scoreCells.row_id }).from(scoreCells).where(and(
+      eq(scoreCells.column_id, columnId),
+      inArray(scoreCells.row_id, cells.map((cell) => cell.rowId)),
+      sql`trim(${scoreCells.value}) <> ''`,
+    ));
+    const filledRows = new Set(filled.map((cell) => cell.rowId));
+    cells = cells.filter((cell) => !filledRows.has(cell.rowId));
+    if (cells.length === 0) return { written: 0, rowsResolved };
   }
 
   if (cells.length === 0) {
@@ -130,10 +152,14 @@ export async function writeScoreCellsForColumn(
     deps.logger.error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);
     return { written: 0, rowsResolved: cells.length, reason: `upsertCells failed: ${upsertResult.error}` };
   }
-  return { written: cells.length, rowsResolved: cells.length };
+  return { written: cells.length, rowsResolved };
 }
 
-export async function backfillScoreCellsForQuiz(quizId: number, deps: QuizSubmitFlushDeps): Promise<BackfillResult> {
+export async function backfillScoreCellsForQuiz(
+  quizId: number,
+  deps: QuizSubmitFlushDeps,
+  options: { onlyEmpty?: boolean } = {},
+): Promise<BackfillResult> {
   const db = deps.db;
   const base: BackfillResult = {
     written: 0,
@@ -186,7 +212,8 @@ export async function backfillScoreCellsForQuiz(quizId: number, deps: QuizSubmit
     return base;
   }
 
-  const result = await writeScoreCellsForColumn(sheetId, columnId, scores, deps);
+  const result = await writeScoreCellsForColumn(sheetId, columnId, scores, deps, options);
+  base.locked = result.locked;
   base.written = result.written;
   base.rowsResolved = result.rowsResolved;
   if (result.written === 0) base.reason = result.reason;
