@@ -114,6 +114,7 @@ test("the unread badge stays current while the notification list loads only on o
   await expect(bell).toBeVisible();
   await expect.poll(() => badgeReads).toBeGreaterThan(0);
   expect(listReads).toBe(0);
+  await page.waitForLoadState("networkidle");
   await bell.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText(message)).toBeVisible();
