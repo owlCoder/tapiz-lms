@@ -1,5 +1,5 @@
 import type { UserRole } from "../../../Domain/types";
-import type { IOAuthGrantRepository } from "../../../Domain/repositories/oauth/IOAuthGrantRepository";
+import type { IOAuthGrantRepository, OAuthGrantDto } from "../../../Domain/repositories/oauth/IOAuthGrantRepository";
 import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
 import {
   ACCESS_TOKEN_EXPIRES_IN,
@@ -137,3 +137,5 @@ export class OAuthApplicationService {
     return { ok: true, value: true };
   }
 }
+
+export type OAuthConnection = OAuthGrantDto;

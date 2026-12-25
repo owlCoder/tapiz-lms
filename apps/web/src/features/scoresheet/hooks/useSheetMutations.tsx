@@ -13,7 +13,6 @@ import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 import { env } from "../../../lib/env";
 import type { Confirm } from "./useSheetDialogState";
-import { getApiErrorCode, useApiError } from "../../../shared/hooks/useApiError";
 
 const PDF_API = env.pdfApiUrl;
 
@@ -48,17 +47,10 @@ export function useSheetMutations({
   const { showToast } = useToast();
   const { t } = useNamespace("scoresheet");
 
-  const { resolveApiError } = useApiError();
-
   const reportError = useCallback((err: unknown) => {
-    // Refused deletes need their own explanation, not the generic failure.
-    if (getApiErrorCode(err) === "POINTS_RETAINED") {
-      showToast(resolveApiError(err), false);
-      return;
-    }
     const status = (err as { status?: number } | null)?.status;
     showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
-  }, [showToast, t, resolveApiError]);
+  }, [showToast, t]);
 
   const handleRenameCol = useCallback(async (id: number, name: string) => {
     try {

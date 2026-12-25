@@ -1,3 +1,5 @@
+// Full-screen settings panel with sidebar navigation for account and info.
+export type Section = "account" | "appearance" | "notifications" | "accessibility" | "language" | "guide" | "about";
 
 export interface AssistantProfile {
   email: string;
@@ -35,4 +37,16 @@ export interface FacultyManagerProfile {
   twoFactorMethod?: string | null;
   facultyShortName?: string | null;
   universityShortName?: string | null;
+}
+
+export interface ProfileCardProps {
+  initials: string;
+  displayName: string;
+  roleLabel: string;
+  displayEmail: string;
+  lastLoginAt: string | null;
+  createdAt: string | null;
+  isActive: boolean;
+  isAssistant: boolean;
+  showDates?: boolean;
 }

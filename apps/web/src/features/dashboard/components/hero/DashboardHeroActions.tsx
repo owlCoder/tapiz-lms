@@ -12,8 +12,8 @@ function ActionContent({ action }: { action: DashboardHeroAction }) {
         {action.icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold leading-snug text-txt-1">{action.label}</span>
-        {action.meta ? <span className="mt-0.5 line-clamp-2 text-xs text-txt-3">{action.meta}</span> : null}
+        <span className="block truncate text-sm font-semibold text-txt-1">{action.label}</span>
+        {action.meta ? <span className="mt-0.5 block truncate text-xs text-txt-3">{action.meta}</span> : null}
       </span>
       <ChevronRight size={16} className="shrink-0 text-txt-4 transition-transform group-hover:translate-x-0.5 group-hover:text-txt-1" />
     </>

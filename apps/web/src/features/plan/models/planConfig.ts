@@ -9,9 +9,9 @@ export type FeatureKey =
   | "absence_reports" | "admin_panel" | "sso" | "sla" | "mail"
   | "byos_storage" | "boards_unlimited" | "api_keys";
 
-type PlanFeature = FeatureKey | "*";
+export type PlanFeature = FeatureKey | "*";
 
-interface PlanLimits {
+export interface PlanLimits {
   maxSubjects: number | null;
   maxStorageBytes: number | null;
   features: PlanFeature[];
@@ -78,6 +78,14 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
       features: ["*"],
     },
   },
+};
+
+export const PLAN_LIMITS = FALLBACK_PLAN_CATALOG.limits;
+
+export const PLAN_FEATURES: Record<PlanType, PlanFeature[]> = {
+  starter: FALLBACK_PLAN_CATALOG.limits.starter.features,
+  pro: FALLBACK_PLAN_CATALOG.limits.pro.features,
+  institution: FALLBACK_PLAN_CATALOG.limits.institution.features,
 };
 
 export const PLAN_LABELS: Record<PlanType, string> = {

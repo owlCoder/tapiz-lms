@@ -72,7 +72,85 @@
     "metaSub": "The same account on every device",
     "metaLanguages": "4 languages",
     "tour": "Take the platform tour",
-    "logosLabel": "Tapiz ecosystem products"
+    "logosLabel": "Tapiz ecosystem products",
+    "visual": {
+      "chipAttendance": "Attendance recorded",
+      "chipMaterial": "Material published",
+      "statKicker": "Attendance",
+      "statCaption": "at lectures this week",
+      "scoreTitle": "Midterm I",
+      "scoreBadge": "Published",
+      "phoneTitle": "Today",
+      "phoneLecture": "Lecture",
+      "phoneLab": "Lab session",
+      "phonePresent": "present",
+      "phoneScan": "Scan QR code"
+    }
+  },
+  "trust": {
+    "kicker": "trusted by teaching teams",
+    "headline": "What teams say after switching",
+    "quotes": [
+      {
+        "quote": "We replaced a stack of spreadsheets and a shared inbox with one place everyone actually checks. Attendance alone saved our assistants a full afternoon a week.",
+        "role": "Teaching Assistant",
+        "institution": "Faculty of Technical Sciences"
+      },
+      {
+        "quote": "Onboarding forty teaching assistants took an afternoon, not a semester. The QR attendance flow is the first tool nobody has complained about.",
+        "role": "Assistant",
+        "institution": "Faculty of Technical Sciences"
+      },
+      {
+        "quote": "Our leadership finally gets a clear picture of attendance trends without anyone manually compiling a report. It just exists, always current.",
+        "role": "Full Professor",
+        "institution": "Faculty of Technical Sciences"
+      }
+    ],
+    "prevLabel": "Previous testimonial",
+    "nextLabel": "Next testimonial"
+  },
+  "ecosystem": {
+    "kicker": "ecosystem",
+    "headline": "Start with LMS. Expand without migration.",
+    "description": "Tapiz LMS is the central place for teaching. When your team needs documents, forms, mail or collaboration, connected Tapiz products already share the same account, access rights and security model.",
+    "visit": "Visit",
+    "hubBadge": "Flagship product",
+    "hubConnects": "connects to {{count}} more Tapiz products",
+    "products": {
+      "lms": {
+        "name": "Tapiz LMS",
+        "description": "Attendance, scoring, materials and analytics for educational teams, plus Docs, Forms and university Mail integration built in."
+      },
+      "vault": {
+        "name": "Tapiz Vault",
+        "description": "Password manager and fast SSO sign-in for other Tapiz products, with securely stored credentials."
+      },
+      "boards": {
+        "name": "Tapiz Boards",
+        "description": "Kanban-style project boards for teams that plan and ship together."
+      },
+      "whiteboard": {
+        "name": "Tapiz Whiteboard",
+        "description": "Real-time collaborative whiteboard for brainstorming and diagrams."
+      },
+      "playground": {
+        "name": "Tapiz Playground",
+        "description": "Sandboxed code playground for quick experiments and demos."
+      },
+      "cloud": {
+        "name": "Tapiz Cloud",
+        "description": "Live status pages and uptime monitoring across the ecosystem."
+      },
+      "specsgen": {
+        "name": "Tapiz Specs",
+        "description": "Generate structured technical specs from a short brief."
+      },
+      "sentinel": {
+        "name": "Tapiz Sentinel",
+        "description": "Error monitoring and alerting for production applications."
+      }
+    }
   },
   "pricing": {
     "badge": "pricing",
@@ -130,6 +208,78 @@
       }
     }
   },
+  "features": {
+    "kicker": "what you get",
+    "headline": "Less administration. Clearer teaching. Safer data.",
+    "description": "Tapiz handles daily teaching workflows in one system, then naturally connects them to tools for documents, communication and collaboration.",
+    "learnMore": "Learn more",
+    "prevLabel": "Previous feature",
+    "nextLabel": "Next feature",
+    "account": {
+      "number": "01",
+      "title": "Records without manual re-entry",
+      "body": "QR attendance, scores and grades remain attached to the subject and student. No parallel spreadsheets or hunting for the latest file."
+    },
+    "billing": {
+      "number": "02",
+      "title": "Teaching visible to the people who need it",
+      "body": "Announcements, materials, deadlines, quizzes and practical activities live in the right place: students see their obligations and the team follows one plan."
+    },
+    "security": {
+      "number": "03",
+      "title": "Insight that leads to action",
+      "body": "Attendance and achievement analytics reveal trends early. Teachers and leadership get a reliable overview without manually totaling data."
+    },
+    "grading": {
+      "number": "04",
+      "title": "Grading that stays consistent",
+      "body": "Score sheets, rubrics and quiz results follow the same rules for every group, so grading holds up to scrutiny at the end of the term."
+    },
+    "sync": {
+      "number": "05",
+      "title": "An ecosystem that grows with you",
+      "body": "Tapiz LMS is a starting point, not an island. Add Docs, Forms, Mail, Tapiz Boards and Whiteboard with the same account and security rules when you need them."
+    }
+  },
+  "suite": {
+    "kicker": "built in",
+    "headline": "Forms, Docs and Decks, all inside Tapiz.",
+    "description": "Three tools your teaching actually runs on, built into the same workspace as your subjects and students. No extra accounts, no exporting to another app, no files scattered across drives.",
+    "planBadge": "Campus plan",
+    "footnote": "Everything you make stays tied to your subject, your team and your institution's access rules, with the same backups and security as the rest of Tapiz.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Ask, collect, decide.",
+        "body": "Build surveys, sign-up sheets, applications and feedback forms in minutes, then watch answers arrive in real time with results you can read at a glance.",
+        "points": [
+          "Question types from short answers to ratings and file uploads",
+          "Share with a link or keep it restricted to your students",
+          "Live response summaries and CSV export"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Write it once, share it properly.",
+        "body": "A full rich-text editor for syllabi, handouts, lab instructions and internal notes, with the formatting you expect and none of the version chaos.",
+        "points": [
+          "Familiar ribbon editor with styles, tables and images",
+          "Organize documents in folders per subject or team",
+          "Publish to students or keep drafts to yourself"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Build a presentation, then present it.",
+        "body": "Create presentations for any class and run them full screen straight from Tapiz. Slides stay with the subject they belong to, ready for next semester.",
+        "points": [
+          "Slide editor with text, images, code and shapes",
+          "Full-screen presenting with keyboard navigation",
+          "Duplicate a deck to reuse it for the next generation"
+        ]
+      }
+    }
+  },
   "megaMenu": {
     "ecosystem": {
       "heading": "Tapiz ecosystem",
@@ -151,6 +301,51 @@
         "description": "2FA and audit logs on every product."
       }
     }
+  },
+  "faq": {
+    "badge": "FAQ",
+    "headline": "Frequently asked questions",
+    "description": "Everything you need to know about the Tapiz ecosystem.",
+    "items": [
+      {
+        "question": "Why not just use Moodle or spreadsheets and email?",
+        "answer": "Moodle is free to download, but someone still has to run it: servers, updates, security patches and a dedicated administrator. Tapiz is a managed service. No infrastructure to maintain, native Android apps your students already know how to use, and a modern interface from day one. You're paying for time saved, not for software you could technically get for free."
+      },
+      {
+        "question": "Do I need a separate account for each product?",
+        "answer": "No. One Tapiz account works across every product in the ecosystem: sign in once and access whatever you're entitled to."
+      },
+      {
+        "question": "What happens if Tapiz LMS is down?",
+        "answer": "Other products keep working. Each one only checks your entitlements at login (cached for a few minutes) and falls back to its free tier if that check can't complete. Nothing depends on Tapiz at runtime."
+      },
+      {
+        "question": "Is my data shared between products?",
+        "answer": "No. Each product keeps its own data. Only your identity and plan/entitlements are shared, so you don't have to sign in or subscribe separately everywhere."
+      },
+      {
+        "question": "Which products are free to try?",
+        "answer": "Most Tapiz products have a free tier you can start using immediately. Paid entitlements unlock advanced features and are managed centrally from your account."
+      },
+      {
+        "question": "Can I use just one product without the rest?",
+        "answer": "Yes. Every product runs standalone, use only what you need. The shared account is a convenience, not a requirement."
+      },
+      {
+        "question": "Is the ecosystem secure?",
+        "answer": "Yes. Authentication is protected with two-factor login, encrypted sessions and audit logging, shared consistently across every product."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Get started",
+    "title": "Bring a clearer workflow to your whole faculty.",
+    "description": "Start with Tapiz LMS for a single subject or as a faculty pilot. When you are ready, the ecosystem grows with your team.",
+    "bullets": [
+      "Free tier for your first subject",
+      "One account for LMS and connected products",
+      "No servers, patches or maintenance"
+    ]
   },
   "footer": {
     "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring, built on one shared identity.",

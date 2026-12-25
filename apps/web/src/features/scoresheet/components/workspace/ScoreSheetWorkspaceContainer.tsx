@@ -12,7 +12,7 @@ import { SheetContent } from "../sheet/SheetContent";
 import { SheetModalsRenderer } from "../sheet/SheetModalsRenderer";
 import { ImportStudentsConfirmPanel } from "../sheet/ImportStudentsConfirmPanel";
 import { CopyColumnsDialog } from "../modals/CopyColumnsDialog";
-import { SheetHistoryContent } from "../history/SheetHistoryContent";
+import { VersionHistoryContent } from "../VersionHistoryPanel";
 import { useSheets, useSheet } from "../../hooks/useSheetQueries";
 import { useCellSaveQueue, useColumnDragDrop, useRowInfoSave } from "../../hooks/useSpreadsheets";
 import { useSheetFilter } from "../../hooks/useSheetFilter";
@@ -278,7 +278,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
           subtitle={t("history.subtitle")}
           closeLabel={tCommon("common.cancel")}
         >
-          <SheetHistoryContent sheet={sheet} />
+          <VersionHistoryContent sheet={sheet} currentSheet={sheet} />
         </SidePanel>
       )}
     </>

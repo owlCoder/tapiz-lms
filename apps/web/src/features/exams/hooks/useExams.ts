@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { examService } from "@tapizlabs/sdk/exams";
 import type { CreateExamTermPayload, SetEligibilityConditionsPayload, UpdateExamTermPayload } from "@tapizlabs/sdk/exams";
 
-const examKeys = {
+export const examKeys = {
   terms: (subjectId: number) => ["exams", "terms", subjectId] as const,
   registrations: (termId: number) => ["exams", "registrations", termId] as const,
   myTerms: () => ["exams", "my-terms"] as const,

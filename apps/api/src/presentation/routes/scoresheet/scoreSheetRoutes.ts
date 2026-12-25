@@ -17,7 +17,6 @@ import {
 import {
   scoreSheetAddColumnContract,
   scoreSheetAddRowContract,
-  scoreSheetChangesContract,
   scoreSheetContractManifest,
   scoreSheetCopyColumnsContract,
   scoreSheetCreateContract,
@@ -67,12 +66,6 @@ export function createScoreSheetRouter(
       const result = await svc.listBySubject(c.get("user").sub, query.subjectId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scoreSheetListContract, 200, result.value as unknown as z.infer<typeof scoreSheetListSchema>);
-    },
-
-    scoreSheetChanges: async (c, { params, query }) => {
-      const result = await svc.listChanges(c.get("user").sub, params.id, query.rowId);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, scoreSheetChangesContract, 200, result.value);
     },
 
     scoreSheetTransfer: async (c, { body }) => {

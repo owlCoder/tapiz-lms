@@ -97,7 +97,6 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
           <div className="flex-1 p-4 flex flex-col items-center justify-center">
             <div className="w-40 h-40 sm:w-44 sm:h-44">
               <Doughnut
-                aria-label={t("student.attendance.presentAbsent")}
                 data={doughnutData}
                 options={{
                   responsive: true,

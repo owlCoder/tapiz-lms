@@ -52,27 +52,7 @@
   },
   "history": {
     "title": "Change history",
-    "subtitle": "Point changes and sheet versions",
-    "tabs": {
-      "changes": "Changes",
-      "versions": "Versions"
-    },
-    "changes": {
-      "loading": "Loading changes…",
-      "loadError": "Changes could not be loaded.",
-      "empty": "No changes recorded yet",
-      "emptyHint": "Every change to a point is recorded here from now on.",
-      "search": "Search by student or column",
-      "noMatch": "No changes match this search.",
-      "unknownStudent": "Unknown student",
-      "limit": "Showing the latest 200 changes.",
-      "source": {
-        "manual": "Typed in",
-        "import": "Import",
-        "transfer": "Point transfer",
-        "quiz": "Quiz"
-      }
-    }
+    "subtitle": "Saved sheet version history"
   },
   "newSheet": "New sheet",
   "sheetTab": "Sheet",
@@ -201,9 +181,9 @@
   },
   "confirm": {
     "deleteColTitle": "Delete column",
-    "deleteColDesc": "The column “{{name}}” will be deleted. A column with entered points cannot be deleted.",
+    "deleteColDesc": "The column “{{name}}” and all of its points will be deleted permanently.",
     "deleteRowTitle": "Delete row",
-    "deleteRowDesc": "The row will be deleted. A row with entered points cannot be deleted.",
+    "deleteRowDesc": "The row and all its values will be deleted.",
     "deleteSheetTitle": "Delete sheet",
     "deleteSheetDesc": "The entire sheet will be deleted. This action is permanent."
   },
@@ -411,6 +391,5 @@
     "formula": "Formula: the value is calculated automatically",
     "text": "Text: free text entry",
     "number": "Number: points or a grade"
-  },
-  "columnOptions": "Column options"
+  }
 }

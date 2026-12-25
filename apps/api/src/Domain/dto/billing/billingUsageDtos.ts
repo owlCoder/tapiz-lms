@@ -10,7 +10,7 @@ export interface BillingUsageSnapshotDto {
   periodEnd: string;
 }
 
-interface FacultyUsageRowDto {
+export interface FacultyUsageRowDto {
   facultyId: number;
   facultyName: string;
   activeStudentCount: number;

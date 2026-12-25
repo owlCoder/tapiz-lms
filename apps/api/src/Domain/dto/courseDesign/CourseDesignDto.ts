@@ -1,7 +1,7 @@
-type CourseDesignNodeKind = "syllabus" | "material" | "quiz" | "activity";
+export type CourseDesignNodeKind = "syllabus" | "material" | "quiz" | "activity";
 export type CourseDesignNodeKey = `${CourseDesignNodeKind}:${number}`;
 
-interface CourseDesignPrerequisite {
+export interface CourseDesignPrerequisite {
   from: CourseDesignNodeKey;
   to: CourseDesignNodeKey;
   minimumScorePercent: number | null;
@@ -24,7 +24,7 @@ export interface CourseDesignPlan {
   scheduleChanges: CourseDesignScheduleChange[];
 }
 
-interface CourseDesignNodeSchedule {
+export interface CourseDesignNodeSchedule {
   availableFrom: string | null;
   availableUntil: string | null;
 }
@@ -53,7 +53,7 @@ export interface CourseDesignEdgeDto {
   planned: boolean;
 }
 
-type CourseDesignDiagnosticCode =
+export type CourseDesignDiagnosticCode =
   | "cycle"
   | "orphan_material"
   | "empty_week"
@@ -69,7 +69,7 @@ export interface CourseDesignDiagnosticDto {
   value: number | null;
 }
 
-interface CourseDesignWorkloadItemDto {
+export interface CourseDesignWorkloadItemDto {
   nodeKey: CourseDesignNodeKey;
   title: string;
   kind: CourseDesignNodeKind;

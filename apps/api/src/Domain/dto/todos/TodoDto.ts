@@ -7,3 +7,12 @@ export interface UpdateTodoDto {
   is_done?: boolean;
   position?: number;
 }
+
+export interface TodoSummaryDto {
+  id: number;
+  content: string;
+  is_done: boolean;
+  position: number;
+  createdAt: Date;
+  updatedAt: Date;
+}

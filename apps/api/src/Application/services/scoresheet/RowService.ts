@@ -7,14 +7,12 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
-import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 
 export class RowService implements IRowService {
   constructor(
     private rowRepo: IScoreRowRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
     private accessHelper: IAccessHelper,
-    private cellRepo: IScoreCellRepository,
   ) {}
 
   async addRow(
@@ -28,9 +26,6 @@ export class RowService implements IRowService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
-    // Two rows for one student split their points, and quiz sync or import would fill only one.
-    if (studentId !== null && sheet.rows.some((row) => row.studentId === studentId))
-      return ErrCode(MessageCode.SCORE_ROW_EXISTS);
     const result = await this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
       position: sheet.rows.length,
@@ -50,9 +45,6 @@ export class RowService implements IRowService {
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (rowResult.value.sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const { sheet, studentId } = rowResult.value;
-    const points = await this.cellRepo.hasValues({ rowId });
-    if (!points.ok) return points;
-    if (points.value) return ErrCode(MessageCode.POINTS_RETAINED);
     const result = await this.rowRepo.deleteRow(rowId);
     if (result.ok && studentId !== null)
       invalidate(cacheKey("sheet", sheet.id, "student", studentId)).catch(() => {});

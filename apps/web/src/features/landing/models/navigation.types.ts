@@ -7,3 +7,9 @@ export interface MegaMenuLink {
   icon: ReactNode;
   external?: boolean;
 }
+
+export interface MegaMenuColumn {
+  id: string;
+  heading: string;
+  links: MegaMenuLink[];
+}

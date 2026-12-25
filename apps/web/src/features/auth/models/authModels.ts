@@ -1,1 +1,1 @@
-export type {  ForgotPasswordFields, ResetPasswordFields } from "../schemas/authSchemas";
+export type { LoginFields, ForgotPasswordFields, ResetPasswordFields } from "../schemas/authSchemas";

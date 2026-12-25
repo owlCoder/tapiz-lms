@@ -157,7 +157,7 @@ const slide = z.object({
   notes:      z.string().max(10_000).optional(),
 }).strict();
 
-const deckContentSchema = z
+export const deckContentSchema = z
   .object({
     version: z.number().int().min(1).max(DECK_CONTENT_VERSION),
     slides:  z.array(slide).max(MAX_SLIDES),
@@ -246,3 +246,6 @@ export const shareDeckFolderSchema = z.object({
   assistantId: z.number().int().positive(),
   permission,
 });
+
+export type DeckContentInput = z.infer<typeof deckContentSchema>;
+export type DeckConfigInput = z.infer<typeof deckConfig>;

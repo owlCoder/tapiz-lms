@@ -24,3 +24,5 @@ export const EDITOR_FONT_FAMILIES = [
   "Impact",
   "DejaVu Sans",
 ] as const;
+
+export type EditorFontFamily = (typeof EDITOR_FONT_FAMILIES)[number];

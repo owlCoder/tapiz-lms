@@ -41,6 +41,11 @@ function readBody(error: unknown): ApiErrorBody | undefined {
   return undefined;
 }
 
+export function getApiErrorStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== "object" || !("response" in error)) return undefined;
+  return (error as ApiErrorLike).response?.status;
+}
+
 export function getApiErrorCode(error: unknown): string | undefined {
   return readBody(error)?.code;
 }

@@ -18,7 +18,7 @@ import { withTimeout } from "../../shared/withTimeout";
 import { isForeignKeyError } from "../../shared/databaseErrors";
 import { markFlushError, markFlushRun } from "./flushHeartbeat";
 
-const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
+export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
 
 let attendanceDb: Db | null = null;
 let attendanceLogger: ILogger | null = null;

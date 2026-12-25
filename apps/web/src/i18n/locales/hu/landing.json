@@ -72,7 +72,85 @@
     "metaSub": "Ugyanaz a fiók minden eszközön",
     "metaLanguages": "4 nyelv",
     "tour": "Platformbemutató megtekintése",
-    "logosLabel": "A Tapiz ökoszisztéma termékei"
+    "logosLabel": "A Tapiz ökoszisztéma termékei",
+    "visual": {
+      "chipAttendance": "Jelenlét rögzítve",
+      "chipMaterial": "Anyag közzétéve",
+      "statKicker": "Jelenlét",
+      "statCaption": "az előadásokon ezen a héten",
+      "scoreTitle": "1. zárthelyi",
+      "scoreBadge": "Közzétéve",
+      "phoneTitle": "Ma",
+      "phoneLecture": "Előadás",
+      "phoneLab": "Gyakorlat",
+      "phonePresent": "jelen",
+      "phoneScan": "QR-kód beolvasása"
+    }
+  },
+  "trust": {
+    "kicker": "oktatói csapatok bizalma",
+    "headline": "Mit mondanak a csapatok az átállás után",
+    "quotes": [
+      {
+        "quote": "Egy halom táblázatot és egy közös postafiókot egyetlen helyre cseréltünk, amit mindenki valóban használ. Már csak a jelenlét is egy teljes délutánt spórolt meg hetente az asszisztenseinknek.",
+        "role": "Oktatási munkatárs",
+        "institution": "Műszaki Tudományok Kara"
+      },
+      {
+        "quote": "Negyven asszisztens beillesztése egy délutánt vett igénybe, nem egy szemesztert. A QR-jelenléti folyamat az első eszköz, amire senki nem panaszkodott.",
+        "role": "Asszisztens",
+        "institution": "Műszaki Tudományok Kara"
+      },
+      {
+        "quote": "A vezetésünk végre tiszta képet kap a jelenléti trendekről anélkül, hogy bárkinek kézzel kellene összeállítania egy jelentést. Egyszerűen létezik, mindig friss.",
+        "role": "Egyetemi tanár",
+        "institution": "Műszaki Tudományok Kara"
+      }
+    ],
+    "prevLabel": "Előző vélemény",
+    "nextLabel": "Következő vélemény"
+  },
+  "ecosystem": {
+    "kicker": "ökoszisztéma",
+    "headline": "Kezdje az LMS-szel. Bővítsen migráció nélkül.",
+    "description": "A Tapiz LMS az oktatás központi helye. Amikor a csapatnak dokumentumokra, űrlapokra, levelezésre vagy együttműködésre van szüksége, a kapcsolódó Tapiz termékek már ugyanazt a fiókot, hozzáférést és biztonsági modellt használják.",
+    "visit": "Megnyitás",
+    "hubBadge": "Zászlóshajó termék",
+    "hubConnects": "még {{count}} Tapiz termékhez kapcsolódik",
+    "products": {
+      "lms": {
+        "name": "Tapiz LMS",
+        "description": "Jelenlét, pontozás, anyagok és analitika oktatási csapatoknak, beépített Docs, Forms és egyetemi Mail integrációval."
+      },
+      "vault": {
+        "name": "Tapiz Vault",
+        "description": "Jelszókezelő és gyors SSO-belépés a többi Tapiz termékhez, biztonságosan tárolt hitelesítő adatokkal."
+      },
+      "boards": {
+        "name": "Tapiz Boards",
+        "description": "Kanban-stílusú projekttáblák együtt tervező és szállító csapatoknak."
+      },
+      "whiteboard": {
+        "name": "Tapiz Whiteboard",
+        "description": "Valós idejű közös rajztábla ötleteléshez és diagramokhoz."
+      },
+      "playground": {
+        "name": "Tapiz Playground",
+        "description": "Elszigetelt kódkörnyezet gyors kísérletekhez és bemutatókhoz."
+      },
+      "cloud": {
+        "name": "Tapiz Cloud",
+        "description": "Élő állapotoldalak és üzemidő-figyelés az egész ökoszisztémában."
+      },
+      "specsgen": {
+        "name": "Tapiz Specs",
+        "description": "Strukturált műszaki specifikációk generálása rövid leírásból."
+      },
+      "sentinel": {
+        "name": "Tapiz Sentinel",
+        "description": "Hibafigyelés és riasztás éles alkalmazásokhoz."
+      }
+    }
   },
   "pricing": {
     "badge": "árazás",
@@ -130,6 +208,78 @@
       }
     }
   },
+  "features": {
+    "kicker": "amit kap",
+    "headline": "Kevesebb adminisztráció. Átláthatóbb oktatás. Biztonságosabb adatok.",
+    "description": "A Tapiz egy rendszerben kezeli a napi oktatási folyamatokat, majd természetesen kapcsolja őket dokumentum-, kommunikációs és együttműködési eszközökhöz.",
+    "learnMore": "Tudjon meg többet",
+    "prevLabel": "Előző funkció",
+    "nextLabel": "Következő funkció",
+    "account": {
+      "number": "01",
+      "title": "Nyilvántartás kézi újrabevitel nélkül",
+      "body": "A QR-jelenlét, pontok és jegyek a tárgyhoz és a hallgatóhoz kapcsolódnak. Nincsenek párhuzamos táblázatok vagy az utolsó fájl keresése."
+    },
+    "billing": {
+      "number": "02",
+      "title": "Oktatás a megfelelő emberek számára láthatóan",
+      "body": "Közlemények, tananyagok, határidők, kvízek és gyakorlati feladatok a megfelelő helyen vannak: a hallgatók látják kötelezettségeiket, a csapat pedig egy terv szerint dolgozik."
+    },
+    "security": {
+      "number": "03",
+      "title": "Döntést támogató áttekintés",
+      "body": "A jelenléti és teljesítményanalitika időben feltárja a trendeket. Az oktatók és a vezetés megbízható képet kap kézi összesítés nélkül."
+    },
+    "grading": {
+      "number": "04",
+      "title": "Értékelés, amely következetes marad",
+      "body": "A ponttáblák, rubrikok és kvízeredmények minden csoportnál ugyanazokat a szabályokat követik, így az értékelés a félév végén is megállja a helyét."
+    },
+    "sync": {
+      "number": "05",
+      "title": "Ökoszisztéma, amely Önnel együtt növekszik",
+      "body": "A Tapiz LMS kiindulópont, nem sziget. Amikor szükséges, ugyanazzal a fiókkal és biztonsági szabályokkal adja hozzá a Docs, Forms, Mail, Tapiz Boards és Whiteboard eszközöket."
+    }
+  },
+  "suite": {
+    "kicker": "beépítve",
+    "headline": "Forms, Docs és Decks, mind a Tapizon belül.",
+    "description": "Három eszköz, amelyre az oktatás valóban épül, ugyanabban a munkaterületben, ahol a tantárgyai és hallgatói is vannak. Nincs külön fiók, nincs exportálás másik alkalmazásba, nincsenek szétszórt fájlok.",
+    "planBadge": "Campus csomag",
+    "footnote": "Minden, amit létrehoz, a tantárgyához, a csapatához és az intézménye hozzáférési szabályaihoz kötve marad, ugyanazzal a mentéssel és biztonsággal, mint a Tapiz többi része.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Kérdezzen, gyűjtsön, döntsön.",
+        "body": "Készítsen kérdőíveket, jelentkezési íveket, pályázati és visszajelzési űrlapokat percek alatt, majd nézze, ahogy a válaszok élőben érkeznek, egy pillantással átlátható eredményekkel.",
+        "points": [
+          "Kérdéstípusok a rövid választól az értékelésig és fájlfeltöltésig",
+          "Ossza meg linkkel, vagy korlátozza saját hallgatóira",
+          "Élő válaszösszesítés és CSV-exportálás"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Írja meg egyszer, ossza meg rendesen.",
+        "body": "Teljes értékű szövegszerkesztő tantervekhez, segédanyagokhoz, laborútmutatókhoz és belső jegyzetekhez, a megszokott formázással és verziókáosz nélkül.",
+        "points": [
+          "Ismerős szerkesztő stílusokkal, táblázatokkal és képekkel",
+          "Rendezze a dokumentumokat tantárgy vagy csapat szerinti mappákba",
+          "Tegye közzé a hallgatóknak, vagy tartsa meg piszkozatként"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Készítsen prezentációt, majd tartsa meg.",
+        "body": "Készítsen prezentációt bármelyik órához, és vetítse teljes képernyőn közvetlenül a Tapizból. A diák a tantárgyuknál maradnak, készen a következő félévre.",
+        "points": [
+          "Diaszerkesztő szöveggel, képekkel, kóddal és alakzatokkal",
+          "Teljes képernyős vetítés billentyűzetes léptetéssel",
+          "Másolja le a bemutatót a következő évfolyamhoz"
+        ]
+      }
+    }
+  },
   "megaMenu": {
     "ecosystem": {
       "heading": "Tapiz ökoszisztéma",
@@ -155,6 +305,51 @@
         "description": "2FA és auditnaplók minden terméken."
       }
     }
+  },
+  "faq": {
+    "badge": "Gyik",
+    "headline": "Gyakran ismételt kérdések",
+    "description": "Minden, amit a Tapiz ökoszisztémáról tudnia kell.",
+    "items": [
+      {
+        "question": "Miért ne használjunk inkább Moodle-t vagy táblázatokat és emailt?",
+        "answer": "A Moodle ingyenesen letölthető, de valakinek üzemeltetnie kell: szerverek, frissítések, biztonsági javítások és egy dedikált adminisztrátor. A Tapiz egy általunk üzemeltetett szolgáltatás. Nincs karbantartandó infrastruktúra, natív Android alkalmazások, amelyeket a hallgatói már ismernek, és modern felület az első naptól. Időmegtakarításért fizet, nem olyan szoftverért, amit technikailag ingyen is megszerezhetne."
+      },
+      {
+        "question": "Minden termékhez külön fiók kell?",
+        "answer": "Nem. Egy Tapiz fiók minden termékkel működik az ökoszisztémában: jelentkezzen be egyszer, és érje el, amire jogosult."
+      },
+      {
+        "question": "Mi történik, ha a Tapiz LMS nem elérhető?",
+        "answer": "A többi termék tovább működik. Mindegyik csak bejelentkezéskor ellenőrzi a jogosultságait (néhány percig gyorsítótárazva), és ha ez nem sikerül, visszaáll az ingyenes szintre. Futásidőben semmi sem függ a Tapiztól."
+      },
+      {
+        "question": "Megosztásra kerülnek az adataim a termékek között?",
+        "answer": "Nem. Minden termék megtartja a saját adatait. Csak az identitása és a csomagja/jogosultságai vannak megosztva, így nem kell mindenhol külön bejelentkeznie vagy előfizetnie."
+      },
+      {
+        "question": "Mely termékek próbálhatók ki ingyen?",
+        "answer": "A legtöbb Tapiz terméknek van ingyenes szintje, amelyet azonnal használhat. A fizetős jogosultságok haladó funkciókat oldanak fel, és központilag kezelhetők a fiókjából."
+      },
+      {
+        "question": "Használhatok csak egy terméket a többi nélkül?",
+        "answer": "Igen. Minden termék önállóan fut, csak azt használja, amire szüksége van. A megosztott fiók kényelmi szolgáltatás, nem követelmény."
+      },
+      {
+        "question": "Biztonságos az ökoszisztéma?",
+        "answer": "Igen. A hitelesítést kétfaktoros bejelentkezés, titkosított munkamenetek és auditnaplózás védi, minden terméken egységesen."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Kezdjük el",
+    "title": "Tegye átláthatóbbá a teljes kar munkafolyamatát.",
+    "description": "Kezdje a Tapiz LMS-szel egy tárgyhoz vagy kari pilotként. Amikor készen áll, az ökoszisztéma a csapattal együtt bővül.",
+    "bullets": [
+      "Ingyenes szint az első tárgyhoz",
+      "Egy fiók az LMS-hez és kapcsolódó termékekhez",
+      "Szerverek, javítások és karbantartás nélkül"
+    ]
   },
   "footer": {
     "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez, egy megosztott identitásra épülve.",

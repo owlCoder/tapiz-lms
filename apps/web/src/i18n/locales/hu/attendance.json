@@ -88,8 +88,7 @@
     "allAssistants": "Összes oktató",
     "sessionNumber": "#{{number}}. foglalkozás",
     "searchPlaceholder": "Hallgatók keresése...",
-    "clearFilters": "Szűrők törlése",
-    "date": "Dátum"
+    "clearFilters": "Szűrők törlése"
   },
   "attendanceTable": {
     "colStudent": "Hallgató",

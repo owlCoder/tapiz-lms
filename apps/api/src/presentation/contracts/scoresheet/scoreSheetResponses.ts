@@ -69,7 +69,7 @@ export const studentSheetViewSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/scoresheet/SubjectWithSheets.ts`. */
-const subjectWithSheetsSchema = z.object({
+export const subjectWithSheetsSchema = z.object({
   subject: z.object({ id: z.int(), name: z.string(), code: z.string(), absenceThreshold: z.int() }),
   sheets: z.array(z.object({ id: z.int(), name: z.string(), academicYear: z.string() })),
 });
@@ -99,7 +99,7 @@ const scoreColumnFlatSchema = z.object({
   sheet_id: z.int(),
 });
 
-const scoreSheetListItemSchema = z.object({
+export const scoreSheetListItemSchema = z.object({
   id: z.int(),
   name: z.string(),
   academicYear: z.string(),
@@ -254,13 +254,13 @@ export const sheetVersionListSchema = z.array(sheetVersionSchema);
 // ── Distribution (grade histogram / cohort analytics) ───────────────────────────────────────
 
 /** Mirrors `Domain/dto/scoresheet/ScoreDistribution.ts`. */
-const scoreHistogramBucketSchema = z.object({
+export const scoreHistogramBucketSchema = z.object({
   bucketStart: z.number(),
   bucketEnd: z.number(),
   count: z.int(),
 });
 
-const scoreColumnDistributionSchema = z.object({
+export const scoreColumnDistributionSchema = z.object({
   columnId: z.int(),
   columnName: z.string(),
   maxPoints: z.number().nullable(),
@@ -277,17 +277,3 @@ export const scoreDistributionSchema = z.object({
   sheetId: z.int(),
   columns: z.array(scoreColumnDistributionSchema),
 });
-
-export const scoreChangeListSchema = z.array(z.object({
-  id: z.number().int(),
-  rowId: z.number().int(),
-  columnId: z.number().int(),
-  columnName: z.string(),
-  indexNumber: z.string().nullable(),
-  studentName: z.string().nullable(),
-  oldValue: z.string().nullable(),
-  newValue: z.string().nullable(),
-  source: z.enum(["manual", "import", "transfer", "quiz"]),
-  changedByName: z.string().nullable(),
-  changedAt: z.string(),
-}));

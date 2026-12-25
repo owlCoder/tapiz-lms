@@ -120,7 +120,7 @@ export interface ExamPaperVariantDto {
   optionOrders: Record<string, number[]>;
 }
 
-interface ExamPaperExportDescriptor {
+export interface ExamPaperExportDescriptor {
   format: "json";
   status: "pending" | "ready";
   contentHash: string;

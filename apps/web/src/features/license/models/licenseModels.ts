@@ -1,7 +1,7 @@
 import type { PlanType } from "../../plan/models/planConfig";
 
-type LicenseStatus = "unused" | "active" | "revoked" | "expired" | "deactivated";
-type LicenseBoundType = "faculty" | "university";
+export type LicenseStatus = "unused" | "active" | "revoked" | "expired" | "deactivated";
+export type LicenseBoundType = "faculty" | "university";
 
 export interface LicenseDto {
   id: number;
@@ -54,4 +54,9 @@ export interface IssueLicensePayload {
   trialDays?: number | null;
   supersedesLicenseId?: number | null;
   sendEmail?: boolean;
+}
+
+export interface LicenseActionResult {
+  license: LicenseDto;
+  message: string;
 }

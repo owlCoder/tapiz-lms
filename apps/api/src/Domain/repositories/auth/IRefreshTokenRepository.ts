@@ -27,7 +27,7 @@ export interface NewRefreshToken {
   familyCreatedAt?: Date;
 }
 
-interface ActiveRefreshTokenFamily {
+export interface ActiveRefreshTokenFamily {
   id: string;
   clientName: string | null;
   createdAt: Date;

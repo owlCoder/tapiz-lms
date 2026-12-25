@@ -3,11 +3,8 @@
 Visual language for the public pages (landing, status, and by shared tokens
 also legal, changelog, integration, product tour and auth). Tokens and
 section styles live in [`styles/effects.css`](./styles/effects.css), scoped
-under `.lp-page`.
-
-The landing page itself is retired (`/` redirects to `/login`). The notes below
-about the hero and the landing sections are kept as the visual reference; only
-the navbar, footer and shared styles are still in the code.
+under `.lp-page`; the hero and logo strip live in
+[`styles/hero.css`](./styles/hero.css), imported by `components/hero/Hero.tsx`.
 
 > **"Editorial frame" (2026-10).** Modeled on a framed-sheet SaaS reference
 > the product owner picked: the page sits on a white rounded sheet over a

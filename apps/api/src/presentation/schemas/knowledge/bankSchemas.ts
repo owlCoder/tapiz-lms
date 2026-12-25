@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const id = z.coerce.number().int().positive();
 const nonEmptyString = z.string().trim().min(1);
-const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
+export const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
 
 const optionSchema = z.object({
   text: nonEmptyString.max(500),

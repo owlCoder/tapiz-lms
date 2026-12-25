@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { describe, expect, it } from "vitest";
 import i18n, { ensureNamespace, i18nReady, loadAndSwitch } from "./config";
 
-describe("on-demand translations", () => {
+describe.sequential("on-demand translations", () => {
   it("boots shared/offline copy and leaves unrelated namespaces unloaded", async () => {
     await i18nReady;
     expect(i18n.hasResourceBundle("sr", "common")).toBe(true);

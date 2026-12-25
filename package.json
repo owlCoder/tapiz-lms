@@ -19,33 +19,30 @@
     "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only"
   },
   "overrides": {
-    "@tiptap/core": "3.35.3",
-    "@tiptap/pm": "3.35.3",
-    "@tiptap/react": "3.35.3",
-    "@tiptap/starter-kit": "3.35.3",
-    "@tiptap/extension-underline": "3.35.3",
-    "@tiptap/extension-color": "3.35.3",
-    "@tiptap/extension-highlight": "3.35.3",
-    "@tiptap/extension-link": "3.35.3",
-    "@tiptap/extension-placeholder": "3.35.3",
-    "@tiptap/extension-subscript": "3.35.3",
-    "@tiptap/extension-superscript": "3.35.3",
-    "@tiptap/extension-table": "3.35.3",
-    "@tiptap/extension-table-cell": "3.35.3",
-    "@tiptap/extension-table-header": "3.35.3",
-    "@tiptap/extension-table-row": "3.35.3",
-    "@tiptap/extension-text-align": "3.35.3",
-    "@tiptap/extension-text-style": "3.35.3",
+    "@tiptap/core": "3.32.0",
+    "@tiptap/pm": "3.32.0",
+    "@tiptap/react": "3.32.0",
+    "@tiptap/starter-kit": "3.32.0",
+    "@tiptap/extension-underline": "3.32.0",
+    "@tiptap/extension-color": "3.32.0",
+    "@tiptap/extension-highlight": "3.32.0",
+    "@tiptap/extension-link": "3.32.0",
+    "@tiptap/extension-placeholder": "3.32.0",
+    "@tiptap/extension-subscript": "3.32.0",
+    "@tiptap/extension-superscript": "3.32.0",
+    "@tiptap/extension-table": "3.32.0",
+    "@tiptap/extension-table-cell": "3.32.0",
+    "@tiptap/extension-table-header": "3.32.0",
+    "@tiptap/extension-table-row": "3.32.0",
+    "@tiptap/extension-text-align": "3.32.0",
+    "@tiptap/extension-text-style": "3.32.0",
     "@parcel/watcher": "2.6.0",
-    "basic-ftp": "6.2.8",
-    "esbuild": "0.28.2"
+    "basic-ftp": "6.2.3",
+    "esbuild": "0.28.1"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,
     "esbuild@0.25.12": true,
-    "esbuild@0.28.2": true
-  },
-  "devDependencies": {
-    "typescript": "~6.0.3"
+    "esbuild@0.28.1": true
   }
 }

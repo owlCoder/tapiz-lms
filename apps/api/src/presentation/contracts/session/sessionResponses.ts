@@ -13,7 +13,7 @@ export const sessionTypeSchema = z.enum([
  * Trimmed `Assistant` projection for session responses — never expose the full domain
  * object (it carries `passwordHash`), mirrors `sessionSubjectSchema`'s trimming below.
  */
-const sessionAssistantSchema = z.object({
+export const sessionAssistantSchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -43,7 +43,7 @@ export const qrSessionListSchema = z.array(qrSessionSchema);
  * Mirrors the `Subject` row joined by `SessionBaseRepository`'s `findAllBySubject`/
  * `findActiveBySubject`/`findById` (left join on `subjects`, no nested `assistant`/`sessions`).
  */
-const sessionSubjectSchema = z.object({
+export const sessionSubjectSchema = z.object({
   id: z.int(),
   name: z.string(),
   code: z.string(),
@@ -64,7 +64,7 @@ const sessionSubjectSchema = z.object({
  * handler. NOT used by `GET /sessions/active`, which maps through `toSessionQrPayload` instead
  * (see `qrSessionSchema`).
  */
-const sessionSchema = z.object({
+export const sessionSchema = z.object({
   id: z.int(),
   sessionNumber: z.int(),
   qrToken: z.string(),
@@ -82,7 +82,7 @@ export const sessionListSchema = z.array(sessionSchema);
  * Mirrors the legacy `GET /sessions/student` handler's hand-mapped projection (only
  * `id`/`sessionNumber`/`sessionType`/`isActive`/`createdAt`/`assistant` — no `qrToken`/`qrExpiresAt`/`subject`).
  */
-const studentSessionSchema = z.object({
+export const studentSessionSchema = z.object({
   id: z.int(),
   sessionNumber: z.int(),
   sessionType: sessionTypeSchema,

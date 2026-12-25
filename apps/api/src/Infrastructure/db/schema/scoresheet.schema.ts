@@ -80,29 +80,6 @@ export const sheetVersions = mysqlTable("sheet_versions", {
   index("idx_sheet_versions_sheet").on(t.sheet_id, t.createdAt),
 ]);
 
-/**
- * Append-only record of every change to a score cell. Points are kept for years, so this has
- * deliberately no foreign keys: nothing that removes a sheet, row or student takes it along.
- */
-export const scoreCellChanges = mysqlTable("score_cell_changes", {
-  id:          int("id").autoincrement().primaryKey(),
-  sheetId:     int("sheet_id").notNull(),
-  rowId:       int("row_id").notNull(),
-  columnId:    int("column_id").notNull(),
-  columnName:  varchar("column_name", { length: 100 }).notNull(),
-  studentId:   int("student_id"),
-  indexNumber: varchar("index_number", { length: 30 }),
-  oldValue:    varchar("old_value", { length: 500 }),
-  newValue:    varchar("new_value", { length: 500 }),
-  source:      varchar("source", { length: 20 }).notNull(),
-  changedBy:   int("changed_by"),
-  changedAt:   datetime("changed_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
-}, (t) => [
-  index("idx_score_cell_changes_sheet").on(t.sheetId, t.id),
-  index("idx_score_cell_changes_row").on(t.rowId, t.id),
-  index("idx_score_cell_changes_student").on(t.studentId),
-]);
-
 export type ScoreSheetRow   = typeof scoreSheets.$inferSelect;
 export type ScoreColumnRow  = typeof scoreColumns.$inferSelect;
 export type ScoreRowRow     = typeof scoreRows.$inferSelect;

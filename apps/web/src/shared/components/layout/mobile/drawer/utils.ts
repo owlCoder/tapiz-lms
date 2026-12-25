@@ -1,7 +1,7 @@
 import type { NavEntry, NavItem } from "../../../../../types/NavItem";
 import type { UserRole } from "../../../../../types/UserRole";
 
-function flattenNav(entries: NavEntry[]): NavItem[] {
+export function flattenNav(entries: NavEntry[]): NavItem[] {
   const items: NavItem[] = [];
   for (const entry of entries) {
     if (entry.kind === "item") {

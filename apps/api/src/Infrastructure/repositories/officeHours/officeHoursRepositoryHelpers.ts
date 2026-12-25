@@ -37,7 +37,7 @@ export function rowToBookingDto(row: BookingRow): BookingDto {
   };
 }
 
-async function findConfirmedBookingCounts(
+export async function findConfirmedBookingCounts(
   db: DbOrTx,
   slotIds: number[],
 ): Promise<Map<number, number>> {

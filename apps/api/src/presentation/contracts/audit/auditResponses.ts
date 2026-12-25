@@ -4,7 +4,7 @@ import { auditActions } from "../../../Domain/models/AuditLog";
 const auditActionSchema = z.enum(auditActions);
 
 /** Mirrors `Domain/dto/audit/AuditDto.ts`'s `AuditLogDto` (wire shape: `Date` fields serialize to ISO strings). */
-const auditLogEntrySchema = z.object({
+export const auditLogEntrySchema = z.object({
   id: z.number().int(),
   actorId: z.number().int(),
   actorRole: z.string(),

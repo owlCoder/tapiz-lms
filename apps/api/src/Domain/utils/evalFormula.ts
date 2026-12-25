@@ -24,7 +24,7 @@ function getArgs(src: string): string[] {
 export type CompareOp = "!=" | "==" | "<=" | ">=" | "<" | ">";
 
 /** Two-char operators first — matching order matters when scanning ("<=" before "<"). */
-const COMPARE_OPS: readonly CompareOp[] = ["!=", "==", "<=", ">=", "<", ">"];
+export const COMPARE_OPS: readonly CompareOp[] = ["!=", "==", "<=", ">=", "<", ">"];
 
 export function compareNumbers(op: CompareOp, left: number, right: number): boolean {
   switch (op) {

@@ -14,7 +14,7 @@ import { structuredError } from "../../shared/result";
  * fixed value the contract can declare statically. Plain `BodyInit` still works unchanged for
  * responses where the contract's static `contentType` is the only header that varies.
  */
-interface BinaryResponsePayload {
+export interface BinaryResponsePayload {
   body: BodyInit;
   contentType?: string;
   contentDisposition?: string;

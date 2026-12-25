@@ -1,6 +1,6 @@
 import type { DemoTranslator } from "./demoTranslator";
 
-type MockTrendPoint = {
+export type MockTrendPoint = {
   week: number;
   attendancePct: number;
 };

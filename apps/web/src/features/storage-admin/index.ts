@@ -10,17 +10,17 @@ export { useStorageQuotas } from "./hooks/useStorageQuotas";
 export { useStorageFileTypes } from "./hooks/useStorageFileTypes";
 export { useStorageStatistics } from "./hooks/useStorageStatistics";
 export { useStorageAudit } from "./hooks/useStorageAudit";
-;
+export type { StorageAuditFilters } from "./hooks/useStorageAudit";
 export { useStorageProviderUsage } from "./hooks/useStorageProviderUsage";
 
-;
+export { storageService } from "@tapizlabs/sdk/storage";
 export type {
   StorageQuotaDto,
   StorageFileTypePolicyDto,
-  
-  
-  
-  
+  StorageStatisticsDto,
+  StorageAuditLogEntry,
+  StorageProviderUsageDto,
+  StorageProviderLimitDto,
   StorageProviderScopeBreakdownEntry,
 } from "./models/storageAdminModels";
-export { formatBytes,   } from "./models/storageAdminModels";
+export { formatBytes, bytesToGb, gbToBytes } from "./models/storageAdminModels";

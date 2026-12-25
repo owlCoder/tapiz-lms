@@ -12,7 +12,7 @@ export const postAttachmentSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/posts/PollOptionDto.ts`. */
-const pollOptionSchema = z.object({
+export const pollOptionSchema = z.object({
   id: z.number().int(),
   label: z.string(),
   position: z.number().int(),
@@ -20,14 +20,14 @@ const pollOptionSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/posts/PollOptionDto.ts`'s `PollDto`. `myVote` is the requester's own option id, or null if unvoted/not a student. */
-const pollSchema = z.object({
+export const pollSchema = z.object({
   closesAt: z.string().nullable(),
   options: z.array(pollOptionSchema),
   myVote: z.number().int().nullable(),
 });
 
 /** Mirrors `Domain/dto/posts/PostSummaryDto.ts`, as returned by `getBySubject` (list). */
-const postSummarySchema = z.object({
+export const postSummarySchema = z.object({
   id: z.number().int(),
   title: z.string(),
   contentPreview: z.string(),

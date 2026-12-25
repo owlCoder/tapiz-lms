@@ -1661,7 +1661,7 @@ DECK_TEMPLATES = [
 const LESSON_DECKS: Record<string, { slideCount: number; build: (theme: DeckTemplate) => Slide[] }> = {
 };
 
-function getDeckTemplate(templateId: string): DeckTemplate {
+export function getDeckTemplate(templateId: string): DeckTemplate {
   return DECK_TEMPLATES.find((template) => template.id === templateId) ?? DECK_TEMPLATES[0];
 }
 

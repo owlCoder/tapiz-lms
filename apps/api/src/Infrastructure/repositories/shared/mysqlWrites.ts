@@ -46,7 +46,7 @@ export async function insertAndReturn<T extends TableWithNumericId>(
   data: Insert<T>,
 ): Promise<Row<T>> {
   return db.transaction(async (tx) => {
-    const inserted = await tx.insert(table).values(data as T["$inferInsert"]).$returningId() as unknown as Array<{ id: number }>;
+    const inserted = await tx.insert(table).values(data).$returningId() as unknown as Array<{ id: number }>;
     const id = inserted[0]?.id;
     if (!Number.isSafeInteger(id)) throw new Error("Insert did not return a signed integer id");
     const [row] = await tx.select().from(table).where(eq(idColumn(table), id)).for("update");

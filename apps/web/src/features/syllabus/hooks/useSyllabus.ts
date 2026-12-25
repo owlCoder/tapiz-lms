@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { syllabusService } from "@tapizlabs/sdk/syllabus";
 import type { CreateSyllabusWeekPayload, UpdateSyllabusWeekPayload } from "@tapizlabs/sdk/syllabus";
 
-const syllabusKeys = {
+export const syllabusKeys = {
   bySubject: (subjectId: number) => ["syllabus", "subject", subjectId] as const,
 };
 

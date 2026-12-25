@@ -11,7 +11,7 @@ export interface DataQualityFindingInput {
   details: Record<string, unknown>;
 }
 
-interface DataQualityRunStart {
+export interface DataQualityRunStart {
   run: DataQualityRun;
   created: boolean;
 }

@@ -401,7 +401,7 @@ function looksLikeCode(value: string): boolean {
   return /(?:^\s*(?:const|let|var|function|type|interface|class|return|if|for|while|await|export|import|GET|POST|PUT|DELETE|curl|npm)\b|<\/?[A-Za-z][^>]*>|=>|[{}]|`)/m.test(value);
 }
 
-function toSerbianCyrillic(value: string): string {
+export function toSerbianCyrillic(value: string): string {
   if (EXACT_LATIN.has(value.trim())) return value;
 
   const protectedValues: string[] = [];

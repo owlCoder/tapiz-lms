@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { LazyPostEditor } from "../LazyPostEditor";
+import { PostEditor } from "../PostEditor";
 import { POST_INPUT_CLASSNAME, POST_LABEL_CLASSNAME } from "./constants";
 
 interface PostFormFieldsProps {
@@ -32,7 +32,7 @@ export function PostFormFields({
 
       <div className="flex flex-col gap-1.5">
         <label className={POST_LABEL_CLASSNAME}>{t("posts.contentLabel")} *</label>
-        <LazyPostEditor content={content} onChange={onContentChange} placeholder={t("posts.contentPlaceholder")} />
+        <PostEditor content={content} onChange={onContentChange} placeholder={t("posts.contentPlaceholder")} />
       </div>
     </>
   );

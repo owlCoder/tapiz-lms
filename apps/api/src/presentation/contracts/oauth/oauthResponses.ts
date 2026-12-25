@@ -45,7 +45,7 @@ export const oauthUserInfoResultSchema = z.object({
 });
 
 /** Mirrors `OAuthGrantDto` (`Domain/repositories/oauth/IOAuthGrantRepository.ts`) — one row of `GET /connections`'s 200 response. */
-const oauthConnectionSchema = z.object({
+export const oauthConnectionSchema = z.object({
   id: z.int(),
   clientId: z.string(),
   createdAt: z.string(),

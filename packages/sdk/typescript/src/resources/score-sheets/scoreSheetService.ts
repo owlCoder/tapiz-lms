@@ -64,29 +64,11 @@ export const scoreSheetService = {
   unlock: (sheetId: number) =>
     apiClient.patch(`/score-sheets/${sheetId}/unlock`, {}),
 
-  /** Who changed which point and when, newest first. */
-  changes: (sheetId: number) =>
-    apiClient.get<ScoreChange[]>(`/score-sheets/${sheetId}/changes`),
-
   getDistribution: (sheetId: number, columnId?: number) =>
     apiClient.get<ScoreDistribution>(
       `/score-sheets/${sheetId}/distribution${columnId ? `?columnId=${columnId}` : ""}`,
     ),
 };
-
-export interface ScoreChange {
-  id: number;
-  rowId: number;
-  columnId: number;
-  columnName: string;
-  indexNumber: string | null;
-  studentName: string | null;
-  oldValue: string | null;
-  newValue: string | null;
-  source: "manual" | "import" | "transfer" | "quiz";
-  changedByName: string | null;
-  changedAt: string;
-}
 
 export interface StudentSubjectWithSheets {
   subject: { id: number; name: string; code: string; absenceThreshold: number };

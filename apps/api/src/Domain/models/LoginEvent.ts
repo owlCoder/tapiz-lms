@@ -1,5 +1,9 @@
 export type LoginMethod = "password" | "passkey" | "qr" | "two_factor" | "refresh";
 
+export const loginMethods: readonly LoginMethod[] = [
+  "password", "passkey", "qr", "two_factor", "refresh",
+] as const;
+
 /** A recorded successful sign-in (#159). */
 export class LoginEvent {
   id!: number;

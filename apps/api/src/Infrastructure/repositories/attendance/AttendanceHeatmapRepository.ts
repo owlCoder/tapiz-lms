@@ -24,6 +24,14 @@ import { mysqlRows } from "../shared/mysqlWrites";
  */
 const DISPLAY_TIMEZONE = "Europe/Belgrade";
 
+/**
+ * Suppression threshold: a bucket backed by fewer than this many distinct sessions is dropped
+ * rather than rendered. One session in a slot is an anecdote, not a structural pattern, and
+ * showing it as a saturated red cell invites exactly the wrong conclusion. Same spirit as the
+ * "hidden below N" rule used by the assistant-workload work (#107).
+ */
+export const HEATMAP_MIN_SESSIONS_DEFAULT = 2;
+
 function toNumberSafe(value: unknown): number {
   if (typeof value === "number") return value;
   const parsed = Number.parseInt(String(value ?? "0"), 10);

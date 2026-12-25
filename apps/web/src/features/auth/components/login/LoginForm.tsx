@@ -85,9 +85,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
 
       {tab === "password" && (
         <div key="password" className="login-tabpanel" role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
-          {/* Read at build time, not from the parsed `env`: the test accounts below must not
-              be present at all in a production bundle. */}
-          {import.meta.env.VITE_TAPIZ_DEV_ENV === "true" && (
+          {env.devEnv === "true" && (
             <div className="login-dev-banner mb-4 flex items-start gap-2.5 rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-4 py-3 text-sm text-txt-1">
               <div className="pt-0.5 shrink-0"><Info size={15} /></div>
               <div>

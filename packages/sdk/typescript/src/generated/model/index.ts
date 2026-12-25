@@ -527,7 +527,6 @@ export * from './report-weekly200-response-reports-inner-students-at-risk-inner'
 export * from './score-sheet-add-column-request';
 export * from './score-sheet-add-row201-response';
 export * from './score-sheet-add-row-request';
-export * from './score-sheet-changes200-response-inner';
 export * from './score-sheet-copy-columns200-response';
 export * from './score-sheet-copy-columns-request';
 export * from './score-sheet-create201-response';

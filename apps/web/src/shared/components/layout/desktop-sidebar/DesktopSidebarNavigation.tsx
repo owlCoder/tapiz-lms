@@ -11,7 +11,6 @@ interface DesktopSidebarNavigationProps {
   collapsed: boolean;
   openGroups: Set<string>;
   onToggleGroup: (key: string) => void;
-  onExpandGroup: (key: string) => void;
 }
 
 export function DesktopSidebarNavigation({
@@ -20,7 +19,6 @@ export function DesktopSidebarNavigation({
   collapsed,
   openGroups,
   onToggleGroup,
-  onExpandGroup,
 }: DesktopSidebarNavigationProps) {
   const { t } = useTranslation("common");
   const { pins } = usePinnedPages();
@@ -62,7 +60,6 @@ export function DesktopSidebarNavigation({
             pathname={pathname}
             isOpen={openGroups.has(entry.group.key)}
             onToggle={onToggleGroup}
-            onExpand={onExpandGroup}
           />
         );
       })}

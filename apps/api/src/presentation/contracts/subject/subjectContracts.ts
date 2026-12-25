@@ -295,7 +295,7 @@ export const subjectEnrollStudentContract = defineContract({
   }, [400, 401, 403, 404, 409, 500]),
 });
 
-const subjectEnrollStudentsBulkContract = defineContract({
+export const subjectEnrollStudentsBulkContract = defineContract({
   operationId: "subjectEnrollStudentsBulk",
   tags: ["subjects"],
   method: "post",

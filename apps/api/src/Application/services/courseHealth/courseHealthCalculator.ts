@@ -7,7 +7,7 @@ import type {
   CourseHealthThresholdsDto,
 } from "../../../Domain/dto/courseHealth/CourseHealthDto";
 
-const COURSE_HEALTH_THRESHOLDS: CourseHealthThresholdsDto = Object.freeze({
+export const COURSE_HEALTH_THRESHOLDS: CourseHealthThresholdsDto = Object.freeze({
   minimumEntitySample: 10,
   minimumAnswerSample: 20,
   lowCompletionPercent: 60,

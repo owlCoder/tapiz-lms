@@ -1,4 +1,4 @@
-interface ActivityAttachmentDto {
+export interface ActivityAttachmentDto {
   id: number;
   fileName: string;
   mimeType: string;
@@ -6,12 +6,20 @@ interface ActivityAttachmentDto {
   uploadedAt: string;
 }
 
-interface SubmissionFileDto {
+export interface SubmissionFileDto {
   id: number;
   fileName: string;
   mimeType: string;
   size: number;
   uploadedAt: string;
+}
+
+export interface MySubmissionDto {
+  id: number;
+  score: number | null;
+  comment: string | null;
+  submittedAt: string;
+  files: SubmissionFileDto[];
 }
 
 export interface SubmissionDto {
@@ -58,4 +66,15 @@ export interface UngradedSubmissionDto {
   studentName: string;
   submittedAt: string;
   deadline: string | null;
+}
+
+/** AntiCheat exact-match group: submission files sharing an identical content-hash within one activity. */
+export interface DuplicateGroupDto {
+  files: {
+    submissionId: number;
+    studentId: number;
+    studentName: string;
+    fileId: number;
+    fileName: string;
+  }[];
 }

@@ -4,7 +4,7 @@ import { deckService } from "@tapizlabs/sdk/decks";
 import type { DeckDto } from "../models";
 import { deckTreeKey } from "./useDeckTree";
 
-const deckKey = (id: number) => ["decks", "detail", id] as const;
+export const deckKey = (id: number) => ["decks", "detail", id] as const;
 
 export function useDeck(id: number | null) {
   const queryId = id ?? 0;

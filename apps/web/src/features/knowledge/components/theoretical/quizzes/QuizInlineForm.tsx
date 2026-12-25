@@ -10,10 +10,12 @@ import {
   QuizScoreColumnSection,
   useQuizAvailabilityManager,
   useQuizInlineFormManager,
+  type FormMode,
+  type QuizFormState,
   type QuizInlineFormProps,
 } from "./quiz-inline-form";
 
-;
+export type { FormMode, QuizFormState };
 
 const PANEL_CLOSE_DELAY_MS = 220;
 

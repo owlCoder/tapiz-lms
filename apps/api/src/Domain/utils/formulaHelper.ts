@@ -7,8 +7,7 @@ export class FormulaHelper {
     columns: { id: number; type: ColumnType; formula: string | null }[],
   ): Record<number, string> {
     const cellMap: Record<number, string> = {};
-    // A cell whose column is not part of this sheet has no `column`; skip it instead of failing the sheet.
-    for (const cell of cells) if (cell.column) cellMap[cell.column.id] = cell.value ?? "";
+    for (const cell of cells) cellMap[cell.column.id] = cell.value ?? "";
 
     const computed: Record<number, string> = {};
     for (const col of columns) computed[col.id] = cellMap[col.id] ?? "";

@@ -6,7 +6,7 @@ export interface AttendanceStats {
   perStudent: { firstName: string; lastName: string; indexNumber: string; smer: string; enrollmentYear: string; count: string }[];
 }
 
-interface AttendanceMatrixRow {
+export interface AttendanceMatrixRow {
   studentId: number;
   firstName: string;
   lastName: string;

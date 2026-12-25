@@ -4,9 +4,10 @@ import type {
   CreateFlashcardPayload,
   CreateFlashcardSetPayload,
   UpdateFlashcardPayload,
+  UpdateFlashcardSetPayload,
 } from "@tapizlabs/sdk/flashcards";
 
-const flashcardKeys = {
+export const flashcardKeys = {
   sets: () => ["flashcards", "sets"] as const,
   cards: (setId: number) => ["flashcards", "cards", setId] as const,
   shareLink: (setId: number) => ["flashcards", "share-link", setId] as const,
@@ -32,6 +33,15 @@ export function useCreateFlashcardSet() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (payload: CreateFlashcardSetPayload) => flashcardService.createSet(payload),
+    onSuccess: () => qc.invalidateQueries({ queryKey: flashcardKeys.sets() }),
+  });
+}
+
+export function useUpdateFlashcardSet() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ setId, payload }: { setId: number; payload: UpdateFlashcardSetPayload }) =>
+      flashcardService.updateSet(setId, payload),
     onSuccess: () => qc.invalidateQueries({ queryKey: flashcardKeys.sets() }),
   });
 }

@@ -8,7 +8,7 @@ const dateLike = z.string();
  * `ipPrefix` is the truncated network prefix that was stored, never a full address — see
  * `shared/loginContext.ts` for why the full value is not retained in the first place.
  */
-const loginEventSchema = z.object({
+export const loginEventSchema = z.object({
   id: z.number().int(),
   ipPrefix: z.string().nullable(),
   device: z.string().nullable(),

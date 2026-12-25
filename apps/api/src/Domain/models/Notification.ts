@@ -13,7 +13,7 @@ export interface NotificationTarget {
 }
 
 export const notificationChannels = ["IN_APP", "EMAIL"] as const;
-type NotificationChannel = (typeof notificationChannels)[number];
+export type NotificationChannel = (typeof notificationChannels)[number];
 export const notificationPreferenceRoles = ["student", "assistant"] as const;
 export type NotificationPreferenceRole = (typeof notificationPreferenceRoles)[number];
 

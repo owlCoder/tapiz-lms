@@ -12,8 +12,8 @@ const TERM_CLAIM_TTL_S = 200 * 24 * 3600; // Outlives a semester's teaching term
 
 export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
 export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
-const sessionMetaKey = (sessionId: number) => cacheKey("session", "meta", sessionId);
-const assistantAccessKey = (assistantId: number, subjectId: number) =>
+export const sessionMetaKey = (sessionId: number) => cacheKey("session", "meta", sessionId);
+export const assistantAccessKey = (assistantId: number, subjectId: number) =>
   cacheKey("subject", "assistant-access", subjectId, assistantId);
 /** One attendance claim per student and numbered term, independent of the assistant. */
 export const attendanceTermClaimKey = (studentId: number, subjectId: number, sessionType: SessionType, sessionNumber: number) =>
@@ -192,4 +192,8 @@ export async function removeEnrolledStudent(studentId: number, subjectId: number
     if (type !== "set") return;
     await valkey.srem(key, String(studentId));
   } catch { /* non-fatal */ }
+}
+
+export async function invalidateEnrollmentCache(subjectId: number): Promise<void> {
+  try { await getValkeyClient().del(enrollmentSetKey(subjectId)); } catch { /* non-fatal */ }
 }

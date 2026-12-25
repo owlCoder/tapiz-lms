@@ -1,6 +1,6 @@
 import type { DemoTranslator } from "./demoTranslator";
 
-type MockStorageBucket = {
+export type MockStorageBucket = {
   id: string;
   label: string;
   usedGb: number;

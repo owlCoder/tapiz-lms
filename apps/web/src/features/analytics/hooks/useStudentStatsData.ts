@@ -56,7 +56,7 @@ export function useStudentStatsData(
       Nedovoljno: 2,
     };
     const sorted = [...filtered].sort((a, b) => {
-      let v: number;
+      let v = 0;
       switch (sortKey) {
         case "student":
           v = `${a.lastName} ${a.firstName}`.localeCompare(

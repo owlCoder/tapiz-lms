@@ -56,7 +56,7 @@ export const publishedFlashcardSetListSchema = z.array(publishedFlashcardSetSche
  * The student's view. `assistantId` is deliberately absent and `publishedAt` is required:
  * a student can only ever be shown a set that is actually published.
  */
-const studentPublishedFlashcardSetSchema = z.object({
+export const studentPublishedFlashcardSetSchema = z.object({
   id: z.int(),
   name: z.string(),
   subjectId: z.int(),
@@ -68,7 +68,7 @@ const studentPublishedFlashcardSetSchema = z.object({
 
 export const studentPublishedFlashcardSetListSchema = z.array(studentPublishedFlashcardSetSchema);
 
-const publishedFlashcardSchema = z.object({
+export const publishedFlashcardSchema = z.object({
   id: z.int(),
   setId: z.int(),
   question: z.string(),
@@ -78,7 +78,7 @@ const publishedFlashcardSchema = z.object({
 
 export const publishedFlashcardListSchema = z.array(publishedFlashcardSchema);
 
-const publicFlashcardCardSchema = z.object({
+export const publicFlashcardCardSchema = z.object({
   id: z.int(),
   question: z.string(),
   answer: z.string(),

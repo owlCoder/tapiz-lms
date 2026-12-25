@@ -13,7 +13,7 @@ export const SESSION_TYPES: SessionType[] = [
   "Konsultacije",
 ];
 
-interface SessionAssistant {
+export interface SessionAssistant {
   id: number;
   firstName: string;
   lastName: string;

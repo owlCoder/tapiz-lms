@@ -10,7 +10,7 @@ import { z } from "zod";
 
 // ── Banks / Questions / Tags ──────────────────────────────────────────────────
 
-const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
+export const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
 
 const questionOptionSchema = z.object({
   id: z.int(),
@@ -22,7 +22,7 @@ const questionOptionWithCorrectSchema = questionOptionSchema.extend({
   is_correct: z.boolean(),
 });
 
-const questionSummarySchema = z.object({
+export const questionSummarySchema = z.object({
   id: z.int(),
   text: z.string(),
   type: questionTypeSchema,
@@ -44,7 +44,7 @@ export const questionDetailSchema = questionSummarySchema.extend({
 
 export const questionDetailListSchema = z.array(questionDetailSchema);
 
-const questionBankSummarySchema = z.object({
+export const questionBankSummarySchema = z.object({
   id: z.int(),
   name: z.string(),
   subject_id: z.int(),
@@ -54,7 +54,7 @@ const questionBankSummarySchema = z.object({
   isLinked: z.boolean(),
 });
 
-const questionBankSummaryListSchema = z.array(questionBankSummarySchema);
+export const questionBankSummaryListSchema = z.array(questionBankSummarySchema);
 
 export const questionBankPagedSchema = z.object({
   data: questionBankSummaryListSchema,
@@ -86,7 +86,7 @@ export const questionBankModelSchema = z.object({
   updatedAt: z.string(),
 });
 
-const questionDrawEntrySchema = z.object({
+export const questionDrawEntrySchema = z.object({
   id: z.int(),
   text: z.string(),
   type: questionTypeSchema,
@@ -116,7 +116,7 @@ export const bankDeleteSummarySchema = z.object({
   totalAttempts: z.int(),
 });
 
-const bankAttemptExportRowSchema = z.object({
+export const bankAttemptExportRowSchema = z.object({
   quizTitle: z.string(),
   studentIndex: z.int(),
   smer: z.string(),
@@ -146,9 +146,9 @@ export const messageResultSchema = z.object({
 
 // ── Quizzes ────────────────────────────────────────────────────────────────
 
-const showResultsAfterSchema = z.enum(["submission", "closing"]);
+export const showResultsAfterSchema = z.enum(["submission", "closing"]);
 
-const quizSummarySchema = z.object({
+export const quizSummarySchema = z.object({
   id: z.int(),
   title: z.string(),
   subject_id: z.int(),
@@ -169,6 +169,16 @@ const quizSummarySchema = z.object({
   // reading. Consumers still always receive a boolean.
   lockdownMode: z.boolean().default(false),
   createdAt: z.string(),
+});
+
+export const quizSummaryListSchema = z.array(quizSummarySchema);
+
+export const quizSummaryPagedSchema = z.object({
+  data: quizSummaryListSchema,
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
 });
 
 export const quizDetailSchema = quizSummarySchema.extend({
@@ -252,7 +262,7 @@ export const syncGradesResultSchema = z.object({
   written: z.int(),
 });
 
-const questionStatEntrySchema = z.object({
+export const questionStatEntrySchema = z.object({
   questionId: z.int(),
   questionText: z.string(),
   totalAnswers: z.int(),
@@ -305,7 +315,7 @@ const activityAttachmentSchema = z.object({
   uploadedAt: z.string(),
 });
 
-const practicalActivitySummarySchema = z.object({
+export const practicalActivitySummarySchema = z.object({
   id: z.int(),
   title: z.string(),
   activityType: z.string(),
@@ -360,7 +370,7 @@ const submissionFileSchema = z.object({
   uploadedAt: z.string(),
 });
 
-const submissionSchema = z.object({
+export const submissionSchema = z.object({
   id: z.int(),
   studentId: z.int(),
   studentName: z.string(),
@@ -375,7 +385,7 @@ const submissionSchema = z.object({
 
 export const submissionListSchema = z.array(submissionSchema);
 
-const mySubmissionSchema = z.object({
+export const mySubmissionSchema = z.object({
   id: z.int(),
   score: z.number().nullable(),
   comment: z.string().nullable(),
@@ -387,7 +397,7 @@ const mySubmissionSchema = z.object({
 export const mySubmissionOrNullSchema = mySubmissionSchema.nullable();
 
 /** One ungraded submission row in the cross-subject grading queue. */
-const ungradedSubmissionSchema = z.object({
+export const ungradedSubmissionSchema = z.object({
   submissionId: z.int(),
   activityId: z.int(),
   activityTitle: z.string(),
@@ -402,7 +412,7 @@ const ungradedSubmissionSchema = z.object({
 export const gradingQueueSchema = z.array(ungradedSubmissionSchema);
 
 /** AntiCheat exact-match group: submission files sharing an identical content-hash within one activity. */
-const duplicateGroupSchema = z.object({
+export const duplicateGroupSchema = z.object({
   files: z.array(z.object({
     submissionId: z.int(),
     studentId: z.int(),

@@ -1,4 +1,4 @@
-interface MonthlyRevenueBucketDto {
+export interface MonthlyRevenueBucketDto {
   month: string; // "YYYY-MM"
   paidTotalMinor: number;
   paidCount: number;
@@ -6,19 +6,19 @@ interface MonthlyRevenueBucketDto {
   issuedCount: number;
 }
 
-interface PlanBreakdownDto {
+export interface PlanBreakdownDto {
   plan: string | null;
   paidTotalMinor: number;
   paidCount: number;
 }
 
-interface BoundTypeBreakdownDto {
+export interface BoundTypeBreakdownDto {
   boundType: "faculty" | "university" | null;
   paidTotalMinor: number;
   paidCount: number;
 }
 
-interface RecentPaidInvoiceDto {
+export interface RecentPaidInvoiceDto {
   id: number;
   number: string | null;
   buyerName: string | null;
@@ -29,7 +29,7 @@ interface RecentPaidInvoiceDto {
   paidAt: string;
 }
 
-interface BillingAnalyticsKpisDto {
+export interface BillingAnalyticsKpisDto {
   currentMonthPaidMinor: number;
   previousMonthPaidMinor: number;
   momGrowthBps: number | null;

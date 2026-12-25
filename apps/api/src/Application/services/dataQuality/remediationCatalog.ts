@@ -1,9 +1,9 @@
 import type { DataQualityException } from "../../../Domain/models/DataQuality";
-import { type DataQualityRemediationAction } from "../../../Domain/models/DataQualityRemediation";
+import { DATA_QUALITY_REMEDIATION_ACTIONS, type DataQualityRemediationAction } from "../../../Domain/models/DataQualityRemediation";
 
 export const REMEDIATION_RULE_VERSION = "2026-08-10.1";
 
-;
+export { DATA_QUALITY_REMEDIATION_ACTIONS };
 
 export interface DataQualityRemediationRule {
   actionCode: DataQualityRemediationAction;

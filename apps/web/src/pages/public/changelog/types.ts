@@ -1,9 +1,9 @@
-interface ChangeEntry {
+export interface ChangeEntry {
   type: "new" | "improved" | "fix";
   key: string;
 }
 
-interface ReleaseHighlight {
+export interface ReleaseHighlight {
   image: string;
   titleKey: string;
   descriptionKey: string;

@@ -14,8 +14,8 @@ import { MessageCode } from "../../../../shared/errorCode";
  * These mirror the fields the privileged single-student create already accepts, so a roster that
  * imports cleanly describes exactly the same account the manual form would have produced.
  */
-const REQUIRED_HEADERS = ["firstname", "lastname", "email", "smer", "indexnumber", "enrollmentyear"] as const;
-const OPTIONAL_HEADERS = ["grupa"] as const;
+export const REQUIRED_HEADERS = ["firstname", "lastname", "email", "smer", "indexnumber", "enrollmentyear"] as const;
+export const OPTIONAL_HEADERS = ["grupa"] as const;
 
 /** A raw row keyed by lowercased header name. */
 export type RawStudentRow = Record<string, string>;

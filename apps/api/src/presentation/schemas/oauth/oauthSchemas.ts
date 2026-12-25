@@ -25,6 +25,9 @@ export const oauthTokenBodySchema = z.object({
   redirect_uri:  z.string().url().max(500),
 });
 
+export type OAuthAuthorizeBody = z.infer<typeof oauthAuthorizeBodySchema>;
+export type OAuthTokenBody = z.infer<typeof oauthTokenBodySchema>;
+
 export const oauthConnectionIdParamSchema = z.object({
   id: z.coerce.number().int().positive(),
 });

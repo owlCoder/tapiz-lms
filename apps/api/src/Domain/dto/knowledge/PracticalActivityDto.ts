@@ -1,4 +1,4 @@
-interface ActivityAttachmentDto {
+export interface ActivityAttachmentDto {
   id: number;
   fileName: string;
   mimeType: string;
@@ -6,7 +6,7 @@ interface ActivityAttachmentDto {
   uploadedAt: Date;
 }
 
-interface SubmissionFileDto {
+export interface SubmissionFileDto {
   id: number;
   fileName: string;
   mimeType: string;

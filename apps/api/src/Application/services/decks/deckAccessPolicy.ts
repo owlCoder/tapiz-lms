@@ -2,12 +2,21 @@ import type { IDeckRepository } from "../../../Domain/repositories/deck/IDeckRep
 import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Deck } from "../../../Domain/models/documents/Deck";
-import type { DeckPermission } from "../../../Domain/dto/decks/DeckPermission";
+import type { DeckPermission, SharePermission } from "../../../Domain/dto/decks/DeckPermission";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import {
   SubjectContentAccessPolicy,
+  strongestPermission,
 } from "../shared/SubjectContentAccessPolicy";
+
+/** Kept as the deck-typed name used across this domain; the rule itself is shared. */
+export function strongestDeckPermission(
+  direct: SharePermission | null,
+  folderShare: SharePermission | null,
+): DeckPermission | null {
+  return strongestPermission(direct, folderShare);
+}
 
 /**
  * Deck access rules. Everything shared with documents lives in `SubjectContentAccessPolicy`;

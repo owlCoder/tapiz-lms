@@ -1,4 +1,4 @@
-import type { CollectionFilters, CollectionScope, ContentCollection, ContentReference, ContentReferenceFilters, ContentReferenceInput, ContentLibraryTaxonomy, CollectionState, TaxonomyKind, ContentLibraryTenant } from "../../models/ContentLibrary";
+import type { CollectionFilters, CollectionScope, ContentCollection, ContentReference, ContentReferenceFilters, ContentReferenceInput, ContentLibraryTaxonomy, CollectionState, TaxonomyKind, ContentType, ContentLibraryTenant } from "../../models/ContentLibrary";
 import type { Result } from "../../../shared/result";
 
 export interface ContentSource {
@@ -27,3 +27,5 @@ export interface IContentLibraryRepository {
   replaceCollectionReferences(tenant: ContentLibraryTenant, id: number, references: ContentReferenceInput[]): Promise<Result<ContentCollection | null>>;
   transitionCollection(tenant: ContentLibraryTenant, id: number, state: CollectionState, at: Date): Promise<Result<ContentCollection | null>>;
 }
+
+export type ContentLibrarySourceType = ContentType;

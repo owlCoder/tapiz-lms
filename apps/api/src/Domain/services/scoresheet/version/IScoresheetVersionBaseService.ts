@@ -4,6 +4,6 @@ import { CreateSheetVersionDto } from "../../../dto/scoresheet/ScoreSheetPayload
 
 export interface IScoresheetVersionBaseService {
   createVersion(params: CreateSheetVersionDto): Promise<Result<SheetVersion>>;
-  getVersionsBySheet(assistantId: number, sheetId: number): Promise<Result<SheetVersion[]>>;
-  getVersionById(assistantId: number, versionId: number): Promise<Result<SheetVersion | null>>;
+  getVersionsBySheet(sheetId: number): Promise<Result<SheetVersion[]>>;
+  getVersionById(versionId: number): Promise<Result<SheetVersion | null>>;
 }

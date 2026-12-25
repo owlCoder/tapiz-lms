@@ -1,7 +1,7 @@
 import type { Session } from "../../../shared/models/Session";
 
 type StudentRecord = { student: { id: number } };
-const ATTENDANCE_POLL_MS = 10_000;
+export const ATTENDANCE_POLL_MS = 10_000;
 
 /** Closed terms are static once every accepted scan has reached the database. */
 export function sessionAttendanceInterval(

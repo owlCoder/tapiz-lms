@@ -33,8 +33,6 @@
     "clickDate": "Click on a date with sessions",
     "sessionNumber": "Session #{{number}}",
     "attendanceRecorded": "Attendance recorded",
-    "noAttendance": "No attendance",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month"
+    "noAttendance": "No attendance"
   }
 }

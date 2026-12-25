@@ -69,6 +69,10 @@ export const shareFormSchema = z.object({
   permission: z.enum(["view", "edit"]),
 });
 
+export const shareAssistantParamSchema = z.object({
+  assistantId: id,
+});
+
 export const formShareAssistantParamSchema = z.object({
   id,
   assistantId: id,

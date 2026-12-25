@@ -52,27 +52,7 @@
   },
   "history": {
     "title": "Változástörténet",
-    "subtitle": "Pontmódosítások és verziók",
-    "tabs": {
-      "changes": "Módosítások",
-      "versions": "Verziók"
-    },
-    "changes": {
-      "loading": "Módosítások betöltése…",
-      "loadError": "A módosításokat nem sikerült betölteni.",
-      "empty": "Még nincs rögzített módosítás",
-      "emptyHint": "Mostantól minden pontmódosítás itt jelenik meg.",
-      "search": "Keresés hallgató vagy oszlop szerint",
-      "noMatch": "Nincs a keresésnek megfelelő módosítás.",
-      "unknownStudent": "Ismeretlen hallgató",
-      "limit": "A legutóbbi 200 módosítás látható.",
-      "source": {
-        "manual": "Kézi bevitel",
-        "import": "Importálás",
-        "transfer": "Pontátvitel",
-        "quiz": "Kvíz"
-      }
-    }
+    "subtitle": "Mentett lap-verzió előzmények"
   },
   "newSheet": "Új lap",
   "sheetTab": "Lap",
@@ -190,9 +170,9 @@
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
-    "deleteColDesc": "A(z) „{{name}}” oszlop törlődik. Beírt pontokat tartalmazó oszlop nem törölhető.",
+    "deleteColDesc": "A(z) „{{name}}” oszlop és minden pontja véglegesen törlődik.",
     "deleteRowTitle": "Sor törlése",
-    "deleteRowDesc": "A sor törlődik. Beírt pontokat tartalmazó sor nem törölhető.",
+    "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
     "deleteSheetTitle": "Lap törlése",
     "deleteSheetDesc": "Az egész lap törlésre kerül. Ez a művelet végleges."
   },
@@ -411,6 +391,5 @@
     "formula": "Képlet: az érték automatikusan számítódik",
     "text": "Szöveg: szabad szöveges bevitel",
     "number": "Szám: pontszám vagy jegy"
-  },
-  "columnOptions": "Oszlop beállításai"
+  }
 }

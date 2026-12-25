@@ -6,8 +6,8 @@ export interface HeaderConfig {
   academicYear?: string;
 }
 
-type FooterAlign = "left" | "center" | "right";
-type PageNumberFormat = "plain" | "withTotal" | "withLabel";
+export type FooterAlign = "left" | "center" | "right";
+export type PageNumberFormat = "plain" | "withTotal" | "withLabel";
 
 /** Configurable PDF footer. The Tapiz stamp is always rendered and is not part of this config. */
 export interface FooterConfig {
@@ -18,9 +18,9 @@ export interface FooterConfig {
   pageNumberFormat?: PageNumberFormat;
 }
 
-type PageOrientation = "portrait" | "landscape";
-type PageSize        = "A4" | "Letter";
-type PageMargin      = "normal" | "narrow" | "wide";
+export type PageOrientation = "portrait" | "landscape";
+export type PageSize        = "A4" | "Letter";
+export type PageMargin      = "normal" | "narrow" | "wide";
 
 /**
  * Page layout config for the editor preview and future PDF rendering.

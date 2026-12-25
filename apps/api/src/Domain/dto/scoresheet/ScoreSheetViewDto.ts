@@ -18,7 +18,7 @@ export interface StudentSheetColumnView {
  * only ever sees columns that already passed them, so echoing the schedule back would leak an
  * unpublished grading plan.
  */
-interface SheetColumnView extends StudentSheetColumnView {
+export interface SheetColumnView extends StudentSheetColumnView {
   studentVisible: boolean;
   releaseAt: string | null;
 }

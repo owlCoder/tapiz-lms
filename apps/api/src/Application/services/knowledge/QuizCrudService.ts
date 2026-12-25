@@ -7,7 +7,6 @@ import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledg
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
-import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
@@ -18,16 +17,7 @@ export class QuizCrudService implements IQuizCrudService {
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizWriteRepo: IQuizWriteRepository,
     private readonly bankReadRepo: IQuestionBankReadRepository,
-    private readonly scoreColumnRepo: IScoreColumnRepository,
   ) {}
-
-  /** Submissions write into the linked column, so it has to belong to the quiz's own subject. */
-  private async validateScoreColumn(subjectId: number, scoreColumnId: number): Promise<Result<void>> {
-    const column = await this.scoreColumnRepo.findColumnById(scoreColumnId);
-    if (!column.ok) return column;
-    if (column.value?.sheet?.subject?.id !== subjectId) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
-    return Ok(undefined);
-  }
 
   private async validateDrawMode(assistantId: number, dto: CreateQuizDto | UpdateQuizDto): Promise<Result<void>> {
     if (dto.drawMode !== "bank") return Ok(undefined);
@@ -56,10 +46,6 @@ export class QuizCrudService implements IQuizCrudService {
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
     const drawModeResult = await this.validateDrawMode(assistantId, dto);
     if (!drawModeResult.ok) return drawModeResult;
-    if (!dto.isPractice && dto.scoreColumnId) {
-      const columnResult = await this.validateScoreColumn(subjectId, dto.scoreColumnId);
-      if (!columnResult.ok) return columnResult;
-    }
     const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
     return this.quizWriteRepo.create(assistantId, subjectId, {
       ...dto,
@@ -82,16 +68,6 @@ export class QuizCrudService implements IQuizCrudService {
     // Switching a graded quiz to practice must also clear the link, even when this patch never
     // mentions scoreColumnId — otherwise the column stays attached and keeps receiving grades.
     if (dto.isPractice === true) patch.scoreColumnId = null;
-    if (patch.scoreColumnId) {
-      const quiz = await this.quizReadRepo.findById(quizId);
-      if (!quiz.ok) return quiz;
-      if (!quiz.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
-      // Only a new link is checked, so editing an older quiz that already carries one still saves.
-      if (patch.scoreColumnId !== quiz.value.scoreColumnId) {
-        const columnResult = await this.validateScoreColumn(quiz.value.subject_id, patch.scoreColumnId);
-        if (!columnResult.ok) return columnResult;
-      }
-    }
     const result = await this.quizWriteRepo.update(quizId, assistantId, patch);
     if (result.ok) {
       runInBackground("quiz-cache-invalidate-detail-update", invalidate(quizDetailKey(quizId)));

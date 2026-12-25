@@ -1,4 +1,4 @@
-type AcademicCalendarScopeType = "university" | "faculty";
+export type AcademicCalendarScopeType = "university" | "faculty";
 export type AcademicCalendarPeriodKind =
   | "semester"
   | "teaching"

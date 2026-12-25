@@ -12,7 +12,7 @@ import type {
 import type { CoursePreviewContent } from "../../../Domain/repositories/coursePreview/ICoursePreviewRepository";
 import type { CourseDesignStoredState } from "../../../Domain/repositories/courseDesign/ICourseDesignRepository";
 
-const COURSE_WORKLOAD_OVERLOAD_MINUTES = 8 * 60;
+export const COURSE_WORKLOAD_OVERLOAD_MINUTES = 8 * 60;
 const DEFAULT_MINUTES = { syllabus: 0, material: 45, quiz: 30, activity: 120 } as const;
 
 export function buildCourseDesignWorkspace(content: CoursePreviewContent, state: CourseDesignStoredState): CourseDesignWorkspaceDto | null {

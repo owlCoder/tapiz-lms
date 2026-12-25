@@ -68,7 +68,7 @@ function normalizeRawTag(raw: unknown, tagColorByName: Map<string, string>): Imp
   return color ? { name, color } : { name };
 }
 
-function normalizeRawQuestion(
+export function normalizeRawQuestion(
   raw: unknown,
   tagColorByName: Map<string, string> = new Map(),
 ): ImportedQuestionDraft | null {

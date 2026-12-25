@@ -7,6 +7,7 @@ const isoDateTime = z.string().datetime({ offset: true });
 export const subjectIdParamSchema = z.object({ subjectId: id });
 export const materialIdParamSchema = z.object({ id: id });
 export const attachmentIdParamSchema = z.object({ attachmentId: id });
+export const materialAttachmentParamsSchema = z.object({ id: id, attachmentId: id });
 export const materialPublicTokenParamSchema = z.object({ token: z.string().trim().min(1) });
 
 export const materialListQuerySchema = z.object({

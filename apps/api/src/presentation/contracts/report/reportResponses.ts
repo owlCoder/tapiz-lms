@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Mirrors `ReportData["studentsAtRisk"][number]` (`Domain/dto/reports/ReportDataDto.ts`). */
-const studentAtRiskSchema = z.object({
+export const studentAtRiskSchema = z.object({
   studentId: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -15,7 +15,7 @@ const studentAtRiskSchema = z.object({
 });
 
 /** Mirrors `ReportData["sessionAttendance"][number]`. `createdAt` is a `Date` in the DTO; `respond()`'s `serializeDates` turns it into an ISO string before validation. */
-const sessionAttendanceSchema = z.object({
+export const sessionAttendanceSchema = z.object({
   sessionNumber: z.int(),
   sessionType: z.string(),
   count: z.int(),
@@ -24,14 +24,14 @@ const sessionAttendanceSchema = z.object({
 });
 
 /** Mirrors `ReportData["lowestSessions"][number]`. */
-const lowestSessionSchema = z.object({
+export const lowestSessionSchema = z.object({
   sessionNumber: z.int(),
   count: z.int(),
   pct: z.int(),
 });
 
 /** Mirrors `ReportData` (`Domain/dto/reports/ReportDataDto.ts`) exactly. */
-const subjectReportSchema = z.object({
+export const subjectReportSchema = z.object({
   subjectId: z.int(),
   subjectName: z.string(),
   subjectCode: z.string(),

@@ -165,7 +165,7 @@ export const mailboxGetMessageBodyContract = defineContract({
   }, [401, 403, 404, 500, 502]),
 });
 
-const mailboxGetAttachmentContract = defineContract({
+export const mailboxGetAttachmentContract = defineContract({
   operationId: "mailboxGetAttachment",
   tags: ["mailbox"],
   method: "get",

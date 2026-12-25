@@ -1,4 +1,4 @@
-import { eq, and, inArray } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreRows, scoreSheets, subjects } from "../../db/schema";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -34,37 +34,39 @@ export class ScoreRowRepository implements IScoreRowRepository {
     }
   }
 
-  addRows(rows: (Partial<ScoreRow> & { studentId: number })[]): Promise<Result<ScoreRow[]>> {
-    return repoTry("ScoreRowRepository.addRows", MessageCode.INTERNAL_ERROR, async () => {
-      if (rows.length === 0) return [];
-      const values = rows.map((data) => ({
-        position: data.position ?? 0,
-        studentId: data.studentId,
-        studentName: data.studentName ?? null,
-        indexNumber: data.indexNumber ?? null,
-        transferredFromYear: data.transferredFromYear ?? null,
-        sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id ?? 0,
-      }));
-      await this.db.insert(scoreRows).values(values);
-      // Ids are read back by student: MySQL returns no per-row ids for a multi-row insert.
-      const inserted = await this.db.select().from(scoreRows).where(and(
-        inArray(scoreRows.sheet_id, [...new Set(values.map((value) => value.sheet_id))]),
-        inArray(scoreRows.studentId, values.map((value) => value.studentId)),
-      ));
-      return inserted.map((row) => Object.assign(new ScoreRow(), row));
-    });
+  async addRows(rows: Partial<ScoreRow>[]): Promise<Result<ScoreRow[]>> {
+    if (rows.length === 0) return Ok([]);
+    const values = rows.map((data) => ({
+      position: data.position ?? 0,
+      studentId: data.studentId ?? null,
+      studentName: data.studentName ?? null,
+      indexNumber: data.indexNumber ?? null,
+      transferredFromYear: data.transferredFromYear ?? null,
+      sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id ?? 0,
+    }));
+    try {
+      // Capture each generated id directly inside one transaction. MySQL doesn't provide a row
+      // per bulk value, and insertId + offset can mis-map rows after gaps/triggers.
+      const inserted = await this.db.transaction(async (tx) => {
+        const rows: Array<typeof scoreRows.$inferSelect> = [];
+        for (const value of values) {
+          const ids = await tx.insert(scoreRows).values(value).$returningId();
+          const [row] = await tx.select().from(scoreRows).where(eq(scoreRows.id, ids[0]!.id)).limit(1);
+          if (!row) throw new Error("Inserted score row could not be read back");
+          rows.push(row);
+        }
+        return rows;
+      });
+      return Ok(inserted.map((r) => Object.assign(new ScoreRow(), r)));
+    } catch (e) {
+      getAppLogger().error("[ScoreRowRepository.addRows]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
+    }
   }
 
   updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     return repoTry("ScoreRowRepository.updateRow", MessageCode.INTERNAL_ERROR, async () => {
       if (hasUpdateValues(data)) await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
-      return;
-    });
-  }
-
-  markTransferred(rowIds: number[], academicYear: string): Promise<Result<void>> {
-    return repoTry("ScoreRowRepository.markTransferred", MessageCode.INTERNAL_ERROR, async () => {
-      if (rowIds.length > 0) await this.db.update(scoreRows).set({ transferredFromYear: academicYear }).where(inArray(scoreRows.id, rowIds));
       return;
     });
   }

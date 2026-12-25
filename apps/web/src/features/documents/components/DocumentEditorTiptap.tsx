@@ -532,9 +532,9 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
 
         let top = unit.el.offsetTop;
         const height = unit.el.offsetHeight;
-        const pageIndex = pageIndexAt(top);
-        const contentEnd = contentEndAt(pageIndex);
-        const nextPageStart = pageStartAt(pageIndex + 1);
+        let pageIndex = pageIndexAt(top);
+        let contentEnd = contentEndAt(pageIndex);
+        let nextPageStart = pageStartAt(pageIndex + 1);
         let bottom = top + height;
 
         // Normal units may never occupy a page's bottom chrome or straddle its content boundary.
@@ -545,6 +545,9 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
         if (startsInBottomChrome || crossesContentEnd) {
           pushTo(unit, nextPageStart);
           top = unit.el.offsetTop;
+          pageIndex = pageIndexAt(top);
+          contentEnd = contentEndAt(pageIndex);
+          nextPageStart = pageStartAt(pageIndex + 1);
           bottom = top + height;
         }
 

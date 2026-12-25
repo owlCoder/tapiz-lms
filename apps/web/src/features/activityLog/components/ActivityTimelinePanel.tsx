@@ -11,7 +11,7 @@ interface ActivityTimelinePanelProps {
 const PAGE_SIZE = 5;
 
 function useActivityData(mode: "my" | "faculty", days: number, page: number) {
-  const my      = useMyActivity(days, page, PAGE_SIZE, mode === "my");
+  const my      = useMyActivity(days, page, PAGE_SIZE);
   const faculty = useFacultyActivity(days, page, PAGE_SIZE, mode === "faculty");
   return mode === "faculty" ? faculty : my;
 }

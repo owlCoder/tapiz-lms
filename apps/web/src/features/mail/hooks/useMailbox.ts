@@ -7,7 +7,7 @@ import {
   type MailboxTestConnectionPayload,
 } from "@tapizlabs/sdk/mailbox";
 
-const mailKeys = {
+export const mailKeys = {
   presets: () => ["mail", "presets"] as const,
   accounts: () => ["mail", "accounts"] as const,
   folders: (accountId: number) => ["mail", "folders", accountId] as const,

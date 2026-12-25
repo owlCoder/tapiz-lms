@@ -38,8 +38,6 @@ import type { ScoreSheetAddRow201Response } from '../model';
 // @ts-ignore
 import type { ScoreSheetAddRowRequest } from '../model';
 // @ts-ignore
-import type { ScoreSheetChanges200ResponseInner } from '../model';
-// @ts-ignore
 import type { ScoreSheetCopyColumns200Response } from '../model';
 // @ts-ignore
 import type { ScoreSheetCopyColumnsRequest } from '../model';
@@ -233,48 +231,6 @@ export const ScoresheetApiAxiosParamCreator = function (configuration?: Configur
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(scoreSheetAddRowRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {number} id 
-         * @param {number} [rowId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        scoreSheetChanges: async (id: number, rowId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('scoreSheetChanges', 'id', id)
-            const localVarPath = `/score-sheets/{id}/changes`
-                .replace('{id}', encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (rowId !== undefined) {
-                localVarQueryParameter['rowId'] = rowId;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1192,19 +1148,6 @@ export const ScoresheetApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {number} [rowId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async scoreSheetChanges(id: number, rowId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ScoreSheetChanges200ResponseInner>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.scoreSheetChanges(id, rowId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ScoresheetApi.scoreSheetChanges']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {ScoreSheetCopyColumnsRequest} scoreSheetCopyColumnsRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1520,16 +1463,6 @@ export const ScoresheetApiFactory = function (configuration?: Configuration, bas
         /**
          * 
          * @param {number} id 
-         * @param {number} [rowId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        scoreSheetChanges(id: number, rowId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ScoreSheetChanges200ResponseInner>> {
-            return localVarFp.scoreSheetChanges(id, rowId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {ScoreSheetCopyColumnsRequest} scoreSheetCopyColumnsRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1773,15 +1706,6 @@ export interface ScoresheetApiInterface {
     /**
      * 
      * @param {number} id 
-     * @param {number} [rowId] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    scoreSheetChanges(id: number, rowId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ScoreSheetChanges200ResponseInner>>;
-
-    /**
-     * 
-     * @param {number} id 
      * @param {ScoreSheetCopyColumnsRequest} scoreSheetCopyColumnsRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2005,17 +1929,6 @@ export class ScoresheetApi extends BaseAPI implements ScoresheetApiInterface {
      */
     public scoreSheetAddRow(id: number, scoreSheetAddRowRequest: ScoreSheetAddRowRequest, options?: RawAxiosRequestConfig) {
         return ScoresheetApiFp(this.configuration).scoreSheetAddRow(id, scoreSheetAddRowRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {number} [rowId] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public scoreSheetChanges(id: number, rowId?: number, options?: RawAxiosRequestConfig) {
-        return ScoresheetApiFp(this.configuration).scoreSheetChanges(id, rowId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

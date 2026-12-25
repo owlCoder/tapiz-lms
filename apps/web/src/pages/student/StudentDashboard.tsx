@@ -1,5 +1,5 @@
 import { useNamespace } from "../../i18n/useNamespace";
-import { lazy, Suspense, useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../../features/auth";
 import "../../lib/chartSetup";
@@ -15,8 +15,8 @@ import { usePlan } from "../../features/plan";
 import { PostList } from "../../features/posts/components";
 import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";
-import { StudentQuizViewSkeleton } from "../../features/knowledge/components/theoretical/quizzes/student-quiz-view/StudentQuizViewSkeleton";
-import { StudentPracticalViewLoading } from "../../features/knowledge/components/practical/student-practical-view/StudentPracticalViewLoading";
+import { StudentQuizView } from "../../features/knowledge";
+import { StudentPracticalView } from "../../features/knowledge";
 import { DashboardSections, useDashboardCustomization, type DashboardSectionDef } from "../../features/personalization";
 import { StudentOfficeHoursPanel } from "../../features/officeHours";
 import { StudentExamsPanel } from "../../features/exams";
@@ -32,15 +32,6 @@ import type { PerTypeData } from "./dashboard/types";
 import { notificationTargetFocus } from "../../models/notifications/notificationTarget";
 import { agendaDashboardFocus } from "../../features/agenda";
 import { buildStudentAttendanceByType, overallAttendancePercent } from "./dashboard/studentDashboardAttendance";
-
-// Loaded when their tab is opened: they carry KaTeX and the rich text editor, which the home page
-// itself never needs.
-const StudentQuizView = lazy(() =>
-  import("../../features/knowledge/components/theoretical/quizzes/StudentQuizView").then((m) => ({ default: m.StudentQuizView })),
-);
-const StudentPracticalView = lazy(() =>
-  import("../../features/knowledge/components/practical/StudentPracticalView").then((m) => ({ default: m.StudentPracticalView })),
-);
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -163,12 +154,12 @@ export default function StudentDashboard() {
     {
       id: "quizzes", enabled: hasQuizzes, icon: <CheckSquare size={14} />,
       label: t("student.sections.quizzes"),
-      render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentQuizViewSkeleton />}><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></Suspense></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
       id: "practical", enabled: hasPractical, icon: <FileUpload size={14} />,
       label: t("student.sections.practical"),
-      render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentPracticalViewLoading />}><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></Suspense></div>,
+      render: () => <div className="p-3 sm:p-4.5"><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></div>,
     },
     {
       id: "forms", enabled: hasForms, icon: <FileText size={14} />,

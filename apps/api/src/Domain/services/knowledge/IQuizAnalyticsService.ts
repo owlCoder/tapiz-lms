@@ -1,7 +1,7 @@
 import type { Result } from "../../../shared/result";
 import type { QuizResultsSummaryDto } from "../../dto/knowledge/QuizDto";
 
-type DiscriminationLabel = "good" | "fair" | "poor";
+export type DiscriminationLabel = "good" | "fair" | "poor";
 export type AnalysisConfidence = "insufficient" | "limited" | "moderate" | "high";
 export type QuestionQualitySignal =
   | "too_easy"
@@ -10,7 +10,7 @@ export type QuestionQualitySignal =
   | "low_discrimination"
   | "negative_discrimination";
 
-interface QuestionOptionStatEntry {
+export interface QuestionOptionStatEntry {
   optionId: number;
   optionText: string;
   isCorrect: boolean;

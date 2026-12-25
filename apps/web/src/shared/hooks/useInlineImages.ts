@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Accepted by the server (magic-number checked there); mirrored here for the file picker. */
 export const INLINE_IMAGE_ACCEPT = "image/jpeg,image/png,image/webp";
-const MAX_INLINE_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_INLINE_IMAGE_BYTES = 5 * 1024 * 1024;
 
-interface InlineImageUploadResponse {
+export interface InlineImageUploadResponse {
   fileId: string;
   url: string;
   width: number | null;

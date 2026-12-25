@@ -6,7 +6,7 @@
  * place while the two features keep their own services, permissions and DTOs.
  */
 
-type FinderEntryKind = "subject" | "folder" | "file";
+export type FinderEntryKind = "subject" | "folder" | "file";
 
 export interface FinderEntry {
   kind: FinderEntryKind;

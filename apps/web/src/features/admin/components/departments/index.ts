@@ -3,4 +3,4 @@ export { ChairCard } from "./ChairCard";
 export type { Chair } from "./ChairCard";
 export { DepartmentCard } from "./DepartmentCard";
 export type { Department } from "./DepartmentCard";
-;
+export { NameForm } from "./NameForm";

@@ -25,7 +25,7 @@ export interface ApiUsageFilter extends ApiUsageScope {
   statusClass?: ApiUsageStatusClass;
 }
 
-interface ApiUsageTotals {
+export interface ApiUsageTotals {
   requests: number;
   success: number;
   redirects: number;

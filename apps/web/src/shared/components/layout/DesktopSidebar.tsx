@@ -38,7 +38,7 @@ export function DesktopSidebar({
 }: DesktopSidebarProps) {
   const location = useLocation();
   const { t } = useNamespace("common");
-  const { openGroups, toggleGroup, openGroup } = useDesktopSidebarGroups(navItems, location.pathname);
+  const { openGroups, toggleGroup } = useDesktopSidebarGroups(navItems, location.pathname);
 
   return (
     <>
@@ -61,10 +61,6 @@ export function DesktopSidebar({
             collapsed={collapsed}
             openGroups={openGroups}
             onToggleGroup={toggleGroup}
-            onExpandGroup={(key) => {
-              openGroup(key);
-              onToggleCollapse();
-            }}
           />
 
           <DesktopSidebarFooter

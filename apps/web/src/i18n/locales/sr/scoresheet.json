@@ -52,27 +52,7 @@
   },
   "history": {
     "title": "Istorija izmena",
-    "subtitle": "Izmene poena i verzije tabele",
-    "tabs": {
-      "changes": "Izmene",
-      "versions": "Verzije"
-    },
-    "changes": {
-      "loading": "Učitavanje izmena…",
-      "loadError": "Izmene nisu mogle da se učitaju.",
-      "empty": "Još nema zabeleženih izmena",
-      "emptyHint": "Svaka promena poena od sada se beleži ovde.",
-      "search": "Pretraga po studentu ili koloni",
-      "noMatch": "Nema izmena za ovu pretragu.",
-      "unknownStudent": "Nepoznat student",
-      "limit": "Prikazano je poslednjih 200 izmena.",
-      "source": {
-        "manual": "Ručni unos",
-        "import": "Uvoz",
-        "transfer": "Prenos poena",
-        "quiz": "Kviz"
-      }
-    }
+    "subtitle": "Sačuvane istorije verzija tabele"
   },
   "newSheet": "Nova tabela",
   "sheetTab": "Tabela",
@@ -201,9 +181,9 @@
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
-    "deleteColDesc": "Kolona „{{name}}“ biće obrisana. Kolona sa upisanim poenima ne može da se obriše.",
+    "deleteColDesc": "Kolona „{{name}}“ i svi njeni poeni biće trajno obrisani.",
     "deleteRowTitle": "Brisanje reda",
-    "deleteRowDesc": "Red će biti obrisan. Red sa upisanim poenima ne može da se obriše.",
+    "deleteRowDesc": "Biće obrisan red i sve vrednosti.",
     "deleteSheetTitle": "Obriši tabelu",
     "deleteSheetDesc": "Biće obrisana cela tabela. Ova akcija je trajna."
   },
@@ -411,6 +391,5 @@
     "formula": "Formula: vrednost se automatski izračunava",
     "text": "Tekst: slobodan unos teksta",
     "number": "Broj: unos bodova ili ocene"
-  },
-  "columnOptions": "Opcije kolone"
+  }
 }

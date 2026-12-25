@@ -12,7 +12,7 @@ export type IntegrationCatalogKind = (typeof INTEGRATION_CATALOG_KINDS)[number];
 export const INTEGRATION_CONFIGURATION_STATES = ["configured", "not_configured", "not_applicable", "unknown"] as const;
 export type IntegrationConfigurationState = (typeof INTEGRATION_CONFIGURATION_STATES)[number];
 
-type IntegrationConnectionState =
+export type IntegrationConnectionState =
   | "connected"
   | "degraded"
   | "disconnected"
@@ -20,7 +20,7 @@ type IntegrationConnectionState =
   | "not_applicable"
   | "unknown";
 
-interface IntegrationCatalogEntry {
+export interface IntegrationCatalogEntry {
   provider: IntegrationCatalogProvider;
   kind: IntegrationCatalogKind;
   /** Stable, non-secret keys for UI-localized human-readable capabilities. */

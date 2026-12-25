@@ -1,4 +1,4 @@
-interface ScoreHistogramBucket {
+export interface ScoreHistogramBucket {
   bucketStart: number;
   bucketEnd: number;
   count: number;

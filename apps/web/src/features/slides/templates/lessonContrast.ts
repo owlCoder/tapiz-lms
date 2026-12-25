@@ -42,7 +42,7 @@ function luminance(color: RGB): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function contrastRatio(left: string, right: string): number {
+export function contrastRatio(left: string, right: string): number {
   const a = parseHex(left);
   const b = parseHex(right);
   if (!a || !b) return Number.POSITIVE_INFINITY;

@@ -1,8 +1,8 @@
 export const agendaItemKinds = ["lecture", "quiz", "practical", "form", "exam", "office_hours"] as const;
-type AgendaItemKind = typeof agendaItemKinds[number];
+export type AgendaItemKind = typeof agendaItemKinds[number];
 
 /** A discriminated internal entity reference, deliberately never a user-provided URL. */
-interface AgendaTargetDto {
+export interface AgendaTargetDto {
   type: AgendaItemKind;
   entityId: number;
   subjectId: number | null;

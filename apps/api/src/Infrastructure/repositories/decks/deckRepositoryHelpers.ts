@@ -49,7 +49,7 @@ export function buildDeckUpdates(fields: Partial<{
   return updates;
 }
 
-function strongestSharedPermission(
+export function strongestSharedPermission(
   direct: SharePermission | undefined,
   viaFolder: SharePermission | undefined,
 ): SharePermission | undefined {

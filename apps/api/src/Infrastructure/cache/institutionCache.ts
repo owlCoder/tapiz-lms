@@ -75,3 +75,9 @@ export async function invalidateFacultiesCache(universityId?: number): Promise<v
   facultiesMemo.clear();
   await invalidatePattern("institutions:faculties:*");
 }
+
+/** Test seam: reset the warm-instance memos. Mirrors planCache.ts's __resetPlanDefinitionsMemoForTests. Not used by production code. */
+export function __resetInstitutionCacheMemoForTests(): void {
+  universitiesMemo = null;
+  facultiesMemo.clear();
+}

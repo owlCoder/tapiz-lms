@@ -3,7 +3,7 @@ export { AuditActionFilter } from "./components/AuditActionFilter";
 import { auditService as sdkAuditService } from "@tapizlabs/sdk/audit";
 import type { AuditPageResult } from "./models/auditModels";
 
-export type {  AuditPageResult,  } from "./models/auditModels";
+export type { AuditLogEntry, AuditPageResult, AuditAction } from "./models/auditModels";
 
 type AuditResponse = { data: AuditPageResult };
 

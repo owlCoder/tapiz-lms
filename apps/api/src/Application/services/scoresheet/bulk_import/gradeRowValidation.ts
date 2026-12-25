@@ -4,9 +4,9 @@ import { structuredError, type StructuredError } from "../../../../shared/result
 import { MessageCode } from "../../../../shared/errorCode";
 
 /** Header name (case-insensitive) for the student identifier column. */
-const STUDENT_ID_HEADER = "indexNumber";
+export const STUDENT_ID_HEADER = "indexNumber";
 /** Header name (case-insensitive) for the grade value column. */
-const VALUE_HEADER = "value";
+export const VALUE_HEADER = "value";
 
 /** A raw (studentIdentifier, value) pair extracted from the CSV. */
 export interface RawGradeRow {

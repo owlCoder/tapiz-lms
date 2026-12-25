@@ -2,7 +2,7 @@ import type { ZodTypeAny, z } from "zod";
 import type { UserRole } from "../../Domain/types";
 import type { FeatureKey } from "../../Domain/types";
 
-type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
+export type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
 
 export type ContractSecurity =
   | { type: "none" }
@@ -69,9 +69,9 @@ export function defineContractRouter<TRoutes extends readonly RouteContract[]>(
   return manifest;
 }
 
-type OperationIdOf<M extends ContractManifest> = M["routes"][number]["operationId"];
+export type OperationIdOf<M extends ContractManifest> = M["routes"][number]["operationId"];
 
-type ContractByOperationId<M extends ContractManifest, Id extends OperationIdOf<M>> = Extract<
+export type ContractByOperationId<M extends ContractManifest, Id extends OperationIdOf<M>> = Extract<
   M["routes"][number],
   { operationId: Id }
 >;
@@ -95,7 +95,7 @@ export type ContractHandlers<M extends ContractManifest> = {
 };
 
 // biome-ignore lint: handler signature is intentionally generic per contract
-type ContractHandler<C extends RouteContract> = (
+export type ContractHandler<C extends RouteContract> = (
   c: import("hono").Context,
   parsed: ParsedRequest<C["request"]>,
 ) => Promise<Response> | Response;

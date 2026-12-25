@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 
 const ALLOWED = [
   /^main\.tsx$/,
-  /\.d\.ts$/,
+  /^vite-env\.d\.ts$/,
   /\.test\.(ts|tsx)$/,
 ];
 

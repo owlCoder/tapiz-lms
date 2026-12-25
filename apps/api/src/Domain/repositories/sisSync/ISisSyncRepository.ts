@@ -48,3 +48,6 @@ export interface ISisSyncRepository {
   listConflicts(connectorId: number, status?: "open" | "resolved" | "ignored"): Promise<Result<SisSyncConflict[]>>;
   resolveConflict(id: number, connectorId: number, status: "resolved" | "ignored", actorId: number): Promise<Result<SisSyncConflict | null>>;
 }
+
+// Backwards-compatible alias for internal consumers that used the concrete-style name.
+export type SisSyncRepository = ISisSyncRepository;

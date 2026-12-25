@@ -4,14 +4,14 @@ import { scoreSheetDistributionContract } from "./scoresheetDistributionContract
 import { withErrors } from "../envelopes";
 import {
   addColumnSchema, addRowSchema, columnIdParamSchema, copyColumnsSchema, reorderColumnsSchema,
-  renameSheetSchema, rowIdParamSchema, scoreChangesQuerySchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
+  renameSheetSchema, rowIdParamSchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
   studentSheetIdParamSchema, transferSchema, updateColumnSchema, updateRowSchema,
   createSheetSchema,
 } from "../../schemas/scoresheet/scoreSheetSchemas";
 import {
   copyColumnsResultSchema, importStudentsResultSchema, okResultSchema,
   scoreColumnSchema, scoreRowSchema, scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema,
-  studentSheetViewSchema, subjectWithSheetsListSchema, transferResultSchema, scoreChangeListSchema,
+  studentSheetViewSchema, subjectWithSheetsListSchema, transferResultSchema,
 } from "./scoreSheetResponses";
 
 // ── Student-facing queries ───────────────────────────────────────────────────────────────────
@@ -76,20 +76,6 @@ export const scoreSheetGetContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
-export const scoreSheetChangesContract = defineContract({
-  operationId: "scoreSheetChanges",
-  tags: ["scoresheet"],
-  method: "get",
-  path: "/:id/changes",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript"],
-  request: { params: sheetIdParamSchema, query: scoreChangesQuerySchema },
-  responses: withErrors({
-    200: { json: scoreChangeListSchema },
-  }, [400, 401, 403, 404, 500]),
-});
-
 export const scoreSheetCreateContract = defineContract({
   operationId: "scoreSheetCreate",
   tags: ["scoresheet"],
@@ -118,7 +104,7 @@ export const scoreSheetRenameContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
-const scoreSheetDeleteContract = defineContract({
+export const scoreSheetDeleteContract = defineContract({
   operationId: "scoreSheetDelete",
   tags: ["scoresheet"],
   method: "delete",
@@ -336,7 +322,6 @@ export const scoreSheetContractManifest = defineContractRouter({
     scoreSheetDeleteRowContract,
     scoreSheetUpdateRowContract,
     scoreSheetGetContract,
-    scoreSheetChangesContract,
     scoreSheetCreateContract,
     scoreSheetRenameContract,
     scoreSheetDeleteContract,

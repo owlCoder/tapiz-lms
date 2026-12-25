@@ -1,5 +1,6 @@
 // Shared date / time utilities.
 import i18n from "../i18n/config";
+import { Session } from "../shared/models/Session";
 
 // ── Locale ────────────────────────────────────────────────────────────────────
 
@@ -116,4 +117,16 @@ export function toDateKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 }
 
+export const WEEKDAYS = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
+
+export const MONTH_NAMES = [
+  "Januar", "Februar", "Mart", "April", "Maj", "Jun",
+  "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar",
+];
+
 // ── Session helpers ───────────────────────────────────────────────────────────
+
+/** Returns true when a session is currently active (QR not expired). */
+export function isActive(s: Session): boolean {
+  return s.isActive && new Date() < new Date(s.qrExpiresAt);
+}

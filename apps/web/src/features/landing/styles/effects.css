@@ -789,7 +789,664 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   margin-top: 0.5rem;
 }
 
+/* hero, hero visual and logo strip live in ./hero.css (imported by components/hero/Hero.tsx) */
+
+/* ---------- trust: testimonial card, auto-advancing every 10s ---------- */
+
+.lp-trust-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 5vw, 4.25rem);
+  background: var(--lp-canvas);
+}
+
+.lp-trust-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--lp-panel-radius);
+  background: var(--lp-panel-gradient);
+}
+
+.lp-trust-card .lp-section-head {
+  margin-bottom: 2rem;
+}
+
+.lp-trust-quote-card {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ---------- trust: thematic background glyphs (see primitives/ThematicGlyphs) ---------- */
+
+/* Fixed to a 4-line box (line-height * 4) so the card never resizes as the
+   carousel rotates between quotes of different lengths — shorter quotes
+   center vertically instead of shrinking the card. */
+.lp-trust-quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(1.35em * 4);
+  margin: 0 0 1.25rem;
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 50, "opsz" 40;
+  font-weight: 480;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.35;
+  color: var(--lp-text);
+}
+
+.lp-trust-quote-text::before {
+  content: "\201C";
+}
+
+.lp-trust-quote-text::after {
+  content: "\201D";
+}
+
+.lp-trust-attribution {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.lp-trust-attribution span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lp-muted-2);
+}
+
+.lp-trust-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.lp-trust-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-surface);
+  color: var(--lp-text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lp-trust-nav:hover {
+  background: var(--lp-canvas);
+  border-color: var(--lp-text);
+}
+
+/* In dark mode the nav button sits on --lp-surface, same background as the
+   card it's inside, so it needs a lift to stay visible as a distinct
+   control instead of blending into the card. */
+html.dark .lp-trust-nav {
+  background: color-mix(in srgb, var(--lp-surface) 85%, white);
+  border-color: var(--lp-border-hi);
+}
+
+html.dark .lp-trust-nav:hover {
+  background: color-mix(in srgb, var(--lp-surface) 70%, white);
+}
+
+.lp-trust-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lp-border-hi);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.lp-trust-dot.is-active {
+  background: var(--lp-rust);
+  transform: scale(1.3);
+}
+
+/* ---------- features: asymmetric sticky-headline + annotation rail ----------
+   Deliberately not a modular list of N equal units (that read as generic
+   regardless of styling across four earlier passes: alternating rows, icon
+   list, card grid, numbered list). Instead: one continuous composition —
+   a narrow sticky column whose Fraunces headline swaps to the active row's
+   title as the reader scrolls/hovers, beside a tall rail of "marginalia"
+   paragraphs with the feature name folded inline instead of a heading. */
+.lp-features-section {
+  position: relative;
+  background: var(--lp-canvas);
+}
+
+/*
+ * v3: compact click-tab layout — no scroll-trigger mechanism. Earlier
+ * scroll-driven versions (IntersectionObserver, then scroll+rAF) reliably
+ * tracked scroll position but structurally required a tall scroll range
+ * with the card sticky-pinned near the top of it, leaving a large blank
+ * gap below the card for most of that range. A plain click-driven section
+ * has no scroll range to fill, so the gap is architecturally impossible.
+ */
+.lp-features-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.lp-features-intro {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.lp-features-intro h2 {
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 55, "opsz" 68;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 550;
+  line-height: 1.14;
+  color: var(--lp-text);
+  margin: 0;
+  min-height: 2.3em;
+  display: flex;
+  align-items: center;
+  animation: lpHeadlineSwap 0.4s ease both;
+}
+
+@keyframes lpHeadlineSwap {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lp-features-intro > p {
+  color: var(--lp-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 34ch;
+  margin: 0;
+}
+
+.lp-features-panel {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lp-features-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lp-features-tab {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-surface);
+  font-family: var(--lp-font);
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--lp-muted-2);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lp-features-tab:hover {
+  color: var(--lp-text);
+  border-color: var(--lp-border-hi);
+}
+
+.lp-features-tab.is-active {
+  color: var(--lp-canvas);
+  background: var(--lp-text);
+  border-color: var(--lp-text);
+}
+
+/* In dark mode --lp-surface/--lp-border sit close to the page canvas value,
+   so inactive tabs read as near-invisible outline boxes — lighten the chip
+   background above --lp-surface and use the stronger border so they stay
+   legible chips instead of blending into the page. */
+html.dark .lp-features-tab {
+  background: color-mix(in srgb, var(--lp-surface) 85%, white);
+  border-color: var(--lp-border-hi);
+}
+
+.lp-features-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 12rem;
+  padding: clamp(2rem, 4vw, 2.75rem);
+  border-radius: 24px;
+  background: var(--lp-canvas-alt);
+}
+
+.lp-features-card-body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 1.25rem;
+  line-height: 1.65;
+  animation: lpFeaturesCardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lpFeaturesCardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lp-features-card-body strong {
+  color: var(--lp-text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-features-card-body {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-features-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-features-intro h2 {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-features-card-body {
+    font-size: 1.1rem;
+  }
+
+  .lp-features-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- built-in suite: Forms / Docs / Decks ----------
+   Three equal cards, no hub/spoke hierarchy and no external links: unlike
+   the ecosystem rows below, these ship inside the LMS, so each card ends in
+   a plan badge instead of a "Visit" affordance. Rust accent only (teal stays
+   reserved for ecosystem spoke tiles). */
+
+.lp-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.lp-suite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem 1.6rem 1.85rem;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: var(--lp-canvas-alt);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.lp-suite-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--lp-border);
+  background: var(--lp-surface);
+  box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.28);
+}
+
+.lp-suite-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.lp-suite-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--lp-canvas);
+  background: var(--lp-text);
+}
+
+.lp-suite-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--lp-text);
+  background: var(--lp-surface);
+  box-shadow: inset 0 0 0 1px var(--lp-border-hi);
+}
+
+.lp-suite-card-name {
+  margin: 0;
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 40, "opsz" 30;
+  font-size: 1.35rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--lp-text);
+}
+
+.lp-suite-card-tagline {
+  margin: 0;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+.lp-suite-card-body {
+  margin: 0;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+
+.lp-suite-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-suite-points li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--lp-muted-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Flat rust tick drawn in CSS, matching the checkmark language used by the
+   pricing feature lists rather than pulling in an icon component per bullet. */
+.lp-suite-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 0.5rem;
+  height: 0.85rem;
+  border: solid var(--lp-rust);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lp-suite-footnote {
+  max-width: 70ch;
+  margin: 2rem auto 0;
+  text-align: center;
+  color: var(--lp-muted-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .lp-suite-grid {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-suite-card {
+    transition: none;
+  }
+
+  .lp-suite-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- ecosystem: hub & spokes, teal ONLY on spoke icon tiles ---------- */
+
+.lp-eco-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.lp-eco-featured {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem;
+  border-radius: var(--lp-radius);
+  background: var(--lp-panel-gradient);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lp-eco-featured:hover {
+  box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.3);
+}
+
+.lp-eco-featured-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lp-eco-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lp-text);
+  background: var(--lp-glass);
+  box-shadow: inset 0 0 0 1px var(--lp-glass-border);
+}
+
+.lp-eco-featured-name {
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 40, "opsz" 30;
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--lp-text);
+}
+
+.lp-eco-featured p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+
+.lp-eco-featured-connects {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.lp-eco-featured-connects-icons {
+  display: flex;
+}
+
+.lp-eco-featured-connects-icons .lp-logo-tile {
+  margin-left: -0.5rem;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px var(--lp-surface);
+}
+
+.lp-eco-featured-connects-icons .lp-logo-tile:first-child {
+  margin-left: 0;
+}
+
+.lp-eco-featured-connects-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--lp-muted);
+}
+
+.lp-eco-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--lp-text);
+  background: var(--lp-text);
+  color: var(--lp-canvas) !important;
+  font-family: var(--lp-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lp-text);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lp-eco-open svg {
+  transition: transform 0.2s ease-in-out;
+}
+
+.lp-eco-featured:hover .lp-eco-open {
+  background: var(--lp-text);
+  border-color: var(--lp-text);
+  color: var(--lp-canvas);
+}
+
+.lp-eco-featured:hover .lp-eco-open svg {
+  transform: translateX(4px);
+}
+
+.lp-eco-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--lp-radius);
+  background: var(--lp-canvas-alt);
+  overflow: hidden;
+}
+
+.lp-eco-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--lp-canvas);
+  text-decoration: none;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.lp-eco-row:last-child {
+  border-bottom: none;
+}
+
+.lp-eco-row:hover {
+  background: var(--lp-surface);
+  padding-left: 1.6rem;
+}
+
+.lp-eco-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 10px;
+  background: var(--lp-surface);
+  color: var(--lp-text);
+  box-shadow: inset 0 0 0 1px var(--lp-border);
+}
+
+.lp-eco-row-name {
+  font-family: var(--lp-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lp-text);
+  width: 9rem;
+  flex-shrink: 0;
+}
+
+.lp-eco-row-desc {
+  color: var(--lp-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-eco-row-arrow {
+  flex-shrink: 0;
+  color: var(--lp-muted);
+  transition: transform 0.2s ease;
+}
+
+.lp-eco-row:hover .lp-eco-row-arrow {
+  transform: translateX(4px);
+  color: var(--lp-rust);
+}
+
 /* staggered fade-up via native animation-timeline, --row-index set inline */
+@supports (animation-timeline: view()) {
+  .lp-eco-row {
+    animation: lpRowFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+    animation-delay: calc(var(--row-index, 0) * 60ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-eco-row {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .lp-eco-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-eco-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .lp-eco-row-name {
+    width: auto;
+  }
+
+  .lp-eco-row-desc {
+    flex-basis: 100%;
+    width: auto;
+    order: 3;
+  }
+}
 
 /* ---------- pricing: white cards on cream, rust ribbon on Recommended ---------- */
 
@@ -798,6 +1455,11 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: stretch;
+}
+
+.lp-pricing-section {
+  background: transparent;
+  border-block: 0;
 }
 
 .lp-price-card {
@@ -898,8 +1560,272 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   margin-top: 0.2rem;
 }
 
+.lp-page .lp-calc-addon-icon {
+  color: var(--lp-rust);
+}
+
+.lp-page .lp-calc-addon.is-active .lp-calc-addon-icon,
+.lp-page .lp-calc-addon.is-active .lp-calc-addon-check {
+  background: var(--lp-rust);
+  border-color: var(--lp-rust);
+  color: var(--lp-on-vivid);
+}
+
+.lp-page .lp-calc-slider {
+  background: linear-gradient(
+    to right,
+    var(--lp-rust) 0%,
+    var(--lp-rust) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) 100%
+  );
+}
+
+.lp-page .lp-calc-slider::-webkit-slider-thumb,
+.lp-page .lp-calc-slider::-moz-range-thumb {
+  background: var(--lp-rust);
+  box-shadow: 0 0 0 1px var(--lp-rust), 0 2px 8px color-mix(in srgb, var(--lp-rust) 35%, transparent);
+}
+
 .lp-price-card .lp-full-button {
   margin-top: auto;
+}
+
+.lp-pricing-note {
+  margin: 2.25rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--lp-muted);
+}
+
+/* ---------- pricing: interactive plan calculator ---------- */
+
+.lp-calc-section {
+  margin: 0 0 2.75rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--lp-radius);
+  border: 1px solid var(--lp-border);
+  background: var(--lp-surface);
+}
+
+.lp-calc-section .lp-section-head {
+  margin-bottom: 1.75rem;
+}
+
+.lp-calc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.lp-calc-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.lp-calc-label {
+  font-family: var(--lp-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: background 120ms ease;
+}
+
+.lp-calc-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--lp-rust);
+  border: 3px solid var(--lp-canvas);
+  box-shadow: 0 0 0 1px var(--lp-rust), 0 2px 8px color-mix(in srgb, var(--lp-rust) 35%, transparent);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.lp-calc-slider:hover::-webkit-slider-thumb,
+.lp-calc-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.lp-calc-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--lp-canvas);
+  border-radius: 999px;
+  background: var(--lp-rust);
+  box-shadow: 0 0 0 1px var(--lp-rust), 0 2px 8px color-mix(in srgb, var(--lp-rust) 35%, transparent);
+  cursor: pointer;
+}
+
+.lp-calc-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--lp-rust);
+}
+
+.lp-calc-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--lp-muted);
+}
+
+.lp-calc-manual {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+}
+
+.lp-calc-number {
+  width: 5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--lp-radius-sm);
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-canvas);
+  color: var(--lp-text);
+  font-size: 0.9rem;
+}
+
+.lp-calc-addons {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-calc-addons-label {
+  margin: 0 0 0.85rem;
+  font-family: var(--lp-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-addons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.lp-calc-addon {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--lp-radius-sm);
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-canvas);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.lp-calc-addon:hover {
+  border-color: var(--lp-rust);
+}
+
+.lp-calc-addon.is-active {
+  border-color: var(--lp-rust);
+  background: color-mix(in srgb, var(--lp-rust) 6%, var(--lp-canvas));
+  box-shadow: 0 0 0 1px var(--lp-rust);
+}
+
+.lp-calc-addon-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: var(--lp-radius-sm);
+  background: color-mix(in srgb, var(--lp-rust) 10%, transparent);
+  color: var(--lp-rust);
+}
+
+.lp-calc-addon.is-active .lp-calc-addon-icon {
+  background: var(--lp-rust);
+  color: var(--lp-on-vivid);
+}
+
+.lp-calc-addon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.lp-calc-addon-name {
+  font-family: var(--lp-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-addon-desc {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--lp-muted);
+}
+
+.lp-calc-addon-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--lp-border-hi);
+  color: transparent;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.lp-calc-addon.is-active .lp-calc-addon-check {
+  background: var(--lp-rust);
+  border-color: var(--lp-rust);
+  color: var(--lp-on-vivid);
+}
+
+.lp-calc-result {
+  margin: 0;
+}
+
+.lp-calc-result-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lp-rust);
+  background: color-mix(in srgb, var(--lp-rust) 12%, transparent);
+}
+
+@media (max-width: 900px) {
+  .lp-calc-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-calc-addons-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -907,6 +1833,156 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
     grid-template-columns: 1fr;
     max-width: 480px;
     margin-inline: auto;
+  }
+}
+
+/* ---------- FAQ: reading-list layout — plain index left, open answer right.
+   No accordion: an accordion hides all content behind interaction, which is
+   the generic pattern being replaced here. The first question's answer is
+   already open on load, so a scanning reader sees real content immediately;
+   clicking another question swaps the right panel instead of expanding a
+   collapsed row. ---------- */
+
+.lp-faq-section {
+  background: var(--lp-canvas);
+}
+
+.lp-faq-section .lp-section-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.lp-faq-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.lp-faq-index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lp-faq-index li + li {
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-faq-index button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: var(--lp-font);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--lp-muted);
+  cursor: pointer;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.lp-faq-index button:hover {
+  color: var(--lp-text);
+}
+
+.lp-faq-index button[aria-current="true"] {
+  color: var(--lp-text);
+  font-weight: 600;
+  transform: translateX(4px);
+}
+
+.lp-faq-index-number {
+  flex: none;
+  font-family: var(--lp-font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--lp-rust) 55%, transparent);
+}
+
+.lp-faq-index button[aria-current="true"] .lp-faq-index-number {
+  color: var(--lp-rust);
+}
+
+.lp-faq-answer {
+  position: relative;
+  padding-left: clamp(1.5rem, 3vw, 2.25rem);
+  border-left: 2px solid var(--lp-border);
+}
+
+.lp-faq-answer::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--lp-text);
+  transform-origin: top;
+  animation: lpFaqRuleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lpFaqRuleIn {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes lpFaqAnswerIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lp-faq-answer-question {
+  margin: 0 0 0.85rem;
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 45, "opsz" 40;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lp-text);
+  animation: lpFaqAnswerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lp-faq-answer-body {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 58ch;
+  animation: lpFaqAnswerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.05s;
+}
+
+.lp-faq-answer-body::first-letter {
+  font-family: var(--lp-font-display);
+  font-size: 1.6em;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+@media (max-width: 900px) {
+  .lp-faq-reader {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .lp-faq-answer {
+    padding-left: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-faq-answer::before,
+  .lp-faq-answer-question,
+  .lp-faq-answer-body {
+    animation: none;
+  }
+
+  .lp-faq-index button[aria-current="true"] {
+    transform: none;
   }
 }
 
@@ -946,6 +2022,27 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   background: var(--lp-canvas-alt);
 }
 
+/* ---------- section background marks: one faint HandDrawnMark per section
+   (Trust/Features/Ecosystem/Pricing/FAQ), same visual language as the hero
+   grain and footer mark, so the page reads as consistently textured rather
+   than only decorated at the top and bottom. Always inert (pointer-events:
+   none) and low-opacity — decoration, never competing with foreground text. */
+.lp-features-section,
+.lp-suite-section,
+.lp-ecosystem-section,
+.lp-pricing-section,
+.lp-faq-section {
+  position: relative;
+  overflow: clip;
+}
+
+.lp-features-mark {
+  bottom: -1.5rem;
+  right: clamp(1rem, 6vw, 5rem);
+  width: 5rem;
+  height: auto;
+}
+
 /* ---------- ecosystem/pricing/faq: thematic background glyphs (see
    primitives/ThematicGlyphs) — same shared set and 0.07 opacity as
    Hero/Trust/Features, so the whole page reads as one consistently
@@ -955,6 +2052,39 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
    does NOT already occupy, so nothing overlaps. */
 
 /* suite: .lp-suite-mark already owns the bottom-right corner */
+
+/* ecosystem: .lp-ecosystem-mark already owns the top-right corner */
+
+/* pricing: .lp-pricing-mark already owns the top-left corner */
+
+/* faq: .lp-faq-mark already owns the bottom-left corner */
+
+/* ---------- generic scroll-reveal fallback (IntersectionObserver-driven, see
+   hooks/useRevealOnView.ts) — used where a section needs a JS fallback path
+   for browsers without `animation-timeline: view()` support. ---------- */
+
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-reveal.lp-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lp-reveal-stagger {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 0.08s);
+}
+
+.lp-reveal-visible .lp-reveal-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ---------- reduced motion ---------- */
 
@@ -982,8 +2112,21 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
 
 @layer theme {
   .lp-page .lp-mega-panel,
-  .lp-page .lp-price-card {
+  .lp-page .lp-faq-layout,
+  .lp-page .lp-eco-featured,
+  .lp-page .lp-eco-list,
+  .lp-page .lp-price-card,
+  .lp-page .lp-suite-card,
+  .lp-page .lp-trust-nav {
     border-radius: 24px !important;
+  }
+
+  .lp-page .lp-eco-row-icon {
+    border-radius: 10px !important;
+  }
+
+  .lp-page .lp-suite-card-icon {
+    border-radius: 12px !important;
   }
 
   .lp-page .lp-brand-mark,
@@ -1007,12 +2150,16 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   }
 
   .lp-page .lp-icon-button,
+  .lp-page .lp-faq-item-icon,
   .lp-page .lp-back-to-top,
-  .lp-page .lp-editorial-icon-tile {
+  .lp-page .lp-editorial-icon-tile,
+  .lp-page .lp-trust-dot {
     border-radius: 50% !important;
   }
 
-  .lp-page .lp-price-badge {
+  .lp-page .lp-eco-badge,
+  .lp-page .lp-price-badge,
+  .lp-page .lp-suite-badge {
     border-radius: 999px !important;
   }
 

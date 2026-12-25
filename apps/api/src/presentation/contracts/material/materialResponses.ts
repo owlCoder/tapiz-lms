@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Mirrors `Domain/dto/materials/MaterialAttachmentDto.ts`. */
-const materialAttachmentSchema = z.object({
+export const materialAttachmentSchema = z.object({
   id: z.int(),
   material_id: z.int(),
   fileId: z.string(),
@@ -31,7 +31,7 @@ export const materialSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/materials/MaterialSummaryDto.ts` (the grouped/list read shape). */
-const materialSummarySchema = z.object({
+export const materialSummarySchema = z.object({
   id: z.int(),
   title: z.string(),
   description: z.string(),

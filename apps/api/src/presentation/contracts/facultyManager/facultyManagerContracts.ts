@@ -646,3 +646,12 @@ export const fmStudyProgramContractManifest = defineContractRouter({
     fmUpdateStudyProgramContract,
   ],
 });
+
+/** Convenience aggregate (test-only / introspection) — NOT mounted as a single router; see the 5 manifests above for actual mounting. */
+export const facultyManagerAllContracts = [
+  ...facultyManagerCoreContractManifest.routes,
+  ...fmDepartmentContractManifest.routes,
+  ...fmAssistantContractManifest.routes,
+  ...fmStudentContractManifest.routes,
+  ...fmStudyProgramContractManifest.routes,
+];

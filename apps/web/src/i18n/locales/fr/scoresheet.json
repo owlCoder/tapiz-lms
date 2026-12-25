@@ -52,27 +52,7 @@
   },
   "history": {
     "title": "Historique des modifications",
-    "subtitle": "Modifications des points et versions",
-    "tabs": {
-      "changes": "Modifications",
-      "versions": "Versions"
-    },
-    "changes": {
-      "loading": "Chargement des modifications…",
-      "loadError": "Impossible de charger les modifications.",
-      "empty": "Aucune modification enregistrée",
-      "emptyHint": "Chaque changement de points est désormais consigné ici.",
-      "search": "Rechercher un étudiant ou une colonne",
-      "noMatch": "Aucune modification ne correspond.",
-      "unknownStudent": "Étudiant inconnu",
-      "limit": "Les 200 dernières modifications sont affichées.",
-      "source": {
-        "manual": "Saisie manuelle",
-        "import": "Importation",
-        "transfer": "Transfert de points",
-        "quiz": "Quiz"
-      }
-    }
+    "subtitle": "Historique des versions de la feuille enregistrées"
   },
   "newSheet": "Nouvelle feuille",
   "sheetTab": "Feuille",
@@ -190,9 +170,9 @@
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
-    "deleteColDesc": "La colonne « {{name}} » sera supprimée. Une colonne contenant des points saisis ne peut pas être supprimée.",
+    "deleteColDesc": "La colonne « {{name}} » et tous ses points seront supprimés définitivement.",
     "deleteRowTitle": "Supprimer la ligne",
-    "deleteRowDesc": "La ligne sera supprimée. Une ligne contenant des points saisis ne peut pas être supprimée.",
+    "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
     "deleteSheetTitle": "Supprimer la feuille",
     "deleteSheetDesc": "Toute la feuille sera supprimée. Cette action est permanente."
   },
@@ -411,6 +391,5 @@
     "formula": "Formule : la valeur est calculée automatiquement",
     "text": "Texte : saisie libre",
     "number": "Nombre : points ou note"
-  },
-  "columnOptions": "Options de la colonne"
+  }
 }

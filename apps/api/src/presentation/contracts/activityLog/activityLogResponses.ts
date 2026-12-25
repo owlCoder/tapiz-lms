@@ -4,7 +4,7 @@ const activityEntitySchema = z.enum(["post", "material", "quiz", "form", "sessio
 const activityActionSchema = z.enum(["created", "updated", "deleted", "published", "unpublished", "locked", "graded", "submitted"]);
 
 /** Mirrors `Domain/dto/activityLog/ActivityLogDto.ts` (wire shape: `Date` fields serialize to ISO strings). */
-const activityLogEntrySchema = z.object({
+export const activityLogEntrySchema = z.object({
   id: z.number().int(),
   assistantId: z.number().int().nullable(),
   facultyId: z.number().int().nullable(),

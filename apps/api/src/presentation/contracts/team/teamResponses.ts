@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Mirrors `Domain/dto/team/TeamDto.ts` (wire shape: `Date` fields serialize to ISO strings). */
-const teamMemberSchema = z.object({
+export const teamMemberSchema = z.object({
   studentId: z.int(),
   firstName: z.string(),
   lastName: z.string(),

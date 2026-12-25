@@ -80,7 +80,7 @@ const subjectStudentSummarySchema = z.object({
 });
 
 /** Mirrors `Domain/models/StudentSubject` as returned by `getSubjectStudents`. */
-const subjectStudentEnrollmentSchema = z.object({
+export const subjectStudentEnrollmentSchema = z.object({
   id: z.int(),
   enrolledAt: z.string(),
   student: subjectStudentSummarySchema,
@@ -117,7 +117,7 @@ export const enrolledStudentsPageSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/subject/SubjectAssistantDto` as returned by `getSubjectAssistants`. */
-const subjectAssistantDtoSchema = z.object({
+export const subjectAssistantDtoSchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),

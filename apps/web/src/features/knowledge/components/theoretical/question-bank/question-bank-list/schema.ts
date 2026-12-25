@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
+export const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
 
 export const importedTagSchema = z.preprocess(
   (value) => {

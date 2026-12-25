@@ -49,7 +49,7 @@ export function buildKnowledgeServices(
   scopeResolver: SubjectScopeResolver,
 ): KnowledgeServices {
   const bankService = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo, r.subjectAssistantRepo);
-  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo, r.columnRepo);
+  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo);
   // Per-team availability windows (#52): the window repo is passed into the attempt service so
   // quiz start enforces the student's EFFECTIVE window server-side, and reused by the
   // assistant-facing availability service so both read the same resolution rule.

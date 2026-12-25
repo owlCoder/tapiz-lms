@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-interface DashboardHeroMetric {
+export interface DashboardHeroMetric {
   label: string;
   value: ReactNode;
   icon: ReactNode;

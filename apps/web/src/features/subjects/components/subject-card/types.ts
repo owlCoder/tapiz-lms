@@ -1,7 +1,7 @@
 import type { MouseEventHandler, TouchEventHandler } from "react";
 import type { Subject } from "../../../../shared/models/Subject";
 
-interface DragHandleProps {
+export interface DragHandleProps {
   onMouseDown?: MouseEventHandler;
   onTouchStart?: TouchEventHandler;
   [key: string]: unknown;

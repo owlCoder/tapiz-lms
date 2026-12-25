@@ -5,7 +5,7 @@ export const CORE_COMPONENTS = ["api", "database", "cache"] as const satisfies r
 export const INTEGRATION_COMPONENTS = ["email", "storage", "pdf", "excel", "calendar"] as const satisfies readonly SystemStatusComponentKey[];
 const ALL_COMPONENTS: readonly SystemStatusComponentKey[] = [...CORE_COMPONENTS, ...INTEGRATION_COMPONENTS];
 
-type StatusOverall = "loading" | "operational" | "degraded" | "outage" | "unknown";
+export type StatusOverall = "loading" | "operational" | "degraded" | "outage" | "unknown";
 
 export interface StatusView {
   overall: StatusOverall;

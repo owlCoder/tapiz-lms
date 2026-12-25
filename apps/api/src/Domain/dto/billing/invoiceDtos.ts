@@ -1,4 +1,4 @@
-import type { Invoice, InvoiceStatus } from "../../models/Invoice";
+import type { Invoice, InvoiceStatus, InvoiceWithLines } from "../../models/Invoice";
 import type { LicenseBoundType } from "../../models/License";
 
 /** Stavka pri kreiranju nacrta — novac kao integer minor jedinice (para). */
@@ -64,3 +64,6 @@ export interface InvoiceActionResultDto {
    */
   licenseResult?: "applied" | "skipped" | "failed" | null;
 }
+
+export type InvoiceDto = Invoice;
+export type InvoiceWithLinesDto = InvoiceWithLines;

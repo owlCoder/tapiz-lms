@@ -66,17 +66,17 @@ export function buildAcademicServices(
     new FormPublicService(r.formPublicRepo),
   );
   const formStudentService = new FormStudentService(r.formStudentRepo, r.subjectEnrollmentRepo);
-  const sheetSvc = new SheetService(r.sheetBaseRepo, r.subjectBaseRepo, r.assistantRepo, accessHelper, r.cellRepo);
-  const columnSvc = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper, r.cellRepo);
-  const rowSvc = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper, r.cellRepo);
-  const cellSvc = new CellService(r.cellRepo, r.rowRepo, r.columnRepo, accessHelper, r.sheetBaseRepo);
+  const sheetSvc = new SheetService(r.sheetBaseRepo, r.subjectBaseRepo, r.assistantRepo, accessHelper);
+  const columnSvc = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper);
+  const rowSvc = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper);
+  const cellSvc = new CellService(r.cellRepo, r.rowRepo, accessHelper);
   const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectEnrollmentRepo);
   const enrollmentSvc = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);
   const distributionSvc = new ScoreDistributionService(r.scoreDistributionRepo, r.sheetBaseRepo, accessHelper, logger);
   const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc, distributionSvc);
   const bulkGradeImportService = new BulkGradeImportService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
-  const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo, r.sheetBaseRepo, accessHelper);
+  const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo);
 
   return {
     attendanceService,

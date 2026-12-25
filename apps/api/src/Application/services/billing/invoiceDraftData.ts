@@ -4,7 +4,7 @@ import type { CreateInvoiceDraftDto } from "../../../Domain/dto/billing/invoiceD
 import type { BillingUsageSnapshotDto } from "../../../Domain/dto/billing/billingUsageDtos";
 import { computeInvoiceTotals, computeLineSubtotalMinor, lineVatMinor, negateTotals } from "../../../shared/money";
 
-const DEFAULT_VAT_BPS = 2000; // 20%
+export const DEFAULT_VAT_BPS = 2000; // 20%
 export const DEFAULT_DUE_DAYS = 15;
 
 export function addDaysISO(base: Date, days: number): string {

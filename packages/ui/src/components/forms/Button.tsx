@@ -35,8 +35,6 @@ export interface ButtonProps extends BaseProps {
 
   type?: "button" | "submit" | "reset";
   title?: string;
-  /** Accessible name for a button whose content is only an icon. */
-  "aria-label"?: string;
   fullWidth?: boolean;
 }
 
@@ -105,7 +103,6 @@ export function Button({
   className = "",
   type = "button",
   title,
-  "aria-label": ariaLabel,
   fullWidth,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
@@ -120,7 +117,7 @@ export function Button({
       onClick={onClick}
       disabled={isDisabled}
       title={title}
-      aria-label={ariaLabel ?? (iconOnly ? title : undefined)}
+      aria-label={iconOnly ? title : undefined}
       className={[
         variantClasses[variant],
         shouldApplySize ? (iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size]) : "",

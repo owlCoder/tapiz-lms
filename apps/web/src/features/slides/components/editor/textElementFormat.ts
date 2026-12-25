@@ -8,7 +8,7 @@ export interface TextFormatting {
   align: "left" | "center" | "right";
 }
 
-const DEFAULT_TEXT_FORMATTING: TextFormatting = {
+export const DEFAULT_TEXT_FORMATTING: TextFormatting = {
   color: "#171321",
   fontSize: 24,
   fontFamily: "Arial",

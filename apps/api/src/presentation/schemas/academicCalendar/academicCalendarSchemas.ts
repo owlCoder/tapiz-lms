@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-const calendarScopeSchema = z.object({
+export const calendarScopeSchema = z.object({
   type: z.enum(["university", "faculty"]),
   id: z.coerce.number().int().positive(),
 });
-const calendarRangeSchema = z.object({
+export const calendarRangeSchema = z.object({
   startsAt: z.string().datetime({ offset: true }).optional(),
   endsAt: z.string().datetime({ offset: true }).optional(),
   academicYear: z

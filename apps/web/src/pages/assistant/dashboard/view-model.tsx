@@ -52,3 +52,44 @@ export function buildKpiSparks({
     risk: monthlyReports.map((report) => report.studentsAtRisk.length),
   };
 }
+
+export function buildHeroPills({
+  studentsLabel,
+  attendanceLabel,
+  atRiskLabel,
+  timeLabel,
+  totalStudents,
+  weeklyAvg,
+  uniqueAtRiskCount,
+  timeStr,
+  placeholder,
+}: {
+  studentsLabel: string;
+  attendanceLabel: string;
+  atRiskLabel: string;
+  timeLabel: string;
+  totalStudents: number | null;
+  weeklyAvg: number | null;
+  uniqueAtRiskCount: number;
+  timeStr: string;
+  placeholder: string;
+}) {
+  return [
+    { label: studentsLabel, value: String(totalStudents ?? placeholder), cls: "" },
+    {
+      label: attendanceLabel,
+      value: weeklyAvg !== null ? `${weeklyAvg}%` : placeholder,
+      cls: "",
+    },
+    {
+      label: atRiskLabel,
+      value: String(uniqueAtRiskCount),
+      cls: uniqueAtRiskCount > 0 ? "text-warn" : "",
+    },
+    {
+      label: timeLabel,
+      value: <span className="font-mono">{timeStr}</span>,
+      cls: "hidden text-primary-300 lg:flex",
+    },
+  ];
+}

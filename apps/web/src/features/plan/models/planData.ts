@@ -22,7 +22,7 @@ export interface PlanDef {
   highlighted: boolean;
 }
 
-interface PlanMeta {
+export interface PlanMeta {
   type: PlanType;
   accent: string;
   badgeColor?: string;
@@ -30,7 +30,7 @@ interface PlanMeta {
   highlighted: boolean;
 }
 
-const PLAN_BASES: PlanMeta[] = [
+export const PLAN_BASES: PlanMeta[] = [
   { type: "starter",     accent: PLAN_ACCENTS.starter,     badgeColor: "#378ADD", ctaLink: "/register",                      highlighted: false },
   { type: "pro",         accent: PLAN_ACCENTS.pro,         badgeColor: "#1D9E75", ctaLink: "mailto:admin@example.com",   highlighted: true  },
   { type: "institution", accent: PLAN_ACCENTS.institution,                        ctaLink: "mailto:admin@example.com",    highlighted: false },

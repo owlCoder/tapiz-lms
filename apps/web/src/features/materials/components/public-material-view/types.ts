@@ -1,4 +1,4 @@
-interface PublicMaterialAttachment {
+export interface PublicMaterialAttachment {
   id: number;
   fileName: string;
   mimeType: string;

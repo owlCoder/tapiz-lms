@@ -22,10 +22,10 @@ export type ResizeHandle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w";
 export const RESIZE_HANDLES: ResizeHandle[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
 
 /** Smallest element the editor allows, in deck units — below this handles overlap and become unusable. */
-const MIN_ELEMENT_SIZE = 24;
+export const MIN_ELEMENT_SIZE = 24;
 
 /** Snap threshold in deck units; a candidate edge within this distance snaps to a guide. */
-const SNAP_THRESHOLD = 8;
+export const SNAP_THRESHOLD = 8;
 
 export function screenToDeck(delta: number, scale: number): number {
   return scale === 0 ? 0 : delta / scale;
@@ -130,6 +130,25 @@ export function rectFromPoints(ax: number, ay: number, bx: number, by: number): 
  */
 export function rectsIntersect(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+/**
+ * Distance from a point to the segment (x1,y1)-(x2,y2), in the same units as
+ * its inputs. Used to hit-test lines, whose bounding box is mostly empty space.
+ */
+export function distanceToSegment(
+  px: number, py: number, x1: number, y1: number, x2: number, y2: number,
+): number {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lengthSq = dx * dx + dy * dy;
+  // Degenerate segment: fall back to point distance.
+  const t = lengthSq === 0
+    ? 0
+    : Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSq));
+  const nx = x1 + t * dx;
+  const ny = y1 + t * dy;
+  return Math.hypot(px - nx, py - ny);
 }
 
 /** Stable id for new slides/elements. `crypto.randomUUID` is available in all supported browsers. */

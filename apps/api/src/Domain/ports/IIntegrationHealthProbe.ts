@@ -1,7 +1,7 @@
 export type IntegrationHealthExternalComponent = "email" | "storage" | "pdf" | "excel";
 
 export type IntegrationHealthStatus = "operational" | "degraded" | "unavailable" | "unknown";
-type IntegrationHealthCheckMode = "request" | "readiness" | "liveness" | "built_in";
+export type IntegrationHealthCheckMode = "request" | "readiness" | "liveness" | "built_in";
 export type IntegrationHealthDetailCode =
   | "responding"
   | "connected"

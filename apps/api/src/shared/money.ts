@@ -10,6 +10,10 @@ export interface MoneyLineInput {
   unitPriceMinor: number;
 }
 
+export interface ComputedLine {
+  lineSubtotalMinor: number;
+}
+
 export interface InvoiceTotals {
   subtotalMinor: number;
   vatMinor: number;
@@ -49,4 +53,18 @@ export function totalsAreConsistent(t: InvoiceTotals): boolean {
 /** Negacija svih iznosa za knjižno odobrenje (storno). */
 export function negateTotals(t: InvoiceTotals): InvoiceTotals {
   return { subtotalMinor: -t.subtotalMinor, vatMinor: -t.vatMinor, totalMinor: -t.totalMinor };
+}
+
+/**
+ * Formatiranje za prikaz: RS lokalizacija (`.` hiljade, `,` decimale).
+ * Float ulazi tek ovde, na granici prezentacije. Npr. 123456789 → "1.234.567,89".
+ */
+export function formatMinor(minor: number, currency = "RSD"): string {
+  const negative = minor < 0;
+  const abs = Math.abs(minor);
+  const major = Math.floor(abs / 100);
+  const frac = abs % 100;
+  const majorStr = major.toLocaleString("de-DE"); // de-DE = . hiljade, isti separator kao RS
+  const fracStr = String(frac).padStart(2, "0");
+  return `${negative ? "-" : ""}${majorStr},${fracStr} ${currency}`;
 }

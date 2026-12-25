@@ -2,6 +2,6 @@
 export { DetailModalFooter } from "./DetailModalFooter";
 export { EditableQuestionField } from "./EditableQuestionField";
 export { ReadOnlyAnswerField } from "./ReadOnlyAnswerField";
-export type {  DetailModalProps } from "./types";
+export type { Question, DetailModalProps } from "./types";
 export { useDetailModalManager } from "./useDetailModalManager";
-export {  formatSubmittedAt } from "./utils";
+export { isUrl, formatSubmittedAt } from "./utils";
