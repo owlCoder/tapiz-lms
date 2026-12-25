@@ -3,21 +3,18 @@
 **This file replaces `SERVERLESS-REVERSION.md`.** That file's framing assumed
 the VPS would eventually become the sole permanent production target, with the
 Vercel serverless path retired once cutover succeeded ("post-cutover cleanup
-plan"). That assumption is now retired: **both runtimes are permanent**. VPS is
-authoritative during the active semester; Vercel is authoritative during
-low-traffic periods, when the VPS can be fully shut down. **Both talk to the
-same Aiven MySQL database and the same Aiven Valkey**, so switching only moves
-API traffic and write authority; nothing is replicated, dumped or restored.
-Switching between them is a recurring seasonal operation with a documented
-procedure in each direction, not a one-way migration with an eventual cleanup
-step.
+plan"). That assumption is now retired: **both runtimes are permanent**. Vercel
+is the primary runtime; the VPS is a standby that is started only when a move is
+needed and is otherwise fully shut down. **Both talk to the same database (TiDB)
+and the same Valkey**, so switching only moves API traffic and write authority;
+nothing is replicated, dumped or restored.
 
 The two directional procedures are their own documents:
 
 - [RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md) — Vercel →
-  VPS. Run at the start of the active semester.
+  VPS. Run when the API has to move to the VPS.
 - [RUNBOOK-SEASON-END.md](RUNBOOK-SEASON-END.md) — VPS → Vercel.
-  Run at the end of the active semester.
+  Run to return to the primary runtime.
 
 Both are manual procedures. Neither is automated, and neither has been
 executed as part of any task in this repository — see each runbook's own

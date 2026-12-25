@@ -1,19 +1,19 @@
 # Tapiz LMS API — VPS deployment
 
-This stack is one of two **permanent, seasonal** production runtimes for the
-LMS API — see [ARCHITECTURE.md](ARCHITECTURE.md)'s "Seasonal
-dual-runtime model" and [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md)
-for the full model. It is authoritative during the active semester; Vercel
-Functions are authoritative during the low-traffic period, with the VPS fully
-shut down. Both runtimes use the **same managed Aiven MySQL database**, so a
-season switch moves API traffic only; no data is copied. Neither is a temporary bridge to the other. The
+The API runs on **Vercel Functions**; that is the primary production runtime.
+This stack is the standby: the same code as a Node server on a VPS, started only
+when a move is needed, after which traffic can move back the same way — see
+[ARCHITECTURE.md](ARCHITECTURE.md) and
+[SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md). Both runtimes use
+the **same managed database** (TiDB), so a switch moves API traffic only; no data
+is copied. The
 web application always calls whichever runtime is currently authoritative via
 the `LMS_API_BASE_URL`/`VITE_TAPIZ_REST_API_URL` values set for that season —
 never a hardcoded `api.tapiz.site` assumption in new code (see `CRONS.md`).
-This stack runs **no database and no Valkey**: the database is Aiven MySQL 8.4
+This stack runs **no database and no Valkey**: it takes the values Vercel uses
 (`DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`, `DB_SSL=true` and the
 service CA in `DB_SSL_CA`; TLS is mandatory for any non-local host), and VPS and
-Vercel share one external Aiven Valkey instance (see ARCHITECTURE.md). Schema
+Vercel share one external Valkey instance (see ARCHITECTURE.md). Schema
 changes go through `npm run db:migrate` from `apps/api`, never from this stack.
 
 ## Capacity baseline

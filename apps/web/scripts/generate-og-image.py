@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-OUT = Path(__file__).parent
+OUT = Path(__file__).parent.parent / "public"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:

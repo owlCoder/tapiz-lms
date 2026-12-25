@@ -1,7 +1,7 @@
 # tapiz-lms / apps/api — Rules
 
-TypeScript Hono REST API with Clean Architecture. The standalone Node server is
-the VPS migration target; the Vercel bridge remains until production DNS cutover.
+TypeScript Hono REST API with Clean Architecture. Vercel Serverless is the primary
+production runtime; the standalone Node server is the VPS standby, used when needed.
 Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see
 workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md)
 for navigation.
@@ -49,8 +49,8 @@ The remaining non-contract registrations are deliberate: `authTotpRoutes.ts`, CR
 
 ## Runtime constraints
 
-Production still runs as Vercel Serverless until the VPS cutover is explicitly
-completed. Code must remain valid in both entrypoints during that transition.
+Production runs as Vercel Serverless. The VPS can take over when needed, so code
+must remain valid in both entrypoints.
 
 ### Vercel compatibility
 
