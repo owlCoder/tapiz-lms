@@ -262,6 +262,3 @@ export const billingContractManifest = defineContractRouter({
     billingPdfContract,
   ],
 });
-
-// Re-exported for `respond()` payload typing in `billingRoutes.ts` (avoids importing `z` there too).
-export type InvoiceIdParam = z.infer<typeof invoiceIdParamSchema>;

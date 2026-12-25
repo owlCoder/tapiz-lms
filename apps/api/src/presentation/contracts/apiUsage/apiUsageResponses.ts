@@ -61,9 +61,3 @@ export const apiUsageAlertSchema = z.object({
 });
 
 export const apiUsageAlertListSchema = z.array(apiUsageAlertSchema);
-
-export const apiUsageFlushResultSchema = z.object({
-  bucketStart: z.string().datetime(),
-  buckets: z.number().int().nonnegative(),
-  alertsCreated: z.number().int().nonnegative(),
-});

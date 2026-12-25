@@ -1,4 +1,4 @@
-export interface PollOptionDto {
+interface PollOptionDto {
   id: number;
   label: string;
   position: number;

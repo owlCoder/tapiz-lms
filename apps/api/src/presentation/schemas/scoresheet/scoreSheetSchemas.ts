@@ -3,11 +3,11 @@ import { z } from "zod";
 const id = z.coerce.number().int().positive();
 
 /** Formula length cap, kept in sync with `MAX_FORMULA_LENGTH` in the web score-sheet evaluator. */
-export const MAX_FORMULA_LENGTH = 1000;
+const MAX_FORMULA_LENGTH = 1000;
 const formula = z.string().max(MAX_FORMULA_LENGTH);
 
 /** Largest realistic single-subject enrollment, matching `MAX_IMPORT_ROWS` in `StudentImportService`. */
-export const MAX_BULK_GRADE_ROWS = 300;
+const MAX_BULK_GRADE_ROWS = 300;
 
 export const createSheetSchema = z.object({
   subjectId: z.number().int().positive(),

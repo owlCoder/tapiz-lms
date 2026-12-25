@@ -1,8 +1,6 @@
 import type { AcademicCalendarPeriodKind, AcademicCalendarScope } from "../../models/AcademicCalendar";
 
 export interface CalendarTenant { universityId: number | null; facultyId: number | null; }
-export interface AcademicCalendarScopeInput extends AcademicCalendarScope {}
-export interface AcademicCalendarRange { startsAt?: Date; endsAt?: Date; }
 export interface AcademicCalendarPeriodInput {
   scope: AcademicCalendarScope;
   academicYear: string;

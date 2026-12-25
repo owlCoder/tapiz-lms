@@ -6,7 +6,7 @@ import type { TiptapDoc } from "../../Domain/dto/documents/TiptapContent";
 import type { SubjectScopeResolver } from "./SubjectScopeResolver";
 
 /** Folder prefix for body objects; kept apart from `documents/` (embedded images, media library). */
-export const DOCUMENT_CONTENT_FOLDER = "document-content";
+const DOCUMENT_CONTENT_FOLDER = "document-content";
 const LIST_PAGE_SIZE = 200;
 /** Every scope SubjectScopeResolver produces starts here (`lms/faculty:…`, `lms/subject:…`). */
 const LMS_ROOT_SCOPE = "lms";

@@ -1,5 +1,5 @@
-export type CoursePreviewTargetType = "student" | "group" | "direction";
-export type CoursePreviewItemKind = "material" | "quiz" | "activity" | "syllabus";
+type CoursePreviewTargetType = "student" | "group" | "direction";
+type CoursePreviewItemKind = "material" | "quiz" | "activity" | "syllabus";
 export type CoursePreviewItemStatus = "visible" | "locked" | "scheduled" | "expired" | "hidden" | "mixed";
 export type CoursePreviewReason =
   | "published"
@@ -12,7 +12,7 @@ export type CoursePreviewReason =
   | "always_visible"
   | "varies_by_student";
 
-export interface CoursePreviewViewerDto {
+interface CoursePreviewViewerDto {
   id: number;
   label: string;
   group: number | null;

@@ -1,7 +1,7 @@
 import type { Result } from "../../../shared/result";
 import type { PageResult } from "../../../shared/pagination";
 import type { DataQualityException, DataQualityScope } from "../../models/DataQuality";
-import type { DataQualityRemediationAction, DataQualityRemediationDetails, DataQualityRemediationItem, DataQualityRemediationRun, RemediationPreview } from "../../models/DataQualityRemediation";
+import type { DataQualityRemediationAction, DataQualityRemediationDetails, DataQualityRemediationRun, RemediationPreview } from "../../models/DataQualityRemediation";
 
 export interface IDataQualityRemediationRepository {
   findException(scope: DataQualityScope, id: number): Promise<Result<DataQualityException | null>>;
@@ -14,6 +14,3 @@ export interface IDataQualityRemediationRepository {
   apply(scope: DataQualityScope, runId: number, actorId: number): Promise<Result<DataQualityRemediationDetails | null>>;
   rollback(scope: DataQualityScope, runId: number, actorId: number): Promise<Result<DataQualityRemediationDetails | null>>;
 }
-
-export type DataQualityRemediationRepositoryRun = DataQualityRemediationRun;
-export type DataQualityRemediationRepositoryItem = DataQualityRemediationItem;

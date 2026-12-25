@@ -1,7 +1,7 @@
 /** Choice labels for select/radio/checkbox questions; empty for free-text types. */
 export type QuestionOptions = string[];
 
-export type QuestionConditionOperator = "equals" | "notEquals" | "in";
+type QuestionConditionOperator = "equals" | "notEquals" | "in";
 
 /**
  * A question is only shown when the answer to `questionId` satisfies this rule.

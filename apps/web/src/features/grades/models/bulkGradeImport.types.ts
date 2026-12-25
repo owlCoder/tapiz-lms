@@ -1,10 +1,10 @@
 // Types for the bulk grade import preview/commit flow.
 // Mirrors the POST /api/score-sheets/bulk-grade-import/{preview,commit} backend contract.
 
-export type BulkGradeImportRowStatus = "ok" | "error";
+type BulkGradeImportRowStatus = "ok" | "error";
 
 /** Stable, locale-agnostic per-row error codes (mapped to localized text in the UI). */
-export type BulkGradeImportRowErrorCode =
+type BulkGradeImportRowErrorCode =
   | "MISSING_IDENTIFIER"
   | "DUPLICATE_IN_FILE"
   | "STUDENT_NOT_FOUND"
@@ -26,17 +26,6 @@ export interface BulkGradeImportPreviewRow {
   errorParams?: Record<string, string | number>;
 }
 
-/** Response body of POST /score-sheets/bulk-grade-import/preview. */
-export interface BulkGradeImportPreviewResult {
-  sheetId: number;
-  columnId: number;
-  columnName: string;
-  totalRows: number;
-  okCount: number;
-  errorCount: number;
-  rows: BulkGradeImportPreviewRow[];
-}
-
 /** One row sent to the commit endpoint (only identifier + value). */
 export interface BulkGradeImportCommitRow {
   studentIdentifier: string;
@@ -48,18 +37,4 @@ export interface BulkGradeImportCommitRequest {
   sheetId: number;
   columnId: number;
   rows: BulkGradeImportCommitRow[];
-}
-
-/** A single error returned by the commit endpoint. */
-export interface BulkGradeImportCommitError {
-  studentIdentifier: string;
-  errorCode: BulkGradeImportRowErrorCode;
-  errorParams?: Record<string, string | number>;
-}
-
-/** Response body of POST /score-sheets/bulk-grade-import/commit. */
-export interface BulkGradeImportCommitResult {
-  applied: number;
-  skipped: number;
-  errors: BulkGradeImportCommitError[];
 }

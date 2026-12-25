@@ -6,8 +6,8 @@ import type { Slide, SlideElement } from "../../models";
  * The clipboard deliberately lives only for this browser tab. Slide content can contain course
  * material, so persisting it in localStorage would outlive the editing session unnecessarily.
  */
-export const SLIDE_CLIPBOARD_FORMAT = "tapiz/slides-clipboard";
-export const SLIDE_CLIPBOARD_VERSION = 1 as const;
+const SLIDE_CLIPBOARD_FORMAT = "tapiz/slides-clipboard";
+const SLIDE_CLIPBOARD_VERSION = 1 as const;
 const SLIDE_CLIPBOARD_KIND = "slide" as const;
 const MAX_ELEMENTS_PER_SLIDE = 100;
 const MAX_TABLE_ROWS = 20;

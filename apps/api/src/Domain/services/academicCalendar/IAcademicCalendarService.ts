@@ -24,10 +24,6 @@ export type AcademicCalendarPeriodPatch = Partial<
 export type AcademicCalendarBlackoutPatch = Partial<
   Omit<AcademicCalendarBlackoutInput, "scope" | "actorId">
 >;
-export type AcademicCalendarCategoryPatch = Omit<
-  AcademicCalendarCategoryInput,
-  "facultyId" | "actorId" | "key"
->;
 
 export interface IAcademicCalendarService {
   list(

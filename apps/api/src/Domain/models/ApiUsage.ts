@@ -1,4 +1,4 @@
-export const API_USAGE_STATUS_CLASSES = ["2xx", "3xx", "4xx", "5xx"] as const;
+const API_USAGE_STATUS_CLASSES = ["2xx", "3xx", "4xx", "5xx"] as const;
 export type ApiUsageStatusClass = (typeof API_USAGE_STATUS_CLASSES)[number];
 
 export interface ApiUsageScope {
@@ -25,7 +25,7 @@ export interface ApiUsageFilter extends ApiUsageScope {
   statusClass?: ApiUsageStatusClass;
 }
 
-export interface ApiUsageTotals {
+interface ApiUsageTotals {
   requests: number;
   success: number;
   redirects: number;

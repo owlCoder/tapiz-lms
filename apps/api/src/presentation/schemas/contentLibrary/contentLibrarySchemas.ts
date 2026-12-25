@@ -4,7 +4,7 @@ import { CONTENT_TYPES } from "../../../Domain/models/ContentLibrary";
 const id = z.coerce.number().int().positive();
 const contentType = z.enum(CONTENT_TYPES);
 const taxonomyIds = z.array(id).max(100);
-export const contentReferenceInputSchema = z.object({ contentType, contentId: id });
+const contentReferenceInputSchema = z.object({ contentType, contentId: id });
 export const taxonomyCreateSchema = z.object({ kind: z.enum(["tag", "category"]), name: z.string().trim().min(1).max(120) });
 export const taxonomyRenameSchema = z.object({ name: z.string().trim().min(1).max(120) });
 export const taxonomyListQuerySchema = z.object({

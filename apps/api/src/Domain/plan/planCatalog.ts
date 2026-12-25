@@ -27,7 +27,7 @@ export const FEATURE_KEYS = [
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
-export type PlanFeature = FeatureKey | "*";
+type PlanFeature = FeatureKey | "*";
 
 export interface PlanLimits {
   maxSubjects: number;
@@ -108,10 +108,6 @@ export const isPlanType = (value: string): value is PlanType =>
 export function hasPlanFeature(plan: PlanType, feature: FeatureKey): boolean {
   const features: readonly PlanFeature[] = PLAN_LIMITS[plan].features;
   return features.includes("*") || features.includes(feature);
-}
-
-export function isUnlimitedSubjectPlan(plan: PlanType): boolean {
-  return !Number.isFinite(PLAN_LIMITS[plan].maxSubjects);
 }
 
 export function toPublicPlanCatalog(): Record<PlanType, PublicPlanLimits> {

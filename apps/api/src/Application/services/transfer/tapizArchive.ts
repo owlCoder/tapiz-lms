@@ -24,7 +24,7 @@ import { z } from "zod";
 /** Bumped only for breaking layout changes; readers reject what they do not understand. */
 export const TAPIZ_ARCHIVE_VERSION = 1;
 
-export const TAPIZ_ARCHIVE_KINDS = ["document", "deck"] as const;
+const TAPIZ_ARCHIVE_KINDS = ["document", "deck"] as const;
 export type TapizArchiveKind = (typeof TAPIZ_ARCHIVE_KINDS)[number];
 
 /** Magic string identifying the file, independent of its extension. */
@@ -32,14 +32,12 @@ export const TAPIZ_ARCHIVE_FORMAT = "tapiz.archive";
 
 export const MANIFEST_ENTRY = "manifest.json";
 export const PAYLOAD_ENTRY = "payload.json";
-export const MEDIA_PREFIX = "media/";
+const MEDIA_PREFIX = "media/";
 
-export const FILE_EXTENSION_BY_KIND: Record<TapizArchiveKind, string> = {
+const FILE_EXTENSION_BY_KIND: Record<TapizArchiveKind, string> = {
   document: ".tapizdoc",
   deck: ".tapizdeck",
 };
-
-export const ARCHIVE_MIME_TYPE = "application/zip";
 
 /*
  * Import limits. An archive is attacker-controlled input: it arrives as a ZIP whose declared
@@ -60,8 +58,6 @@ export const MAX_MEDIA_BYTES = 15 * 1024 * 1024;
  */
 export const MAX_BULK_EXPORT_ITEMS = 50;
 
-export const ALLOWED_MEDIA_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"] as const;
-
 export const manifestSchema = z.object({
   format: z.literal(TAPIZ_ARCHIVE_FORMAT),
   version: z.number().int().positive(),
@@ -70,8 +66,6 @@ export const manifestSchema = z.object({
   exportedAt: z.string().optional(),
   appVersion: z.string().optional(),
 });
-
-export type TapizArchiveManifest = z.infer<typeof manifestSchema>;
 
 /*
  * `content` and `config` stay `unknown` here on purpose: this schema validates the ENVELOPE, and the

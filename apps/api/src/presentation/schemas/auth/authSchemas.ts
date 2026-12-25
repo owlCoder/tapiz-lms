@@ -5,7 +5,7 @@ import { IDLE_LOCK_DISABLED_MINUTES, IDLE_LOCK_MAX_MINUTES, IDLE_LOCK_MIN_MINUTE
 // Shared password rule. bcrypt reads only the first 72 *bytes* and silently ignores the rest, so the
 // limit is checked on the UTF-8 length: "ž" or Cyrillic letters take 2 bytes, emoji 4. max(72) stays
 // as the character bound advertised in the OpenAPI doc.
-export const PASSWORD_MAX_BYTES = 72;
+const PASSWORD_MAX_BYTES = 72;
 export const passwordSchema = z.string().min(8).max(PASSWORD_MAX_BYTES)
   .refine((v) => Buffer.byteLength(v, "utf8") <= PASSWORD_MAX_BYTES, {
     message: `Lozinka može imati najviše ${PASSWORD_MAX_BYTES} bajta (slova sa kvačicama i ćirilica zauzimaju po 2)`,

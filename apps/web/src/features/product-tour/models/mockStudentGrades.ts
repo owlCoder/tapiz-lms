@@ -1,6 +1,6 @@
 import type { DemoTranslator } from "./demoTranslator";
 
-export type MockGradeEntry = {
+type MockGradeEntry = {
   id: number;
   name: string;
   value: number;

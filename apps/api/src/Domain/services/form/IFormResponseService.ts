@@ -2,8 +2,8 @@ import { Result } from "../../../shared/result";
 import { FormQuestionDto } from "../../dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../dto/forms/FormResponseDto";
 
-export interface FormQuestionStatOption { text: string; count: number; percentage: number; }
-export interface FormQuestionStat {
+interface FormQuestionStatOption { text: string; count: number; percentage: number; }
+interface FormQuestionStat {
   id: number;
   text: string;
   type: string;

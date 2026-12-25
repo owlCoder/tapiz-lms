@@ -4,11 +4,11 @@ export interface QuestionOptionDto {
   position: number;
 }
 
-export interface QuestionOptionWithCorrectDto extends QuestionOptionDto {
+interface QuestionOptionWithCorrectDto extends QuestionOptionDto {
   is_correct: boolean;
 }
 
-export interface QuestionSummaryDto {
+interface QuestionSummaryDto {
   id: number;
   text: string;
   type: "single" | "multiple" | "truefalse";
@@ -32,10 +32,6 @@ export interface QuestionBankSummaryDto {
   isLinked: boolean;
 }
 
-export interface QuestionBankDetailDto extends QuestionBankSummaryDto {
-  questions: QuestionDetailDto[];
-}
-
 export interface QuestionDrawDto {
   id: number;
   text: string;
@@ -53,12 +49,6 @@ export interface QuestionTagDto {
   bank_id: number;
   name: string;
   color: string;
-}
-
-export interface BankDeleteSummaryDto {
-  hasCompletedAttempts: boolean;
-  hasUnscoredAttempts: boolean;
-  totalAttempts: number;
 }
 
 export interface BankAttemptExportRowDto {

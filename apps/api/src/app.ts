@@ -24,7 +24,7 @@ const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 
 let quizSubmitFlushForWorkers: QuizSubmitFlushService | null = null;
 
-export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
+function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const { routers, planDefinitionService, quizSubmitFlush } = buildContainer(db);
   quizSubmitFlushForWorkers = quizSubmitFlush;
 

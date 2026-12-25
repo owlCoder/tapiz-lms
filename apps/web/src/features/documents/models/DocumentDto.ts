@@ -47,33 +47,6 @@ export interface DocumentNodeDto {
   updatedAt: string;
 }
 
-export interface CreateDocumentDto {
-  title: string;
-  subjectId: number;
-  folderId?: number | null;
-}
-
-export interface UpdateDocumentDto {
-  title?: string;
-  content?: TiptapDoc;
-  headerConfig?: HeaderConfig;
-  footerConfig?: FooterConfig;
-  pageConfig?: PageConfig;
-  editingSessionId?: string;
-  /** `contentVersion` this edit started from; a stale value is rejected as a conflict (409). */
-  baseContentVersion?: number;
-}
-
-export interface MoveDocumentDto {
-  subjectId: number;
-  folderId?: number | null;
-  sortOrder?: number;
-}
-
-export interface DuplicateDocumentDto {
-  title?: string;
-}
-
 export interface DocumentShareListItem {
   assistantId: number;
   firstName: string;

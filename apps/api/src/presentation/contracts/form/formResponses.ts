@@ -17,7 +17,7 @@ const questionConditionSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/forms/FormQuestionDto.ts`. */
-export const formQuestionSchema = z.object({
+const formQuestionSchema = z.object({
   id: z.number().int(),
   label: z.string(),
   type: z.string(),
@@ -28,7 +28,7 @@ export const formQuestionSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/forms/FormSummaryDto.ts` (wire shape: `Date` fields serialize to ISO strings). */
-export const formSummarySchema = z.object({
+const formSummarySchema = z.object({
   id: z.number().int(),
   assistantId: z.number().int(),
   title: z.string(),
@@ -84,7 +84,7 @@ export const studentFormDetailSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/forms/StudentFormSummaryDto.ts`. */
-export const studentFormSummarySchema = z.object({
+const studentFormSummarySchema = z.object({
   id: z.number().int(),
   title: z.string(),
   description: z.string().nullable(),
@@ -99,7 +99,7 @@ export const studentFormSummarySchema = z.object({
 export const studentFormSummaryListSchema = z.array(studentFormSummarySchema);
 
 /** Mirrors `Domain/dto/forms/StudentFormResponseDto.ts`. `GET /:id/my-response` returns this or `null`. */
-export const studentFormResponseSchema = z.object({
+const studentFormResponseSchema = z.object({
   id: z.number().int(),
   formId: z.number().int(),
   answers: answersSchema,
@@ -109,14 +109,14 @@ export const studentFormResponseSchema = z.object({
 export const studentFormResponseOrNullSchema = studentFormResponseSchema.nullable();
 
 /** Mirrors `Domain/dto/forms/FormResponseDto.ts`. */
-export const formResponseSchema = z.object({
+const formResponseSchema = z.object({
   id: z.number().int(),
   answers: answersSchema,
   submittedAt: z.string(),
 });
 
 /** Mirrors the `{ questions, responses }` shape returned by `getResponses`/`getPublicResponsesData`. */
-export const formResponsesDataSchema = z.object({
+const formResponsesDataSchema = z.object({
   questions: z.array(formQuestionSchema),
   responses: z.array(formResponseSchema),
 });
@@ -144,7 +144,7 @@ const formQuestionStatSchema = z.object({
 });
 
 /** Mirrors `IFormResponseService.FormResponseStatsDto`. */
-export const formResponseStatsSchema = z.object({
+const formResponseStatsSchema = z.object({
   questions: z.array(formQuestionStatSchema),
 });
 
@@ -159,11 +159,6 @@ export const formResponseStatsOrNullSchema = formResponseStatsSchema.nullable();
 export const publicFormResultsSchema = z.object({
   stats: formResponseStatsSchema,
   data: formResponsesDataSchema.nullable(),
-});
-
-/** The legacy ad-hoc 404 body for `GET /forms/public/:token/results` when the form itself isn't found — NOT the `errorEnvelopeSchema` shape (no `code`/`params`). */
-export const publicFormResultsNotFoundSchema = z.object({
-  error: z.string(),
 });
 
 /** Mirrors `POST /forms` success body. */
@@ -184,7 +179,7 @@ export const submitAuthResultSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/forms/FormShareDto.ts`. */
-export const formShareSchema = z.object({
+const formShareSchema = z.object({
   assistantId: z.number().int(),
   firstName: z.string(),
   lastName: z.string(),

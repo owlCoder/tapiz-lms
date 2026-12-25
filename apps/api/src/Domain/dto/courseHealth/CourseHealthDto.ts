@@ -13,7 +13,7 @@ export interface CourseHealthThresholdsDto {
   upcomingWindowDays: number;
 }
 
-export interface CourseHealthActivityDto {
+interface CourseHealthActivityDto {
   activityId: number;
   title: string;
   dueAt: string | null;
@@ -25,7 +25,7 @@ export interface CourseHealthActivityDto {
   status: CourseHealthSignalStatus;
 }
 
-export interface CourseHealthQuizDto {
+interface CourseHealthQuizDto {
   quizId: number;
   title: string;
   closesAt: string | null;

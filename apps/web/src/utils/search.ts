@@ -1,5 +1,5 @@
 /** Normalise a string for case- and diacritic-insensitive matching. */
-export function normalise(s: string) {
+function normalise(s: string) {
   return s
     .toLowerCase()
     .normalize("NFD")

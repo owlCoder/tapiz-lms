@@ -45,7 +45,7 @@ export type DeckFontId = (typeof DECK_FONT_IDS)[number];
 export type DeckFontCategory = "sans" | "serif" | "mono" | "display";
 
 /** How the family reaches the user's screen. Both tiers render without a download. */
-export type DeckFontAvailability = "bundled" | "system";
+type DeckFontAvailability = "bundled" | "system";
 
 export interface DeckFont {
   id: DeckFontId;
@@ -65,7 +65,7 @@ export interface DeckFont {
  * (Liberation and Croscore families are metric-compatible with the Microsoft core
  * fonts and carry full Cyrillic), so line breaks stay put across platforms.
  */
-export const DECK_FONTS: readonly DeckFont[] = [
+const DECK_FONTS: readonly DeckFont[] = [
   {
     id: "Inter Variable",
     category: "sans",
@@ -169,7 +169,7 @@ export const DECK_FONT_CATEGORY_ORDER: readonly DeckFontCategory[] = [
 const FONT_BY_ID = new Map<string, DeckFont>(DECK_FONTS.map((font) => [font.id, font]));
 
 /** Fallback when a deck stores a family that is no longer offered. */
-export const DEFAULT_DECK_FONT_ID: DeckFontId = "Arial";
+const DEFAULT_DECK_FONT_ID: DeckFontId = "Arial";
 
 export function isDeckFontId(value: string): value is DeckFontId {
   return FONT_BY_ID.has(value);

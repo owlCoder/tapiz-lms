@@ -24,7 +24,7 @@ import { MAX_STUDENT_APPROVAL_BATCH } from "../../../Domain/services/student/ISt
 
 const sessionFamilyParamSchema = z.object({ id: z.string().uuid() });
 
-export const registerContract = defineContract({
+const registerContract = defineContract({
   operationId: "authRegister",
   tags: ["auth"],
   method: "post",
@@ -94,7 +94,7 @@ export const twoFAStatusContract = defineContract({
   }, [401, 403]),
 });
 
-export const toggle2faContract = defineContract({
+const toggle2faContract = defineContract({
   operationId: "authToggle2fa",
   tags: ["auth"],
   method: "post",
@@ -108,7 +108,7 @@ export const toggle2faContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const resetStudentPasswordContract = defineContract({
+const resetStudentPasswordContract = defineContract({
   operationId: "authResetStudentPassword",
   tags: ["auth"],
   method: "post",
@@ -122,7 +122,7 @@ export const resetStudentPasswordContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const approveStudentContract = defineContract({
+const approveStudentContract = defineContract({
   operationId: "authApproveStudent",
   tags: ["auth"],
   method: "patch",
@@ -136,7 +136,7 @@ export const approveStudentContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const approveStudentsContract = defineContract({
+const approveStudentsContract = defineContract({
   operationId: "authApproveStudents",
   tags: ["auth"],
   method: "post",
@@ -156,7 +156,7 @@ export const approveStudentsContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const changePasswordContract = defineContract({
+const changePasswordContract = defineContract({
   operationId: "authChangePassword",
   tags: ["auth"],
   method: "post",
@@ -170,7 +170,7 @@ export const changePasswordContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const changePasswordAssistantContract = defineContract({
+const changePasswordAssistantContract = defineContract({
   operationId: "authChangePasswordAssistant",
   tags: ["auth"],
   method: "post",
@@ -198,7 +198,7 @@ export const getAssistantProfileContract = defineContract({
   }, [401, 403]),
 });
 
-export const updateAssistantProfileContract = defineContract({
+const updateAssistantProfileContract = defineContract({
   operationId: "authUpdateAssistantProfile",
   tags: ["auth"],
   method: "patch",
@@ -245,7 +245,7 @@ export const getStudentEmailPreferencesContract = defineContract({
   }, [401, 403]),
 });
 
-export const updateStudentEmailPreferencesContract = defineContract({
+const updateStudentEmailPreferencesContract = defineContract({
   operationId: "authUpdateStudentEmailPreferences",
   tags: ["auth"],
   method: "patch",
@@ -259,7 +259,7 @@ export const updateStudentEmailPreferencesContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const updateAssistantEmailPreferencesContract = defineContract({
+const updateAssistantEmailPreferencesContract = defineContract({
   operationId: "authUpdateAssistantEmailPreferences",
   tags: ["auth"],
   method: "patch",
@@ -288,7 +288,7 @@ export const getAssistantSessionLockContract = defineContract({
   }, [401, 403, 404]),
 });
 
-export const updateAssistantSessionLockContract = defineContract({
+const updateAssistantSessionLockContract = defineContract({
   operationId: "authUpdateAssistantSessionLock",
   tags: ["auth"],
   method: "patch",
@@ -302,7 +302,7 @@ export const updateAssistantSessionLockContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const deactivateAccountContract = defineContract({
+const deactivateAccountContract = defineContract({
   operationId: "authDeactivateAccount",
   tags: ["auth"],
   method: "post",
@@ -330,7 +330,7 @@ export const getStudentProfileContract = defineContract({
   }, [401, 403]),
 });
 
-export const updateStudentProfileContract = defineContract({
+const updateStudentProfileContract = defineContract({
   operationId: "authUpdateStudentProfile",
   tags: ["auth"],
   method: "patch",
@@ -344,7 +344,7 @@ export const updateStudentProfileContract = defineContract({
   }, [400, 401, 403]),
 });
 
-export const deactivateStudentAccountContract = defineContract({
+const deactivateStudentAccountContract = defineContract({
   operationId: "authDeactivateStudentAccount",
   tags: ["auth"],
   method: "post",
@@ -384,7 +384,7 @@ export const listActiveSessionsContract = defineContract({
   responses: withErrors({ 200: { json: z.array(activeSessionSchema) } }, [401, 403]),
 });
 
-export const revokeActiveSessionContract = defineContract({
+const revokeActiveSessionContract = defineContract({
   operationId: "authRevokeActiveSession",
   tags: ["auth"],
   method: "delete",
@@ -396,7 +396,7 @@ export const revokeActiveSessionContract = defineContract({
   responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
 });
 
-export const revokeOtherActiveSessionsContract = defineContract({
+const revokeOtherActiveSessionsContract = defineContract({
   operationId: "authRevokeOtherActiveSessions",
   tags: ["auth"],
   method: "post",
@@ -422,7 +422,7 @@ export const getAdminProfileContract = defineContract({
   }, [401, 403]),
 });
 
-export const requestPasswordResetContract = defineContract({
+const requestPasswordResetContract = defineContract({
   operationId: "authRequestPasswordReset",
   tags: ["auth"],
   method: "post",
@@ -437,7 +437,7 @@ export const requestPasswordResetContract = defineContract({
   },
 });
 
-export const confirmPasswordResetContract = defineContract({
+const confirmPasswordResetContract = defineContract({
   operationId: "authConfirmPasswordReset",
   tags: ["auth"],
   method: "post",

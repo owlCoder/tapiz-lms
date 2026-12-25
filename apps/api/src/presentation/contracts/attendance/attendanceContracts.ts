@@ -205,7 +205,7 @@ export const manualAttendanceContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
-export const manualBulkAttendanceContract = defineContract({
+const manualBulkAttendanceContract = defineContract({
   operationId: "attendanceManualBulkAdd",
   tags: ["attendance"],
   method: "post",

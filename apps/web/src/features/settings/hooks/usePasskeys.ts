@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  startRegistration, startAuthentication, browserSupportsWebAuthn,
+  startRegistration, browserSupportsWebAuthn,
 } from "@simplewebauthn/browser";
 import { authService, type PasskeyDto } from "@tapizlabs/sdk/auth";
 import { qk } from "../../../shared/queryKeys";
@@ -86,30 +86,6 @@ export function usePasskeys() {
   }, [refresh]);
 
   return { passkeys, loading: isLoading, error: isError, busy, supported, register, remove, refresh };
-}
-
-/**
- * Sign-in half of the ceremony. Deliberately a plain function rather than a hook: the login page
- * has no session yet and must not mount anything that calls the authenticated list endpoint.
- */
-export async function signInWithPasskey(): Promise<
-  { ok: true; data: Awaited<ReturnType<typeof authService.finishPasskeyLogin>>["data"] }
-  | { ok: false; cancelled: boolean }
-> {
-  const startedAt = Date.now();
-  try {
-    const begin = await authService.beginPasskeyLogin();
-    const assertion = await startAuthentication({ optionsJSON: begin.data as never });
-    const res = await authService.finishPasskeyLogin(begin.data.handle, assertion);
-    return { ok: true, data: res.data };
-  } catch (err) {
-    const name = (err as { name?: string })?.name;
-    // Same reasoning as registration: only a quick dismissal counts as cancelled, so a phone
-    // exchange that failed mid-ceremony still surfaces a message.
-    const dismissed = (name === "NotAllowedError" || name === "AbortError")
-      && Date.now() - startedAt < CANCEL_GRACE_MS;
-    return { ok: false, cancelled: dismissed };
-  }
 }
 
 export function passkeySupported(): boolean {

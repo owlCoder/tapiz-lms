@@ -1,15 +1,15 @@
 import { z } from "zod";
 
-export const courseDesignNodeKindSchema = z.enum(["syllabus", "material", "quiz", "activity"]);
-export const courseDesignNodeKeySchema = z.string().regex(/^(syllabus|material|quiz|activity):[1-9]\d*$/);
-export const courseDesignScheduleSchema = z.object({ availableFrom: z.string().nullable(), availableUntil: z.string().nullable() });
-export const courseDesignPrerequisiteSchema = z.object({
+const courseDesignNodeKindSchema = z.enum(["syllabus", "material", "quiz", "activity"]);
+const courseDesignNodeKeySchema = z.string().regex(/^(syllabus|material|quiz|activity):[1-9]\d*$/);
+const courseDesignScheduleSchema = z.object({ availableFrom: z.string().nullable(), availableUntil: z.string().nullable() });
+const courseDesignPrerequisiteSchema = z.object({
   from: courseDesignNodeKeySchema,
   to: courseDesignNodeKeySchema,
   minimumScorePercent: z.int().min(0).max(100).nullable(),
 });
-export const courseDesignEstimateSchema = z.object({ nodeKey: courseDesignNodeKeySchema, minutes: z.int().min(0).max(10_080) });
-export const courseDesignScheduleChangeSchema = z.object({
+const courseDesignEstimateSchema = z.object({ nodeKey: courseDesignNodeKeySchema, minutes: z.int().min(0).max(10_080) });
+const courseDesignScheduleChangeSchema = z.object({
   nodeKey: courseDesignNodeKeySchema,
   availableFrom: z.string().datetime({ offset: true }).nullable().optional(),
   availableUntil: z.string().datetime({ offset: true }).nullable().optional(),

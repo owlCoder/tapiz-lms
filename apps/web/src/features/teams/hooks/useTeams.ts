@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { teamService } from "@tapizlabs/sdk/teams";
 import type { RandomizeTeamsPayload } from "@tapizlabs/sdk/teams";
 
-export const teamKeys = {
+const teamKeys = {
   bySubject: (subjectId: number) => ["teams", "subject", subjectId] as const,
   myTeam: (subjectId: number) => ["teams", "my", subjectId] as const,
 };
@@ -45,28 +45,10 @@ export function useRenameTeam(subjectId: number) {
   });
 }
 
-export function useUpdateTeam(subjectId: number) {
-  const invalidate = useInvalidateTeams(subjectId);
-  return useMutation({
-    mutationFn: ({ teamId, data }: { teamId: number; data: { name?: string; scoreColumnId?: number | null } }) =>
-      teamService.update(teamId, data),
-    onSuccess: invalidate,
-  });
-}
-
 export function useDeleteTeam(subjectId: number) {
   const invalidate = useInvalidateTeams(subjectId);
   return useMutation({
     mutationFn: (teamId: number) => teamService.delete(teamId),
-    onSuccess: invalidate,
-  });
-}
-
-export function useAddTeamMember(subjectId: number) {
-  const invalidate = useInvalidateTeams(subjectId);
-  return useMutation({
-    mutationFn: ({ teamId, studentId }: { teamId: number; studentId: number }) =>
-      teamService.addMember(teamId, studentId),
     onSuccess: invalidate,
   });
 }

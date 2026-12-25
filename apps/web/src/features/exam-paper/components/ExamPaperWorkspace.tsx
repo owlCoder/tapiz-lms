@@ -36,7 +36,7 @@ import {
   type QuestionMetadata,
 } from "./QuestionMetadataPanel";
 
-export interface ExamPaperWorkspaceLabels {
+interface ExamPaperWorkspaceLabels {
   title: string;
   subtitle: string;
   packageTitle: string;

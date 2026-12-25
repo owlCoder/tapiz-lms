@@ -15,8 +15,8 @@ export function isSessionRefreshRole(role: string): role is SessionRefreshRole {
   return role === "student" || role === "assistant" || role === "super_admin";
 }
 
-export type { FeatureKey, PlanLimits, PlanType } from "./plan/planCatalog";
-export { FEATURE_KEYS, PLAN_LIMITS, PLAN_RANK, PLAN_TYPES, hasPlanFeature, isPlanType, isUnlimitedSubjectPlan } from "./plan/planCatalog";
+export type { FeatureKey,  PlanType } from "./plan/planCatalog";
+export { FEATURE_KEYS, PLAN_LIMITS, PLAN_RANK, PLAN_TYPES, hasPlanFeature, isPlanType,  } from "./plan/planCatalog";
 
 export interface JwtPayload {
   sub: number;

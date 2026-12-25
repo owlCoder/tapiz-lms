@@ -9,7 +9,7 @@ export function validAcademicYear(value: string): boolean {
   return /^\d{4}[/-]\d{4}$/.test(value.trim());
 }
 
-export function validScope(scope: AcademicCalendarScope): boolean {
+function validScope(scope: AcademicCalendarScope): boolean {
   return Number.isInteger(scope.id) && scope.id > 0 && (scope.type === "university" || scope.type === "faculty");
 }
 

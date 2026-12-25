@@ -101,10 +101,6 @@ export function structuredError(
   return { code, params, message: DevHintByMessageCode[code] };
 }
 
-export function isOk<T, E>(result: Result<T, E>): result is { ok: true; value: T } {
-  return result.ok === true;
-}
-
 export function isErr<T, E>(result: Result<T, E>): result is { ok: false; error: E; statusCode: number } {
   return result.ok === false;
 }

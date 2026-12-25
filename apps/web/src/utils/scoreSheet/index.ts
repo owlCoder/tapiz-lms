@@ -1,8 +1,8 @@
 export type { SortConfig } from "./scoreSheetCalculations";
 export {
-  DEFAULT_PASS_RATIO,
+  
   effectivePassThreshold,
-  isPassing,
+  
   numVal,
   applyFormulas,
   sortRows,

@@ -9,10 +9,10 @@ export const DATA_QUALITY_REMEDIATION_ACTIONS = [
 ] as const;
 export type DataQualityRemediationAction = (typeof DATA_QUALITY_REMEDIATION_ACTIONS)[number];
 
-export const DATA_QUALITY_REMEDIATION_STATUSES = ["draft", "approved", "applying", "completed", "partial_failed", "failed", "rolled_back"] as const;
-export type DataQualityRemediationStatus = (typeof DATA_QUALITY_REMEDIATION_STATUSES)[number];
-export const DATA_QUALITY_REMEDIATION_ITEM_STATUSES = ["preview", "applied", "failed", "rolled_back", "skipped"] as const;
-export type DataQualityRemediationItemStatus = (typeof DATA_QUALITY_REMEDIATION_ITEM_STATUSES)[number];
+const DATA_QUALITY_REMEDIATION_STATUSES = ["draft", "approved", "applying", "completed", "partial_failed", "failed", "rolled_back"] as const;
+type DataQualityRemediationStatus = (typeof DATA_QUALITY_REMEDIATION_STATUSES)[number];
+const DATA_QUALITY_REMEDIATION_ITEM_STATUSES = ["preview", "applied", "failed", "rolled_back", "skipped"] as const;
+type DataQualityRemediationItemStatus = (typeof DATA_QUALITY_REMEDIATION_ITEM_STATUSES)[number];
 
 export type RemediationSnapshot = Record<string, unknown>;
 

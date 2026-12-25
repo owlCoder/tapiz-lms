@@ -1,4 +1,4 @@
-export interface AttendanceWeeklyPoint {
+interface AttendanceWeeklyPoint {
   weekStart: string;
   sessionCount: number;
   attendanceCount: number;

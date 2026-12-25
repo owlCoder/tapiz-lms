@@ -6,7 +6,7 @@ export const dataQualityExceptionQuerySchema = dataQualityScopeSchema.extend({ p
 export const dataQualityExceptionIdParamSchema = z.object({ id });
 export const dataQualityExceptionPatchSchema = z.object({ status: z.enum(["acknowledged", "resolved", "ignored"]).optional(), assigneeId: id.nullable().optional(), resolutionNote: z.string().max(5000).nullable().optional() }).refine((value) => value.status !== undefined || value.assigneeId !== undefined || value.resolutionNote !== undefined, { message: "At least one exception field is required" });
 export const dataQualityRunStartSchema = dataQualityScopeSchema;
-export const dataQualityRemediationActionSchema = z.enum([
+const dataQualityRemediationActionSchema = z.enum([
   "fix_student_university_from_faculty",
   "clear_subject_invalid_department_link",
   "clear_subject_invalid_study_program_link",

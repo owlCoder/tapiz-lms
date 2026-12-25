@@ -1,7 +1,7 @@
 import { FormQuestion } from "./FormQuestion";
 
 /** Effective permission the current assistant has on a form. owner > edit > view. */
-export type FormPermission = "owner" | "edit" | "view";
+type FormPermission = "owner" | "edit" | "view";
 /** Permission granted when sharing. */
 export type FormSharePermission = "view" | "edit";
 
@@ -21,13 +21,4 @@ export interface Form {
   subjectId: number | null;
   permission: FormPermission;
   questions?: FormQuestion[];
-}
-
-/** An assistant a form is shared with (owner's share list). */
-export interface FormShare {
-  assistantId: number;
-  firstName: string;
-  lastName: string;
-  email: string;
-  permission: FormSharePermission;
 }

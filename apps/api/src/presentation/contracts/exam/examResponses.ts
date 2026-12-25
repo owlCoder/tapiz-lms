@@ -18,7 +18,7 @@ export const examTermSchema = z.object({
 
 export const examTermListSchema = z.array(examTermSchema);
 
-export const studentExamTermSchema = examTermSchema.extend({
+const studentExamTermSchema = examTermSchema.extend({
   subjectName: z.string(),
   isRegistered: z.boolean(),
   assignedSlotAt: z.string().nullable(),
@@ -44,7 +44,7 @@ export const examOkResultSchema = z.object({
   ok: z.literal(true),
 });
 
-export const eligibilityConditionResponseSchema = z.object({
+const eligibilityConditionResponseSchema = z.object({
   id: z.int(),
   sheetId: z.int(),
   columnId: z.int(),
@@ -55,7 +55,7 @@ export const eligibilityConditionResponseSchema = z.object({
 
 export const eligibilityConditionListSchema = z.array(eligibilityConditionResponseSchema);
 
-export const examSeatAssignmentSchema = z.object({
+const examSeatAssignmentSchema = z.object({
   studentId: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -67,7 +67,7 @@ export const examSeatingChartSchema = z.array(examSeatAssignmentSchema);
 
 const examPaperDifficultyResponseSchema = z.enum(["unspecified", "easy", "medium", "hard"]);
 
-export const examPaperQuestionSchema = z.object({
+const examPaperQuestionSchema = z.object({
   id: z.int(),
   sourceQuestionId: z.int(),
   position: z.int(),
@@ -86,7 +86,7 @@ export const examPaperQuestionSchema = z.object({
   difficulty: examPaperDifficultyResponseSchema,
 });
 
-export const examPaperVariantSchema = z.object({
+const examPaperVariantSchema = z.object({
   id: z.int(),
   variantNumber: z.int(),
   seed: z.string(),
@@ -101,7 +101,7 @@ const examPaperExportDescriptorSchema = z.object({
   generatedAt: z.string().nullable(),
 });
 
-export const examPaperExportMetadataSchema = z.object({
+const examPaperExportMetadataSchema = z.object({
   answerKey: examPaperExportDescriptorSchema,
   printPackage: examPaperExportDescriptorSchema,
 });
@@ -132,7 +132,7 @@ export const assessmentBlueprintSchema = z.object({
   matrix: z.array(assessmentBlueprintMatrixCellSchema),
 });
 
-export const examPaperPackageSummarySchema = z.object({
+const examPaperPackageSummarySchema = z.object({
   id: z.int(),
   subjectId: z.int(),
   examTermId: z.int().nullable(),

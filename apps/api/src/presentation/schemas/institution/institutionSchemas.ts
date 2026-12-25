@@ -37,12 +37,6 @@ export const updateUniversityBodySchema = z.object({
   quizAttemptPayloadRetentionMonths: retentionMonths,
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
-export const setUniversityLicenseBodySchema = z.object({
-  plan: planSchema,
-  licenseActive: z.boolean(),
-  licenseExpiresAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "licenseExpiresAt mora biti validan datum" }).nullable().optional(),
-});
-
 export const createFacultyBodySchema = z.object({
   universityId: id,
   name: nonEmpty.max(200),
@@ -64,12 +58,6 @@ export const updateFacultyBodySchema = z.object({
   isActive: z.boolean().nullable().optional(),
   logoUrl: z.string().nullable().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
-
-export const setFacultyLicenseBodySchema = z.object({
-  plan: planSchema,
-  licenseActive: z.boolean(),
-  licenseExpiresAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "licenseExpiresAt mora biti validan datum" }).nullable().optional(),
-});
 
 export const createDepartmentBodySchema = z.object({
   facultyId: id,

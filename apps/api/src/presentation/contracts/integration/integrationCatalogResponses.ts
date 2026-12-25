@@ -11,7 +11,7 @@ const detailCodeSchema = z.enum([
   "readiness_failed", "smtp_unreachable", "provider_unreachable", "probe_failed", "local_ics_export",
 ]);
 
-export const integrationCatalogEntrySchema = z.object({
+const integrationCatalogEntrySchema = z.object({
   provider: providerSchema,
   kind: kindSchema,
   capabilityKeys: z.array(z.string().min(1).max(64)).max(16),

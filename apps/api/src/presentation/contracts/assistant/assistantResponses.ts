@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Mirrors `IAssistantService.getAll()`'s `Pick<Assistant, "id"|"firstName"|"lastName"|"email">[]`. */
-export const assistantSummarySchema = z.object({
+const assistantSummarySchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),

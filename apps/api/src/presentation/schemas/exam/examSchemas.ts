@@ -37,7 +37,7 @@ export const examRegisterSchema = z.object({
 /** Same operator vocabulary as `Domain/utils/evalFormula.ts`'s `CompareOp` — don't invent new names. */
 export const compareOpSchema = z.enum(["!=", "==", "<=", ">=", "<", ">"]);
 
-export const eligibilityConditionSchema = z.object({
+const eligibilityConditionSchema = z.object({
   sheetId: id,
   columnId: id,
   operator: compareOpSchema,
@@ -48,7 +48,7 @@ export const setEligibilityConditionsSchema = z.object({
   conditions: z.array(eligibilityConditionSchema).max(20),
 });
 
-export const examPaperDifficultySchema = z.enum(["unspecified", "easy", "medium", "hard"]);
+const examPaperDifficultySchema = z.enum(["unspecified", "easy", "medium", "hard"]);
 
 const examPaperQuestionSelectionSchema = z.object({
   questionId: id,

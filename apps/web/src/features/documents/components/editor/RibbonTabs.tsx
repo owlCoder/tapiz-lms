@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { RIBBON_TABS, type RibbonTab } from "./ribbonTabTypes";
 
-export type { RibbonTab } from "./ribbonTabTypes";
-export { RIBBON_TABS } from "./ribbonTabTypes";
+;
+;
 
 interface Props {
   activeTab: RibbonTab;

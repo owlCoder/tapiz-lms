@@ -15,7 +15,7 @@ function toPinoMeta(meta?: unknown): object | undefined {
   return { ...base, meta };
 }
 
-export class PinoLogger implements ILogger {
+class PinoLogger implements ILogger {
   constructor(private readonly logger: PinoLoggerInstance = pino({ level: resolveLogLevel() })) {}
 
   info(message: string, meta?: unknown): void {

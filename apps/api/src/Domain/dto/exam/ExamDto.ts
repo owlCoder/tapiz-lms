@@ -85,10 +85,10 @@ export interface ExamSeatAssignmentDto {
   seatNumber: number;
 }
 
-export const examPaperStatuses = ["draft", "finalized"] as const;
+const examPaperStatuses = ["draft", "finalized"] as const;
 export type ExamPaperStatus = (typeof examPaperStatuses)[number];
 
-export const examPaperDifficulties = ["unspecified", "easy", "medium", "hard"] as const;
+const examPaperDifficulties = ["unspecified", "easy", "medium", "hard"] as const;
 export type ExamPaperDifficulty = (typeof examPaperDifficulties)[number];
 
 export interface ExamPaperOptionSnapshot {
@@ -120,7 +120,7 @@ export interface ExamPaperVariantDto {
   optionOrders: Record<string, number[]>;
 }
 
-export interface ExamPaperExportDescriptor {
+interface ExamPaperExportDescriptor {
   format: "json";
   status: "pending" | "ready";
   contentHash: string;

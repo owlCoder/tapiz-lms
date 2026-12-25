@@ -10,7 +10,7 @@ const REFRESH_INTERVAL_MS = 45 * 1000;
 // few seconds of the other editor leaving (same reasoning as `useDocumentLease`).
 const RETRY_INTERVAL_MS = 5 * 1000;
 
-export type DeckLeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
+type DeckLeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
 
 /**
  * True only for a real lease conflict (409) - distinct from transport/server (5xx/network) errors.

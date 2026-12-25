@@ -40,7 +40,7 @@ export const assistantSchema = z.object({
 });
 
 /** Mirrors the paged projection returned by `getAllAssistantsPaged` (a `Pick` of `Assistant`, not the full model). */
-export const assistantListItemSchema = z.object({
+const assistantListItemSchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -59,26 +59,6 @@ export const assistantPageResultSchema = z.object({
   totalPages: z.int(),
 });
 
-/** Mirrors `Domain/models/Student.ts` (excludes `attendances`/`studentSubjects` — not populated by `getAllStudentsPaged`), minus `passwordHash`/`totpSecret`/`totpRecoveryCodes`. */
-export const studentSchema = z.object({
-  id: z.int(),
-  smer: z.string(),
-  indexNumber: z.int(),
-  enrollmentYear: z.int(),
-  lastName: z.string(),
-  firstName: z.string(),
-  email: z.string(),
-  grupa: z.int().nullable(),
-  isActive: z.boolean(),
-  isApproved: z.boolean(),
-  twoFactorEnabled: z.boolean(),
-  twoFactorMethod: z.string(),
-  createdAt: z.string(),
-  universityId: z.int().nullable(),
-  facultyId: z.int().nullable(),
-  allowDuplicateIndex: z.boolean(),
-});
-
 /**
  * Mirrors the actual paged projection returned by `getAllStudentsPaged`
  * (`StudentBaseRepository.findAllPaged`'s `PUBLIC_COLS`) — a `Pick` of
@@ -88,7 +68,7 @@ export const studentSchema = z.object({
  * call to this endpoint fail `respond()`'s `safeParse` gate and 500. Follows
  * the same split `assistantListItemSchema` already uses for assistants.
  */
-export const studentListItemSchema = z.object({
+const studentListItemSchema = z.object({
   id: z.int(),
   smer: z.string(),
   indexNumber: z.int(),

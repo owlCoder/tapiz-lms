@@ -1,4 +1,4 @@
-export interface FormQuestionStatOption {
+interface FormQuestionStatOption {
   text: string;
   count: number;
   percentage: number;

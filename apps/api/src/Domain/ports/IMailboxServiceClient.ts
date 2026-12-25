@@ -5,7 +5,7 @@
  * upstream service's public shapes, not remapped/renamed.
  */
 
-export type MailboxSecurity = "SSL_TLS" | "STARTTLS" | "NONE";
+type MailboxSecurity = "SSL_TLS" | "STARTTLS" | "NONE";
 
 export interface MailboxProviderPreset {
   id: string;
@@ -19,7 +19,7 @@ export interface MailboxProviderPreset {
   notes?: string;
 }
 
-export type MailboxAccountStatus = "active" | "reauth_needed";
+type MailboxAccountStatus = "active" | "reauth_needed";
 
 export interface MailboxAccount {
   id: number;
@@ -67,7 +67,7 @@ export type MailboxTestConnectionInput =
     }
   | { accountId: number };
 
-export type MailboxConnectionErrorReason = "AUTH_FAILED" | "CONNECTION_FAILED" | "TIMEOUT";
+type MailboxConnectionErrorReason = "AUTH_FAILED" | "CONNECTION_FAILED" | "TIMEOUT";
 
 export interface MailboxTestConnectionResult {
   imapOk: boolean;
@@ -88,7 +88,7 @@ export interface MailboxSyncResult {
   lastSeenUid: number;
 }
 
-export interface MailboxMessage {
+interface MailboxMessage {
   id: number;
   uid: number;
   fromAddress: string;
@@ -107,7 +107,7 @@ export interface MailboxListMessagesResult {
   total: number;
 }
 
-export interface MailboxAttachmentMeta {
+interface MailboxAttachmentMeta {
   index: number;
   filename: string;
   contentType: string;
@@ -131,7 +131,7 @@ export interface MailboxSetFlagsInput {
   flagged?: boolean;
 }
 
-export interface MailboxSendAttachment {
+interface MailboxSendAttachment {
   filename: string;
   contentType: string;
   contentBase64: string;

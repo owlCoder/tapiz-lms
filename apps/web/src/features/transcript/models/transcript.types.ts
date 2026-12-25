@@ -1,4 +1,4 @@
-export interface TranscriptExamStatus {
+interface TranscriptExamStatus {
   registered: number;
   passed: number;
   upcoming: number;

@@ -7,7 +7,7 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 
-export const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
+const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 
 interface Props {
   isAssistant: boolean;

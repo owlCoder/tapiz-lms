@@ -5,7 +5,7 @@ import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
-export function getStudentNav(t: TFunction): NavEntry[] {
+function getStudentNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.overview"), to: "/dashboard", icon: Icons.home, mobileSlot: 1 } },
     {
@@ -37,7 +37,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
   ];
 }
 
-export function getSuperAdminNav(t: TFunction): NavEntry[] {
+function getSuperAdminNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"), to: adminRoutes.home, icon: Icons.home } },
     { kind: "item", item: { label: t("nav.institutions"), to: adminRoutes.institutions, icon: Icons.university } },
@@ -87,7 +87,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
   ];
 }
 
-export function getFacultyManagerNav(t: TFunction): NavEntry[] {
+function getFacultyManagerNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"), to: facultyManagerRoutes.home, icon: Icons.home } },
     {
@@ -131,7 +131,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
   ];
 }
 
-export function getAssistantNav(t: TFunction): NavEntry[] {
+function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: assistantHomeRoute, icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: assistantRoutes.tasks, icon: Icons.todos } },

@@ -3,16 +3,16 @@ import type {
   IntegrationHealthStatus,
 } from "../../ports/IIntegrationHealthProbe";
 
-export const INTEGRATION_CATALOG_PROVIDERS = ["email", "storage", "pdf", "excel", "calendar"] as const;
+const INTEGRATION_CATALOG_PROVIDERS = ["email", "storage", "pdf", "excel", "calendar"] as const;
 export type IntegrationCatalogProvider = (typeof INTEGRATION_CATALOG_PROVIDERS)[number];
 
-export const INTEGRATION_CATALOG_KINDS = ["external_provider", "built_in_export"] as const;
+const INTEGRATION_CATALOG_KINDS = ["external_provider", "built_in_export"] as const;
 export type IntegrationCatalogKind = (typeof INTEGRATION_CATALOG_KINDS)[number];
 
-export const INTEGRATION_CONFIGURATION_STATES = ["configured", "not_configured", "not_applicable", "unknown"] as const;
+const INTEGRATION_CONFIGURATION_STATES = ["configured", "not_configured", "not_applicable", "unknown"] as const;
 export type IntegrationConfigurationState = (typeof INTEGRATION_CONFIGURATION_STATES)[number];
 
-export type IntegrationConnectionState =
+type IntegrationConnectionState =
   | "connected"
   | "degraded"
   | "disconnected"
@@ -20,7 +20,7 @@ export type IntegrationConnectionState =
   | "not_applicable"
   | "unknown";
 
-export interface IntegrationCatalogEntry {
+interface IntegrationCatalogEntry {
   provider: IntegrationCatalogProvider;
   kind: IntegrationCatalogKind;
   /** Stable, non-secret keys for UI-localized human-readable capabilities. */

@@ -1,1 +1,1 @@
-export { BackToTop, Footer, Hero, LandingSectionsStack, Navbar } from "./components";
+export { BackToTop, Footer,   Navbar } from "./components";

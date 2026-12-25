@@ -3,7 +3,7 @@ import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "
 export type QuizAttemptPhase = "loading" | "attempt" | "result";
 
 /** State from `useLockdownMode` (#41), threaded through so the view stays presentational. */
-export interface LockdownViewState {
+interface LockdownViewState {
   isFullscreen: boolean;
   lossCount: number;
   showWarning: boolean;
@@ -33,4 +33,3 @@ export interface QuizAttemptResultProps {
   result: AttemptResultDto;
   onClose: () => void;
 }
-

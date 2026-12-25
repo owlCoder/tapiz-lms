@@ -1,8 +1,8 @@
 import type { QuestionOptionDto } from "./QuestionBank";
 
 export type QuizStatus = "draft" | "open" | "closed";
-export type ShowResultsAfter = "submission" | "closing";
-export type QuizDrawMode = "fixed" | "bank";
+type ShowResultsAfter = "submission" | "closing";
+type QuizDrawMode = "fixed" | "bank";
 
 export interface QuizSummaryDto {
   id: number;
@@ -56,7 +56,7 @@ export interface QuizAttemptStartDto {
   lockdownMode: boolean;
 }
 
-export interface AttemptAnswerResultDto {
+interface AttemptAnswerResultDto {
   questionId: number;
   questionText: string;
   selectedOptions: number[];
@@ -76,7 +76,7 @@ export interface AttemptResultDto {
 }
 
 /** One recorded departure from a lockdown-mode attempt (#41). */
-export interface AttemptFocusEvent {
+interface AttemptFocusEvent {
   at: string;
   kind: "fullscreen-exit" | "visibility-hidden" | "window-blur";
   /** Milliseconds away, or null when the student had not returned when this was recorded. */
@@ -99,19 +99,9 @@ export interface StudentAttemptRowDto {
   focusEvents: AttemptFocusEvent[];
 }
 
-export interface QuizResultsSummaryDto {
-  quizId: number;
-  title: string;
-  totalSubmissions: number;
-  avgScore: number | null;
-  maxPossible: number;
-  distribution: { range: string; count: number }[];
-  submissions: StudentAttemptRowDto[];
-}
-
 export type DiscriminationLabel = "good" | "fair" | "poor";
-export type AnalysisConfidence = "insufficient" | "limited" | "moderate" | "high";
-export type QuestionQualitySignal =
+type AnalysisConfidence = "insufficient" | "limited" | "moderate" | "high";
+type QuestionQualitySignal =
   | "too_easy"
   | "too_hard"
   | "non_functioning_distractor"
@@ -146,11 +136,4 @@ export interface QuestionStatEntry {
     selectionPercentage: number;
     status: "correct_option" | "functioning" | "non_functioning" | "insufficient_data";
   }[];
-}
-
-export interface QuizQuestionStatsDto {
-  quizId: number;
-  totalAttempts: number;
-  minimumResponses: number;
-  questions: QuestionStatEntry[];
 }

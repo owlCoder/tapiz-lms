@@ -46,7 +46,7 @@ const BATCH_SIZE = 5000;
 const TIME_BUDGET_MS = 40_000;
 
 /** Academic year label ("2025/2026") active on the given date; years start on Oct 1. */
-export function academicYearLabel(date: Date): string {
+function academicYearLabel(date: Date): string {
   const start = date.getMonth() + 1 >= 10 ? date.getFullYear() : date.getFullYear() - 1;
   return `${start}/${start + 1}`;
 }

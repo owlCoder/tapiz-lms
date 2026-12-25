@@ -51,7 +51,7 @@ export function sortRows(
 }
 
 /** Fraction of maxPoints used as the implicit pass threshold when none is set explicitly. */
-export const DEFAULT_PASS_RATIO = 0.51;
+const DEFAULT_PASS_RATIO = 0.51;
 
 type ThresholdCol = { maxPoints: number | null; passThreshold?: number | null };
 
@@ -63,13 +63,6 @@ export function effectivePassThreshold(col: ThresholdCol): number | null {
   if (col.passThreshold != null) return col.passThreshold;
   if (col.maxPoints != null) return Math.round(col.maxPoints * DEFAULT_PASS_RATIO * 100) / 100;
   return null;
-}
-
-/** Whether a numeric value passes the column's threshold. null when no threshold can be derived. */
-export function isPassing(value: number, col: ThresholdCol): boolean | null {
-  const threshold = effectivePassThreshold(col);
-  if (threshold == null || isNaN(value)) return null;
-  return value >= threshold;
 }
 
 export function numVal(v: string | undefined): number {
@@ -88,7 +81,7 @@ export function numVal(v: string | undefined): number {
  * Resource limits (length, token count, parse depth, function argument count) bound every input.
  */
 export const MAX_FORMULA_LENGTH = 1000;
-export const MAX_TOKEN_COUNT = 500;
+const MAX_TOKEN_COUNT = 500;
 export const MAX_PARSE_DEPTH = 64;
 export const MAX_FUNCTION_ARGS = 50;
 

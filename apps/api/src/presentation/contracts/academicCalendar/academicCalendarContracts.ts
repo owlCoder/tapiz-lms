@@ -262,13 +262,6 @@ export const academicCalendarCopyContract = defineContract({
     [400, 401, 403, 409, 500],
   ),
 });
-export const academicCalendarPeriodCreateContract =
-  academicPeriodCreateContract;
-export const academicCalendarPeriodPatchContract = academicPeriodPatchContract;
-export const academicCalendarPeriodDeleteContract =
-  academicPeriodDeleteContract;
-export const academicCalendarBlackoutCreateContract =
-  academicBlackoutCreateContract;
 export const academicCalendarContractManifest = defineContractRouter({
   prefix: "/academic-calendar",
   routes: [

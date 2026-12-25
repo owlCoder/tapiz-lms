@@ -17,7 +17,7 @@ export interface RefreshSessionIssue {
 }
 
 /** Why a refresh attempt failed, so the caller can react to a replay differently from an expiry. */
-export type RefreshFailure = "invalid" | "expired" | "reused";
+type RefreshFailure = "invalid" | "expired" | "reused";
 
 export type RefreshVerification =
   | {

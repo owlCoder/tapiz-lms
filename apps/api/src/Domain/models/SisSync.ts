@@ -1,7 +1,7 @@
-export type SisProvider = "csv" | "generic_rest";
-export type SisRunMode = "preview" | "apply";
-export type SisRunStatus = "queued" | "running" | "completed" | "partial" | "failed";
-export type SisItemAction = "create" | "update" | "enroll" | "skip" | "conflict" | "error";
+type SisProvider = "csv" | "generic_rest";
+type SisRunMode = "preview" | "apply";
+type SisRunStatus = "queued" | "running" | "completed" | "partial" | "failed";
+type SisItemAction = "create" | "update" | "enroll" | "skip" | "conflict" | "error";
 
 export interface SisConnector {
   id: number;

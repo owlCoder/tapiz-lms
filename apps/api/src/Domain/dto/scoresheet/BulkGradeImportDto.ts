@@ -1,5 +1,5 @@
 /** Status of a single parsed/validated CSV row. */
-export type BulkGradeRowStatus = "ok" | "error";
+type BulkGradeRowStatus = "ok" | "error";
 
 /**
  * Stable, locale-agnostic per-row error codes. The frontend maps these to

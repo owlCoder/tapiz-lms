@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const integrationGradeSchema = z.object({
+const integrationGradeSchema = z.object({
   studentId: z.number().int(),
   studentIndexNumber: z.number().int(),
   studentFirstName: z.string(),
@@ -14,7 +14,7 @@ export const integrationGradeSchema = z.object({
 
 export const integrationGradeListSchema = z.array(integrationGradeSchema);
 
-export const integrationStudentSchema = z.object({
+const integrationStudentSchema = z.object({
   id: z.number().int(),
   smer: z.string(),
   indexNumber: z.number().int(),

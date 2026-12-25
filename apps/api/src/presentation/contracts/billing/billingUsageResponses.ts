@@ -19,7 +19,7 @@ export const billingUsageForecastSchema = z.object({
   daysUntilStorageQuotaExceeded: z.int().nullable(),
 });
 
-export const facultyUsageRowSchema = z.object({
+const facultyUsageRowSchema = z.object({
   facultyId: z.int(),
   facultyName: z.string(),
   activeStudentCount: z.int(),
@@ -27,7 +27,7 @@ export const facultyUsageRowSchema = z.object({
   storageBytesQuota: z.int().nullable(),
 });
 
-export const universityUsageOverviewSchema = z.object({
+const universityUsageOverviewSchema = z.object({
   universityId: z.int(),
   universityName: z.string(),
   activeStudentCount: z.int(),
@@ -39,7 +39,7 @@ export const universityUsageOverviewSchema = z.object({
 export const billingUsageOverviewListSchema = z.array(universityUsageOverviewSchema);
 
 /** Mirrors `Domain/plan/planCatalog.ts`'s `PlanPrice`. */
-export const planPriceSchema = z.object({
+const planPriceSchema = z.object({
   amountMinor: z.int(),
   currency: z.literal("RSD"),
   period: z.literal("month"),

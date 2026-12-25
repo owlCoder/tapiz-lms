@@ -7,7 +7,7 @@ import { materialService } from "@tapizlabs/sdk/materials";
 import { postService } from "@tapizlabs/sdk/posts";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 
-export type ContentSourceKind =
+type ContentSourceKind =
   | "document"
   | "deck"
   | "form"

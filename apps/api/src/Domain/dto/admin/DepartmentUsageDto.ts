@@ -1,4 +1,4 @@
-export interface DepartmentUsageSmerRowDto {
+interface DepartmentUsageSmerRowDto {
   smer: string;
   activeStudentCount: number;
 }

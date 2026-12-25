@@ -26,7 +26,7 @@ export function validateFormConditions(
 }
 
 /** Whether `question`'s condition (if any) is satisfied by the given answers. No condition = always visible. */
-export function isQuestionVisible(
+function isQuestionVisible(
   condition: QuestionCondition | null | undefined,
   answers: Record<string, string | string[]>,
 ): boolean {

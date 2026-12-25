@@ -6,7 +6,7 @@ import type {
 } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
 
 export const QUESTION_QUALITY_MIN_RESPONSES = 20;
-export const NON_FUNCTIONING_DISTRACTOR_PERCENT = 5;
+const NON_FUNCTIONING_DISTRACTOR_PERCENT = 5;
 
 function confidenceFor(responseCount: number): AnalysisConfidence {
   if (responseCount < QUESTION_QUALITY_MIN_RESPONSES) return "insufficient";

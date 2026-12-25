@@ -9,7 +9,7 @@ export interface QuickLink {
   meta: string;
 }
 
-export interface SubjectOption {
+interface SubjectOption {
   id: number;
   name: string;
   academicYear: string;

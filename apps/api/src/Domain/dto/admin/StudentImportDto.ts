@@ -1,5 +1,5 @@
 /** Status of a single parsed/validated student-import row. */
-export type StudentImportRowStatus = "create" | "conflict" | "error";
+type StudentImportRowStatus = "create" | "conflict" | "error";
 
 /**
  * Stable, locale-agnostic per-row codes. The frontend maps these to translated messages; the API

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 /** Matches the API's per-request approval limit. */
-export const MAX_APPROVAL_SELECTION = 500;
+const MAX_APPROVAL_SELECTION = 500;
 
 /**
  * Selection of pending students for bulk approval. The selection is always intersected with the

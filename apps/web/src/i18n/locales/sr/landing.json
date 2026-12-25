@@ -72,85 +72,7 @@
     "metaSub": "Isti nalog na svakom uređaju",
     "metaLanguages": "4 jezika",
     "tour": "Pogledajte obilazak platforme",
-    "logosLabel": "Proizvodi Tapiz ekosistema",
-    "visual": {
-      "chipAttendance": "Prisustvo zabeleženo",
-      "chipMaterial": "Materijal objavljen",
-      "statKicker": "Prisustvo",
-      "statCaption": "na predavanjima ove nedelje",
-      "scoreTitle": "Kolokvijum I",
-      "scoreBadge": "Objavljeno",
-      "phoneTitle": "Danas",
-      "phoneLecture": "Predavanje",
-      "phoneLab": "Vežbe",
-      "phonePresent": "prisutno",
-      "phoneScan": "Skeniraj QR kod"
-    }
-  },
-  "trust": {
-    "kicker": "poverenje nastavnih timova",
-    "headline": "Šta timovi kažu nakon prelaska",
-    "quotes": [
-      {
-        "quote": "Zamenili smo gomilu Excel tabela i zajednički mejl jednim mestom koje svi zaista koriste. Samo evidencija prisustva uštedela je našim asistentima celo popodne nedeljno.",
-        "role": "Saradnik u nastavi",
-        "institution": "Fakultet tehničkih nauka"
-      },
-      {
-        "quote": "Uvođenje četrdeset asistenata trajalo je popodne, ne semestar. QR evidencija prisustva je prvi alat na koji se niko nije žalio.",
-        "role": "Asistent",
-        "institution": "Fakultet tehničkih nauka"
-      },
-      {
-        "quote": "Naša uprava napokon ima jasnu sliku trendova prisustva bez da bilo ko ručno sastavlja izveštaj. On jednostavno postoji, uvek ažuran.",
-        "role": "Redovni profesor",
-        "institution": "Fakultet tehničkih nauka"
-      }
-    ],
-    "prevLabel": "Prethodna preporuka",
-    "nextLabel": "Sledeća preporuka"
-  },
-  "ecosystem": {
-    "kicker": "ekosistem",
-    "headline": "Počnite sa LMS-om. Širite se bez migracije.",
-    "description": "Tapiz LMS je centralno mesto za nastavu. Kada vašem timu zatrebaju dokumenti, forme, pošta ili saradnja, povezani Tapiz proizvodi već dele isti nalog, prava pristupa i bezbednosni model.",
-    "visit": "Otvori",
-    "hubBadge": "Glavni proizvod",
-    "hubConnects": "povezuje se sa još {{count}} Tapiz proizvoda",
-    "products": {
-      "lms": {
-        "name": "Tapiz LMS",
-        "description": "Prisustvo, bodovanje, materijali i analitika za obrazovne timove, uz ugrađene Docs, Forms i integraciju sa univerzitetskim Mail nalogom."
-      },
-      "vault": {
-        "name": "Tapiz Vault",
-        "description": "Password manager i brza SSO prijava na ostale Tapiz proizvode, sa bezbedno čuvanim pristupnim podacima."
-      },
-      "boards": {
-        "name": "Tapiz Boards",
-        "description": "Kanban table za timove koji zajedno planiraju i isporučuju."
-      },
-      "whiteboard": {
-        "name": "Tapiz Whiteboard",
-        "description": "Kolaborativna digitalna tabla uživo za brainstorming i dijagrame."
-      },
-      "playground": {
-        "name": "Tapiz Playground",
-        "description": "Sandbox okruženje za brze eksperimente i demonstracije koda."
-      },
-      "cloud": {
-        "name": "Tapiz Cloud",
-        "description": "Status stranice uživo i praćenje dostupnosti kroz ceo ekosistem."
-      },
-      "specsgen": {
-        "name": "Tapiz Specs",
-        "description": "Generiše strukturiranu tehničku specifikaciju iz kratkog opisa."
-      },
-      "sentinel": {
-        "name": "Tapiz Sentinel",
-        "description": "Praćenje grešaka i upozorenja za produkcione aplikacije."
-      }
-    }
+    "logosLabel": "Proizvodi Tapiz ekosistema"
   },
   "pricing": {
     "badge": "cenovnik",
@@ -208,78 +130,6 @@
       }
     }
   },
-  "features": {
-    "kicker": "šta dobijate",
-    "headline": "Manje administracije. Jasnija nastava. Sigurniji podaci.",
-    "description": "Tapiz rešava svakodnevne nastavne tokove u jednom sistemu, a zatim ga prirodno povezuje sa alatima za dokumente, komunikaciju i saradnju.",
-    "learnMore": "Saznajte više",
-    "prevLabel": "Prethodna funkcionalnost",
-    "nextLabel": "Sledeća funkcionalnost",
-    "account": {
-      "number": "01",
-      "title": "Evidencija bez ručnog prepisivanja",
-      "body": "Prisustvo preko QR koda, bodovi i ocene ostaju uz predmet i studenta. Nema paralelnih Excel tabela ni traženja poslednje verzije fajla."
-    },
-    "billing": {
-      "number": "02",
-      "title": "Nastava vidljiva svima kojima treba",
-      "body": "Objave, materijali, rokovi, kvizovi i praktične aktivnosti su na pravom mestu: studenti vide svoje obaveze, a tim prati isti plan."
-    },
-    "security": {
-      "number": "03",
-      "title": "Uvid koji vodi do odluke",
-      "body": "Analitika prisustva i uspeha pokazuje trendove na vreme. Nastavnici i uprava dobijaju pregled bez ručnog sabiranja podataka."
-    },
-    "grading": {
-      "number": "04",
-      "title": "Ocenjivanje koje ostaje konzistentno",
-      "body": "Bodovne tabele, rubrike i rezultati kvizova prate ista pravila za svaku grupu, tako da ocenjivanje ostaje opravdano na kraju semestra."
-    },
-    "sync": {
-      "number": "05",
-      "title": "Ekosistem koji raste sa vama",
-      "body": "Tapiz LMS je početna tačka, ne zatvoreno ostrvo. Sa istim nalogom i bezbednosnim pravilima dodajete Docs, Forms, Poštu, Tapiz Boards i Whiteboard kada su vam potrebni."
-    }
-  },
-  "suite": {
-    "kicker": "u sklopu platforme",
-    "headline": "Forms, Docs i Decks, sve unutar Tapiza.",
-    "description": "Tri alata na kojima vaša nastava zaista počiva, ugrađena u isti prostor u kom su vam predmeti i studenti. Bez dodatnih naloga, bez izvoza u drugu aplikaciju, bez fajlova razbacanih po diskovima.",
-    "planBadge": "Campus plan",
-    "footnote": "Sve što napravite ostaje vezano za vaš predmet, vaš tim i pravila pristupa vaše ustanove, uz iste rezervne kopije i istu bezbednost kao ostatak Tapiza.",
-    "items": {
-      "forms": {
-        "name": "Tapiz Forms",
-        "tagline": "Pitajte, prikupite, odlučite.",
-        "body": "Napravite ankete, spiskove za prijavu, konkurse i formulare za utiske za nekoliko minuta, pa gledajte kako odgovori stižu uživo, uz rezultate koje pročitate na prvi pogled.",
-        "points": [
-          "Tipovi pitanja od kratkih odgovora do ocena i slanja fajlova",
-          "Podelite linkom ili ograničite pristup samo na svoje studente",
-          "Pregled odgovora uživo i izvoz u CSV"
-        ]
-      },
-      "docs": {
-        "name": "Tapiz Docs",
-        "tagline": "Napišite jednom, podelite kako treba.",
-        "body": "Potpun uređivač teksta za silabuse, materijale, uputstva za vežbe i interne beleške, sa formatiranjem kakvo očekujete i bez haosa oko verzija.",
-        "points": [
-          "Poznat uređivač sa stilovima, tabelama i slikama",
-          "Organizujte dokumente u foldere po predmetu ili timu",
-          "Objavite studentima ili zadržite kao radnu verziju"
-        ]
-      },
-      "decks": {
-        "name": "Tapiz Decks",
-        "tagline": "Napravite prezentaciju, pa je održite.",
-        "body": "Pravite prezentacije za bilo koji termin i puštajte ih preko celog ekrana direktno iz Tapiza. Slajdovi stoje uz predmet kom pripadaju, spremni za sledeći semestar.",
-        "points": [
-          "Uređivač slajdova sa tekstom, slikama, kodom i oblicima",
-          "Prikaz preko celog ekrana uz kretanje tastaturom",
-          "Umnožite prezentaciju i iskoristite je za narednu generaciju"
-        ]
-      }
-    }
-  },
   "megaMenu": {
     "ecosystem": {
       "heading": "Tapiz ekosistem",
@@ -305,51 +155,6 @@
         "description": "Dvofaktorska prijava i evidencija aktivnosti u svakom proizvodu."
       }
     }
-  },
-  "faq": {
-    "badge": "FAQ",
-    "headline": "Često postavljana pitanja",
-    "description": "Sve što treba da znate o Tapiz ekosistemu.",
-    "items": [
-      {
-        "question": "Zašto da ne koristimo Moodle ili Excel i email?",
-        "answer": "Moodle je besplatan za preuzimanje, ali neko i dalje mora da ga održava: serveri, ažuriranja, sigurnosne zakrpe i posvećen administrator. Tapiz je servis koji mi održavamo. Bez infrastrukture koju treba održavati, sa native Android aplikacijama koje vaši studenti već znaju da koriste, i modernim interfejsom od prvog dana. Plaćate uštedu vremena, ne softver koji tehnički možete dobiti besplatno."
-      },
-      {
-        "question": "Da li mi treba poseban nalog za svaki proizvod?",
-        "answer": "Ne. Jedan Tapiz nalog radi na svim proizvodima u ekosistemu: prijavite se jednom i pristupite svemu na šta imate pravo."
-      },
-      {
-        "question": "Šta se dešava ako Tapiz LMS ne radi?",
-        "answer": "Ostali proizvodi nastavljaju da rade. Svaki od njih proverava vaša prava samo prilikom prijave (keširano nekoliko minuta) i vraća se na besplatan nivo ako ta provera ne uspe. Ništa ne zavisi od Tapiz-a u realnom vremenu."
-      },
-      {
-        "question": "Da li se moji podaci dele između proizvoda?",
-        "answer": "Ne. Svaki proizvod čuva svoje podatke. Deli se samo vaš identitet i plan/prava, tako da ne morate posebno da se prijavljujete ili pretplaćujete svuda."
-      },
-      {
-        "question": "Koji proizvodi su besplatni za probu?",
-        "answer": "Većina Tapiz proizvoda ima besplatan nivo koji možete odmah da koristite. Plaćena prava otključavaju napredne funkcionalnosti i upravljaju se centralizovano iz vašeg naloga."
-      },
-      {
-        "question": "Mogu li da koristim samo jedan proizvod bez ostalih?",
-        "answer": "Da. Svaki proizvod radi samostalno, koristite samo ono što vam treba. Zajednički nalog je pogodnost, a ne obaveza."
-      },
-      {
-        "question": "Da li je ekosistem bezbedan?",
-        "answer": "Da. Prijava je zaštićena dodatnom potvrdom identiteta, šifrovanim sesijama i evidencijom aktivnosti u svakom proizvodu."
-      }
-    ]
-  },
-  "cta": {
-    "eyebrow": "Počnite odmah",
-    "title": "Uvedite jasniji radni tok za ceo fakultet.",
-    "description": "Počnite sa Tapiz LMS-om za jedan predmet ili kao pilot za fakultet. Kada budete spremni, ekosistem raste zajedno sa vašim timom.",
-    "bullets": [
-      "Besplatan nivo za prvi predmet",
-      "Jedan nalog za LMS i povezane proizvode",
-      "Bez servera, zakrpa i održavanja"
-    ]
   },
   "footer": {
     "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring, izgrađen na zajedničkom identitetu.",

@@ -141,4 +141,4 @@ export class ApiUsageCounterStore implements IApiUsageCounterStore {
   }
 }
 
-export { bucketSetKey, counterKey, hourStart, parseCounterKey };
+export {  counterKey, hourStart, parseCounterKey };

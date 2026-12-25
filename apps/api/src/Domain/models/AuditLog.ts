@@ -87,15 +87,3 @@ export const auditActions = [
 ] as const;
 
 export type AuditAction = (typeof auditActions)[number];
-
-export class AuditLog {
-  id!: number;
-  actorId!: number;
-  actorRole!: string;
-  facultyId!: number | null;
-  action!: AuditAction;
-  entityType!: string | null;
-  entityId!: number | null;
-  meta!: string | null;
-  createdAt!: Date;
-}

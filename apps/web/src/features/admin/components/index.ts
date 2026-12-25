@@ -1,5 +1,5 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { adminInputClass, adminLabelClass } from "./adminFormStyles";
+export { adminInputClass,  } from "./adminFormStyles";
 export { AdminSearchInput } from "./AdminSearchInput";
 export { Field } from "./Field";
 export { FilterBar } from "./FilterBar";
@@ -8,13 +8,13 @@ export { PlanBadge } from "./PlanBadge";
 export { AssistantSkeletonRows, AssistantTableRow } from "./assistants";
 export type { AssistantRow } from "./assistants";
 export { AdminKpiCard } from "./dashboard";
-export { ChairCard, DepartmentCard, NameForm } from "./departments";
+export { ChairCard, DepartmentCard,  } from "./departments";
 export type { Chair, Department } from "./departments";
-export { FacultyLogoFormCell, FacultyRow, FacultyCard, FacultySkeletonRows } from "./faculties";
+export { FacultyLogoFormCell,    } from "./faculties";
 export type { Faculty } from "./faculties";
 export { EMPTY_CREATE, EMPTY_EDIT, ManagerSkeletonRows, ManagerTableRow } from "./managers";
 export type { FacultyManager } from "./managers";
 export { StudentSkeletonRows, StudentTableRow } from "./students";
 export type { StudentRow } from "./students";
-export { UniversityRow, UniversityCard, UniversitySkeletonRows } from "./universities";
+;
 export type { University } from "./universities";

@@ -4,11 +4,11 @@ export interface QuestionOptionDto {
   position: number;
 }
 
-export interface QuestionOptionWithCorrectDto extends QuestionOptionDto {
+interface QuestionOptionWithCorrectDto extends QuestionOptionDto {
   is_correct: boolean;
 }
 
-export interface QuestionSummaryDto {
+interface QuestionSummaryDto {
   id: number;
   text: string;
   type: "single" | "multiple" | "truefalse";
@@ -50,10 +50,6 @@ export interface CreateQuestionDto {
   points: number;
   explanation?: string;
   options: { text: string; is_correct: boolean }[];
-}
-
-export interface CreateBulkQuestionsDto {
-  questions: CreateQuestionDto[];
 }
 
 export interface UpdateQuestionDto {

@@ -21,7 +21,7 @@ const notificationSubjectSchema = z.object({
 });
 
 /** Mirrors `Domain/models/Notification.ts` (wire shape: `Date` fields serialize to ISO strings). */
-export const notificationSchema = z.object({
+const notificationSchema = z.object({
   id: z.number().int(),
   subject: notificationSubjectSchema.optional(),
   assistantId: z.number().int().nullable().optional(),

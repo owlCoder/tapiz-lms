@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { examService, type CreateExamPaperPackagePayload } from "@tapizlabs/sdk/exams";
 
-export const examPaperKeys = {
+const examPaperKeys = {
   packages: (subjectId: number) => ["exams", "paper-packages", subjectId] as const,
   package: (packageId: number) => ["exams", "paper-package", packageId] as const,
   blueprint: (packageId: number) => ["exams", "paper-blueprint", packageId] as const,

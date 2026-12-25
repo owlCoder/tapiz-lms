@@ -36,16 +36,6 @@ export interface StudentSubjectWithSheets {
   sheets: { id: number; name: string; academicYear: string }[];
 }
 
-export interface StudentSheetView {
-  sheetId: number;
-  sheetName: string;
-  academicYear: string;
-  subjectName: string;
-  subjectCode: string;
-  columns: { id: number; name: string; type: string; maxPoints: number | null; passThreshold: number | null; position: number }[];
-  row: { studentName: string | null; indexNumber: string | null; computedCells: Record<number, string> } | null;
-}
-
 export function useStudentScoreSubjects() {
   return useQuery({
     queryKey: studentScoreQk.subjects(),

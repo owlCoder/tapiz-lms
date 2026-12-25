@@ -17,7 +17,7 @@ import { invalidate } from "../../cache/cacheHelper";
 import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
 import { loadOptionsByQuestion, mapQuestionDetailDto } from "./questionRowMapper";
 
-export function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
+function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
   const map = new Map<number, T[]>();
   for (const item of items) {
     const key = keyFn(item);

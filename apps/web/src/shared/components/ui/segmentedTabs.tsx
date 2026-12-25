@@ -7,7 +7,7 @@ import {
   segmentedTabIconClass,
 } from "./segmentedTabStyles";
 
-export interface SegmentedTabItem<T extends string> {
+interface SegmentedTabItem<T extends string> {
   id: T;
   label: ReactNode;
   icon?: ReactNode;

@@ -1,1 +1,1 @@
-export type { TranscriptExamStatus, TranscriptSubjectRow, TranscriptSummary } from "./transcript.types";
+export type {  TranscriptSubjectRow, TranscriptSummary } from "./transcript.types";

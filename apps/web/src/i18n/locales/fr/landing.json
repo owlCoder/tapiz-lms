@@ -72,85 +72,7 @@
     "metaSub": "Le même compte sur chaque appareil",
     "metaLanguages": "4 langues",
     "tour": "Faire la visite de la plateforme",
-    "logosLabel": "Produits de l'écosystème Tapiz",
-    "visual": {
-      "chipAttendance": "Présence enregistrée",
-      "chipMaterial": "Support publié",
-      "statKicker": "Présence",
-      "statCaption": "aux cours magistraux cette semaine",
-      "scoreTitle": "Partiel I",
-      "scoreBadge": "Publié",
-      "phoneTitle": "Aujourd'hui",
-      "phoneLecture": "Cours magistral",
-      "phoneLab": "Travaux pratiques",
-      "phonePresent": "présents",
-      "phoneScan": "Scanner le QR code"
-    }
-  },
-  "trust": {
-    "kicker": "adopté par les équipes pédagogiques",
-    "headline": "Ce que disent les équipes après leur transition",
-    "quotes": [
-      {
-        "quote": "Nous avons remplacé une pile de tableurs et une boîte mail partagée par un seul endroit que tout le monde consulte vraiment. La présence seule a fait gagner un après-midi entier par semaine à nos assistants.",
-        "role": "Assistante d'enseignement",
-        "institution": "Faculté des sciences techniques"
-      },
-      {
-        "quote": "L'intégration de quarante assistants a pris un après-midi, pas un semestre. Le suivi de présence par QR est le premier outil dont personne ne s'est plaint.",
-        "role": "Assistant",
-        "institution": "Faculté des sciences techniques"
-      },
-      {
-        "quote": "Notre direction a enfin une vision claire des tendances de présence sans que personne ne compile un rapport à la main. Il existe simplement, toujours à jour.",
-        "role": "Professeure titulaire",
-        "institution": "Faculté des sciences techniques"
-      }
-    ],
-    "prevLabel": "Témoignage précédent",
-    "nextLabel": "Témoignage suivant"
-  },
-  "ecosystem": {
-    "kicker": "écosystème",
-    "headline": "Commencez avec le LMS. Évoluez sans migration.",
-    "description": "Tapiz LMS est le point central de l'enseignement. Lorsque votre équipe a besoin de documents, formulaires, mail ou collaboration, les produits Tapiz connectés partagent déjà le même compte, les mêmes accès et le même modèle de sécurité.",
-    "visit": "Visiter",
-    "hubBadge": "Produit phare",
-    "hubConnects": "connecté à {{count}} autres produits Tapiz",
-    "products": {
-      "lms": {
-        "name": "Tapiz LMS",
-        "description": "Présence, notation, supports et analytique pour les équipes pédagogiques, avec Docs, Forms et l'intégration Mail universitaire inclus."
-      },
-      "vault": {
-        "name": "Tapiz Vault",
-        "description": "Gestionnaire de mots de passe et connexion SSO rapide aux autres produits Tapiz, avec des identifiants conservés en sécurité."
-      },
-      "boards": {
-        "name": "Tapiz Boards",
-        "description": "Tableaux de projet façon Kanban pour les équipes qui planifient et livrent ensemble."
-      },
-      "whiteboard": {
-        "name": "Tapiz Whiteboard",
-        "description": "Tableau blanc collaboratif en temps réel pour le brainstorming et les schémas."
-      },
-      "playground": {
-        "name": "Tapiz Playground",
-        "description": "Bac à sable de code pour des expérimentations et démonstrations rapides."
-      },
-      "cloud": {
-        "name": "Tapiz Cloud",
-        "description": "Pages de statut en direct et surveillance de la disponibilité de l'écosystème."
-      },
-      "specsgen": {
-        "name": "Tapiz Specs",
-        "description": "Génère des spécifications techniques structurées à partir d'un court brief."
-      },
-      "sentinel": {
-        "name": "Tapiz Sentinel",
-        "description": "Surveillance des erreurs et alertes pour les applications en production."
-      }
-    }
+    "logosLabel": "Produits de l'écosystème Tapiz"
   },
   "pricing": {
     "badge": "tarifs",
@@ -208,78 +130,6 @@
       }
     }
   },
-  "features": {
-    "kicker": "ce que vous obtenez",
-    "headline": "Moins d'administration. Un enseignement plus clair. Des données plus sûres.",
-    "description": "Tapiz gère les flux quotidiens d'enseignement dans un seul système, puis les relie naturellement aux outils de documents, communication et collaboration.",
-    "learnMore": "En savoir plus",
-    "prevLabel": "Fonctionnalité précédente",
-    "nextLabel": "Fonctionnalité suivante",
-    "account": {
-      "number": "01",
-      "title": "Des registres sans ressaisie manuelle",
-      "body": "Présence QR, points et notes restent liés à la matière et à l'étudiant. Pas de tableurs parallèles ni de recherche du dernier fichier."
-    },
-    "billing": {
-      "number": "02",
-      "title": "Un enseignement visible par les bonnes personnes",
-      "body": "Annonces, supports, échéances, quiz et activités pratiques sont au bon endroit : les étudiants voient leurs obligations et l'équipe suit le même plan."
-    },
-    "security": {
-      "number": "03",
-      "title": "Des informations qui mènent à l'action",
-      "body": "L'analytique de présence et de réussite révèle les tendances à temps. Enseignants et direction obtiennent une vue fiable sans addition manuelle."
-    },
-    "grading": {
-      "number": "04",
-      "title": "Une notation qui reste cohérente",
-      "body": "Les tableaux de points, grilles et résultats de quiz suivent les mêmes règles pour chaque groupe, si bien que la notation résiste à l'examen en fin de semestre."
-    },
-    "sync": {
-      "number": "05",
-      "title": "Un écosystème qui évolue avec vous",
-      "body": "Tapiz LMS est un point de départ, pas une île. Ajoutez Docs, Forms, Mail, Tapiz Boards et Whiteboard avec le même compte et les mêmes règles de sécurité lorsque nécessaire."
-    }
-  },
-  "suite": {
-    "kicker": "inclus",
-    "headline": "Forms, Docs et Decks, le tout dans Tapiz.",
-    "description": "Trois outils sur lesquels votre enseignement repose vraiment, intégrés à l'espace où se trouvent déjà vos matières et vos étudiants. Sans compte supplémentaire, sans export vers une autre application, sans fichiers éparpillés.",
-    "planBadge": "Formule Campus",
-    "footnote": "Tout ce que vous créez reste rattaché à votre matière, à votre équipe et aux règles d'accès de votre établissement, avec les mêmes sauvegardes et la même sécurité que le reste de Tapiz.",
-    "items": {
-      "forms": {
-        "name": "Tapiz Forms",
-        "tagline": "Demandez, collectez, décidez.",
-        "body": "Créez des sondages, des feuilles d'inscription, des candidatures et des formulaires d'avis en quelques minutes, puis voyez les réponses arriver en direct avec des résultats lisibles d'un coup d'oeil.",
-        "points": [
-          "Types de questions : réponses courtes, notations, envoi de fichiers",
-          "Partagez par lien ou réservez l'accès à vos étudiants",
-          "Synthèse des réponses en direct et export CSV"
-        ]
-      },
-      "docs": {
-        "name": "Tapiz Docs",
-        "tagline": "Rédigez une fois, partagez correctement.",
-        "body": "Un éditeur de texte complet pour vos syllabus, supports, consignes de travaux pratiques et notes internes, avec la mise en forme attendue et sans confusion de versions.",
-        "points": [
-          "Éditeur familier avec styles, tableaux et images",
-          "Classez les documents par matière ou par équipe",
-          "Publiez aux étudiants ou gardez vos brouillons"
-        ]
-      },
-      "decks": {
-        "name": "Tapiz Decks",
-        "tagline": "Créez une présentation, puis présentez-la.",
-        "body": "Créez des présentations pour n'importe quelle séance et projetez-les en plein écran depuis Tapiz. Les diapositives restent rattachées à leur matière, prêtes pour le semestre suivant.",
-        "points": [
-          "Éditeur de diapositives : texte, images, code et formes",
-          "Présentation plein écran avec navigation au clavier",
-          "Dupliquez une présentation pour la promotion suivante"
-        ]
-      }
-    }
-  },
   "megaMenu": {
     "ecosystem": {
       "heading": "Écosystème Tapiz",
@@ -305,51 +155,6 @@
         "description": "2FA et journaux d'audit sur chaque produit."
       }
     }
-  },
-  "faq": {
-    "badge": "FAQ",
-    "headline": "Questions fréquentes",
-    "description": "Tout ce que vous devez savoir sur l'écosystème Tapiz.",
-    "items": [
-      {
-        "question": "Pourquoi ne pas simplement utiliser Moodle ou des tableurs et emails ?",
-        "answer": "Moodle est gratuit à télécharger, mais quelqu'un doit tout de même l'exploiter : serveurs, mises à jour, correctifs de sécurité et administrateur dédié. Tapiz est un service géré. Aucune infrastructure à maintenir, des applications Android natives que vos étudiants savent déjà utiliser, et une interface moderne dès le premier jour. Vous payez du temps gagné, pas un logiciel que vous pourriez techniquement obtenir gratuitement."
-      },
-      {
-        "question": "Ai-je besoin d'un compte séparé pour chaque produit ?",
-        "answer": "Non. Un seul compte Tapiz fonctionne sur tous les produits de l'écosystème : connectez-vous une fois et accédez à ce à quoi vous avez droit."
-      },
-      {
-        "question": "Que se passe-t-il si Tapiz LMS est hors service ?",
-        "answer": "Les autres produits continuent de fonctionner. Chacun ne vérifie vos droits qu'à la connexion (mis en cache quelques minutes) et revient à son niveau gratuit si cette vérification échoue. Rien ne dépend de Tapiz en temps réel."
-      },
-      {
-        "question": "Mes données sont-elles partagées entre les produits ?",
-        "answer": "Non. Chaque produit conserve ses propres données. Seuls votre identité et votre plan/droits sont partagés, afin que vous n'ayez pas à vous connecter ou vous abonner séparément partout."
-      },
-      {
-        "question": "Quels produits sont gratuits à essayer ?",
-        "answer": "La plupart des produits Tapiz ont un niveau gratuit que vous pouvez utiliser immédiatement. Les droits payants débloquent des fonctionnalités avancées et sont gérés de manière centralisée depuis votre compte."
-      },
-      {
-        "question": "Puis-je utiliser un seul produit sans les autres ?",
-        "answer": "Oui. Chaque produit fonctionne de manière autonome, utilisez seulement ce dont vous avez besoin. Le compte partagé est une commodité, pas une obligation."
-      },
-      {
-        "question": "L'écosystème est-il sécurisé ?",
-        "answer": "Oui. L'authentification est protégée par une connexion à deux facteurs, des sessions chiffrées et une journalisation d'audit, appliquées de manière cohérente sur tous les produits."
-      }
-    ]
-  },
-  "cta": {
-    "eyebrow": "Commencer",
-    "title": "Apportez un flux de travail plus clair à toute votre faculté.",
-    "description": "Commencez avec Tapiz LMS pour une matière ou comme pilote de faculté. Lorsque vous êtes prêt, l'écosystème évolue avec votre équipe.",
-    "bullets": [
-      "Offre gratuite pour votre première matière",
-      "Un compte pour le LMS et les produits connectés",
-      "Sans serveurs, correctifs ni maintenance"
-    ]
   },
   "footer": {
     "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller, basé sur une identité partagée.",

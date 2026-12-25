@@ -39,7 +39,7 @@ export const scanStudentResultSchema = z.object({
  * returned by assistant-facing endpoints (`by-session`, `all`, `manual`, `manual-bulk` is
  * count-only so doesn't use this).
  */
-export const attendanceStudentSchema = z.object({
+const attendanceStudentSchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -52,7 +52,7 @@ export const attendanceStudentSchema = z.object({
 });
 
 /** Trimmed assistant projection — never expose the full `Assistant` domain object (passwordHash). */
-export const attendanceSessionAssistantSchema = z.object({
+const attendanceSessionAssistantSchema = z.object({
   id: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -63,7 +63,7 @@ export const attendanceSessionAssistantSchema = z.object({
  * only populated by `findById`, which is not used by any attendance route response). Matches the
  * legacy handlers' raw `c.json(result.value)` passthrough of the `Attendance` model.
  */
-export const attendanceSessionSchema = z.object({
+const attendanceSessionSchema = z.object({
   id: z.int(),
   sessionNumber: z.int(),
   qrToken: z.string(),
@@ -78,7 +78,7 @@ export const attendanceSessionSchema = z.object({
  * Mirrors `Domain/models/attendance/Attendance.ts` as returned by `getMyAttendance` (no `student` — only
  * `session`, per `findByStudentAndSubject`'s `buildAttendance(row, undefined, session)` call).
  */
-export const myAttendanceItemSchema = z.object({
+const myAttendanceItemSchema = z.object({
   id: z.int(),
   session: attendanceSessionSchema,
   recordedAt: z.string(),
@@ -94,7 +94,7 @@ export const myAttendanceResponseSchema = z.object({
  * Mirrors `Domain/models/attendance/Attendance.ts` as returned by `findBySession`/`findAllBySubjectPaged`
  * (both `student` and `session` populated, no nested `subject` on `session`).
  */
-export const attendanceWithStudentSchema = z.object({
+const attendanceWithStudentSchema = z.object({
   id: z.int(),
   student: attendanceStudentSchema,
   session: attendanceSessionSchema,
@@ -134,7 +134,7 @@ export const attendanceStatsSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/attendance/StudentStatsRow.ts`. */
-export const studentStatsRowSchema = z.object({
+const studentStatsRowSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   indexNumber: z.string(),
@@ -156,7 +156,7 @@ export const studentStatsPageResultSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/attendance/AttendanceStats.ts`'s `AttendanceMatrixRow`/`AttendanceMatrix`. */
-export const attendanceMatrixRowSchema = z.object({
+const attendanceMatrixRowSchema = z.object({
   studentId: z.int(),
   firstName: z.string(),
   lastName: z.string(),
@@ -208,7 +208,7 @@ export const manualBulkAttendanceResultSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/attendance/AttendanceWeeklyTrend.ts`. */
-export const attendanceWeeklyPointSchema = z.object({
+const attendanceWeeklyPointSchema = z.object({
   weekStart: z.string(),
   sessionCount: z.int(),
   attendanceCount: z.int(),
@@ -223,7 +223,7 @@ export const attendanceWeeklyTrendSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/attendance/AttendanceHeatmap.ts`. */
-export const attendanceHeatmapCellSchema = z.object({
+const attendanceHeatmapCellSchema = z.object({
   /** ISO weekday, 1 = Monday … 7 = Sunday, in `timezone` (not UTC). */
   dayOfWeek: z.int().min(1).max(7),
   hour: z.int().min(0).max(23),
@@ -245,7 +245,7 @@ export const attendanceHeatmapSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/attendance/AttendanceSubjectSummary.ts`. */
-export const myAllAttendanceSubjectSchema = z.object({
+const myAllAttendanceSubjectSchema = z.object({
   subjectId: z.int(),
   subjectName: z.string(),
   subjectCode: z.string(),

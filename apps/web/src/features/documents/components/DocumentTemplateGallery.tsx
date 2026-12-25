@@ -15,7 +15,7 @@ import { DocumentTemplateOption } from "./DocumentTemplateOption";
 import { DocumentTemplatePreview } from "./DocumentTemplatePreview";
 import { useDocumentTemplateForm, type DocumentCreateTarget } from "./useDocumentTemplateForm";
 
-export type { DocumentCreateTarget } from "./useDocumentTemplateForm";
+;
 
 interface Props {
   open: boolean;

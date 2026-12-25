@@ -8,7 +8,7 @@ import type { DeckContent } from "../models";
  * resolve all URLs when a deck opens, so slides render complete instead of filling in as the user
  * clicks through them.
  */
-export function collectDeckImageFileIds(content: DeckContent | undefined): string[] {
+function collectDeckImageFileIds(content: DeckContent | undefined): string[] {
   const ids: string[] = [];
   for (const slide of content?.slides ?? []) {
     if (slide.background?.type === "image") ids.push(slide.background.fileId);

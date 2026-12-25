@@ -1,20 +1,14 @@
 export type {
   StorageQuotaDto,
   StorageFileTypePolicyDto,
-  StorageStatisticsDto,
+  
   StorageAuditLogEntry,
   StorageProviderUsageDto,
-  StorageProviderLimitDto,
+  
   StorageProviderScopeBreakdownEntry,
 } from "@tapizlabs/sdk/contracts";
 
-export interface QuotaFormState {
-  scope: string;
-  limitGb: string;
-  softThresholdPct: string;
-}
-
-export const BYTES_PER_GB = 1024 * 1024 * 1024;
+const BYTES_PER_GB = 1024 * 1024 * 1024;
 
 export function bytesToGb(bytes: number | null | undefined): string {
   if (bytes == null) return "";

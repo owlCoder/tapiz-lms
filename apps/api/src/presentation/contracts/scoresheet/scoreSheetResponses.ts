@@ -69,7 +69,7 @@ export const studentSheetViewSchema = z.object({
 });
 
 /** Mirrors `Domain/dto/scoresheet/SubjectWithSheets.ts`. */
-export const subjectWithSheetsSchema = z.object({
+const subjectWithSheetsSchema = z.object({
   subject: z.object({ id: z.int(), name: z.string(), code: z.string(), absenceThreshold: z.int() }),
   sheets: z.array(z.object({ id: z.int(), name: z.string(), academicYear: z.string() })),
 });
@@ -99,7 +99,7 @@ const scoreColumnFlatSchema = z.object({
   sheet_id: z.int(),
 });
 
-export const scoreSheetListItemSchema = z.object({
+const scoreSheetListItemSchema = z.object({
   id: z.int(),
   name: z.string(),
   academicYear: z.string(),
@@ -254,13 +254,13 @@ export const sheetVersionListSchema = z.array(sheetVersionSchema);
 // ── Distribution (grade histogram / cohort analytics) ───────────────────────────────────────
 
 /** Mirrors `Domain/dto/scoresheet/ScoreDistribution.ts`. */
-export const scoreHistogramBucketSchema = z.object({
+const scoreHistogramBucketSchema = z.object({
   bucketStart: z.number(),
   bucketEnd: z.number(),
   count: z.int(),
 });
 
-export const scoreColumnDistributionSchema = z.object({
+const scoreColumnDistributionSchema = z.object({
   columnId: z.int(),
   columnName: z.string(),
   maxPoints: z.number().nullable(),

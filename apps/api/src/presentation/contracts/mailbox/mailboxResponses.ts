@@ -2,7 +2,7 @@ import { z } from "zod";
 import { mailboxSecuritySchema } from "../../schemas/mailbox/mailboxSchemas";
 
 /** Mirrors `tapiz-services/mailbox`'s `ProviderPreset` (`src/core/providerPresets.ts`). */
-export const mailboxPresetSchema = z.object({
+const mailboxPresetSchema = z.object({
   id: z.string(),
   label: z.string(),
   imapHost: z.string().nullable(),
@@ -19,7 +19,7 @@ export const mailboxPresetsResultSchema = z.object({
 });
 
 /** Mirrors `tapiz-services/mailbox`'s `PublicAccount` — never includes credentials. */
-export const mailboxAccountSchema = z.object({
+const mailboxAccountSchema = z.object({
   id: z.int(),
   lmsUserId: z.string(),
   email: z.string(),
@@ -50,7 +50,7 @@ export const mailboxTestConnectionResultSchema = z.object({
   error: z.enum(["AUTH_FAILED", "CONNECTION_FAILED", "TIMEOUT"]).optional(),
 });
 
-export const mailboxFolderSchema = z.object({
+const mailboxFolderSchema = z.object({
   id: z.int(),
   accountId: z.int(),
   path: z.string(),
@@ -67,7 +67,7 @@ export const mailboxSyncResultSchema = z.object({
   lastSeenUid: z.int(),
 });
 
-export const mailboxMessageSchema = z.object({
+const mailboxMessageSchema = z.object({
   id: z.int(),
   uid: z.int(),
   fromAddress: z.string(),
@@ -86,7 +86,7 @@ export const mailboxMessageListResultSchema = z.object({
   total: z.int(),
 });
 
-export const mailboxAttachmentMetaSchema = z.object({
+const mailboxAttachmentMetaSchema = z.object({
   index: z.int(),
   filename: z.string(),
   contentType: z.string(),

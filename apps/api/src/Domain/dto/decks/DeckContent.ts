@@ -17,11 +17,9 @@ export const DECK_CANVAS_HEIGHT = 1080;
 
 export const DECK_CONTENT_VERSION = 1;
 
-export type ElementType = "text" | "image" | "shape" | "line" | "table";
+type ShapeKind = "rect" | "ellipse" | "triangle" | "arrow";
 
-export type ShapeKind = "rect" | "ellipse" | "triangle" | "arrow";
-
-export interface ElementShadow {
+interface ElementShadow {
   color: string;
   offsetX: number;
   offsetY: number;
@@ -29,7 +27,7 @@ export interface ElementShadow {
 }
 
 /** Geometry shared by every element. `z` orders within a slide, ascending = on top. */
-export interface ElementBase {
+interface ElementBase {
   id: string;
   x: number;
   y: number;
@@ -51,7 +49,7 @@ export interface ElementBase {
  * same `sanitizeTiptapDoc()` whitelist, so text elements can never smuggle in an
  * image node or an unknown mark.
  */
-export interface TextElement extends ElementBase {
+interface TextElement extends ElementBase {
   type: "text";
   content: TiptapDoc;
   /** Vertical placement of the text block inside the box. */
@@ -69,7 +67,7 @@ export interface TextElement extends ElementBase {
  * a `data:` URL cannot be persisted — that is what keeps base64 blobs out of the
  * `decks.slides` jsonb column.
  */
-export interface ImageElement extends ElementBase {
+interface ImageElement extends ElementBase {
   type: "image";
   fileId: string;
   /** How the image fills its box. */
@@ -79,7 +77,7 @@ export interface ImageElement extends ElementBase {
   cornerRadius?: number;
 }
 
-export interface ShapeElement extends ElementBase {
+interface ShapeElement extends ElementBase {
   type: "shape";
   shape: ShapeKind;
   fill?: string;
@@ -89,7 +87,7 @@ export interface ShapeElement extends ElementBase {
   cornerRadius?: number;
 }
 
-export interface LineElement extends ElementBase {
+interface LineElement extends ElementBase {
   type: "line";
   stroke?: string;
   strokeWidth?: number;
@@ -109,13 +107,13 @@ export interface LineElement extends ElementBase {
  * Cell content reuses the document Tiptap model and passes through the same `sanitizeTiptapDoc()`
  * whitelist as `TextElement`, so a cell cannot smuggle in an image node or an unknown mark either.
  */
-export interface TableCellContent {
+interface TableCellContent {
   content: TiptapDoc;
   /** Cell background; the header/body default applies when unset. */
   fill?: string;
 }
 
-export interface TableElement extends ElementBase {
+interface TableElement extends ElementBase {
   type: "table";
   rows: number;
   columns: number;
@@ -134,7 +132,7 @@ export interface TableElement extends ElementBase {
 export type SlideElement = TextElement | ImageElement | ShapeElement | LineElement | TableElement;
 
 /** Slide background: a flat color or an image already in storage (same `fileId` rule as ImageElement). */
-export type SlideBackground =
+type SlideBackground =
   | { type: "color"; color: string }
   | { type: "image"; fileId: string; fit?: "cover" | "contain" };
 

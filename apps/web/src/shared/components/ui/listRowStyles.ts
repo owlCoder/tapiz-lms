@@ -16,10 +16,6 @@ export const LIST_ROW_PADDING_CLASSNAME = "p-5";
 
 export const LIST_ROW_CLASSNAME = `${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME}`;
 
-/** Nested/detail row inside a list row or side panel (attachments, bookings, registrations) - smaller, no hover. */
-export const LIST_NESTED_ROW_CLASSNAME =
-  "flex items-center justify-between rounded-xl border border-border/60 bg-ink-100/80 px-3 py-2";
-
 /**
  * Aliases of the list-row shell above, for card grids (quizzes, question
  * banks, ...) that read as "cards" rather than "rows". Same look by design:

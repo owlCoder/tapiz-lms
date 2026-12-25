@@ -5,7 +5,7 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 
-export const EMPTY_DOCUMENT: TiptapDoc = { type: "doc", content: [] };
+const EMPTY_DOCUMENT: TiptapDoc = { type: "doc", content: [] };
 
 /** What a content write persists: the inline column value plus the object pointer, if any. */
 export interface PreparedDocumentContent {

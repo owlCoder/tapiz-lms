@@ -1,3 +1,3 @@
-export { ExamPaperWorkspace, type ExamPaperWorkspaceLabels } from "./components/ExamPaperWorkspace";
-export { AssessmentBlueprintSummary } from "./components/AssessmentBlueprintSummary";
+export { ExamPaperWorkspace,  } from "./components/ExamPaperWorkspace";
+;
 export * from "./hooks/useExamPaper";

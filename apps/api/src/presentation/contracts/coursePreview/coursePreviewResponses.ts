@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const coursePreviewTargetTypeSchema = z.enum(["student", "group", "direction"]);
-export const coursePreviewStatusSchema = z.enum(["visible", "locked", "scheduled", "expired", "hidden", "mixed"]);
-export const coursePreviewReasonSchema = z.enum([
+const coursePreviewStatusSchema = z.enum(["visible", "locked", "scheduled", "expired", "hidden", "mixed"]);
+const coursePreviewReasonSchema = z.enum([
   "published",
   "draft",
   "opens_later",

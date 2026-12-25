@@ -17,8 +17,6 @@ export interface TenantContext {
   facultyId: number | null;
 }
 
-export const NO_TENANT: TenantContext = Object.freeze({ universityId: null, facultyId: null });
-
 /** Derive the tenant a request acts for from its (already verified) JWT claims. */
 export function tenantFromJwt(payload: Pick<JwtPayload, "universityId" | "facultyId">): TenantContext {
   return {

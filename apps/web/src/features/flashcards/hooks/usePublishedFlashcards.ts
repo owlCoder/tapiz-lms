@@ -9,7 +9,7 @@ import type { PublishFromBankPayload } from "@tapizlabs/sdk/flashcards";
  * owned by a different role: invalidating a student's private sets must never invalidate the
  * published ones, or vice versa.
  */
-export const publishedFlashcardKeys = {
+const publishedFlashcardKeys = {
   mine: () => ["published-flashcards", "mine"] as const,
   cards: (setId: number) => ["published-flashcards", "cards", setId] as const,
   bySubject: (subjectId: number) => ["published-flashcards", "subject", subjectId] as const,

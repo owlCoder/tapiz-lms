@@ -8,7 +8,7 @@ import {
   writeSlideClipboard,
 } from "./slideClipboard";
 
-export type { SlideClipboard } from "./slideClipboard";
+;
 
 interface UseDeckSlideOperationsOptions {
   deck: DeckDto | null;

@@ -33,7 +33,7 @@ export const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY ?? "7d";
 // the main thread (libuv threadpool), not on it. Existing $2a$12$ hashes stay valid — the cost is
 // encoded per-hash.
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
-export const CLIENT_URL = process.env.CLIENT_URL ?? "";
+const CLIENT_URL = process.env.CLIENT_URL ?? "";
 /**
  * Public origin for outbound email links. CLIENT_URL is a comma-separated
  * allowlist for CORS/WebAuthn and cannot be used as a single navigable URL.
@@ -148,7 +148,7 @@ export function resolveAllowedOrigins(): string[] {
 // non-production with only one var set or an invalid value — is standby. A
 // partially-set local env is treated as a misconfiguration to catch, not
 // silently defaulted to "safe" dev mode.
-export type RuntimeKind = "vps" | "serverless";
+type RuntimeKind = "vps" | "serverless";
 
 const RUNTIME_KINDS = ["vps", "serverless"] as const;
 
@@ -177,7 +177,7 @@ export function resolveRuntimeOwnership(env: NodeJS.ProcessEnv = process.env): R
   return { runtimeKind, activeWriteRuntime, isWriteAuthoritative };
 }
 
-export const RUNTIME_OWNERSHIP = resolveRuntimeOwnership();
+const RUNTIME_OWNERSHIP = resolveRuntimeOwnership();
 export const RUNTIME_KIND = RUNTIME_OWNERSHIP.runtimeKind;
 export const ACTIVE_WRITE_RUNTIME = RUNTIME_OWNERSHIP.activeWriteRuntime;
 export const IS_WRITE_AUTHORITATIVE = RUNTIME_OWNERSHIP.isWriteAuthoritative;
@@ -195,7 +195,7 @@ export function shouldStartBackgroundWorkers(env: NodeJS.ProcessEnv = process.en
 // API endpoint — flipped only by editing deploy env and redeploying/restarting,
 // same operational mechanism as RUNTIME_KIND/ACTIVE_WRITE_RUNTIME. Meaningless
 // on a standby runtime (the ownership gate already blocks everything there).
-export function resolveCutoverFreeze(env: NodeJS.ProcessEnv = process.env): boolean {
+function resolveCutoverFreeze(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.CUTOVER_WRITE_FREEZE === "true";
 }
 

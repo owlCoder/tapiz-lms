@@ -104,7 +104,7 @@ export const scoreSheetRenameContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
-export const scoreSheetDeleteContract = defineContract({
+const scoreSheetDeleteContract = defineContract({
   operationId: "scoreSheetDelete",
   tags: ["scoresheet"],
   method: "delete",

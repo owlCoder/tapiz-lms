@@ -6,7 +6,7 @@ import { departmentUsageListSchema } from "./departmentUsageResponses";
 /** Faculty manager (own faculty, enforced in the handler) or super_admin (any faculty). */
 const departmentUsageSecurity = { type: "bearer" as const, roles: ["faculty_manager" as const, "super_admin" as const] };
 
-export const departmentUsageParamSchema = z.object({
+const departmentUsageParamSchema = z.object({
   facultyId: z.coerce.number().int().positive(),
 });
 

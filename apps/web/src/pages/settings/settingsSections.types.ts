@@ -10,7 +10,7 @@ export type SettingsSection =
   | "guide"
   | "about";
 
-export const SETTINGS_SECTION_IDS: SettingsSection[] = [
+const SETTINGS_SECTION_IDS: SettingsSection[] = [
   "account",
   "security",
   "appearance",

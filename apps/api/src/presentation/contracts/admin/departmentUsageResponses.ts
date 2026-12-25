@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-export const departmentUsageSmerRowSchema = z.object({
+const departmentUsageSmerRowSchema = z.object({
   smer: z.string(),
   activeStudentCount: z.int(),
 });
 
-export const departmentUsageRowSchema = z.object({
+const departmentUsageRowSchema = z.object({
   departmentId: z.int(),
   departmentName: z.string(),
   maxStorageBytes: z.int().nullable(),

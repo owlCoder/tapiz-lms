@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-export const integrationHealthStatusSchema = z.enum(["operational", "degraded", "unavailable", "unknown"]);
-export const integrationHealthCheckModeSchema = z.enum(["request", "readiness", "liveness", "built_in"]);
-export const integrationHealthDetailCodeSchema = z.enum([
+const integrationHealthStatusSchema = z.enum(["operational", "degraded", "unavailable", "unknown"]);
+const integrationHealthCheckModeSchema = z.enum(["request", "readiness", "liveness", "built_in"]);
+const integrationHealthDetailCodeSchema = z.enum([
   "responding",
   "connected",
   "db_fallback",
@@ -19,7 +19,7 @@ export const integrationHealthDetailCodeSchema = z.enum([
   "local_ics_export",
 ]);
 
-export const integrationHealthComponentSchema = z.object({
+const integrationHealthComponentSchema = z.object({
   status: integrationHealthStatusSchema,
   checkMode: integrationHealthCheckModeSchema,
   detailCode: integrationHealthDetailCodeSchema,
@@ -42,14 +42,14 @@ export const healthStatusResultSchema = z.object({
 });
 
 /** Mirrors `healthRoutes.ts`'s `GET /` cached payload's `node` sub-object. */
-export const nodeInfoSchema = z.object({
+const nodeInfoSchema = z.object({
   version: z.string(),
   platform: z.string(),
   arch: z.string(),
 });
 
 /** Mirrors `healthRoutes.ts`'s `GET /` `database` sub-object. */
-export const healthDatabaseSchema = z.object({
+const healthDatabaseSchema = z.object({
   status: z.string(),
   latency_ms: z.int().nullable(),
   pool: z.object({
@@ -59,19 +59,19 @@ export const healthDatabaseSchema = z.object({
 });
 
 /** Mirrors `healthRoutes.ts`'s `GET /` `cache` sub-object (also reused by `GET /ready`). */
-export const healthCacheSchema = z.object({
+const healthCacheSchema = z.object({
   status: z.string(),
   latency_ms: z.int().nullable(),
 });
 
 /** Mirrors `flushHealth()`'s per-worker entry in `healthRoutes.ts`. */
-export const flushWorkerHealthSchema = z.object({
+const flushWorkerHealthSchema = z.object({
   lastRun: z.string().nullable(),
   stale: z.boolean(),
 });
 
 /** Mirrors `healthRoutes.ts`'s `GET /` `memory` sub-object. */
-export const healthMemorySchema = z.object({
+const healthMemorySchema = z.object({
   rss_mb: z.int(),
   heap_total_mb: z.int(),
   heap_used_mb: z.int(),
@@ -79,7 +79,7 @@ export const healthMemorySchema = z.object({
 });
 
 /** Mirrors `healthRoutes.ts`'s `GET /` `system` sub-object. `cpu_load_avg` is `os.loadavg()` — always a 3-element tuple. */
-export const healthSystemSchema = z.object({
+const healthSystemSchema = z.object({
   cpu_load_avg: z.array(z.number()),
   total_memory_mb: z.int(),
   free_memory_mb: z.int(),

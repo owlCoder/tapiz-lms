@@ -1,6 +1,6 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { INSTITUTION_SETUP_KEY, InstitutionSetupDialog, ProtectedRoute, TapizCaptcha, TotpSetupWizard, LoginForm, LoginLeftPanel, TwoFactorForm, FieldWrapper, SelectWrapper, RegisterSidePanel, RegisterSuccessView, PendingApprovalView, Step0StudyDetails, Step1, Step1Institution, Step2, TotpStepRecovery, TotpStepScan, TotpStepVerify } from "./components";
-export { AuthContext, useAuth, useSessionEndedNotice, rememberSessionEnded } from "./hooks";
-export type { LoginFields, ForgotPasswordFields, ResetPasswordFields } from "./models";
-export { loginSchema, forgotPasswordSchema, resetPasswordSchema } from "./schemas";
-export { authService } from "@tapizlabs/sdk/auth";
+export {    TapizCaptcha, TotpSetupWizard, LoginForm, LoginLeftPanel, TwoFactorForm,   RegisterSidePanel,  PendingApprovalView, Step0StudyDetails, Step1, Step1Institution, Step2,    } from "./components";
+export {  useAuth, useSessionEndedNotice,  } from "./hooks";
+export type {  ForgotPasswordFields, ResetPasswordFields } from "./models";
+export {  forgotPasswordSchema, resetPasswordSchema } from "./schemas";
+;
