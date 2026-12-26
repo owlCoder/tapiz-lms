@@ -314,6 +314,11 @@ main.lp-page.lp-framed {
   border: 1px solid var(--lp-text) !important;
 }
 
+/* The icon takes the label colour, otherwise it disappears into the dark fill. */
+.lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *) svg {
+  color: inherit !important;
+}
+
 .lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *):hover {
   background: color-mix(in srgb, var(--lp-text) 82%, var(--lp-canvas)) !important;
   color: var(--lp-canvas) !important;
