@@ -12,7 +12,7 @@ this switch only changes which runtime serves traffic and holds write authority.
 
 - The VPS stack is running in standby (`RUNTIME_KIND=vps`, `ACTIVE_WRITE_RUNTIME`
   still pointing at `serverless`) with `.env` carrying the **same** JWT/refresh/
-  OAuth/WebAuthn/`CRON_SECRET` values as Vercel, the `DB_*`/`DB_SSL_CA`/
+  WebAuthn/`CRON_SECRET` values as Vercel, the `DB_*`/`DB_SSL_CA`/
   `VALKEY_URL` values, and the VPS egress IP in Aiven's allowed-IP lists.
   Health checks pass and the lanes connect to MySQL over verified TLS.
 - A stable VPS API hostname with valid TLS is provisioned.
@@ -53,8 +53,6 @@ this switch only changes which runtime serves traffic and holds write authority.
    hits MySQL).
 7. Set the GitHub repository variable `LMS_API_BASE_URL` to the VPS hostname. Set
    the web deployment's `VITE_TAPIZ_REST_API_URL` to the same URL. Redeploy web.
-   Update any spoke-product OAuth client configuration (`OAUTH_CLIENTS`, redirect
-   URLs) that points at LMS's base URL.
 8. Confirm a GitHub Actions scheduled workflow actually hits the VPS (check a
    real run, not just the variable value).
 

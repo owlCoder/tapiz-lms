@@ -3,7 +3,7 @@
   "private": true,
   "author": "Danijel Jovanović (Stative Software Solutions) <support@stative.nl>",
   "homepage": "https://stative.nl",
-  "version": "2.091226-w",
+  "version": "2.261226-w",
   "type": "module",
   "scripts": {
     "predev": "npm run build --workspace=@tapizlabs/ui",

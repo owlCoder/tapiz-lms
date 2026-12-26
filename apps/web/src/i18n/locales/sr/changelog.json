@@ -221,5 +221,8 @@
   "v2_300726_shared_subject_materials": "Dokumenti i prezentacije sada su zajednički za sve koji predaju na predmetu. Kolege vide i mogu da uređuju međusobne fajlove, osim ako je fajl podeljen samo za pregled.",
   "v2_300726_dialog_actions": "Dugmad u prozorima sada ostaju na dnu, pa više ne morate da skrolujete do kraja da biste potvrdili.",
   "v2_300726_flashcards_labels": "Ispravljeni natpisi koji su nedostajali na kartici sa karticama za učenje.",
-  "v2_300726_landing_refresh": "Osveženi izgled i jasniji tekst na početnoj stranici."
+  "v2_300726_landing_refresh": "Osveženi izgled i jasniji tekst na početnoj stranici.",
+  "v2_261226_design": "Novi izgled: tok semestra, sledeća obaveza i rokovi na jednom mestu, uz jednostavniju navigaciju i novu početnu stranicu.",
+  "v2_261226_points": "Na stranici sa bodovima vidi se put do ocene i bodovi po delovima.",
+  "v2_261226_brand": "Tapiz LMS od sada razvija i održava Stative Software Solutions."
 }

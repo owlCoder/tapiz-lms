@@ -157,5 +157,4 @@ STORAGE_SERVICE_SECRET=<isti string kao STORAGE_SERVICE_SECRET u storage/.env>
 ## 5. Ono što OVO uputstvo ne pokriva
 
 - Mail servis (`tapiz-services/mail`), Mailbox servis, PDF/Excel servisi — svaki ima sopstveni `.env.example` i `CLAUDE.md`, poveži ih po istom principu (URL + shared secret) tek kad ti zaista zatrebaju.
-- OAuth/SSO za druge Tapiz proizvode (Boards, Whiteboard) — `OAUTH_CLIENTS` u LMS `.env`, van obima ovog dokumenta.
 - Produkcijski deploy (Vercel env vars, domain setup) — ovo uputstvo je za razvoj/testiranje od nule, ne za prvi produkcijski deploy.

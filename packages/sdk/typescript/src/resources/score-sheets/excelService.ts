@@ -1,3 +1,4 @@
+import { ensureFreshToken } from "../../client/apiClient";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import { TapizApiError } from "../../errors/TapizApiError";
 import type { Column } from "../../shared/models/Column";
@@ -14,9 +15,11 @@ export interface ExcelExportPayload {
 
 export const excelService = {
   exportScoreSheet: async (payload: ExcelExportPayload, fileName: string): Promise<void> => {
+    // The export service accepts only the signed-in user's own access token.
+    const token = await ensureFreshToken();
     const response = await fetch(`${EXCEL_API()}/api/excel/score-sheet`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify(payload),
     });
 

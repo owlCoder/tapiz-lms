@@ -12,7 +12,7 @@ changes which runtime serves traffic and holds write authority.
 ## Preconditions (must all hold before starting)
 
 - The Vercel API deploy is healthy and reachable, and its env is prepared: same
-  `JWT_SECRET`/`JWT_REFRESH_SECRET`/OAuth/WebAuthn/`CRON_SECRET` as the VPS
+  `JWT_SECRET`/`JWT_REFRESH_SECRET`/WebAuthn/`CRON_SECRET` as the VPS
   (rotating at switch time logs out every session), the same `DB_*`/`DB_SSL_CA`
   and `VALKEY_URL` (shared Aiven services).
 - Aiven MySQL is reachable from Vercel, and Vercel's pools plus the standby VPS
@@ -57,9 +57,7 @@ both would write the same MySQL rows and the same Valkey buffers — see step 5.
 6. Set the GitHub repository variable `LMS_API_BASE_URL` to
    `https://tapiz-api-prod.vercel.app` (the canonical serverless production API —
    confirm this deployment actually exists before relying on it). Set the web
-   deployment's `VITE_TAPIZ_REST_API_URL` to the same URL and redeploy web. Update
-   any spoke-product OAuth client configuration (`OAUTH_CLIENTS`, redirect URLs)
-   that points at LMS's base URL.
+   deployment's `VITE_TAPIZ_REST_API_URL` to the same URL and redeploy web.
 7. Run a full browser end-to-end smoke test against the redeployed web app.
 8. Confirm a GitHub Actions scheduled workflow actually hits the Vercel endpoint
    (check a real run, not just the variable value).

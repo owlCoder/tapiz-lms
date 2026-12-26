@@ -4,8 +4,8 @@ Powered by [Stative Software Solutions](https://stative.nl)
 
 **Tapiz LMS** brings course delivery, assessment, authoring, scheduling and
 institution workflows into one product, backed by a contract-first API and
-generated client SDKs. It is also the identity provider (SSO/OAuth) and the source
-of plans and licenses.
+generated client SDKs. It is a standalone product: it has its own accounts and sign-in,
+and it is the source of its own plans and licenses.
 
 > Web: [tapizlms.vercel.app](https://tapizlms.vercel.app) · Release history: [`CHANGELOG.md`](CHANGELOG.md) · Map: [`MAP.md`](MAP.md)
 
@@ -20,7 +20,7 @@ of plans and licenses.
   archives, PDF export.
 - **Planning & administration:** agenda, academic and release calendars, course
   design/health/preview, institutions, bulk student approval.
-- **Platform:** SSO/OAuth, licenses and plans, API keys, webhooks, SIS sync,
+- **Platform:** own accounts with TOTP 2FA and ALTCHA bot protection, licenses and plans, API keys, webhooks, SIS sync,
   status page, five languages (sr, sr-Cyrl, en, fr, hu).
 
 The implemented-feature inventory lives outside the repo in
@@ -78,6 +78,24 @@ MySQL 8.4 (Aiven) + Valkey      Tapiz services: storage · mail · mailbox · pd
 
 Entry points: [`MAP.md`](MAP.md), [`apps/api/AGENTS.md`](apps/api/AGENTS.md),
 [`apps/web/AGENTS.md`](apps/web/AGENTS.md).
+
+## Running your own instance
+
+The web app and the API need MySQL 8.4 (or a compatible service) and Valkey. Everything else
+is a separate service from `tapiz-services`; a feature whose service is not configured does
+not work, the rest of the product does.
+
+| Part | Used for | API settings | Web settings |
+|---|---|---|---|
+| MySQL + Valkey | all data, sessions, attendance and quiz buffers | `DB_*`, `VALKEY_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `CLIENT_URL` | `VITE_TAPIZ_REST_API_URL` |
+| `storage` | every uploaded file, document and slide bodies | `STORAGE_SERVICE_URL`, `STORAGE_SERVICE_SECRET` | `VITE_TAPIZ_STORAGE_API_URL` (admin screens) |
+| `mail` | 2FA codes, password reset, student credentials, notifications | `MAIL_SERVICE_URL`, `MAIL_SERVICE_SECRET` | |
+| `pdf`, `excel` | exports and invoices; they accept only a signed-in user, so they need the same `JWT_SECRET` | `PDF_SERVICE_URL`, `PDF_SERVICE_SECRET`, `EXCEL_SERVICE_URL` | `VITE_TAPIZ_PDF_API_URL`, `VITE_TAPIZ_EXCEL_API_URL` |
+| `mailbox` (optional) | webmail inside the product | `MAILBOX_SERVICE_URL`, `MAILBOX_SERVICE_SECRET` | |
+
+The full list of variables is in [`apps/api/.env.example`](apps/api/.env.example). Scheduled
+jobs (attendance and quiz flush, digests, retention) are run by the workflows in
+`.github/workflows`; a self-hosted instance has to call the same endpoints with `CRON_SECRET`.
 
 ## Schema changes
 

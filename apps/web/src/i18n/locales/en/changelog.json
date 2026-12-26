@@ -221,5 +221,8 @@
   "v2_300726_shared_subject_materials": "Documents and presentations are now shared across everyone teaching a subject. Colleagues see each other's files and can edit them, unless a file is shared as view only.",
   "v2_300726_dialog_actions": "Dialog buttons now stay in place at the bottom, so you no longer have to scroll to the end of a long dialog to confirm.",
   "v2_300726_flashcards_labels": "Fixed missing labels on the flashcards tab.",
-  "v2_300726_landing_refresh": "A refreshed look and clearer wording on the home page."
+  "v2_300726_landing_refresh": "A refreshed look and clearer wording on the home page.",
+  "v2_261226_design": "A new design: the semester timeline, your next task and deadlines in one place, with simpler navigation and a new home page.",
+  "v2_261226_points": "The points page now shows the path to a grade and the points for each part.",
+  "v2_261226_brand": "Tapiz LMS is now developed and maintained by Stative Software Solutions."
 }

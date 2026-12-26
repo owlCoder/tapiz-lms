@@ -221,5 +221,8 @@
   "v2_300726_shared_subject_materials": "A dokumentumokat és a bemutatókat mostantól közösen használja mindenki, aki az adott tárgyat tanítja. A kollégák látják és szerkeszthetik egymás fájljait, kivéve ha egy fájl csak megtekintésre van megosztva.",
   "v2_300726_dialog_actions": "A párbeszédablakok gombjai mostantól alul maradnak, így nem kell a végéig görgetni a megerősítéshez.",
   "v2_300726_flashcards_labels": "Javítottuk a tanulókártyák fülén hiányzó feliratokat.",
-  "v2_300726_landing_refresh": "Frissített megjelenés és érthetőbb szövegek a kezdőlapon."
+  "v2_300726_landing_refresh": "Frissített megjelenés és érthetőbb szövegek a kezdőlapon.",
+  "v2_261226_design": "Új megjelenés: a félév menete, a következő teendő és a határidők egy helyen, egyszerűbb navigációval és új kezdőoldallal.",
+  "v2_261226_points": "A pontok oldalán mostantól látható a jegyhez vezető út és a részenkénti pontszám.",
+  "v2_261226_brand": "A Tapiz LMS-t mostantól a Stative Software Solutions fejleszti és tartja karban."
 }
