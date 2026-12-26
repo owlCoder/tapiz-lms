@@ -12,7 +12,7 @@ this switch only changes which runtime serves traffic and holds write authority.
 
 - The VPS stack is running in standby (`RUNTIME_KIND=vps`, `ACTIVE_WRITE_RUNTIME`
   still pointing at `serverless`) with `.env` carrying the **same** JWT/refresh/
-  WebAuthn/`CRON_SECRET` values as Vercel, the `DB_*`/`DB_SSL_CA`/
+  `CRON_SECRET` values as Vercel, the `DB_*`/`DB_SSL_CA`/
   `VALKEY_URL` values, and the VPS egress IP in Aiven's allowed-IP lists.
   Health checks pass and the lanes connect to MySQL over verified TLS.
 - A stable VPS API hostname with valid TLS is provisioned.

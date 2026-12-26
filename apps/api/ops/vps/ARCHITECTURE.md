@@ -169,12 +169,12 @@ Writing these down is not authorization to run them.
   (`ACTIVE_WRITE_RUNTIME` flipped, confirmed by a real `RUNTIME_STANDBY` 503)
   *before* the new runtime is promoted. Zero writers briefly is safe; two writers
   is not.
-- Preserve authentication secrets (JWT, refresh, OAuth, WebAuthn, `CRON_SECRET`)
+- Preserve authentication secrets (JWT, refresh, `CRON_SECRET`)
   verbatim between runtimes; rotating any logs out every session and breaks OAuth
   clients. Rotate later, deliberately.
 - Before moving `api.tapiz.site` or `LMS_API_BASE_URL`, verify on a temporary
   hostname: health, login, refresh, QR scan, quiz flush, CORS origins
-  (`CLIENT_URL`), WebAuthn RP ID/origins, OAuth redirect URLs, external-service
+  (`CLIENT_URL`), external-service
   endpoints and public TLS through Caddy.
 - Schema changes are a separate, approved step (`npm run db:migrate` from
   `apps/api`); never run them as part of a season switch. Migrate first, then

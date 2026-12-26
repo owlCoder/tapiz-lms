@@ -89,7 +89,7 @@ There is no data migration step. The data already lives in Aiven MySQL and both
 runtimes connect to it. Activation is the seasonal switch in
 [RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md): provision the host (firewall
 to SSH and HTTP/HTTPS, Docker), fill `.env` from `env.example` with the **same
-secrets as the current runtime** (JWT, OAuth, WebAuthn, `CRON_SECRET`) plus the
+secrets as the current runtime** (JWT, `CRON_SECRET`) plus the
 `DB_*`/`DB_SSL_CA`/`VALKEY_URL` values, allow the VPS egress IP in Aiven's allowed
 IP list, validate on a temporary hostname, then hand over write authority.
 Backups and restore verification: [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).

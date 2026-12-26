@@ -23,7 +23,7 @@ restorable, and what must never be done without a separate approval.
 |---|---|---|
 | MySQL (`DB_NAME`) | Aiven managed backups and point-in-time recovery (PITR) | Retention, backup frequency and PITR window depend on the plan: **verify on the Aiven plan.** |
 | Valkey | Aiven managed service | Holds pending attendance/quiz buffers and assistant locks; confirm durability settings per `VALKEY-CONFIG.md`. Flush before any planned maintenance. |
-| Secrets (JWT, OAuth, WebAuthn, `CRON_SECRET`) | Owner's secret store (not this repo) | Losing them logs out every session; restore them verbatim, never regenerate during an incident. |
+| Secrets (JWT, `CRON_SECRET`) | Owner's secret store (not this repo) | Losing them logs out every session; restore them verbatim, never regenerate during an incident. |
 | VPS | Nothing to back up | Stateless: images plus `.env`. Caddy's `caddy_data` volume only caches certificates. |
 
 ## Verification restore (optional, periodic, non-destructive)

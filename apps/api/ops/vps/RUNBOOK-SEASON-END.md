@@ -12,7 +12,7 @@ changes which runtime serves traffic and holds write authority.
 ## Preconditions (must all hold before starting)
 
 - The Vercel API deploy is healthy and reachable, and its env is prepared: same
-  `JWT_SECRET`/`JWT_REFRESH_SECRET`/WebAuthn/`CRON_SECRET` as the VPS
+  `JWT_SECRET`/`JWT_REFRESH_SECRET`/`CRON_SECRET` as the VPS
   (rotating at switch time logs out every session), the same `DB_*`/`DB_SSL_CA`
   and `VALKEY_URL` (shared Aiven services).
 - Aiven MySQL is reachable from Vercel, and Vercel's pools plus the standby VPS
