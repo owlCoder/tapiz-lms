@@ -318,7 +318,7 @@ function WorkCalendarGrid({
   return (
     <Surface
       radius="xl"
-      className="relative overflow-hidden border-border/50 bg-ink-200/95 shadow-sm"
+      className="relative overflow-hidden bg-ink-200/95"
     >
       <div className="relative flex items-center justify-between px-4 pb-2 pt-4">
         <div className="flex items-center gap-2">

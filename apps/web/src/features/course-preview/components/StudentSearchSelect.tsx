@@ -32,7 +32,7 @@ export function StudentSearchSelect({ students, value, onChange, placeholder }: 
         className="h-10 w-full rounded-lg border border-border bg-ink-200 py-2 pl-9 pr-3 text-xs-plus text-txt-1 outline-none transition placeholder:text-txt-4 focus:border-txt-1 focus:ring-2 focus:ring-txt-1/10"
       />
       {open ? (
-        <div role="listbox" className="absolute z-30 mt-2 max-h-72 w-full overflow-auto rounded-xl border border-border/70 bg-ink-200 p-1.5 shadow-xl">
+        <div role="listbox" className="absolute z-30 mt-2 max-h-72 w-full overflow-auto tapiz-card p-1.5">
           {filtered.length ? filtered.map((student) => {
             const active = String(student.id) === value;
             return <button key={student.id} type="button" role="option" aria-selected={active} onMouseDown={(event) => event.preventDefault()} onClick={() => { onChange(String(student.id)); setOpen(false); setQuery(""); }} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "text-txt-2 hover:bg-ink-300"}`}><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink-100"><User size={14} /></span><span className="min-w-0 flex-1 truncate text-xs-plus font-medium">{student.label}</span>{active ? <Check size={14} /> : null}</button>;

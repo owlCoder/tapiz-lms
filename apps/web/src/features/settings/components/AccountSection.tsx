@@ -144,7 +144,7 @@ export function AccountSection() {
         // The page subtitle already shows the account description; students would see it twice.
         description={isAssistant ? t("profile.descAssistant") : undefined}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
             <div className="grid size-14 shrink-0 place-items-center rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-sm font-bold text-txt-1">
               {initials}
@@ -234,7 +234,7 @@ export function AccountSection() {
         title={t("account.institutionTitle")}
         description={t("account.institutionDesc")}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <div className="flex items-center gap-4 px-5 py-5">
             <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-border-hi bg-ink-100">
               {user?.facultyLogoUrl ? (

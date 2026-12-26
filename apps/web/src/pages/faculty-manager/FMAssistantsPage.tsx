@@ -144,7 +144,7 @@ export default function FMAssistantsPage() {
 
         <section>
           <SectionHeader title={t("fm.assistants.section")} />
-          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
+          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="tapiz-table-head">

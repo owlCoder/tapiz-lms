@@ -46,7 +46,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
                   return (
                     <div key={week.key} className="relative pl-12">
                       <span className="absolute left-0 top-4 z-10 flex size-10 items-center justify-center rounded-xl border border-(--tapiz-selected-border) bg-ink-100 text-primary-300 shadow-sm"><CalendarWeek size={17} /></span>
-                      <Surface variant="muted" radius="lg" padding="md" className="border border-border/60">
+                      <Surface variant="muted" radius="lg" padding="md" className="">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-primary-300">{t("map.week", { value: week.weekNumber })}</p>
@@ -77,7 +77,7 @@ export function CourseStructureMap({ workspace, saving, onEdit, onSave }: Props)
       </Surface>
 
       <SectionCard title={t("map.addTitle")} description={t("map.addDescription")} action={<StatusBadge variant="info" label={String(prerequisites.length)} />}>
-        <Surface variant="muted" radius="lg" padding="md" className="border border-border/50">
+        <Surface variant="muted" radius="lg" padding="md" className="">
           <div className="grid min-w-0 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_160px]">
             <label className="min-w-0 space-y-1.5 text-xs font-semibold text-txt-3"><span>{t("map.from")}</span><Combobox className="w-full" value={from} onChange={(event) => setFrom(event.target.value)} options={options} placeholder={t("map.chooseContent")} /></label>
             <span className="mb-1 hidden size-9 items-center justify-center rounded-lg border border-border bg-ink-100 text-primary-300 lg:flex"><Link2 size={15} /></span>

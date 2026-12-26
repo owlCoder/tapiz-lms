@@ -32,7 +32,7 @@ export function TemplateCopyOptions({ options, preview, loading, failed, onRetry
   };
 
   return (
-    <div className="space-y-2 rounded-xl border border-border/60 bg-ink-200 p-3">
+    <div className="space-y-2 tapiz-card p-3">
       <div>
         <p className="text-sm font-semibold text-txt-1">{t("form.templateCopyTitle")}</p>
         <p className="mt-0.5 text-xs text-txt-3">{t("form.templateCopyHint")}</p>

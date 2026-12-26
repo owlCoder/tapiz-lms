@@ -36,7 +36,7 @@ export function MailWorkspace() {
               key={name}
               type="button"
               onClick={() => workspace.setShowAddAccount(true)}
-              className="flex items-center gap-3 rounded-xl border border-border/60 bg-ink-200 p-3.5 text-left transition-colors hover:border-border-hi hover:bg-ink-300/50"
+              className="flex items-center gap-3 tapiz-card p-3.5 text-left transition-colors hover:border-border-hi hover:bg-ink-300/50"
             >
               <span className="tapiz-icon-tile flex size-10 shrink-0 items-center justify-center rounded-xl">{icon}</span>
               <span className="text-sm font-semibold text-txt-1">{name}</span>

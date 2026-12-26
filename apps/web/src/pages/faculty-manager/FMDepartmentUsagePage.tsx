@@ -66,7 +66,7 @@ export default function FMDepartmentUsagePage() {
       <section>
         <SectionHeader title={t("departmentUsage.title")} />
 
-        <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
+        <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-160 w-full text-left border-collapse">
               <thead>

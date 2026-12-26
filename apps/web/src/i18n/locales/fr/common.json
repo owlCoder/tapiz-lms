@@ -197,7 +197,6 @@
   "commandPalette": {
     "placeholder": "Rechercher une page, un terme...",
     "noResults": "Aucun résultat",
-    "typeToSearch": "Tapez pour rechercher",
     "recent": "Récent",
     "suggested": "Suggéré",
     "navigate": "naviguer",
@@ -215,7 +214,8 @@
         "fr": "Changer la langue en français",
         "hu": "Changer la langue en hongrois"
       }
-    }
+    },
+    "pages": "Pages"
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · paramètres",

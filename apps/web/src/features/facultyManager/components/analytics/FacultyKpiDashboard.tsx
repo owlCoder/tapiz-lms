@@ -30,7 +30,7 @@ export function FacultyKpiDashboard() {
           <div className="mb-2 text-xs font-semibold text-txt-3">
             {t("fm.kpiDashboard.subjectActivityTitle")}
           </div>
-          <Surface radius="xl" padding="none" className="overflow-hidden border-border/60 shadow-sm">
+          <Surface radius="xl" padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="tapiz-table-head">
@@ -76,7 +76,7 @@ export function FacultyKpiDashboard() {
 
 function KpiCard({ label, value, icon }: { label: string; value: number; icon: ReactElement<{ size?: number }> }) {
   return (
-    <Surface radius="xl" padding="md" className="relative isolate overflow-hidden border-border/60 shadow-sm">
+    <Surface radius="xl" padding="md" className="relative isolate overflow-hidden">
       <TileDoodle icon={icon} />
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
       <div className="mt-1 text-xs font-semibold text-txt-3">{label}</div>

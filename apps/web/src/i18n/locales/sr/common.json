@@ -197,7 +197,6 @@
   "commandPalette": {
     "placeholder": "Pretražite stranicu, pojam...",
     "noResults": "Nema rezultata",
-    "typeToSearch": "Ukucajte za pretragu stranica",
     "recent": "Nedavno",
     "suggested": "Preporučeno",
     "navigate": "navigacija",
@@ -215,7 +214,8 @@
         "fr": "Promeni jezik na francuski",
         "hu": "Promeni jezik na mađarski"
       }
-    }
+    },
+    "pages": "Stranice"
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · podešavanje",

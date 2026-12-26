@@ -27,7 +27,7 @@ export function LanguageSection() {
       <SettingsPageSection
         title={tSettings("language.displayTitle")}
       >
-        <div className="settings-surface rounded-2xl border border-border/55 bg-ink-000/42 p-4 shadow-sm sm:p-5">
+        <div className="tapiz-card p-4 sm:p-5">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] sm:items-center">
             <div className="flex min-w-0 items-start gap-3">
             <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">

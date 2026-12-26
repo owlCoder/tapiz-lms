@@ -197,7 +197,6 @@
   "commandPalette": {
     "placeholder": "Search pages, terms...",
     "noResults": "No results found",
-    "typeToSearch": "Type to search pages",
     "recent": "Recent",
     "suggested": "Suggested",
     "navigate": "navigate",
@@ -215,7 +214,8 @@
         "fr": "Switch language to French",
         "hu": "Switch language to Hungarian"
       }
-    }
+    },
+    "pages": "Pages"
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · settings",

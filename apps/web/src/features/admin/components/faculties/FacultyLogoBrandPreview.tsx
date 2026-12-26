@@ -16,7 +16,7 @@ export function FacultyLogoBrandPreview({ logoSrc, facultyName }: Props) {
     <div className="flex flex-col gap-4">
       <div>
         <p className="text-xs font-semibold text-txt-3 mb-1.5">{t("faculties.logo.previewNavbarLabel")}</p>
-        <Surface radius="lg" padding="none" className="overflow-hidden border-border/50">
+        <Surface radius="lg" padding="none" className="overflow-hidden">
           <div className="flex items-center gap-2.5 px-4 py-2.5 border-b border-border bg-ink-100">
             <img src={logoSrc} alt="" className="h-7 w-auto max-w-10 object-contain" />
             <span className="font-display text-sm font-bold text-txt-1">
@@ -29,7 +29,7 @@ export function FacultyLogoBrandPreview({ logoSrc, facultyName }: Props) {
 
       <div>
         <p className="text-xs font-semibold text-txt-3 mb-1.5">{t("faculties.logo.previewSidebarLabel")}</p>
-        <Surface radius="lg" padding="none" className="overflow-hidden border-border/50">
+        <Surface radius="lg" padding="none" className="overflow-hidden">
           <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-border">
             <img src={logoSrc} alt="" className="h-8 w-auto max-w-10 object-contain" />
             <span className="flex min-w-0 flex-col">

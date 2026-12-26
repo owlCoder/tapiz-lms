@@ -36,7 +36,7 @@ export function PublishedFlashcardSetDetail({ set, onClose }: PublishedFlashcard
       ) : (
         <ol className="space-y-2">
           {cards.map((card, index) => (
-            <li key={card.id} className="rounded-xl border border-border/60 bg-ink-200 p-4">
+            <li key={card.id} className="tapiz-card p-4">
               <p className="text-2xs font-semibold text-txt-4">
                 {t("published.cardIndex", { index: index + 1, total: cards.length })}
               </p>

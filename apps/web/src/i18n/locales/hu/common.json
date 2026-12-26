@@ -197,7 +197,6 @@
   "commandPalette": {
     "placeholder": "Keresse az oldalt, fogalmat...",
     "noResults": "Nincs találat",
-    "typeToSearch": "Írjon a kereséshez",
     "recent": "Legutóbbi",
     "suggested": "Ajánlott",
     "navigate": "navigálás",
@@ -215,7 +214,8 @@
         "fr": "Nyelv váltása franciára",
         "hu": "Nyelv váltása magyarra"
       }
-    }
+    },
+    "pages": "Oldalak"
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · beállítások",

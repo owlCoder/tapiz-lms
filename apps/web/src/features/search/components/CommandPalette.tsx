@@ -12,6 +12,9 @@ import { useSearchExtras } from "../hooks/useSearchExtras";
 import { useCommands } from "../hooks/useCommands";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Search, X, Clock, ArrowRight, Zap } from "@tapizlabs/ui";
+import { CommandPaletteRow } from "./CommandPaletteRow";
+import { groupResults, type ResultSection } from "./groupResults";
+import "./command-palette.css";
 import type { NavEntry } from "../../../types/NavItem";
 import { createPortal } from "react-dom";
 
@@ -52,7 +55,7 @@ export function CommandPalette({ navItems }: Props) {
     });
   }, [query, navResults, extraResults, commandResults]);
 
-  // Suggested items when no query - first 5 nav items
+  // Every destination, offered as shortcuts before anything is typed
   const allFlat = useMemo<SearchResult[]>(() => {
     const out: SearchResult[] = [];
     for (const entry of navItems) {
@@ -64,11 +67,21 @@ export function CommandPalette({ navItems }: Props) {
 
   const showRecent = !query && recentSearches.length > 0;
 
-  const displayItems: SearchResult[] = useMemo(() => {
-    if (query) return results;
-    if (showRecent) return recentSearches.map((label) => allFlat.find((r) => r.label === label) ?? { label, to: "" });
-    return allFlat.slice(0, 5);
-  }, [query, results, showRecent, recentSearches, allFlat]);
+  const sections = useMemo<ResultSection[]>(() => {
+    if (query) {
+      return groupResults(results, (item) => item.group ?? t(item.run ? "commandPalette.commandsGroup" : "commandPalette.pages"));
+    }
+    const out: ResultSection[] = [];
+    if (showRecent) {
+      const recent = recentSearches.flatMap((label) => allFlat.filter((r) => r.label === label).slice(0, 1));
+      if (recent.length) out.push({ title: t("commandPalette.recent"), items: recent });
+    }
+    out.push({ title: t("commandPalette.suggested"), items: allFlat.slice(0, 8) });
+    return out;
+  }, [query, results, showRecent, recentSearches, allFlat, t]);
+
+  // The arrow keys walk the rows in the order they are drawn.
+  const ordered = useMemo(() => sections.flatMap((section) => section.items), [sections]);
 
   useEffect(() => {
     if (!open) return;
@@ -91,117 +104,85 @@ export function CommandPalette({ navItems }: Props) {
   }, [query, addRecent, setOpen, navigate]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setActiveIdx((i) => Math.min(i + 1, displayItems.length - 1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActiveIdx((i) => Math.min(i + 1, ordered.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActiveIdx((i) => Math.max(i - 1, 0)); }
-    else if (e.key === "Enter") { const item = displayItems[activeIdx]; if (item) navigate_to(item); }
+    else if (e.key === "Enter") { const item = ordered[activeIdx]; if (item) navigate_to(item); }
     else if (e.key === "Escape") { setOpen(false); }
   };
 
   if (!open) return null;
 
-  const sectionLabel = query
-    ? null
-    : showRecent
-      ? t("commandPalette.recent")
-      : t("commandPalette.suggested");
+  const recentTitle = t("commandPalette.recent");
 
   return createPortal(
     <div
-      className="tapiz-backdrop fixed inset-0 z-90 flex items-start justify-center overflow-y-auto px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-0 sm:pb-[12vh]"
-      style={{ paddingTop: "clamp(5vh, 10vh, 12vh)" }}
+      className="tapiz-backdrop fixed inset-0 z-90 flex items-start justify-center overflow-y-auto px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-[clamp(2rem,10vh,7rem)] sm:pb-[12vh]"
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="tapiz-dialog relative flex w-full max-w-150 flex-col overflow-hidden animate-scale-in">
-
-        {/* Input row */}
-        <div className="tapiz-dialog-head relative flex items-center gap-3 p-4">
-          <span className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-            <Search size={16} />
-          </span>
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={t("commandPalette.placeholder")}
-            className="cmd-input input-bare flex-1 border-none bg-transparent text-base text-txt-1 outline-none"
-          />
-          {query ? (
-            <button type="button" onClick={() => setQuery("")} className="shrink-0 leading-none text-txt-4 transition-colors hover:text-txt-2">
-              <X size={13} />
-            </button>
-          ) : null}
-          <kbd className="shrink-0 rounded-md border border-(--tapiz-card-border) bg-ink-300 px-2 py-0.5 font-mono text-2xs font-medium text-txt-3">
-            Esc
-          </kbd>
-        </div>
-
-        {/* Section label */}
-        {sectionLabel ? (
-          <div className="flex items-center justify-between px-4 pb-1 pt-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-txt-4">
-              {sectionLabel}
-            </span>
-            {showRecent ? (
-              <button type="button" onClick={() => clearRecent()} className="leading-none text-txt-4 transition-colors hover:text-txt-2">
-                <X size={11} />
+      <div role="dialog" aria-modal="true" aria-label={t("commandPalette.placeholder")} className="palette tapiz-dialog animate-scale-in">
+        <div className="palette-head">
+          <div className="palette-field">
+            <Search size={20} aria-hidden="true" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setActiveIdx(0); }}
+              onKeyDown={handleKeyDown}
+              placeholder={t("commandPalette.placeholder")}
+              aria-label={t("commandPalette.placeholder")}
+              className="input-bare"
+            />
+            {query ? (
+              <button type="button" onClick={() => { setQuery(""); setActiveIdx(0); }} aria-label={t("common.clearSearch")} className="palette-clear">
+                <X size={15} />
               </button>
             ) : null}
+            <kbd className="palette-key">Esc</kbd>
           </div>
-        ) : null}
+        </div>
 
-        {/* Results */}
-        <div className="max-h-100 overflow-y-auto p-2">
-          {displayItems.length === 0 ? (
-            <div className="py-10 text-center text-sm text-txt-4">
+        <div className="palette-body">
+          {ordered.length === 0 ? (
+            <div className="palette-empty">
+              <span className="tapiz-icon-tile size-12 rounded-2xl"><Search size={20} /></span>
               {t("commandPalette.noResults")}
             </div>
           ) : null}
 
-          {displayItems.map((item, i) => {
-            const isActive = i === activeIdx;
-            const icon = (!query && showRecent)
-              ? <Clock size={14} />
-              : item.run
-                ? <Zap size={14} />
-                : (item.icon ?? <ArrowRight size={14} />);
+          {sections.map((section, s) => {
+            const offset = sections.slice(0, s).reduce((sum, previous) => sum + previous.items.length, 0);
+            const isRecent = !query && section.title === recentTitle;
             return (
-              <button
-                key={item.id ?? item.to ?? item.label}
-                type="button"
-                onMouseEnter={() => setActiveIdx(i)}
-                onClick={() => navigate_to(item)}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}
-              >
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "tapiz-icon-tile" : "bg-ink-300/70 text-txt-3"}`}>
-                  {icon}
-                </span>
-                <span className="flex-1 flex items-baseline gap-2">
-                  <span className={`text-sm font-medium ${isActive ? "text-txt-1" : "text-txt-2"}`}>
-                    {item.label}
-                  </span>
-                  {item.group && (
-                    <span className="text-xs text-txt-4">
-                      {item.group}
-                    </span>
-                  )}
-                </span>
-                {isActive ? <ArrowRight size={13} className="shrink-0 text-primary-300" /> : null}
-              </button>
+              <section key={section.title}>
+                <h2 className="palette-section">
+                  {section.title}
+                  {isRecent ? (
+                    <button type="button" onClick={() => clearRecent()} aria-label={t("common.clearSearch")}>
+                      <X size={13} />
+                    </button>
+                  ) : null}
+                </h2>
+                <div className={`palette-list ${query ? "" : "is-grid"}`}>
+                  {section.items.map((item, i) => (
+                    <CommandPaletteRow
+                      key={item.id ?? item.to}
+                      label={item.label}
+                      icon={isRecent ? <Clock size={16} /> : item.run ? <Zap size={16} /> : (item.icon ?? <ArrowRight size={16} />)}
+                      active={offset + i === activeIdx}
+                      onHover={() => setActiveIdx(offset + i)}
+                      onSelect={() => navigate_to(item)}
+                    />
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>
 
-        {/* Footer */}
-        <div className="tapiz-dialog-foot flex items-center gap-4 px-4 py-2.5">
-          {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
-            <span key={key} className="flex items-center gap-1.5">
-              <kbd className="rounded-md border border-(--tapiz-card-border) bg-ink-300 px-1.5 py-0.5 font-mono text-2xs font-medium text-txt-3">
-                {key}
-              </kbd>
-              <span className="text-xs text-txt-4">{label}</span>
-            </span>
-          ))}
+        <div className="palette-foot">
+          <span><kbd className="palette-key">↑↓</kbd>{t("commandPalette.navigate")}</span>
+          <span><kbd className="palette-key">↵</kbd>{t("commandPalette.select")}</span>
+          <span><kbd className="palette-key">Ctrl K</kbd>{t("sidebar.search")}</span>
         </div>
       </div>
     </div>,

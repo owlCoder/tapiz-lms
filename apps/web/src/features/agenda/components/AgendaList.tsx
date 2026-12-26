@@ -20,7 +20,7 @@ export function AgendaList({ items }: { items: AgendaItemDto[] }) {
   return <div className="space-y-5">
     {Array.from(grouped, ([date, dayItems]) => <section key={date} className="space-y-2">
       <h2 className="px-1 text-sm font-semibold capitalize text-txt-2">{date}</h2>
-      <Surface radius="xl" padding="none" className="overflow-hidden border-border/60">
+      <Surface radius="xl" padding="none" className="overflow-hidden">
         {dayItems.map((item, index) => <div key={item.id} className={`flex flex-wrap items-center gap-3 p-3 ${index > 0 ? "border-t border-border/50" : ""}`}>
           <div className="min-w-20 text-sm font-medium text-txt-2">{new Date(item.startsAt).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" })}</div>
           <div className="min-w-0 flex-1">

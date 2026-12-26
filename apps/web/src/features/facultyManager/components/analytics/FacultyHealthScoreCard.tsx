@@ -29,7 +29,7 @@ export function FacultyHealthScoreCard() {
 
   return (
     <div className="space-y-4">
-      <Surface radius="xl" className="flex flex-col gap-4 border-border/60 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <Surface radius="xl" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="text-xs font-semibold text-txt-3">{t("fm.healthScore.title")}</div>
           <p className="mt-1 max-w-md text-sm text-txt-4">{t("fm.healthScore.subtitle")}</p>
@@ -52,7 +52,7 @@ export function FacultyHealthScoreCard() {
 function SubScoreCell({ label, detailLabel, sub }: { label: string; detailLabel: string; sub: HealthSubScore }) {
   const barColor = sub.score >= 75 ? "bg-good" : sub.score >= 50 ? "bg-warning" : "bg-warn";
   return (
-    <Surface radius="xl" padding="md" className="flex flex-col gap-1.5 border-border/60 shadow-sm">
+    <Surface radius="xl" padding="md" className="flex flex-col gap-1.5">
       <div className="text-xs font-semibold text-txt-3">{label}</div>
       <div className="font-display text-2xl font-bold leading-none text-txt-1">{Math.round(sub.score)}</div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-300">

@@ -49,7 +49,7 @@ export function SubmissionRow({
   };
 
   return (
-    <div className={`rounded-xl border bg-ink-200 shadow-sm ${isFlagged ? "border-warning/40" : "border-border/60"}`}>
+    <div className={`tapiz-card ${isFlagged ? "border-warning/40" : "border-border/60"}`}>
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>

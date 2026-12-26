@@ -52,7 +52,7 @@ export default function IntegrationCatalogPage() {
     const isBuiltIn = entry.kind === "built_in_export";
 
     return (
-      <Surface key={entry.provider} radius="xl" padding="md" className="group relative isolate h-full overflow-hidden border border-border/60 shadow-sm transition-shadow hover:shadow-md">
+      <Surface key={entry.provider} radius="xl" padding="md" className="group relative isolate h-full overflow-hidden transition-shadow hover:shadow-md">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-primary-300">
           <span className="absolute -right-10 bottom-8 size-32 rounded-full bg-(--tapiz-selected-soft) blur-2xl" />
         </div>

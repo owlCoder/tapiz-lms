@@ -14,7 +14,7 @@ export function QuizHealthList({ quizzes }: { quizzes: CourseHealthResult["quizz
   const safePage = Math.min(page, totalPages);
   const visibleQuizzes = quizzes.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   return (
-    <Surface radius="xl" padding="none" className="overflow-hidden border-border/60">
+    <Surface radius="xl" padding="none" className="overflow-hidden">
       <div className="border-b border-border/60 p-5">
         <div className="flex items-center gap-3"><Activity size={19} className="text-signal-400" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.quizzes.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.quizzes.subtitle")}</p></div><Badge variant="muted">{quizzes.length}</Badge></div>
       </div>

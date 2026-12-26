@@ -15,8 +15,8 @@ export function SettingsPageSection({
 }) {
   return (
     <section
-      className={`settings-page-section mb-4 rounded-2xl border p-5 shadow-sm last:mb-0 sm:p-6 ${
-        danger ? "border-warn/30 bg-warn/4" : "border-border/60 bg-ink-200"
+      className={`settings-page-section mb-5 p-5 last:mb-0 sm:p-6 ${
+        danger ? "rounded-2xl border-2 border-warn/40 bg-warn/4" : "tapiz-card"
       }`}
     >
       <header className="mb-5">

@@ -29,7 +29,7 @@ export function SettingsNav({ groups, activeId, onSelect, variant, emptyLabel }:
             {group.label}
           </p>
 
-          <ul className={variant === "list" ? "overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm" : "flex flex-col gap-0.5"}>
+          <ul className={variant === "list" ? "overflow-hidden tapiz-card" : "flex flex-col gap-0.5"}>
             {group.sections.map((section) => {
               const active = section.id === activeId;
               if (variant === "list") {

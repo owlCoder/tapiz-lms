@@ -66,7 +66,7 @@ export function CoursePreviewPanel({ subjectId }: { subjectId: number }) {
       />
       {preview.isLoading ? <PageLoadingState size="compact" /> : null}
       {preview.isError ? (
-        <Surface radius="xl" className="border border-warn/30 text-sm text-warn">{t("error")}</Surface>
+        <Surface radius="xl" className="border-warn/30 text-sm text-warn">{t("error")}</Surface>
       ) : null}
       {preview.data ? (
         <>

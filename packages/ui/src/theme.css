@@ -590,18 +590,33 @@ html:root.dark {
   --tapiz-btn-secondary-bg-hover: var(--color-ink-300);
 }
 
-/* Flat surfaces: one hairline and a quiet shadow, no corner glows. */
+/* Editorial edge, shared with the public pages: an ink outline and a solid offset
+   shadow. `--tapiz-edge` draws cards and overlays, `--tapiz-line` divides inside them. */
+html:root:not(.dark) {
+  --tapiz-edge: #101112;
+  --tapiz-edge-soft: #dcdcd3;
+  --tapiz-tile-bg: #101112;
+  --tapiz-tile-fg: #c6ff3d;
+}
+html:root.dark {
+  --tapiz-edge: #565a5f;
+  --tapiz-edge-soft: #2c2e30;
+  --tapiz-tile-bg: #26282a;
+  --tapiz-tile-fg: #c6ff3d;
+}
 html:root, html:root:not(.dark), html:root.dark {
-  --tapiz-radius-card: 0.875rem;
+  --tapiz-edge-width: 1.5px;
+  --tapiz-tile-border: transparent;
+  --tapiz-card-border: var(--tapiz-edge);
+  --tapiz-card-border-hover: var(--tapiz-edge);
+  --tapiz-card-shadow: 0 4px 0 var(--tapiz-edge);
+  --tapiz-card-shadow-hover: 0 6px 0 var(--tapiz-edge);
+  --tapiz-overlay-shadow: 0 8px 0 var(--tapiz-edge), 0 30px 60px -24px rgb(0 0 0 / 0.45);
+  --tapiz-radius-card: 1.125rem;
   --tapiz-radius-control: 0.625rem;
   --tapiz-radius-sheet: 1rem;
   --tapiz-header-bg: var(--tapiz-card-bg);
   --tapiz-border-focus: var(--color-txt-1);
-}
-html:root:not(.dark) {
-  --tapiz-card-shadow: 0 1px 2px rgb(16 17 18 / 0.06), 0 4px 14px rgb(16 17 18 / 0.05);
-  --tapiz-card-shadow-hover: 0 2px 4px rgb(16 17 18 / 0.08), 0 10px 24px rgb(16 17 18 / 0.08);
-  --tapiz-card-border-hover: var(--color-border-hi);
 }
 
 @layer base {
@@ -699,16 +714,15 @@ html:root:not(.dark) {
   }
 
   table { color: var(--tapiz-text-secondary) !important; }
-  thead, thead tr { background-color: var(--tapiz-bg-surface-muted) !important; }
+  thead, thead tr { background-color: var(--color-ink-300) !important; }
   thead th {
-    background-color: var(--tapiz-bg-surface-muted) !important;
-    color: var(--tapiz-text-muted) !important;
-    border-color: var(--tapiz-border-subtle) !important;
+    background-color: var(--color-ink-300) !important;
+    color: var(--tapiz-text-primary) !important;
+    border-color: var(--tapiz-edge-soft) !important;
     font-family: var(--font-body);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    font-weight: 750;
   }
   tbody tr { background-color: var(--tapiz-bg-surface) !important; border-color: var(--tapiz-border-subtle) !important; }
   tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--tapiz-bg-surface-muted) 36%, var(--tapiz-bg-surface)) !important; }
@@ -756,11 +770,33 @@ html:root:not(.dark) {
   pointer-events: none;
 }
 
+.tapiz-page-title {
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--tapiz-text-primary);
+}
+
+/* A Surface's outline. A card inside a card is divided with a hairline and casts no
+   shadow, so only the outer level carries the editorial edge. */
+/* In the components layer, so a tone utility (`border-warn/30`) still wins. */
+@layer components {
+  .tapiz-surface-edge {
+    border: var(--tapiz-edge-width) solid var(--tapiz-card-border);
+  }
+}
+:is(.tapiz-surface-edge, .tapiz-card, .tapiz-dialog) :is(.tapiz-surface-edge, .tapiz-card) {
+  border-width: 1px;
+  border-color: var(--tapiz-edge-soft);
+  box-shadow: none;
+}
+
 /* Content card: the one card recipe for page sections, lists and tiles. */
 @utility tapiz-card {
   border-radius: var(--tapiz-radius-card);
   background: var(--tapiz-card-bg);
-  border: 1px solid var(--tapiz-card-border);
+  border: var(--tapiz-edge-width) solid var(--tapiz-card-border);
   box-shadow: var(--tapiz-card-shadow);
 }
 
@@ -774,12 +810,12 @@ html:root:not(.dark) {
 
 /* Table header band and row hover shared by DataTable and hand-built tables. */
 @utility tapiz-table-head {
-  background: color-mix(in srgb, var(--tapiz-bg-surface-muted) 60%, var(--tapiz-bg-surface));
-  border-bottom: 1px solid var(--tapiz-card-border);
+  background: var(--color-ink-300);
+  border-bottom: var(--tapiz-edge-width) solid var(--tapiz-edge);
 }
 
 @utility tapiz-table-row {
-  border-bottom: 1px solid var(--tapiz-card-border);
+  border-bottom: 1px solid var(--tapiz-edge-soft);
   transition: background-color 0.2s var(--ease-editorial);
   &:last-child { border-bottom: 0; }
   &:hover { background: color-mix(in srgb, var(--tapiz-bg-surface-muted) 70%, var(--tapiz-bg-surface)); }
@@ -855,21 +891,19 @@ html:root:not(.dark) {
 
 @utility tapiz-dialog {
   background: var(--color-ink-200);
-  border: 1px solid var(--tapiz-card-border);
-  border-radius: var(--tapiz-radius-card);
-  box-shadow: var(--tapiz-card-shadow), var(--tapiz-shadow-lg);
+  border: 2px solid var(--tapiz-edge);
+  border-radius: 1.25rem;
+  box-shadow: var(--tapiz-overlay-shadow);
 }
 
 @utility tapiz-dialog-head {
-  background:
-    radial-gradient(120% 220% at 100% 0%, color-mix(in srgb, var(--tapiz-accent) 7%, transparent) 0%, transparent 55%),
-    transparent;
-  border-bottom: 1px solid var(--tapiz-card-border);
+  background: transparent;
+  border-bottom: 1px solid var(--tapiz-edge-soft);
 }
 
 @utility tapiz-dialog-foot {
-  background: color-mix(in srgb, var(--color-ink-300) 45%, var(--color-ink-200));
-  border-top: 1px solid var(--tapiz-card-border);
+  background: var(--color-ink-100);
+  border-top: 1px solid var(--tapiz-edge-soft);
 }
 
 /* App frame + sheet: the authenticated shell mirrors the landing frame. */
@@ -898,20 +932,22 @@ html:root:not(.dark) {
   color: var(--tapiz-ink);
   font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 650;
-  border: 1px solid var(--tapiz-lime);
+  font-weight: 700;
+  border: var(--tapiz-edge-width) solid var(--tapiz-ink);
   border-radius: var(--tapiz-radius-control);
+  box-shadow: 0 3px 0 var(--tapiz-edge);
   cursor: pointer;
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
   & svg { color: var(--tapiz-ink); }
-  &:hover { background: var(--tapiz-lime-hover); border-color: var(--tapiz-ink); }
-  &:active { transform: scale(0.98); }
+  &:hover { background: var(--tapiz-lime-hover); }
+  &:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tapiz-edge); }
   &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
   &:disabled {
     cursor: not-allowed;
     background: var(--tapiz-bg-surface-muted);
     border-color: var(--tapiz-card-border);
     color: var(--tapiz-text-disabled);
+    box-shadow: none;
     transform: none;
     & svg { color: var(--tapiz-text-disabled); }
   }
@@ -926,16 +962,16 @@ html:root:not(.dark) {
   color: var(--tapiz-text-primary);
   font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 600;
-  border: 1px solid var(--tapiz-card-border);
+  font-weight: 650;
+  border: var(--tapiz-edge-width) solid var(--tapiz-edge);
   border-radius: var(--tapiz-radius-control);
-  box-shadow: var(--tapiz-btn-shadow);
+  box-shadow: 0 3px 0 var(--tapiz-edge);
   cursor: pointer;
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
-  &:hover { background: var(--tapiz-btn-secondary-bg-hover); border-color: var(--tapiz-border-strong); }
-  &:active { transform: scale(0.98); }
+  &:hover { background: var(--tapiz-btn-secondary-bg-hover); }
+  &:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tapiz-edge); }
   &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
-  &:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
 }
 
 @utility btn-danger {

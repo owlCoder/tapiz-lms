@@ -17,7 +17,7 @@ export function DepartmentComparisonTable() {
       <div className="mb-2 text-xs font-semibold text-txt-3">
         {t("fm.kpiDashboard.departmentComparisonTitle")}
       </div>
-      <Surface radius="xl" padding="none" className="overflow-hidden border-border/60 shadow-sm">
+      <Surface radius="xl" padding="none" className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="tapiz-table-head">

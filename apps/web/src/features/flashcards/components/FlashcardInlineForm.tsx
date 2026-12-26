@@ -24,7 +24,7 @@ export function FlashcardInlineForm({
   const canSubmit = question.trim().length > 0 && answer.trim().length > 0;
 
   return (
-    <div className="space-y-3 rounded-xl border border-border/60 bg-ink-200 p-4">
+    <div className="space-y-3 tapiz-card p-4">
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-txt-2">{t("detail.questionLabel")}</label>
         <Textarea value={question} onChange={(e) => setQuestion(e.target.value)} rows={2} maxLength={2000} />

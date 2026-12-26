@@ -24,7 +24,7 @@ export const DashboardBento = React.memo(function DashboardBento({
   const barColor = atRisk > 0 ? "bg-warn" : "bg-good";
 
   return (
-    <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
+    <div className="grid grid-cols-2 overflow-hidden tapiz-card">
       <div className="border-r border-border/60 p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-txt-3">{t("student.blocks.attendance")}</span>

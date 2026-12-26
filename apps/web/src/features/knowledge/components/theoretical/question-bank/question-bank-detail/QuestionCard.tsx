@@ -30,7 +30,7 @@ export function QuestionCard({
   deleteTitle,
 }: QuestionCardProps) {
   return (
-    <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3 shadow-sm">
+    <div className="tapiz-card px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">

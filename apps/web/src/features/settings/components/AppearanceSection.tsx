@@ -46,7 +46,7 @@ export function AppearanceSection() {
         title={t("appearance.preferencesTitle")}
         description={t("appearance.subtitle")}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/42 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <ControlRow
             icon={themeIcon}
             title={t("appearance.themeTitle")}

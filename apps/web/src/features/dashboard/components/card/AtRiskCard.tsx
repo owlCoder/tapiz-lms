@@ -36,7 +36,7 @@ export function AtRiskCard({
   }, [filterSubject]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm animate-fade-in-up" style={{ animationDelay: "160ms" }}>
+    <div className="flex h-full flex-col overflow-hidden tapiz-card animate-fade-in-up" style={{ animationDelay: "160ms" }}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-3.5">
         <div className="flex items-center gap-[10px]">
           <div className="grid size-8 shrink-0 place-items-center rounded-md border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1">

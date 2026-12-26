@@ -36,7 +36,7 @@ export function NewsCard({
 
   return (
     <article
-      className={`cursor-pointer overflow-hidden rounded-2xl border border-border bg-ink-200 transition-colors duration-200 hover:border-border-hi focus-visible:border-border-hi ${cardClass}`}
+      className={`cursor-pointer overflow-hidden tapiz-card transition-colors duration-200 hover:border-border-hi focus-visible:border-border-hi ${cardClass}`}
       onClick={openPost}
       role="button"
       tabIndex={0}

@@ -123,7 +123,7 @@ export function QuestionBankDetail({
       ) : (
         <div className="space-y-4">
           {showQuestionList && (
-            <div className="rounded-xl border border-border bg-ink-200 p-4">
+            <div className="tapiz-card p-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div>
                   <p className="mt-1 text-sm text-txt-4">
@@ -157,7 +157,7 @@ export function QuestionBankDetail({
           )}
 
           {showQuestionList && (
-            <div className="rounded-xl border border-border bg-ink-200 p-3">
+            <div className="tapiz-card p-3">
               <SearchInput
                 value={manager.searchInput}
                 onChange={manager.setSearchInput}

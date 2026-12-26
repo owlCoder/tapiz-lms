@@ -122,7 +122,7 @@ export function NotificationsSection() {
       {!isLoading && !isError ? <>
         <SettingsPageSection title={t("notifications.title")} description={t("notifications.description")}>
           <FormError message={mutation.isError ? t("notifications.updateError") : null} />
-          <div className="settings-surface divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+          <div className="tapiz-card divide-y divide-border overflow-hidden">
             {isAssistant ? <Row icon={<Mail size={16} />}>
               <Switch label={t("notifications.sessionSummary.label")} description={t("notifications.sessionSummary.description")} checked={data?.sessionSummaryEmailEnabled ?? false} disabled={mutation.isPending} onChange={(checked) => mutation.mutate({ sessionSummaryEmailEnabled: checked })} />
             </Row> : null}
@@ -140,7 +140,7 @@ export function NotificationsSection() {
             <WarningTriangle size={18} className="shrink-0 text-warn" />
             <p className="min-w-0 flex-1 text-xs-plus text-txt-3">{t("notifications.categories.loadError")}</p>
             <Button variant="secondary" size="sm" icon={<RefreshCw size={14} />} onClick={() => refetchPreferences()}>{t("notifications.retry")}</Button>
-          </div> : <div className="settings-surface divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+          </div> : <div className="tapiz-card divide-y divide-border overflow-hidden">
             {CATEGORIES.map((category) => <Row key={category} icon={categoryIcon(category)} compact category>
               <div className="min-w-0"><p className="text-sm font-semibold text-txt-1">{t(`notifications.categories.items.${category}.label`)}</p><p className="mt-1 text-xs-plus leading-relaxed text-txt-3">{t(`notifications.categories.items.${category}.description`)}</p></div>
               <div className="col-span-2 grid gap-2 sm:grid-cols-2 lg:col-auto">{channelsForCategory().map((channel) => <div key={channel} className="flex min-h-16 items-center gap-3 rounded-xl border border-border/45 bg-ink-000/35 px-3 py-2">

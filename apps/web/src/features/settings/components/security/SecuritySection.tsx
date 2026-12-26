@@ -48,7 +48,7 @@ export function SecuritySection() {
         title={t("security.signInTitle")}
         description={t("security.signInDesc")}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <SettingsDisclosure
             id="security-password"
             icon={<Lock size={17} />}
@@ -84,7 +84,7 @@ export function SecuritySection() {
         title={t("security.activityTitle")}
         description={t("security.activityDesc")}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <SettingsDisclosure
             id="security-sessions"
             icon={<Shield size={17} />}
@@ -112,7 +112,7 @@ export function SecuritySection() {
         title={t("security.connectionsTitle")}
         description={t("security.connectionsDesc")}
       >
-        <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
+        <div className="tapiz-card overflow-hidden">
           <div className="grid min-h-[5.25rem] grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-3 px-4 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center">
             <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
               <QrCode size={17} />

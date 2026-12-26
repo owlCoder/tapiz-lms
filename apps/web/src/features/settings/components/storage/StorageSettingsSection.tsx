@@ -85,7 +85,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
   return (
     <StorageShell embedded={embedded}>
       {!embedded ? <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">{t("storage.title")}</h3> : null}
-      <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+      <div className="tapiz-card overflow-hidden">
         <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
           <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Gear size={18} /></span>
           <div className="min-w-0 flex-1">

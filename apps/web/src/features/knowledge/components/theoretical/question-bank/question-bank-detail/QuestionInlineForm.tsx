@@ -43,7 +43,7 @@ export function QuestionInlineForm({
   };
 
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-ink-200 p-4">
+    <div className="space-y-4 tapiz-card p-4">
       <QuestionTypeSection form={form} setForm={setForm} />
       <QuestionBodySection form={form} setForm={setForm} />
 

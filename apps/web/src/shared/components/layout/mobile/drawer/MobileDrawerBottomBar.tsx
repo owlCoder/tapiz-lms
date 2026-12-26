@@ -27,7 +27,7 @@ export function MobileDrawerBottomBar({
   return (
     <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] sm:hidden">
       <nav
-        className="tapiz-card pointer-events-auto mb-3 grid items-end px-1.5 py-1 shadow-lg backdrop-blur-lg"
+        className="tapiz-card pointer-events-auto mb-3 grid items-end px-1.5 py-1 backdrop-blur-lg"
         style={{ gridTemplateColumns: `repeat(${primaryItems.length + 1}, minmax(0, 1fr))` }}
       >
         {primaryItems.map((item) => {

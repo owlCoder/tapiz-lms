@@ -41,7 +41,7 @@ const radiusClasses: Record<SurfaceRadius, string> = {
 export function Surface({ children, variant = "surface", padding = "md", radius = "md", bordered = true, className = "", style }: SurfaceProps) {
   return (
     <section
-      className={[radiusClasses[radius], variantClasses[variant], paddingClasses[padding], bordered ? "border border-(--tapiz-card-border)" : "", className]
+      className={[radiusClasses[radius], variantClasses[variant], paddingClasses[padding], bordered ? "tapiz-surface-edge" : "", className]
         .filter(Boolean)
         .join(" ")}
       style={style}

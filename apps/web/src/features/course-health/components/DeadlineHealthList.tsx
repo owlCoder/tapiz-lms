@@ -13,7 +13,7 @@ export function DeadlineHealthList({ deadlines }: { deadlines: CourseHealthResul
   const safePage = Math.min(page, totalPages);
   const visibleDeadlines = deadlines.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   return (
-    <Surface radius="xl" padding="none" className="overflow-hidden border-border/60">
+    <Surface radius="xl" padding="none" className="overflow-hidden">
       <div className="border-b border-border/60 p-5"><div className="flex items-center gap-3"><CalendarMonth size={19} className="text-txt-3" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.deadlines.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.deadlines.subtitle")}</p></div><Badge variant="muted">{deadlines.length}</Badge></div></div>
       {deadlines.length === 0 ? <div className="p-5"><EmptyState size="compact" glyph="timetable" surface={false} message={t("courseHealth.deadlines.empty")} /></div> : (
         <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">

@@ -131,7 +131,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
                   <button
                     type="button"
                     disabled={isDownloading}
-                  className="flex items-center gap-2 rounded-xl border border-border/60 bg-ink-200 px-3 py-2 text-sm text-txt-2 shadow-sm transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-wait disabled:opacity-70"
+                  className="flex items-center gap-2 tapiz-card px-3 py-2 text-sm text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-wait disabled:opacity-70"
                     onClick={() => handleDownloadAttachment(attachment.index, attachment.filename)}
                   >
                     {isDownloading ? (

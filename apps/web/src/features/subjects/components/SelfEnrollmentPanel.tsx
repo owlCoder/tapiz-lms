@@ -66,7 +66,7 @@ export function SelfEnrollmentPanel() {
 
   if (!loadingBrowsable && !loadingEnrolled && !hasAnything) {
     return (
-      <div className="rounded-xl border border-border/70 bg-ink-200 p-4">
+      <div className="tapiz-card p-4">
         {codeWidget}
       </div>
     );
@@ -88,7 +88,7 @@ export function SelfEnrollmentPanel() {
   const activeList = activeTab === "dostupni" ? browsable : unenrollableOnly;
 
   return (
-    <div className="rounded-xl border border-border/70 bg-ink-200" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div className="tapiz-card" style={{ animation: "var(--animate-fade-in-up)" }}>
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserPlus size={14} className="text-primary-300 shrink-0" />

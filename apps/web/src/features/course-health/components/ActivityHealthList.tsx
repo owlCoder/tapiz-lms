@@ -14,7 +14,7 @@ export function ActivityHealthList({ activities }: { activities: CourseHealthRes
   const safePage = Math.min(page, totalPages);
   const visibleActivities = activities.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   return (
-    <Surface radius="xl" padding="none" className="overflow-hidden border-border/60">
+    <Surface radius="xl" padding="none" className="overflow-hidden">
       <div className="border-b border-border/60 p-5">
         <div className="flex items-center gap-3"><CheckSquare size={19} className="text-txt-3" /><div className="min-w-0 flex-1"><h2 className="font-semibold text-txt-1">{t("courseHealth.activities.title")}</h2><p className="text-xs-plus text-txt-3">{t("courseHealth.activities.subtitle")}</p></div><Badge variant="muted">{activities.length}</Badge></div>
       </div>
