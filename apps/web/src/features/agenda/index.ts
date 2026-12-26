@@ -1,3 +1,3 @@
 export { AgendaList } from "./components/AgendaList";
-export { useMyAgenda } from "./hooks/useMyAgenda";
-export {  agendaDashboardFocus } from "./agendaTargetPath";
+export { useMyAgenda, useUpcomingAgenda } from "./hooks/useMyAgenda";
+export { agendaDashboardFocus, agendaTargetPath } from "./agendaTargetPath";

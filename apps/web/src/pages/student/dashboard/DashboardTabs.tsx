@@ -14,13 +14,13 @@ interface Props {
   label: string;
 }
 
-/** Every destination stays visible on phones; wide screens use the same options as a rail. */
+/** Every destination stays visible at any width: a grid on phones, a wrapping row above the panel. */
 export function DashboardTabs({ items, activeId, onChange, label }: Props) {
   const prefix = useId();
   const active = items.find((t) => t.id === activeId);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm lg:grid lg:grid-cols-[210px_minmax(0,1fr)]">
+    <div className="flex flex-col gap-3">
       <nav
         aria-label={label}
         role="tablist"
@@ -38,7 +38,7 @@ export function DashboardTabs({ items, activeId, onChange, label }: Props) {
             document.getElementById(`${prefix}-tab-${next.id}`)?.focus();
           }
         }}
-        className="grid grid-cols-2 gap-1 border-b border-border/60 bg-ink-300/35 p-2 sm:grid-cols-3 lg:flex lg:flex-col lg:border-b-0 lg:border-r lg:p-3"
+        className="grid grid-cols-2 gap-1 rounded-xl bg-ink-300 p-1 sm:flex sm:w-fit sm:max-w-full sm:flex-wrap"
       >
         {items.map((item) => {
           const isActive = item.id === activeId;
@@ -52,17 +52,11 @@ export function DashboardTabs({ items, activeId, onChange, label }: Props) {
               tabIndex={isActive ? 0 : -1}
               aria-controls={`${prefix}-panel-${item.id}`}
               onClick={() => onChange(item.id)}
-              className={`group flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2 py-2 sm:px-3 sm:py-2.5 text-left text-sm font-medium transition-colors lg:w-full ${
-                isActive
-                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1 shadow-sm"
-                  : "border-transparent text-txt-3 hover:border-border hover:bg-ink-200 hover:text-txt-1"
+              className={`flex min-h-11.5 min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
+                isActive ? "bg-ink-200 text-txt-1 shadow-sm" : "text-txt-3 hover:text-txt-1"
               }`}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
-                isActive ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "bg-ink-400 text-txt-4 group-hover:text-txt-2"
-              }`}>
-                {item.icon}
-              </span>
+              <span aria-hidden="true" className="flex shrink-0 items-center">{item.icon}</span>
               <span className="min-w-0 break-words">{item.label}</span>
             </button>
           );
@@ -75,7 +69,7 @@ export function DashboardTabs({ items, activeId, onChange, label }: Props) {
         role="tabpanel"
         tabIndex={0}
         aria-labelledby={`${prefix}-tab-${activeId}`}
-        className="min-w-0 animate-fade-in-up bg-ink-200 lg:max-h-160 lg:min-h-112 lg:overflow-y-auto"
+        className="tapiz-card min-w-0 animate-fade-in-up overflow-hidden"
       >
         {active?.content ?? null}
       </div>

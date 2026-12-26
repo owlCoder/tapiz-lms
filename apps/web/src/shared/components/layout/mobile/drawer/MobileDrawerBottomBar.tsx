@@ -72,6 +72,7 @@ export function MobileDrawerBottomBar({
                 locked={locked || disabled}
                 sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
+                pill
               />
               <span className={`max-w-full truncate text-2xs ${active ? "font-semibold" : "font-medium"}`}>{item.mobileLabel ?? item.label}</span>
             </>
@@ -96,7 +97,7 @@ export function MobileDrawerBottomBar({
           onClick={onMoreOpen}
           className={`${SLOT_CLASS} text-txt-3 hover:text-txt-1`}
         >
-          <span className="flex h-5.5 w-5.5 items-center justify-center">
+          <span className="flex h-7 w-12 items-center justify-center">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="5" r="1.8" />
               <circle cx="12" cy="12" r="1.8" />
