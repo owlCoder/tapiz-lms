@@ -51,8 +51,9 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
   };
 
   return (
-    <div>
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
+    <div className="@container">
+      {/* Side by side only when the wizard itself is wide: the sign-in card is narrow on any screen. */}
+      <div className="grid gap-6 @2xl:grid-cols-[minmax(0,1fr)_17rem] @2xl:items-start">
         <div className="min-w-0">
           <div className="mb-5 flex items-start gap-3">
             <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Shield size={18} /></span>

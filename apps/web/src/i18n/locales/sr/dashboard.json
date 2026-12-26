@@ -181,7 +181,7 @@
     }
   },
   "admin": {
-    "label": "Super admin · tapiz LMS",
+    "label": "Super admin · Tapiz LMS",
     "description": "Upravljate informacionim sistemom · Korekcija i pregled podataka",
     "sections": {
       "system": "Status sistema",
@@ -321,7 +321,7 @@
     "retry": "Pokušaj ponovo"
   },
   "fm": {
-    "label": "Zaduženo lice fakulteta · tapiz LMS",
+    "label": "Zaduženo lice fakulteta · Tapiz LMS",
     "sections": {
       "facultyOverview": "Pregled fakulteta",
       "modules": "Moduli",

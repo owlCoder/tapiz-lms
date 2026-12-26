@@ -180,7 +180,7 @@
     }
   },
   "admin": {
-    "label": "Szuperadmin · tapiz LMS",
+    "label": "Szuperadmin · Tapiz LMS",
     "description": "Ön kezeli az információs rendszert · Adatjavítás és ellenőrzés",
     "sections": {
       "system": "Rendszer állapot",
@@ -320,7 +320,7 @@
     "retry": "Újra"
   },
   "fm": {
-    "label": "Kari felelős · tapiz LMS",
+    "label": "Kari felelős · Tapiz LMS",
     "sections": {
       "facultyOverview": "Kari áttekintés",
       "modules": "Modulok",

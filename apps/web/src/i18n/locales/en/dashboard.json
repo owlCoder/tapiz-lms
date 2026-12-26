@@ -180,7 +180,7 @@
     }
   },
   "admin": {
-    "label": "Super admin · tapiz LMS",
+    "label": "Super admin · Tapiz LMS",
     "description": "You manage the information system · Data correction and review",
     "sections": {
       "system": "System status",
@@ -320,7 +320,7 @@
     "retry": "Try again"
   },
   "fm": {
-    "label": "Faculty coordinator · tapiz LMS",
+    "label": "Faculty coordinator · Tapiz LMS",
     "sections": {
       "facultyOverview": "Faculty overview",
       "modules": "Modules",

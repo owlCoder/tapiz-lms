@@ -61,11 +61,11 @@ export default function TotpSetupWizard({
   const stepIndex = STEPS.findIndex((s) => s.id === step);
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <ol className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-border/70 bg-ink-100/45 p-2" aria-label={t("login.totpSetup.progressLabel")}>
+    <div className="@container mx-auto w-full max-w-4xl">
+      <ol className="mb-6 flex gap-2 rounded-2xl border border-border/70 bg-ink-100/45 p-2" aria-label={t("login.totpSetup.progressLabel")}>
         {STEPS.map((s, i) => (
-          <li key={s.id} aria-current={i === stepIndex ? "step" : undefined} className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 transition-colors duration-200 motion-reduce:transition-none ${
-            i === stepIndex ? "bg-ink-000 text-txt-1 shadow-sm" : "text-txt-3"
+          <li key={s.id} aria-current={i === stepIndex ? "step" : undefined} className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 transition-colors duration-200 motion-reduce:transition-none @lg:flex-1 ${
+            i === stepIndex ? "flex-1 bg-ink-000 text-txt-1 shadow-sm" : "text-txt-3"
           }`}>
             <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${
               i < stepIndex ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
@@ -74,7 +74,7 @@ export default function TotpSetupWizard({
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}
             </span>
-            <span className="hidden truncate text-xs font-semibold sm:block">{s.label}</span>
+            <span className={`truncate text-xs font-semibold @lg:block ${i === stepIndex ? "" : "sr-only @lg:not-sr-only"}`}>{s.label}</span>
           </li>
         ))}
       </ol>
