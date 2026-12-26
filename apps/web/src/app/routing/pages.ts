@@ -54,7 +54,6 @@ export const SettingsPage = lazyWithNs(() => import("../../pages/settings/Settin
 export const PublicFormPage = lazyWithNs(() => import("../../pages/public/PublicFormPage"), ["forms"]);
 export const PublicFormResultsPage = lazyWithNs(() => import("../../pages/public/PublicFormResultsPage"), ["forms"]);
 export const PublicMaterialPage = lazyWithNs(() => import("../../pages/public/PublicMaterialPage"), ["common"]);
-export const IntegrationPage = lazyWithNs(() => import("../../pages/public/IntegrationPage"), ["integration", "landing"]);
 export const ProductTourPage = lazyWithNs(() => import("../../pages/public/ProductTourPage"), ["productTour", "landing", "scoresheet", "attendance"]);
 export const LandingPage = lazyWithNs(() => import("../../pages/public/LandingPage"), ["landing"]);
 export const PrivacyPolicyPage = lazyWithNs(() => import("../../pages/public/PrivacyPolicyPage"), ["landing"]);

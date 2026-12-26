@@ -4,7 +4,6 @@ import { useLocation } from "react-router-dom";
 
 const PUBLIC_PATHS = new Set([
   "/",
-  "/integration",
   "/product-tour",
   "/privacy-policy",
   "/terms-of-service",

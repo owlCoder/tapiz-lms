@@ -210,13 +210,6 @@
         "Quotas de stockage et règles de types de fichiers",
         "Gestion des comptes des référents et des assistants"
       ],
-      "demo": {
-        "frameTitle": "Statut de licence",
-        "renewalSoon": "Renouvellement bientôt",
-        "seatsUsed": "{{used}} / {{total}} licences utilisées",
-        "renewsIn": "Renouvellement dans {{days}} jours",
-        "renewsToday": "Renouvellement aujourd'hui"
-      },
       "demos": {
         "institutions": {
           "tab": "Établissements",
@@ -240,12 +233,12 @@
     "eyebrow": "Étape suivante",
     "title": "Faites-le maintenant avec votre propre cours.",
     "description": "Vous avez vu le semestre d'exemple. Le prochain peut être le vôtre : vos étudiants, votre formule de notation, votre première séance marquée avant la fin de la journée.",
-    "primary": "Commencer gratuitement",
+    "primary": "Créer un compte",
     "secondary": "Contactez-nous",
     "points": [
-      "Gratuit avec votre premier cours",
-      "Sans carte bancaire",
-      "Prêt en quelques minutes, pas en un semestre"
+      "Logiciel libre sous AGPL-3.0",
+      "Toutes les fonctionnalités sont ouvertes",
+      "Prêt en quelques minutes"
     ]
   }
 }

@@ -14,7 +14,7 @@
   },
   "hero": {
     "goToDashboard": "Ouvrir le tableau de bord",
-    "createAccount": "Commencer gratuitement",
+    "createAccount": "Créer un compte",
     "haveAccount": "J’ai déjà un compte"
   },
   "footer": {
@@ -23,8 +23,7 @@
       "register": "S'inscrire",
       "forgotPassword": "Mot de passe oublié",
       "statusPage": "État du système",
-      "changelog": "Journal des modifications",
-      "forFaculties": "Pour les institutions"
+      "changelog": "Journal des modifications"
     },
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
@@ -115,8 +114,8 @@
         "text": "Stative Software Solutions vise à maintenir le service stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité du service.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
       },
       {
-        "title": "8. Abonnements, plans et paiement",
-        "text": "Certaines fonctionnalités peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Stative Software Solutions peut limiter l'accès aux fonctionnalités payantes, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
+        "title": "8. Logiciel libre et tarifs",
+        "text": "Tapiz LMS est un logiciel libre sous licence AGPL-3.0, et tout établissement peut l'héberger sur sa propre infrastructure. L'application ne comporte ni formules, ni abonnements, ni paiements, et toutes les fonctionnalités sont accessibles aux utilisateurs selon leur rôle.\n\nSi un établissement convient de services complémentaires, comme le déploiement, l'hébergement ou l'assistance, leur périmètre et leur prix sont fixés par un contrat distinct."
       },
       {
         "title": "9. Intégrations et services tiers",
@@ -124,7 +123,7 @@
       },
       {
         "title": "10. Propriété intellectuelle",
-        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de Tapiz LMS appartiennent à Stative Software Solutions ou à ses concédants. Le code source publié s'utilise selon la licence qui l'accompagne ; les noms et les logos restent protégés. L'accès non autorisé à la plateforme n'est pas permis.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
+        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de Tapiz LMS appartiennent à Stative Software Solutions ou à ses concédants. Le code source publié s'utilise selon la licence qui l'accompagne ; les noms et les logos restent protégés. L'accès non autorisé à la plateforme n'est pas permis.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle et tout accord institutionnel applicable."
       },
       {
         "title": "11. Limitation de responsabilité",
@@ -132,7 +131,7 @@
       },
       {
         "title": "12. Modifications, résiliation et contact",
-        "text": "Stative Software Solutions peut mettre à jour ces conditions lorsque le service évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser le service selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Stative Software Solutions (support@stative.nl)."
+        "text": "Stative Software Solutions peut mettre à jour ces conditions lorsque le service évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser le service selon son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Stative Software Solutions (support@stative.nl)."
       }
     ],
     "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs et aux établissements.",
@@ -329,7 +328,11 @@
         "a": "Il existe une application Android, et la version web fonctionne dans tout navigateur mobile récent."
       },
       "lead": "Réponses courtes aux questions les plus fréquentes. Écrivez-nous pour le reste.",
-      "contact": "Envoyer un message"
+      "contact": "Envoyer un message",
+      "source": {
+        "q": "Tapiz LMS est-il un logiciel libre ?",
+        "a": "Oui. Le code source est disponible sous licence AGPL-3.0, et un établissement peut donc aussi l'héberger sur son propre serveur. L'application ne comporte ni formules ni fonctionnalités payantes."
+      }
     },
     "start": {
       "title": "Prêt pour le semestre ?",

@@ -210,13 +210,6 @@
         "Tárhelykvóták és fájltípus-szabályzatok",
         "Felelősi és tanársegédi fiókok kezelése"
       ],
-      "demo": {
-        "frameTitle": "Licencállapot",
-        "renewalSoon": "Hamarosan megújul",
-        "seatsUsed": "{{used}} / {{total}} hely felhasználva",
-        "renewsIn": "Megújul {{days}} nap múlva",
-        "renewsToday": "Ma megújul"
-      },
       "demos": {
         "institutions": {
           "tab": "Intézmények",
@@ -240,12 +233,12 @@
     "eyebrow": "Következő lépés",
     "title": "Most csinálja végig a saját tantárgyával.",
     "description": "Látta a minta félévet. A következő már az Öné lehet: az Ön diákjai, az Ön értékelési képlete, az Ön első órája még ma rögzítve.",
-    "primary": "Kezdés ingyen",
+    "primary": "Fiók létrehozása",
     "secondary": "Lépjen kapcsolatba velünk",
     "points": [
-      "Ingyenes az első tantárggyal",
-      "Bankkártya nélkül",
-      "Percek alatt kész, nem egy félév alatt"
+      "Nyílt forráskód, AGPL-3.0",
+      "Minden funkció elérhető",
+      "Néhány perc alatt kész"
     ]
   }
 }

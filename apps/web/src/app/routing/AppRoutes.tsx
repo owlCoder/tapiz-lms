@@ -58,7 +58,6 @@ import {
   GradingQueuePage,
   DocumentsPage,
   SlidesPage,
-  IntegrationPage,
   LandingPage,
   PrivacyPolicyPage,
   TermsOfServicePage,
@@ -126,7 +125,7 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<RootRoute />} />
       <Route path="/about" element={<Suspense fallback={<BootLoadingScreen />}><LandingPage /></Suspense>} />
-      <Route path="/integration" element={<Suspense fallback={<BootLoadingScreen />}><IntegrationPage /></Suspense>} />
+      <Route path="/integration" element={<Navigate to="/about" replace />} />
       <Route path="/product-tour" element={<Suspense fallback={<BootLoadingScreen />}><ProductTourPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms-of-service" element={<TermsOfServicePage />} />

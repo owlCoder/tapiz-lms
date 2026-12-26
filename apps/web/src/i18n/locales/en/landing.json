@@ -14,7 +14,7 @@
   },
   "hero": {
     "goToDashboard": "Open dashboard",
-    "createAccount": "Start for free",
+    "createAccount": "Create an account",
     "haveAccount": "I already have an account"
   },
   "footer": {
@@ -23,8 +23,7 @@
       "register": "Sign up",
       "forgotPassword": "Forgot password",
       "statusPage": "System status",
-      "changelog": "Changelog",
-      "forFaculties": "For institutions"
+      "changelog": "Changelog"
     },
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
@@ -115,8 +114,8 @@
         "text": "Stative Software Solutions aims to keep the service stable, fast and available. However, planned work, temporary downtime, network issues, third-party dependencies or other events may affect availability of the service.\n\nPlanned maintenance will be announced in advance where practical through the status page, the application or another appropriate channel. Separate SLA commitments apply only where agreed with an institution."
       },
       {
-        "title": "8. Subscriptions, plans and payment",
-        "text": "Some features may be available only through paid plans or institutional agreements. Plans, limits, prices, trial periods and cancellation rules are shown in the application, commercial offer or institution agreement.\n\nIf payment obligations are not met, Stative Software Solutions may limit access to paid features, pause renewal or move the relevant workspace to read-only mode until obligations are settled."
+        "title": "8. Open source and pricing",
+        "text": "Tapiz LMS is open source software under the AGPL-3.0 licence, and any institution may run it on its own infrastructure. The application has no plans, subscriptions or charges, and every feature is available to all users according to their role.\n\nIf an institution agrees on additional services such as onboarding, hosting or support, their scope and price are set out in a separate agreement."
       },
       {
         "title": "9. Integrations and third-party services",
@@ -124,7 +123,7 @@
       },
       {
         "title": "10. Intellectual property",
-        "text": "The software, design, user interface, brand assets, documentation, logos and technical solutions of Tapiz LMS are owned by Stative Software Solutions or its licensors. Source code that is published is used under the licence stated with it, while names and logos remain protected. Unauthorized access to the platform is not permitted.\n\nThese terms grant a limited, revocable and non-transferable right to use the platform according to your role, plan and any institutional agreement."
+        "text": "The software, design, user interface, brand assets, documentation, logos and technical solutions of Tapiz LMS are owned by Stative Software Solutions or its licensors. Source code that is published is used under the licence stated with it, while names and logos remain protected. Unauthorized access to the platform is not permitted.\n\nThese terms grant a limited, revocable and non-transferable right to use the platform according to your role and any institutional agreement."
       },
       {
         "title": "11. Limitation of liability",
@@ -132,7 +131,7 @@
       },
       {
         "title": "12. Changes, termination and contact",
-        "text": "Stative Software Solutions may update these terms when the service changes, new features are introduced, regulations change or security procedures are improved. Material changes will be announced through the application, email or public notice.\n\nA user or institution may stop using the service according to its plan, agreement and data export rules. For questions about these terms, an account or an institutional agreement, contact the official Stative Software Solutions support channel (support@stative.nl)."
+        "text": "Stative Software Solutions may update these terms when the service changes, new features are introduced, regulations change or security procedures are improved. Material changes will be announced through the application, email or public notice.\n\nA user or institution may stop using the service according to its agreement and data export rules. For questions about these terms, an account or an institutional agreement, contact the official Stative Software Solutions support channel (support@stative.nl)."
       }
     ],
     "legalIntro": "These documents explain how Tapiz LMS processes data, how the platform may be used and which obligations apply to users and institutions.",
@@ -329,7 +328,11 @@
         "a": "There is an Android app, and the web version works in any modern phone browser."
       },
       "lead": "Short answers to the most common questions. Write to us about anything else.",
-      "contact": "Send a message"
+      "contact": "Send a message",
+      "source": {
+        "q": "Is Tapiz LMS open source?",
+        "a": "Yes. The source code is available under the AGPL-3.0 licence, so an institution can also run it on its own server. There are no plans or paid features in the application."
+      }
     },
     "start": {
       "title": "Ready for the semester?",

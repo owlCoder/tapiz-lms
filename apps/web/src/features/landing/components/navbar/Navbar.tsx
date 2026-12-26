@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Activity, HelpCircle, Layers, LayoutDashboard, Lock, Play, University, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
+import { Activity, HelpCircle, Layers, LayoutDashboard, Lock, Play, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 import { useTheme } from "../../../../shared/hooks/useTheme";
@@ -34,7 +34,6 @@ export function Navbar() {
   const items: LandingNavbarItem[] = [
     { href: `${anchorPrefix}#features`, label: t("navbar.features"), icon: <Layers size={15} /> },
     { href: "/product-tour", label: t("navbar.productTour"), icon: <Play size={15} /> },
-    { href: "/integration", label: t("footer.links.forFaculties"), icon: <University size={15} /> },
     { href: `${anchorPrefix}#faq`, label: t("navbar.faq"), icon: <HelpCircle size={15} /> },
   ];
   const primaryIcon = isAuthenticated ? <LayoutDashboard size={16} /> : <UserPlus size={16} />;

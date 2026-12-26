@@ -224,5 +224,7 @@
   "v2_300726_landing_refresh": "A refreshed look and clearer wording on the home page.",
   "v2_261226_design": "A new design: the semester timeline, your next task and deadlines in one place, with simpler navigation and a new home page.",
   "v2_261226_points": "The points page now shows the path to a grade and the points for each part.",
-  "v2_261226_brand": "Tapiz LMS is now developed and maintained by Stative Software Solutions."
+  "v2_261226_brand": "Tapiz LMS is now developed and maintained by Stative Software Solutions.",
+  "v2_261226_open": "Tapiz LMS is becoming open source. Plans and licences are gone and every feature is unlocked.",
+  "v2_261226_table": "The score table has a new look: a bar under every score, a mark below the pass threshold and the average at the bottom."
 }

@@ -25,7 +25,6 @@ export type Namespace =
   | 'slides'
   | 'mail'
   | 'storageAdmin'
-  | 'integration'
   | 'transcript'
   | 'flashcards'
   | 'productTour'
@@ -60,7 +59,6 @@ const loaders: Record<Lang, NsLoaders> = {
     slides:        () => import('./locales/sr/slides.json'),
     mail:          () => import('./locales/sr/mail.json'),
     storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
-    integration:   () => import('./locales/sr/integration.json'),
     transcript:    () => import('./locales/sr/transcript.json'),
     flashcards:    () => import('./locales/sr/flashcards.json'),
     productTour:   () => import('./locales/sr/productTour.json'),
@@ -92,7 +90,6 @@ const loaders: Record<Lang, NsLoaders> = {
     slides:        () => import('./locales/sr-Cyrl/slides.json'),
     mail:          () => import('./locales/sr-Cyrl/mail.json'),
     storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
-    integration:   () => import('./locales/sr-Cyrl/integration.json'),
     transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
     flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
     productTour:   () => import('./locales/sr-Cyrl/productTour.json'),
@@ -124,7 +121,6 @@ const loaders: Record<Lang, NsLoaders> = {
     slides:        () => import('./locales/en/slides.json'),
     mail:          () => import('./locales/en/mail.json'),
     storageAdmin:  () => import('./locales/en/storageAdmin.json'),
-    integration:   () => import('./locales/en/integration.json'),
     transcript:    () => import('./locales/en/transcript.json'),
     flashcards:    () => import('./locales/en/flashcards.json'),
     productTour:   () => import('./locales/en/productTour.json'),
@@ -156,7 +152,6 @@ const loaders: Record<Lang, NsLoaders> = {
     slides:        () => import('./locales/hu/slides.json'),
     mail:          () => import('./locales/hu/mail.json'),
     storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
-    integration:   () => import('./locales/hu/integration.json'),
     transcript:    () => import('./locales/hu/transcript.json'),
     flashcards:    () => import('./locales/hu/flashcards.json'),
     productTour:   () => import('./locales/hu/productTour.json'),
@@ -188,7 +183,6 @@ const loaders: Record<Lang, NsLoaders> = {
     slides:        () => import('./locales/fr/slides.json'),
     mail:          () => import('./locales/fr/mail.json'),
     storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
-    integration:   () => import('./locales/fr/integration.json'),
     transcript:    () => import('./locales/fr/transcript.json'),
     flashcards:    () => import('./locales/fr/flashcards.json'),
     productTour:   () => import('./locales/fr/productTour.json'),

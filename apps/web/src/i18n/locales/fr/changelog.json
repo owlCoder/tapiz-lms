@@ -224,5 +224,7 @@
   "v2_300726_landing_refresh": "Un design rafraîchi et des textes plus clairs sur la page d'accueil.",
   "v2_261226_design": "Nouvelle présentation : le déroulé du semestre, la prochaine tâche et les échéances au même endroit, avec une navigation plus simple et une nouvelle page d'accueil.",
   "v2_261226_points": "La page des points montre désormais le chemin vers la note et les points par partie.",
-  "v2_261226_brand": "Tapiz LMS est désormais développé et maintenu par Stative Software Solutions."
+  "v2_261226_brand": "Tapiz LMS est désormais développé et maintenu par Stative Software Solutions.",
+  "v2_261226_open": "Tapiz LMS devient un logiciel libre. Les formules et les licences disparaissent et toutes les fonctionnalités sont ouvertes.",
+  "v2_261226_table": "Le tableau des points fait peau neuve : une barre sous chaque résultat, un repère sous le seuil et la moyenne en bas."
 }

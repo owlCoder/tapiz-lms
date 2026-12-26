@@ -224,5 +224,7 @@
   "v2_300726_landing_refresh": "Osveženi izgled i jasniji tekst na početnoj stranici.",
   "v2_261226_design": "Novi izgled: tok semestra, sledeća obaveza i rokovi na jednom mestu, uz jednostavniju navigaciju i novu početnu stranicu.",
   "v2_261226_points": "Na stranici sa bodovima vidi se put do ocene i bodovi po delovima.",
-  "v2_261226_brand": "Tapiz LMS od sada razvija i održava Stative Software Solutions."
+  "v2_261226_brand": "Tapiz LMS od sada razvija i održava Stative Software Solutions.",
+  "v2_261226_open": "Tapiz LMS postaje softver otvorenog koda. Planovi i licence su uklonjeni, a sve funkcije su otključane.",
+  "v2_261226_table": "Tabela poena ima novi izgled: crtu uz svaki rezultat, oznaku ispod praga i prosek na dnu."
 }

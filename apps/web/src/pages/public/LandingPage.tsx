@@ -1,4 +1,4 @@
-import { University, UserPlus } from "@tapizlabs/ui";
+import { Eye, UserPlus } from "@tapizlabs/ui";
 import {
   CtaBand,
   FaqSection,
@@ -31,7 +31,7 @@ export default function LandingPage() {
         actions={(
           <>
             <SiteButton to="/register" variant="ink" icon={<UserPlus size={17} />}>{t("home.start.register")}</SiteButton>
-            <SiteButton to="/integration" icon={<University size={17} />}>{t("footer.links.forFaculties")}</SiteButton>
+            <SiteButton to="/product-tour" icon={<Eye size={17} />}>{t("navbar.productTour")}</SiteButton>
           </>
         )}
       />

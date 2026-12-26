@@ -7,6 +7,26 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [2.261226-w] - 2026-12-26
+
+### Added
+
+- Tapiz LMS is open source under AGPL-3.0: LICENSE, NOTICE, contributing and security notes,
+  and a README with screenshots.
+
+### Changed
+
+- New visual language across the public pages and the signed-in product, including a redesigned
+  score table with a class average row and a redesigned search.
+- "Faculty manager" is now called "Faculty coordinator". The stored role value is unchanged.
+- Sign-in is the first page; "About" stays public.
+
+### Removed
+
+- Plans, licences, invoices and billing, together with the billing, dunning and licence-expiry
+  scheduled workflows. Database tables are left in place; no data is deleted.
+- The sales page at `/integration`, which now leads to "About".
+
 ## [2.091226-w] - 2026-12-09
 
 ### Changed

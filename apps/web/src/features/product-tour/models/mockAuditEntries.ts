@@ -1,7 +1,7 @@
 import type { AuditAction, AuditLogEntry } from "../../audit/models/auditModels";
 
 const ENTRIES: { action: AuditAction; actorId: number; actorRole: string; entityType: string; entityId: number; minutesAgo: number }[] = [
-  { action: "license_issued", actorId: 1, actorRole: "superAdmin", entityType: "license", entityId: 812, minutesAgo: 12 },
+  { action: "faculty_created", actorId: 1, actorRole: "superAdmin", entityType: "faculty", entityId: 12, minutesAgo: 12 },
   { action: "assistant_created", actorId: 4, actorRole: "facultyManager", entityType: "assistant", entityId: 57, minutesAgo: 68 },
   { action: "sheet_locked", actorId: 9, actorRole: "assistant", entityType: "scoreSheet", entityId: 231, minutesAgo: 145 },
   { action: "student_approved", actorId: 4, actorRole: "facultyManager", entityType: "student", entityId: 1042, minutesAgo: 260 },

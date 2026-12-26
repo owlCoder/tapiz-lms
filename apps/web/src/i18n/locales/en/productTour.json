@@ -219,12 +219,12 @@
     "eyebrow": "Next step",
     "title": "Now do it with your own subject.",
     "description": "You have seen the sample semester. The next one can be yours: your students, your grading formula, your first session marked before the day is out.",
-    "primary": "Start free",
+    "primary": "Create an account",
     "secondary": "Talk to us",
     "points": [
-      "Free with your first subject",
-      "No card required",
-      "Ready in minutes, not a term"
+      "Open source under AGPL-3.0",
+      "Every feature is unlocked",
+      "Ready in a few minutes"
     ]
   }
 }

@@ -1,0 +1,13 @@
+Tapiz LMS
+Copyright (C) 2026 Stative Software Solutions
+https://stative.nl
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License, version 3, as published by the
+Free Software Foundation. It comes with no warranty. See the LICENSE file.
+
+The packages in packages/ui (design system) and packages/sdk/typescript (API
+client) are available under the MIT license in their own LICENSE files.
+
+The names "Tapiz LMS" and "Stative Software Solutions" and their logos are not
+covered by these licenses.

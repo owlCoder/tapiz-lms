@@ -14,7 +14,7 @@
   },
   "hero": {
     "goToDashboard": "Irányítópult megnyitása",
-    "createAccount": "Ingyenes kezdés",
+    "createAccount": "Fiók létrehozása",
     "haveAccount": "Már van fiókom"
   },
   "footer": {
@@ -23,8 +23,7 @@
       "register": "Regisztráció",
       "forgotPassword": "Elfelejtett jelszó",
       "statusPage": "Rendszerállapot",
-      "changelog": "Változásnapló",
-      "forFaculties": "Intézményeknek"
+      "changelog": "Változásnapló"
     },
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",
@@ -115,8 +114,8 @@
         "text": "A Stative Software Solutions arra törekszik, hogy a szolgáltatást stabilan, gyorsan és elérhetően tartsa. Ugyanakkor tervezett munkálatok, átmeneti leállás, hálózati problémák, harmadik féltől való függőségek vagy más események befolyásolhatják a szolgáltatás elérhetőségét.\n\nA tervezett karbantartást lehetőség szerint előre jelezzük az állapotoldalon, az alkalmazásban vagy más megfelelő csatornán. Külön SLA-vállalások csak intézménnyel kötött megállapodás esetén érvényesek."
       },
       {
-        "title": "8. Előfizetések, csomagok és fizetés",
-        "text": "Egyes funkciók csak fizetős csomagban vagy intézményi megállapodás keretében érhetők el. A csomagok, limitek, árak, próbaidőszakok és lemondási szabályok az alkalmazásban, kereskedelmi ajánlatban vagy intézményi megállapodásban szerepelnek.\n\nHa a fizetési kötelezettségek nem teljesülnek, a Stative Software Solutions korlátozhatja a fizetős funkciók elérését, felfüggesztheti a megújítást, vagy olvasási módba helyezheti az érintett munkaterületet a kötelezettségek rendezéséig."
+        "title": "8. Nyílt forráskód és díjak",
+        "text": "A Tapiz LMS AGPL-3.0 licencű nyílt forráskódú szoftver, amelyet bármely intézmény a saját infrastruktúráján is üzemeltethet. Az alkalmazásban nincsenek csomagok, előfizetések vagy díjak, és minden funkció elérhető a felhasználók számára a szerepkörüknek megfelelően.\n\nHa egy intézmény további szolgáltatásokról állapodik meg, például bevezetésről, üzemeltetésről vagy támogatásról, ezek tartalmát és díját külön szerződés határozza meg."
       },
       {
         "title": "9. Integrációk és harmadik felek",
@@ -124,7 +123,7 @@
       },
       {
         "title": "10. Szellemi tulajdon",
-        "text": "A Tapiz LMS szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Stative Software Solutions vagy licencadói tulajdonát képezik. A közzétett forráskód a mellette feltüntetett licenc szerint használható, a nevek és logók védettek maradnak. A platformhoz való jogosulatlan hozzáférés nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre, csomagja és bármely intézményi megállapodás szerint."
+        "text": "A Tapiz LMS szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Stative Software Solutions vagy licencadói tulajdonát képezik. A közzétett forráskód a mellette feltüntetett licenc szerint használható, a nevek és logók védettek maradnak. A platformhoz való jogosulatlan hozzáférés nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre és bármely intézményi megállapodás szerint."
       },
       {
         "title": "11. Felelősség korlátozása",
@@ -132,7 +131,7 @@
       },
       {
         "title": "12. Változások, megszüntetés és kapcsolat",
-        "text": "A Stative Software Solutions frissítheti ezeket a feltételeket a szolgáltatás változása, új funkciók bevezetése, jogszabályváltozás vagy biztonsági eljárások fejlesztése esetén. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nA felhasználó vagy intézmény a szolgáltatás használatát megszüntetheti a vonatkozó csomag, megállapodás és adatexport-szabályok szerint. A feltételekkel, egy fiókkal vagy intézményi megállapodással kapcsolatos kérdés esetén forduljon a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
+        "text": "A Stative Software Solutions frissítheti ezeket a feltételeket a szolgáltatás változása, új funkciók bevezetése, jogszabályváltozás vagy biztonsági eljárások fejlesztése esetén. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nA felhasználó vagy intézmény a szolgáltatás használatát megszüntetheti a vonatkozó megállapodás és adatexport-szabályok szerint. A feltételekkel, egy fiókkal vagy intézményi megállapodással kapcsolatos kérdés esetén forduljon a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
       }
     ],
     "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra és intézményekre.",
@@ -329,7 +328,11 @@
         "a": "Van Android-alkalmazás, a webes változat pedig minden korszerű mobilböngészőben működik."
       },
       "lead": "Rövid válaszok a leggyakoribb kérdésekre. Minden másról írjon nekünk.",
-      "contact": "Üzenet küldése"
+      "contact": "Üzenet küldése",
+      "source": {
+        "q": "Nyílt forráskódú a Tapiz LMS?",
+        "a": "Igen. A forráskód AGPL-3.0 licenc alatt érhető el, így egy intézmény a saját szerverén is üzemeltetheti. Az alkalmazásban nincsenek csomagok vagy fizetős funkciók."
+      }
     },
     "start": {
       "title": "Kezdődhet a félév?",

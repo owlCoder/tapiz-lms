@@ -1,6 +1,7 @@
 {
   "name": "tapiz-lms",
   "private": true,
+  "license": "AGPL-3.0-only",
   "author": "Stative Software Solutions <support@stative.nl>",
   "homepage": "https://stative.nl",
   "workspaces": [

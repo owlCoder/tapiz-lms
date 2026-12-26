@@ -224,5 +224,7 @@
   "v2_300726_landing_refresh": "Frissített megjelenés és érthetőbb szövegek a kezdőlapon.",
   "v2_261226_design": "Új megjelenés: a félév menete, a következő teendő és a határidők egy helyen, egyszerűbb navigációval és új kezdőoldallal.",
   "v2_261226_points": "A pontok oldalán mostantól látható a jegyhez vezető út és a részenkénti pontszám.",
-  "v2_261226_brand": "A Tapiz LMS-t mostantól a Stative Software Solutions fejleszti és tartja karban."
+  "v2_261226_brand": "A Tapiz LMS-t mostantól a Stative Software Solutions fejleszti és tartja karban.",
+  "v2_261226_open": "A Tapiz LMS nyílt forráskódúvá válik. A csomagok és licencek megszűntek, minden funkció elérhető.",
+  "v2_261226_table": "A pontszámtáblázat új külsőt kapott: sáv minden eredmény alatt, jelzés a küszöb alatt és átlag alul."
 }

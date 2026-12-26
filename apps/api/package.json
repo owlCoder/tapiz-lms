@@ -65,7 +65,7 @@
   },
   "keywords": [],
   "author": "Stative Software Solutions <support@stative.nl>",
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
   "type": "commonjs",
   "engines": {
     "node": "24.x"

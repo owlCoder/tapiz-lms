@@ -1,4 +1,4 @@
-import { Activity, FileText, History, Key, Layers, Lock, Mail, Play, Shield, University, UserPlus } from "@tapizlabs/ui";
+import { Activity, FileText, History, Key, Layers, Lock, Mail, Play, Shield, UserPlus } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { BRAND } from "../../../../config/brand";
 import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
@@ -14,7 +14,6 @@ export function Footer() {
       links: [
         { href: "/about#features", label: t("navbar.features"), Icon: Layers },
         { href: "/product-tour", label: t("navbar.productTour"), Icon: Play },
-        { href: "/integration", label: t("footer.links.forFaculties"), Icon: University },
         { href: "/changelog", label: t("footer.links.changelog"), Icon: History },
       ],
     },

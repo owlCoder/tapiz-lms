@@ -212,13 +212,6 @@
         "Kvote skladišta i pravila za tipove fajlova",
         "Upravljanje nalozima zaduženih lica i asistenata"
       ],
-      "demo": {
-        "frameTitle": "Status licence",
-        "renewalSoon": "Uskoro se obnavlja",
-        "seatsUsed": "{{used}} / {{total}} mesta iskorišćeno",
-        "renewsIn": "Obnavlja se za {{days}} dana",
-        "renewsToday": "Obnavlja se danas"
-      },
       "demos": {
         "institutions": {
           "tab": "Institucije",
@@ -242,12 +235,12 @@
     "eyebrow": "Sledeći korak",
     "title": "Sada uradite isto sa svojim predmetom.",
     "description": "Videli ste ogledni semestar. Sledeći može biti vaš: vaši studenti, vaša formula ocenjivanja, vaš prvi termin evidentiran još danas.",
-    "primary": "Počnite besplatno",
+    "primary": "Napravite nalog",
     "secondary": "Kontaktirajte nas",
     "points": [
-      "Besplatno uz prvi predmet",
-      "Bez kartice",
-      "Spremno za nekoliko minuta, ne za ceo semestar"
+      "Otvoren kod pod AGPL-3.0",
+      "Sve funkcije su otključane",
+      "Spremno za nekoliko minuta"
     ]
   }
 }

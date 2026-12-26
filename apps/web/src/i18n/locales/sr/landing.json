@@ -14,7 +14,7 @@
   },
   "hero": {
     "goToDashboard": "Otvorite kontrolnu tablu",
-    "createAccount": "Započnite besplatno",
+    "createAccount": "Napravite nalog",
     "haveAccount": "Već imam nalog"
   },
   "footer": {
@@ -23,8 +23,7 @@
       "register": "Registracija",
       "forgotPassword": "Zaboravljena lozinka",
       "statusPage": "Status sistema",
-      "changelog": "Istorija izmena",
-      "forFaculties": "Za institucije"
+      "changelog": "Istorija izmena"
     },
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
@@ -42,7 +41,7 @@
     "privacySections": [
       {
         "title": "1. Uvod i obim politike",
-        "text": "Ova Politika privatnosti je obaveštenje o obradi podataka u Tapiz LMS web i Android aplikacijama, administratorskim panelima, javnim stranicama za deljenje sadržaja i povezanim funkcijama Storage, Forms, Docs, Decks i Mail. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije („Službeni glasnik RS“, br. 87/2018), a Opšta uredba EU o zaštiti podataka 2016/679 (GDPR) primenjuje se kada je obrada u njenom teritorijalnom dometu.\n\nStative Software Solutions (https://stative.nl, support@stative.nl) operater je i pružalac tehničke platforme. Kada škola, fakultet ili univerzitet ugovori i određuje korišćenje LMS-a, ta institucija je po pravilu rukovalac podataka o studentima, učenicima i zaposlenima, a Stative Software Solutions je obrađivač koji postupa po njenim dokumentovanim uputstvima. Za kreiranje i bezbednost korisničkih naloga, direktnu podršku, naplatu i javni sajt, Stative Software Solutions može biti samostalni rukovalac.\n\nPoseban ugovor, ugovor o obradi podataka (DPA), pravilnik institucije ili obavezni propis imaju prednost ako uređuju određenu obradu preciznije od ove politike."
+        "text": "Ova Politika privatnosti je obaveštenje o obradi podataka u Tapiz LMS web i Android aplikacijama, administratorskim panelima, javnim stranicama za deljenje sadržaja i povezanim funkcijama Storage, Forms, Docs, Decks i Mail. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije („Službeni glasnik RS“, br. 87/2018), a Opšta uredba EU o zaštiti podataka 2016/679 (GDPR) primenjuje se kada je obrada u njenom teritorijalnom dometu.\n\nStative Software Solutions (https://stative.nl, support@stative.nl) operater je i pružalac tehničke platforme. Kada škola, fakultet ili univerzitet ugovori i određuje korišćenje LMS-a, ta institucija je po pravilu rukovalac podataka o studentima, učenicima i zaposlenima, a Stative Software Solutions je obrađivač koji postupa po njenim dokumentovanim uputstvima. Za kreiranje i bezbednost korisničkih naloga, direktnu podršku i javni sajt, Stative Software Solutions može biti samostalni rukovalac.\n\nPoseban ugovor, ugovor o obradi podataka (DPA), pravilnik institucije ili obavezni propis imaju prednost ako uređuju određenu obradu preciznije od ove politike."
       },
       {
         "title": "2. Podaci koje obrađujemo",
@@ -50,7 +49,7 @@
       },
       {
         "title": "3. Svrhe obrade podataka",
-        "text": "Podatke obrađujemo radi otvaranja i administracije naloga; provere identiteta i uloga; izvođenja nastave; evidencije prisustva, bodova i ocena; prijave ispita; kvizova i aktivnosti; dostavljanja materijala i obaveštenja; izrade izveštaja i izvoza; pružanja Docs, Forms, Decks, Mail i Storage funkcija; naplate i upravljanja licencama; podrške; rezervnih kopija; sprečavanja prevara; otkrivanja incidenata; ispunjenja pravnih obaveza i odbrane pravnih zahteva.\n\nOvlašćeni nastavnici, asistenti i administratori mogu videti podatke u obimu svoje uloge i institucije. Student ili učenik vidi sopstvene podatke i sadržaj predmeta kojima pripada. Tapiz ne prodaje podatke o ličnosti, ne koristi nastavne podatke za oglašavanje i ne gradi marketinške profile na osnovu ocena, prisustva ili aktivnosti u učenju."
+        "text": "Podatke obrađujemo radi otvaranja i administracije naloga; provere identiteta i uloga; izvođenja nastave; evidencije prisustva, bodova i ocena; prijave ispita; kvizova i aktivnosti; dostavljanja materijala i obaveštenja; izrade izveštaja i izvoza; pružanja Docs, Forms, Decks, Mail i Storage funkcija; podrške; rezervnih kopija; sprečavanja prevara; otkrivanja incidenata; ispunjenja pravnih obaveza i odbrane pravnih zahteva.\n\nOvlašćeni nastavnici, asistenti i administratori mogu videti podatke u obimu svoje uloge i institucije. Student ili učenik vidi sopstvene podatke i sadržaj predmeta kojima pripada. Tapiz ne prodaje podatke o ličnosti, ne koristi nastavne podatke za oglašavanje i ne gradi marketinške profile na osnovu ocena, prisustva ili aktivnosti u učenju."
       },
       {
         "title": "4. Pravni osnov i uloge u obradi",
@@ -98,7 +97,7 @@
       },
       {
         "title": "15. Izvori podataka i podaci dobijeni od trećih lica",
-        "text": "Većinu podataka dobijamo direktno od vas ili vaše Institucije: prilikom registracije, prijave, unosa sadržaja, skeniranja prisustva, polaganja kviza, korišćenja aplikacije ili obraćanja podršci. Institucija može uvesti ili ažurirati spiskove korisnika, predmete, grupe, uloge, institucionalne identifikatore, rasporede i akademske evidencije.\n\nPodatke možemo dobiti i od integrisanog sistema Institucije kada ga ona ovlasti, od provajdera plaćanja u obimu potrebnom za potvrdu transakcije, te od provajdera infrastrukture i sigurnosti u obliku tehničkih zapisa. Ne kupujemo baze podataka studenata niti koristimo podatke pribavljene od data brokera za marketing.\n\nKada podatke nismo dobili neposredno od vas, Institucija je po pravilu odgovorna za zakonitost dostavljanja i obaveštavanje korisnika. Tapiz će pružiti informacije o izvoru i kategorijama podataka kada to nalaže primenljivo pravo i kada je takvo otkrivanje moguće bez ugrožavanja prava drugih lica ili sigurnosti sistema."
+        "text": "Većinu podataka dobijamo direktno od vas ili vaše Institucije: prilikom registracije, prijave, unosa sadržaja, skeniranja prisustva, polaganja kviza, korišćenja aplikacije ili obraćanja podršci. Institucija može uvesti ili ažurirati spiskove korisnika, predmete, grupe, uloge, institucionalne identifikatore, rasporede i akademske evidencije.\n\nPodatke možemo dobiti i od integrisanog sistema Institucije kada ga ona ovlasti, te od provajdera infrastrukture i sigurnosti u obliku tehničkih zapisa. Ne kupujemo baze podataka studenata niti koristimo podatke pribavljene od data brokera za marketing.\n\nKada podatke nismo dobili neposredno od vas, Institucija je po pravilu odgovorna za zakonitost dostavljanja i obaveštavanje korisnika. Tapiz će pružiti informacije o izvoru i kategorijama podataka kada to nalaže primenljivo pravo i kada je takvo otkrivanje moguće bez ugrožavanja prava drugih lica ili sigurnosti sistema."
       },
       {
         "title": "16. Kategorije primalaca i pristup unutar Institucije",
@@ -179,8 +178,8 @@
         "text": "Stative Software Solutions nastoji da Usluga bude stabilna, brza i dostupna. Ipak, moguće su planirane intervencije, privremeni prekidi, problemi sa mrežom, zavisnosti od eksternih provajdera ili drugi događaji koji mogu uticati na dostupnost Usluge.\n\nPlanirana održavanja se, kada je to moguće, najavljuju unapred kroz status stranicu, aplikaciju ili drugi odgovarajući kanal. Posebne SLA obaveze primenjuju se samo kada su ugovorene sa institucijom."
       },
       {
-        "title": "8. Pretplate, planovi i plaćanje",
-        "text": "Plaćene funkcije, kvote, broj predmeta ili korisnika, period licence, cena, porezi, rok plaćanja, obnova i otkazivanje određuju se narudžbenicom, ponudom, računom ili institucionalnim ugovorom. Ako se direktna kupovina potrošača uvede u aplikaciji, pre kupovine će biti prikazane obavezne informacije i prava koja se ne mogu ugovorom isključiti.\n\nPo isteku licence ili dospelom neplaćanju možemo, nakon obaveštenja kada je primereno, ograničiti plaćene funkcije, sprečiti novi unos, prevesti prostor u režim čitanja ili suspendovati pristup. Nećemo namerno koristiti neplaćanje kao razlog da uskratimo zakonom obavezan pristup ili izvoz podataka; uslovi izvoza i prelazni rok uređuju se planom ili ugovorom."
+        "title": "8. Otvoreni kod i cena",
+        "text": "Tapiz LMS je softver otvorenog koda, dostupan pod licencom AGPL-3.0, i svaka institucija ga može postaviti na sopstvenoj infrastrukturi. U aplikaciji nema planova, pretplata ni naplate, a sve funkcije su dostupne svim korisnicima u skladu sa njihovom ulogom.\n\nAko institucija sa pružaocem ugovori dodatne usluge, kao što su uvođenje, hosting ili podrška, njihov obim i cena uređuju se posebnim ugovorom."
       },
       {
         "title": "9. Integracije i servisi trećih strana",
@@ -188,7 +187,7 @@
       },
       {
         "title": "10. Intelektualna svojina",
-        "text": "Softver, dizajn, korisnički interfejs, vizuelni identitet, dokumentacija, logotipi i tehnička rešenja platforme Tapiz LMS vlasništvo su Stative Software Solutions ili davalaca licenci. Izvorni kod koji je javno objavljen koristi se pod uslovima licence navedene uz njega, a nazivi i logotipi ostaju zaštićeni. Nije dozvoljen neovlašćen pristup platformi.\n\nOvi uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja platforme u skladu sa vašom ulogom, planom i eventualnim ugovorom institucije."
+        "text": "Softver, dizajn, korisnički interfejs, vizuelni identitet, dokumentacija, logotipi i tehnička rešenja platforme Tapiz LMS vlasništvo su Stative Software Solutions ili davalaca licenci. Izvorni kod koji je javno objavljen koristi se pod uslovima licence navedene uz njega, a nazivi i logotipi ostaju zaštićeni. Nije dozvoljen neovlašćen pristup platformi.\n\nOvi uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja platforme u skladu sa vašom ulogom i eventualnim ugovorom institucije."
       },
       {
         "title": "11. Ograničenje odgovornosti",
@@ -196,7 +195,7 @@
       },
       {
         "title": "12. Suspenzija i prestanak korišćenja",
-        "text": "Možemo odmah privremeno ograničiti nalog ili funkciju kada je to razumno potrebno radi sigurnosti, sprečavanja štete, zakonskog naloga ili istrage ozbiljnog kršenja. Za druga kršenja, kada okolnosti dozvoljavaju, korisniku ili instituciji dajemo obaveštenje i razuman rok za otklanjanje. Mera treba da bude srazmerna riziku i može se ukinuti kada razlog prestane.\n\nKorisnik može prestati da koristi nalog, a institucija može raskinuti ugovor prema ugovorenim rokovima. Pre brisanja treba izvesti potrebne podatke. Po prestanku se sadržaj vraća, čuva, anonimizuje ili briše prema Politici privatnosti, uputstvu rukovaoca, ugovoru i zakonu. Odredbe o intelektualnoj svojini, dospelim plaćanjima, odgovornosti, dokazima i rešavanju sporova opstaju koliko je po prirodi potrebno."
+        "text": "Možemo odmah privremeno ograničiti nalog ili funkciju kada je to razumno potrebno radi sigurnosti, sprečavanja štete, zakonskog naloga ili istrage ozbiljnog kršenja. Za druga kršenja, kada okolnosti dozvoljavaju, korisniku ili instituciji dajemo obaveštenje i razuman rok za otklanjanje. Mera treba da bude srazmerna riziku i može se ukinuti kada razlog prestane.\n\nKorisnik može prestati da koristi nalog, a institucija može raskinuti ugovor prema ugovorenim rokovima. Pre brisanja treba izvesti potrebne podatke. Po prestanku se sadržaj vraća, čuva, anonimizuje ili briše prema Politici privatnosti, uputstvu rukovaoca, ugovoru i zakonu. Odredbe o intelektualnoj svojini, odgovornosti, dokazima i rešavanju sporova opstaju koliko je po prirodi potrebno."
       },
       {
         "title": "13. Izmene uslova",
@@ -208,11 +207,11 @@
       },
       {
         "title": "15. Opšte odredbe i kontakt",
-        "text": "Ako je neka odredba nevažeća, ostale ostaju na snazi, a nevažeća se tumači ili zamenjuje najbližom zakonitom odredbom. Neiskorišćavanje prava ne znači odricanje. Korisnik ne može preneti nalog ili ova prava bez odobrenja; Stative Software Solutions može preneti ugovor u okviru statusne promene ili prenosa poslovanja uz očuvanje prava korisnika i obaveštenje kada je potrebno.\n\nOvi Uslovi, Politika privatnosti, prihvaćena ponuda/DPA/SLA i pravila plana čine ugovornu celinu. Za pitanja, prigovor ili obaveštenje o kršenju pišite na support@stative.nl. Za ocene, prisustvo, bodove, ispite i odluke institucije obratite se njenom ovlašćenom licu."
+        "text": "Ako je neka odredba nevažeća, ostale ostaju na snazi, a nevažeća se tumači ili zamenjuje najbližom zakonitom odredbom. Neiskorišćavanje prava ne znači odricanje. Korisnik ne može preneti nalog ili ova prava bez odobrenja; Stative Software Solutions može preneti ugovor u okviru statusne promene ili prenosa poslovanja uz očuvanje prava korisnika i obaveštenje kada je potrebno.\n\nOvi Uslovi, Politika privatnosti, prihvaćena ponuda/DPA/SLA čine ugovornu celinu. Za pitanja, prigovor ili obaveštenje o kršenju pišite na support@stative.nl. Za ocene, prisustvo, bodove, ispite i odluke institucije obratite se njenom ovlašćenom licu."
       },
       {
         "title": "16. Definicije",
-        "text": "U ovim Uslovima „Tapiz“, „mi“, „nas“ i „Stative Software Solutions“ označavaju pružaoca platforme Tapiz LMS. „Usluga“ obuhvata web aplikaciju, Android aplikacije, API, administrativne panele, dokumentaciju, podršku, javne stranice i povezane funkcije koje Tapiz stavi na raspolaganje. „Institucija“ označava školu, fakultet, univerzitet, organizaciju ili drugo pravno lice koje koristi Uslugu ili za koje je otvoren radni prostor.\n\n„Korisnik“ je svako fizičko lice koje pristupa Usluzi. „Administrator“ je korisnik koga je Institucija ovlastila za upravljanje korisnicima, dozvolama, planom ili podešavanjima. „Sadržaj korisnika“ obuhvata svaki podatak, fajl, tekst, materijal, odgovor, dokument, formu, prezentaciju ili drugi sadržaj koji korisnik ili Institucija unese, pošalje, kreira ili učini dostupnim preko Usluge. „Nalog“ znači skup pristupnih podataka i pripadajućih dozvola."
+        "text": "U ovim Uslovima „Tapiz“, „mi“, „nas“ i „Stative Software Solutions“ označavaju pružaoca platforme Tapiz LMS. „Usluga“ obuhvata web aplikaciju, Android aplikacije, API, administrativne panele, dokumentaciju, podršku, javne stranice i povezane funkcije koje Tapiz stavi na raspolaganje. „Institucija“ označava školu, fakultet, univerzitet, organizaciju ili drugo pravno lice koje koristi Uslugu ili za koje je otvoren radni prostor.\n\n„Korisnik“ je svako fizičko lice koje pristupa Usluzi. „Administrator“ je korisnik koga je Institucija ovlastila za upravljanje korisnicima, dozvolama ili podešavanjima. „Sadržaj korisnika“ obuhvata svaki podatak, fajl, tekst, materijal, odgovor, dokument, formu, prezentaciju ili drugi sadržaj koji korisnik ili Institucija unese, pošalje, kreira ili učini dostupnim preko Usluge. „Nalog“ znači skup pristupnih podataka i pripadajućih dozvola."
       },
       {
         "title": "17. Registracija, tačnost podataka i institucionalni domeni",
@@ -223,12 +222,12 @@
         "text": "Morate čuvati lozinku, kodove za oporavak, uređaje za potvrdu identiteta i druge akreditive kao poverljive. Ne smete ih deliti, objavljivati, čuvati u javnom dokumentu niti dozvoliti drugom licu da ih koristi. Kada je dvofaktorska autentikacija dostupna ili je Institucija zahteva, korisnik je odgovoran za njeno pravilno aktiviranje i čuvanje rezervnih kodova.\n\nOdmah nas i, kada je primenljivo, administratora Institucije obavestite ako sumnjate na neovlašćenu prijavu, gubitak uređaja, kompromitovanu lozinku, pogrešno dodeljenu dozvolu ili otkrivanje podataka. Možemo zahtevati promenu lozinke, opozvati sesije, privremeno ograničiti pristup ili preduzeti druge razumne mere zaštite.\n\nAktivnosti izvršene sa vašeg naloga smatraju se vašim dok ne prijavite razuman osnov sumnje na kompromitovanje. To ne isključuje naše obaveze da ispitamo prijavljeni incident i preduzmemo primerene mere."
       },
       {
-        "title": "19. Licenca za korišćenje Usluge",
-        "text": "Pod uslovom da poštujete ove Uslove, Tapiz vam daje ograničeno, lično, neisključivo, neprenosivo i opozivo pravo da pristupate i koristite Uslugu isključivo za obrazovne, administrativne i organizacione potrebe za koje je namenjena. Licenca traje dok imate važeći pristup i ne daje pravo na izvorni kod, internu infrastrukturu, robne marke, patente, poslovne tajne ili funkcije koje nisu deo vašeg plana ili uloge.\n\nNe smete iznajmljivati, prodavati, podlicencirati, ustupati, distribuirati, javno nuditi kao uslugu trećeg lica, kopirati značajne delove, menjati ili praviti izvedeno delo Usluge, osim ako je takva radnja izričito dopuštena obaveznim pravom ili prethodno odobrena u pisanom obliku. Sva prava koja nisu izričito data zadržava Stative Software Solutions i njegovi davaoci licenci."
+        "title": "19. Licenca za kod i korišćenje Usluge",
+        "text": "Izvorni kod Tapiz LMS-a dostupan je pod licencom AGPL-3.0. Korišćenje, izmena i dalja distribucija koda uređuju se tom licencom, a ovi Uslovi je ni u čemu ne ograničavaju. Nazivi, logotipi i vizuelni identitet ostaju zaštićeni.\n\nZa korišćenje Usluge koju hostujemo dobijate lično, neisključivo, neprenosivo i opozivo pravo pristupa za obrazovne, administrativne i organizacione potrebe, u skladu sa vašom ulogom i ovim Uslovima. To pravo ne obuhvata našu internu infrastrukturu ni tuđe podatke."
       },
       {
-        "title": "20. Beta, probne i besplatne funkcije",
-        "text": "Pojedine funkcije mogu biti označene kao beta, preview, eksperimentalne, besplatne ili probne. One se mogu menjati, ograničiti ili ukloniti bez prethodne najave, mogu sadržati greške i ne moraju biti obuhvaćene SLA obavezama. Koristite ih samo za sadržaj za koji procenjujete da je prikladan za takav stepen zrelosti funkcije.\n\nBesplatan plan ili probni period može imati ograničenja broja predmeta, korisnika, skladišnog prostora, izvoza, podrške ili dostupnih modula. Po isteku probnog perioda određene funkcije mogu biti ograničene dok se ne aktivira odgovarajući plan. Ako nije drugačije dogovoreno, probni period ne stvara obavezu Tapiz-a da produži pristup bez naknade.\n\nMožemo prikupiti tehničke informacije i povratne informacije o beta funkciji radi njenog otklanjanja grešaka i unapređenja, uz primenu Politike privatnosti i ugovora o obradi podataka kada je primenljiv."
+        "title": "20. Beta i probne funkcije",
+        "text": "Pojedine funkcije mogu biti označene kao beta, preview, eksperimentalne ili probne. One se mogu menjati, ograničiti ili ukloniti bez prethodne najave, mogu sadržati greške i ne moraju biti obuhvaćene SLA obavezama. Koristite ih samo za sadržaj za koji procenjujete da je prikladan za takav stepen zrelosti funkcije.\n\nMožemo prikupiti tehničke informacije i povratne informacije o beta funkciji radi njenog otklanjanja grešaka i unapređenja, uz primenu Politike privatnosti i ugovora o obradi podataka kada je primenljiv."
       },
       {
         "title": "21. Promene Usluge i kompatibilnost",
@@ -236,7 +235,7 @@
       },
       {
         "title": "22. API, automatizacija i tehnički pristup",
-        "text": "API, servisni nalog, integracioni token ili drugi tehnički pristup smeju se koristiti samo ako su izričito omogućeni za vaš plan ili Instituciju. Ključevi i tokeni su poverljivi; ne smeju se ugrađivati u javni kod, deliti sa neovlašćenim licima niti koristiti za zaobilaženje korisničkog interfejsa, kvota, prava pristupa ili sigurnosnih kontrola.\n\nAutomatizovani pristup mora poštovati objavljene limite, tehničku dokumentaciju i prava korisnika. Zabranjeni su scraping, masovno preuzimanje, opterećivanje, skeniranje ranjivosti, reverse engineering protokola i pokušaji pristupa podacima izvan dodeljenog opsega. Možemo ograničiti, rotirati ili opozvati ključ ako ugrožava stabilnost, bezbednost ili prava drugih lica.\n\nInstitucija odgovara za aplikacije i integracije koje razvije ili odobri, uključujući njihov pravni osnov, bezbednost, dozvole i obaveštenja korisnicima."
+        "text": "API, servisni nalog, integracioni token ili drugi tehnički pristup smeju se koristiti samo ako su izričito omogućeni za vas ili Instituciju. Ključevi i tokeni su poverljivi; ne smeju se ugrađivati u javni kod, deliti sa neovlašćenim licima niti koristiti za zaobilaženje korisničkog interfejsa, kvota, prava pristupa ili sigurnosnih kontrola.\n\nAutomatizovani pristup mora poštovati objavljene limite, tehničku dokumentaciju i prava korisnika. Zabranjeni su scraping, masovno preuzimanje, opterećivanje, skeniranje ranjivosti, reverse engineering protokola i pokušaji pristupa podacima izvan dodeljenog opsega. Možemo ograničiti, rotirati ili opozvati ključ ako ugrožava stabilnost, bezbednost ili prava drugih lica.\n\nInstitucija odgovara za aplikacije i integracije koje razvije ili odobri, uključujući njihov pravni osnov, bezbednost, dozvole i obaveštenja korisnicima."
       },
       {
         "title": "23. Pravila za sadržaj i moderacija",
@@ -252,7 +251,7 @@
       },
       {
         "title": "26. Izvoz podataka, migracija i rezervne kopije",
-        "text": "Kada funkcija i plan to dozvoljavaju, Usluga može omogućiti izvoz određenih podataka u formatima kao što su CSV, Excel, PDF ili drugi dostupni format. Opseg, format, istorija i učestalost izvoza zavise od modula, dozvola i plana. Institucija je odgovorna da blagovremeno izveze podatke koje mora da sačuva van Tapiz-a i da zaštiti izvezene fajlove.\n\nRezervne kopije postoje radi oporavka sistema, a ne kao korisnički arhivski servis ili zamena za zvanično vođenje evidencije kada je to propisano. Ne garantujemo da se svaka pojedinačna promena može vratiti niti da je oporavak moguć bez prekida. Postupanje po isteku ugovora uređeno je Politikom privatnosti i, za Institucije, ugovorom/DPA-om.\n\nNa razuman zahtev Institucije i uz primenljive ugovorne uslove možemo pružiti tehničku pomoć pri tranziciji, pri čemu se mogu naplatiti dodatne usluge koje prevazilaze standardne izvoze."
+        "text": "Kada funkcija to dozvoljava, Usluga može omogućiti izvoz određenih podataka u formatima kao što su CSV, Excel, PDF ili drugi dostupni format. Opseg, format, istorija i učestalost izvoza zavise od modula i dozvola. Institucija je odgovorna da blagovremeno izveze podatke koje mora da sačuva van Tapiz-a i da zaštiti izvezene fajlove.\n\nRezervne kopije postoje radi oporavka sistema, a ne kao korisnički arhivski servis ili zamena za zvanično vođenje evidencije kada je to propisano. Ne garantujemo da se svaka pojedinačna promena može vratiti niti da je oporavak moguć bez prekida. Postupanje po isteku ugovora uređeno je Politikom privatnosti i, za Institucije, ugovorom/DPA-om.\n\nNa razuman zahtev Institucije i uz primenljive ugovorne uslove možemo pružiti tehničku pomoć pri tranziciji, a usluge koje prevazilaze standardne izvoze ugovaraju se posebno."
       },
       {
         "title": "27. Obeštećenje",
@@ -260,11 +259,11 @@
       },
       {
         "title": "28. Viša sila",
-        "text": "Nijedna strana ne odgovara za kašnjenje ili neizvršenje obaveze ako je ono posledica okolnosti van njene razumne kontrole, uključujući prirodne katastrofe, požar, rat, građanske nerede, epidemiju, prekid energije ili mreže velikih razmera, napad na infrastrukturu, postupak vlasti ili propust trećeg provajdera na koji strana ne može razumno uticati.\n\nStrana pogođena višom silom uložiće razumne napore da umanji posledice i nastavi izvršenje čim je to moguće. Obaveza plaćanja za već izvršenu uslugu, obaveza poverljivosti, zaštite podataka i postupanje u bezbednosnom incidentu ne prestaju automatski, osim ako obavezni zakon ili poseban ugovor ne određuju drugačije."
+        "text": "Nijedna strana ne odgovara za kašnjenje ili neizvršenje obaveze ako je ono posledica okolnosti van njene razumne kontrole, uključujući prirodne katastrofe, požar, rat, građanske nerede, epidemiju, prekid energije ili mreže velikih razmera, napad na infrastrukturu, postupak vlasti ili propust trećeg provajdera na koji strana ne može razumno uticati.\n\nStrana pogođena višom silom uložiće razumne napore da umanji posledice i nastavi izvršenje čim je to moguće. Obaveza poverljivosti, zaštite podataka i postupanje u bezbednosnom incidentu ne prestaju automatski, osim ako obavezni zakon ili poseban ugovor ne određuju drugačije."
       },
       {
         "title": "29. Obaveštenja i elektronska komunikacija",
-        "text": "Saglasni ste da obaveštenja o Usluzi, bezbednosti, promenama Uslova, naplati, podršci i tehničkim pitanjima možemo dostavljati kroz aplikaciju, na potvrđenu email adresu, administratoru Institucije ili na javnoj stranici kada je to primereno. Dužni ste da održavate kontakt podatke ažurnim i redovno proveravate obaveštenja u aplikaciji.\n\nZa Instituciju, obaveštenje poslato imenovanom administratoru ili ugovornom kontaktu smatra se obaveštenjem Instituciji. Hitna bezbednosna obaveštenja mogu biti dostavljena kraćim putem. Ako zakon zahteva poseban oblik, rok ili potvrdu prijema, primenjuje se taj obavezni zahtev."
+        "text": "Saglasni ste da obaveštenja o Usluzi, bezbednosti, promenama Uslova, podršci i tehničkim pitanjima možemo dostavljati kroz aplikaciju, na potvrđenu email adresu, administratoru Institucije ili na javnoj stranici kada je to primereno. Dužni ste da održavate kontakt podatke ažurnim i redovno proveravate obaveštenja u aplikaciji.\n\nZa Instituciju, obaveštenje poslato imenovanom administratoru ili ugovornom kontaktu smatra se obaveštenjem Instituciji. Hitna bezbednosna obaveštenja mogu biti dostavljena kraćim putem. Ako zakon zahteva poseban oblik, rok ili potvrdu prijema, primenjuje se taj obavezni zahtev."
       },
       {
         "title": "30. Pravna sposobnost, usklađenost i završne odredbe",
@@ -465,7 +464,11 @@
         "a": "Postoji Android aplikacija, a veb verzija radi u svakom modernom pregledaču na telefonu."
       },
       "lead": "Kratki odgovori na ono što se najčešće pita. Za ostalo nam pišite.",
-      "contact": "Pošaljite poruku"
+      "contact": "Pošaljite poruku",
+      "source": {
+        "q": "Da li je Tapiz LMS otvorenog koda?",
+        "a": "Jeste. Izvorni kod je dostupan pod licencom AGPL-3.0, pa ga ustanova može postaviti i na sopstveni server. U aplikaciji nema planova ni plaćenih funkcija."
+      }
     },
     "start": {
       "title": "Spremni za semestar?",
