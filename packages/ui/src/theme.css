@@ -716,17 +716,11 @@ html:root:not(.dark) {
   tbody td, tbody th { color: var(--tapiz-text-secondary) !important; border-color: var(--tapiz-border-subtle) !important; }
 
   .bg-white { background-color: var(--tapiz-bg-surface) !important; }
-  .bg-gray-50 { background-color: var(--tapiz-bg-page) !important; }
-  .bg-gray-100 { background-color: var(--tapiz-bg-surface-muted) !important; }
-  .bg-gray-200 { background-color: var(--color-ink-400) !important; }
-  .border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--tapiz-border-subtle) !important; }
+  .border-gray-100 { border-color: var(--tapiz-border-subtle) !important; }
   hr { border-color: var(--tapiz-border-subtle) !important; }
-  .text-gray-900, .text-gray-800 { color: var(--tapiz-text-primary) !important; }
-  .text-gray-700, .text-gray-600 { color: var(--tapiz-text-secondary) !important; }
-  .text-gray-500, .text-gray-400 { color: var(--tapiz-text-muted) !important; }
-  .text-gray-300 { color: var(--tapiz-text-disabled) !important; }
+  .text-gray-400 { color: var(--tapiz-text-muted) !important; }
 
-  .card, .stat-card {
+  .card {
     background-color: var(--tapiz-bg-surface) !important;
     border-color: var(--tapiz-border-subtle) !important;
   }
@@ -744,16 +738,6 @@ html:root:not(.dark) {
 
 .font-mono { font-family: var(--font-mono) !important; }
 .font-display { font-family: var(--font-display) !important; }
-
-.grid-bg, .tapiz-grid-bg {
-  background-image: var(--tapiz-surface-grid);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
-}
-
-.tapiz-noise-bg { background-image: var(--tapiz-surface-noise); }
-.tapiz-enterprise-shell { background: var(--tapiz-bg-page); color: var(--tapiz-text-primary); }
-.tapiz-focus-ring:focus-visible { outline: 2px solid var(--tapiz-border-focus); outline-offset: 2px; }
 
 /* 2.0 primary: ink fill on light, white fill on dark (inverse-surface pair),
    flat, 4px radius, hover softens toward the page surface — no offset shadow. */
@@ -831,9 +815,7 @@ html:root:not(.dark) {
 
 /* The OS-level reduced-motion preference drops entrance animations everywhere (spinners stay). */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up, .animate-fade-in-down, .animate-fade-in, .animate-scale-in,
-  .animate-slide-in-right, .animate-slide-in-left, .animate-count-up, .animate-bounce-in,
-  .animate-flip-in, .animate-blur-in, .animate-slide-up-fade {
+  .animate-fade-in-up, .animate-fade-in, .animate-scale-in, .animate-slide-in-right, .animate-count-up, .animate-bounce-in, .animate-slide-up-fade {
     animation: none !important;
   }
 }
@@ -1386,10 +1368,6 @@ body.tapiz-landing-navbar-open .tapiz-landing-navbar {
 
 .tapiz-landing-navbar__drawer-link:hover {
   background: var(--color-ink-100);
-}
-
-.tapiz-landing-navbar__language--mobile {
-  justify-content: center;
 }
 
 .tapiz-landing-navbar__drawer-actions {

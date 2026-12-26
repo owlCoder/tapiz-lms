@@ -243,20 +243,6 @@ main.lp-page.lp-framed {
   margin: 0;
 }
 
-.lp-h2-mark {
-  position: relative;
-  display: inline-block;
-}
-
-.lp-h2-mark svg {
-  position: absolute;
-  left: 0;
-  bottom: -0.35em;
-  width: 100%;
-  height: 0.5em;
-  pointer-events: none;
-}
-
 /* "— KICKER": ink caption with a leading hairline, like the hero stat card */
 .lp-eyebrow {
   font-family: var(--lp-font);
@@ -547,142 +533,6 @@ main.lp-page.lp-framed {
    The visual breathing room the old 0.6rem gap gave is recreated with
    padding-top on the invisible margin-box instead (border-box shifts the
    panel's actual paint area down without opening a real DOM gap). */
-.lp-mega-panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: min(400px, calc(100vw - 2 * var(--lp-pad)));
-  z-index: 30;
-  margin-top: 0.6rem;
-  border: 1px solid var(--lp-border);
-  border-radius: var(--lp-radius);
-  background: var(--lp-surface);
-  background-clip: padding-box;
-  box-shadow: 0 12px 28px -10px rgba(27, 23, 18, 0.16);
-  animation: lpMegaIn 0.18s ease;
-}
-
-.lp-mega-panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 0.6rem;
-}
-
-@keyframes lpMegaIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.lp-mega-panel-inner {
-  padding: 0.75rem;
-}
-
-.lp-mega-viewall-row {
-  border-top: 1px solid var(--lp-border);
-  padding: 0.85rem 0.75rem 0.35rem;
-  margin-top: 0.5rem;
-}
-
-.lp-mega-column-links {
-  display: grid;
-  gap: 0.1rem;
-}
-
-.lp-mega-link {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 0.6rem;
-  border-radius: var(--lp-radius-sm);
-  text-decoration: none;
-  color: var(--lp-text);
-  transition: background 0.16s ease;
-}
-
-.lp-mega-link:hover {
-  background: var(--lp-canvas-alt);
-}
-
-.lp-mega-link-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 10px;
-  background: var(--lp-text);
-  color: var(--lp-canvas);
-  flex: none;
-}
-
-.lp-logo-tile {
-  display: inline-flex;
-  border-radius: var(--lp-radius-sm);
-  overflow: hidden;
-  flex: none;
-}
-
-.lp-mega-link-body {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-
-.lp-mega-link-body strong {
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.lp-mega-link-body small {
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--lp-muted);
-}
-
-.lp-mega-link-ext {
-  margin-left: auto;
-  color: var(--lp-muted-2);
-  flex: none;
-}
-
-.lp-mega-viewall {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--lp-rust);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: gap 0.16s ease;
-}
-
-.lp-mega-viewall:hover {
-  gap: 0.6rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 1023px) {
-  .lp-mega-panel:not(.lp-mega-panel--mobile) {
-    display: none;
-  }
-}
-
-@media (max-width: 860px) {
-  .lp-mega-panel-inner {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* Mobile drawer variant: renders inline inside the DS shell's
    `.tapiz-landing-navbar__drawer-collapse` (a grid-rows 0fr/1fr height
@@ -690,20 +540,6 @@ main.lp-page.lp-framed {
    absolutely positioned child has no layout height, so the drawer's
    collapse track measured zero and "Proizvodi"/"Rešenja" toggled open
    visually (chevron, aria-expanded) but revealed no links underneath. */
-.lp-mega-panel--mobile {
-  position: static;
-  width: auto;
-  margin-top: 0;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  animation: none;
-}
-
-.lp-mega-panel--mobile::before {
-  display: none;
-}
 
 /* The DS shell only toggles `is-open` on the collapse track; the height animation itself is the
    consumer's to define. Without these rules the track has no collapsed state, so every drawer
@@ -721,10 +557,6 @@ main.lp-page.lp-framed {
 .tapiz-landing-navbar__drawer-collapse-inner {
   overflow: hidden;
   min-height: 0;
-}
-
-.lp-mega-panel--mobile .lp-mega-panel-inner {
-  padding: 0 0 0.5rem;
 }
 
 /* ---------- mobile drawer: landing-styled override of the DS shell's drawer ----------
@@ -964,9 +796,6 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-mobile-drawer-scrim,
-  .lp-mobile-drawer-panel,
-  .lp-mobile-drawer-collapse { transition: none !important; }
   .lp-page *,
   .lp-page *::before,
   .lp-page *::after {
@@ -986,25 +815,15 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
  */
 
 @layer theme {
-  .lp-page .lp-mega-panel,
   .lp-page .lp-price-card {
     border-radius: 24px !important;
   }
 
-  .lp-page .lp-brand-mark,
-  .lp-page .lp-mega-link-icon,
-  .lp-page .lp-logo-tile {
+  .lp-page .lp-brand-mark {
     border-radius: 8px !important;
   }
 
-  .lp-page .lp-mega-link,
-  .lp-page .lp-mobile-drawer-links a,
-  .lp-page .lp-mobile-drawer-group-body a {
-    border-radius: 12px !important;
-  }
-
   /* editorial-frame language: every marketing button and nav link is a pill */
-  .lp-page .lp-nav-link,
   .lp-page .lp-btn,
   .lp-page:not(.auth-page) .btn-primary,
   .lp-page:not(.auth-page) .btn-secondary {
@@ -1012,8 +831,7 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   }
 
   .lp-page .lp-icon-button,
-  .lp-page .lp-back-to-top,
-  .lp-page .lp-editorial-icon-tile {
+  .lp-page .lp-back-to-top {
     border-radius: 50% !important;
   }
 
@@ -1022,21 +840,6 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   }
 
   /* auth pages carry `auth-page lp-page` and reuse this skin (login-form.css) */
-  .lp-page.auth-page .input-field,
-  .lp-page.auth-page .login-dev-banner {
-    border-radius: 4px !important;
-  }
-
-  .lp-page.auth-page .auth-card {
-    border-radius: 20px !important;
-  }
-
-  .lp-page.auth-page .auth-chip,
-  .lp-page.auth-page .auth-badge,
-  .lp-page.auth-page .login-tablist,
-  .lp-page.auth-page .login-tab-btn {
-    border-radius: 999px !important;
-  }
 }
 
 /* ---------- /integration sales page (reuses .lp-page tokens + SectionHeader/eco-card rhythm) ---------- */
@@ -1717,34 +1520,6 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   color: var(--lp-tour-accent-2);
 }
 
-.lp-tour-cta-bg-glyph {
-  position: absolute;
-  z-index: 0;
-  color: var(--lp-tour-accent);
-  opacity: 0.055;
-  pointer-events: none;
-}
-
-.lp-tour-cta-bg-glyph-2,
-.lp-tour-cta-bg-glyph-4,
-.lp-tour-cta-bg-glyph-6 {
-  color: var(--lp-tour-accent-2);
-  opacity: 0.07;
-}
-
-.lp-tour-cta-bg-glyph-1 { top: 12%; left: 6%; width: 44px; transform: rotate(-10deg); }
-.lp-tour-cta-bg-glyph-2 { bottom: 14%; left: 12%; width: 36px; transform: rotate(8deg); }
-.lp-tour-cta-bg-glyph-3 { top: 18%; right: 8%; width: 40px; transform: rotate(12deg); }
-.lp-tour-cta-bg-glyph-4 { bottom: 12%; right: 13%; width: 34px; transform: rotate(-7deg); }
-.lp-tour-cta-bg-glyph-5,
-.lp-tour-cta-bg-glyph-6 { display: none; }
-
-@media (max-width: 860px) {
-  .lp-tour-cta-bg-glyph {
-    display: none;
-  }
-}
-
 .lp-tour-cta-inner h2 {
   margin: 0 0 0.75rem;
   font-family: var(--lp-font-display);
@@ -2014,107 +1789,11 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   }
 }
 
-.lp-tour-hero-bg-glyph {
-  position: absolute;
-  z-index: 0;
-  color: var(--lp-tour-accent);
-  opacity: 0.09;
-  pointer-events: none;
-  animation: lpTourGlyphDrift 14s ease-in-out infinite;
-}
-
 /* Alternate glyphs onto the teal so the decoration carries the full ocean
    pair, and stagger the drift so they never move in lockstep. */
-.lp-tour-hero-bg-glyph-2,
-.lp-tour-hero-bg-glyph-4,
-.lp-tour-hero-bg-glyph-6 {
-  color: var(--lp-tour-accent-2);
-  opacity: 0.1;
-}
-
-.lp-tour-hero-bg-glyph-2 { animation-delay: -2.5s; }
-.lp-tour-hero-bg-glyph-3 { animation-delay: -5s; }
-.lp-tour-hero-bg-glyph-4 { animation-delay: -7.5s; }
-.lp-tour-hero-bg-glyph-5 { animation-delay: -10s; }
-.lp-tour-hero-bg-glyph-6 { animation-delay: -12s; }
-
-@keyframes lpTourGlyphDrift {
-  0%, 100% { transform: translateY(0) rotate(var(--lp-tour-glyph-rot, 0deg)); }
-  50% { transform: translateY(-10px) rotate(var(--lp-tour-glyph-rot, 0deg)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lp-tour-hero-bg-glyph {
-    animation: none;
-  }
-}
-
-.lp-tour-hero-bg-glyph svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.lp-tour-hero-bg-glyph-1 {
-  --lp-tour-glyph-rot: -8deg;
-  top: 1.5rem;
-  left: 4%;
-  width: 52px;
-}
-
-.lp-tour-hero-bg-glyph-2 {
-  --lp-tour-glyph-rot: 10deg;
-  top: 3rem;
-  right: 6%;
-  width: 44px;
-}
-
-.lp-tour-hero-bg-glyph-3 {
-  --lp-tour-glyph-rot: 6deg;
-  bottom: 2.5rem;
-  left: 9%;
-  width: 38px;
-}
-
-.lp-tour-hero-bg-glyph-4 {
-  --lp-tour-glyph-rot: -12deg;
-  bottom: 3.5rem;
-  right: 11%;
-  width: 42px;
-}
-
-.lp-tour-hero-bg-glyph-5 {
-  --lp-tour-glyph-rot: 14deg;
-  top: 46%;
-  left: 2%;
-  width: 30px;
-}
-
-.lp-tour-hero-bg-glyph-6 {
-  --lp-tour-glyph-rot: -6deg;
-  top: 40%;
-  right: 2.5%;
-  width: 34px;
-}
 
 /* Below the wide breakpoint the glyphs would crowd the headline; keep only
    the outermost pair, then drop them entirely on phones. */
-@media (max-width: 1100px) {
-  .lp-tour-hero-bg-glyph-5,
-  .lp-tour-hero-bg-glyph-6 {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .lp-tour-hero-bg-glyph {
-    display: none;
-  }
-
-  .lp-tour-hero-grid {
-    background-size: 32px 32px;
-  }
-}
 
 .lp-tour-hero .lp-container {
   position: relative;

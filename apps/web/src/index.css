@@ -152,9 +152,7 @@ html.dark {
 }
 
 /* Shared surfaces keep the same visual language across every role. */
-.card,
-.form-panel,
-.stat-card {
+.card {
   border-radius: var(--tapiz-radius-card) !important;
   border-color: var(--color-border) !important;
   background-color: var(--color-ink-200) !important;
@@ -324,14 +322,6 @@ html:not(.dark) .faculty-logo {
 
 /* Desktop sidebar nav: scrollable but no visible scrollbar (the cyan 12px bar
    looks heavy against the nav). Scrolling still works via wheel/trackpad. */
-.nav-scroll {
-  scrollbar-width: none; /* Firefox */
-}
-
-.nav-scroll::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
 
 /* Settings dialog: hide only its own scroll container's scrollbar. */
 .overflow-y-auto:has(> .settings-dialog-content) {
@@ -345,9 +335,6 @@ html:not(.dark) .faculty-logo {
 
 /* The authenticated sidebar brand should stay readable on light theme.
    Keep this scoped: auth pages also use a dark <aside> in light mode. */
-html:not(.dark) .desktop-sidebar-brand .font-display {
-  color: var(--color-txt-1);
-}
 
 /* 2.0: --tapiz-shadow-brutal* now ship as soft elevation in @tapizlabs/ui@2 —
    the old signal/cyan offset overrides are removed. */
@@ -361,36 +348,24 @@ html:not(.dark) .desktop-sidebar-brand .font-display {
   box-shadow: none !important;
 }
 
-html:not(.dark) .desktop-sidebar-brand .kicker,
-html:not(.dark) .desktop-sidebar-brand [class*="text-txt-1"] {
-  color: var(--color-txt-1) !important;
-}
-
 /* Legacy utility compatibility layer
    A lot of older screens still used Tailwind gray/white/primary utilities directly.
    This maps the most common legacy utility classes back to Tapiz tokens so the whole app
    stays consistent while the source components are gradually migrated. */
 html.dark .bg-white,
-html.dark .bg-gray-50,
-html.dark .bg-gray-100,
 html.dark [class*="bg-white/"],
 html.dark [class*="bg-gray-50"],
 html.dark [class*="bg-gray-100"] {
   background-color: var(--color-ink-100) !important;
 }
 
-html.dark .bg-gray-200,
-html.dark .bg-gray-300,
 html.dark [class*="bg-gray-200"],
 html.dark [class*="bg-gray-300"] {
   background-color: var(--color-ink-200) !important;
 }
 
 html.dark .border-white,
-html.dark .border-gray-50,
 html.dark .border-gray-100,
-html.dark .border-gray-200,
-html.dark .border-gray-300,
 html.dark [class*="border-white"],
 html.dark [class*="border-gray-100"],
 html.dark [class*="border-gray-200"],
@@ -398,31 +373,23 @@ html.dark [class*="border-gray-300"] {
   border-color: var(--color-border) !important;
 }
 
-html.dark .text-gray-900,
-html.dark .text-gray-800,
-html.dark .text-gray-700,
 html.dark [class*="text-gray-900"],
 html.dark [class*="text-gray-800"],
 html.dark [class*="text-gray-700"] {
   color: var(--color-txt-1) !important;
 }
 
-html.dark .text-gray-600,
-html.dark .text-gray-500,
 html.dark [class*="text-gray-600"],
 html.dark [class*="text-gray-500"] {
   color: var(--color-txt-2) !important;
 }
 
 html.dark .text-gray-400,
-html.dark .text-gray-300,
 html.dark [class*="text-gray-400"],
 html.dark [class*="text-gray-300"] {
   color: var(--color-txt-3) !important;
 }
 
-html.dark .bg-primary-50,
-html.dark .bg-primary-100,
 html.dark [class~="bg-primary-50"],
 html.dark [class~="bg-primary-100"] {
   background-color: color-mix(
@@ -432,8 +399,6 @@ html.dark [class~="bg-primary-100"] {
   ) !important;
 }
 
-html.dark .border-primary-100,
-html.dark .border-primary-200,
 html.dark [class*="border-primary-100"],
 html.dark [class*="border-primary-200"] {
   border-color: color-mix(
@@ -444,7 +409,6 @@ html.dark [class*="border-primary-200"] {
 }
 
 html.dark .text-primary-700,
-html.dark .text-primary-600,
 html.dark .text-primary-500,
 html.dark [class*="text-primary-700"],
 html.dark [class*="text-primary-600"],
@@ -452,7 +416,6 @@ html.dark [class*="text-primary-500"] {
   color: var(--color-primary-300) !important;
 }
 
-html:not(.dark) .bg-primary-50,
 html:not(.dark) [class~="bg-primary-50"] {
   background-color: color-mix(
     in srgb,
@@ -461,7 +424,6 @@ html:not(.dark) [class~="bg-primary-50"] {
   ) !important;
 }
 
-html:not(.dark) .bg-primary-100,
 html:not(.dark) [class~="bg-primary-100"] {
   background-color: color-mix(
     in srgb,
@@ -470,8 +432,6 @@ html:not(.dark) [class~="bg-primary-100"] {
   ) !important;
 }
 
-html:not(.dark) .border-primary-100,
-html:not(.dark) .border-primary-200,
 html:not(.dark) [class*="border-primary-100"],
 html:not(.dark) [class*="border-primary-200"] {
   border-color: color-mix(
@@ -598,11 +558,6 @@ html:root.a11y-high-contrast:not(.dark) {
 html.a11y-high-contrast :focus-visible {
   outline: 3px solid var(--color-txt-1) !important;
   outline-offset: 2px;
-}
-html.a11y-high-contrast .tapiz-glass {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: var(--tapiz-card-bg);
 }
 
 /* ── Display density (Settings → Appearance) ──────────────────────────────────
