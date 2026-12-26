@@ -152,7 +152,8 @@ html.dark {
 }
 
 /* Shared surfaces keep the same visual language across every role. */
-.card {
+.card,
+.form-panel {
   border-radius: var(--tapiz-radius-card) !important;
   border-color: var(--color-border) !important;
   background-color: var(--color-ink-200) !important;

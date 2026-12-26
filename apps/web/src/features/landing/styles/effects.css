@@ -1520,6 +1520,34 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   color: var(--lp-tour-accent-2);
 }
 
+.lp-tour-cta-bg-glyph {
+  position: absolute;
+  z-index: 0;
+  color: var(--lp-tour-accent);
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+.lp-tour-cta-bg-glyph-2,
+.lp-tour-cta-bg-glyph-4,
+.lp-tour-cta-bg-glyph-6 {
+  color: var(--lp-tour-accent-2);
+  opacity: 0.07;
+}
+
+.lp-tour-cta-bg-glyph-1 { top: 12%; left: 6%; width: 44px; transform: rotate(-10deg); }
+.lp-tour-cta-bg-glyph-2 { bottom: 14%; left: 12%; width: 36px; transform: rotate(8deg); }
+.lp-tour-cta-bg-glyph-3 { top: 18%; right: 8%; width: 40px; transform: rotate(12deg); }
+.lp-tour-cta-bg-glyph-4 { bottom: 12%; right: 13%; width: 34px; transform: rotate(-7deg); }
+.lp-tour-cta-bg-glyph-5,
+.lp-tour-cta-bg-glyph-6 { display: none; }
+
+@media (max-width: 860px) {
+  .lp-tour-cta-bg-glyph {
+    display: none;
+  }
+}
+
 .lp-tour-cta-inner h2 {
   margin: 0 0 0.75rem;
   font-family: var(--lp-font-display);
@@ -1789,11 +1817,103 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   }
 }
 
+.lp-tour-hero-bg-glyph {
+  position: absolute;
+  z-index: 0;
+  color: var(--lp-tour-accent);
+  opacity: 0.09;
+  pointer-events: none;
+  animation: lpTourGlyphDrift 14s ease-in-out infinite;
+}
+
 /* Alternate glyphs onto the teal so the decoration carries the full ocean
    pair, and stagger the drift so they never move in lockstep. */
+.lp-tour-hero-bg-glyph-2,
+.lp-tour-hero-bg-glyph-4,
+.lp-tour-hero-bg-glyph-6 {
+  color: var(--lp-tour-accent-2);
+  opacity: 0.1;
+}
+
+.lp-tour-hero-bg-glyph-2 { animation-delay: -2.5s; }
+.lp-tour-hero-bg-glyph-3 { animation-delay: -5s; }
+.lp-tour-hero-bg-glyph-4 { animation-delay: -7.5s; }
+.lp-tour-hero-bg-glyph-5 { animation-delay: -10s; }
+.lp-tour-hero-bg-glyph-6 { animation-delay: -12s; }
+
+@keyframes lpTourGlyphDrift {
+  0%, 100% { transform: translateY(0) rotate(var(--lp-tour-glyph-rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--lp-tour-glyph-rot, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-tour-hero-bg-glyph {
+    animation: none;
+  }
+}
+
+.lp-tour-hero-bg-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lp-tour-hero-bg-glyph-1 {
+  --lp-tour-glyph-rot: -8deg;
+  top: 1.5rem;
+  left: 4%;
+  width: 52px;
+}
+
+.lp-tour-hero-bg-glyph-2 {
+  --lp-tour-glyph-rot: 10deg;
+  top: 3rem;
+  right: 6%;
+  width: 44px;
+}
+
+.lp-tour-hero-bg-glyph-3 {
+  --lp-tour-glyph-rot: 6deg;
+  bottom: 2.5rem;
+  left: 9%;
+  width: 38px;
+}
+
+.lp-tour-hero-bg-glyph-4 {
+  --lp-tour-glyph-rot: -12deg;
+  bottom: 3.5rem;
+  right: 11%;
+  width: 42px;
+}
+
+.lp-tour-hero-bg-glyph-5 {
+  --lp-tour-glyph-rot: 14deg;
+  top: 46%;
+  left: 2%;
+  width: 30px;
+}
+
+.lp-tour-hero-bg-glyph-6 {
+  --lp-tour-glyph-rot: -6deg;
+  top: 40%;
+  right: 2.5%;
+  width: 34px;
+}
 
 /* Below the wide breakpoint the glyphs would crowd the headline; keep only
    the outermost pair, then drop them entirely on phones. */
+@media (max-width: 1100px) {
+  .lp-tour-hero-bg-glyph-5,
+  .lp-tour-hero-bg-glyph-6 {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-tour-hero-bg-glyph {
+    display: none;
+  }
+}
 
 .lp-tour-hero .lp-container {
   position: relative;
