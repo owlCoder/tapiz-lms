@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { EcosystemLogoMark } from "./EcosystemLogoMark";
+import { PoweredBy } from "./PoweredBy";
 
 interface PublicPageShellProps {
   children: ReactNode;
@@ -32,6 +33,10 @@ export function PublicPageShell({ children }: PublicPageShellProps) {
       </header>
 
       {children}
+
+      <footer className="relative flex justify-center px-6 py-5 text-xs text-txt-2">
+        <PoweredBy />
+      </footer>
     </div>
   );
 }

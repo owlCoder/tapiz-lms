@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useNamespace } from "../../i18n/useNamespace";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 
 export default function QrConfirmPage() {
   const { t } = useNamespace("auth");
@@ -63,6 +64,9 @@ export default function QrConfirmPage() {
             </button>
           </>
         )}
+        <div className="flex justify-center text-xs text-txt-2">
+          <PoweredBy />
+        </div>
       </div>
     </div>
   );

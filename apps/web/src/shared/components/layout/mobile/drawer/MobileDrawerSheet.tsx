@@ -4,6 +4,7 @@ import { MobileDrawerHeader } from "./MobileDrawerHeader";
 import { MobileDrawerAccountActions } from "./MobileDrawerAccountActions";
 import { MobileDrawerExtraEntries } from "./MobileDrawerExtraEntries";
 import { MobileDrawerPinned } from "./MobileDrawerPinned";
+import { PoweredBy } from "../../../ui/PoweredBy";
 
 interface MobileDrawerSheetProps {
   user: UserNavBarInfo | null;
@@ -81,6 +82,10 @@ export function MobileDrawerSheet({
             pathname={pathname}
             onSelect={onSelectEntry}
           />
+
+          <div className="flex justify-center px-4 py-3 text-xs text-txt-2">
+            <PoweredBy />
+          </div>
         </div>
       </div>
     </div>

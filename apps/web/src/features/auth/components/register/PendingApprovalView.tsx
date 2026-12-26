@@ -1,5 +1,6 @@
 import { Clock } from "@tapizlabs/ui";
 import { Link } from "react-router-dom";
+import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
 
 interface PendingApprovalViewProps {
   t: (key: string) => string;
@@ -25,6 +26,9 @@ export function PendingApprovalView({ t }: PendingApprovalViewProps) {
         >
           {t("pendingApproval.backToLogin")}
         </Link>
+        <div className="mt-6 flex justify-center text-xs text-txt-2">
+          <PoweredBy />
+        </div>
       </div>
     </div>
   );

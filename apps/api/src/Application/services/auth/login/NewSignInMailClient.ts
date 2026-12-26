@@ -1,3 +1,4 @@
+import { BRAND } from "../../../../shared/brand";
 export interface NewSignInMailClientConfig {
   baseUrl: string;
   secret: string;
@@ -30,7 +31,7 @@ export class NewSignInMailClient {
       const res = await fetch(`${this.config.baseUrl}/api/mail/send-new-sign-in`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-secret": this.config.secret },
-        body: JSON.stringify({ ...payload, appName: "Tapiz LMS" }),
+        body: JSON.stringify({ ...payload, appName: BRAND.product }),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(`Mail service error ${res.status}: ${(await res.text()).slice(0, 200)}`);

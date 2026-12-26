@@ -85,10 +85,6 @@ export function PublicFormContent({
         <Button variant="primary" fullWidth size="lg" loading={submitting} onClick={onSubmit} icon={<Check size={15} />}>
           {submitting ? submittingLabel : submitLabel}
         </Button>
-
-        <p className="pb-6 text-center text-xs italic text-primary-300">
-          Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
-        </p>
       </div>
     </PublicPageShell>
   );

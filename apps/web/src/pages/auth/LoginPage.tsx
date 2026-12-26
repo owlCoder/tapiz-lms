@@ -8,6 +8,7 @@ import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
@@ -233,6 +234,9 @@ export default function LoginPage() {
               onPasskeyLogin={passkeySupported() ? handlePasskeyLogin : undefined}
             />
           )}
+        </div>
+        <div className="mt-8 text-xs text-txt-2 lg:hidden">
+          <PoweredBy />
         </div>
       </div>
     </main>

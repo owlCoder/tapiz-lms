@@ -1,3 +1,4 @@
+import { BRAND } from "../../../shared/brand";
 import type { License } from "../../../Domain/models/License";
 
 export interface LicenseMailClientConfig {
@@ -26,7 +27,7 @@ export class LicenseMailClient {
           plan: license.plan,
           expiresAt: license.expiresAt ? license.expiresAt.toISOString() : null,
           isTrial: license.isTrial,
-          appName: "Tapiz Labs",
+          appName: BRAND.product,
         }),
         signal: ctrl.signal,
       });
@@ -50,7 +51,7 @@ export class LicenseMailClient {
           plan: license.plan,
           expiresAt: license.expiresAt ? license.expiresAt.toISOString() : null,
           daysUntilExpiry,
-          appName: "Tapiz Labs",
+          appName: BRAND.product,
         }),
         signal: ctrl.signal,
       });

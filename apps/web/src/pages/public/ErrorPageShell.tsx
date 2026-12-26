@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 
 interface ErrorPageShellProps {
   /** Large status code rendered with the ink gradient; omit for icon-led pages (e.g. update prompt). */
@@ -60,6 +61,10 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
         </div>
 
         <div className="flex w-full gap-3">{actions}</div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center text-xs text-txt-2">
+        <PoweredBy />
       </div>
     </div>
   );

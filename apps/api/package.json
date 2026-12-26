@@ -64,7 +64,7 @@
     "test": "tests"
   },
   "keywords": [],
-  "author": "",
+  "author": "Danijel Jovanović (Stative Software Solutions) <support@stative.nl>",
   "license": "ISC",
   "type": "commonjs",
   "engines": {

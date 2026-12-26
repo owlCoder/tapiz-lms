@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
+import { BRAND } from "../../../../config/brand";
 
 const JPEG_QUALITY = 0.88;
 
@@ -96,6 +97,9 @@ export async function exportDocumentPdf(params: {
     format: [pageWidthMm, pageHeightMm],
     compress: false,
   });
+  pdf.setProperties({ creator: `${BRAND.product}. ${BRAND.poweredBy}` });
+  pdf.setFontSize(6);
+  pdf.setTextColor(95);
 
   const sliceCanvas = document.createElement("canvas");
   const sliceCtx = sliceCanvas.getContext("2d");
@@ -139,6 +143,8 @@ export async function exportDocumentPdf(params: {
         `tapiz-doc-page-${i}`,
         "NONE",
       );
+      // Inside the bottom margin, which is at least 8 mm, so it never covers the author's text.
+      pdf.text(BRAND.poweredBy, pageWidthMm / 2, pageHeightMm - 2.5, { align: "center" });
     }
 
     downloadBlob(pdf.output("blob"), fileName);

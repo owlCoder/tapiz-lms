@@ -8,6 +8,7 @@ import { NEWS_LOCALE_MAP, extractFirstImage } from "../../features/news/utils";
 import { useNamespace } from "../../i18n/useNamespace";
 import { FileText, Search as SearchIcon } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { matchesQuery } from "../../utils/search";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
@@ -105,7 +106,7 @@ export default function NewsPage() {
           image: [absoluteSeoImage ?? "https://tapizlms.vercel.app/og-image.png"],
           publisher: {
             "@type": "Organization",
-            name: "Tapiz Labs",
+            name: "Stative Software Solutions",
             logo: { "@type": "ImageObject", url: "https://tapizlms.vercel.app/icon.svg" },
           },
         } : undefined}
@@ -178,6 +179,9 @@ export default function NewsPage() {
               formatPostDate={formatPostDate}
             />
           )}
+          <footer className="mt-10 flex justify-center text-xs text-txt-2">
+            <PoweredBy />
+          </footer>
         </div>
       </div>
     </>

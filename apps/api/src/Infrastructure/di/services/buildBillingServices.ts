@@ -1,3 +1,4 @@
+import { BRAND } from "../../../shared/brand";
 import type { AppRepositories } from "../repositories";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
@@ -13,8 +14,8 @@ import { HttpStorageUsageClient } from "../../storage/HttpStorageUsageClient";
 /** Podaci prodavca (jedan pravni subjekt) iz env-a; snapshot-uju se na svaku fakturu. */
 function sellerFromEnv(): SellerSnapshot {
   return {
-    name: process.env.BILLING_SELLER_NAME ?? "Tapiz Labs",
-    legalName: process.env.BILLING_SELLER_LEGAL_NAME ?? "Tapiz Labs d.o.o.",
+    name: process.env.BILLING_SELLER_NAME ?? BRAND.company,
+    legalName: process.env.BILLING_SELLER_LEGAL_NAME ?? BRAND.owner,
     address: process.env.BILLING_SELLER_ADDRESS ?? "",
     city: process.env.BILLING_SELLER_CITY ?? "",
     country: process.env.BILLING_SELLER_COUNTRY ?? "Serbia",

@@ -1,6 +1,8 @@
 {
   "name": "tapiz-lms",
   "private": true,
+  "author": "Danijel Jovanović (Stative Software Solutions) <support@stative.nl>",
+  "homepage": "https://stative.nl",
   "workspaces": [
     "apps/api",
     "apps/web",

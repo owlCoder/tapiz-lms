@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
 import { ArrowIcon } from "./AppInfoIcons";
+import { BRAND } from "../../../../config/brand";
+import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
 import type { AppIdentityPanelProps } from "./types";
 
 const APP_INFO_LINKS = [
@@ -14,7 +16,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
   const infoRows = [
     { label: t("appInfo.version"), value: `v${version}` },
     { label: t("appInfo.environment"), value: "Production" },
-    { label: t("appInfo.author"), value: "Tapiz Labs" },
+    { label: t("appInfo.author"), value: BRAND.company },
   ];
 
   return (
@@ -58,6 +60,10 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
             </span>
           </Link>
         ))}
+      </div>
+
+      <div className="flex justify-center text-xs text-txt-2">
+        <PoweredBy />
       </div>
     </div>
   );

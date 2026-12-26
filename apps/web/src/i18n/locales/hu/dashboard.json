@@ -282,7 +282,7 @@
     "legalDesc": "A Tapiz LMS és a fiók használatát szabályozó feltételek.",
     "changelog": "Változásnapló",
     "statusSystem": "Rendszer állapot",
-    "copyright": "© {{year}} Tapiz Labs · Minden jog fenntartva",
+    "copyright": "© {{year}} Danijel Jovanović (Stative Software Solutions) · Minden jog fenntartva",
     "terms": "Felhasználási feltételek"
   },
   "twoFactor": {

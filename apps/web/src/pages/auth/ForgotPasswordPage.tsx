@@ -8,6 +8,7 @@ import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { useState } from "react";
 
 export default function ForgotPasswordPage() {
@@ -108,6 +109,9 @@ export default function ForgotPasswordPage() {
               </div>
             </>
           )}
+        </div>
+        <div className="mt-8 text-xs text-txt-2 lg:hidden">
+          <PoweredBy />
         </div>
       </div>
     </div>

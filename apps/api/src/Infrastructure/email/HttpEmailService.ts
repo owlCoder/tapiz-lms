@@ -1,3 +1,4 @@
+import { BRAND } from "../../shared/brand";
 import type {
   DigestBatchResult,
   DigestMailCadence,
@@ -46,19 +47,19 @@ export class HttpEmailService implements IEmailService {
   }
 
   async send2FACode(email: string, code: string): Promise<void> {
-    await this.post("/api/mail/send-2fa", { to: email, code, appName: "Tapiz Labs" });
+    await this.post("/api/mail/send-2fa", { to: email, code, appName: BRAND.product });
   }
 
   async sendPasswordResetLink(email: string, resetLink: string, logoUrl?: string | null): Promise<void> {
-    await this.post("/api/mail/send-reset-password", { to: email, link: resetLink, appName: "Tapiz Labs", logoUrl });
+    await this.post("/api/mail/send-reset-password", { to: email, link: resetLink, appName: BRAND.product, logoUrl });
   }
 
   async sendSessionSummary(email: string, data: SessionSummaryData): Promise<void> {
-    await this.post("/api/mail/send-session-summary", { to: email, appName: "Tapiz Labs", ...data });
+    await this.post("/api/mail/send-session-summary", { to: email, appName: BRAND.product, ...data });
   }
 
   async sendWeeklyDigest(email: string, data: WeeklyDigestData): Promise<void> {
-    await this.post("/api/mail/send-weekly-digest", { to: email, appName: "Tapiz Labs", ...data });
+    await this.post("/api/mail/send-weekly-digest", { to: email, appName: BRAND.product, ...data });
   }
 
   /**
@@ -86,7 +87,7 @@ export class HttpEmailService implements IEmailService {
     // same budget as the student-credentials batch.
     const res = await this.post(
       "/api/mail/send-staff-digest-batch",
-      { cadence, recipients, appName: "Tapiz Labs", preferencesUrl },
+      { cadence, recipients, appName: BRAND.product, preferencesUrl },
       120_000,
     );
     return this.readDigestBatchResult(res, recipients);
@@ -99,7 +100,7 @@ export class HttpEmailService implements IEmailService {
   ): Promise<DigestBatchResult> {
     const res = await this.post(
       "/api/mail/send-student-digest-batch",
-      { cadence, recipients, appName: "Tapiz Labs", preferencesUrl },
+      { cadence, recipients, appName: BRAND.product, preferencesUrl },
       120_000,
     );
     return this.readDigestBatchResult(res, recipients);
@@ -114,7 +115,7 @@ export class HttpEmailService implements IEmailService {
     // A full batch is sent over one SMTP connection, so it needs far more than the default 15s.
     const res = await this.post(
       "/api/mail/send-student-credentials-batch",
-      { recipients, loginUrl, facultyName, appName: "Tapiz Labs", logoUrl },
+      { recipients, loginUrl, facultyName, appName: BRAND.product, logoUrl },
       120_000,
     );
     const body = (await res.json().catch(() => null)) as StudentCredentialsBatchResult | null;

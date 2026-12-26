@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { oauthService } from "@tapizlabs/sdk/oauth";
 import { Button, Check, FormError, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { useTheme } from "../../shared/hooks/useTheme";
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
@@ -181,6 +182,9 @@ export default function OAuthAuthorizePage() {
           )}
 
           <p className="mt-5 text-center text-xs text-txt-4">{t("oauth.note", { client: clientName })}</p>
+          <div className="mt-4 flex justify-center text-xs text-txt-2">
+            <PoweredBy />
+          </div>
         </div>
       </div>
     </>

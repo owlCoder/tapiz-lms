@@ -1,3 +1,4 @@
+import { BRAND } from "../../../shared/brand";
 import type { Invoice } from "../../../Domain/models/Invoice";
 
 export interface InvoiceMailClientConfig {
@@ -32,7 +33,7 @@ export class InvoiceMailClient {
           dueDate: invoice.dueDate,
           isCreditNote: invoice.creditNoteOfId !== null,
           pdfBase64,
-          appName: "Tapiz Labs",
+          appName: BRAND.product,
         }),
         signal: ctrl.signal,
       });
@@ -70,7 +71,7 @@ export class InvoiceMailClient {
           dueDate: invoice.dueDate,
           daysOverdue,
           stage,
-          appName: "Tapiz Labs",
+          appName: BRAND.product,
         }),
         signal: ctrl.signal,
       });

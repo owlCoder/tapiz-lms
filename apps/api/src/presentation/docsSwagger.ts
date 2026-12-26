@@ -1,3 +1,4 @@
+import { BRAND } from "../shared/brand";
 type SwaggerAssets = {
   css: string[];
   js: string[];
@@ -67,6 +68,10 @@ export function buildSwaggerDocsHtml(asset: SwaggerAssets, apiVersion: string): 
       <div id="swagger-ui"></div>
     </section>
   </main>
+  <footer class="tapiz-footer">
+    <a href="${BRAND.websiteUrl}" target="_blank" rel="noreferrer">${BRAND.poweredBy}</a>
+    <a href="mailto:${BRAND.supportEmail}">${BRAND.supportEmail}</a>
+  </footer>
 </div>
 
 ${cssLinks}
@@ -78,6 +83,8 @@ ${jsScripts}
 html { scroll-behavior:smooth; }
 html,body { margin:0; background:var(--tapiz-soft); color:var(--tapiz-ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 body { min-width:320px; }
+.tapiz-footer { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 24px; padding:24px 18px; font-size:13px; }
+.tapiz-footer a { color:var(--tapiz-ink); font-weight:600; }
 a { color:inherit; }
 .tapiz-topbar { position:sticky; top:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:72px; padding:14px clamp(18px,4vw,56px); border-bottom:1px solid rgba(228,233,242,.9); background:rgba(255,255,255,.88); backdrop-filter:blur(18px); }
 .tapiz-brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; }

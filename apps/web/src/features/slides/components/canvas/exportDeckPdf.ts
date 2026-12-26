@@ -6,6 +6,7 @@ import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts"
 import { SlideCanvas } from "./SlideCanvas";
 import { DeckImageProvider } from "./DeckImageContext";
 import type { DeckPrintPageElement } from "./DeckPrintLayer";
+import { BRAND } from "../../../../config/brand";
 
 /** Thrown when a slide with elements rasterizes to nothing but its background — see `looksBlockedByFingerprinting`. */
 export class DeckExportBlockedError extends Error {
@@ -248,6 +249,8 @@ export async function exportDeckPdf(pageEls: HTMLElement[], fileName: string): P
     format: [PAGE_WIDTH_MM, PAGE_HEIGHT_MM],
     compress: false,
   });
+  // Metadata only: a slide fills the whole page, so a visible mark would cover the author's work.
+  pdf.setProperties({ creator: `${BRAND.product}. ${BRAND.poweredBy}` });
 
   try {
     // Fonts are shared by every slide; paying this once avoids capturing fallback glyph metrics on

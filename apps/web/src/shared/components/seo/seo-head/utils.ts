@@ -11,7 +11,7 @@ export function buildSeoMetadata({
     /^https?:\/\//i.test(value) ? value : `${BASE_URL}${value.startsWith("/") ? value : `/${value}`}`;
 
   return {
-    fullTitle: title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Tapiz Labs`,
+    fullTitle: title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Stative Software Solutions`,
     description,
     ogImageUrl: absoluteUrl(ogImage),
     canonicalUrl: canonical ? absoluteUrl(canonical) : undefined,

@@ -11,6 +11,7 @@ import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark"
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { useApiError } from "../../shared/hooks/useApiError";
 import "../../css/auth-page.css";
 
@@ -224,6 +225,9 @@ export default function RegisterPage() {
                 {t("register.signInLink")}
               </Link>
             </p>
+          </div>
+          <div className="mt-6 text-xs text-txt-2 lg:hidden">
+            <PoweredBy />
           </div>
         </div>
 

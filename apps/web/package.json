@@ -1,6 +1,8 @@
 {
   "name": "tapiz-client",
   "private": true,
+  "author": "Danijel Jovanović (Stative Software Solutions) <support@stative.nl>",
+  "homepage": "https://stative.nl",
   "version": "2.091226-w",
   "type": "module",
   "scripts": {

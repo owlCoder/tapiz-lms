@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Brand } from "../../../landing/primitives";
+import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
 import "./authAside.css";
 
 interface AuthAsideShellProps {
@@ -27,6 +28,7 @@ export function AuthAsideShell({ copyright, children }: AuthAsideShellProps) {
 
       <footer className="auth-aside-v2-footer">
         <span>{copyright}</span>
+        <PoweredBy />
       </footer>
     </aside>
   );

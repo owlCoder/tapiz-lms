@@ -20,7 +20,7 @@ export function ProductTourCta() {
 
         <div className="lp-integration-hero-actions">
           <LandingButton href={authTarget.primaryHref}>{t("cta.primary")}</LandingButton>
-          <LandingButton href="mailto:admin@example.com" variant="secondary">{t("cta.secondary")}</LandingButton>
+          <LandingButton href="mailto:support@stative.nl" variant="secondary">{t("cta.secondary")}</LandingButton>
         </div>
 
         <ul className="lp-tour-cta-points">

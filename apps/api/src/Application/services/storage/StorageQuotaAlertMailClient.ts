@@ -1,3 +1,4 @@
+import { BRAND } from "../../../shared/brand";
 export interface StorageQuotaAlertMailClientConfig {
   baseUrl: string;
   secret: string;
@@ -24,7 +25,7 @@ export class StorageQuotaAlertMailClient {
       const res = await fetch(`${this.config.baseUrl}/api/mail/send-storage-quota-alert`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-secret": this.config.secret },
-        body: JSON.stringify({ to, scopeLabel, usedPct, state, appName: "Tapiz Labs" }),
+        body: JSON.stringify({ to, scopeLabel, usedPct, state, appName: BRAND.product }),
         signal: ctrl.signal,
       });
       if (!res.ok) throw new Error(`Mail service error ${res.status}: ${(await res.text()).slice(0, 200)}`);

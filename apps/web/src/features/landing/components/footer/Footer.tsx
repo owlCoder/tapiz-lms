@@ -3,6 +3,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { FooterColumns } from "./FooterColumns";
 import { FooterCta } from "./FooterCta";
 import { FooterLink } from "./FooterLink";
+import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
 import "../../styles/footer.css";
 
 /*
@@ -22,6 +23,7 @@ export function Footer() {
 
         <div className="lp-footer-bottom">
           <span>{t("footer.copyright")}</span>
+          <PoweredBy />
           <div className="lp-footer-bottom-actions">
             <FooterLink href="/status" className="lp-footer-status">
               <Activity size={14} aria-hidden="true" />

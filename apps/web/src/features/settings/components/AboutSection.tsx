@@ -4,7 +4,9 @@ import {
   Cpu,
   ExternalLink,
   FileText,
+  Globe,
   Info,
+  Mail,
   Server,
   Package,
 } from "@tapizlabs/ui";
@@ -12,6 +14,8 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { EcosystemLogoMark } from "../../../shared/components/ui/EcosystemLogoMark";
 import { dateLocale } from "../../../utils/date";
 import { SettingsPageSection } from "./shared/SettingsPageSection";
+import { BRAND } from "../../../config/brand";
+import { PoweredBy } from "../../../shared/components/ui/PoweredBy";
 import "./AboutSection.css";
 
 declare const __APP_VERSION__: string;
@@ -112,6 +116,12 @@ export function AboutSection() {
           <ResourceLink to="/status" icon={<Server size={15} />}>
             {t("aboutSection.statusSystem")}
           </ResourceLink>
+          <ResourceLink to={BRAND.websiteUrl} icon={<Globe size={15} />}>
+            {BRAND.websiteLabel}
+          </ResourceLink>
+          <ResourceLink to={`mailto:${BRAND.supportEmail}`} icon={<Mail size={15} />}>
+            {BRAND.supportEmail}
+          </ResourceLink>
         </div>
       </SettingsPageSection>
 
@@ -126,6 +136,9 @@ export function AboutSection() {
           <p className="px-3 pb-1 pt-3 text-xs text-txt-3">
             {t("aboutSection.copyright", { year: new Date().getFullYear() })}
           </p>
+          <div className="px-3 pb-1 text-xs text-txt-2">
+            <PoweredBy />
+          </div>
         </div>
       </SettingsPageSection>
     </div>

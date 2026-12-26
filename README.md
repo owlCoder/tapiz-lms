@@ -1,5 +1,7 @@
 # Tapiz LMS
 
+Powered by [Stative Software Solutions](https://stative.nl)
+
 **Tapiz LMS** brings course delivery, assessment, authoring, scheduling and
 institution workflows into one product, backed by a contract-first API and
 generated client SDKs. It is also the identity provider (SSO/OAuth) and the source
@@ -108,3 +110,14 @@ npm run generate:contracts:ts:check
 
 `dev` is the working branch. `main` is the release branch and is promoted from
 `dev` by fast-forward once a batch is verified.
+
+## Owner and contact
+
+© 2026 Danijel Jovanović (Stative Software Solutions). All rights reserved.
+
+- Website: <https://stative.nl>
+- Support: <support@stative.nl>
+
+The `@tapizlabs/*` package scope, the `rs.tapizlabs.*` application ids and the
+current domains are technical identifiers kept from the earlier name. Renaming
+any of them is a separate, planned step.

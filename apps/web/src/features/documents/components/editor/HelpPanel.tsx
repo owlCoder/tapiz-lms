@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { DocsLogoMark } from "../DocsLogoMark";
+import { BRAND } from "../../../../config/brand";
+import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
 import { APP_VERSION } from "../../../dashboard/components/app-info-card/constants";
 
 const DOCS_VERSION = "2.4.41";
@@ -60,8 +62,11 @@ export function HelpPanel() {
         <InfoRow label={t("help.coreVersionLabel")} value={APP_VERSION} />
         <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
         <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
-        <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
+        <InfoRow label={t("help.authorLabel")} value={BRAND.company} />
         <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} />
+        </div>
+        <div className="mt-3 flex justify-center text-xs text-txt-2">
+          <PoweredBy />
         </div>
       </section>
 

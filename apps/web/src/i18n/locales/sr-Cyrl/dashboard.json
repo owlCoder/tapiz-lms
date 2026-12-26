@@ -283,7 +283,7 @@
     "legalDesc": "Услови који уређују коришћење Tapiz LMS-а и вашег налога.",
     "changelog": "Историја измена",
     "statusSystem": "Статус система",
-    "copyright": "© {{year}} Tapiz Labs · Сва права задржана",
+    "copyright": "© {{year}} Данијел Јовановић (Stative Software Solutions) · Сва права задржана",
     "terms": "Услови коришћења"
   },
   "twoFactor": {

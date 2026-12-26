@@ -3,8 +3,8 @@ import { ArrowRight, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { FooterLink } from "./FooterLink";
+import { BRAND } from "../../../../config/brand";
 
-const CONTACT_EMAIL = "admin@example.com";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=rs.tapizlabs.lms";
 
 type FooterNavLink = { href: string; label: string };
@@ -50,7 +50,7 @@ export function FooterColumns() {
         <Brand size={28} />
         <p>{t("footer.stripBrandBody")}</p>
         <div className="lp-footer-brand-actions">
-          <a href={`mailto:${CONTACT_EMAIL}`} className="lp-footer-pill">
+          <a href={`mailto:${BRAND.supportEmail}`} className="lp-footer-pill">
             <Mail size={15} aria-hidden="true" />
             {t("footer.links.contactMail")}
           </a>

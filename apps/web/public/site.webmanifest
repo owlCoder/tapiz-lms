@@ -1,7 +1,7 @@
 {
   "name": "Tapiz LMS",
   "short_name": "Tapiz",
-  "description": "Platforma za nastavu, prisustvo, ocene i komunikaciju.",
+  "description": "Platforma za nastavu, prisustvo, ocene i komunikaciju. Powered by Stative Software Solutions.",
   "lang": "sr-Latn",
   "start_url": "/",
   "scope": "/",

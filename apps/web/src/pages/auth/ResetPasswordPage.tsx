@@ -9,6 +9,7 @@ import { Lock, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Info } from "@ta
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
+import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
 export default function ResetPasswordPage() {
@@ -165,6 +166,9 @@ export default function ResetPasswordPage() {
               </div>
             </>
           )}
+        </div>
+        <div className="mt-8 text-xs text-txt-2 lg:hidden">
+          <PoweredBy />
         </div>
       </div>
     </div>

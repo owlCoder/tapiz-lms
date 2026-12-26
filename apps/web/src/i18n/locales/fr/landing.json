@@ -205,7 +205,7 @@
     "privacySections": [
       {
         "title": "1. Introduction et champ d'application",
-        "text": "Cette Politique de confidentialité explique comment Tapiz Labs traite les données lorsque vous utilisez l'écosystème Tapiz, notamment le site public, les produits individuels (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nLes produits Tapiz sont conçus pour les particuliers comme pour les établissements. Selon le produit et le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Tapiz Labs fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement de chaque service."
+        "text": "Cette Politique de confidentialité explique comment Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) traite les données lorsque vous utilisez l'écosystème Tapiz, notamment le site public, les produits individuels (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nLes produits Tapiz sont conçus pour les particuliers comme pour les établissements. Selon le produit et le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Stative Software Solutions fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement de chaque service."
       },
       {
         "title": "2. Données traitées",
@@ -217,7 +217,7 @@
       },
       {
         "title": "4. Base juridique et rôles",
-        "text": "Le traitement peut reposer sur un contrat avec vous ou votre établissement, l'intérêt légitime d'exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque cela est requis. La base juridique exacte peut dépendre du pays, du produit et du type de compte.\n\nLorsqu'un établissement utilise un produit Tapiz pour ses propres opérations, l'établissement est généralement responsable du traitement et Tapiz Labs agit comme sous-traitant. Pour la sécurité du compte, l'identité à l'échelle de la plateforme, l'assistance et le site public, Tapiz Labs agit comme responsable de traitement indépendant."
+        "text": "Le traitement peut reposer sur un contrat avec vous ou votre établissement, l'intérêt légitime d'exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque cela est requis. La base juridique exacte peut dépendre du pays, du produit et du type de compte.\n\nLorsqu'un établissement utilise un produit Tapiz pour ses propres opérations, l'établissement est généralement responsable du traitement et Stative Software Solutions agit comme sous-traitant. Pour la sécurité du compte, l'identité à l'échelle de la plateforme, l'assistance et le site public, Stative Software Solutions agit comme responsable de traitement indépendant."
       },
       {
         "title": "5. Partage et sous-traitants",
@@ -237,7 +237,7 @@
       },
       {
         "title": "9. Droits des utilisateurs",
-        "text": "Selon la loi applicable, vous pouvez disposer de droits d'accès, de rectification, de suppression, de limitation du traitement, d'exportation, d'opposition et de retrait du consentement lorsque celui-ci constitue la base juridique. Pour les données contrôlées par un établissement, le premier contact est généralement l'administrateur de votre établissement.\n\nLorsque la demande concerne des données contrôlées par un établissement, Tapiz Labs fournit une assistance technique raisonnable à cet établissement. Lorsque la demande concerne des données contrôlées par Tapiz Labs, nous la traitons dans un délai raisonnable conformément au droit applicable."
+        "text": "Selon la loi applicable, vous pouvez disposer de droits d'accès, de rectification, de suppression, de limitation du traitement, d'exportation, d'opposition et de retrait du consentement lorsque celui-ci constitue la base juridique. Pour les données contrôlées par un établissement, le premier contact est généralement l'administrateur de votre établissement.\n\nLorsque la demande concerne des données contrôlées par un établissement, Stative Software Solutions fournit une assistance technique raisonnable à cet établissement. Lorsque la demande concerne des données contrôlées par Stative Software Solutions, nous la traitons dans un délai raisonnable conformément au droit applicable."
       },
       {
         "title": "10. Transferts internationaux et conformité",
@@ -245,13 +245,13 @@
       },
       {
         "title": "11. Modifications et contact",
-        "text": "Cette politique peut être mise à jour lors de l'introduction de nouveaux produits ou fonctionnalités, d'un changement de traitement, d'une évolution réglementaire ou d'une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l'application, par email ou via un avis sur le site public.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l'administrateur de votre établissement (le cas échéant) ou le canal d'assistance officiel de Tapiz Labs."
+        "text": "Cette politique peut être mise à jour lors de l'introduction de nouveaux produits ou fonctionnalités, d'un changement de traitement, d'une évolution réglementaire ou d'une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l'application, par email ou via un avis sur le site public.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l'administrateur de votre établissement (le cas échéant) ou le canal d'assistance officiel de Stative Software Solutions (support@stative.nl)."
       }
     ],
     "termsSections": [
       {
         "title": "1. Acceptation des conditions",
-        "text": "En utilisant un produit Tapiz quel qu'il soit, en créant un compte, en vous connectant ou en accédant à des fonctionnalités, vous acceptez ces Conditions d'utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s'appliquent au site public, au système de compte/identité partagé et à chaque produit individuel de l'écosystème (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), ainsi qu'aux autres services associés mis à disposition par Tapiz Labs."
+        "text": "En utilisant un produit Tapiz quel qu'il soit, en créant un compte, en vous connectant ou en accédant à des fonctionnalités, vous acceptez ces Conditions d'utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s'appliquent au site public, au système de compte/identité partagé et à chaque produit individuel de l'écosystème (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), ainsi qu'aux autres services associés mis à disposition par Stative Software Solutions."
       },
       {
         "title": "2. Rôles et responsabilités",
@@ -267,40 +267,40 @@
       },
       {
         "title": "5. Intégrité du contenu",
-        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables à travers ses produits. La falsification de relevés, la manipulation de données partagées, la saisie non autorisée ou les modifications non autorisées sont interdites.\n\nLes conséquences d'un abus au sein d'un compte géré par un établissement sont déterminées par cet établissement selon ses propres règles. Tapiz Labs peut fournir des journaux techniques lorsque cela est nécessaire pour vérifier un événement, analyser la sécurité ou résoudre un incident."
+        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables à travers ses produits. La falsification de relevés, la manipulation de données partagées, la saisie non autorisée ou les modifications non autorisées sont interdites.\n\nLes conséquences d'un abus au sein d'un compte géré par un établissement sont déterminées par cet établissement selon ses propres règles. Stative Software Solutions peut fournir des journaux techniques lorsque cela est nécessaire pour vérifier un événement, analyser la sécurité ou résoudre un incident."
       },
       {
         "title": "6. Contenu des utilisateurs et établissements",
-        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz : documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Tapiz Labs n'en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
+        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz : documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Stative Software Solutions n'en devient pas propriétaire.\n\nVous accordez à Stative Software Solutions un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
       },
       {
         "title": "7. Disponibilité et maintenance",
-        "text": "Tapiz Labs vise à maintenir chaque produit stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité d'un ou plusieurs produits.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut de Tapiz Cloud, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
+        "text": "Stative Software Solutions vise à maintenir chaque produit stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité d'un ou plusieurs produits.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut de Tapiz Cloud, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
       },
       {
         "title": "8. Abonnements, plans et paiement",
-        "text": "Certaines fonctionnalités de l'écosystème peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Tapiz Labs peut limiter l'accès aux fonctionnalités payantes des produits concernés, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
+        "text": "Certaines fonctionnalités de l'écosystème peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Stative Software Solutions peut limiter l'accès aux fonctionnalités payantes des produits concernés, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
       },
       {
         "title": "9. Intégrations et services tiers",
-        "text": "Tapiz peut prendre en charge des intégrations telles que le SSO, SAML, des connexions API ou des formats d'export. L'utilisation des intégrations peut dépendre des paramètres du compte et des règles des tiers.\n\nTapiz Labs n'est pas responsable de la disponibilité, de la sécurité ou des changements des services tiers qu'elle ne contrôle pas, mais s'efforce de maintenir des intégrations stables et clairement documentées."
+        "text": "Tapiz peut prendre en charge des intégrations telles que le SSO, SAML, des connexions API ou des formats d'export. L'utilisation des intégrations peut dépendre des paramètres du compte et des règles des tiers.\n\nStative Software Solutions n'est pas responsable de la disponibilité, de la sécurité ou des changements des services tiers qu'elle ne contrôle pas, mais s'efforce de maintenir des intégrations stables et clairement documentées."
       },
       {
         "title": "10. Propriété intellectuelle",
-        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de chaque produit Tapiz appartiennent à Tapiz Labs ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
+        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de chaque produit Tapiz appartiennent à Danijel Jovanović (Stative Software Solutions) ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
       },
       {
         "title": "11. Limitation de responsabilité",
-        "text": "Les produits Tapiz sont fournis en tant que plateformes techniques. Lorsqu'un établissement utilise un produit pour ses propres opérations, l'établissement reste responsable de ses propres décisions, de l'exactitude de ses règles et de la communication avec ses utilisateurs.\n\nDans la mesure permise par la loi, Tapiz Labs n'est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors du contrôle raisonnable de la plateforme."
+        "text": "Les produits Tapiz sont fournis en tant que plateformes techniques. Lorsqu'un établissement utilise un produit pour ses propres opérations, l'établissement reste responsable de ses propres décisions, de l'exactitude de ses règles et de la communication avec ses utilisateurs.\n\nDans la mesure permise par la loi, Stative Software Solutions n'est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors du contrôle raisonnable de la plateforme."
       },
       {
         "title": "12. Modifications, résiliation et contact",
-        "text": "Tapiz Labs peut mettre à jour ces conditions lorsqu'un produit évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser un produit selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Tapiz Labs."
+        "text": "Stative Software Solutions peut mettre à jour ces conditions lorsqu'un produit évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser un produit selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Stative Software Solutions (support@stative.nl)."
       }
     ],
     "legalIntro": "Ces documents expliquent comment l'écosystème Tapiz traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs, aux équipes et aux établissements.",
     "backToLanding": "Retour à l'accueil",
-    "copyright": "© 2026 Tapiz Labs | Tous droits réservés.",
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés.",
     "ctaKicker": "Prochaine étape",
     "ctaTitle": "Essayez Tapiz sur un cours ce semestre.",
     "ctaBody": "Créez un compte, ajoutez un cours et invitez vos étudiants. Vous pouvez faire votre premier appel par QR code dès la séance suivante.",

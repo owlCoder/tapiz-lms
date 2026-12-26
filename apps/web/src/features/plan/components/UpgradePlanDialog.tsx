@@ -111,10 +111,10 @@ export function UpgradePlanDialog({ onClose }: Props) {
           <p className="mr-auto hidden text-xs text-txt-4 sm:block">
             {t("plan.dialog.contact", { ns: "dashboard" })}{" "}
             <a
-              href="mailto:admin@example.com"
+              href="mailto:support@stative.nl"
               className="font-semibold text-primary-300 no-underline transition-opacity hover:opacity-75"
             >
-              admin@example.com
+              support@stative.nl
             </a>
           </p>
           <Button

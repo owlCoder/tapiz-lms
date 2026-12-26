@@ -282,7 +282,7 @@
     "legalDesc": "Terms governing the use of Tapiz LMS and your account.",
     "changelog": "Changelog",
     "statusSystem": "System status",
-    "copyright": "© {{year}} Tapiz Labs · All rights reserved",
+    "copyright": "© {{year}} Danijel Jovanović (Stative Software Solutions) · All rights reserved",
     "terms": "Terms of use"
   },
   "twoFactor": {

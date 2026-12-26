@@ -4,6 +4,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { useTheme } from "../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../shared/components/ui/LanguageSwitcher";
 import { Brand } from "../../../features/landing/components/primitives/Brand";
+import { PoweredBy } from "../../../shared/components/ui/PoweredBy";
 import "../../../features/landing/styles/effects.css";
 import "./infoPages.css";
 
@@ -38,6 +39,9 @@ export function InfoPageShell({ className = "", children }: { className?: string
           mobileLanguageSwitcher={<LanguageSwitcher variant="full" />}
         />
         {children}
+        <footer className="flex justify-center px-6 py-6 text-xs text-txt-2">
+          <PoweredBy />
+        </footer>
       </div>
     </main>
   );

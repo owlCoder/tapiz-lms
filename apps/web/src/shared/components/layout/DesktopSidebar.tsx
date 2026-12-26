@@ -7,6 +7,7 @@ import { DesktopSidebarBrand } from "./desktop-sidebar/DesktopSidebarBrand";
 import { DesktopSidebarNavigation } from "./desktop-sidebar/DesktopSidebarNavigation";
 import { DesktopSidebarFooter } from "./desktop-sidebar/DesktopSidebarFooter";
 import { useDesktopSidebarGroups } from "./desktop-sidebar/useDesktopSidebarGroups";
+import { PoweredBy } from "../ui/PoweredBy";
 
 declare const __APP_VERSION__: string;
 const APP_VERSION = __APP_VERSION__;
@@ -77,8 +78,8 @@ export function DesktopSidebar({
             onLogout={onLogout}
           />
 
-          <div className="shrink-0 px-3 pb-2.5 pt-0.5 text-center text-3xs font-medium tracking-wide text-txt-3">
-            {collapsed ? "TZ" : t("common.build")}
+          <div className="flex shrink-0 justify-center px-2 pb-2 text-3xs text-txt-2">
+            <PoweredBy compact={collapsed} />
           </div>
         </div>
       </aside>
