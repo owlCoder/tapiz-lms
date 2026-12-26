@@ -325,8 +325,6 @@ export const MessageCode = {
   DATA_QUALITY_REMEDIATION_PRECONDITION_FAILED: "DATA_QUALITY_REMEDIATION_PRECONDITION_FAILED",
   DATA_QUALITY_REMEDIATION_ROLLBACK_UNAVAILABLE: "DATA_QUALITY_REMEDIATION_ROLLBACK_UNAVAILABLE",
 
-  // — OAuth (connected apps) ————————————————————————————————————————————
-  OAUTH_CONNECTION_NOT_FOUND: "OAUTH_CONNECTION_NOT_FOUND",
 
   // — Shared calendar/resource codes (resource booking itself was retired) ——
   RESOURCE_NOT_FOUND: "RESOURCE_NOT_FOUND",
@@ -671,7 +669,6 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   DATA_QUALITY_REMEDIATION_SELF_APPROVAL: 403,
   DATA_QUALITY_REMEDIATION_PRECONDITION_FAILED: 409,
   DATA_QUALITY_REMEDIATION_ROLLBACK_UNAVAILABLE: 409,
-  OAUTH_CONNECTION_NOT_FOUND: 404,
 
   RESOURCE_NOT_FOUND: 404,
   RESOURCE_BOOKING_CONFLICT: 409,
@@ -989,7 +986,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   DATA_QUALITY_REMEDIATION_SELF_APPROVAL: "The remediation creator cannot approve the same run",
   DATA_QUALITY_REMEDIATION_PRECONDITION_FAILED: "The underlying data changed after preview",
   DATA_QUALITY_REMEDIATION_ROLLBACK_UNAVAILABLE: "This remediation cannot be rolled back safely",
-  OAUTH_CONNECTION_NOT_FOUND: "No active OAuth connection with this id for the current user",
 
   RESOURCE_NOT_FOUND: "Resource not found",
   RESOURCE_BOOKING_CONFLICT: "The room or resource is already booked for an overlapping time range",

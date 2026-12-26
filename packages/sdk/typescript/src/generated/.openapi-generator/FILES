@@ -38,7 +38,6 @@ api/mailbox-api.ts
 api/materials-api.ts
 api/news-api.ts
 api/notifications-api.ts
-api/oauth-api.ts
 api/office-hours-api.ts
 api/personalization-api.ts
 api/plan-admin-api.ts
@@ -570,13 +569,6 @@ docs/NotificationSetSnoozeRequest.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationUpdatePreferencesRequest.md
 docs/NotificationsApi.md
-docs/OauthApi.md
-docs/OauthAuthorize200Response.md
-docs/OauthAuthorize400Response.md
-docs/OauthAuthorizeRequest.md
-docs/OauthConnectionList200ResponseInner.md
-docs/OauthToken200Response.md
-docs/OauthUserinfo200Response.md
 docs/OfficeHoursApi.md
 docs/OfficeHoursBookSlotRequest.md
 docs/OfficeHoursCreateSlotRequest.md
@@ -1238,12 +1230,6 @@ model/notification-send200-response.ts
 model/notification-set-snooze-request.ts
 model/notification-unread-count200-response.ts
 model/notification-update-preferences-request.ts
-model/oauth-authorize-request.ts
-model/oauth-authorize200-response.ts
-model/oauth-authorize400-response.ts
-model/oauth-connection-list200-response-inner.ts
-model/oauth-token200-response.ts
-model/oauth-userinfo200-response.ts
 model/office-hours-book-slot-request.ts
 model/office-hours-create-slot-request.ts
 model/office-hours-list-slots200-response-inner.ts

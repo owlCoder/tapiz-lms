@@ -25,7 +25,7 @@ test("composition root builds every router from injected dependency boundaries",
   );
 
   const expected = [
-    "auth", "attendance", "knowledge", "oauth", "health", "admin", "documents", "decks",
+    "auth", "attendance", "knowledge", "health", "admin", "documents", "decks",
     "billing", "integrations", "courseHealth", "courseDesign",
   ];
   for (const name of expected) {

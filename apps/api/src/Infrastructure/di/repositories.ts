@@ -10,10 +10,7 @@ import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/I
 import type { IWebauthnCredentialRepository } from "../../Domain/repositories/auth/IWebauthnCredentialRepository";
 import type { ILoginEventRepository } from "../../Domain/repositories/auth/ILoginEventRepository";
 import type { IRefreshTokenRepository } from "../../Domain/repositories/auth/IRefreshTokenRepository";
-import type { IOAuthProfileRepository } from "../../Domain/repositories/oauth/IOAuthProfileRepository";
-import type { IOAuthGrantRepository } from "../../Domain/repositories/oauth/IOAuthGrantRepository";
 import { buildAuthRepositories } from "./repositories/buildAuthRepositories";
-import { buildOAuthRepositories } from "./repositories/buildOAuthRepositories";
 import { buildSubjectRepositories } from "./repositories/buildSubjectRepositories";
 import { buildAcademicRepositories } from "./repositories/buildAcademicRepositories";
 import { buildKnowledgeRepositories } from "./repositories/buildKnowledgeRepositories";
@@ -156,8 +153,6 @@ export interface AppRepositories extends PlanningRepositories, CalendarRepositor
   webauthnCredentialRepo: IWebauthnCredentialRepository;
   loginEventRepo:         ILoginEventRepository;
   refreshTokenRepo:       IRefreshTokenRepository;
-  oauthProfileRepo:       IOAuthProfileRepository;
-  oauthGrantRepo:         IOAuthGrantRepository;
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
@@ -193,7 +188,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
 
   return {
     ...buildAuthRepositories(repoDb),
-    ...buildOAuthRepositories(repoDb),
     ...buildSubjectRepositories(repoDb),
     ...buildAcademicRepositories(repoDb),
     ...buildKnowledgeRepositories(repoDb, logger),

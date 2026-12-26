@@ -93,7 +93,6 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
   app.route("/retention", routers.retention);
   app.route("/storage", routers.storageQuotaAlert);
   app.route("/auth/revocations", routers.sessionRevocationCron);
-  app.route("/oauth", routers.oauth);
   app.route("/todos", routers.todos);
   app.route("/news", routers.news);
   app.route("/audit", routers.audit);

@@ -502,7 +502,6 @@
     "LICENSE_HAS_INVOICES": "Ehhez a licenchez számlák tartoznak, ezért nem törölhető.",
     "LICENSE_REQUIRED_FOR_INVOICE": "Számla létrehozásához érvényes licenc szükséges.",
     "MAX_PUBLISHED_FLASHCARDS_EXCEEDED": "Egy közzétett csomag legfeljebb 200 kérdést tartalmazhat.",
-    "OAUTH_CONNECTION_NOT_FOUND": "Ez a kapcsolat már nem aktív.",
     "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED": "Csak visszavont vagy lejárt licenc törölhető.",
     "POLL_CLOSED": "A szavazás ebben a kérdőívben lezárult.",
     "POLL_NOT_FOUND": "Ehhez a bejegyzéshez nem tartozik szavazás.",

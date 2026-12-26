@@ -499,11 +499,6 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationSetSnooze**](docs/NotificationsApi.md#notificationsetsnooze) | **PUT** /notifications/snooze |
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count |
 *NotificationsApi* | [**notificationUpdatePreferences**](docs/NotificationsApi.md#notificationupdatepreferences) | **PUT** /notifications/preferences |
-*OauthApi* | [**oauthAuthorize**](docs/OauthApi.md#oauthauthorize) | **POST** /oauth/authorize |
-*OauthApi* | [**oauthConnectionList**](docs/OauthApi.md#oauthconnectionlist) | **GET** /oauth/connections |
-*OauthApi* | [**oauthConnectionRevoke**](docs/OauthApi.md#oauthconnectionrevoke) | **DELETE** /oauth/connections/{id} |
-*OauthApi* | [**oauthToken**](docs/OauthApi.md#oauthtoken) | **POST** /oauth/token |
-*OauthApi* | [**oauthUserinfo**](docs/OauthApi.md#oauthuserinfo) | **GET** /oauth/userinfo |
 *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** /office-hours/slots/{slotId}/book |
 *OfficeHoursApi* | [**officeHoursBySubject**](docs/OfficeHoursApi.md#officehoursbysubject) | **GET** /office-hours/subject/{subjectId} |
 *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** /office-hours/slots/{slotId}/book |
@@ -1134,12 +1129,6 @@ Class | Method | HTTP request | Description
  - [NotificationSetSnoozeRequest](docs/NotificationSetSnoozeRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
  - [NotificationUpdatePreferencesRequest](docs/NotificationUpdatePreferencesRequest.md)
- - [OauthAuthorize200Response](docs/OauthAuthorize200Response.md)
- - [OauthAuthorize400Response](docs/OauthAuthorize400Response.md)
- - [OauthAuthorizeRequest](docs/OauthAuthorizeRequest.md)
- - [OauthConnectionList200ResponseInner](docs/OauthConnectionList200ResponseInner.md)
- - [OauthToken200Response](docs/OauthToken200Response.md)
- - [OauthUserinfo200Response](docs/OauthUserinfo200Response.md)
  - [OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)
  - [OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
  - [OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)

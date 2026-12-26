@@ -502,7 +502,6 @@
     "LICENSE_HAS_INVOICES": "Des factures sont liées à cette licence, elle ne peut pas être supprimée.",
     "LICENSE_REQUIRED_FOR_INVOICE": "Une licence valide est nécessaire pour créer une facture.",
     "MAX_PUBLISHED_FLASHCARDS_EXCEEDED": "Un jeu publié peut contenir au maximum 200 questions.",
-    "OAUTH_CONNECTION_NOT_FOUND": "Cette connexion n'est plus active.",
     "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED": "Seule une licence révoquée ou expirée peut être supprimée.",
     "POLL_CLOSED": "Le vote pour ce sondage est clos.",
     "POLL_NOT_FOUND": "Cette publication ne comporte pas de sondage.",

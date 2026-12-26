@@ -5,7 +5,6 @@ export const RegisterPage = lazyWithNs(() => import("../../pages/auth/RegisterPa
 export const ForgotPasswordPage = lazyWithNs(() => import("../../pages/auth/ForgotPasswordPage"), ["auth"]);
 export const ResetPasswordPage = lazyWithNs(() => import("../../pages/auth/ResetPasswordPage"), ["auth"]);
 export const QrConfirmPage = lazyWithNs(() => import("../../pages/auth/QrConfirmPage"), ["auth"]);
-export const OAuthAuthorizePage = lazyWithNs(() => import("../../pages/auth/OAuthAuthorizePage"), ["auth"]);
 
 export const StudentDashboard = lazyWithNs(() => import("../../pages/student/StudentDashboard"), ["dashboard", "subjects"]);
 export const ScanPage = lazyWithNs(() => import("../../pages/student/evidencija/ScanPage"), ["misc"]);

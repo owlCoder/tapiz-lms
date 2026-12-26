@@ -1,26 +1,22 @@
 import { useState } from "react";
-import { Button, History, Key, Link2, Lock, QrCode, Shield } from "@tapizlabs/ui";
+import { Button, History, Lock, QrCode, Shield } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useAuth } from "../../../auth";
 import type { FacultyManagerProfile, SuperAdminProfile } from "../../../../types/SettingsDialog";
 import { ActiveSessionsSection } from "../ActiveSessionsSection";
 import { useAdminProfile, useFacultyManagerProfile } from "../../hooks/useProfileQueries";
-import { ConnectedAppsSection } from "../integrations/ConnectedAppsSection";
-import { PasskeysSection } from "./PasskeysSection";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { QrScannerModal } from "./QrScannerModal";
 import { SignInHistorySection } from "./SignInHistorySection";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { SettingsDisclosure } from "../shared/SettingsDisclosure";
 import { SettingsPageSection } from "../shared/SettingsPageSection";
-import { useToast } from "../../../../shared/hooks/useToast";
 
-type SecurityItem = "password" | "passkeys" | "sessions" | "sign-ins" | "connected-apps" | null;
+type SecurityItem = "password" | "sessions" | "sign-ins" | null;
 
 export function SecuritySection() {
   const { t } = useNamespace("settings");
   const { t: tDashboard } = useNamespace("dashboard");
-  const { showToast } = useToast();
   const { user } = useAuth();
   const [expanded, setExpanded] = useState<SecurityItem>(null);
   const [showQrScanner, setShowQrScanner] = useState(false);
@@ -81,17 +77,6 @@ export function SecuritySection() {
               compact
             />
           </div>
-
-          <SettingsDisclosure
-            id="security-passkeys"
-            icon={<Key size={17} />}
-            title={tDashboard("passkeys.title")}
-            description={tDashboard("passkeys.adminDisabled")}
-            open={expanded === "passkeys"}
-            onToggle={() => showToast(tDashboard("passkeys.adminDisabled"), false)}
-          >
-            <PasskeysSection />
-          </SettingsDisclosure>
         </div>
       </SettingsPageSection>
 
@@ -128,7 +113,7 @@ export function SecuritySection() {
         description={t("security.connectionsDesc")}
       >
         <div className="settings-surface overflow-hidden rounded-2xl border border-border/55 bg-ink-000/48 shadow-sm">
-          <div className="grid min-h-[5.25rem] grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-3 border-b border-border/70 px-4 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center">
+          <div className="grid min-h-[5.25rem] grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3.5 gap-y-3 px-4 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center">
             <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl">
               <QrCode size={17} />
             </span>
@@ -146,16 +131,6 @@ export function SecuritySection() {
               {t("account.qrScanning")}
             </Button>
           </div>
-          <SettingsDisclosure
-            id="security-connected-apps"
-            icon={<Link2 size={17} />}
-            title={t("account.connectedApps")}
-            description={t("account.connectedAppsDesc")}
-            open={expanded === "connected-apps"}
-            onToggle={() => toggle("connected-apps")}
-          >
-            <ConnectedAppsSection />
-          </SettingsDisclosure>
         </div>
       </SettingsPageSection>
 

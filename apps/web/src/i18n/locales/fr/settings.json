@@ -198,23 +198,6 @@
     "connectedApps": "Applications connectées",
     "connectedAppsDesc": "Gérez les applications tierces autorisées à accéder à votre compte."
   },
-  "connectedApps": {
-    "title": "Applications connectées",
-    "intro": "Ces applications peuvent accéder à vos informations de profil de base. Vous pouvez révoquer l'accès à tout moment.",
-    "empty": "Aucune application connectée.",
-    "connectedSince": "Connecté depuis le {{date}}",
-    "lastUsed": "Dernière utilisation le {{date}}",
-    "accessLabel": "Accès autorisé au compte",
-    "connectedDateLabel": "Date de connexion",
-    "lastUsedLabel": "Dernière utilisation",
-    "revoke": "Révoquer",
-    "revokeConfirmTitle": "Révoquer l'accès ?",
-    "revokeConfirmDesc": "« {{clientId}} » ne pourra plus accéder à votre compte.",
-    "revokeSuccess": "Accès révoqué.",
-    "revokeError": "Échec de la révocation de l'accès.",
-    "loadError": "Échec du chargement des applications connectées.",
-    "back": "Retour"
-  },
   "storage": {
     "title": "Stockage",
     "byosLabel": "Utilisez votre propre stockage",

@@ -502,7 +502,6 @@
     "LICENSE_HAS_INVOICES": "Uz ovu licencu postoje fakture, pa ne može da se obriše.",
     "LICENSE_REQUIRED_FOR_INVOICE": "Za pravljenje fakture potrebna je važeća licenca.",
     "MAX_PUBLISHED_FLASHCARDS_EXCEEDED": "Objavljeni skup može imati najviše 200 pitanja.",
-    "OAUTH_CONNECTION_NOT_FOUND": "Ova veza više nije aktivna.",
     "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED": "Samo opozvana ili istekla licenca može da se obriše.",
     "POLL_CLOSED": "Glasanje u ovoj anketi je zatvoreno.",
     "POLL_NOT_FOUND": "Ova objava nema anketu.",

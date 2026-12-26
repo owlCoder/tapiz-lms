@@ -30,8 +30,6 @@ import { createAdminRouter } from "../../presentation/routes/admin/adminRoutes";
 import { createDepartmentQuotaRouter } from "../../presentation/routes/admin/departmentQuotaRoutes";
 import { createStudentImportRouter } from "../../presentation/routes/admin/studentImportRoutes";
 import { createFacultyManagerRouter } from "../../presentation/routes/faculty-manager/facultyManagerRoutes";
-import { createOAuthRouter } from "../../presentation/routes/oauth/oauthRoutes";
-import { OAuthApplicationService } from "../../Application/services/oauth/OAuthApplicationService";
 import { createTodoRouter } from "../../presentation/routes/todo/todoRoutes";
 import { createNewsRouter } from "../../presentation/routes/news/newsRoutes";
 import { createAuditRouter } from "../../presentation/routes/audit/auditRoutes";
@@ -159,9 +157,6 @@ export function buildAppRouters(
       services.auditService,
       services.facultyAnalyticsService,
       services.studentApprovalService,
-    ),
-    oauth: createOAuthRouter(
-      new OAuthApplicationService(repos.oauthProfileRepo, repos.oauthGrantRepo),
     ),
     todos: createTodoRouter(services.todoService),
     news: createNewsRouter(services.newsService),

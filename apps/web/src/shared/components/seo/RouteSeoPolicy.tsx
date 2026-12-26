@@ -12,7 +12,7 @@ const PUBLIC_PATHS = new Set([
   "/changelog",
 ]);
 
-const PAGE_MANAGED_NOINDEX_PATHS = new Set(["/login", "/register", "/oauth/authorize"]);
+const PAGE_MANAGED_NOINDEX_PATHS = new Set(["/login", "/register"]);
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.has(pathname) || pathname === "/news" || pathname.startsWith("/news/");

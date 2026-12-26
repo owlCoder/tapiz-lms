@@ -198,23 +198,6 @@
     "connectedApps": "Povezane aplikacije",
     "connectedAppsDesc": "Upravljajte aplikacijama trećih strana kojima ste dozvolili pristup nalogu."
   },
-  "connectedApps": {
-    "title": "Povezane aplikacije",
-    "intro": "Ove aplikacije mogu da pristupe vašim osnovnim profilnim podacima. Pristup možete opozvati u bilo kom trenutku.",
-    "empty": "Nema povezanih aplikacija.",
-    "connectedSince": "Povezano od {{date}}",
-    "lastUsed": "Poslednji put korišćeno {{date}}",
-    "accessLabel": "Odobren pristup nalogu",
-    "connectedDateLabel": "Datum povezivanja",
-    "lastUsedLabel": "Poslednje korišćenje",
-    "revoke": "Opozovi",
-    "revokeConfirmTitle": "Opozvati pristup?",
-    "revokeConfirmDesc": "\"{{clientId}}\" više neće moći da pristupa vašem nalogu.",
-    "revokeSuccess": "Pristup je opozvan.",
-    "revokeError": "Opoziv pristupa nije uspeo.",
-    "loadError": "Učitavanje povezanih aplikacija nije uspelo.",
-    "back": "Nazad"
-  },
   "storage": {
     "title": "Skladište",
     "byosLabel": "Sopstveno skladište fajlova",

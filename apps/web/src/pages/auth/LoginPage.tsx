@@ -11,7 +11,6 @@ import { useBotCheck } from "../../features/auth/bot-check";
 import { getApiErrorCode, useApiError } from "../../shared/hooks/useApiError";
 import { LoginForm, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
-import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
 import type { UserRole } from "../../types/UserRole";
 
 type View = "login" | "2fa" | "totp-setup";
@@ -59,22 +58,6 @@ export default function LoginPage() {
     // Persist the rotating refresh token before any navigation. Without it the SDK falls back to
     // the non-rotating bearer refresh, which renews a session but cannot detect a replayed token.
     storeRefreshToken(payload.refreshToken);
-    const oauthRedirect = consumePostLoginRedirect();
-    if (oauthRedirect) {
-      // OAuth consent povratak: NE diramo React auth state (bez login()/setUser).
-      // login() bi okinuo re-render, a PublicOnlyRoute (omotač /login) bi tada
-      // uradio <Navigate to={roleHome}> i - pošto window.location.assign nije
-      // sinhron - SPA navigacija na /assistant bi se izvršila pre hard-nav-a,
-      // odvodeći korisnika na dashboard umesto nazad na consent → izvorni sajt.
-      // Upisujemo auth direktno u localStorage; posle hard reload-a AuthProvider
-      // ga pročita (initAuthState re-dekodira JWT za role/plan/itd.) i prikaže
-      // consent. Minimalni stored user - schema traži samo token+role.
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify({ token, role, firstName, lastName }));
-      if (facultyLogoUrl) localStorage.setItem("facultyLogoUrl", facultyLogoUrl);
-      window.location.assign(oauthRedirect);
-      return true;
-    }
     // Write token to localStorage before navigate so apiClient interceptor
     // can read it synchronously when dashboard queries fire on mount.
     localStorage.setItem("token", token);

@@ -503,7 +503,6 @@
     "LICENSE_HAS_INVOICES": "This license has invoices linked to it and cannot be deleted.",
     "LICENSE_REQUIRED_FOR_INVOICE": "A valid license is required before an invoice can be created.",
     "MAX_PUBLISHED_FLASHCARDS_EXCEEDED": "A published set can hold at most 200 questions.",
-    "OAUTH_CONNECTION_NOT_FOUND": "This connection is no longer active.",
     "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED": "Only a revoked or expired license can be deleted.",
     "POLL_CLOSED": "Voting on this poll is closed.",
     "POLL_NOT_FOUND": "This post does not have a poll.",

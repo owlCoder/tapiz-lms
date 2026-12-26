@@ -198,23 +198,6 @@
     "connectedApps": "Connected apps",
     "connectedAppsDesc": "Manage third-party apps you've authorized to access your account."
   },
-  "connectedApps": {
-    "title": "Connected apps",
-    "intro": "These apps can access your basic profile information. Revoke access at any time.",
-    "empty": "No connected apps yet.",
-    "connectedSince": "Connected since {{date}}",
-    "lastUsed": "Last used {{date}}",
-    "accessLabel": "Authorized account access",
-    "connectedDateLabel": "Connected date",
-    "lastUsedLabel": "Last used",
-    "revoke": "Revoke",
-    "revokeConfirmTitle": "Revoke access?",
-    "revokeConfirmDesc": "\"{{clientId}}\" will no longer be able to access your account.",
-    "revokeSuccess": "Access revoked.",
-    "revokeError": "Failed to revoke access.",
-    "loadError": "Failed to load connected apps.",
-    "back": "Back"
-  },
   "storage": {
     "title": "Storage",
     "byosLabel": "Bring your own storage",

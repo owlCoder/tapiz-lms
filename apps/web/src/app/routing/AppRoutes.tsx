@@ -79,7 +79,6 @@ import {
   CourseDesignPage,
   NewsPage,
   NotFoundPage,
-  OAuthAuthorizePage,
   PostsPage,
   PublicFormPage,
   PublicFormResultsPage,
@@ -170,7 +169,6 @@ export function AppRoutes() {
         }
       />
       <Route path="/qr-confirm" element={<QrConfirmPage />} />
-      <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
       <Route path="/forms/:token" element={<PublicFormPage />} />
       <Route path="/forms/:token/results" element={<PublicFormResultsPage />} />
       <Route path="/public/materials/:token" element={<PublicMaterialPage />} />

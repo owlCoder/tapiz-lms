@@ -198,23 +198,6 @@
     "connectedApps": "Csatlakoztatott alkalmazások",
     "connectedAppsDesc": "Kezelje a fiókjához hozzáférést kapott harmadik féltől származó alkalmazásokat."
   },
-  "connectedApps": {
-    "title": "Csatlakoztatott alkalmazások",
-    "intro": "Ezek az alkalmazások hozzáférhetnek az alapvető profiladataihoz. A hozzáférést bármikor visszavonhatja.",
-    "empty": "Nincsenek csatlakoztatott alkalmazások.",
-    "connectedSince": "Csatlakoztatva: {{date}}",
-    "lastUsed": "Utoljára használva: {{date}}",
-    "accessLabel": "Engedélyezett fiókhozzáférés",
-    "connectedDateLabel": "Kapcsolódás dátuma",
-    "lastUsedLabel": "Utolsó használat",
-    "revoke": "Visszavonás",
-    "revokeConfirmTitle": "Visszavonja a hozzáférést?",
-    "revokeConfirmDesc": "A(z) \"{{clientId}}\" a továbbiakban nem fér hozzá a fiókjához.",
-    "revokeSuccess": "A hozzáférés visszavonva.",
-    "revokeError": "A hozzáférés visszavonása sikertelen.",
-    "loadError": "A csatlakoztatott alkalmazások betöltése sikertelen.",
-    "back": "Vissza"
-  },
   "storage": {
     "title": "Tárhely",
     "byosLabel": "Saját tárhely használata",

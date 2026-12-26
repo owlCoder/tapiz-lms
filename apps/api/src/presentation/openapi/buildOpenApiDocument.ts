@@ -19,7 +19,6 @@ import { licenseContractManifest } from "../contracts/license/licenseContracts";
 import { reportContractManifest } from "../contracts/report/reportContracts";
 import { studentContractManifest } from "../contracts/student/studentContracts";
 import { sessionContractManifest } from "../contracts/session/sessionContracts";
-import { oauthContractManifest } from "../contracts/oauth/oauthContracts";
 import { healthContractManifest } from "../contracts/system/systemContracts";
 import { billingContractManifest } from "../contracts/billing/billingContracts";
 import { postContractManifest } from "../contracts/post/postContracts";
@@ -104,7 +103,6 @@ export const MANIFESTS: readonly ContractManifest[] = [
   reportContractManifest,
   studentContractManifest,
   sessionContractManifest,
-  oauthContractManifest,
   healthContractManifest,
   billingContractManifest,
   postContractManifest,
