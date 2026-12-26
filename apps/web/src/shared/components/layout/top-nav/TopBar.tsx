@@ -33,7 +33,8 @@ export function TopBar({ user, homePath, navItems, activeTo, ...menu }: TopBarPr
         <span>Tapiz LMS</span>
       </Link>
       {/* Phones use the bottom bar instead of the tabs. */}
-      <div className="order-last hidden w-full min-w-0 sm:flex xl:order-none xl:w-auto">
+      {/* Staff menus are longer, so they keep their own row on narrower screens. */}
+      <div className={`order-last hidden w-full min-w-0 sm:flex ${user?.role === "student" ? "xl:order-none xl:w-auto" : "2xl:order-none 2xl:w-auto"}`}>
         <TopNav navItems={navItems} activeTo={activeTo} />
       </div>
       <span className="flex-1" />

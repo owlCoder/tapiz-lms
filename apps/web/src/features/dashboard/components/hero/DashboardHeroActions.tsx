@@ -1,37 +1,22 @@
 import { Link } from "react-router-dom";
-import { ChevronRight } from "@tapizlabs/ui";
 import type { DashboardHeroAction } from "./dashboardHero.types";
 
-const ROW_CLASS =
-  "tapiz-glass group flex w-full items-center gap-3 rounded-xl p-3.5 text-left transition-colors hover:bg-ink-200";
+const CLASS = "btn-secondary h-9 gap-1.5 px-3 py-0 text-xs [&_svg]:size-3.5";
 
-function ActionContent({ action }: { action: DashboardHeroAction }) {
-  return (
-    <>
-      <span className="tapiz-icon-tile size-9 rounded-lg">
-        {action.icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold leading-snug text-txt-1">{action.label}</span>
-        {action.meta ? <span className="mt-0.5 line-clamp-2 text-xs text-txt-3">{action.meta}</span> : null}
-      </span>
-      <ChevronRight size={16} className="shrink-0 text-txt-4 transition-transform group-hover:translate-x-0.5 group-hover:text-txt-1" />
-    </>
-  );
-}
-
-/** The hero's shortcut grid: the most likely next steps, one entry point each. */
+/** The header's shortcuts: the most likely next steps, one button each. */
 export function DashboardHeroActions({ actions }: { actions: DashboardHeroAction[] }) {
   return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+    <div className="flex flex-wrap gap-2">
       {actions.map((action) =>
         action.to ? (
-          <Link key={action.label} to={action.to} className={ROW_CLASS}>
-            <ActionContent action={action} />
+          <Link key={action.label} to={action.to} title={action.meta} className={CLASS}>
+            <span aria-hidden="true">{action.icon}</span>
+            {action.label}
           </Link>
         ) : (
-          <button key={action.label} type="button" onClick={action.onClick} className={ROW_CLASS}>
-            <ActionContent action={action} />
+          <button key={action.label} type="button" title={action.meta} onClick={action.onClick} className={CLASS}>
+            <span aria-hidden="true">{action.icon}</span>
+            {action.label}
           </button>
         ),
       )}

@@ -18,9 +18,6 @@ export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend 
     : color === "text-good"
       ? "var(--color-good)"
       : "var(--color-primary-300)";
-  const latest = spark[spark.length - 1] ?? 0;
-  const maximum = Math.max(...spark, 1);
-  const progress = Math.max(8, Math.min(100, Math.round((latest / maximum) * 100)));
   const trendTone = trend?.tone ?? (trend?.dir === "up" ? "good" : trend?.dir === "down" ? "warn" : undefined);
   const trendStyle =
     trendTone === "good"
@@ -30,33 +27,22 @@ export function DashboardKpiCard({ label, value, sub, spark, color, icon, trend 
       : {};
 
   return (
-    <article className="tapiz-card tapiz-card-interactive relative flex flex-col overflow-hidden p-5">
-      <div className="flex items-start justify-between gap-3">
-        {icon ? (
-          <span className="tapiz-icon-tile grid size-10 place-items-center rounded-xl">
-            {icon}
-          </span>
-        ) : <span />}
-        {trend && (
-          <span className={`rounded-full text-3xs font-semibold inline-flex items-center gap-1 px-2 py-0.5 ${!trendTone ? "text-txt-3" : ""}`} style={trendStyle}>
+    <article className="tapiz-card tapiz-card-interactive flex flex-col p-4">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-semibold text-txt-3">{label}</span>
+        {trend ? (
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-3xs font-semibold ${!trendTone ? "text-txt-3" : ""}`} style={trendStyle}>
             {trend.val}
           </span>
-        )}
+        ) : icon ? (
+          <span aria-hidden="true" className="text-txt-3 [&_svg]:size-4">{icon}</span>
+        ) : null}
       </div>
-      <div className={`mt-5 font-display text-[clamp(2.125rem,3.6vw,2.875rem)] font-semibold leading-none tracking-tight ${color}`}>
-        {value}
+      <div className="mt-2 flex items-end justify-between gap-3">
+        <div className={`text-3xl font-bold leading-none tracking-tight ${color}`}>{value}</div>
+        <Sparkline data={spark} color={tone} />
       </div>
-      <div className="mt-1 text-xs-plus font-semibold text-txt-2">{label}</div>
-      <div className="mt-3 flex items-end justify-between gap-3">
-        {sub && <div className="text-xs leading-relaxed text-txt-4">{sub}</div>}
-        <Sparkline
-          data={spark}
-          color={tone}
-        />
-      </div>
-      <div className="mt-4 h-1 overflow-hidden rounded-full bg-ink-300">
-        <span className="block h-full rounded-full transition-all duration-700" style={{ width: `${progress}%`, background: tone }} />
-      </div>
+      {sub ? <div className="mt-1.5 text-xs text-txt-3">{sub}</div> : null}
     </article>
   );
 }

@@ -1,18 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { BookOpen } from "@tapizlabs/ui";
 import { latinToCyrillic } from "../../../../utils/latinToCyrillic";
+import { dateLocale } from "../../../../utils/date";
 import { DashboardHeroActions } from "./DashboardHeroActions";
 import type { DashboardHeroProps } from "./dashboardHero.types";
 
-function pad(value: number) {
-  return String(value).padStart(2, "0");
-}
-
 /**
- * Role dashboard hero shared by teaching staff, faculty managers and admins. Soft layered
- * surface, a dash caption with the live date, a large greeting, role and institution, and on the
- * right either shortcuts (`actions`) or glanceable figures (`metrics`). Colors are semantic
- * tokens only, so it follows light/dark and every skin.
+ * Role dashboard header shared by teaching staff, faculty managers and admins: greeting, today's
+ * date with role and institution, and either shortcuts (`actions`) or a row of figures (`metrics`).
  */
 export function DashboardHero({
   now,
@@ -21,84 +15,49 @@ export function DashboardHero({
   description,
   metrics = [],
   actions,
-  facultyLogoUrl,
   facultyName,
   universityName,
 }: DashboardHeroProps) {
   const { t, i18n } = useTranslation("dashboard");
-  const isCyrillic = i18n.language === "sr-Cyrl";
-  const localize = (value: string | null | undefined) =>
-    value ? (isCyrillic ? latinToCyrillic(value) : value) : null;
+  const localize = (value: string) => (i18n.language === "sr-Cyrl" ? latinToCyrillic(value) : value);
   const hour = now.getHours();
-  const greeting = hour >= 6 && hour < 12
-    ? t("greetings.morning")
-    : hour < 20
-      ? t("greetings.afternoon")
-      : t("greetings.evening");
-  const dayName = t(`greetings.days.${now.getDay()}`);
-  const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+  const greeting = t(hour >= 6 && hour < 12 ? "greetings.morning" : hour < 20 ? "greetings.afternoon" : "greetings.evening");
+  const today = now.toLocaleDateString(dateLocale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const institution = facultyName ?? universityName;
 
   return (
-    <section className="tapiz-editorial-panel relative isolate overflow-hidden rounded-2xl">
-
-      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-center lg:p-9">
+    <div className="flex flex-col gap-3.5">
+      <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-txt-3">
-            <span aria-hidden="true" className="h-px w-4 bg-current" />
-            <span>{dayName} · {date} · {pad(hour)}:{pad(now.getMinutes())}</span>
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-good tz-pulse" />
-          </div>
-
-          <h1 className="font-editorial mt-5 max-w-2xl text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.02] text-txt-1">
-            <span className="text-txt-2">{greeting},</span> {firstName}.
+          <h1 className="text-2xl font-bold tracking-tight text-txt-1">
+            {greeting}, {firstName}
           </h1>
-          {description ? <p className="mt-3 max-w-xl text-sm text-txt-2">{description}</p> : null}
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-txt-1/10 pt-5">
-            <span className="tapiz-glass rounded-full px-3 py-1 text-xs font-semibold capitalize text-txt-2">
-              {roleLabel}
-            </span>
-            {(facultyName || universityName) ? (
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="tapiz-glass flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-                  {facultyLogoUrl ? (
-                    <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
-                  ) : (
-                    <BookOpen size={17} className="text-txt-3" />
-                  )}
-                </span>
-                <span className="min-w-0">
-                  {universityName ? <span className="block truncate text-xs text-txt-3">{localize(universityName)}</span> : null}
-                  {facultyName ? <span className="block truncate text-sm font-semibold text-txt-1">{localize(facultyName)}</span> : null}
-                </span>
-              </div>
-            ) : null}
-          </div>
+          <p className="text-sm text-txt-3">
+            <span className="inline-block first-letter:uppercase">{today}</span>
+            {" · "}
+            <span className="inline-block first-letter:uppercase">{roleLabel}</span>
+            {institution ? ` · ${localize(institution)}` : ""}
+          </p>
+          {description ? <p className="mt-1 max-w-2xl text-sm text-txt-2">{description}</p> : null}
         </div>
+        {actions && actions.length > 0 ? <DashboardHeroActions actions={actions} /> : null}
+      </header>
 
-        {actions && actions.length > 0 ? (
-          <DashboardHeroActions actions={actions} />
-        ) : metrics.length > 0 ? (
-          <div className="grid grid-cols-2 gap-2.5">
-            {metrics.map((metric, index) => (
-              <div
-                key={metric.label}
-                className={`rounded-xl border border-border/50 bg-ink-200/80 p-4 backdrop-blur-sm ${
-                  metrics.length === 3 && index === 2 ? "col-span-2" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-semibold text-txt-3">{metric.label}</span>
-                  <span className="text-txt-4">{metric.icon}</span>
-                </div>
-                <div className={`mt-4 font-display text-3xl font-semibold leading-none tracking-tight ${metric.tone ?? "text-txt-1"}`}>
-                  {metric.value}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </section>
+      {!actions?.length && metrics.length > 0 ? (
+        <dl className="grid grid-cols-2 gap-3.5 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="tapiz-card p-4">
+              <dt className="flex items-center justify-between gap-3 text-xs font-semibold text-txt-3">
+                {metric.label}
+                <span aria-hidden="true">{metric.icon}</span>
+              </dt>
+              <dd className={`m-0 mt-2 text-2xl font-bold leading-none tracking-tight ${metric.tone ?? "text-txt-1"}`}>
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+    </div>
   );
 }
