@@ -282,7 +282,7 @@
     "legalDesc": "Conditions régissant l’utilisation de Tapiz LMS et de votre compte.",
     "changelog": "Journal des modifications",
     "statusSystem": "État du système",
-    "copyright": "© {{year}} Danijel Jovanović (Stative Software Solutions) · Tous droits réservés",
+    "copyright": "© {{year}} Stative Software Solutions · Tous droits réservés",
     "terms": "Conditions d'utilisation"
   },
   "twoFactor": {

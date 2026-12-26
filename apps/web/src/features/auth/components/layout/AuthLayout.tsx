@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Globe, Mail } from "@tapizlabs/ui";
+import { Globe, Info, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { BRAND } from "../../../../config/brand";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
@@ -25,25 +25,28 @@ export function AuthLayout({ children, aside, wide = false }: AuthLayoutProps) {
     <div className="auth-shell">
       <div className="auth-column">
         <header className="auth-top">
-          <Link to="/" className="auth-brand">
+          <Link to="/about" className="auth-brand">
             <LmsMark size={40} />
             <span>Tapiz LMS</span>
           </Link>
           <LanguageSwitcher />
         </header>
 
-        <main className={`auth-box ${wide ? "is-wide" : ""}`}>{children}</main>
+        <main className={`auth-box ${wide ? "is-wide" : ""}`}>
+          <div className="auth-card">{children}</div>
+        </main>
 
         <footer className="auth-legal">
-          <span>© {new Date().getFullYear()} {BRAND.owner}</span>
+          <span>© {new Date().getFullYear()} {BRAND.company}</span>
           <div>
             <PoweredBy />
             <a href={BRAND.websiteUrl} target="_blank" rel="noopener noreferrer"><Globe size={14} />{BRAND.websiteLabel}</a>
             <a href={`mailto:${BRAND.supportEmail}`}><Mail size={14} />{BRAND.supportEmail}</a>
           </div>
           <div>
-            <Link to="/privacy">{t("common:sidebar.privacy")}</Link>
-            <Link to="/terms">{t("common:sidebar.terms")}</Link>
+            <Link to="/about"><Info size={14} />{t("layout.about")}</Link>
+            <Link to="/privacy-policy">{t("common:sidebar.privacy")}</Link>
+            <Link to="/terms-of-service">{t("common:sidebar.terms")}</Link>
           </div>
         </footer>
       </div>

@@ -15,7 +15,7 @@ export function PublicPageShell({ children }: { children: ReactNode }) {
   return (
     <div className="share">
       <header className="share__bar">
-        <Link to="/" className="share__brand">
+        <Link to="/about" className="share__brand">
           <LmsMark size={32} />
           Tapiz LMS
         </Link>

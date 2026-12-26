@@ -131,7 +131,7 @@ npm run generate:contracts:ts:check
 
 ## Owner and contact
 
-© 2026 Danijel Jovanović (Stative Software Solutions). All rights reserved.
+© 2026 Stative Software Solutions. All rights reserved.
 
 - Website: <https://stative.nl>
 - Support: <support@stative.nl>

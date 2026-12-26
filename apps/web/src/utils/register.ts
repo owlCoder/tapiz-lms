@@ -27,7 +27,7 @@ function transliterateSrb(str: string): string {
 /**
  * Generates institutional email using a generic academic domain.
  * Format: prezime.smerBrojUpisa.godinaUpisa@uns.ac.rs
- * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@uns.ac.rs
+ * Example: PR 55/2020, Ana Petrović -> petrovic.pr55.2020@uns.ac.rs
  * The suffix is only a default; user can override with any valid academic email.
  */
 export function generateEmail(
@@ -105,12 +105,3 @@ export function validateStep(step: number, form: RegisterForm): string | null {
   }
   return null;
 }
-
-export function passwordStrength(pw: string): { level: number; label: string; color: string } {
-  const len = pw.length;
-  if (len >= 12) return { level: 4, label: "Odlicna",    color: "bg-good" };
-  if (len >= 10) return { level: 3, label: "Dobra",      color: "bg-primary-500" };
-  if (len >= 8)  return { level: 2, label: "Prihvatljiva", color: "bg-signal-400" };
-  return          { level: 1, label: "Suvise kratka", color: "bg-warn" };
-}
-

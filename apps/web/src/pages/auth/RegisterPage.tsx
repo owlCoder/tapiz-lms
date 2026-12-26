@@ -5,16 +5,14 @@ import { Link } from "react-router-dom";
 
 import { authService } from "@tapizlabs/sdk/auth";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
-import { Step1Institution, Step0StudyDetails, Step1, Step2 } from "../../features/auth";
-import { Check, ArrowLeft, ArrowRight } from "@tapizlabs/ui";
-import { AuthLayout } from "../../features/auth/components/layout/AuthLayout";
+import { AuthHeading, AuthLayout, PendingApprovalView, RegisterProgress, RegisterSidePanel, Step0StudyDetails, Step1, Step1Institution, Step2 } from "../../features/auth";
+import { Check, ArrowLeft, ArrowRight, Faculty, GraduationCap, Lock, Shield, User } from "@tapizlabs/ui";
 import { BotCheck, useBotCheck } from "../../features/auth/bot-check";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
 import { useApiError } from "../../shared/hooks/useApiError";
 
-function pad(n: number) { return String(n).padStart(2, "0"); }
+const STEP_ICONS = [Faculty, GraduationCap, User, Shield];
 
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
@@ -22,8 +20,6 @@ export default function RegisterPage() {
   const botCheck = useBotCheck();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
-  const [showPw, setShowPw] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -78,108 +74,58 @@ export default function RegisterPage() {
   };
 
   if (success) return <PendingApprovalView t={t} />;
-  
+
+  const StepIcon = STEP_ICONS[step];
+  const isLast = step === STEPS.length - 1;
 
   return (
     <>
     <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
     <AuthLayout wide aside={<RegisterSidePanel step={step} stepsCount={STEPS.length} />}>
-      <Link to="/login" className="auth-textlink mb-4 self-start">
-        <ArrowLeft size={14} /> {t("common.backToLogin")}
-      </Link>
-      {/* The bar stands in for the side panel on narrow screens. */}
-      <div className="mb-5 flex gap-1 lg:hidden" aria-hidden="true">
-        {STEPS.map((_, i) => (
-          <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-primary-300" : "bg-ink-300"}`} />
-        ))}
-      </div>
-          <div className="w-full max-w-110">
-            {/* Step header */}
-            <div className="mb-7">
-              <div className="kicker mb-1.5 text-primary-300">
-                {t("register.stepHeader", { current: pad(step + 1), total: pad(STEPS.length) })}
-              </div>
+      <RegisterProgress step={step} total={STEPS.length} />
+      <AuthHeading icon={<StepIcon size={22} />} title={stepTitles[step]} subtitle={stepDescriptions[step]} />
 
-              <h1
-                className="auth-title"
-              >
-                {stepTitles[step]}
-              </h1>
+      <form
+        noValidate
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (isLast) void handleSubmit();
+          else handleNext();
+        }}
+      >
+        <FormError message={error} />
 
-              <p className="auth-subtitle">
-                {stepDescriptions[step]}
-              </p>
-            </div>
+        {step === 0 && <Step1Institution form={form} set={set} />}
+        {step === 1 && <Step0StudyDetails form={form} set={set} />}
+        {step === 2 && <Step1 form={form} set={set} setEmail={setEmail} />}
+        {step === 3 && <Step2 form={form} set={set} />}
+        {step === 3 && <BotCheck status={botCheck.status} onRetry={botCheck.renew} />}
 
-            <FormError message={error} className="mb-5" />
-
-            {step === 0 && <Step1Institution form={form} set={set} />}
-
-            {step === 1 && <Step0StudyDetails form={form} set={set} />}
-
-            {step === 2 && (
-              <Step1
-                form={form}
-                set={set}
-                setEmail={setEmail}
-              />
+        <div className="auth-actions">
+          {step > 0 && (
+            <Button type="button" variant="secondary" size="lg" onClick={handleBack} icon={<ArrowLeft size={16} />}>
+              {t("register.back")}
+            </Button>
+          )}
+          <div className="flex-1">
+            {isLast ? (
+              <Button type="submit" variant="primary" size="lg" fullWidth loading={loading} icon={<Check size={16} />}>
+                {loading ? t("register.creating") : t("register.create")}
+              </Button>
+            ) : (
+              <Button type="submit" variant="primary" size="lg" fullWidth iconRight={<ArrowRight size={16} />}>
+                {t("register.next")}
+              </Button>
             )}
-
-            {step === 3 && (
-              <Step2
-                form={form}
-                set={set}
-                showPw={showPw}
-                setShowPw={setShowPw}
-                showConfirm={showConfirm}
-                setShowConfirm={setShowConfirm}
-              />
-            )}
-
-            {step === 3 && <div className="mt-4"><BotCheck status={botCheck.status} onRetry={botCheck.renew} /></div>}
-
-            <div
-              className={`mt-6 flex gap-2.5 ${step > 0
-                  ? "justify-between"
-                  : "justify-end"
-                }`}
-            >
-              {step > 0 && (
-                <Button
-                  variant="secondary"
-                  onClick={handleBack}
-                  size="lg"
-                  icon={<ArrowLeft size={14} />}
-                >
-                  {t("register.back")}
-                </Button>
-              )}
-
-              {step < 3 ? (
-                <Button
-                  variant="primary"
-                  onClick={handleNext}
-                  size="lg"
-                  iconRight={<ArrowRight size={14} />}
-                  className="ml-auto"
-                >
-                  {t("register.next")}
-                </Button>
-              ) : (
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={handleSubmit}
-                  loading={loading}
-                  icon={<Check size={14} />}
-                  className="ml-auto"
-                >
-                  {loading ? t("register.creating") : t("register.create")}
-                </Button>
-              )}
-            </div>
-
           </div>
+        </div>
+      </form>
+
+      <p className="auth-switch">
+        {t("register.alreadyHaveAccount")}
+        <Link to="/login" className="auth-textlink"><Lock size={15} />{t("register.signInLink")}</Link>
+      </p>
     </AuthLayout>
     </>
   );

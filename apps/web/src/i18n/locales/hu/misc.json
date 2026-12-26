@@ -262,7 +262,8 @@
     "viewChangelogLink": "Teljes változásnapló megtekintése",
     "dismissButton": "Értem",
     "back": "Vissza",
-    "next": "Következő"
+    "next": "Következő",
+    "headline": "Újdonságok ebben a kiadásban"
   },
   "offline": {
     "title": "Nincs kapcsolat",

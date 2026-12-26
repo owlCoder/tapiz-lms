@@ -262,7 +262,8 @@
     "viewChangelogLink": "Voir le journal complet",
     "dismissButton": "Compris",
     "back": "Retour",
-    "next": "Suivant"
+    "next": "Suivant",
+    "headline": "Les nouveautés de cette version"
   },
   "offline": {
     "title": "Aucune connexion",

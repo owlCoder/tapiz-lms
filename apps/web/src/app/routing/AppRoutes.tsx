@@ -121,16 +121,17 @@ function LegacyRouteRedirect({ to }: { to: string }) {
   return <Navigate to={`${to}${location.search}${location.hash}`} replace />;
 }
 
-/** Visitors get the landing page; a signed-in user goes straight to their own home. */
+/** The product opens on sign-in; a signed-in user goes straight to their own home. */
 function RootRoute() {
   const { isAuthenticated } = useAuth();
-  return isAuthenticated ? <Navigate to="/home" replace /> : <LandingPage />;
+  return <Navigate to={isAuthenticated ? "/home" : "/login"} replace />;
 }
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Suspense fallback={<BootLoadingScreen />}><RootRoute /></Suspense>} />
+      <Route path="/" element={<RootRoute />} />
+      <Route path="/about" element={<Suspense fallback={<BootLoadingScreen />}><LandingPage /></Suspense>} />
       <Route path="/integration" element={<Suspense fallback={<BootLoadingScreen />}><IntegrationPage /></Suspense>} />
       <Route path="/product-tour" element={<Suspense fallback={<BootLoadingScreen />}><ProductTourPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

@@ -1,12 +1,15 @@
 import { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { BaseModal, Button, ChevronLeft, ChevronRight, Megaphone, Check } from "@tapizlabs/ui";
+import { BaseModal, Button, ChevronLeft, ChevronRight, History, Megaphone, Check } from "@tapizlabs/ui";
 import { ProgressBar } from "../../onboarding/components/ProgressBar";
-import { TypeBadge } from "../../../pages/public/changelog/TypeBadge";
 import { useChangelogReleases } from "../../../pages/public/changelog/useChangelogReleases";
 import { shouldShowWhatsNew, markWhatsNewSeen } from "../storage";
 import { illustrationMap } from "./illustrations/illustrationMap";
+import { WhatsNewChanges } from "./WhatsNewChanges";
+import { WhatsNewHero } from "./WhatsNewHero";
+import "../../../shared/components/ui/week-strip.css";
+import "./whats-new.css";
 
 export interface WhatsNewModalProps {
   /** Set true to force the modal open regardless of the seen/expiry gate (e.g. a "what's new" sidebar button). */
@@ -38,6 +41,32 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
   const isLastSlide = slideIndex === totalSlides - 1;
   const highlight = highlights[slideIndex];
 
+  const changelogLink = (
+    <Link to="/changelog" onClick={handleDismiss} className="whatsnew-log">
+      <History size={15} />
+      {t("misc:whatsNew.viewChangelogLink")}
+    </Link>
+  );
+  const dismiss = <Button icon={<Check size={16} />} onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>;
+
+  const footer = (
+    <>
+      {changelogLink}
+      {highlight && !isFirstSlide && (
+        <Button variant="outline-secondary" icon={<ChevronLeft size={14} />} onClick={() => setSlideIndex((i) => i - 1)}>
+          {t("misc:whatsNew.back")}
+        </Button>
+      )}
+      {highlight && !isLastSlide ? (
+        <Button iconRight={<ChevronRight size={14} />} onClick={() => setSlideIndex((i) => i + 1)}>
+          {t("misc:whatsNew.next")}
+        </Button>
+      ) : dismiss}
+    </>
+  );
+
+  const Illustration = highlight ? illustrationMap[highlight.image] : undefined;
+
   return (
     <BaseModal
       isOpen={isOpen}
@@ -45,17 +74,15 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
       title={t("misc:whatsNew.title")}
       icon={<Megaphone size={18} />}
       size="lg"
+      footer={footer}
     >
       {highlight ? (
         <div className="flex flex-col gap-4">
-          {(() => {
-            const Illustration = illustrationMap[highlight.image];
-            return Illustration ? (
-              <Suspense fallback={<svg width="640" height="360" viewBox="0 0 640 360" className="w-full rounded-lg border border-border" aria-hidden="true" />}>
-                <Illustration />
-              </Suspense>
-            ) : null;
-          })()}
+          {Illustration && (
+            <Suspense fallback={<svg width="640" height="360" viewBox="0 0 640 360" className="w-full rounded-lg border border-border" aria-hidden="true" />}>
+              <Illustration />
+            </Suspense>
+          )}
           <div>
             <h3 className="font-display text-base font-semibold text-txt-1">
               {t(`changelog:${highlight.titleKey}`, { defaultValue: highlight.titleKey })}
@@ -66,49 +93,11 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
           </div>
 
           {totalSlides > 1 && <ProgressBar current={slideIndex} total={totalSlides} />}
-
-          <div className="flex items-center justify-between gap-3 pt-1">
-            <Link to="/changelog" onClick={handleDismiss} className="text-primary-300 hover:text-primary-400 text-sm">
-              {t("misc:whatsNew.viewChangelogLink")}
-            </Link>
-            <div className="flex items-center gap-2">
-              {!isFirstSlide && (
-                <Button variant="outline-secondary" icon={<ChevronLeft size={14} />} onClick={() => setSlideIndex((i) => i - 1)}>
-                  {t("misc:whatsNew.back")}
-                </Button>
-              )}
-              {isLastSlide ? (
-                <Button icon={<Check size={16} />} onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
-              ) : (
-                <Button iconRight={<ChevronRight size={14} />} onClick={() => setSlideIndex((i) => i + 1)}>
-                  {t("misc:whatsNew.next")}
-                </Button>
-              )}
-            </div>
-          </div>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2.5">
-            {latestRelease.changes.map((change) => (
-              <div key={change.key} className="flex items-start gap-3">
-                <TypeBadge
-                  type={change.type}
-                  label={t(`misc:changelog.badges.${change.type}`, { defaultValue: change.type.toUpperCase() })}
-                />
-                <span className="text-sm leading-snug text-txt-2">
-                  {t(`changelog:${change.key}`, { defaultValue: change.key })}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between gap-3 pt-1">
-            <Link to="/changelog" onClick={handleDismiss} className="text-primary-300 hover:text-primary-400 text-sm">
-              {t("misc:whatsNew.viewChangelogLink")}
-            </Link>
-            <Button icon={<Check size={16} />} onClick={handleDismiss}>{t("misc:whatsNew.dismissButton")}</Button>
-          </div>
+          <WhatsNewHero version={latestRelease.version} date={latestRelease.date} />
+          <WhatsNewChanges changes={latestRelease.changes} />
         </div>
       )}
     </BaseModal>

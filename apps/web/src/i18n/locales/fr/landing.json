@@ -98,7 +98,7 @@
     "privacySections": [
       {
         "title": "1. Introduction et champ d'application",
-        "text": "Cette Politique de confidentialité explique comment Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) traite les données lorsque vous utilisez Tapiz LMS, notamment le site public, les applications web et Android, les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nTapiz LMS est conçu pour les particuliers comme pour les établissements. Selon le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Stative Software Solutions fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement du service."
+        "text": "Cette Politique de confidentialité explique comment Stative Software Solutions (https://stative.nl, support@stative.nl) traite les données lorsque vous utilisez Tapiz LMS, notamment le site public, les applications web et Android, les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nTapiz LMS est conçu pour les particuliers comme pour les établissements. Selon le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Stative Software Solutions fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement du service."
       },
       {
         "title": "2. Données traitées",
@@ -180,7 +180,7 @@
       },
       {
         "title": "10. Propriété intellectuelle",
-        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de Tapiz LMS appartiennent à Danijel Jovanović (Stative Software Solutions) ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
+        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de Tapiz LMS appartiennent à Stative Software Solutions ou à ses concédants. Le code source publié s'utilise selon la licence qui l'accompagne ; les noms et les logos restent protégés. L'accès non autorisé à la plateforme n'est pas permis.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
       },
       {
         "title": "11. Limitation de responsabilité",
@@ -192,7 +192,7 @@
       }
     ],
     "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs et aux établissements.",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés.",
+    "copyright": "© 2026 Stative Software Solutions | Tous droits réservés.",
     "tagline": "Présences, points, supports et échéances de tout le semestre, au même endroit.",
     "groups": {
       "product": "Produit",

@@ -235,7 +235,8 @@
     "viewChangelogLink": "View full changelog",
     "dismissButton": "Got it",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "headline": "New in this release"
   },
   "offline": {
     "title": "No connection",

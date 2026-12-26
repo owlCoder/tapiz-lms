@@ -98,7 +98,7 @@
     "privacySections": [
       {
         "title": "1. Uvod i obim politike",
-        "text": "Ova Politika privatnosti je obaveštenje o obradi podataka u Tapiz LMS web i Android aplikacijama, administratorskim panelima, javnim stranicama za deljenje sadržaja i povezanim funkcijama Storage, Forms, Docs, Decks i Mail. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije („Službeni glasnik RS“, br. 87/2018), a Opšta uredba EU o zaštiti podataka 2016/679 (GDPR) primenjuje se kada je obrada u njenom teritorijalnom dometu.\n\nDanijel Jovanović (Stative Software Solutions, https://stative.nl, support@stative.nl), u daljem tekstu Stative Software Solutions, operater je i pružalac tehničke platforme. Kada škola, fakultet ili univerzitet ugovori i određuje korišćenje LMS-a, ta institucija je po pravilu rukovalac podataka o studentima, učenicima i zaposlenima, a Stative Software Solutions je obrađivač koji postupa po njenim dokumentovanim uputstvima. Za kreiranje i bezbednost korisničkih naloga, direktnu podršku, naplatu i javni sajt, Stative Software Solutions može biti samostalni rukovalac.\n\nPoseban ugovor, ugovor o obradi podataka (DPA), pravilnik institucije ili obavezni propis imaju prednost ako uređuju određenu obradu preciznije od ove politike."
+        "text": "Ova Politika privatnosti je obaveštenje o obradi podataka u Tapiz LMS web i Android aplikacijama, administratorskim panelima, javnim stranicama za deljenje sadržaja i povezanim funkcijama Storage, Forms, Docs, Decks i Mail. Politika je sačinjena u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije („Službeni glasnik RS“, br. 87/2018), a Opšta uredba EU o zaštiti podataka 2016/679 (GDPR) primenjuje se kada je obrada u njenom teritorijalnom dometu.\n\nStative Software Solutions (https://stative.nl, support@stative.nl) operater je i pružalac tehničke platforme. Kada škola, fakultet ili univerzitet ugovori i određuje korišćenje LMS-a, ta institucija je po pravilu rukovalac podataka o studentima, učenicima i zaposlenima, a Stative Software Solutions je obrađivač koji postupa po njenim dokumentovanim uputstvima. Za kreiranje i bezbednost korisničkih naloga, direktnu podršku, naplatu i javni sajt, Stative Software Solutions može biti samostalni rukovalac.\n\nPoseban ugovor, ugovor o obradi podataka (DPA), pravilnik institucije ili obavezni propis imaju prednost ako uređuju određenu obradu preciznije od ove politike."
       },
       {
         "title": "2. Podaci koje obrađujemo",
@@ -244,7 +244,7 @@
       },
       {
         "title": "10. Intelektualna svojina",
-        "text": "Softver, dizajn, korisnički interfejs, vizuelni identitet, dokumentacija, logotipi i tehnička rešenja platforme Tapiz LMS vlasništvo su Danijela Jovanovića (Stative Software Solutions) ili njegovih davalaca licenci. Nije dozvoljeno kopiranje, dekompajliranje, preprodaja ili izrada konkurentskog proizvoda na osnovu neovlašćenog pristupa platformi.\n\nOvi uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja platforme u skladu sa vašom ulogom, planom i eventualnim ugovorom institucije."
+        "text": "Softver, dizajn, korisnički interfejs, vizuelni identitet, dokumentacija, logotipi i tehnička rešenja platforme Tapiz LMS vlasništvo su Stative Software Solutions ili davalaca licenci. Izvorni kod koji je javno objavljen koristi se pod uslovima licence navedene uz njega, a nazivi i logotipi ostaju zaštićeni. Nije dozvoljen neovlašćen pristup platformi.\n\nOvi uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja platforme u skladu sa vašom ulogom, planom i eventualnim ugovorom institucije."
       },
       {
         "title": "11. Ograničenje odgovornosti",
@@ -268,7 +268,7 @@
       },
       {
         "title": "16. Definicije",
-        "text": "U ovim Uslovima „Tapiz“, „mi“, „nas“ i „Stative Software Solutions“ označavaju pružaoca platforme Tapiz LMS, Danijela Jovanovića (Stative Software Solutions). „Usluga“ obuhvata web aplikaciju, Android aplikacije, API, administrativne panele, dokumentaciju, podršku, javne stranice i povezane funkcije koje Tapiz stavi na raspolaganje. „Institucija“ označava školu, fakultet, univerzitet, organizaciju ili drugo pravno lice koje koristi Uslugu ili za koje je otvoren radni prostor.\n\n„Korisnik“ je svako fizičko lice koje pristupa Usluzi. „Administrator“ je korisnik koga je Institucija ovlastila za upravljanje korisnicima, dozvolama, planom ili podešavanjima. „Sadržaj korisnika“ obuhvata svaki podatak, fajl, tekst, materijal, odgovor, dokument, formu, prezentaciju ili drugi sadržaj koji korisnik ili Institucija unese, pošalje, kreira ili učini dostupnim preko Usluge. „Nalog“ znači skup pristupnih podataka i pripadajućih dozvola."
+        "text": "U ovim Uslovima „Tapiz“, „mi“, „nas“ i „Stative Software Solutions“ označavaju pružaoca platforme Tapiz LMS. „Usluga“ obuhvata web aplikaciju, Android aplikacije, API, administrativne panele, dokumentaciju, podršku, javne stranice i povezane funkcije koje Tapiz stavi na raspolaganje. „Institucija“ označava školu, fakultet, univerzitet, organizaciju ili drugo pravno lice koje koristi Uslugu ili za koje je otvoren radni prostor.\n\n„Korisnik“ je svako fizičko lice koje pristupa Usluzi. „Administrator“ je korisnik koga je Institucija ovlastila za upravljanje korisnicima, dozvolama, planom ili podešavanjima. „Sadržaj korisnika“ obuhvata svaki podatak, fajl, tekst, materijal, odgovor, dokument, formu, prezentaciju ili drugi sadržaj koji korisnik ili Institucija unese, pošalje, kreira ili učini dostupnim preko Usluge. „Nalog“ znači skup pristupnih podataka i pripadajućih dozvola."
       },
       {
         "title": "17. Registracija, tačnost podataka i institucionalni domeni",
@@ -324,11 +324,11 @@
       },
       {
         "title": "30. Pravna sposobnost, usklađenost i završne odredbe",
-        "text": "Potvrđujete da imate pravnu sposobnost da prihvatite ove Uslove ili da postupate uz ovlašćenje Institucije odnosno zakonskog zastupnika. Dužni ste da koristite Uslugu u skladu sa propisima koji se na vas primenjuju, uključujući propise o obrazovanju, autorskom pravu, zaštiti podataka, elektronskim komunikacijama, izvozu tehnologije i sankcijama kada su relevantni.\n\nNaslovi odeljaka služe samo lakšem čitanju. Ovi Uslovi ne stvaraju partnerstvo, zastupanje, radni odnos ni zajedničko ulaganje između korisnika i Tapiz-a. Treća lica nemaju prava iz ovih Uslova, osim davaoca licenci i podobrađivača u delu koji štiti njihova prava, ili kada to nalaže zakon.\n\nDanijel Jovanović (Stative Software Solutions) vlasnik je i operater Tapiz LMS platforme. Kontakt za pravna, privatnosna i pitanja podrške je support@stative.nl."
+        "text": "Potvrđujete da imate pravnu sposobnost da prihvatite ove Uslove ili da postupate uz ovlašćenje Institucije odnosno zakonskog zastupnika. Dužni ste da koristite Uslugu u skladu sa propisima koji se na vas primenjuju, uključujući propise o obrazovanju, autorskom pravu, zaštiti podataka, elektronskim komunikacijama, izvozu tehnologije i sankcijama kada su relevantni.\n\nNaslovi odeljaka služe samo lakšem čitanju. Ovi Uslovi ne stvaraju partnerstvo, zastupanje, radni odnos ni zajedničko ulaganje između korisnika i Tapiz-a. Treća lica nemaju prava iz ovih Uslova, osim davaoca licenci i podobrađivača u delu koji štiti njihova prava, ili kada to nalaže zakon.\n\nStative Software Solutions vlasnik je i operater Tapiz LMS platforme. Kontakt za pravna, privatnosna i pitanja podrške je support@stative.nl."
       }
     ],
     "legalIntro": "Detaljna pravila za Tapiz LMS: obrada i zaštita podataka, akademske evidencije, prava korisnika, bezbednost, sadržaj, dostupnost i odgovornosti institucija.",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Sva prava zadržana.",
+    "copyright": "© 2026 Stative Software Solutions | Sva prava zadržana.",
     "tagline": "Prisustvo, bodovi, materijali i rokovi za ceo semestar, na jednom mestu.",
     "groups": {
       "product": "Proizvod",

@@ -12,7 +12,7 @@ export function Footer() {
     {
       key: "product",
       links: [
-        { href: "/#features", label: t("navbar.features"), Icon: Layers },
+        { href: "/about#features", label: t("navbar.features"), Icon: Layers },
         { href: "/product-tour", label: t("navbar.productTour"), Icon: Play },
         { href: "/integration", label: t("footer.links.forFaculties"), Icon: University },
         { href: "/changelog", label: t("footer.links.changelog"), Icon: History },

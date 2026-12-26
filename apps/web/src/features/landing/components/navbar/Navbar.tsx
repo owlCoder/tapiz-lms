@@ -19,7 +19,7 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const anchorPrefix = location.pathname === "/" ? "" : "/";
+  const anchorPrefix = location.pathname === "/about" ? "" : "/about";
 
   // LandingNavbarShell has no built-in scroll-state prop, so this app
   // toggles it locally via `className` (a prop the shell already supports)

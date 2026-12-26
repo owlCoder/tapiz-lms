@@ -3,11 +3,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
-import { Mail, ArrowLeft, CheckCircle } from "@tapizlabs/ui";
+import { Mail, ArrowLeft, CheckCircle, Key, Lock } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
-import { AuthLayout } from "../../features/auth/components/layout/AuthLayout";
+import { AuthField, AuthHeading, AuthLayout, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
 import { BotCheck, useBotCheck } from "../../features/auth/bot-check";
 import { getApiErrorCode, useApiError } from "../../shared/hooks/useApiError";
 import { useState } from "react";
@@ -50,22 +49,18 @@ export default function ForgotPasswordPage() {
         </div>
       ) : (
         <>
-          <Link to="/login" className="auth-textlink mb-4 self-start">
-            <ArrowLeft size={14} /> {t("common.backToLogin")}
-          </Link>
-          <h1 className="auth-title">{t("forgotPassword.headline")}</h1>
-          <p className="auth-subtitle">{t("forgotPassword.description")}</p>
+          <AuthHeading icon={<Key size={22} />} title={t("forgotPassword.headline")} subtitle={t("forgotPassword.description")} />
 
-          <form className="mt-6 space-y-4" onSubmit={handleSubmit(onValid)} noValidate>
+          <form className="space-y-4" onSubmit={handleSubmit(onValid)} noValidate>
             <FormError message={error} />
-            <div>
-              <label htmlFor="forgot-email" className="auth-label">{t("forgotPassword.emailLabel")}</label>
-              <div className="auth-field">
-                <Mail size={17} />
-                <input id="forgot-email" type="email" className="input-field" autoComplete="email" aria-invalid={Boolean(errors.email)} {...register("email")} />
-              </div>
-              <FormError className="mt-1" message={errors.email?.message ? t("forgotPassword.errors.invalidEmail") : ""} />
-            </div>
+            <AuthField
+              id="forgot-email"
+              label={t("forgotPassword.emailLabel")}
+              icon={<Mail size={18} />}
+              footer={<FormError className="mt-1" message={errors.email?.message ? t("forgotPassword.errors.invalidEmail") : ""} />}
+            >
+              <input id="forgot-email" type="email" className="input-field" autoComplete="email" placeholder={t("forgotPassword.emailPlaceholder")} aria-invalid={Boolean(errors.email)} {...register("email")} />
+            </AuthField>
 
             <BotCheck status={botCheck.status} onRetry={botCheck.renew} />
 
@@ -73,6 +68,10 @@ export default function ForgotPasswordPage() {
               {isSubmitting ? t("forgotPassword.sending") : t("forgotPassword.submit")}
             </Button>
           </form>
+
+          <p className="auth-switch">
+            <Link to="/login" className="auth-textlink"><Lock size={15} />{t("common.backToLogin")}</Link>
+          </p>
         </>
       )}
     </AuthLayout>

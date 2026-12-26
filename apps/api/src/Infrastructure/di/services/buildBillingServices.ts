@@ -15,7 +15,7 @@ import { HttpStorageUsageClient } from "../../storage/HttpStorageUsageClient";
 function sellerFromEnv(): SellerSnapshot {
   return {
     name: process.env.BILLING_SELLER_NAME ?? BRAND.company,
-    legalName: process.env.BILLING_SELLER_LEGAL_NAME ?? BRAND.owner,
+    legalName: process.env.BILLING_SELLER_LEGAL_NAME ?? BRAND.company,
     address: process.env.BILLING_SELLER_ADDRESS ?? "",
     city: process.env.BILLING_SELLER_CITY ?? "",
     country: process.env.BILLING_SELLER_COUNTRY ?? "Serbia",

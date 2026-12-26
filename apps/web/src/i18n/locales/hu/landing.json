@@ -98,7 +98,7 @@
     "privacySections": [
       {
         "title": "1. Bevezetés és hatály",
-        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) az adatokat, amikor a Tapiz LMS-t használja, beleértve a nyilvános oldalt, a webes és Android alkalmazásokat, az adminisztrációs felületeket és a kapcsolódó szolgáltatásokat. Leírja, mit gyűjtünk, miért kezeljük, meddig őrizzük meg, és milyen jogok illetik meg a felhasználókat.\n\nA Tapiz LMS egyéni felhasználók és intézmények számára készült. A bevezetés módjától függően vagy Ön, vagy az intézménye határozza meg az adatkezelés célját, míg a Stative Software Solutions a technikai platformot, biztonságot, tárhelyet, támogatást és a szolgáltatás működtetéséhez szükséges funkciókat biztosítja."
+        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Stative Software Solutions (https://stative.nl, support@stative.nl) az adatokat, amikor a Tapiz LMS-t használja, beleértve a nyilvános oldalt, a webes és Android alkalmazásokat, az adminisztrációs felületeket és a kapcsolódó szolgáltatásokat. Leírja, mit gyűjtünk, miért kezeljük, meddig őrizzük meg, és milyen jogok illetik meg a felhasználókat.\n\nA Tapiz LMS egyéni felhasználók és intézmények számára készült. A bevezetés módjától függően vagy Ön, vagy az intézménye határozza meg az adatkezelés célját, míg a Stative Software Solutions a technikai platformot, biztonságot, tárhelyet, támogatást és a szolgáltatás működtetéséhez szükséges funkciókat biztosítja."
       },
       {
         "title": "2. Kezelt adatok",
@@ -180,7 +180,7 @@
       },
       {
         "title": "10. Szellemi tulajdon",
-        "text": "A Tapiz LMS szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Danijel Jovanović (Stative Software Solutions) vagy licencadói tulajdonát képezik. Másolás, visszafejtés, továbbértékesítés vagy versengő termék létrehozása jogosulatlan platformhozzáférés alapján nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre, csomagja és bármely intézményi megállapodás szerint."
+        "text": "A Tapiz LMS szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Stative Software Solutions vagy licencadói tulajdonát képezik. A közzétett forráskód a mellette feltüntetett licenc szerint használható, a nevek és logók védettek maradnak. A platformhoz való jogosulatlan hozzáférés nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre, csomagja és bármely intézményi megállapodás szerint."
       },
       {
         "title": "11. Felelősség korlátozása",
@@ -192,7 +192,7 @@
       }
     ],
     "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra és intézményekre.",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva.",
+    "copyright": "© 2026 Stative Software Solutions | Minden jog fenntartva.",
     "tagline": "A teljes félév jelenléte, pontjai, tananyagai és határidői egy helyen.",
     "groups": {
       "product": "Termék",

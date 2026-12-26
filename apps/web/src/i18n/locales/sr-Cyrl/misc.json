@@ -232,7 +232,8 @@
     "viewChangelogLink": "Историја измена",
     "dismissButton": "Разумем",
     "back": "Назад",
-    "next": "Даље"
+    "next": "Даље",
+    "headline": "Ново у овом издању"
   },
   "offline": {
     "title": "Нема везе",

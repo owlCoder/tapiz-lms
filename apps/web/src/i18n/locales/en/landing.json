@@ -98,7 +98,7 @@
     "privacySections": [
       {
         "title": "1. Introduction and scope",
-        "text": "This Privacy Policy explains how Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) processes data when you use Tapiz LMS, including the public website, the web and Android applications, administration panels and related services. It describes what we collect, why we process it, how long we keep it and what rights users have.\n\nTapiz LMS is built for individuals and institutions. Depending on the deployment, either you or your institution determines the purpose of processing, while Stative Software Solutions provides the technical platform, security, hosting, support and product features needed to operate the service."
+        "text": "This Privacy Policy explains how Stative Software Solutions (https://stative.nl, support@stative.nl) processes data when you use Tapiz LMS, including the public website, the web and Android applications, administration panels and related services. It describes what we collect, why we process it, how long we keep it and what rights users have.\n\nTapiz LMS is built for individuals and institutions. Depending on the deployment, either you or your institution determines the purpose of processing, while Stative Software Solutions provides the technical platform, security, hosting, support and product features needed to operate the service."
       },
       {
         "title": "2. Data we process",
@@ -180,7 +180,7 @@
       },
       {
         "title": "10. Intellectual property",
-        "text": "The software, design, user interface, brand assets, documentation, logos and technical solutions of Tapiz LMS are owned by Danijel Jovanović (Stative Software Solutions) or its licensors. Copying, decompiling, reselling or creating a competing product from unauthorized platform access is not permitted.\n\nThese terms grant a limited, revocable and non-transferable right to use the platform according to your role, plan and any institutional agreement."
+        "text": "The software, design, user interface, brand assets, documentation, logos and technical solutions of Tapiz LMS are owned by Stative Software Solutions or its licensors. Source code that is published is used under the licence stated with it, while names and logos remain protected. Unauthorized access to the platform is not permitted.\n\nThese terms grant a limited, revocable and non-transferable right to use the platform according to your role, plan and any institutional agreement."
       },
       {
         "title": "11. Limitation of liability",
@@ -192,7 +192,7 @@
       }
     ],
     "legalIntro": "These documents explain how Tapiz LMS processes data, how the platform may be used and which obligations apply to users and institutions.",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | All rights reserved.",
+    "copyright": "© 2026 Stative Software Solutions | All rights reserved.",
     "tagline": "Attendance, points, materials and deadlines for the whole semester, in one place.",
     "groups": {
       "product": "Product",

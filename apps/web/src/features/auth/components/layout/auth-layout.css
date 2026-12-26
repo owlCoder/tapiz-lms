@@ -19,21 +19,41 @@
 .auth-box {
   display: flex;
   width: 100%;
-  max-width: 24rem;
+  max-width: 28rem;
   flex: 1;
   flex-direction: column;
   justify-content: center;
   margin-inline: auto;
   padding-block: 2rem;
 }
-.auth-box.is-wide { max-width: 28rem; }
-.auth-title { font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; color: var(--color-txt-1); }
-.auth-subtitle { margin-top: 0.375rem; font-size: 0.875rem; color: var(--color-txt-3); }
-.auth-label { display: block; margin-bottom: 0.375rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-txt-1); }
+.auth-box.is-wide { max-width: 32rem; }
+
+/* The form sits on a card with an ink edge, like the cards of the public pages. */
+.auth-card {
+  min-width: 0;
+  border: 2px solid var(--color-txt-1);
+  border-radius: 1.25rem;
+  background: var(--color-ink-200);
+  padding: clamp(1.125rem, 3vw, 1.75rem);
+  box-shadow: 0 8px 0 var(--color-txt-1);
+}
+.auth-heading { display: flex; align-items: flex-start; gap: 0.875rem; margin-bottom: 1.25rem; }
+.auth-tile { display: grid; width: 3rem; height: 3rem; flex: none; place-items: center; border-radius: 0.875rem; background: var(--tapiz-lime); color: var(--tapiz-ink); }
+.auth-title { font-size: 1.625rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.03em; color: var(--color-txt-1); }
+.auth-subtitle { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-txt-3); overflow-wrap: anywhere; }
+
+.auth-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.75rem; margin-bottom: 0.375rem; }
+.auth-label { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--color-txt-1); }
 .auth-field { position: relative; }
-.auth-field > svg { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--color-txt-3); pointer-events: none; }
-.auth-field input { min-height: 2.875rem; padding-left: 2.625rem; }
-.auth-field.has-action input { padding-right: 3rem; }
+.auth-field > svg { position: absolute; left: 0.875rem; top: 50%; z-index: 1; transform: translateY(-50%); color: var(--color-txt-1); pointer-events: none; }
+.auth-field > .input-field { min-height: 3rem; border-width: 1.5px; padding-left: 2.75rem; }
+.auth-field > button.input-field { cursor: pointer; }
+.auth-field > button.input-field:disabled { background: var(--color-ink-300); cursor: not-allowed; }
+.auth-field > button.input-field:focus-visible { outline: none; border-color: var(--color-txt-1); box-shadow: 0 0 0 1px var(--color-txt-1), 0 0 0 4px var(--tapiz-lime); }
+.auth-field > input[type="number"] { appearance: textfield; }
+.auth-field > input[type="number"]::-webkit-inner-spin-button,
+.auth-field > input[type="number"]::-webkit-outer-spin-button { appearance: none; }
+.auth-field.has-action > .input-field { padding-right: 3.25rem; }
 .auth-field-action {
   position: absolute;
   right: 0.375rem;
@@ -48,6 +68,33 @@
   cursor: pointer;
 }
 .auth-field-action:hover { background: var(--color-ink-300); color: var(--color-txt-1); }
+.auth-hint { display: flex; align-items: flex-start; gap: 0.375rem; margin-top: 0.375rem; font-size: 0.75rem; line-height: 1.45; color: var(--color-txt-3); }
+.auth-hint svg { flex: none; margin-top: 0.0625rem; }
+.auth-note { display: flex; align-items: flex-start; gap: 0.625rem; border-radius: 0.875rem; background: var(--color-ink-100); padding: 0.75rem 0.875rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-txt-2); }
+.auth-note svg { flex: none; margin-top: 0.125rem; }
+.auth-note a { font-weight: 700; color: var(--color-txt-1); text-decoration: underline; text-underline-offset: 3px; }
+
+.auth-actions { display: flex; gap: 0.625rem; padding-top: 0.25rem; }
+.auth-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.5rem; margin-top: 1.25rem; border-top: 1px solid var(--color-border); padding-top: 1rem; font-size: 0.875rem; color: var(--color-txt-3); }
+
+.auth-progress { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+.auth-progress p { font-size: 0.75rem; font-weight: 700; color: var(--color-txt-3); }
+.auth-progress span { display: grid; gap: 0.375rem; }
+.auth-progress i { height: 0.5rem; border-radius: 999px; background: var(--color-ink-300); }
+.auth-progress i.is-done { background: var(--color-txt-1); }
+.auth-progress i.is-now { background: var(--tapiz-lime); box-shadow: inset 0 0 0 1.5px var(--color-txt-1); }
+
+.auth-summary { border-radius: 0.875rem; background: var(--color-ink-100); padding: 0.75rem 0.875rem; }
+.auth-summary h2 { font-size: 0.8125rem; font-weight: 750; letter-spacing: -0.01em; color: var(--color-txt-1); }
+.auth-summary dl { display: grid; margin-top: 0.375rem; }
+.auth-summary dl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.125rem 0.75rem; border-top: 1px solid var(--color-border); padding-block: 0.3125rem; font-size: 0.8125rem; }
+.auth-summary dt { display: flex; align-items: center; gap: 0.5rem; color: var(--color-txt-3); }
+.auth-summary dd { min-width: 0; font-weight: 650; color: var(--color-txt-1); overflow-wrap: anywhere; }
+
+.auth-digits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.auth-digits input { width: 100%; min-width: 0; height: 3.5rem; border: 2px solid; border-radius: 0.75rem; text-align: center; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; }
+.auth-digits input.is-filled { box-shadow: 0 3px 0 var(--color-txt-1); }
+
 .auth-textlink {
   display: inline-flex;
   align-items: center;
@@ -164,7 +211,6 @@
   .auth-side { display: flex; position: sticky; top: 0.75rem; height: calc(100vh - 1.5rem); }
 }
 
-/* Forms that are still wider than the phone keep their own spacing. */
 .login-shake { animation: var(--animate-shake); }
 .auth-badge { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 1rem; background: var(--color-ink-300); color: var(--color-txt-1); }
 .auth-badge.is-good { background: var(--tapiz-lime); color: var(--tapiz-ink); }

@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Book, Select, FormError } from "@tapizlabs/ui";
+import { Book, Faculty as FacultyIcon, FormError, Info, Select, University as UniversityIcon } from "@tapizlabs/ui";
 import { authService } from "@tapizlabs/sdk/auth";
+import { BRAND } from "../../../../config/brand";
 import { type RegisterForm } from "../../../../utils/register";
-import { SelectWrapper } from "./FieldWrapper";
+import { AuthField } from "../layout/AuthField";
 
 type University = { id: number; name: string; shortName: string };
 type Faculty = { id: number; name: string; shortName: string };
@@ -31,80 +32,86 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
     enabled: facultyId !== null,
   });
 
-  const inputCls = "w-full border border-border bg-ink-100 px-3.5 py-2.5 text-sm text-txt-1 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100 appearance-none";
+  const loading = <p className="auth-hint">{t("register.institution.loading")}</p>;
 
   return (
     <div className="space-y-4 animate-fade-in-up">
-      <div>
-        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.university", "University")}</label>
-        <SelectWrapper icon={<Book size={16} />}>
-          <Select
-            className={`${inputCls} pl-10 pr-8`}
-            value={form.universityId}
-            onChange={(e) => {
-              set("universityId", e.target.value);
-              set("facultyId", "");
-              set("studyProgramId", "");
-              set("studyProgramShortName", "");
-            }}
-          >
-            <option value="">{t("register.institution.selectUniversity", "- Select a university -")}</option>
-            {universities.map((u) => (
-              <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
-            ))}
-          </Select>
-        </SelectWrapper>
-      </div>
+      <AuthField id="register-university" label={t("register.institution.university")} icon={<UniversityIcon size={18} />}>
+        <Select
+          id="register-university"
+          value={form.universityId}
+          onChange={(e) => {
+            set("universityId", e.target.value);
+            set("facultyId", "");
+            set("studyProgramId", "");
+            set("studyProgramShortName", "");
+          }}
+        >
+          <option value="">{t("register.institution.selectUniversity")}</option>
+          {universities.map((u) => (
+            <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
+          ))}
+        </Select>
+      </AuthField>
 
-      <div>
-        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.faculty", "Faculty")}</label>
-        <SelectWrapper icon={<Book size={16} />}>
-          <Select
-            className={`${inputCls} pl-10 pr-8`}
-            value={form.facultyId}
-            onChange={(e) => {
-              set("facultyId", e.target.value);
-              set("studyProgramId", "");
-              set("studyProgramShortName", "");
-            }}
-            disabled={!form.universityId || loadingFac}
-          >
-            <option value="">{t("register.institution.selectFaculty", "- Select a faculty -")}</option>
-            {faculties.map((f) => (
-              <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
-            ))}
-          </Select>
-        </SelectWrapper>
-        {loadingFac && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
-      </div>
+      <AuthField id="register-faculty" label={t("register.institution.faculty")} icon={<FacultyIcon size={18} />} footer={loadingFac ? loading : null}>
+        <Select
+          id="register-faculty"
+          value={form.facultyId}
+          onChange={(e) => {
+            set("facultyId", e.target.value);
+            set("studyProgramId", "");
+            set("studyProgramShortName", "");
+          }}
+          disabled={!form.universityId || loadingFac}
+        >
+          <option value="">{t("register.institution.selectFaculty")}</option>
+          {faculties.map((f) => (
+            <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
+          ))}
+        </Select>
+      </AuthField>
 
-      <div>
-        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.major", "Study program")}</label>
-        <SelectWrapper icon={<Book size={16} />}>
-          <Select
-            className={`${inputCls} pl-10 pr-8`}
-            value={form.studyProgramId}
-            onChange={(e) => {
-              const selected = studyPrograms.find((sp) => String(sp.id) === e.target.value);
-              set("studyProgramId", e.target.value);
-              set("studyProgramShortName", selected?.shortName ?? "");
-            }}
-            disabled={!form.facultyId || loadingSp}
-          >
-            <option value="">{t("register.institution.selectMajor", "- Select a study program -")}</option>
-            {studyPrograms.map((sp) => (
-              <option key={sp.id} value={sp.id}>
-                {sp.shortName}{sp.name ? ` - ${sp.name}` : ""}
-              </option>
-            ))}
-          </Select>
-        </SelectWrapper>
-        {loadingSp && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
-        {errorSp && <FormError className="mt-1" message={t("register.institution.loadError", "Failed to load study programs. Please try again.")} />}
-        {form.facultyId && !loadingSp && !errorSp && studyPrograms.length === 0 && (
-          <p className="mt-1 text-xs text-txt-3">{t("register.institution.noPrograms", "No study programs available for this faculty.")}</p>
-        )}
-      </div>
+      <AuthField
+        id="register-program"
+        label={t("register.fields.major")}
+        icon={<Book size={18} />}
+        footer={
+          <>
+            {loadingSp && loading}
+            {errorSp && <FormError className="mt-1" message={t("register.institution.loadError")} />}
+            {form.facultyId && !loadingSp && !errorSp && studyPrograms.length === 0 && (
+              <p className="auth-hint">{t("register.institution.noPrograms")}</p>
+            )}
+          </>
+        }
+      >
+        <Select
+          id="register-program"
+          value={form.studyProgramId}
+          onChange={(e) => {
+            const selected = studyPrograms.find((sp) => String(sp.id) === e.target.value);
+            set("studyProgramId", e.target.value);
+            set("studyProgramShortName", selected?.shortName ?? "");
+          }}
+          disabled={!form.facultyId || loadingSp}
+        >
+          <option value="">{t("register.institution.selectMajor")}</option>
+          {studyPrograms.map((sp) => (
+            <option key={sp.id} value={sp.id}>
+              {sp.shortName}{sp.name ? ` - ${sp.name}` : ""}
+            </option>
+          ))}
+        </Select>
+      </AuthField>
+
+      <p className="auth-note">
+        <Info size={16} />
+        <span>
+          {t("register.institution.missing")}{" "}
+          <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+        </span>
+      </p>
     </div>
   );
 }

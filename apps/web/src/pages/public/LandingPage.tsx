@@ -18,7 +18,7 @@ export default function LandingPage() {
   const { t } = useNamespace("landing");
   return (
     <SiteLayout>
-      <SEOHead title={t("home.seoTitle")} description={t("home.lead")} canonical="/" />
+      <SEOHead title={t("home.seoTitle")} description={t("home.lead")} canonical="/about" />
       <HomeHero />
       <SemesterSteps />
       <RoleCards />

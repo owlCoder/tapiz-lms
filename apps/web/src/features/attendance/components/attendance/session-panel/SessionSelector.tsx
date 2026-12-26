@@ -17,7 +17,7 @@ function getUniqueTypes(groups: SessionGroup<Session>[]): string[] {
   return [...new Set(groups.map((g) => g.sessionType).filter(Boolean))];
 }
 
-/** "Danijel Jovanović · 21.10.26." for one realization, the assistants' names for several. */
+/** "Ana Petrović · 21.10.26." for one realization, the assistants' names for several. */
 function termDetails(group: SessionGroup<Session>): string {
   if (group.sessions.length === 1) return sessionOptionDetails(group.sessions[0]);
   const names = group.sessions.map((s) => s.assistant && `${s.assistant.firstName} ${s.assistant.lastName}`.trim()).filter(Boolean);
