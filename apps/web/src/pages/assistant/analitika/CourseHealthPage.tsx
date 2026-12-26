@@ -3,7 +3,6 @@ import { BarChart, EmptyState, FormError, InfoBanner } from "@tapizlabs/ui";
 import { ThemedPageHeader as PageHeader } from "../../../shared/components/ui/ThemedPageHeader";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { PlanGate } from "../../../features/plan/PlanGate";
 import { ActivityHealthList, CourseHealthSummary, DeadlineHealthList, QuizHealthList, useCourseHealth } from "../../../features/course-health";
 import { useNamespace } from "../../../i18n/useNamespace";
 
@@ -13,7 +12,7 @@ export default function CourseHealthPage() {
   const health = useCourseHealth(subjectId);
 
   return (
-    <PlanGate feature="analytics" header={{ icon: <BarChart size={20} />, title: t("courseHealthUi.title"), subtitle: t("courseHealthUi.subtitle") }}>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<BarChart size={20} />}
@@ -34,6 +33,6 @@ export default function CourseHealthPage() {
           <DeadlineHealthList deadlines={health.data.deadlines} />
         </>}
       </div>
-    </PlanGate>
+    </>
   );
 }

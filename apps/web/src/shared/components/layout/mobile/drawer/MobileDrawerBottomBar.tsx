@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import type { NavItem } from "../../../../../types/NavItem";
-import { usePlan } from "../../../../../features/plan";
 import { MobileNavIcon } from "./MobileNavIcon";
 
 interface MobileDrawerBottomBarProps {
@@ -25,7 +24,6 @@ export function MobileDrawerBottomBar({
   onClose,
   onMoreOpen,
 }: MobileDrawerBottomBarProps) {
-  const { hasFeature } = usePlan();
   return (
     <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] sm:hidden">
       <nav
@@ -35,9 +33,8 @@ export function MobileDrawerBottomBar({
         {primaryItems.map((item) => {
           const disabled = !!item.disabled;
           const active = !disabled && pathname === item.to;
-          const locked = !disabled && !!(item.requiredFeature && !hasFeature(item.requiredFeature));
 
-          if (item.mobileFeatured && !disabled && !locked) {
+          if (item.mobileFeatured && !disabled) {
             return (
               <Link
                 key={item.to}
@@ -61,15 +58,13 @@ export function MobileDrawerBottomBar({
               ? "cursor-not-allowed text-txt-4 opacity-50"
               : active
                 ? "text-txt-1"
-                : locked
-                  ? "text-txt-3 opacity-70"
-                  : "text-txt-3 hover:text-txt-1"
+                : "text-txt-3 hover:text-txt-1"
           }`;
           const content = (
             <>
               <MobileNavIcon
                 icon={item.icon}
-                locked={locked || disabled}
+                locked={disabled}
                 sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
                 pill

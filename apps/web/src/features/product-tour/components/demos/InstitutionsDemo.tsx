@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Badge, Search, University } from "@tapizlabs/ui";
-import { PlanBadge } from "../../../admin/components/PlanBadge";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockAdminFaculties } from "../../models/mockAdminInstitutions";
 
@@ -66,7 +65,6 @@ export function InstitutionsDemo() {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <PlanBadge plan={faculty.plan} />
                 <Badge variant={faculty.isActive ? "success" : "muted"}>
                   {faculty.isActive ? t("demoLabels.statusActive") : t("demoLabels.statusPaused")}
                 </Badge>

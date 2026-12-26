@@ -1,6 +1,5 @@
 import {
   BarChart,
-  CreditCard,
   GitCompare,
   Layers,
   Shield,
@@ -17,7 +16,6 @@ const TAB_ICONS: Record<IntegrationSectionId, typeof Layers> = {
   savings: BarChart,
   projections: Trophy,
   pilot: Zap,
-  pricing: CreditCard,
   security: Shield,
   onboarding: Users,
 };

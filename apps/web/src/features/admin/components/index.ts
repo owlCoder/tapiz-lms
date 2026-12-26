@@ -4,7 +4,6 @@ export { AdminSearchInput } from "./AdminSearchInput";
 export { Field } from "./Field";
 export { FilterBar } from "./FilterBar";
 export { InfoBanner } from "@tapizlabs/ui";
-export { PlanBadge } from "./PlanBadge";
 export { AssistantSkeletonRows, AssistantTableRow } from "./assistants";
 export type { AssistantRow } from "./assistants";
 export { AdminKpiCard } from "./dashboard";

@@ -1,8 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation, Eye, Grid } from "@tapizlabs/ui";
-import { LicenseIcon } from "../features/license/components/LicenseIcon";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CalendarMonth, SectionIcons, Presentation, Eye, Grid } from "@tapizlabs/ui";
 import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
 function getStudentNav(t: TFunction): NavEntry[] {
@@ -33,7 +32,7 @@ function getStudentNav(t: TFunction): NavEntry[] {
       },
     },
     { kind: "item", item: { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: createElement(Mail, { size: 16 }), requiredFeature: "mail" } },
+    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: createElement(Mail, { size: 16 }) } },
   ];
 }
 
@@ -55,18 +54,6 @@ function getSuperAdminNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "pretplata", label: t("nav.subscription"), icon: LicenseIcon({ size: 13 }),
-        items: [
-          { label: t("nav.licenses"), to: adminRoutes.licenses, icon: LicenseIcon({ size: 16 }) },
-          { label: t("nav.plans"),    to: adminRoutes.plans,    icon: Icons.grid },
-          { label: t("nav.billing"),  to: adminRoutes.billing,  icon: Icons.receipt },
-          { label: t("nav.billingUsage"), to: adminRoutes.billingUsage, icon: createElement(HardDrive, { size: 16 }) },
-        ],
-      },
-    },
-    {
-      kind: "group",
-      group: {
         key: "storage", label: t("nav.storage"), icon: createElement(HardDrive, { size: 13 }),
         items: [
           { label: t("nav.storageQuotas"),    to: adminRoutes.storageQuotas,     icon: createElement(HardDrive, { size: 16 }) },
@@ -78,7 +65,7 @@ function getSuperAdminNav(t: TFunction): NavEntry[] {
       },
     },
     { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
-      { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
+      { label: t("nav.apiKeys"), to: adminRoutes.apiKeys, icon: createElement(Key, { size: 16 }) },
       { label: t("nav.dataQuality"), to: adminRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
       { label: t("nav.integrationCatalog"), to: adminRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
       { label: t("nav.audit"), to: adminRoutes.audit, icon: Icons.history },
@@ -114,16 +101,14 @@ function getFacultyManagerNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "finansije", label: t("nav.financeAndLicense"), icon: createElement(CreditCard, { size: 13 }),
+        key: "finansije", label: t("nav.storage"), icon: createElement(HardDrive, { size: 13 }),
         items: [
-          { label: t("nav.costDashboard"), to: facultyManagerRoutes.costs, icon: createElement(CreditCard, { size: 16 }) },
           { label: t("nav.departmentUsage"),  to: facultyManagerRoutes.departmentUsage,  icon: createElement(HardDrive, { size: 16 }) },
-          { label: t("nav.license", { defaultValue: "Licenca" }), to: facultyManagerRoutes.license, icon: LicenseIcon({ size: 16 }) },
         ],
       },
     },
     { kind: "group", group: { key: "system", label: t("nav.systemAdministration"), icon: createElement(Wrench, { size: 13 }), items: [
-      { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" },
+      { label: t("nav.apiKeys"), to: facultyManagerRoutes.apiKeys, icon: createElement(Key, { size: 16 }) },
       { label: t("nav.dataQuality"), to: facultyManagerRoutes.dataQuality, icon: createElement(ClipboardCheck, { size: 16 }) },
       { label: t("nav.integrationCatalog"), to: facultyManagerRoutes.integrationCatalog, icon: createElement(Server, { size: 16 }) },
       { label: t("nav.audit"), to: facultyManagerRoutes.audit, icon: Icons.history },
@@ -135,7 +120,7 @@ function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"), to: assistantHomeRoute, icon: Icons.home, mobileSlot: 1 } },
     { kind: "item", item: { label: t("nav.todos"), to: assistantRoutes.tasks, icon: Icons.todos } },
-    { kind: "item", item: { label: t("nav.mail"), to: assistantRoutes.mail, icon: createElement(Mail, { size: 16 }), requiredFeature: "mail" } },
+    { kind: "item", item: { label: t("nav.mail"), to: assistantRoutes.mail, icon: createElement(Mail, { size: 16 }) } },
     {
       kind: "group",
       group: {
@@ -144,7 +129,7 @@ function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.subjects"), to: assistantRoutes.courses, icon: Icons.book },
           { label: t("nav.students"), to: assistantRoutes.students, icon: Icons.users },
           { label: t("nav.teams"), to: assistantRoutes.teams, icon: Icons.users },
-          { label: t("nav.posts"), to: assistantRoutes.announcements, icon: Icons.postClipboard, requiredFeature: "posts" },
+          { label: t("nav.posts"), to: assistantRoutes.announcements, icon: Icons.postClipboard },
           { label: t("nav.officeHours"), to: assistantRoutes.officeHours, icon: Icons.officeHours },
           { label: t("nav.academicCalendar"), to: "/academic-calendar", icon: createElement(CalendarMonth, { size: 16 }) },
         ],
@@ -159,9 +144,9 @@ function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.scanStudents"), to: assistantRoutes.attendanceScanner, icon: Icons.scan },
           { label: t("nav.sessions"), to: assistantRoutes.sessions, icon: Icons.calendar },
           { label: t("nav.attendances"), to: assistantRoutes.attendance, icon: Icons.checkSquare, mobileSlot: 2, mobileLabel: t("nav.attendance") },
-          { label: t("nav.absences"), to: assistantRoutes.absenceReports, icon: Icons.userMinus, requiredFeature: "absence_reports" },
+          { label: t("nav.absences"), to: assistantRoutes.absenceReports, icon: Icons.userMinus },
           { label: t("nav.attendanceCalendar"), to: assistantRoutes.attendanceCalendar, icon: Icons.calendarAlt },
-          { label: t("nav.compare"), to: assistantRoutes.attendanceComparison, icon: Icons.intersect, requiredFeature: "analytics" },
+          { label: t("nav.compare"), to: assistantRoutes.attendanceComparison, icon: Icons.intersect },
         ],
       },
     },
@@ -171,8 +156,8 @@ function getAssistantNav(t: TFunction): NavEntry[] {
         key: "ocenjivanje", label: t("nav.grading"), icon: createElement(ClipboardCheck, { size: 13 }),
         items: [
           { label: t("nav.scoresheets"), to: assistantRoutes.scoresheets, icon: Icons.table, mobileSlot: 4, mobileLabel: t("nav.myPointsShort") },
-          { label: t("nav.knowledge"), to: assistantRoutes.assessments, icon: Icons.checkSquare, requiredFeature: "quizzes" },
-          { label: t("nav.gradingQueue"), to: assistantRoutes.assessmentGrading, icon: createElement(ClipboardCheck, { size: 16 }), requiredFeature: "quizzes" },
+          { label: t("nav.knowledge"), to: assistantRoutes.assessments, icon: Icons.checkSquare },
+          { label: t("nav.gradingQueue"), to: assistantRoutes.assessmentGrading, icon: createElement(ClipboardCheck, { size: 16 }) },
           { label: t("nav.exams"), to: assistantRoutes.exams, icon: Icons.calendarAlt },
         ],
       },
@@ -182,10 +167,10 @@ function getAssistantNav(t: TFunction): NavEntry[] {
       group: {
         key: "sadrzaj", label: t("nav.content"), icon: SectionIcons.nastava,
         items: [
-          { label: t("nav.materials"), to: assistantRoutes.materials, icon: Icons.layers, requiredFeature: "materials" },
-          { label: t("nav.documents"), to: assistantRoutes.docs, icon: Icons.fileText, requiredFeature: "documents" },
-          { label: t("nav.slides"), to: assistantRoutes.decks, icon: createElement(Presentation, { size: 16 }), requiredFeature: "decks" },
-          { label: t("nav.forms"), to: assistantRoutes.forms, icon: Icons.formIcon, requiredFeature: "forms" },
+          { label: t("nav.materials"), to: assistantRoutes.materials, icon: Icons.layers },
+          { label: t("nav.documents"), to: assistantRoutes.docs, icon: Icons.fileText },
+          { label: t("nav.slides"), to: assistantRoutes.decks, icon: createElement(Presentation, { size: 16 }) },
+          { label: t("nav.forms"), to: assistantRoutes.forms, icon: Icons.formIcon },
           { label: t("nav.syllabus"), to: assistantRoutes.syllabus, icon: Icons.book },
           { label: t("nav.courseDesign"), to: assistantRoutes.courseDesign, icon: createElement(Grid, { size: 16 }) },
           { label: t("nav.coursePreview"), to: assistantRoutes.coursePreview, icon: createElement(Eye, { size: 16 }) },
@@ -198,11 +183,11 @@ function getAssistantNav(t: TFunction): NavEntry[] {
       group: {
         key: "analitika", label: t("nav.analytics"), icon: Icons.barChart,
         items: [
-          { label: t("nav.attendanceAnalytics"), to: assistantRoutes.analytics, icon: Icons.barChart, requiredFeature: "analytics" },
-          { label: t("nav.courseHealth"), to: assistantRoutes.courseHealth, icon: Icons.activity, requiredFeature: "analytics" },
-          { label: t("nav.activity"), to: assistantRoutes.studentActivity, icon: Icons.activity, requiredFeature: "analytics" },
-          { label: t("nav.reports"), to: assistantRoutes.analyticsReports, icon: Icons.report, requiredFeature: "analytics" },
-          { label: t("nav.comparison"), to: assistantRoutes.analyticsComparison, icon: Icons.compare, requiredFeature: "analytics" },
+          { label: t("nav.attendanceAnalytics"), to: assistantRoutes.analytics, icon: Icons.barChart },
+          { label: t("nav.courseHealth"), to: assistantRoutes.courseHealth, icon: Icons.activity },
+          { label: t("nav.activity"), to: assistantRoutes.studentActivity, icon: Icons.activity },
+          { label: t("nav.reports"), to: assistantRoutes.analyticsReports, icon: Icons.report },
+          { label: t("nav.comparison"), to: assistantRoutes.analyticsComparison, icon: Icons.compare },
         ],
       },
     },

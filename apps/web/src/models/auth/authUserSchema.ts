@@ -2,7 +2,6 @@ import { z } from "zod";
 import { USER_ROLES } from "../../types/UserRole";
 
 const authUserRoleSchema = z.enum(USER_ROLES);
-const planTypeSchema = z.enum(["starter", "pro", "institution"]);
 
 export const storedAuthUserSchema = z.object({
   token: z.string().min(1),
@@ -10,8 +9,6 @@ export const storedAuthUserSchema = z.object({
   firstName: z.string().catch(""),
   lastName: z.string().catch(""),
   sub: z.number().optional(),
-  plan: planTypeSchema.optional(),
-  planExpiresAt: z.string().nullable().optional(),
   universityId: z.number().nullable().optional(),
   universityShortName: z.string().nullable().optional(),
   universityName: z.string().nullable().optional(),

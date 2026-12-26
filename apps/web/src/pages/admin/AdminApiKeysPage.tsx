@@ -9,7 +9,6 @@ import { SectionHeader, Sparkline, TileDoodle } from "../../features/dashboard";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
 import { useApiKeys, type ApiKey, type ApiKeyScope, type CreateApiKeyPayload } from "../../features/integrations";
 import { useAuth } from "../../features/auth";
-import { PlanGate } from "../../features/plan";
 import { env } from "../../lib/env";
 
 const ALL_SCOPES: ApiKeyScope[] = ["grades:read", "students:read", "attendance:read"];
@@ -363,7 +362,7 @@ Authorization: Bearer &lt;api_key&gt;
   // Super-admin is never plan-gated (this page's own account has no institution/plan of its own);
   // only the faculty-manager view is gated behind the api_keys feature.
   if (isFacultyManager) {
-    return <PlanGate feature="api_keys">{content}</PlanGate>;
+    return <>{content}</>;
   }
   return content;
 }

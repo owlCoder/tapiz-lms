@@ -9,7 +9,6 @@ import { assistantHomeRoute } from "../../app/routing/routeCatalog";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { SendNotificationModal } from "../../features/notifications";
 import { DeferredPanel } from "../../shared/components/overlays/DeferredPanel";
-import { PlanStatusCard } from "../../features/plan";
 import { useAssistantProfile } from "../../features/settings";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 import { SubjectOverviewCard } from "./dashboard/components";
@@ -209,7 +208,6 @@ export default function AssistantDashboard() {
       render: () => (
         <>
         <div className="flex flex-col gap-3">
-          <PlanStatusCard />
           {(user?.departmentId || user?.chairId) && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="tapiz-card relative isolate flex flex-col overflow-hidden p-5">

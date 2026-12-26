@@ -7,7 +7,6 @@ import { Session } from "../../../shared/models/Session";
 import { Calendar } from "@tapizlabs/ui";
 import { AssistantSubjectPicker } from "../../../shared/components/shared/AssistantSubjectPicker";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
-import { usePlan } from "../../../features/plan";
 import { qk } from "../../../shared/queryKeys";
 import { SessionType } from "../../../constants/SessionTypes";
 import { AttendanceModal } from "../../../features/attendance";
@@ -24,7 +23,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
-const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SESSIONS_PER_PAGE = 10;
 
 export default function SessionsPage() {
@@ -35,11 +33,10 @@ export default function SessionsPage() {
   const [sessionsPage, setSessionsPage] = useState(1);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const { showToast } = useToast();
-  const { isStarter } = usePlan();
 
   const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
   const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+  const subjects = sorted;
 
   const resolvedId = subjectId ?? subjects[0]?.id ?? null;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;

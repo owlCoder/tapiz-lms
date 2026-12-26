@@ -8,7 +8,6 @@ import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useEnrolledSubjects } from "../../features/subjects";
 import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, ChevronRight, Home, InfoBanner, Button, RefreshCw } from "@tapizlabs/ui";
 import type { SessionType } from "../../constants/SessionTypes";
-import { usePlan } from "../../features/plan";
 import { PostList } from "../../features/posts/components";
 import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";
@@ -39,7 +38,6 @@ const StudentPracticalView = lazy(() =>
 
 export default function StudentSubjectView() {
   const { t } = useNamespace("dashboard");
-  const { hasFeature } = usePlan();
   const [searchParams, setSearchParams] = useSearchParams();
   const notificationFocus = useMemo(() => notificationTargetFocus(searchParams), [searchParams]);
   const agendaFocus = useMemo(() => agendaDashboardFocus(searchParams), [searchParams]);
@@ -106,11 +104,6 @@ export default function StudentSubjectView() {
     setSearchParams({ ...(effectiveSubjectId ? { subjectId: String(effectiveSubjectId) } : {}), tab }, { replace: true });
   };
 
-  const hasPosts = hasFeature("posts");
-  const hasMaterials = hasFeature("materials");
-  const hasQuizzes = hasFeature("quizzes");
-  const hasForms = hasFeature("forms");
-  const hasPractical = hasFeature("practical_activities");
 
   // ── Content tabs (replace the old vertical stack of sections) ──────────────
   type TabDescriptor = { id: string; enabled: boolean; label: string; icon: React.ReactNode; render: () => React.ReactNode };
@@ -128,27 +121,27 @@ export default function StudentSubjectView() {
       ),
     },
     {
-      id: "announcements", enabled: hasPosts, icon: <Clipboard size={14} />,
+      id: "announcements", enabled: true, icon: <Clipboard size={14} />,
       label: t("student.sections.announcements"),
       render: () => <div className="p-3 sm:p-4.5"><PostList key={effectiveSubjectId} subjectId={effectiveSubjectId!} isAssistant={false} /></div>,
     },
     {
-      id: "materials", enabled: hasMaterials, icon: <Layers size={14} />,
+      id: "materials", enabled: true, icon: <Layers size={14} />,
       label: t("student.sections.materials"),
       render: () => <div className="p-3 sm:p-4.5"><StudentMaterialView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
-      id: "quizzes", enabled: hasQuizzes, icon: <CheckSquare size={14} />,
+      id: "quizzes", enabled: true, icon: <CheckSquare size={14} />,
       label: t("student.sections.quizzes"),
       render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentQuizViewSkeleton />}><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></Suspense></div>,
     },
     {
-      id: "practical", enabled: hasPractical, icon: <FileUpload size={14} />,
+      id: "practical", enabled: true, icon: <FileUpload size={14} />,
       label: t("student.sections.practical"),
       render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentPracticalViewLoading />}><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></Suspense></div>,
     },
     {
-      id: "forms", enabled: hasForms, icon: <FileText size={14} />,
+      id: "forms", enabled: true, icon: <FileText size={14} />,
       label: t("student.sections.forms"),
       render: () => <div className="p-3 sm:p-4.5"><StudentFormsView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialFormId={agendaEntityId("formId")} /></div>,
     },

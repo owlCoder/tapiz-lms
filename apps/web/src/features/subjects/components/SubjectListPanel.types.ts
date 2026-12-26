@@ -13,8 +13,6 @@ export type SubjectListPanelProps = {
   onToggleSelfEnrollment?: (subject: Subject, enabled: boolean) => void;
   onHover: (id: number) => void;
   onReorder?: (orderedIds: number[]) => void;
-  isFreePlan?: boolean;
-  onUpgrade?: () => void;
 };
 
 export type SortableSubjectCardProps = {

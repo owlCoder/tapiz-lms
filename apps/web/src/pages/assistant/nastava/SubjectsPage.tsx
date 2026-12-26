@@ -1,6 +1,5 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
@@ -13,30 +12,24 @@ import {
   useSubjectsPageController,
 } from "../../../features/subjects";
 import { facultyManagerService, type StudyProgram } from "../../../features/facultyManager";
-import { usePlan, UpgradePlanDialog } from "../../../features/plan";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 function SubjectsPageLoading() {
   return <PageLoadingState />;
 }
 
-const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 export default function SubjectsPage() {
   const controller = useSubjectsPageController();
   const { form, t } = controller;
-  const { isStarter } = usePlan();
-  const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
   const { data: studyPrograms = [] } = useQuery<StudyProgram[]>({
     queryKey: ["facultyManager", "studyPrograms"],
     staleTime: 5 * 60 * 1000,
     queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
   });
-  const atSubjectLimit = isStarter && controller.subjects.length >= FREE_PLAN_SUBJECT_LIMIT;
 
   return (
     <>
-      {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
 
       {controller.confirmDeactivate && (
         <ConfirmDialog
@@ -81,7 +74,7 @@ export default function SubjectsPage() {
               subtitle={t("page.subtitle", { count: controller.subjects.length })}
               icon={<Book size={18} />}
               action={(
-                <Button variant="primary" icon={<Plus size={14} />} onClick={atSubjectLimit ? () => setShowUpgradeDialog(true) : form.startCreate}>
+                <Button variant="primary" icon={<Plus size={14} />} onClick={form.startCreate}>
                   {controller.t("page.newSubject")}
                 </Button>
               )}
@@ -182,8 +175,6 @@ export default function SubjectsPage() {
                   onToggleSelfEnrollment={controller.handleToggleSelfEnrollment}
                   onHover={controller.handleHover}
                   onReorder={controller.handleReorder}
-                  isFreePlan={isStarter}
-                  onUpgrade={() => setShowUpgradeDialog(true)}
                 />
               </div>
 

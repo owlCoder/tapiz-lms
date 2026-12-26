@@ -2,8 +2,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { PlanGate } from "../../../features/plan/PlanGate";
-import { usePlan } from "../../../features/plan";
 import { useForms } from "../../../features/forms";
 import { qk } from "../../../shared/queryKeys";
 import { useAuth } from "../../../features/auth";
@@ -21,9 +19,7 @@ export default function FormsPage() {
   const { t } = useTranslation("forms");
   const qc = useQueryClient();
   const { user } = useAuth();
-  const { hasFeature } = usePlan();
-  // PlanGate below shows the upgrade screen; without this the list request still ran and got 403.
-  const { data: forms = [], isLoading: loading } = useForms({ enabled: hasFeature("forms") });
+  const { data: forms = [], isLoading: loading } = useForms();
   const { showToast } = useToast();
 
   // Builder panel: either editing an existing form (editForm set) or creating new (creating=true).
@@ -47,7 +43,7 @@ export default function FormsPage() {
   const closeResponses = () => setResponsesOpen(false);
 
   return (
-      <PlanGate feature="forms" header={{ icon: <FormIcon size={19} />, title: t("page.title"), subtitle: t("page.subtitle", { count: forms.length }) }}>
+      <>
         <div className="space-y-4">
           <PageHeader
             icon={<FormIcon size={19} />}
@@ -128,6 +124,6 @@ export default function FormsPage() {
             />
           )}
         </div>
-      </PlanGate>
+      </>
   );
 }

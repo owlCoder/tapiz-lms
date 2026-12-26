@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { ClipboardCheck, Clock, InfoBanner, Layers, Surface } from "@tapizlabs/ui";
 import { GradingQueueList, isOverdue, useGradingQueue } from "../../../features/knowledge";
-import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function GradingQueuePage() {
   const { t } = useTranslation("knowledge");
@@ -11,7 +10,7 @@ export default function GradingQueuePage() {
   const subjectCount = new Set(items.map((item) => item.subjectId)).size;
 
   return (
-    <PlanGate feature="quizzes" header={{ icon: <ClipboardCheck size={20} />, title: t("gradingQueue.title"), subtitle: t("gradingQueue.subtitle", { count: items.length }) }}>
+    <>
       <div className="w-full space-y-5">
         <PageHeader
           icon={<ClipboardCheck size={20} />}
@@ -54,6 +53,6 @@ export default function GradingQueuePage() {
 
         <GradingQueueList items={items} isLoading={isLoading} />
       </div>
-    </PlanGate>
+    </>
   );
 }

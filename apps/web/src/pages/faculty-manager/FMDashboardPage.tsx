@@ -7,7 +7,6 @@ import { DashboardSections, ShortcutCards, useDashboardCustomization, type Dashb
 import { Book, Grid, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard } from "../../features/dashboard";
-import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { facultyManagerRoutes } from "../../app/routing/routeCatalog";
 
@@ -45,7 +44,6 @@ export default function FMDashboardPage() {
   ];
 
   const sections: DashboardSectionDef[] = [
-    { id: "licenseStatus", title: t("fm.sections.licenseStatus"), render: () => <PlanStatusCard /> },
     {
       id: "modules",
       title: t("fm.sections.modules"),

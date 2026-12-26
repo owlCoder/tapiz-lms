@@ -6,7 +6,6 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { storageSettingsService } from "@tapizlabs/sdk/storage-settings";
-import { PlanGate } from "../../../plan";
 import { SettingsCard } from "../shared/SettingsCard";
 import { SettingsPageSection } from "../shared/SettingsPageSection";
 import { SInput } from "../shared/SInput";
@@ -170,10 +169,10 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
 export function StorageSettingsSection() {
   const { t } = useNamespace("settings");
   return (
-    <PlanGate feature="byos_storage" silent>
+    <>
       <SettingsPageSection title={t("storage.title")} description={t("storage.byosDescDisabled")}>
         <StorageSettingsCardContent embedded />
       </SettingsPageSection>
-    </PlanGate>
+    </>
   );
 }

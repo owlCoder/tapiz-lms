@@ -185,9 +185,6 @@ jobs:
       - name: Font scale
         run: npm run audit:font-scale --workspace=apps/web
 
-      - name: Plan catalog parity
-        run: npm run audit:plan-catalog --workspace=apps/web
-
       - name: Dead code
         run: npm run audit:dead --workspace=apps/web
 

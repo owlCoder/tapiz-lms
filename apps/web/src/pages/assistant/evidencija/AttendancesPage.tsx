@@ -13,7 +13,6 @@ import {
   attendanceService,
 } from "../../../features/attendance";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
-import { usePlan } from "../../../features/plan";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
@@ -31,18 +30,16 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { SegmentedTabs } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 50;
-const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 type PageTab = "panel" | "table";
 
 export default function AttendancesPage() {
   "use no memo";
   const { t } = useTranslation("attendance");
-  const { isStarter } = usePlan();
 
   const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
   const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+  const subjects = sorted;
 
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const resolvedId = subjectId ?? subjects[0]?.id ?? null;

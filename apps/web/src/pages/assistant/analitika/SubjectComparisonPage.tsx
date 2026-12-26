@@ -8,7 +8,6 @@ import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHel
 import { SubjectPicker, SubjectSummaryCard, TrendCompareChart, DistCompareChart, AtRiskList, DirectComparison } from "../../../features/analytics";
 import type { Subject } from "../../../shared/models/Subject";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
-import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
@@ -144,7 +143,7 @@ export default function SubjectComparisonPage() {
   };
 
   return (
-      <PlanGate feature="analytics" header={{ icon: <Compare size={18} />, title: t("comparePage.title"), subtitle: t("comparePage.subtitle") }}>
+      <>
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
           icon={<Compare size={18} />}
@@ -212,6 +211,6 @@ export default function SubjectComparisonPage() {
 
         {!loadingSubjects ? renderComparison() : null}
       </div>
-      </PlanGate>
+      </>
   );
 }

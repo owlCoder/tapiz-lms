@@ -4,7 +4,6 @@ import {
   OnboardingSection,
   OverviewSection,
   PilotSection,
-  PricingSection,
   ProjectionsSection,
   SavingsSection,
   SecuritySection,
@@ -16,7 +15,6 @@ const SECTION_COMPONENTS: Record<IntegrationSectionId, React.ComponentType> = {
   savings: SavingsSection,
   projections: ProjectionsSection,
   pilot: PilotSection,
-  pricing: PricingSection,
   security: SecuritySection,
   onboarding: OnboardingSection,
 };

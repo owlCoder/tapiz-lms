@@ -2,26 +2,22 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll, useEnrollByCode } from "../hooks/useSubjectQueries";
-import { usePlan } from "../../plan/hooks/usePlan";
 import { Button, Input, FormError } from "@tapizlabs/ui";
 import { ArrowRight, Plus, UserPlus, Check, Key } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
-const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 type Tab = "dostupni" | "upisani";
 
 export function SelfEnrollmentPanel() {
   const { t } = useTranslation("subjects");
-  const { isStarter } = usePlan();
   const { data: browsable = [], isLoading: loadingBrowsable } = useBrowsableSubjects();
   const { data: enrolled = [], isLoading: loadingEnrolled } = useEnrolledSubjects();
   const selfEnroll = useSelfEnroll();
   const selfUnenroll = useSelfUnenroll();
   const enrollByCode = useEnrollByCode();
-  const atEnrollmentLimit = isStarter && enrolled.length >= FREE_PLAN_SUBJECT_LIMIT;
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>("dostupni");
   const [codeInput, setCodeInput] = useState("");
@@ -31,7 +27,7 @@ export function SelfEnrollmentPanel() {
   const hasAnything = browsable.length > 0 || selfEnrollable.length > 0;
 
   const handleEnrollByCode = async () => {
-    if (!codeInput.trim() || atEnrollmentLimit) return;
+    if (!codeInput.trim()) return;
     try {
       await enrollByCode.mutateAsync(codeInput.trim());
       setCodeInput("");
@@ -56,7 +52,7 @@ export function SelfEnrollmentPanel() {
           variant="primary"
           size="xs"
           loading={enrollByCode.isPending}
-          disabled={!codeInput.trim() || atEnrollmentLimit}
+          disabled={!codeInput.trim()}
           onClick={handleEnrollByCode}
           icon={<Key size={13} />}
           className="h-8 shrink-0"
@@ -142,7 +138,6 @@ export function SelfEnrollmentPanel() {
                   enrolled={activeTab === "upisani"}
                   loading={pendingId === subject.id}
                   delay={i * 40}
-                  disableEnroll={atEnrollmentLimit}
                   onEnroll={() => handleEnroll(subject)}
                   onUnenroll={() => handleUnenroll(subject)}
                 />
@@ -154,12 +149,11 @@ export function SelfEnrollmentPanel() {
   );
 }
 
-function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, onEnroll, onUnenroll }: {
+function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnenroll }: {
   subject: Subject;
   enrolled: boolean;
   loading: boolean;
   delay: number;
-  disableEnroll: boolean;
   onEnroll: () => void;
   onUnenroll: () => void;
 }) {
@@ -178,7 +172,6 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
         variant={enrolled ? "warning" : "primary"}
         size="xs"
         loading={loading}
-        disabled={!enrolled && disableEnroll}
         icon={enrolled ? <ArrowRight size={14} /> : <Plus size={14} />}
         onClick={enrolled ? onUnenroll : onEnroll}
         className="shrink-0"

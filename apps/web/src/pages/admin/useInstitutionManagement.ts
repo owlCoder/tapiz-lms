@@ -10,7 +10,6 @@ import {
 import type {
   DepartmentForm,
   FacultyForm,
-  LicenseForm,
   PanelMode,
   UniversityForm,
 } from "./InstitutionPanelContent";
@@ -20,7 +19,6 @@ export type ArchiveTarget = { kind: "dept"; item: Department } | { kind: "chair"
 export interface FacultyActions {
   onCreateFaculty: (universityId: number) => void;
   onEditFaculty: (f: Faculty) => void;
-  onLicenseFaculty: (f: Faculty) => void;
   onLogoFaculty: (f: Faculty) => void;
   onDeleteFaculty: (f: Faculty) => void;
 }
@@ -39,7 +37,6 @@ export function useInstitutionManagement() {
   const [panel, setPanel] = useState<PanelMode>(null);
   const [univForm, setUnivForm] = useState<UniversityForm>({ name: "", shortName: "", city: "" });
   const [facForm, setFacForm] = useState<FacultyForm>({ name: "", shortName: "" });
-  const [licForm, setLicForm] = useState<LicenseForm>({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
   const [deptForm, setDeptForm] = useState<DepartmentForm>({ name: "", shortName: "" });
   const [deleteUniversityTarget, setDeleteUniversityTarget] = useState<University | null>(null);
   const [deleteFacultyTarget, setDeleteFacultyTarget] = useState<Faculty | null>(null);
@@ -57,10 +54,6 @@ export function useInstitutionManagement() {
     mutationFn: (id: number) => adminService.updateUniversity(id, { name: univForm.name, shortName: univForm.shortName, city: univForm.city || null }),
     onSuccess: () => { invalidateUniversities(); closePanel(); },
   });
-  const licenseUniversityMutation = useMutation({
-    mutationFn: (id: number) => adminService.updateUniversity(id, { plan: licForm.plan, licenseActive: licForm.licenseActive, licenseExpiresAt: licForm.licenseExpiresAt || null }),
-    onSuccess: () => { invalidateUniversities(); closePanel(); },
-  });
   const deleteUniversityMutation = useMutation({
     mutationFn: (id: number) => adminService.deleteUniversity(id),
     onSuccess: () => { invalidateUniversities(); setDeleteUniversityTarget(null); },
@@ -72,10 +65,6 @@ export function useInstitutionManagement() {
   });
   const editFacultyMutation = useMutation({
     mutationFn: (facId: number) => adminService.updateFaculty(facId, { name: facForm.name, shortName: facForm.shortName }),
-    onSuccess: () => { invalidateFaculties(); closePanel(); },
-  });
-  const licenseFacultyMutation = useMutation({
-    mutationFn: (facId: number) => adminService.setFacultyLicense(facId, { plan: licForm.plan, licenseActive: licForm.licenseActive, licenseExpiresAt: licForm.licenseExpiresAt || null }),
     onSuccess: () => { invalidateFaculties(); closePanel(); },
   });
   const deleteFacultyMutation = useMutation({
@@ -111,10 +100,6 @@ export function useInstitutionManagement() {
   const facultyActions: FacultyActions = {
     onCreateFaculty: (universityId) => { setFacForm({ name: "", shortName: "" }); setPanel({ type: "createFaculty", universityId }); },
     onEditFaculty: (f) => { setFacForm({ name: f.name, shortName: f.shortName }); setPanel({ type: "editFaculty", f }); },
-    onLicenseFaculty: (f) => {
-      setLicForm({ plan: f.plan, licenseActive: f.licenseActive ?? false, licenseExpiresAt: f.licenseExpiresAt?.slice(0, 10) ?? "" });
-      setPanel({ type: "licenseFaculty", f });
-    },
     onLogoFaculty: (f) => setPanel({ type: "logoFaculty", f }),
     onDeleteFaculty: setDeleteFacultyTarget,
   };
@@ -129,19 +114,13 @@ export function useInstitutionManagement() {
 
   const openCreateUniversity = () => { setUnivForm({ name: "", shortName: "", city: "" }); setPanel({ type: "createUniversity" }); };
   const openEditUniversity = (u: University) => { setUnivForm({ name: u.name, shortName: u.shortName, city: u.city ?? "" }); setPanel({ type: "editUniversity", u }); };
-  const openLicenseUniversity = (u: University) => {
-    setLicForm({ plan: u.plan, licenseActive: u.licenseActive ?? false, licenseExpiresAt: u.licenseExpiresAt?.slice(0, 10) ?? "" });
-    setPanel({ type: "licenseUniversity", u });
-  };
 
   const savePanel = () => {
     switch (panel?.type) {
       case "createUniversity": return createUniversityMutation.mutate();
       case "editUniversity": return updateUniversityMutation.mutate(panel.u.id);
-      case "licenseUniversity": return licenseUniversityMutation.mutate(panel.u.id);
       case "createFaculty": return createFacultyMutation.mutate(panel.universityId);
       case "editFaculty": return editFacultyMutation.mutate(panel.f.id);
-      case "licenseFaculty": return licenseFacultyMutation.mutate(panel.f.id);
       case "newDept": return createDeptMutation.mutate(panel.facultyId);
       case "editDept": return updateDeptMutation.mutate(panel.item.id);
       case "newChair": return createChairMutation.mutate(panel.departmentId);
@@ -156,7 +135,6 @@ export function useInstitutionManagement() {
     closePanel,
     univForm, setUnivForm,
     facForm, setFacForm,
-    licForm, setLicForm,
     deptForm, setDeptForm,
     deleteUniversityTarget, setDeleteUniversityTarget,
     deleteFacultyTarget, setDeleteFacultyTarget,
@@ -169,12 +147,11 @@ export function useInstitutionManagement() {
     departmentActions,
     openCreateUniversity,
     openEditUniversity,
-    openLicenseUniversity,
     savePanel,
-    savePending: createUniversityMutation.isPending || updateUniversityMutation.isPending || licenseUniversityMutation.isPending
-      || createFacultyMutation.isPending || editFacultyMutation.isPending || licenseFacultyMutation.isPending
+    savePending: createUniversityMutation.isPending || updateUniversityMutation.isPending
+      || createFacultyMutation.isPending || editFacultyMutation.isPending
       || createDeptMutation.isPending || updateDeptMutation.isPending || createChairMutation.isPending || updateChairMutation.isPending,
-    saveError: createUniversityMutation.isError || updateUniversityMutation.isError || licenseUniversityMutation.isError
-      || createFacultyMutation.isError || editFacultyMutation.isError || licenseFacultyMutation.isError,
+    saveError: createUniversityMutation.isError || updateUniversityMutation.isError
+      || createFacultyMutation.isError || editFacultyMutation.isError,
   };
 }

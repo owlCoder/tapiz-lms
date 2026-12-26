@@ -7,7 +7,6 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { Button, EmptyState, Plus, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
-import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function MaterialsPage() {
   const { t } = useTranslation("subjects");
@@ -24,7 +23,7 @@ export default function MaterialsPage() {
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
-      <PlanGate feature="materials" header={{ icon: <Icon.Layers size={20} />, title: t("materialsPage.title"), subtitle: t("materialsPage.subtitle") }}>
+      <>
       <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
@@ -55,6 +54,6 @@ export default function MaterialsPage() {
           <AssistantMaterialList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         )}
       </div>
-      </PlanGate>
+      </>
   );
 }

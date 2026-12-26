@@ -6,7 +6,6 @@ import { dateLocale } from "../../../utils/date";
 import { useUpcomingAgenda } from "../../agenda";
 import { useAuth } from "../../auth";
 import { DashboardSections, useDashboardCustomization, type DashboardSectionDef } from "../../personalization";
-import { usePlan } from "../../plan";
 import { useStudentMe } from "../../students";
 import { useEnrolledSubjects } from "../../subjects";
 import { useCurrentSemester, useOpenSession } from "../hooks/useStudentHome";
@@ -18,20 +17,18 @@ import { SemesterCard } from "./SemesterCard";
 import { SubjectsCard } from "./SubjectsCard";
 import "./student-home.css";
 
-const STARTER_SUBJECT_LIMIT = 2;
 
 export function StudentHome() {
   const { t } = useNamespace("dashboard");
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { isStarter } = usePlan();
   const now = useMemo(() => new Date(), []);
   const { data: profile } = useStudentMe();
   const { data: enrolled = [] } = useEnrolledSubjects();
   const subjects = useMemo(() => {
     const sorted = [...enrolled].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-    return isStarter ? sorted.slice(0, STARTER_SUBJECT_LIMIT) : sorted;
-  }, [enrolled, isStarter]);
+    return sorted;
+  }, [enrolled]);
 
   const semester = useCurrentSemester(now);
   const open = useOpenSession(subjects);

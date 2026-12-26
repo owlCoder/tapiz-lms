@@ -1,6 +1,5 @@
 // Assistant analytics page - attendance charts and student details table.
 import { useState, useMemo } from "react";
-import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
@@ -135,7 +134,7 @@ export default function AnalyticsPage() {
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   return (
-      <PlanGate feature="analytics" header={{ icon: <BarChart size={18} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
+      <>
       <div className="space-y-5">
 
         <PageHeader
@@ -273,6 +272,6 @@ export default function AnalyticsPage() {
         )}
 
       </div>
-      </PlanGate>
+      </>
   );
 }

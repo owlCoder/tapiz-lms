@@ -7,7 +7,6 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { Button, EmptyState, Plus, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
-import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function PostsPage() {
   const { t } = useTranslation("subjects");
@@ -24,7 +23,7 @@ export default function PostsPage() {
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
-      <PlanGate feature="posts" header={{ icon: <Icon.Clipboard size={20} />, title: t("postsPage.title"), subtitle: t("postsPage.subtitle") }}>
+      <>
       <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
@@ -52,6 +51,6 @@ export default function PostsPage() {
           <AssistantPostList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         )}
       </div>
-      </PlanGate>
+      </>
   );
 }

@@ -2,13 +2,12 @@ import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingSta
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Accordion, Ban, Button, Check, ConfirmDialog, Edit, Gear, Image, Layers, Plus, RefreshCw, SidePanel, Trash, type AccordionItem, X } from "@tapizlabs/ui";
+import { Accordion, Ban, Button, Check, ConfirmDialog, Edit, Image, Layers, Plus, RefreshCw, SidePanel, Trash, type AccordionItem, X } from "@tapizlabs/ui";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { useNamespace } from "../../i18n/useNamespace";
-import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
 import {
-  adminService, InfoBanner, PlanBadge, DepartmentCard, ChairCard,
+  adminService, InfoBanner, DepartmentCard, ChairCard,
   type Department, type Chair, type Faculty, type University, useUniversities, useFacultiesByUniversity,
 } from "../../features/admin";
 import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
@@ -17,12 +16,9 @@ import { InstitutionPanelContent } from "./InstitutionPanelContent";
 import { useInstitutionManagement, type DepartmentActions, type FacultyActions } from "./useInstitutionManagement";
 
 function FacultyCardHeader({ f }: { f: Faculty }) {
-  const { t } = useNamespace("admin");
   return (
     <span className="flex flex-wrap items-center gap-3">
       <span className="font-semibold text-txt-1">{f.shortName} - {f.name}</span>
-      <PlanBadge plan={f.plan} />
-      {f.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
     </span>
   );
 }
@@ -32,7 +28,6 @@ function FacultyCardActions({ f, actions }: { f: Faculty; actions: FacultyAction
   return (
     <>
       <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => actions.onEditFaculty(f)}>{t("shared.actions.edit")}</Button>
-      <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => actions.onLicenseFaculty(f)}>{t("shared.actions.license")}</Button>
       <Button variant="outline-secondary" size="xs" icon={<Image size={11} />} onClick={() => actions.onLogoFaculty(f)}>{t("shared.actions.logo")}</Button>
       <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => actions.onDeleteFaculty(f)}>{t("shared.actions.delete")}</Button>
     </>
@@ -145,22 +140,18 @@ function UniversityFacultiesAccordion({ university, facultyActions, departmentAc
 }
 
 function UniversityCardHeader({ u }: { u: University }) {
-  const { t } = useNamespace("admin");
   return (
     <span className="flex flex-wrap items-center gap-3">
       <span className="font-semibold text-txt-1">{u.shortName} - {u.name}</span>
-      <PlanBadge plan={u.plan} />
-      {u.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
     </span>
   );
 }
 
-function UniversityCardActions({ u, onEdit, onLicense, onDelete }: { u: University; onEdit: (u: University) => void; onLicense: (u: University) => void; onDelete: (u: University) => void }) {
+function UniversityCardActions({ u, onEdit, onDelete }: { u: University; onEdit: (u: University) => void; onDelete: (u: University) => void }) {
   const { t } = useNamespace("admin");
   return (
     <>
       <Button variant="outline-secondary" size="xs" icon={<Edit size={11} />} onClick={() => onEdit(u)}>{t("shared.actions.edit")}</Button>
-      <Button variant="outline-secondary" size="xs" icon={<Gear size={11} />} onClick={() => onLicense(u)}>{t("shared.actions.license")}</Button>
       <Button variant="outline-danger" size="xs" icon={<Trash size={11} />} onClick={() => onDelete(u)}>{t("shared.actions.delete")}</Button>
     </>
   );
@@ -174,7 +165,6 @@ export default function AdminInstitutionsPage() {
     panel, closePanel,
     univForm, setUnivForm,
     facForm, setFacForm,
-    licForm, setLicForm,
     deptForm, setDeptForm,
     deleteUniversityTarget, setDeleteUniversityTarget,
     deleteFacultyTarget, setDeleteFacultyTarget,
@@ -182,28 +172,23 @@ export default function AdminInstitutionsPage() {
     deleteUniversityMutation, deleteFacultyMutation,
     archiveDeptMutation, archiveChairMutation,
     facultyActions, departmentActions,
-    openCreateUniversity, openEditUniversity, openLicenseUniversity,
+    openCreateUniversity, openEditUniversity,
     savePanel, savePending, saveError,
   } = useInstitutionManagement();
 
   const { data: universities = [], isLoading: loadingUniversities } = useUniversities();
 
   const isUniversityForm = panel?.type === "createUniversity" || panel?.type === "editUniversity";
-  const isUniversityLicense = panel?.type === "licenseUniversity";
   const isFacultyForm = panel?.type === "createFaculty" || panel?.type === "editFaculty";
-  const isFacultyLicense = panel?.type === "licenseFaculty";
   const isFacultyLogo = panel?.type === "logoFaculty";
   const isDeptForm = panel?.type === "newDept" || panel?.type === "editDept" || panel?.type === "newChair" || panel?.type === "editChair";
-  const isLicenseForm = isUniversityLicense || isFacultyLicense;
 
   const panelTitle = (() => {
     switch (panel?.type) {
       case "createUniversity": return t("shared.forms.newUniversity");
       case "editUniversity": return panel.u.name;
-      case "licenseUniversity": return t("shared.actions.license");
       case "createFaculty": return t("faculties.toggleOpen");
       case "editFaculty": return panel.f.name;
-      case "licenseFaculty": return t("shared.actions.license");
       case "logoFaculty": return t("faculties.logo.section");
       case "newDept": return t("departments.formNewDept");
       case "editDept": return t("departments.formEditDept", { name: panel.item.name });
@@ -218,7 +203,7 @@ export default function AdminInstitutionsPage() {
   const universityItems: AccordionItem[] = universities.map((u) => ({
     id: String(u.id),
     title: <UniversityCardHeader u={u} />,
-    actions: <UniversityCardActions u={u} onEdit={openEditUniversity} onLicense={openLicenseUniversity} onDelete={setDeleteUniversityTarget} />,
+    actions: <UniversityCardActions u={u} onEdit={openEditUniversity} onDelete={setDeleteUniversityTarget} />,
     content: <UniversityFacultiesAccordion university={u} facultyActions={facultyActions} departmentActions={departmentActions} />,
   }));
 
@@ -280,15 +265,12 @@ export default function AdminInstitutionsPage() {
           panel={panel}
           isUniversityForm={isUniversityForm}
           isFacultyForm={isFacultyForm}
-          isLicenseForm={isLicenseForm}
           isFacultyLogo={isFacultyLogo}
           isDeptForm={isDeptForm}
           univForm={univForm}
           setUnivForm={setUnivForm}
           facForm={facForm}
           setFacForm={setFacForm}
-          licForm={licForm}
-          setLicForm={setLicForm}
           deptForm={deptForm}
           setDeptForm={setDeptForm}
           saveError={saveError}

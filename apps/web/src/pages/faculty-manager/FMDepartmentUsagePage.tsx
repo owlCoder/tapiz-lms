@@ -8,37 +8,7 @@ import { InfoBanner, useDepartmentUsage } from "../../features/admin";
 import type { DepartmentUsageRowDto } from "../../features/admin";
 import { formatBytes } from "../../features/storage-admin";
 import { useAuth } from "../../features/auth/hooks/useAuth";
-import { useBillingUsageForecast } from "../../features/billing";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
-
-/**
- * Storage-growth forecast for the manager's own faculty (proposal #132).
- *
- * Reuses the existing `billingUsageForecast` endpoint, which already allows `faculty_manager` and
- * scopes to their own institution in the handler. Until now the only UI for it lived under
- * `/admin/*`, so the people who can actually act on a filling quota could not see it.
- */
-function StorageForecastBanner({ facultyId }: { facultyId: number }) {
-  const { t } = useTranslation("admin");
-  const forecast = useBillingUsageForecast("faculty", facultyId);
-
-  if (!forecast.data) return null;
-  const { daysUntilStorageQuotaExceeded: days, sampleSize } = forecast.data;
-
-  // Two snapshots are the minimum for a line; one point is a position, not a trend.
-  if (sampleSize < 2) return null;
-  if (days === 0) return <InfoBanner variant="warn" text={t("billingUsage.forecast.alreadyExceeded")} />;
-  // Null means flat or shrinking usage, which never crosses the quota. Silence is the right
-  // outcome: a "no risk" banner is noise on a page the manager checks for problems.
-  if (days == null) return null;
-
-  return (
-    <InfoBanner
-      variant={days <= 30 ? "warn" : "info"}
-      text={t("billingUsage.forecast.eta", { count: days })}
-    />
-  );
-}
 
 function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto; expanded: boolean; onToggle: () => void }) {
   const { t } = useTranslation("admin");
@@ -95,7 +65,6 @@ export default function FMDepartmentUsagePage() {
         aside={<InfoBanner text={t("departmentUsage.info")} />}
       />
 
-      {facultyId != null && <StorageForecastBanner facultyId={facultyId} />}
 
       <section>
         <SectionHeader title={t("departmentUsage.title")} />

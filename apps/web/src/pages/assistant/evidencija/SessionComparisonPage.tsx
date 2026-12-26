@@ -15,7 +15,6 @@ import { ComparisonStudentRow } from "../../../features/analytics";
 import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { PlanGate } from "../../../features/plan";
 import { useMySubjects } from "../../../features/subjects";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 
@@ -110,7 +109,7 @@ export default function SessionComparisonPage() {
   };
 
   return (
-      <PlanGate feature="analytics" header={{ icon: <Compare size={18} />, title: t("session.comparisonPage.title"), subtitle: t("session.comparisonPage.subtitle") }}>
+      <>
       <div className="space-y-4">
         <PageHeader
           icon={<Compare size={18} />}
@@ -264,6 +263,6 @@ export default function SessionComparisonPage() {
           </>
         )}
       </div>
-      </PlanGate>
+      </>
   );
 }

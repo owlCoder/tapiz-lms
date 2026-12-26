@@ -40,7 +40,6 @@ describe("assistant route catalog", () => {
     expect(adminRoutes.institutions).toBe("/institutions");
     expect(adminRoutes.dataQuality).toBe("/data-quality");
     expect(facultyManagerRoutes.home).toBe("/overview");
-    expect(facultyManagerRoutes.costs).toBe("/costs");
     for (const route of Object.values({ ...adminRoutes, ...facultyManagerRoutes })) {
       expect(route).not.toMatch(/super-admin|faculty-manager/);
     }

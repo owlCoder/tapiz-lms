@@ -5,7 +5,6 @@ import { Button, EmptyState, InfoBanner, Surface } from "@tapizlabs/ui";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
-import { PlanGate } from "../../../features/plan/PlanGate";
 import { SlidesWorkspace } from "../../../features/slides";
 import "../../../features/slides/styles/slides.css";
 
@@ -23,7 +22,7 @@ export default function SlidesPage() {
   const hasSubjects = subjects.length > 0;
 
   return (
-    <PlanGate feature="decks" header={{ icon: <Icon.Presentation size={19} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
+    <>
       <div className="slides-page flex h-full min-h-0 w-full flex-col gap-5">
         {isLoading ? (
           <PageLoadingState />
@@ -61,6 +60,6 @@ export default function SlidesPage() {
           </div>
         )}
       </div>
-    </PlanGate>
+    </>
   );
 }

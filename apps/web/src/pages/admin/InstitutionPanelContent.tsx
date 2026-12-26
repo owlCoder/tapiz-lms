@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { TFunction } from "i18next";
-import { FormError, Select } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 import {
   FacultyLogoFormCell,
   Field,
@@ -10,20 +10,16 @@ import {
   type Faculty,
   type University,
 } from "../../features/admin";
-import { PLAN_TYPES } from "../../features/plan/planConfig";
 
 export type UniversityForm = { name: string; shortName: string; city: string };
 export type FacultyForm = { name: string; shortName: string };
-export type LicenseForm = { plan: string; licenseActive: boolean; licenseExpiresAt: string };
 export type DepartmentForm = { name: string; shortName: string };
 
 export type PanelMode =
   | { type: "createUniversity" }
   | { type: "editUniversity"; u: University }
-  | { type: "licenseUniversity"; u: University }
   | { type: "createFaculty"; universityId: number }
   | { type: "editFaculty"; f: Faculty }
-  | { type: "licenseFaculty"; f: Faculty }
   | { type: "logoFaculty"; f: Faculty }
   | { type: "newDept"; facultyId: number }
   | { type: "editDept"; item: Department }
@@ -35,15 +31,12 @@ interface InstitutionPanelContentProps {
   panel: PanelMode;
   isUniversityForm: boolean;
   isFacultyForm: boolean;
-  isLicenseForm: boolean;
   isFacultyLogo: boolean;
   isDeptForm: boolean;
   univForm: UniversityForm;
   setUnivForm: Dispatch<SetStateAction<UniversityForm>>;
   facForm: FacultyForm;
   setFacForm: Dispatch<SetStateAction<FacultyForm>>;
-  licForm: LicenseForm;
-  setLicForm: Dispatch<SetStateAction<LicenseForm>>;
   deptForm: DepartmentForm;
   setDeptForm: Dispatch<SetStateAction<DepartmentForm>>;
   saveError: boolean;
@@ -55,15 +48,12 @@ export function InstitutionPanelContent({
   panel,
   isUniversityForm,
   isFacultyForm,
-  isLicenseForm,
   isFacultyLogo,
   isDeptForm,
   univForm,
   setUnivForm,
   facForm,
   setFacForm,
-  licForm,
-  setLicForm,
   deptForm,
   setDeptForm,
   saveError,
@@ -94,24 +84,6 @@ export function InstitutionPanelContent({
           <Field label={t("shared.fields.shortName")}>
             <input className={iS} value={facForm.shortName} onChange={(e) => setFacForm({ ...facForm, shortName: e.target.value })} />
           </Field>
-          <FormError message={saveError ? t("shared.errors.createError") : null} />
-        </div>
-      )}
-      {isLicenseForm && (
-        <div className="space-y-4">
-          <Field label={t("shared.fields.plan")}>
-            <Select className={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
-              {PLAN_TYPES.map((p) => <option key={p} value={p}>{t(`shared.plans.${p}`)}</option>)}
-            </Select>
-          </Field>
-          <Field label={t("shared.fields.licenseExpires")}>
-            <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />
-          </Field>
-          <label className="flex items-center gap-3 text-sm text-txt-2">
-            <input type="checkbox" checked={licForm.licenseActive}
-              onChange={(e) => setLicForm({ ...licForm, licenseActive: e.target.checked })} className="accent-primary-300 w-4 h-4" />
-            {t("shared.fields.licenseActive")}
-          </label>
           <FormError message={saveError ? t("shared.errors.createError") : null} />
         </div>
       )}

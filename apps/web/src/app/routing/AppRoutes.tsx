@@ -23,12 +23,8 @@ import {
   AdminInstitutionsPage,
   AdminFacultyManagersPage,
   AdminNewsPage,
-  AdminLicensesPage,
   AdminApiKeysPage,
   DataQualityPage,
-  AdminPlansPage,
-  AdminBillingPage,
-  AdminBillingUsagePage,
   AdminAuditPage,
   AdminStorageQuotasPage,
   AdminStorageFileTypesPage,
@@ -47,7 +43,6 @@ import {
   ChangelogPage,
   FMDepartmentsPage,
   FMDepartmentUsagePage,
-  FMCostDashboardPage,
   FMAssistantsPage,
   FMDashboardPage,
   FMStudentsPage,
@@ -106,7 +101,6 @@ import {
   SubjectsPage,
   TodosPage,
   FMAuditPage,
-  FMLicensePage,
   SettingsPage,
 } from "./pages";
 
@@ -238,10 +232,6 @@ export function AppRoutes() {
         <Route path="academic-calendar" element={<RoleAwarePage views={{ assistant: <AcademicCalendarPage />, faculty_manager: <AcademicCalendarPage />, super_admin: <AcademicCalendarPage /> }} />} />
         <Route path="institutions" element={<RoleAwarePage views={{ super_admin: <AdminInstitutionsPage /> }} />} />
         <Route path="managers" element={<RoleAwarePage views={{ super_admin: <AdminFacultyManagersPage /> }} />} />
-        <Route path="licenses" element={<RoleAwarePage views={{ super_admin: <AdminLicensesPage /> }} />} />
-        <Route path="plans" element={<RoleAwarePage views={{ super_admin: <AdminPlansPage /> }} />} />
-        <Route path="billing" element={<RoleAwarePage views={{ super_admin: <AdminBillingPage /> }} />} />
-        <Route path="billing/usage" element={<RoleAwarePage views={{ super_admin: <AdminBillingUsagePage /> }} />} />
         <Route path="storage/quotas" element={<RoleAwarePage views={{ super_admin: <AdminStorageQuotasPage /> }} />} />
         <Route path="storage/file-types" element={<RoleAwarePage views={{ super_admin: <AdminStorageFileTypesPage /> }} />} />
         <Route path="storage/statistics" element={<RoleAwarePage views={{ super_admin: <AdminStorageStatisticsPage /> }} />} />
@@ -250,9 +240,7 @@ export function AppRoutes() {
 
         <Route path="departments" element={<RoleAwarePage views={{ faculty_manager: <FMDepartmentsPage /> }} />} />
         <Route path="department-usage" element={<RoleAwarePage views={{ faculty_manager: <FMDepartmentUsagePage /> }} />} />
-        <Route path="costs" element={<RoleAwarePage views={{ faculty_manager: <FMCostDashboardPage /> }} />} />
         <Route path="study-programs" element={<RoleAwarePage views={{ faculty_manager: <FMStudyProgramsPage /> }} />} />
-        <Route path="license" element={<RoleAwarePage views={{ faculty_manager: <FMLicensePage /> }} />} />
       </Route>
 
       <Route element={<ContentLibraryLayoutRoute />}>
@@ -309,13 +297,9 @@ export function AppRoutes() {
         <Route path="managers" element={<LegacyRouteRedirect to={adminRoutes.managers} />} />
         <Route path="news" element={<LegacyRouteRedirect to={adminRoutes.announcements} />} />
         <Route path="audit" element={<LegacyRouteRedirect to={adminRoutes.audit} />} />
-        <Route path="licenses" element={<LegacyRouteRedirect to={adminRoutes.licenses} />} />
         <Route path="api-keys" element={<LegacyRouteRedirect to={adminRoutes.apiKeys} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={adminRoutes.dataQuality} />} />
         <Route path="integrations/catalog" element={<LegacyRouteRedirect to={adminRoutes.integrationCatalog} />} />
-        <Route path="plans" element={<LegacyRouteRedirect to={adminRoutes.plans} />} />
-        <Route path="billing" element={<LegacyRouteRedirect to={adminRoutes.billing} />} />
-        <Route path="billing/usage" element={<LegacyRouteRedirect to={adminRoutes.billingUsage} />} />
         <Route path="storage/quotas" element={<LegacyRouteRedirect to={adminRoutes.storageQuotas} />} />
         <Route path="storage/file-types" element={<LegacyRouteRedirect to={adminRoutes.storageFileTypes} />} />
         <Route path="storage/statistics" element={<LegacyRouteRedirect to={adminRoutes.storageStatistics} />} />
@@ -330,11 +314,8 @@ export function AppRoutes() {
         <Route path="students" element={<LegacyRouteRedirect to={facultyManagerRoutes.students} />} />
         <Route path="departments" element={<LegacyRouteRedirect to={facultyManagerRoutes.departments} />} />
         <Route path="department-usage" element={<LegacyRouteRedirect to={facultyManagerRoutes.departmentUsage} />} />
-        <Route path="cost-dashboard" element={<LegacyRouteRedirect to={facultyManagerRoutes.costs} />} />
-        <Route path="costs" element={<LegacyRouteRedirect to={facultyManagerRoutes.costs} />} />
         <Route path="study-programs" element={<LegacyRouteRedirect to={facultyManagerRoutes.studyPrograms} />} />
         <Route path="audit" element={<LegacyRouteRedirect to={facultyManagerRoutes.audit} />} />
-        <Route path="license" element={<LegacyRouteRedirect to={facultyManagerRoutes.license} />} />
         <Route path="api-keys" element={<LegacyRouteRedirect to={facultyManagerRoutes.apiKeys} />} />
         <Route path="data-quality" element={<LegacyRouteRedirect to={facultyManagerRoutes.dataQuality} />} />
         <Route path="integrations/catalog" element={<LegacyRouteRedirect to={facultyManagerRoutes.integrationCatalog} />} />

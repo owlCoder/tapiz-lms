@@ -11,7 +11,6 @@ import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/Use
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
-import { PlanGate } from "../../../features/plan";
 
 const PAGE_SIZE = 5;
 
@@ -94,7 +93,7 @@ export default function StudentTrendPage() {
   const displayPages = enrolledIds ? 1 : totalPages;
 
   return (
-      <PlanGate feature="analytics" header={{ icon: <User size={18} />, title: t("trendPage.title"), subtitle: t("trendPage.subtitle") }}>
+      <>
         {loadingStudents ? <SkeletonStudentsTrendPage /> : (
           <div className="space-y-5 animate-fade-in-up">
             <PageHeader
@@ -249,6 +248,6 @@ export default function StudentTrendPage() {
             </div>
           </div>
         )}
-      </PlanGate>
+      </>
   );
 }

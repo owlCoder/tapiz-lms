@@ -4,7 +4,6 @@ import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSele
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { AbsencePanel } from "../../../features/attendance";
-import { PlanGate } from "../../../features/plan";
 import { UserMinus } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 import { useMySubjects } from "../../../features/subjects";
@@ -18,7 +17,7 @@ export default function AbsencesReportPage() {
   const initialSubjectLoading = subjectsLoading || (subject === null && subjects.length > 0);
 
   return (
-      <PlanGate feature="absence_reports" header={{ icon: <UserMinus size={22} />, title: t("absences.title"), subtitle: t("absences.subtitle") }}>
+      <>
         <div className="space-y-6">
           <PageHeader
             title={t("absences.title")}
@@ -47,6 +46,6 @@ export default function AbsencesReportPage() {
             <AbsencePanel subject={subject} />
           )}
         </div>
-      </PlanGate>
+      </>
   );
 }

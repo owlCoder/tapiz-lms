@@ -11,7 +11,6 @@ import { useMySubjects } from "../../../features/subjects";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge";
 import { PracticalActivityList } from "../../../features/knowledge";
 import { PublishedFlashcardSetList } from "../../../features/flashcards";
-import { PlanGate } from "../../../features/plan/PlanGate";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw" | "flashcards";
@@ -60,7 +59,7 @@ export default function KnowledgePage() {
   const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
 
   return (
-      <PlanGate feature="quizzes" header={{ icon: <Icon.CheckSquare size={20} />, title: t("page.title"), subtitle: t("page.subtitle") }}>
+      <>
       <div className="w-full space-y-5">
         {isLoading ? (
           <PageLoadingState />
@@ -108,6 +107,6 @@ export default function KnowledgePage() {
           </>
         ) : null}
       </div>
-      </PlanGate>
+      </>
   );
 }

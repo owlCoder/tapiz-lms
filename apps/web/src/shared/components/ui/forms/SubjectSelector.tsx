@@ -1,12 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects";
-import { usePlan } from "../../../../features/plan";
 import { Subject } from "../../../../shared/models/Subject";
 import { SubjectPicker } from "../../shared/SubjectPicker";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 
-const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SELECTED_SUBJECT_STORAGE_KEY = "tapiz:selected-subject";
 
 function readStoredSubjectId(role: SubjectSelectorProps["role"]): number | null {
@@ -39,7 +37,6 @@ interface SubjectSelectorProps {
 
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "", showLoadingState = true }: SubjectSelectorProps) {
   const { t } = useNamespace("subjects");
-  const { isStarter } = usePlan();
   // Only the query for the current role runs: the other endpoint answers 403 for this role.
   const assistantQ = useMySubjects({ enabled: role !== "student" });
   const studentQ   = useEnrolledSubjects({ enabled: role === "student" });
@@ -47,7 +44,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
 
   // Sort by sortOrder so dropdown reflects user's preferred order
   const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+  const subjects = sorted;
   const firstSubject = subjects[0];
   const onChangeRef = useRef(onChange);
   const onSubjectChangeRef = useRef(onSubjectChange);

@@ -4,7 +4,6 @@ export const INTEGRATION_SECTION_IDS = [
   "savings",
   "projections",
   "pilot",
-  "pricing",
   "security",
   "onboarding",
 ] as const;
