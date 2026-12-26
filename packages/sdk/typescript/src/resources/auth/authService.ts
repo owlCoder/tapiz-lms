@@ -68,9 +68,19 @@ export interface TotpSetupResult {
  * Methods below this point (2FA TOTP, admin TOTP, QR) are not yet on the RouteContract pattern
  * and stay hand-written until their backend routes migrate.
  */
+/** ALTCHA solution, sent as a header when the API asks for one. */
+const botCheckHeaders = (solution: string | undefined) =>
+  solution ? { headers: { "X-Tapiz-Altcha": solution } } : undefined;
+
 export const authService = {
-  login: (email: string, password: string) =>
-    authApi.authLogin({ email, password }) as unknown as Promise<{ data: LoginResult }>,
+  login: (email: string, password: string, botSolution?: string) =>
+    (botSolution
+      ? apiClient.post("/auth/login", { email, password }, botCheckHeaders(botSolution))
+      : authApi.authLogin({ email, password })) as unknown as Promise<{ data: LoginResult }>,
+
+  /** The challenge to solve before signing in; `enabled: false` when the API does not ask. */
+  botChallenge: () =>
+    apiClient.get<{ enabled: boolean; challenge?: unknown }>("/auth/bot-challenge"),
 
   /** Rechecks the current session password without starting a new login or 2FA challenge. */
   unlockSession: (password: string) =>
@@ -99,8 +109,10 @@ export const authService = {
       "/auth/admin/totp/confirm", { totpCode }, { headers: { Authorization: `Bearer ${tempToken}` } }
     ),
 
-  register: (data: RegisterDto) =>
-    authApi.authRegister(data),
+  register: (data: RegisterDto, botSolution?: string) =>
+    botSolution
+      ? apiClient.post<{ message: string }>("/auth/register", data, botCheckHeaders(botSolution))
+      : authApi.authRegister(data),
 
   resetStudentPassword: (studentId: number) =>
     authApi.authResetStudentPassword({ studentId }),
@@ -111,8 +123,10 @@ export const authService = {
   changePasswordAssistant: (currentPassword: string, newPassword: string) =>
     authApi.authChangePasswordAssistant({ currentPassword, newPassword }),
 
-  requestPasswordReset: (email: string): Promise<{ data: { message: string } }> =>
-    authApi.authRequestPasswordReset({ email }),
+  requestPasswordReset: (email: string, botSolution?: string): Promise<{ data: { message: string } }> =>
+    botSolution
+      ? apiClient.post<{ message: string }>("/auth/request-password-reset", { email }, botCheckHeaders(botSolution))
+      : authApi.authRequestPasswordReset({ email }),
 
   confirmPasswordReset: (token: string, newPassword: string): Promise<{ data: { message: string } }> =>
     authApi.authConfirmPasswordReset({ token, newPassword }),

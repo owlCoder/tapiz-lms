@@ -3,19 +3,16 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { AxiosError } from "axios";
 import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth";
-import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
-import { PoweredBy } from "../../shared/components/ui/PoweredBy";
-import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
+import { AuthLayout } from "../../features/auth/components/layout/AuthLayout";
+import { useBotCheck } from "../../features/auth/bot-check";
+import { getApiErrorCode, useApiError } from "../../shared/hooks/useApiError";
+import { LoginForm, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
-import { passkeySupported } from "../../features/settings";
-import { useToast } from "../../shared/hooks/useToast";
 import type { UserRole } from "../../types/UserRole";
-import "../../css/auth-page.css";
 
 type View = "login" | "2fa" | "totp-setup";
 
@@ -38,7 +35,8 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { showToast } = useToast();
+  const botCheck = useBotCheck();
+  const { resolveApiError } = useApiError();
 
   const sessionEndedReason = useSessionEndedNotice();
 
@@ -86,8 +84,6 @@ export default function LoginPage() {
     return true;
   };
 
-  const handlePasskeyLogin = () => showToast(t("passkeys.adminDisabled"), false);
-
   const handleLogin = async (email: string, password: string) => {
     setLoading(true);
     setError("");
@@ -98,7 +94,7 @@ export default function LoginPage() {
     localStorage.removeItem("facultyLogoUrl");
     storeRefreshToken(null);
     try {
-      const res = await authService.login(email, password);
+      const res = await authService.login(email, password, await botCheck.solution());
 
       if (res.data.requiresTotpSetup && res.data.tempToken) {
         const initRes = await authService.adminInitTotpSetup(res.data.tempToken);
@@ -121,21 +117,13 @@ export default function LoginPage() {
 
       if (!applyLogin(res.data)) setLoading(false);
     } catch (err) {
-      if (err instanceof AxiosError && err.response) {
-        const status = err.response.status;
-        if (status === 401) {
-          const msg: string = err.response.data?.message ?? "";
-          if (msg.includes("odobrenje")) triggerShake(t("login.errors.accountPending"));
-          else triggerShake(t("login.errors.wrongCredentials"));
-        }
-        else if (status === 403) triggerShake(t("login.errors.accountDeactivated"));
-        else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
-        else triggerShake(t("login.errors.loginError"));
-      } else if (err instanceof AxiosError && err.request) {
-        triggerShake(t("login.errors.serverError"));
-      } else {
-        triggerShake(t("login.errors.genericError"));
-      }
+      // A solution works once, so the next attempt needs a new one.
+      botCheck.renew();
+      const status = (err as { status?: number }).status;
+      if (getApiErrorCode(err)) triggerShake(resolveApiError(err, t("login.errors.loginError")));
+      else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
+      else if (status === undefined) triggerShake(t("login.errors.serverError"));
+      else triggerShake(t("login.errors.loginError"));
       setLoading(false);
     }
   };
@@ -179,18 +167,7 @@ export default function LoginPage() {
   return (
     <>
     <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
-    <main className="auth-page lp-page">
-      <LoginLeftPanel />
-      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12">
-        {view === "login" && (
-          <div className="lg:hidden mb-8 text-center animate-fade-in-down">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3 text-txt-1">
-              <EcosystemLogoMark variant="lms" size={50} tone="mono" />
-            </div>
-            <p className="text-sm font-semibold text-txt-1">Tapiz LMS</p>
-          </div>
-        )}
-        <div className="w-full max-w-90 animate-fade-in-up animate-delay-100">
+    <AuthLayout>
           {view === "login" && sessionEndedReason && (
             <div className="mb-4">
               <InfoBanner
@@ -231,15 +208,11 @@ export default function LoginPage() {
               shake={shake}
               onSubmit={handleLogin}
               onErrorClear={() => setError("")}
-              onPasskeyLogin={passkeySupported() ? handlePasskeyLogin : undefined}
+              botStatus={botCheck.status}
+              onBotRetry={botCheck.renew}
             />
           )}
-        </div>
-        <div className="mt-8 text-xs text-txt-2 lg:hidden">
-          <PoweredBy />
-        </div>
-      </div>
-    </main>
+    </AuthLayout>
     </>
   );
 }

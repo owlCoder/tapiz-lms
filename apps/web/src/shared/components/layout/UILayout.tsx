@@ -1,17 +1,17 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-// Main app shell - sidebar on desktop, drawer on mobile.
+// Main app shell - top bar with tabs on wide screens, bottom bar on phones.
 import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
-import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
-import { NotificationBell } from "../ui/feedback/NotificationBell";
-import { DesktopSidebar } from "./DesktopSidebar";
-import { PageSearchBar } from "./PageSearchBar";
-import { MobileSearchButton } from "./MobileSearchButton";
+import { TopBar } from "./top-nav/TopBar";
+import { AppFooter } from "./top-nav/AppFooter";
+import { findActiveItem } from "./top-nav/activeNav";
+import { OnboardingWizard } from "../../../features/onboarding";
+import "./top-nav/top-nav.css";
 import { getNavForRole } from "../../../config/navConfig";
 import type { NavEntry } from "../../../types/NavItem";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
@@ -53,9 +53,6 @@ export default function Layout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(
-    () => localStorage.getItem("sidebar-collapsed") === "true"
-  );
 
   const navItems: NavEntry[] = getNavForRole(user?.role, t);
   const isStudent = user?.role === "student";
@@ -67,7 +64,6 @@ export default function Layout({
     user?.role === "faculty_manager" ? "/settings" :
     user?.role === "assistant" ? assistantRoutes.settings :
     "/dashboard/settings";
-  const isSettingsRoute = location.pathname.endsWith("/settings");
   const needsInstitutionSetup =
     (isAssistant || isStudent) &&
     (!user?.universityId || !user?.facultyId);
@@ -99,28 +95,38 @@ export default function Layout({
   }, [user]);
 
   useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
+
+  const activeTo = findActiveItem(navItems, location.pathname)?.to;
+  const activeLabel = findActiveItem(navItems, location.pathname)?.label;
+  // Every signed-in page gets its own tab title.
+  useEffect(() => {
+    document.title = activeLabel ? `${activeLabel} · Tapiz LMS` : "Tapiz LMS";
+  }, [activeLabel, location.pathname]);
+  const homePath = navItems[0]?.kind === "item" ? navItems[0].item.to : "/dashboard";
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <div className="tapiz-app-frame min-h-screen flex flex-col">
-      {/* Mobile header */}
-      <header className="app-mobile-header tapiz-app-frame sticky top-0 z-30 animate-fade-in-down sm:hidden">
-        <div className="mx-auto px-4">
-          <div className="flex items-center justify-between h-14">
-            <LogoSection />
-            <div className="flex items-center gap-1.5">
-              <MobileSearchButton />
-              {isStudent && <NotificationBell className="px-3 py-2.5" />}
-            </div>
-          </div>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <a href="#sadrzaj" className="app-skip-link">{t("sidebar.skipToContent")}</a>
+      <TopBar
+        user={user}
+        homePath={homePath}
+        navItems={navItems}
+        activeTo={activeTo}
+        onSettings={() => navigate(settingsPath)}
+        onAppearance={() => setShowAppearance(true)}
+        onWhatsNew={() => {
+          setWhatsNewOpenCount((c) => c + 1);
+          setShowWhatsNew(true);
+        }}
+        onGuide={!isStudent ? () => setShowOnboarding(true) : undefined}
+        onLogout={handleLogout}
+      />
 
       <MobileDrawerMenu
         isOpen={mobileMenuOpen}
@@ -141,53 +147,22 @@ export default function Layout({
         {showAppearance && <AppearanceDialog onClose={() => setShowAppearance(false)} />}
       </Suspense>
 
-      {/* Desktop layout: sidebar + content */}
-      <div className="hidden sm:flex flex-1 min-h-0">
-        <DesktopSidebar
-          user={user}
-          navItems={navItems}
-          collapsed={sidebarCollapsed}
-          isStudent={isStudent}
-          showOnboarding={!isSuperAdmin && !isFacultyManager && showOnboarding}
-          onToggleCollapse={() => setSidebarCollapsed((v) => {
-            localStorage.setItem("sidebar-collapsed", String(!v));
-            return !v;
-          })}
-          onSettingsOpen={() => navigate(settingsPath)}
-          onOnboardingClose={() => setShowOnboarding(false)}
-          onWhatsNewOpen={() => {
-            setWhatsNewOpenCount((c) => c + 1);
-            setShowWhatsNew(true);
-          }}
-          onLogout={handleLogout}
-        />
-        <Suspense fallback={null}>
-          {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-          {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-        </Suspense>
+      {!isSuperAdmin && !isFacultyManager && showOnboarding && (
+        <OnboardingWizard open onClose={() => setShowOnboarding(false)} />
+      )}
+      <Suspense fallback={null}>
+        {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+        {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+      </Suspense>
 
-        {/* Main content: a sheet over the frame, the same composition as the landing page. */}
-        <main ref={mainRef} className="tapiz-app-sheet my-3 mr-3 flex-1 min-w-0 overflow-y-auto">
-          <div className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6`}>
-            {/* Settings has no search bar; keep the same top inset so its header does not touch the sheet edge. */}
-            {isSettingsRoute ? <div aria-hidden="true" className="h-6" /> : <PageSearchBar />}
-            <div
-              key={location.pathname}
-              data-app-route-content="true"
-              className="pb-6 animate-fade-in-up [animation-delay:60ms]"
-            >
-              {children}
-            </div>
-          </div>
-        </main>
-      </div>
-
-      {/* Mobile main content */}
-      <main className="tapiz-app-sheet sm:hidden mx-2 flex-1 pb-32">
-        <div key={location.pathname} data-app-route-content="true" className="px-3 pt-4 animate-fade-in-up [animation-delay:60ms]">
+      {/* One main element for every screen size, so ids and effects exist only once. */}
+      <main ref={mainRef} id="sadrzaj" tabIndex={-1} className={`app-main flex-1 ${wide ? "max-w-screen-2xl" : "max-w-6xl"}`}>
+        <div key={location.pathname} data-app-route-content="true" className="animate-fade-in-up [animation-delay:60ms]">
           {children}
         </div>
       </main>
+
+      <AppFooter />
 
       <Suspense fallback={null}>
         {needsInstitutionSetup && (

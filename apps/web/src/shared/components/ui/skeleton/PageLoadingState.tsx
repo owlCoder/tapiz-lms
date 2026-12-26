@@ -2,6 +2,7 @@ import { useContext, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLoadingScopeContext } from "./PageLoadingScopeContext";
 import "./PageLoadingState.css";
+import { LmsMark } from "../LmsMark";
 
 interface Props {
   size?: "compact" | "default";
@@ -53,10 +54,7 @@ export function PageLoadingState({ size = "default", className }: Props) {
       aria-live="polite"
       aria-label={message}
     >
-      <svg className="tapiz-loader__mark" viewBox="0 0 48 48" aria-hidden="true">
-        <path pathLength={100} d="M18 8V34H36" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path pathLength={100} d="M30 14L40 24" fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" />
-      </svg>
+      <LmsMark size={56} className="tapiz-loader__mark" />
       <span className="tapiz-loader__label" aria-hidden="true">{message}</span>
       <span className="tapiz-loader__progress" aria-hidden="true">
         <span />

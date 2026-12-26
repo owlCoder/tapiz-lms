@@ -17,12 +17,12 @@ describe("on-demand translations", () => {
   it("loads a nested useTranslation consumer before displaying it", async () => {
     function AuthCopy() {
       const { t } = useTranslation("auth");
-      return <p>{t("login.welcomeBack")}</p>;
+      return <p>{t("login.title")}</p>;
     }
     render(<Suspense fallback={<p>Loading</p>}><AuthCopy /></Suspense>);
-    const expected = (await import("./locales/sr/auth.json")).default.login.welcomeBack;
+    const expected = (await import("./locales/sr/auth.json")).default.login.title;
     expect(await screen.findByText(expected)).toBeInTheDocument();
-    expect(screen.queryByText("login.welcomeBack")).not.toBeInTheDocument();
+    expect(screen.queryByText("login.title")).not.toBeInTheDocument();
     expect(i18n.hasResourceBundle("sr", "analytics")).toBe(false);
   });
 
@@ -30,7 +30,7 @@ describe("on-demand translations", () => {
     await ensureNamespace("mail");
     await loadAndSwitch("en");
     expect(i18n.language).toBe("en");
-    expect(i18n.t("auth:login.welcomeBack")).toBe("Welcome back");
+    expect(i18n.t("auth:login.title")).toBe("Sign in");
     expect(i18n.hasResourceBundle("en", "mail")).toBe(true);
     expect(i18n.hasResourceBundle("sr", "mail")).toBe(true);
     expect(i18n.hasResourceBundle("en", "analytics")).toBe(false);

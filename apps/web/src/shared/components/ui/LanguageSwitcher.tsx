@@ -175,17 +175,20 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
     )
   }
 
-  // Full variant: used in landing navbar
+  // Full variant: sign-in pages and the public navbar
   return (
     <div ref={ref} className="relative">
       <button
         ref={buttonRef}
+        type="button"
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
-        className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm text-txt-1 transition-colors duration-200 ease-editorial hover:border-txt-1/35 hover:bg-txt-1/7 ${open ? "border-txt-1/35 bg-txt-1/7" : "border-border-hi bg-transparent"}`}
+        aria-label={`${t('language.label')}: ${current.label}`}
+        className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-(--tapiz-radius-control) border border-(--tapiz-control-border) bg-ink-200 px-3 text-sm font-semibold text-txt-1 hover:border-txt-1 ${open ? "border-txt-1" : ""}`}
       >
-        <Globe size={14} />
-        <span className="text-xs font-bold">{current.short}</span>
+        <Globe size={15} />
+        <span className="hidden sm:inline">{current.label}</span>
+        <span className="sm:hidden">{current.short}</span>
         <ChevronIcon open={open} />
       </button>
       {dropdown}

@@ -4,9 +4,8 @@
 }
 
 .scoresheet-workspace-scroll-lock :is(
-  .desktop-sidebar,
+  .app-top-bar,
   .mobile-nav-bar,
-  .app-mobile-header,
   .app-scroll-top
 ) {
   visibility: hidden;

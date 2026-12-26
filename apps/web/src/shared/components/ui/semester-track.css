@@ -1,0 +1,41 @@
+.semester-track {
+  display: grid;
+  gap: 0.3125rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.semester-track li { display: flex; min-width: 0; flex-direction: column; gap: 0.3125rem; }
+.semester-track b { display: block; height: 0.625rem; border-radius: 0.3125rem; background: var(--color-ink-300); }
+.semester-track .is-done b { background: var(--color-txt-1); }
+.semester-track .is-now b { background: var(--tapiz-lime); box-shadow: 0 0 0 2px var(--color-txt-1); }
+.semester-track span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-txt-3);
+}
+.semester-track .is-now span { color: var(--color-txt-1); font-weight: 800; }
+.semester-track em {
+  display: flex;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.semester-track em.is-plan { background: var(--color-tint-lavender); color: var(--color-cat-violet); }
+.semester-track em.is-exam { background: var(--color-tint-peach); color: var(--color-signal-400); }
+.semester-track em.is-now { background: var(--color-txt-1); color: var(--color-ink-200); }
+.semester-track.is-compact { gap: 0.1875rem; }
+.semester-track.is-compact span { font-size: 0.625rem; }
+
+/* On phones the labels do not fit under fifteen columns. */
+@media (max-width: 639px) {
+  .semester-track em { display: none; }
+  .semester-track { gap: 0.1875rem; }
+}

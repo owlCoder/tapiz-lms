@@ -1,14 +1,10 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Check } from "@tapizlabs/ui";
-import { AuthAsideShell } from "../aside";
+import { StativeMark } from "../../../../shared/components/ui/StativeMark";
 
 interface RegisterSidePanelProps {
   step: number;
   stepsCount: number;
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
 }
 
 export function RegisterSidePanel({ step, stepsCount }: RegisterSidePanelProps) {
@@ -22,28 +18,26 @@ export function RegisterSidePanel({ step, stepsCount }: RegisterSidePanelProps) 
   ];
 
   return (
-    <AuthAsideShell copyright={t("register.copyright")}>
-      <span className="auth-aside-v2-eyebrow auth-aside-v2-reveal">{t("register.stepIndicator", { current: step + 1, total: stepsCount })}</span>
+    <>
+      <span className="auth-watermark" aria-hidden="true"><StativeMark size={340} /></span>
+      <p className="auth-hero">{t("register.headline")}</p>
+      <p className="auth-lede">{t("register.subheadline", { steps: stepsCount })}</p>
 
-      <h1 className="auth-aside-v2-headline auth-aside-v2-reveal">{t("register.headline")}</h1>
-
-      <p className="auth-aside-v2-lede auth-aside-v2-reveal">{t("register.subheadline", { steps: stepsCount })}</p>
-
-      <ol className="auth-register-steps auth-aside-v2-reveal">
+      <ol className="auth-steps">
         {Array.from({ length: stepsCount }).map((_, i) => {
           const done = i < step;
           const current = i === step;
           return (
-            <li key={i} className={`auth-register-step${current ? " is-current" : done ? " is-done" : ""}`}>
-              <span className="auth-register-step-badge">{done ? <Check size={13} /> : pad(i + 1)}</span>
+            <li key={i} aria-current={current ? "step" : undefined} className={current ? "is-current" : done ? "is-done" : ""}>
+              <span className="auth-step-no">{done ? <Check size={13} /> : i + 1}</span>
               <span className="min-w-0">
-                <span className="auth-register-step-title">{stepTitles[i]}</span>
-                <span className="auth-register-step-desc">{stepDescriptions[i]}</span>
+                <span className="block text-sm font-bold">{stepTitles[i]}</span>
+                <span className="block text-xs">{stepDescriptions[i]}</span>
               </span>
             </li>
           );
         })}
       </ol>
-    </AuthAsideShell>
+    </>
   );
 }

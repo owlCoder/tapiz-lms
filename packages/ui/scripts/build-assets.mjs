@@ -19,6 +19,10 @@ if (builtFontsCss) {
   rmSync(join(dist, builtFontsCss), { force: true });
 }
 
+for (const file of readdirSync(join(root, "assets/fonts"))) {
+  copyFileSync(join(root, "assets/fonts", file), join(distFiles, file));
+}
+
 const fontFiles = [
   "inter-latin-wght-normal.woff2",
   "inter-latin-ext-wght-normal.woff2",

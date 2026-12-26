@@ -21,7 +21,7 @@ for (const lang of languages) {
     await page.goto("/");
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.locator("input[type=email]")).toBeVisible();
-    await expect(page.getByRole("heading", { name: copy(lang, "auth").login.welcomeBack, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: copy(lang, "auth").login.title, exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   });
 }
@@ -36,7 +36,8 @@ test("switches all languages on demand and keeps translated routes after navigat
   let current = "sr";
   for (const target of ["en", "fr", "hu", "sr-Cyrl", "sr"]) {
     const common = copy(current, "common");
-    await page.getByRole("button", { name: common.language[current === "sr-Cyrl" ? "srCyrlShort" : `${current}Short`], exact: true }).click();
+    const currentName = common.language[current === "sr-Cyrl" ? "srCyrl" : current];
+    await page.getByRole("button", { name: `${common.language.label}: ${currentName}`, exact: true }).click();
     const label = common.language[target === "sr-Cyrl" ? "srCyrl" : target];
     await page.getByRole("button").filter({ hasText: label }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", target === "sr" ? "sr-Latn" : target);

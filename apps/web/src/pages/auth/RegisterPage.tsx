@@ -7,19 +7,19 @@ import { authService } from "@tapizlabs/sdk/auth";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step1Institution, Step0StudyDetails, Step1, Step2 } from "../../features/auth";
 import { Check, ArrowLeft, ArrowRight } from "@tapizlabs/ui";
-import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { AuthLayout } from "../../features/auth/components/layout/AuthLayout";
+import { BotCheck, useBotCheck } from "../../features/auth/bot-check";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
-import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { useApiError } from "../../shared/hooks/useApiError";
-import "../../css/auth-page.css";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
   const { resolveApiError } = useApiError();
+  const botCheck = useBotCheck();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
   const [showPw, setShowPw] = useState(false);
@@ -58,7 +58,6 @@ export default function RegisterPage() {
     setForm(p => ({ ...p, email: v }));
   };
 
-  const progressPct = ((step + (success ? 1 : 0)) / STEPS.length) * 100;
 
   const handleNext = () => { const err = validateStep(step, form); if (err) { setError(t(err)); return; } setError(""); setStep(s => s + 1); };
   const handleBack = () => { setError(""); setStep(s => s - 1); };
@@ -70,9 +69,10 @@ export default function RegisterPage() {
       const grupaNum = form.grupa.trim() ? parseInt(form.grupa) : null;
       const univId = form.universityId ? parseInt(form.universityId) : null;
       const facId = form.facultyId ? parseInt(form.facultyId) : null;
-      await authService.register({ studyProgramId: parseInt(form.studyProgramId), indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId });
+      await authService.register({ studyProgramId: parseInt(form.studyProgramId), indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId }, await botCheck.solution());
       setSuccess(true);
     } catch (err: unknown) {
+      botCheck.renew();
       setError(resolveApiError(err, t("register.error"))); setLoading(false);
     }
   };
@@ -83,67 +83,30 @@ export default function RegisterPage() {
   return (
     <>
     <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
-    <div className="auth-page lp-page">
-      <RegisterSidePanel step={step} stepsCount={STEPS.length} />
-
-      {/* -- Right form panel ----------------------------------- */}
-      <div className="auth-page-content relative flex flex-col">
-        {/* Progress bar */}
-        <div className="h-1 shrink-0 rounded-full bg-ink-400 overflow-hidden">
-          <div
-            className="h-1 rounded-full bg-primary-300 transition-[width] duration-300 ease-out"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col items-center justify-center px-6 py-8">
-          <Link to="/login" className="auth-register-login-link hidden lg:inline-flex">
-            <ArrowLeft size={13} />
-            {t("common.backToLogin")}
-          </Link>
-          {/* Mobile: logo + steps */}
-          <div
-            className="mb-7 text-center lg:hidden animate-fade-in-down"
-          >
-            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center font-display text-txt-1">
-              <EcosystemLogoMark variant="lms" size={52} tone="mono" />
-            </div>
-
-            <div className="text-base font-display font-bold text-txt-1">
-              Tapiz
-            </div>
-
-            <div className="kicker mt-1">
-              {t("register.mobileTitle")}
-            </div>
-          </div>
-
+    <AuthLayout wide aside={<RegisterSidePanel step={step} stepsCount={STEPS.length} />}>
+      <Link to="/login" className="auth-textlink mb-4 self-start">
+        <ArrowLeft size={14} /> {t("common.backToLogin")}
+      </Link>
+      {/* The bar stands in for the side panel on narrow screens. */}
+      <div className="mb-5 flex gap-1 lg:hidden" aria-hidden="true">
+        {STEPS.map((_, i) => (
+          <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-primary-300" : "bg-ink-300"}`} />
+        ))}
+      </div>
           <div className="w-full max-w-110">
             {/* Step header */}
             <div className="mb-7">
-              <div className="mb-3.5 flex gap-1 lg:hidden">
-                {STEPS.map((_, i) => (
-                  <div
-                    key={i}
-                    className={`h-0.5 flex-1 transition-colors duration-300 ${i <= step
-                        ? "bg-primary-300"
-                        : "bg-ink-400"
-                      }`}
-                  />
-                ))}
-              </div>
-
               <div className="kicker mb-1.5 text-primary-300">
                 {t("register.stepHeader", { current: pad(step + 1), total: pad(STEPS.length) })}
               </div>
 
               <h1
-                className="m-0 text-[1.625rem] font-display font-bold tracking-[-0.03em] text-txt-1"
+                className="auth-title"
               >
                 {stepTitles[step]}
               </h1>
 
-              <p className="mt-1.5 text-2xs text-txt-3">
+              <p className="auth-subtitle">
                 {stepDescriptions[step]}
               </p>
             </div>
@@ -172,6 +135,8 @@ export default function RegisterPage() {
                 setShowConfirm={setShowConfirm}
               />
             )}
+
+            {step === 3 && <div className="mt-4"><BotCheck status={botCheck.status} onRetry={botCheck.renew} /></div>}
 
             <div
               className={`mt-6 flex gap-2.5 ${step > 0
@@ -214,25 +179,8 @@ export default function RegisterPage() {
               )}
             </div>
 
-            <p
-              className="mt-5 text-center text-2xs text-txt-3 lg:hidden"
-            >
-              {t("register.alreadyHaveAccount")}{" "}
-              <Link
-                to="/login"
-                className="border-b border-primary-300 pb-px text-primary-300"
-              >
-                {t("register.signInLink")}
-              </Link>
-            </p>
           </div>
-          <div className="mt-6 text-xs text-txt-2 lg:hidden">
-            <PoweredBy />
-          </div>
-        </div>
-
-      </div>
-    </div>
+    </AuthLayout>
     </>
   );
 }

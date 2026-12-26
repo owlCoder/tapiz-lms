@@ -113,9 +113,13 @@
     "guide": "eUputstvo",
     "whatsNew": "Šta je novo",
     "more": "Više",
-    "expand": "Proširi meni",
-    "collapse": "Skupi meni",
-    "language": "Jezik"
+    "language": "Jezik",
+    "mainMenu": "Glavni meni",
+    "accountMenu": "Nalog",
+    "search": "Pretraga",
+    "skipToContent": "Preskoči na sadržaj",
+    "privacy": "Privatnost",
+    "terms": "Uslovi korišćenja"
   },
   "mobile": {
     "more": "Više",
@@ -521,7 +525,8 @@
     "WEBAUTHN_CREDENTIAL_NOT_FOUND": "Pristupni ključ nije pronađen.",
     "WEBAUTHN_TOO_MANY_CREDENTIALS": "Dostigli ste najveći broj pristupnih ključeva.",
     "WEBAUTHN_UNKNOWN_CREDENTIAL": "Ovaj pristupni ključ nije mogao da se potvrdi.",
-    "WEBAUTHN_VERIFICATION_FAILED": "Ovaj pristupni ključ nije mogao da se potvrdi."
+    "WEBAUTHN_VERIFICATION_FAILED": "Ovaj pristupni ključ nije mogao da se potvrdi.",
+    "BOT_CHECK_FAILED": "Provera da niste bot nije uspela. Sačekajte trenutak i pokušajte ponovo."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",

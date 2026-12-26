@@ -1,3 +1,5 @@
+import { LmsMark } from "./LmsMark";
+
 export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "cloud" | "specs" | "sentinel" | "pulse" | "vault";
 
 /**
@@ -108,6 +110,7 @@ export function EcosystemLogoMark({
   haloVar?: string;
   className?: string;
 }) {
+  if (variant === "lms") return <LmsMark size={size} className={className} />;
   const glyph = GLYPHS[variant];
   const ink = tone !== "solid" ? "currentColor" : INK;
   const accent = tone === "mono" ? "currentColor" : glyph.accent;

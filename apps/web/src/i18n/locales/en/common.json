@@ -113,9 +113,13 @@
     "guide": "eGuide",
     "whatsNew": "What's new",
     "more": "More",
-    "expand": "Expand menu",
-    "collapse": "Collapse menu",
-    "language": "Language"
+    "language": "Language",
+    "mainMenu": "Main menu",
+    "accountMenu": "Account",
+    "search": "Search",
+    "skipToContent": "Skip to content",
+    "privacy": "Privacy",
+    "terms": "Terms of use"
   },
   "mobile": {
     "more": "More",
@@ -522,7 +526,8 @@
     "WEBAUTHN_CREDENTIAL_NOT_FOUND": "Passkey not found.",
     "WEBAUTHN_TOO_MANY_CREDENTIALS": "You have reached the maximum number of passkeys.",
     "WEBAUTHN_UNKNOWN_CREDENTIAL": "This passkey could not be verified.",
-    "WEBAUTHN_VERIFICATION_FAILED": "This passkey could not be verified."
+    "WEBAUTHN_VERIFICATION_FAILED": "This passkey could not be verified.",
+    "BOT_CHECK_FAILED": "The check that you are not a bot failed. Wait a moment and try again."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",

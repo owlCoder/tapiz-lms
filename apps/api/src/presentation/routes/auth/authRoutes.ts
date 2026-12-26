@@ -3,6 +3,7 @@ import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
 import { TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { sendError, sendSuccess } from "../../middleware/errorHandler";
+import { botCheckEnabled, createBotChallenge, passesBotCheck } from "../../middleware/botCheck";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { SuccessCode } from "../../../shared/successCode";
@@ -54,6 +55,9 @@ export function createAuthRouter(
       // Assistants and faculty managers create students on behalf of their faculty:
       // inherit binding from JWT and auto-approve/activate so the student can log in
       // immediately without a manual approval step.
+      // Signed-in staff add students from their own panel; only the public form is checked.
+      if (!isPrivileged && !(await passesBotCheck(c))) return sendError(c, structuredError(MessageCode.BOT_CHECK_FAILED), 400);
+
       let universityId: number | null = body.universityId ?? null;
       let facultyId: number | null = body.facultyId ?? null;
       let isApproved: boolean | undefined;
@@ -88,6 +92,7 @@ export function createAuthRouter(
     },
 
     authLogin: async (c, { body }) => {
+      if (!(await passesBotCheck(c))) return sendError(c, structuredError(MessageCode.BOT_CHECK_FAILED), 400);
       const result = await svc.login(body.email, body.password, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       // A 2FA challenge is not a sign-in yet — it carries no token, so `recordSignIn` ignores it
@@ -291,6 +296,7 @@ export function createAuthRouter(
     },
 
     authRequestPasswordReset: async (c, { body }) => {
+      if (!(await passesBotCheck(c))) return sendError(c, structuredError(MessageCode.BOT_CHECK_FAILED), 400);
       await svc.requestPasswordReset(body.email);
       return sendSuccess(c, SuccessCode.PASSWORD_RESET_LINK_SENT);
     },
@@ -300,6 +306,13 @@ export function createAuthRouter(
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.PASSWORD_RESET_SUCCESSFUL);
     },
+  });
+
+  // The challenge the web app solves before it signs in, registers or asks for a new password.
+  r.get("/bot-challenge", async (c) => {
+    c.header("Cache-Control", "no-store");
+    if (!botCheckEnabled()) return c.json({ enabled: false });
+    return c.json({ enabled: true, challenge: await createBotChallenge() });
   });
 
   // Mount TOTP + QR sub-router

@@ -3,12 +3,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Info, Mail, Eye, EyeOff, ArrowRight, Lock, QrCode, Key } from "@tapizlabs/ui";
+import { Info, Mail, Eye, EyeOff, Lock, QrCode, Key, User } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
 import { useState, lazy, Suspense } from "react";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
+import { BotCheck, type BotCheckStatus } from "../../bot-check";
 
 const QrLoginPanel = lazy(() => import("./QrLoginPanel"));
 
@@ -27,11 +28,11 @@ interface LoginFormProps {
   shake: boolean;
   onSubmit: (email: string, password: string) => void;
   onErrorClear: () => void;
-  /** Omitted when the browser has no WebAuthn support, which hides the passkey option entirely. */
-  onPasskeyLogin?: () => void;
+  botStatus: BotCheckStatus;
+  onBotRetry: () => void;
 }
 
-export default function LoginForm({ loading, error, shake, onSubmit, onErrorClear, onPasskeyLogin }: LoginFormProps) {
+export default function LoginForm({ loading, error, shake, onSubmit, onErrorClear, botStatus, onBotRetry }: LoginFormProps) {
   const { t } = useNamespace('auth');
   const [showPw, setShowPw] = useState(false);
   const [tab, setTab] = useState<LoginTab>("password");
@@ -40,51 +41,35 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
   });
 
   const onValid = (data: LoginFields) => onSubmit(data.email, data.password);
+  const tabClass = (active: boolean) =>
+    `flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-semibold ${active ? "bg-ink-200 text-txt-1 shadow-(--tapiz-card-shadow)" : "text-txt-3 hover:text-txt-1"}`;
 
   return (
     <>
-      <div className="mb-6">
-        <h1 className="font-editorial text-3xl text-txt-1">{t("login.welcomeBack", "Welcome back")}</h1>
-        <p className="text-txt-3 mt-1.5 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
-      </div>
+      <h1 className="auth-title">{t("login.title")}</h1>
+      <p className="auth-subtitle">{t("login.subtitle")}</p>
 
-      <div className="login-tablist flex mb-6 text-sm font-medium" role="tablist" aria-label={t("login.tabAria", "Login method") }>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "password"}
-          aria-controls="login-password-panel"
-          id="login-password-tab"
-          onClick={() => setTab("password")}
-          className={`login-tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "password" ? "is-active" : ""}`}
-        >
-          <Lock size={14} />
-          {t("login.tabPassword", "Lozinka")}
+      <div className="mt-5 flex gap-1 rounded-xl bg-ink-300 p-1" role="tablist" aria-label={t("login.tabAria")}>
+        <button type="button" role="tab" aria-selected={tab === "password"} aria-controls="login-password-panel" id="login-password-tab" onClick={() => setTab("password")} className={tabClass(tab === "password")}>
+          <Key size={15} />
+          {t("login.tabPassword")}
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "qr"}
-          aria-controls="login-qr-panel"
-          id="login-qr-tab"
-          onClick={() => setTab("qr")}
-          className={`login-tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "qr" ? "is-active" : ""}`}
-        >
-          <QrCode size={14} />
-          {t("login.tabQr", "QR kod")}
+        <button type="button" role="tab" aria-selected={tab === "qr"} aria-controls="login-qr-panel" id="login-qr-tab" onClick={() => setTab("qr")} className={tabClass(tab === "qr")}>
+          <QrCode size={15} />
+          {t("login.tabQr")}
         </button>
       </div>
 
       {tab === "qr" && (
         <Suspense fallback={<QrPanelPlaceholder />}>
-          <div key="qr" className="login-tabpanel" role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
+          <div className="mt-4" role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
             <QrLoginPanel />
           </div>
         </Suspense>
       )}
 
       {tab === "password" && (
-        <div key="password" className="login-tabpanel" role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
+        <div className="mt-4" role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {/* Read at build time, not from the parsed `env`: the test accounts below must not
               be present at all in a production bundle. */}
           {import.meta.env.VITE_TAPIZ_DEV_ENV === "true" && (
@@ -108,98 +93,42 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
           )}
 
           <form className={`space-y-4 ${shake ? "login-shake" : ""}`} onSubmit={handleSubmit(onValid)}>
-            <FormError message={error} className="mb-5" />
+            <FormError message={error} />
 
-            <div className="login-fade-step step-1">
-              <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none [&>svg]:size-4">
-                  <Mail />
-                </span>
-                <input
-                  type="email"
-                  className="input-field pl-10"
-                  placeholder="prezime.pr1.2026@uns.ac.rs"
-                  autoComplete="email"
-                  {...register("email", { onChange: () => onErrorClear() })}
-                />
+            <div>
+              <label htmlFor="login-email" className="auth-label">{t("forgotPassword.emailLabel")}</label>
+              <div className="auth-field">
+                <Mail size={17} />
+                <input id="login-email" type="email" className="input-field" autoComplete="username" {...register("email", { onChange: () => onErrorClear() })} />
               </div>
             </div>
 
-            <div className="login-fade-step step-2">
-              <p className="pb-1">{t("login.passwordLabel", "Lozinka")}</p>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none [&>svg]:size-4">
-                  <Lock />
-                </span>
-                <input
-                  type={showPw ? "text" : "password"}
-                  className="input-field pl-10 pr-10"
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  {...register("password", { onChange: () => onErrorClear() })}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPw((v) => !v)}
-                  aria-label={showPw ? t("login.hidePassword", "Hide password") : t("login.showPassword", "Show password")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors [&>svg]:size-4"
-                  tabIndex={-1}
-                >
-                  {showPw ? <EyeOff /> : <Eye />}
+            <div>
+              <div className="flex items-baseline justify-between gap-3">
+                <label htmlFor="login-password" className="auth-label">{t("login.passwordLabel")}</label>
+                <Link to="/forgot-password" className="auth-textlink mb-1.5">{t("forgotPassword.headline")}</Link>
+              </div>
+              <div className="auth-field has-action">
+                <Lock size={17} />
+                <input id="login-password" type={showPw ? "text" : "password"} className="input-field" autoComplete="current-password" {...register("password", { onChange: () => onErrorClear() })} />
+                <button type="button" className="auth-field-action" onClick={() => setShowPw((v) => !v)} aria-pressed={showPw} aria-label={showPw ? t("login.hidePassword") : t("login.showPassword")}>
+                  {showPw ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
 
-            <div className="login-fade-step step-3">
-              <Button
-                type="submit"
-                variant="primary"
-                fullWidth
-                size="lg"
-                loading={loading}
-                icon={<Lock size={15} />}
-                iconRight={!loading ? <ArrowRight size={15} /> : undefined}
-              >
-                {loading ? t("login.loggingIn", "Signing in...") : t("login.submit", "Sign in")}
-              </Button>
-            </div>
-          </form>
+            <BotCheck status={botStatus} onRetry={onBotRetry} />
 
-          {onPasskeyLogin ? (
-            <div className="login-fade-step step-3 mt-4">
-              <div className="mb-4 flex items-center gap-3" aria-hidden="true">
-                <span className="h-px flex-1 bg-border/60" />
-                <span className="text-xs text-txt-1">{t("login.or", "or")}</span>
-                <span className="h-px flex-1 bg-border/60" />
-              </div>
-              <Button
-                type="button"
-                variant="secondary"
-                fullWidth
-                size="lg"
-                disabled={loading}
-                onClick={onPasskeyLogin}
-                icon={<Key size={15} />}
-              >
-                {t("passkeys.signIn")}
-              </Button>
-            </div>
-          ) : null}
+            <Button type="submit" variant="primary" fullWidth size="lg" loading={loading} icon={<Lock size={16} />}>
+              {loading ? t("login.loggingIn") : t("login.submit")}
+            </Button>
+          </form>
         </div>
       )}
 
-      <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-txt-3">
-        {t("login.noAccount", "Don't have an account?")}{" "}
-        <Link to="/register" className="auth-link font-semibold transition-colors">
-          {t("login.registerLink", "Sign up")}
-        </Link>
-      </p>
-
-      <p className="login-fade-link login-fade-link-2 mt-3 text-center text-sm text-txt-3">
-        <Link to="/forgot-password" className="font-medium text-txt-3 hover:text-txt-1 transition-colors">
-          {t("forgotPassword.headline")}
-        </Link>
+      <p className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-txt-3">
+        {t("login.noAccount")}
+        <Link to="/register" className="auth-textlink"><User size={15} />{t("login.registerLink")}</Link>
       </p>
     </>
   );

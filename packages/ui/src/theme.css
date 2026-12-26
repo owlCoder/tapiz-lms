@@ -49,10 +49,10 @@
   --color-tint-lavender: color-mix(in srgb, #a989f5 9%, #171321);
   --color-tint-peach: color-mix(in srgb, #fc6d26 8%, #171321);
 
-  --font-display: 'Inter Variable', system-ui, sans-serif;
-  --font-editorial: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-display: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-editorial: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
 
   --radius-none: 0;
   --radius-sm: 4px;
@@ -481,62 +481,106 @@ html:not(.dark) {
 }
 
 /* ---------------------------------------------------------------------------
-   Brand palette (neutral ink in dark, slate ink in light, sky-blue accent, teal signal)
+   Stative palette: paper, ink and lime
    ---------------------------------------------------------------------------
-   The app has one palette in light and dark; the former color skins were
-   removed (2026-10-16). These blocks re-color the primitive ramps declared in
-   @theme above, and every semantic token derives from primitives. The higher
-   specificity (`html:root`) is deliberate: the ramps above are the 2.x
-   Ink & Ember defaults and must not win. Status colors stay as declared above. */
+   Lime is only ever a fill behind ink text (primary action, current week, selected
+   marker), never text on a light surface. Chrome is monochrome: the accent ramp is
+   ink, violet marks planned assessments and advice, orange marks what is urgent.
+   The higher specificity (`html:root`) is deliberate: the @theme ramps above are
+   defaults and must not win. Every text pair here is at least 4.5:1. */
 
-/* Dark surfaces stay close to the sidebar's near-black frame. Keep the steps
-   between sheets, cards and controls quiet; blue stays an accent for details. */
 html:root {
-  --color-ink-000: #090b0e;
-  --color-ink-100: #0b0d10;
-  --color-ink-200: #101317;
-  --color-ink-300: #13171c;
-  --color-ink-400: #1a2027;
-  --color-ink-500: #222a33;
-  --color-border: #262c34;
-  --color-border-hi: #353e49;
-  --color-txt-1: #f4f6f8;
-  --color-txt-2: #d5dbe3;
-  --color-txt-3: #acb5c2;
-  --color-txt-4: #8b97a8;
+  --tapiz-lime: #c6ff3d;
+  --tapiz-lime-hover: #b4ee27;
+  --tapiz-ink: #101112;
+}
 
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #e0edfe;
-  --color-primary-200: #c6dffd;
-  --color-primary-300: #7fb5f2;
-  --color-primary-400: #5d9be6;
-  --color-primary-500: #3b7fd4;
-  --color-primary-600: #2f6ab6;
-  --color-primary-700: #265593;
-  --color-primary-800: #1e4271;
-  --color-primary-900: #152e4f;
-  --color-primary-950: #0d1c31;
+html:root:not(.dark) {
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f1f1ec;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #ebebe4;
+  --color-ink-400: #dfdfd6;
+  --color-ink-500: #cbcbc0;
+  --color-border: #dcdcd3;
+  --color-border-hi: #c2c2b7;
+  --color-txt-1: #101112;
+  --color-txt-2: #33362f;
+  --color-txt-3: #4f524b;
+  --color-txt-4: #5f625b;
 
-  --color-signal-300: #38cfc0;
-  --color-signal-400: #17b3a3;
-  --color-signal-500: #0f9184;
+  --color-primary-50: #f6f6f1;
+  --color-primary-100: #ebebe4;
+  --color-primary-200: #dcdcd3;
+  --color-primary-300: #101112;
+  --color-primary-400: #2b2d28;
+  --color-primary-500: #3c3f38;
+  --color-primary-600: #2b2d28;
+  --color-primary-700: #1c1e1a;
+  --color-primary-800: #151713;
+  --color-primary-900: #101112;
+  --color-primary-950: #08090a;
 
-  --color-tint-lavender: color-mix(in srgb, var(--color-txt-1) 4%, var(--color-ink-200));
-  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
-  /* Neutral icon chip (MetricCard, FeatureCard); tailwind-theme.css still declares the
-     2.x purple value later in the cascade, so the palette block has to own it. */
-  --color-icon-bg: color-mix(in srgb, var(--color-txt-1) 6%, var(--color-ink-300));
+  --color-signal-300: #b4500f;
+  --color-signal-400: #963a09;
+  --color-signal-500: #7a2f07;
+
+  --color-good: #2b661c;
+  --color-warning: #874f00;
+  --color-warn: #b42318;
+  --color-cat-violet: #4f3fc4;
+
+  --color-tint-lavender: #ebe8ff;
+  --color-tint-peach: #ffe9dd;
+  --color-icon-bg: #ebebe4;
+
+  --tapiz-lime-soft: #eeffc6;
+  --tapiz-control-border: #7f827a;
 }
 
 html:root.dark {
-  /* The sheet is the recessed canvas, not another card. Using the card fill
-     for both erased the surface hierarchy throughout authenticated pages. */
+  --color-ink-000: #08090a;
+  --color-ink-100: #0d0e0f;
+  --color-ink-200: #161718;
+  --color-ink-300: #1f2122;
+  --color-ink-400: #2a2c2e;
+  --color-ink-500: #383b3d;
+  --color-border: #2c2e30;
+  --color-border-hi: #44474a;
+  --color-txt-1: #f3f3ee;
+  --color-txt-2: #d8d9d2;
+  --color-txt-3: #b2b5ab;
+  --color-txt-4: #9a9e93;
+
+  --color-primary-50: #1f2122;
+  --color-primary-100: #2a2c2e;
+  --color-primary-200: #383b3d;
+  --color-primary-300: #f3f3ee;
+  --color-primary-400: #d8d9d2;
+  --color-primary-500: #b2b5ab;
+  --color-primary-600: #d8d9d2;
+  --color-primary-700: #e6e7e0;
+  --color-primary-800: #2a2c2e;
+  --color-primary-900: #1f2122;
+  --color-primary-950: #161718;
+
+  --color-signal-300: #ffb78f;
+  --color-signal-400: #ff9f6b;
+  --color-signal-500: #ff8a4c;
+
+  --color-good: #9bdc62;
+  --color-warning: #ffc266;
+  --color-warn: #ff8b82;
+  --color-cat-violet: #b6a9ff;
+
+  --color-tint-lavender: #201c3a;
+  --color-tint-peach: #2e1d14;
+  --color-icon-bg: #1f2122;
+
+  --tapiz-lime-soft: #273111;
+  --tapiz-control-border: #6f736a;
+
   --tapiz-bg-sheet: var(--color-ink-100);
-  --tapiz-header-bg: var(--tapiz-card-bg);
-  /* White overlays made nested panels and controls read as grey patches even
-     after darkening the ink ramp. Use the same near-black surfaces directly. */
-  --color-tint-lavender: var(--color-ink-100);
-  --color-icon-bg: var(--color-ink-300);
   --tapiz-bg-surface-raised: var(--color-ink-200);
   --tapiz-info-soft: var(--color-ink-300);
   --tapiz-panel-gradient: var(--tapiz-card-bg);
@@ -546,30 +590,18 @@ html:root.dark {
   --tapiz-btn-secondary-bg-hover: var(--color-ink-300);
 }
 
+/* Flat surfaces: one hairline and a quiet shadow, no corner glows. */
+html:root, html:root:not(.dark), html:root.dark {
+  --tapiz-radius-card: 0.875rem;
+  --tapiz-radius-control: 0.625rem;
+  --tapiz-radius-sheet: 1rem;
+  --tapiz-header-bg: var(--tapiz-card-bg);
+  --tapiz-border-focus: var(--color-txt-1);
+}
 html:root:not(.dark) {
-  --color-ink-000: #ffffff;
-  --color-ink-100: #f5f7fa;
-  --color-ink-200: #ffffff;
-  --color-ink-300: #eef2f7;
-  --color-ink-400: #e2e8f0;
-  --color-ink-500: #cbd5e1;
-  --color-border: #e2e8f0;
-  --color-border-hi: #cbd5e1;
-  --color-txt-1: #101725;
-  --color-txt-2: #414d61;
-  --color-txt-3: #505b6d;
-  --color-txt-4: #5d687a;
-
-  --color-primary-300: #2f6ab6;
-  --color-primary-400: #265593;
-  --color-primary-500: #1e4271;
-  --color-signal-300: #17b3a3;
-  --color-signal-400: #0f9184;
-  --color-signal-500: #0b7568;
-
-  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
-  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
-  --color-icon-bg: var(--color-ink-300);
+  --tapiz-card-shadow: 0 1px 2px rgb(16 17 18 / 0.06), 0 4px 14px rgb(16 17 18 / 0.05);
+  --tapiz-card-shadow-hover: 0 2px 4px rgb(16 17 18 / 0.08), 0 10px 24px rgb(16 17 18 / 0.08);
+  --tapiz-card-border-hover: var(--color-border-hi);
 }
 
 @layer base {
@@ -592,6 +624,17 @@ html:root:not(.dark) {
     font-family: var(--font-body);
     letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a, button, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+    outline: 2px solid var(--tapiz-text-primary);
+    outline-offset: 2px;
+  }
+
+  /* The accent is ink, so a link has to show that it is one. */
+  a[class*="text-primary-"]:not([class*="btn-"]):not([class*="border"]) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   h1, h2, h3, h4 {
@@ -622,7 +665,7 @@ html:root:not(.dark) {
      (the focus halo then traced that near-square shape). */
   input, textarea, select {
     background-color: var(--tapiz-bg-surface) !important;
-    border-color: var(--tapiz-border-strong) !important;
+    border-color: var(--tapiz-control-border) !important;
     color: var(--tapiz-text-primary) !important;
   }
   :where(input, textarea, select) {
@@ -634,7 +677,7 @@ html:root:not(.dark) {
      opt out with the `input-bare` class. */
   input:focus:not(.input-bare), textarea:focus:not(.input-bare), select:focus:not(.input-bare) {
     border-color: var(--tapiz-border-focus) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-border-focus) 22%, transparent) !important;
+    box-shadow: 0 0 0 1px var(--tapiz-border-focus), 0 0 0 4px var(--tapiz-lime) !important;
     outline: none !important;
   }
   input.input-bare, input.input-bare:focus {
@@ -869,32 +912,26 @@ html:root:not(.dark) {
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: var(--tapiz-bg-surface-inverse);
-  color: var(--tapiz-text-inverse);
+  background: var(--tapiz-lime);
+  color: var(--tapiz-ink);
   font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  border: 1px solid var(--tapiz-bg-surface-inverse);
+  font-weight: 650;
+  border: 1px solid var(--tapiz-lime);
   border-radius: var(--tapiz-radius-control);
-  box-shadow: var(--tapiz-btn-primary-shadow);
   cursor: pointer;
-  transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), box-shadow 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
-  &:hover {
-    background: color-mix(in srgb, var(--tapiz-bg-surface-inverse) 86%, var(--tapiz-accent));
-    border-color: color-mix(in srgb, var(--tapiz-bg-surface-inverse) 86%, var(--tapiz-accent));
-    box-shadow: var(--tapiz-btn-primary-shadow-hover);
-  }
+  transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
+  & svg { color: var(--tapiz-ink); }
+  &:hover { background: var(--tapiz-lime-hover); border-color: var(--tapiz-ink); }
   &:active { transform: scale(0.98); }
-  &:focus-visible { outline: none; box-shadow: var(--tapiz-btn-primary-shadow), 0 0 0 3px color-mix(in srgb, var(--tapiz-accent) 35%, transparent); }
-  /* Disabled reads as an inactive control, not a faded ink slab (a 40% white fill turns muddy gray on dark). */
+  &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
   &:disabled {
     cursor: not-allowed;
     background: var(--tapiz-bg-surface-muted);
     border-color: var(--tapiz-card-border);
     color: var(--tapiz-text-disabled);
-    box-shadow: none;
     transform: none;
+    & svg { color: var(--tapiz-text-disabled); }
   }
 }
 
@@ -915,7 +952,7 @@ html:root:not(.dark) {
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
   &:hover { background: var(--tapiz-btn-secondary-bg-hover); border-color: var(--tapiz-border-strong); }
   &:active { transform: scale(0.98); }
-  &:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-accent) 30%, transparent); }
+  &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
   &:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 }
 
@@ -941,7 +978,7 @@ html:root:not(.dark) {
   width: 100%;
   padding: 0.625rem 0.875rem;
   background: var(--tapiz-bg-surface);
-  border: 1px solid var(--tapiz-border-strong);
+  border: 1px solid var(--tapiz-control-border);
   border-radius: var(--tapiz-radius-control);
   font-size: 0.875rem;
   color: var(--tapiz-text-primary);
@@ -950,7 +987,7 @@ html:root:not(.dark) {
   &::placeholder { color: var(--tapiz-text-disabled); }
   &:hover:not(:focus):not(:disabled) { border-color: color-mix(in srgb, var(--tapiz-text-primary) 28%, var(--tapiz-border-strong)); }
   /* Landing focus: an ink edge with a soft halo, so focus reads the same in both themes. */
-  &:focus { border-color: var(--tapiz-text-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tapiz-text-primary) 12%, transparent); }
+  &:focus { border-color: var(--tapiz-text-primary); box-shadow: 0 0 0 1px var(--tapiz-text-primary), 0 0 0 4px var(--tapiz-lime); }
 }
 
 @utility skeleton {

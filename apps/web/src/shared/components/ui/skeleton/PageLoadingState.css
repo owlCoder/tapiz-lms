@@ -34,15 +34,18 @@
   animation: tapiz-loader-trace 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.tapiz-loader__mark path + path {
-  animation-delay: 0.18s;
+.tapiz-loader__mark path:nth-of-type(n + 3) {
+  animation-delay: 0.16s;
+}
+
+.tapiz-loader__mark path:nth-of-type(n + 5) {
+  animation-delay: 0.32s;
 }
 
 .tapiz-loader__label {
   color: var(--color-txt-2);
-  font-family: var(--font-editorial);
-  font-size: 1rem;
-  font-style: italic;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   letter-spacing: -0.01em;
 }
 

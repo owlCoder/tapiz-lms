@@ -9,7 +9,7 @@
     <meta data-static-seo name="description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, materijale, kvizove i komunikaciju za obrazovne ustanove." />
     <meta name="author" content="Danijel Jovanović (Stative Software Solutions)" />
     <meta name="generator" content="Powered by Stative Software Solutions" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f1f1ec" />
     <meta name="color-scheme" content="light dark" />
     <script>
       // Theme must be resolved before the inline splash styles and body are
@@ -31,7 +31,7 @@
         root.classList.toggle("dark", dark);
         root.style.colorScheme = dark ? "dark" : "light";
         var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute("content", dark ? "#08080a" : "#ffffff");
+        if (themeColor) themeColor.setAttribute("content", dark ? "#0d0e0f" : "#f1f1ec");
       })();
     </script>
     <meta data-static-seo name="robots" content="index, follow, max-image-preview:large" />
@@ -62,15 +62,15 @@
       /* Splash colors mirror the app canvas (--color-ink-100) of the brand palette in
          @tapizlabs/ui theme.css, so the pre-React frames match the first real paint. */
       html {
-        --boot-bg: #f5f7fa;
-        --boot-ink: #101725;
+        --boot-bg: #f1f1ec;
+        --boot-ink: #101112;
         background: var(--boot-bg);
         color: var(--boot-ink);
       }
 
       html.dark {
-        --boot-bg: #0c0c0e;
-        --boot-ink: #fafafa;
+        --boot-bg: #0d0e0f;
+        --boot-ink: #f3f3ee;
       }
 
       body,
@@ -82,7 +82,7 @@
       }
 
       body {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Geist Variable", "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       /* Boot splash, "editorial frame" language (see
@@ -127,51 +127,31 @@
         animation: boot-rise .6s cubic-bezier(.22, 1, .36, 1) both;
       }
 
-      /* The LMS mark traces itself: each stroke draws in, holds and leaves, in ink. */
+      /* The mark writes itself line by line, the way the semester fills up. */
       .boot-splash__mark {
         display: block;
         width: 64px;
         height: 64px;
-        color: var(--boot-ink);
       }
 
       .boot-splash__mark path {
-        stroke-dasharray: 100;
-        stroke-dashoffset: 100;
-        animation: boot-trace 2.4s cubic-bezier(.65, 0, .35, 1) infinite;
+        stroke-dasharray: 100 200;
+        animation: boot-trace 2.4s cubic-bezier(.65, 0, .35, 1) infinite both;
       }
 
-      .boot-splash__mark path + path {
-        animation-delay: .18s;
-      }
+      .boot-splash__mark path:nth-of-type(n + 3) { animation-delay: .16s; }
+      .boot-splash__mark path:nth-of-type(n + 5) { animation-delay: .32s; }
 
       .boot-splash__word {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-        font-size: 34px;
-        font-weight: 400;
+        font-size: 28px;
+        font-weight: 750;
         line-height: 1;
-        letter-spacing: -.04em;
-      }
-
-      .boot-splash__word span {
-        padding: 3px 9px;
-        border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-        border-radius: 999px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 11px;
-        font-weight: 650;
-        letter-spacing: .08em;
+        letter-spacing: -.03em;
       }
 
       .boot-splash__label {
         margin: 0;
-        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-        font-size: 17px;
-        font-style: italic;
-        letter-spacing: -.01em;
+        font-size: 15px;
         opacity: .7;
         animation: boot-rise .6s .12s cubic-bezier(.22, 1, .36, 1) both;
       }
@@ -200,9 +180,10 @@
       }
 
       @keyframes boot-trace {
-        0% { stroke-dashoffset: 100; }
-        42%, 62% { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -100; }
+        0% { stroke-dashoffset: 100; opacity: 0; }
+        8% { opacity: 1; }
+        40%, 70% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: .25; }
       }
       @keyframes boot-progress {
         0% { transform: translateX(-105%); }
@@ -212,7 +193,7 @@
       @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
         .boot-splash__panel, .boot-splash__brandrow, .boot-splash__label, .boot-splash__bar { animation: none; }
-        .boot-splash__mark path { animation: none; stroke-dashoffset: 0; }
+        .boot-splash__mark path { animation: none; }
         .boot-splash__bar > span { animation: none; transform: translateX(100%); }
       }
     </style>
@@ -232,8 +213,8 @@
       <div class="boot-splash__panel" aria-hidden="true"></div>
       <div class="boot-splash__content">
         <div class="boot-splash__brandrow" aria-hidden="true">
-          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path pathLength="100" d="M18 8V34H36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path pathLength="100" d="M30 14L40 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></svg>
-          <span class="boot-splash__word">Tapiz <span>LMS</span></span>
+          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#101112"/><path pathLength="100" d="M12 13L21 16" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 13L27 16" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M12 22L21 25" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 22L27 25" fill="none" stroke="#c6ff3d" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M12 31L21 34" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 31L27 34" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/></svg>
+          <span class="boot-splash__word">Tapiz LMS</span>
         </div>
         <p class="boot-splash__label">Pripremamo vaš radni prostor</p>
         <div class="boot-splash__bar" aria-hidden="true"><span></span></div>

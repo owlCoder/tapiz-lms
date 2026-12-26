@@ -16,12 +16,10 @@
    so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Render on the first paint and avoid a late web-font swap. */
+/* Geist ships with @tapizlabs/ui and swaps in; the system face covers the first paint. */
 :root {
-  --font-body:
-    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display:
-    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
 }
 
 @theme {
@@ -153,32 +151,14 @@ html.dark {
   --chart-axis-color: rgba(161, 161, 170, 0.62);
 }
 
-/* Shared surfaces keep the same softer visual language across every role. */
+/* Shared surfaces keep the same visual language across every role. */
 .card,
-.form-panel {
-  border-radius: 1rem !important;
-  border-color: color-mix(
-    in srgb,
-    var(--color-border) 60%,
-    transparent
-  ) !important;
-  background-color: var(--color-ink-200) !important;
-  box-shadow: var(--tapiz-shadow-sm);
-}
-
+.form-panel,
 .stat-card {
-  border-radius: 0.875rem !important;
-  border-color: color-mix(
-    in srgb,
-    var(--color-border) 55%,
-    transparent
-  ) !important;
-  background-color: color-mix(
-    in srgb,
-    var(--color-ink-200) 82%,
-    var(--color-ink-300)
-  ) !important;
-  box-shadow: var(--tapiz-shadow-sm);
+  border-radius: var(--tapiz-radius-card) !important;
+  border-color: var(--color-border) !important;
+  background-color: var(--color-ink-200) !important;
+  box-shadow: var(--tapiz-card-shadow);
 }
 
 ::view-transition-old(root),
