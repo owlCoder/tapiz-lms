@@ -1,7 +1,10 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
-import { Clipboard, NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
+import { CheckCircle, Clipboard, WarningTriangle } from "@tapizlabs/ui";
+import { GradePath } from "./GradePath";
+import { gradeTotal } from "../models/gradePath";
+import "./score-parts.css";
 import { ScoreBar } from "./ScoreBar";
 import { summarizeSheet } from "../models/summarizeSheet";
 import { effectivePassThreshold } from "../../../utils/scoreSheet";
@@ -27,16 +30,17 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
 
   const { row, columns } = sheet;
   const summary = row ? summarizeSheet(columns, row.computedCells) : null;
+  const total = row ? gradeTotal(columns, row.computedCells) : null;
 
   return (
-    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-2xl border bg-ink-200/75 p-4 shadow-sm outline-none animate-fade-in-up sm:p-5 ${focused ? "border-(--tapiz-selected-border) ring-2 ring-(--tapiz-selected-border)" : "border-border/55"}`}>
+    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`tapiz-card space-y-4 p-4 outline-none animate-fade-in-up sm:p-5 ${focused ? "ring-2 ring-txt-1" : ""}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
             <Clipboard size={17} />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-base font-semibold text-txt-1">{sheet.sheetName}</p>
+            <p className="text-base font-semibold text-txt-1">{sheet.sheetName}</p>
             <p className="mt-0.5 text-xs text-txt-3">{sheet.academicYear}</p>
           </div>
         </div>
@@ -55,77 +59,72 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
         <TableEmptyState size="compact" glyph="grades" message={t("grades.card.notEntered")} />
       )}
 
-      {summary && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-border/50 bg-ink-100/65 p-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-txt-3">{t("grades.card.total")}</p>
-            <p className="text-2xl font-bold text-txt-1">
-              {formatPoints(summary.earned)}
-              <span className="ml-1 text-sm font-normal text-txt-2">/ {formatPoints(summary.max)}</span>
-            </p>
-            <ScoreBar value={summary.earned} max={summary.max} />
-          </div>
-          {summary.requirements > 0 && (
-            <span className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 text-xs font-semibold ${summary.failed === 0 ? "border-good/25 bg-good/10 text-good" : "border-warn/25 bg-warn/10 text-warn"}`}>
-              {summary.failed === 0
-                ? t("grades.card.requirementsMet")
-                : t("grades.card.requirementsMissing", { failed: summary.failed, total: summary.requirements })}
-            </span>
-          )}
+      {total ? (
+        <GradePath total={total} />
+      ) : summary ? (
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-txt-3">{t("grades.card.total")}</p>
+          <p className="text-2xl font-bold text-txt-1">
+            {formatPoints(summary.earned)}
+            <span className="ml-1 text-sm font-normal text-txt-2">/ {formatPoints(summary.max)}</span>
+          </p>
+          <ScoreBar value={summary.earned} max={summary.max} />
         </div>
+      ) : null}
+
+      {summary && summary.requirements > 0 && (
+        <p className={`m-0 text-sm font-semibold ${summary.failed === 0 ? "text-good" : "text-warn"}`}>
+          {summary.failed === 0
+            ? t("grades.card.requirementsMet")
+            : t("grades.card.requirementsMissing", { failed: summary.failed, total: summary.requirements })}
+        </p>
       )}
 
       {row && columns.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {columns.map((col) => {
-            const raw = row.computedCells[col.id] ?? "";
-            const num = parseFloat(raw);
-            const hasValue = (raw !== "" && raw !== "0") || col.type === "text";
-            const isNumeric = col.type !== "text" && !isNaN(num);
-
-            const threshold = effectivePassThreshold(col);
-            const passed = isNumeric && raw !== "" && threshold != null ? num >= threshold : null;
-            const valueColor = !hasValue ? "text-txt-3"
-              : passed === true ? "text-good"
-              : passed === false ? "text-warn"
-              : "text-txt-1";
-
-            const ColIcon = col.type === "number" ? NumberIcon :
-                col.type === "text" ? TextIcon :
-                col.type === "formula" ? FormulaIcon : Table;
-
-            return (
-              <div key={col.id} className={`min-h-25 rounded-2xl border border-border/50 p-3.5 transition-colors ${hasValue ? "bg-ink-100/65" : "bg-ink-300/20"}`}>
-                <div className="mb-2 flex items-center gap-2">
-                  <ColIcon size={14} className="text-txt-3" />
-                  <p className="line-clamp-2 text-xs font-medium text-txt-3">{col.name}</p>
-                </div>
-                <p className={`text-xl font-bold ${valueColor}`}>
-                  {isNumeric && raw !== "" && (
-                    <>
-                      {Number.isInteger(num) ? num : num.toFixed(2)}
-                      {col.maxPoints && <span className="text-xs font-normal text-txt-2 ml-1">/ {col.maxPoints}</span>}
-                    </>
-                  )}
-                  {!isNumeric && raw !== "" && raw}
-                  {!isNumeric && raw === "" && "-"}
-                </p>
-                {passed !== null && (
-                  <span className={`mt-1 inline-block text-xs font-semibold ${passed ? "text-good" : "text-warn"}`}>
-                    {passed ? t("grades.card.passed") : t("grades.card.failed")}
-                  </span>
-                )}
-                {threshold != null && (
-                  <p className="mt-0.5 text-xs text-txt-3">
-                    {t("grades.card.passReq", { threshold: Number.isInteger(threshold) ? threshold : threshold.toFixed(2) })}
-                  </p>
-                )}
-                {isNumeric && col.maxPoints && raw !== "" && (
-                  <ScoreBar value={num} max={col.maxPoints} passThreshold={threshold} />
-                )}
-              </div>
-            );
-          })}
+        <div className="overflow-x-auto">
+          <table className="score-parts">
+            <caption className="sr-only">{t("grades.parts.caption", { sheet: sheet.sheetName })}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t("grades.parts.part")}</th>
+                <th scope="col">{t("grades.parts.earned")}</th>
+                <th scope="col">{t("grades.parts.max")}</th>
+                <th scope="col">{t("grades.parts.requirement")}</th>
+                <th scope="col">{t("grades.parts.state")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {columns.filter((col) => col.type !== "formula").map((col) => {
+                const raw = row.computedCells[col.id] ?? "";
+                const num = parseFloat(raw);
+                const isNumeric = col.type !== "text" && !isNaN(num);
+                const threshold = col.type === "text" ? null : effectivePassThreshold(col);
+                const passed = isNumeric && threshold != null ? num >= threshold : null;
+                return (
+                  <tr key={col.id}>
+                    <th scope="row">{col.name}</th>
+                    <td data-label={t("grades.parts.earned")} className="font-bold">
+                      {isNumeric ? formatPoints(num) : raw || "–"}
+                    </td>
+                    <td data-label={t("grades.parts.max")}>{col.maxPoints ?? "–"}</td>
+                    <td data-label={t("grades.parts.requirement")}>
+                      {threshold != null ? t("grades.card.passReq", { threshold: formatPoints(threshold) }) : "–"}
+                    </td>
+                    <td data-label={t("grades.parts.state")}>
+                      {passed === null ? (
+                        <span className="score-chip">{raw === "" ? t("grades.card.pending") : t("grades.card.evidented")}</span>
+                      ) : (
+                        <span className={`score-chip ${passed ? "is-passed" : "is-failed"}`}>
+                          {passed ? <CheckCircle size={13} aria-hidden /> : <WarningTriangle size={13} aria-hidden />}
+                          {passed ? t("grades.card.passed") : t("grades.card.failed")}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
 

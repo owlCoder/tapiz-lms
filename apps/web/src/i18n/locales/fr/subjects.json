@@ -201,6 +201,25 @@
       "total": "Total",
       "requirementsMet": "Toutes les conditions sont remplies",
       "requirementsMissing": "Conditions non remplies : {{failed}} sur {{total}}"
+    },
+    "path": {
+      "outOf": "sur {{max}} points",
+      "currentGrade": "Le total actuel correspond à la note {{grade}}",
+      "toPass": "Il manque {{points}} pour réussir",
+      "open": "{{points}} encore à obtenir",
+      "target": "Note visée",
+      "reached": "Le total suffit pour la note {{grade}}.",
+      "needed": "La note {{grade}} demande encore {{points}} points.",
+      "outOfReach": "La note {{grade}} demande encore {{points}} points, plus qu’il n’en reste.",
+      "disclaimer": "La note exige aussi le minimum dans chaque partie. Ce total ne remplace pas la décision officielle de l’établissement."
+    },
+    "parts": {
+      "caption": "Parties de la note : {{sheet}}",
+      "part": "Partie",
+      "earned": "Obtenu",
+      "max": "Maximum",
+      "requirement": "Condition",
+      "state": "État"
     }
   },
   "materials": {

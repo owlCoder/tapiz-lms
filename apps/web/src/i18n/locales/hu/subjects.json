@@ -201,6 +201,25 @@
       "total": "Összesen",
       "requirementsMet": "Minden feltétel teljesítve",
       "requirementsMissing": "Nem teljesített feltételek: {{failed}} / {{total}}"
+    },
+    "path": {
+      "outOf": "/ {{max}} pont",
+      "currentGrade": "A jelenlegi összpontszám {{grade}} érdemjegynek felel meg",
+      "toPass": "A sikeres jegyhez még {{points}} pont hiányzik",
+      "open": "még {{points}} pont szerezhető",
+      "target": "Célzott jegy",
+      "reached": "Az összpontszám elég a(z) {{grade}} jegyhez.",
+      "needed": "A(z) {{grade}} jegyhez még {{points}} pont kell.",
+      "outOfReach": "A(z) {{grade}} jegyhez még {{points}} pont kell, ennél kevesebb szerezhető.",
+      "disclaimer": "A jegyhez a részek minimumát is teljesíteni kell. Ez az összeg nem helyettesíti az intézmény hivatalos döntését."
+    },
+    "parts": {
+      "caption": "A jegy részei: {{sheet}}",
+      "part": "Rész",
+      "earned": "Elért",
+      "max": "Maximum",
+      "requirement": "Feltétel",
+      "state": "Állapot"
     }
   },
   "materials": {

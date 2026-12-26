@@ -201,6 +201,25 @@
       "total": "Ukupno",
       "requirementsMet": "Svi uslovi ispunjeni",
       "requirementsMissing": "Neispunjeno uslova: {{failed}} od {{total}}"
+    },
+    "path": {
+      "outOf": "od {{max}} bodova",
+      "currentGrade": "Trenutni zbir odgovara oceni {{grade}}",
+      "toPass": "Do prolazne ocene nedostaje {{points}}",
+      "open": "još je na raspolaganju {{points}}",
+      "target": "Ciljna ocena",
+      "reached": "Zbir je dovoljan za ocenu {{grade}}.",
+      "needed": "Za ocenu {{grade}} potrebno je još {{points}} bodova.",
+      "outOfReach": "Za ocenu {{grade}} potrebno je još {{points}} bodova, više nego što je na raspolaganju.",
+      "disclaimer": "Ocena zahteva i ispunjene uslove po delovima. Prikazani zbir ne zamenjuje zvaničnu odluku ustanove."
+    },
+    "parts": {
+      "caption": "Delovi ocene: {{sheet}}",
+      "part": "Deo",
+      "earned": "Osvojeno",
+      "max": "Najviše",
+      "requirement": "Uslov",
+      "state": "Stanje"
     }
   },
   "materials": {

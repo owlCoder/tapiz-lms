@@ -201,6 +201,25 @@
       "total": "Total",
       "requirementsMet": "All requirements met",
       "requirementsMissing": "Requirements not met: {{failed}} of {{total}}"
+    },
+    "path": {
+      "outOf": "of {{max}} points",
+      "currentGrade": "The total so far corresponds to grade {{grade}}",
+      "toPass": "{{points}} short of a passing grade",
+      "open": "{{points}} still available",
+      "target": "Target grade",
+      "reached": "The total is enough for grade {{grade}}.",
+      "needed": "Grade {{grade}} needs {{points}} more points.",
+      "outOfReach": "Grade {{grade}} needs {{points}} more points, more than is still available.",
+      "disclaimer": "A grade also requires the minimum on each part. This total does not replace the institution’s official decision."
+    },
+    "parts": {
+      "caption": "Grade parts: {{sheet}}",
+      "part": "Part",
+      "earned": "Earned",
+      "max": "Maximum",
+      "requirement": "Requirement",
+      "state": "Status"
     }
   },
   "materials": {

@@ -6,7 +6,6 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { EmptyState, Table } from "@tapizlabs/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
 import { SubjectSection } from "../../../features/grades";
-import { InfoBanner } from "@tapizlabs/ui";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { notificationTargetFocus } from "../../../models/notifications/notificationTarget";
 
@@ -40,8 +39,6 @@ export default function GradesPage() {
               : t("grades.page.noSheets")
           }
         />
-
-        <InfoBanner text={t("grades.page.info")} />
 
         {isLoading ? (
           <PageLoadingState />

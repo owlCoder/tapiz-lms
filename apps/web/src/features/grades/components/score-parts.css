@@ -1,0 +1,18 @@
+.score-parts { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+.score-parts th, .score-parts td { border-bottom: 1px solid var(--tapiz-card-border); padding: 0.625rem 0.75rem; vertical-align: middle; }
+.score-parts thead th { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-txt-3); }
+.score-parts tbody th { font-weight: 700; color: var(--color-txt-1); }
+.score-parts td { color: var(--color-txt-2); }
+.score-chip { display: inline-flex; align-items: center; gap: 0.3125rem; border-radius: 999px; background: var(--color-ink-300); padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 700; color: var(--color-txt-2); white-space: nowrap; }
+.score-chip.is-passed { background: var(--tapiz-lime); color: #101112; }
+.score-chip.is-failed { background: var(--color-tint-peach); color: var(--color-signal-400); }
+
+/* On phones each part is a small block with its labels beside the values. */
+@media (max-width: 639px) {
+  .score-parts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .score-parts, .score-parts tbody, .score-parts tr, .score-parts th, .score-parts td { display: block; }
+  .score-parts tr { border-bottom: 1px solid var(--tapiz-card-border); padding: 0.5rem 0; }
+  .score-parts th, .score-parts td { border: 0; padding: 0.125rem 0; }
+  .score-parts td { display: flex; justify-content: space-between; gap: 1rem; }
+  .score-parts td::before { content: attr(data-label); color: var(--color-txt-3); font-weight: 500; }
+}
