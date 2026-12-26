@@ -120,6 +120,14 @@
 .auth-legal a:hover { color: var(--color-txt-1); text-decoration: underline; }
 
 /* The lime panel. Its text stays ink in both themes. */
+/* Short screens (a 1280x720 laptop): tighten the column so the sign-in page needs no scrolling. */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .auth-column { padding-block: 0.875rem; }
+  .auth-box { padding-block: 1rem; }
+  .auth-card { padding-block: 1.25rem; }
+  .auth-legal { padding-top: 0.625rem; gap: 0.25rem; }
+}
+
 .auth-side {
   display: none;
   position: relative;
