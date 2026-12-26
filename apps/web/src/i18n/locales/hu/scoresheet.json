@@ -100,7 +100,8 @@
     "footerCols": "{{count}} oszlop",
     "footerHidden": "({{count}} rejtett)",
     "editCellHint": "Dupla kattintás a szerkesztéshez",
-    "transferredFrom": "Pontok áthozva innen: {{year}}"
+    "transferredFrom": "Pontok áthozva innen: {{year}}",
+    "average": "Átlag"
   },
   "versionHistory": {
     "restoring": "Verzió visszaállítása...",

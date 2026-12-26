@@ -115,7 +115,7 @@ export function ScoreSheetWorkspaceHeader({
               saveState === "error" ? "bg-warn" : saveState === "saving" ? "animate-pulse bg-amber-400" : "bg-emerald-400"
             }`}
           />
-          {t(`workspace.save.${saveState}`)}
+          <span className="sr-only sm:not-sr-only">{t(`workspace.save.${saveState}`)}</span>
         </div>
         {fullscreenAvailable && (
           <Button

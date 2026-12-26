@@ -10,6 +10,8 @@ interface Props {
   isText: boolean;
   isReadOnly?: boolean;
   isSelected: boolean;
+  maxPoints: number | null;
+  passThreshold: number | null;
   rowId: number;
   colId: number;
   isEditing: boolean;
@@ -20,7 +22,7 @@ interface Props {
   onNavigate: (rowId: number, colId: number, dir: CellNavDirection) => void;
 }
 
-export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSelected, rowId, colId, isEditing, onSave, onStartEdit, onSelect, onStopEdit, onNavigate }: Props) => {
+export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSelected, maxPoints, passThreshold, rowId, colId, isEditing, onSave, onStartEdit, onSelect, onStopEdit, onNavigate }: Props) => {
   const [draft, setDraft] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -63,23 +65,30 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
     inputRef.current?.select();
   }, [isEditing]);
 
+  // The bar shows the points against the column's maximum; red only under a threshold the teacher set.
+  const parsed = isText ? Number.NaN : numVal(value);
+  const points = Number.isFinite(parsed) ? parsed : null;
+  const share = points != null && maxPoints ? Math.min(100, Math.max(0, (points / maxPoints) * 100)) : null;
+  const failed = points != null && passThreshold != null && points < passThreshold;
+
   if (isFormula) {
-    const n = numVal(value);
+    const n = points;
     return (
       <td
-        className="border-b border-r border-border/55 bg-ink-300/40 px-3 py-2.5 text-center text-xs outline-none"
+        className={`sheet-score is-formula px-3 py-2.5 text-center outline-none ${failed ? "is-failed" : ""}`}
         data-selected={isSelected ? "true" : undefined}
         tabIndex={isSelected ? 0 : -1}
         onClick={() => onSelect(rowId, colId)}
       >
-        <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
+        <span className="font-bold">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
+        {share != null && <i style={{ width: `${share}%` }} aria-hidden="true" />}
       </td>
     );
   }
 
   return (
     <td
-      className={`border-b border-r border-border/55 px-0 py-0 text-xs outline-none transition-colors ${isEditing ? "bg-primary-300/8" : ""}`}
+      className={`${isText ? "" : "sheet-score"} px-0 py-0 outline-none ${failed ? "is-failed" : ""}`}
       data-selected={isSelected ? "true" : undefined}
       tabIndex={isSelected ? 0 : -1}
       onClick={() => onSelect(rowId, colId)}
@@ -127,12 +136,15 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
           />
         )
       ) : (
-        <div
-          className={`px-3 py-2.5 cursor-default min-h-9 ${!value ? "text-txt-4" : "text-txt-2"}`}
-          style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
-        >
-          {value || "-"}
-        </div>
+        <>
+          <div
+            className={`min-h-9 cursor-default px-3 py-2.5 ${isText ? "text-xs" : "text-center font-semibold"} ${!value ? "text-txt-4" : "text-txt-1"}`}
+            style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
+          >
+            {value || "-"}
+          </div>
+          {share != null && <i style={{ width: `${share}%` }} aria-hidden="true" />}
+        </>
       )}
     </td>
   );

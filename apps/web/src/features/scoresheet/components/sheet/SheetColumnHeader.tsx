@@ -56,7 +56,7 @@ export const ColHeader = memo(({
     col.type === "formula" ? FormulaIcon :
       col.type === "text" ? TextIcon : NumberIcon;
   // Column type is a category, not a status: only computed columns get the accent.
-  const typeColor = col.type === "formula" ? "text-primary-300" : "text-txt-3";
+  const typeColor = col.type === "formula" ? "sheet-head-mark" : "sheet-head-muted";
   const typeTooltip = t(`columnTypeTooltip.${col.type}`);
 
   return (
@@ -66,15 +66,15 @@ export const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`select-none border-b border-r border-border/55 bg-ink-100/80 px-0 py-0 text-left font-medium text-txt-2 text-xs whitespace-nowrap transition-all backdrop-blur-sm ${dragging ? "opacity-40 bg-tint-lavender" : ""}`}
+      className={`select-none px-0 py-0 text-left whitespace-nowrap ${dragging ? "opacity-40" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2.5">
         {}
         {isSorted
           ? (sortDir === "asc"
-            ? <ChevronUp size={11} className="text-primary-300 shrink-0" />
-            : <ChevronDown size={11} className="text-primary-300 shrink-0" />)
+            ? <ChevronUp size={11} className="sheet-head-mark shrink-0" />
+            : <ChevronDown size={11} className="sheet-head-mark shrink-0" />)
           : <ChevronUp size={11} className="opacity-30 shrink-0" />
         }
 
@@ -97,7 +97,7 @@ export const ColHeader = memo(({
               if (e.key === "Escape") { setVal(col.name); setEditing(false); }
             }}
             onClick={e => e.stopPropagation()}
-            className="flex-1 min-w-0 bg-ink-100 border border-primary-400 rounded px-1 py-0 text-xs outline-none"
+            className="flex-1 min-w-0 rounded px-1 py-0 text-xs outline-none"
           />
         ) : (
           <span
@@ -110,13 +110,13 @@ export const ColHeader = memo(({
 
         {}
         {col.maxPoints != null && (
-          <span className="text-3xs text-txt-3 shrink-0">/{col.maxPoints}</span>
+          <span className="sheet-max shrink-0">/{col.maxPoints}</span>
         )}
 
         {}
         {withheldReason && (
           <Tooltip text={withheldReason} position="bottom">
-            <span className="shrink-0 text-txt-3">
+            <span className="sheet-head-muted shrink-0">
               <EyeOff size={11} aria-label={withheldReason} />
             </span>
           </Tooltip>
@@ -128,14 +128,14 @@ export const ColHeader = memo(({
             <button
               onClick={() => setMenu(v => !v)}
               aria-label={t("columnOptions")}
-              className="w-5 h-5 flex items-center justify-center rounded hover:bg-ink-200 text-txt-3 hover:text-txt-1 transition-colors"
+              className="sheet-head-button flex h-5 w-5 items-center justify-center rounded"
             >
               <Edit size={12} />
             </button>
           </Tooltip>
 
           {menu && (
-            <div className="absolute right-0 top-full mt-1 z-50 bg-ink-100 border border-border rounded-lg shadow-xl w-48 text-xs p-1">
+            <div className="tapiz-card absolute right-0 top-full z-50 mt-1 w-48 p-1 text-xs">
               <button
                 className="w-full text-left px-3 py-2 hover:bg-ink-200 flex items-center gap-2 text-txt-2 hover:text-txt-1 transition-colors rounded-md"
                 onClick={() => { setEditing(true); setMenu(false); }}

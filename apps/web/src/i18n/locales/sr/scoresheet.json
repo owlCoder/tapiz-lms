@@ -100,7 +100,8 @@
     "footerCols": "{{count}} kolona",
     "footerHidden": "({{count}} skriveno)",
     "editCellHint": "Dvaput kliknite da promenite",
-    "transferredFrom": "Poeni preneti iz {{year}}"
+    "transferredFrom": "Poeni preneti iz {{year}}",
+    "average": "Prosek"
   },
   "versionHistory": {
     "restoring": "Vraćanje verzije...",

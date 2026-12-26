@@ -100,7 +100,8 @@
     "footerCols": "{{count}} colonnes",
     "footerHidden": "({{count}} masquées)",
     "editCellHint": "Double-cliquez pour modifier",
-    "transferredFrom": "Points reportés de {{year}}"
+    "transferredFrom": "Points reportés de {{year}}",
+    "average": "Moyenne"
   },
   "versionHistory": {
     "restoring": "Restauration en cours...",

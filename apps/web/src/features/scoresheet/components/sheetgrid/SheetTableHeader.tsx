@@ -42,7 +42,7 @@ export function SheetTableHeader({
       <tr>
         {}
         <th
-          className="scoresheet-frozen-student z-20 cursor-pointer select-none border-b border-r border-border/55 bg-ink-100 px-3 py-2.5 text-left text-xs font-medium text-txt-2"
+          className="scoresheet-frozen-student z-20 cursor-pointer select-none px-3 py-2.5 text-left"
           onClick={handleStudentSort}
         >
           <div className="flex items-center gap-1">
@@ -53,7 +53,7 @@ export function SheetTableHeader({
 
         {}
         <th
-          className="scoresheet-frozen-index z-20 cursor-pointer select-none whitespace-nowrap border-b border-r border-border/55 bg-ink-100 px-3 py-2.5 text-left text-xs font-medium text-txt-2"
+          className="scoresheet-frozen-index z-20 cursor-pointer select-none whitespace-nowrap px-3 py-2.5 text-left"
           onClick={handleIndexSort}
         >
           <div className="flex items-center gap-1">
@@ -82,7 +82,7 @@ export function SheetTableHeader({
         ))}
 
         {deleteEnabled && (
-          <th className="select-none border-b border-r border-border/55 bg-ink-100/80 px-3 py-2.5 text-center text-xs font-medium text-txt-2 whitespace-nowrap backdrop-blur-sm">
+          <th className="select-none px-3 py-2.5 text-center whitespace-nowrap">
             {t("grid.deleteColHeader")}
           </th>
         )}

@@ -714,8 +714,9 @@ html:root, html:root:not(.dark), html:root.dark {
   }
 
   table { color: var(--tapiz-text-secondary) !important; }
-  thead, thead tr { background-color: var(--color-ink-300) !important; }
-  thead th {
+  /* A table with its own skin (the score grid) says so with data-table-skin="custom". */
+  :where(table:not([data-table-skin="custom"])) thead, :where(table:not([data-table-skin="custom"])) thead tr { background-color: var(--color-ink-300) !important; }
+  :where(table:not([data-table-skin="custom"])) thead th {
     background-color: var(--color-ink-300) !important;
     color: var(--tapiz-text-primary) !important;
     border-color: var(--tapiz-edge-soft) !important;
@@ -724,10 +725,10 @@ html:root, html:root:not(.dark), html:root.dark {
     letter-spacing: 0;
     font-weight: 750;
   }
-  tbody tr { background-color: var(--tapiz-bg-surface) !important; border-color: var(--tapiz-border-subtle) !important; }
-  tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--tapiz-bg-surface-muted) 36%, var(--tapiz-bg-surface)) !important; }
-  tbody tr:hover { background-color: var(--tapiz-bg-surface-muted) !important; }
-  tbody td, tbody th { color: var(--tapiz-text-secondary) !important; border-color: var(--tapiz-border-subtle) !important; }
+  :where(table:not([data-table-skin="custom"])) tbody tr { background-color: var(--tapiz-bg-surface) !important; border-color: var(--tapiz-border-subtle) !important; }
+  :where(table:not([data-table-skin="custom"])) tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--tapiz-bg-surface-muted) 36%, var(--tapiz-bg-surface)) !important; }
+  :where(table:not([data-table-skin="custom"])) tbody tr:hover { background-color: var(--tapiz-bg-surface-muted) !important; }
+  :where(table:not([data-table-skin="custom"])) tbody td, :where(table:not([data-table-skin="custom"])) tbody th { color: var(--tapiz-text-secondary) !important; border-color: var(--tapiz-border-subtle) !important; }
 
   .bg-white { background-color: var(--tapiz-bg-surface) !important; }
   .border-gray-100 { border-color: var(--tapiz-border-subtle) !important; }

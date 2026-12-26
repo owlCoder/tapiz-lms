@@ -67,8 +67,8 @@ export function ScoreSheetWorkspace({
     <section
       data-scoresheet-workspace="true"
       aria-busy={contentLoading}
-      className={`${fullscreenTransitionClassName} scoresheet-workspace relative flex min-h-0 w-full flex-col overflow-hidden border border-border/55 bg-ink-100 shadow-sm ${
-        isFullscreen ? "scoresheet-workspace--viewport" : "rounded-2xl"
+      className={`${fullscreenTransitionClassName} scoresheet-workspace relative flex min-h-0 w-full flex-col overflow-hidden bg-ink-100 ${
+        isFullscreen ? "scoresheet-workspace--viewport" : "tapiz-card rounded-2xl"
       }`}
     >
       <ScoreSheetWorkspaceHeader

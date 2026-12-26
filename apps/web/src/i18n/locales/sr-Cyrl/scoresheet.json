@@ -100,7 +100,8 @@
     "footerCols": "{{count}} колона",
     "footerHidden": "({{count}} скривено)",
     "editCellHint": "Двапут кликните да промените",
-    "transferredFrom": "Поени пренети из {{year}}"
+    "transferredFrom": "Поени пренети из {{year}}",
+    "average": "Просек"
   },
   "versionHistory": {
     "restoring": "Враћање верзије...",

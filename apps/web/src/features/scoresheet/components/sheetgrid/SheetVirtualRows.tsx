@@ -120,9 +120,9 @@ export function SheetVirtualRows({
             key={row.id}
             data-index={virtualRow.index}
             ref={virtualizer.measureElement}
-            className={`group transition-colors hover:bg-(--tapiz-selected-soft) ${isOdd ? "bg-ink-200/25" : ""}`}
+            className={`group ${isOdd ? "is-odd" : ""}`}
           >
-            <td className={`scoresheet-frozen-student border-b border-r border-border/55 px-0 py-0 ${isOdd ? "bg-ink-200" : "bg-ink-100"}`}>
+            <td className="scoresheet-frozen-student px-0 py-0 font-bold">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
@@ -138,7 +138,7 @@ export function SheetVirtualRows({
                 />
               </div>
             </td>
-            <td className={`scoresheet-frozen-index border-b border-r border-border/55 px-0 py-0 ${isOdd ? "bg-ink-200" : "bg-ink-100"}`}>
+            <td className="scoresheet-frozen-index px-0 py-0 font-mono">
               <InlineTextCell
                 value={row.indexNumber}
                 isReadOnly={isReadOnly}
@@ -158,6 +158,8 @@ export function SheetVirtualRows({
                 isReadOnly={isReadOnly}
                 isEditing={editCell?.rowId === row.id && editCell?.colId === col.id}
                 isSelected={selectedCell?.rowId === row.id && selectedCell?.colId === col.id}
+                maxPoints={col.maxPoints}
+                passThreshold={col.passThreshold}
                 onSave={onCellSave}
                 onStartEdit={onStartEditCell}
                 onSelect={onSelectCell}
@@ -166,14 +168,14 @@ export function SheetVirtualRows({
               />
             ))}
             {deleteEnabled && (
-              <td className="border-b border-border/55 px-2 py-2 flex items-center justify-center">
+              <td className="px-2 py-2 text-center">
                 <button
                   type="button"
                   onClick={() => onDeleteRow(row.id)}
                   disabled={isReadOnly}
                   title={t("confirm.deleteRowTitle")}
                   aria-label={t("confirm.deleteRowTitle")}
-                  className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded-md text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mx-auto flex h-5 w-5 items-center justify-center rounded-md text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <X size={14} />
                 </button>

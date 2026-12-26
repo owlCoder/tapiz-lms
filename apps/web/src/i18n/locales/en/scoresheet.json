@@ -100,7 +100,8 @@
     "footerCols": "{{count}} columns",
     "footerHidden": "({{count}} hidden)",
     "editCellHint": "Double-click to edit",
-    "transferredFrom": "Points carried over from {{year}}"
+    "transferredFrom": "Points carried over from {{year}}",
+    "average": "Average"
   },
   "versionHistory": {
     "restoring": "Restoring version...",

@@ -113,7 +113,7 @@ describe("SheetGrid", () => {
       />,
     );
 
-    const scoreCell = getByText("9").closest("td");
+    const scoreCell = getByText("9", { ignore: "tfoot *" }).closest("td");
     expect(scoreCell).not.toBeNull();
     fireEvent.click(scoreCell!);
 
@@ -155,7 +155,7 @@ describe("SheetGrid", () => {
       <SheetGrid {...commonProps} rows={twoRowSheet.rows} />,
     );
 
-    fireEvent.doubleClick(getByText("9").closest("td")!);
+    fireEvent.doubleClick(getByText("9", { ignore: "tfoot *" }).closest("td")!);
     fireEvent.change(getByDisplayValue("9"), { target: { value: "1" } });
     fireEvent.blur(getByDisplayValue("1"));
     rerender(<SheetGrid {...commonProps} rows={[secondRow, sheet.rows[0]]} />);

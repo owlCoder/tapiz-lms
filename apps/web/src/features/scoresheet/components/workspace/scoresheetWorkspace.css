@@ -91,7 +91,7 @@
 
 .scoresheet-workspace-tabs button {
   border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   background: transparent;
   color: var(--color-txt-3);
   padding: 0.45rem 0.8rem;
@@ -107,9 +107,9 @@
 }
 
 .scoresheet-workspace-tabs button.is-active {
-  border-color: var(--tapiz-selected-border);
-  background: var(--tapiz-selected-soft);
-  color: var(--color-txt-1);
+  border-color: var(--color-txt-1);
+  background: var(--color-txt-1);
+  color: var(--color-ink-200);
 }
 
 .scoresheet-command-panel {
@@ -241,8 +241,76 @@
 }
 
 .scoresheet-grid-surface {
-  background: var(--color-ink-100);
+  background: var(--color-ink-200);
 }
+
+/* The score grid: an ink head, a bar under every score and the class average pinned below. */
+.scoresheet-grid {
+  --sheet-head: #101112;
+  --sheet-head-text: #ffffff;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+html.dark .scoresheet-grid { --sheet-head: #2a2c2e; }
+
+.scoresheet-grid :is(th, td) {
+  border-right: 1px solid var(--tapiz-edge-soft);
+  border-bottom: 1px solid var(--tapiz-edge-soft);
+}
+
+.scoresheet-grid thead th {
+  background: var(--sheet-head);
+  color: var(--sheet-head-text);
+  border-color: rgb(255 255 255 / 0.14);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.scoresheet-grid thead th svg:not(.tapiz-card svg) { color: inherit; }
+.scoresheet-grid thead .sheet-head-mark { color: var(--tapiz-lime); }
+.scoresheet-grid thead .sheet-head-muted { color: rgb(255 255 255 / 0.62); }
+.scoresheet-grid thead .sheet-head-button { color: rgb(255 255 255 / 0.62); cursor: pointer; }
+.scoresheet-grid thead .sheet-head-button:hover { background: rgb(255 255 255 / 0.14); color: #fff; }
+.scoresheet-grid thead input { background: #fff; color: var(--tapiz-ink); }
+.scoresheet-grid thead .tapiz-card { color: var(--color-txt-1); font-weight: 600; }
+.sheet-max { border-radius: 999px; background: var(--tapiz-lime); padding: 0 0.4375rem; color: var(--tapiz-ink); font-size: 0.6875rem; font-weight: 750; line-height: 1.125rem; }
+
+.scoresheet-grid tbody tr { background: var(--color-ink-200); }
+.scoresheet-grid tbody tr.is-odd { background: color-mix(in srgb, var(--color-ink-100) 62%, var(--color-ink-200)); }
+.scoresheet-grid tbody td { color: var(--color-txt-1); }
+.scoresheet-grid tbody .scoresheet-frozen-student,
+.scoresheet-grid tbody .scoresheet-frozen-index { background: var(--color-ink-200); }
+.scoresheet-grid tbody tr.is-odd :is(.scoresheet-frozen-student, .scoresheet-frozen-index) { background: color-mix(in srgb, var(--color-ink-100) 62%, var(--color-ink-200)); }
+.scoresheet-grid tbody tr:hover,
+.scoresheet-grid tbody tr:hover :is(.scoresheet-frozen-student, .scoresheet-frozen-index) { background: var(--tapiz-lime-soft); }
+
+.scoresheet-grid td.sheet-score { position: relative; font-size: 0.875rem; }
+.scoresheet-grid td.sheet-score > i { position: absolute; bottom: 0.25rem; left: 0.75rem; height: 0.1875rem; max-width: calc(100% - 1.5rem); border-radius: 999px; background: var(--color-txt-1); opacity: 0.55; pointer-events: none; }
+.scoresheet-grid td.sheet-score.is-formula { background: color-mix(in srgb, var(--tapiz-lime) 22%, transparent); }
+.scoresheet-grid td.sheet-score.is-failed { background: color-mix(in srgb, var(--color-warn) 10%, transparent); color: var(--color-warn); }
+.scoresheet-grid td.sheet-score.is-failed div { color: var(--color-warn); }
+.scoresheet-grid td.sheet-score.is-failed > i { background: var(--color-warn); opacity: 1; }
+
+.scoresheet-grid td[data-selected="true"] {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px var(--color-txt-1), inset 0 0 0 4px var(--tapiz-lime);
+}
+
+.scoresheet-grid tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  border-top: 2px solid var(--tapiz-edge);
+  background: var(--color-ink-300);
+  padding: 0.4375rem 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-txt-3);
+}
+.scoresheet-grid tfoot td strong { display: block; font-size: 0.875rem; font-weight: 800; color: var(--color-txt-1); }
+.scoresheet-grid tfoot td.scoresheet-frozen-student { z-index: 26; text-align: left; font-weight: 750; color: var(--color-txt-1); }
+.scoresheet-grid tfoot td.scoresheet-frozen-index { z-index: 26; }
 
 @keyframes scoresheet-command-panel-in {
   from { opacity: 0; transform: translateY(-0.2rem); }
@@ -271,18 +339,6 @@
 thead .scoresheet-frozen-student,
 thead .scoresheet-frozen-index {
   z-index: 25;
-}
-
-tbody tr:hover .scoresheet-frozen-student,
-tbody tr:hover .scoresheet-frozen-index {
-  background: color-mix(in srgb, var(--color-ink-300) 70%, var(--color-ink-100));
-}
-
-.scoresheet-grid td[data-selected="true"] {
-  position: relative;
-  z-index: 1;
-  background: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-100));
-  box-shadow: inset 0 0 0 2px var(--color-primary-300);
 }
 
 @media (min-width: 768px) {
