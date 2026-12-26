@@ -1,14 +1,10 @@
 {
   "navbar": {
     "menu": "Menü",
-    "products": "Termékek",
-    "solutions": "Megoldások",
     "features": "Funkciók",
-    "pricing": "Árak",
     "faq": "Gyik",
     "productTour": "Demó kipróbálása",
     "status": "Rendszerállapot",
-    "statusShort": "Állapot",
     "login": "Bejelentkezés",
     "dashboard": "Irányítópult →",
     "closeMenu": "Menü bezárása",
@@ -17,63 +13,9 @@
     "roles": "Szerepkörök"
   },
   "hero": {
-    "eyebrow": "Oktatási intézmények számára",
-    "badge": "Tapiz LMS iskolák, főiskolák és egyetemek számára",
-    "headlinePrefix": "Digitális oktatás,",
-    "headlineHighlight": "egyetlen helyen megszervezve.",
-    "headlineSuffix": "Kevesebb adminisztráció. Több idő a minőségi oktatásra.",
-    "description": "A Tapiz LMS egyetlen összekapcsolt rendszerben egyesíti a kurzuskezelést, a jelenléti nyilvántartást, az értékelést, a tananyagokat, a kommunikációt, a kvízeket és az analitikát. Az oktatók hatékonyabban vezetik kurzusaikat, a hallgatók pontosan látják feladataikat, az intézmények pedig megbízható és ellenőrizhető nyilvántartást kapnak, weben és az Android-alkalmazásban.",
-    "ctaIntegration": "A platform működése",
     "goToDashboard": "Irányítópult megnyitása",
     "createAccount": "Ingyenes kezdés",
-    "haveAccount": "Már van fiókom",
-    "ctaPlayStore": "Letöltés a Google Playről",
-    "mockup": {
-      "kpiStudents": "Aktív hallgatók",
-      "kpiAttendance": "Jelenléti arány",
-      "kpiSubjects": "Aktív kurzusok",
-      "chartLabel": "Jelenlét a szemeszter során",
-      "rowBadge": "Rögzítve",
-      "floatQr": "Jelenlét megerősítve",
-      "floatSynced": "Adatok szinkronizálva"
-    },
-    "cards": [
-      {
-        "stat": "6",
-        "statLabel": "összekapcsolt oktatási folyamat",
-        "title": "A kurzustervezéstől a mérhető eredményekig",
-        "body": "Egységes munkatér oktatóknak, tanársegédeknek, hallgatóknak és az adminisztrációnak.",
-        "points": [
-          "Gyors és ellenőrizhető QR-jelenléti nyilvántartás",
-          "Központosított pontozás és értékelés",
-          "Tananyagok, közlemények, értesítések és határidők",
-          "Kvízek, űrlapok és valós idejű analitika"
-        ],
-        "ctaLabel": "Funkciók felfedezése"
-      },
-      {
-        "stat": "1",
-        "statLabel": "biztonságos fiók a teljes Tapiz ökoszisztémához",
-        "title": "Egy platform, amely együtt fejlődik az intézménnyel",
-        "body": "Kapcsolja össze a legfontosabb eszközöket duplikált fiókok, ismételt adatbevitel és elszigetelt rendszerek nélkül.",
-        "points": [
-          "Egyszeri bejelentkezés a Tapiz Identity segítségével",
-          "Docs, Decks, Forms és egyetemi Mail az LMS mellett",
-          "Boards és Whiteboard a strukturált együttműködéshez",
-          "Közös biztonsági szabályok és hozzáférés-vezérlés"
-        ],
-        "ctaLabel": "Intézményi megoldás felfedezése"
-      }
-    ],
-    "proofTitle": "Egy fiók a teljes Tapizhoz",
-    "proofLink": "Az ökoszisztéma megtekintése",
-    "wordmark": "Oktatás",
-    "lede": "QR-kódos jelenlét, zárthelyi pontszámok és anyagok minden órához. Oktatóknak és hallgatóknak, weben és Androidon.",
-    "metaTitle": "Webes és Android alkalmazás",
-    "metaSub": "Ugyanaz a fiók minden eszközön",
-    "metaLanguages": "4 nyelv",
-    "tour": "Platformbemutató megtekintése",
-    "logosLabel": "A Tapiz ökoszisztéma termékei"
+    "haveAccount": "Már van fiókom"
   },
   "pricing": {
     "badge": "árazás",
@@ -258,7 +200,7 @@
     "contents": "Tartalom"
   },
   "home": {
-    "seoTitle": "Tapiz LMS — az egész félév egy helyen",
+    "seoTitle": "Tapiz LMS: az egész félév egy helyen",
     "title": "Az egész félév egy helyen",
     "lead": "Jelenlét, pontok, tananyagok, kvízek, határidők és értesítések iskoláknak, karoknak és egyetemeknek. A hallgató látja, mi következik, az oktató egyszer rögzít, az intézmény pedig ellenőrizhető nyilvántartást kap.",
     "signIn": "Bejelentkezés",

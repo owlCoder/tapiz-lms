@@ -1,14 +1,10 @@
 {
   "navbar": {
     "menu": "Menu",
-    "products": "Produits",
-    "solutions": "Solutions",
     "features": "Fonctionnalités",
-    "pricing": "Tarifs",
     "faq": "FAQ",
     "productTour": "Essayer la démo",
     "status": "État du système",
-    "statusShort": "État",
     "login": "Se connecter",
     "dashboard": "Tableau de bord →",
     "closeMenu": "Fermer le menu",
@@ -17,63 +13,9 @@
     "roles": "Rôles"
   },
   "hero": {
-    "eyebrow": "Conçu pour les établissements d’enseignement",
-    "badge": "Tapiz LMS pour les écoles, facultés et universités",
-    "headlinePrefix": "L’enseignement numérique,",
-    "headlineHighlight": "organisé au même endroit.",
-    "headlineSuffix": "Moins d’administration. Plus de temps pour un enseignement de qualité.",
-    "description": "Tapiz LMS réunit la gestion des cours, le suivi des présences, l’évaluation, les ressources pédagogiques, la communication, les quiz et l’analyse au sein d’un système unifié. Les équipes pédagogiques gèrent leurs cours plus efficacement, les étudiants disposent d’une vision claire de leurs obligations et les établissements bénéficient de données fiables et vérifiables, sur le web comme dans l’application Android.",
-    "ctaIntegration": "Découvrir la plateforme",
     "goToDashboard": "Ouvrir le tableau de bord",
     "createAccount": "Commencer gratuitement",
-    "haveAccount": "J’ai déjà un compte",
-    "ctaPlayStore": "Télécharger sur Google Play",
-    "mockup": {
-      "kpiStudents": "Étudiants actifs",
-      "kpiAttendance": "Taux de présence",
-      "kpiSubjects": "Cours actifs",
-      "chartLabel": "Présence au cours du semestre",
-      "rowBadge": "Enregistré",
-      "floatQr": "Présence confirmée",
-      "floatSynced": "Données synchronisées"
-    },
-    "cards": [
-      {
-        "stat": "6",
-        "statLabel": "processus pédagogiques connectés",
-        "title": "De la planification des cours aux résultats mesurables",
-        "body": "Un espace de travail unifié pour les enseignants, assistants, étudiants et équipes administratives.",
-        "points": [
-          "Suivi des présences par QR, rapide et vérifiable",
-          "Notation et évaluation centralisées",
-          "Ressources, annonces, notifications et échéances",
-          "Quiz, formulaires et analyses en temps réel"
-        ],
-        "ctaLabel": "Explorer les fonctionnalités"
-      },
-      {
-        "stat": "1",
-        "statLabel": "compte sécurisé pour tout l’écosystème Tapiz",
-        "title": "Une plateforme qui évolue avec votre établissement",
-        "body": "Connectez vos outils essentiels sans comptes en double, ressaisie de données ni systèmes isolés.",
-        "points": [
-          "Authentification unique avec Tapiz Identity",
-          "Docs, Decks, Forms et Mail universitaire intégrés au LMS",
-          "Boards et Whiteboard pour une collaboration structurée",
-          "Politiques de sécurité et contrôles d’accès partagés"
-        ],
-        "ctaLabel": "Découvrir la solution institutionnelle"
-      }
-    ],
-    "proofTitle": "Un seul compte pour tout Tapiz",
-    "proofLink": "Découvrir l'écosystème",
-    "wordmark": "Cours",
-    "lede": "Présence par QR code, notes de partiels et supports pour chaque séance. Pour les enseignants et les étudiants, sur le web et sur Android.",
-    "metaTitle": "Application web et Android",
-    "metaSub": "Le même compte sur chaque appareil",
-    "metaLanguages": "4 langues",
-    "tour": "Faire la visite de la plateforme",
-    "logosLabel": "Produits de l'écosystème Tapiz"
+    "haveAccount": "J’ai déjà un compte"
   },
   "pricing": {
     "badge": "tarifs",
@@ -258,7 +200,7 @@
     "contents": "Sommaire"
   },
   "home": {
-    "seoTitle": "Tapiz LMS — tout le semestre au même endroit",
+    "seoTitle": "Tapiz LMS: tout le semestre au même endroit",
     "title": "Tout le semestre au même endroit",
     "lead": "Présence, points, supports, quiz, échéances et notifications pour les écoles, facultés et universités. L’étudiant voit ce qui suit, l’enseignant saisit une fois et l’établissement garde un registre vérifiable.",
     "signIn": "Se connecter",

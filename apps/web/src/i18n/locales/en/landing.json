@@ -1,14 +1,10 @@
 {
   "navbar": {
     "menu": "Menu",
-    "products": "Products",
-    "solutions": "Solutions",
     "features": "Features",
-    "pricing": "Pricing",
     "faq": "FAQ",
     "productTour": "Try the demo",
     "status": "System status",
-    "statusShort": "Status",
     "login": "Sign in",
     "dashboard": "Dashboard →",
     "closeMenu": "Close menu",
@@ -17,63 +13,9 @@
     "roles": "Roles"
   },
   "hero": {
-    "eyebrow": "Built for educational institutions",
-    "badge": "Tapiz LMS for schools, colleges and universities",
-    "headlinePrefix": "Digital learning,",
-    "headlineHighlight": "organized in one place.",
-    "headlineSuffix": "Less administration. More time for high-quality teaching.",
-    "description": "Tapiz LMS unifies course management, attendance, assessment, learning materials, communication, quizzes and analytics in one connected system. Educators manage courses more efficiently, students see exactly what is expected, and institutions gain reliable, auditable records, on the web and in the Android app.",
-    "ctaIntegration": "See the platform in action",
     "goToDashboard": "Open dashboard",
     "createAccount": "Start for free",
-    "haveAccount": "I already have an account",
-    "ctaPlayStore": "Get it on Google Play",
-    "mockup": {
-      "kpiStudents": "Active students",
-      "kpiAttendance": "Attendance rate",
-      "kpiSubjects": "Active courses",
-      "chartLabel": "Attendance across the semester",
-      "rowBadge": "Recorded",
-      "floatQr": "Attendance confirmed",
-      "floatSynced": "Data synchronized"
-    },
-    "cards": [
-      {
-        "stat": "6",
-        "statLabel": "connected teaching workflows",
-        "title": "From course planning to measurable outcomes",
-        "body": "One unified workspace for educators, teaching assistants, students and administration.",
-        "points": [
-          "Fast, verifiable QR attendance tracking",
-          "Centralized scoring and assessment",
-          "Materials, announcements, notifications and deadlines",
-          "Quizzes, forms and real-time analytics"
-        ],
-        "ctaLabel": "Explore the features"
-      },
-      {
-        "stat": "1",
-        "statLabel": "secure account for the entire Tapiz ecosystem",
-        "title": "One platform that grows with your institution",
-        "body": "Connect essential tools without duplicate accounts, repeated data entry or disconnected systems.",
-        "points": [
-          "Single sign-on through Tapiz Identity",
-          "Docs, Decks, Forms and university Mail alongside LMS",
-          "Boards and Whiteboard for structured collaboration",
-          "Shared security policies and access control"
-        ],
-        "ctaLabel": "Explore the institutional solution"
-      }
-    ],
-    "proofTitle": "One account for all of Tapiz",
-    "proofLink": "Explore the ecosystem",
-    "wordmark": "Teaching",
-    "lede": "QR attendance, midterm scores and materials for every class. For teaching staff and students, on the web and on Android.",
-    "metaTitle": "Web and Android app",
-    "metaSub": "The same account on every device",
-    "metaLanguages": "4 languages",
-    "tour": "Take the platform tour",
-    "logosLabel": "Tapiz ecosystem products"
+    "haveAccount": "I already have an account"
   },
   "pricing": {
     "badge": "pricing",
@@ -258,7 +200,7 @@
     "contents": "Contents"
   },
   "home": {
-    "seoTitle": "Tapiz LMS — the whole semester in one place",
+    "seoTitle": "Tapiz LMS: the whole semester in one place",
     "title": "The whole semester in one place",
     "lead": "Attendance, points, materials, quizzes, deadlines and notifications for schools, faculties and universities. Students see what comes next, teachers enter things once, and the institution keeps a record it can check.",
     "signIn": "Sign in",

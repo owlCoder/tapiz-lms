@@ -1,14 +1,10 @@
 {
   "navbar": {
     "menu": "Meni",
-    "products": "Proizvodi",
-    "solutions": "Rešenja",
     "features": "Funkcionalnosti",
-    "pricing": "Cenovnik",
     "faq": "FAQ",
     "productTour": "Isprobaj demo",
     "status": "Status sistema",
-    "statusShort": "Status",
     "login": "Prijava",
     "dashboard": "Kontrolna tabla →",
     "closeMenu": "Zatvori meni",
@@ -17,63 +13,9 @@
     "roles": "Uloge"
   },
   "hero": {
-    "eyebrow": "Za obrazovne ustanove",
-    "badge": "Tapiz LMS za škole, fakultete i univerzitete",
-    "headlinePrefix": "Digitalna nastava,",
-    "headlineHighlight": "organizovana na jednom mestu.",
-    "headlineSuffix": "Manje administracije. Više vremena za kvalitetnu nastavu.",
-    "description": "Tapiz LMS povezuje upravljanje nastavom, evidenciju prisustva, bodovanje, materijale, komunikaciju, kvizove i analitiku u jedinstven sistem. Nastavnici efikasnije vode predmete, studenti imaju jasan pregled obaveza, a ustanove dobijaju pouzdanu i proverljivu evidenciju, na vebu i u Android aplikaciji.",
-    "ctaIntegration": "Pogledajte kako funkcioniše",
     "goToDashboard": "Otvorite kontrolnu tablu",
     "createAccount": "Započnite besplatno",
-    "haveAccount": "Već imam nalog",
-    "ctaPlayStore": "Preuzmite na Google Play-u",
-    "mockup": {
-      "kpiStudents": "Aktivni studenti",
-      "kpiAttendance": "Stopa prisustva",
-      "kpiSubjects": "Aktivni predmeti",
-      "chartLabel": "Prisustvo tokom semestra",
-      "rowBadge": "Evidentirano",
-      "floatQr": "Prisustvo potvrđeno",
-      "floatSynced": "Podaci sinhronizovani"
-    },
-    "cards": [
-      {
-        "stat": "6",
-        "statLabel": "povezanih nastavnih procesa",
-        "title": "Od planiranja nastave do merljivih rezultata",
-        "body": "Jedinstven radni prostor za nastavnike, saradnike, studente i administraciju.",
-        "points": [
-          "Brza i proverljiva QR evidencija prisustva",
-          "Centralizovano bodovanje i ocenjivanje",
-          "Materijali, objave, obaveštenja i rokovi",
-          "Kvizovi, forme i analitika u realnom vremenu"
-        ],
-        "ctaLabel": "Istražite funkcionalnosti"
-      },
-      {
-        "stat": "1",
-        "statLabel": "bezbedan nalog za ceo Tapiz ekosistem",
-        "title": "Jedna platforma koja raste sa vašom ustanovom",
-        "body": "Povežite ključne alate bez duplih naloga, ponovnog unosa podataka i nepovezanih sistema.",
-        "points": [
-          "Jedinstvena prijava putem Tapiz Identity-ja",
-          "Docs, Decks, Forms i univerzitetska Pošta uz LMS",
-          "Boards i Whiteboard za strukturisanu timsku saradnju",
-          "Zajednička bezbednosna pravila i kontrola pristupa"
-        ],
-        "ctaLabel": "Pogledajte rešenje za ustanove"
-      }
-    ],
-    "proofTitle": "Jedan nalog za ceo Tapiz",
-    "proofLink": "Pogledajte ekosistem",
-    "wordmark": "Nastava",
-    "lede": "Prisustvo QR kodom, bodovi sa kolokvijuma i materijali za svaki čas. Za nastavnike i studente, na vebu i na Androidu.",
-    "metaTitle": "Veb i Android aplikacija",
-    "metaSub": "Isti nalog na svakom uređaju",
-    "metaLanguages": "4 jezika",
-    "tour": "Pogledajte obilazak platforme",
-    "logosLabel": "Proizvodi Tapiz ekosistema"
+    "haveAccount": "Već imam nalog"
   },
   "pricing": {
     "badge": "cenovnik",
@@ -394,7 +336,7 @@
     "contents": "Sadržaj"
   },
   "home": {
-    "seoTitle": "Tapiz LMS — ceo semestar na jednom mestu",
+    "seoTitle": "Tapiz LMS: ceo semestar na jednom mestu",
     "title": "Ceo semestar na jednom mestu",
     "lead": "Prisustvo, bodovi, materijali, kvizovi, rokovi i obaveštenja za škole, fakultete i univerzitete. Student vidi šta sledi, nastavnik upisuje jednom, a ustanova ima proverljivu evidenciju.",
     "signIn": "Prijava",

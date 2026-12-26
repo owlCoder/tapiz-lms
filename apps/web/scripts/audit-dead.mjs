@@ -6,6 +6,8 @@ const ALLOWED = [
   /^main\.tsx$/,
   /\.d\.ts$/,
   /\.test\.(ts|tsx)$/,
+  // Web workers are loaded through `new URL(...)`, which madge does not follow.
+  /\.worker\.ts$/,
 ];
 
 let output = "";
