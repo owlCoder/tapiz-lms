@@ -155,7 +155,7 @@ test("the alert reports the role and method in readable form, not raw identifier
     role: "faculty_manager",
     context: { ipPrefix: "203.0.113.0", device: "Safari na iOS", method: "passkey" },
   });
-  assert.equal(h.sent[0].roleLabel, "Menadžer fakulteta");
+  assert.equal(h.sent[0].roleLabel, "Zaduženo lice fakulteta");
   assert.equal(h.sent[0].method, "Pristupni ključ");
 });
 

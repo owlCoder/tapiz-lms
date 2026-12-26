@@ -82,7 +82,7 @@
     "forms": {
       "newUniversity": "Új egyetem",
       "newFaculty": "Új kar",
-      "newManager": "Új kari menedzser"
+      "newManager": "Új kari felelős"
     }
   },
   "assistants": {
@@ -207,12 +207,12 @@
     "emptyDesc": "Importálja a hallgatói listát, vagy várjon a fiókok jóváhagyására."
   },
   "facultyManagers": {
-    "title": "Kari felelős személyek",
-    "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelős személy",
-    "toggleOpen": "Új menedzser",
+    "title": "Kari felelősök",
+    "subtitle": "Hozzáférés karonként · fiókok: {{count}}",
+    "toggleOpen": "Új felelős",
     "toggleClose": "Bezárás",
-    "info": "Kari menedzserek áttekintése és kezelése - fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
-    "section": "Menedzserek listája",
+    "info": "Kari felelősi fiókok: létrehozás, szerkesztés és hozzáférés-kezelés.",
+    "section": "Felelősök listája",
     "columns": {
       "name": "NÉV",
       "email": "E-mail",
@@ -220,16 +220,16 @@
       "status": "Státusz",
       "actions": "Műveletek"
     },
-    "empty": "Nincs menedzser",
+    "empty": "Nincs felelős",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
-      "deactivateDesc": "A menedzser nem tud majd bejelentkezni a rendszerbe.",
+      "deactivateDesc": "A felelős nem tud majd bejelentkezni.",
       "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
-      "activateDesc": "A menedzser ismét be tud majd jelentkezni.",
+      "activateDesc": "A felelős ismét be tud majd jelentkezni.",
       "deactivateLabel": "Deaktiválás",
       "activateLabel": "Aktiválás",
       "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
-      "deleteDesc": "A menedzser fiókja véglegesen törlésre kerül. Ez a művelet visszafordíthatatlan.",
+      "deleteDesc": "A felelős fiókja véglegesen törlődik. A művelet nem vonható vissza.",
       "deleteLabel": "Törlés",
       "resetTitle": "Jelszó visszaállítása?",
       "resetDesc": "{{firstName}} {{lastName}} jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg.",
@@ -772,7 +772,7 @@
       "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik - bejelentkezés, munkamenet vagy sütik nélkül.",
       "authHeader": "Minden kérésnek tartalmaznia kell ezt a fejlécet:",
       "endpoints": "Az egyes engedélyekkel elérhető adatok:",
-      "note": "A tantárgy- és hallgatóazonosítók a Tapiz belső azonosítói. Keresse meg őket egy meglévő jelentésben, vagy kérdezze meg az asszisztenst, illetve a kari felelőst.",
+      "note": "A tantárgy- és hallgatóazonosítók a Tapiz belső azonosítói. Keresse meg őket egy meglévő jelentésben, vagy kérje el a tanársegédtől vagy a kari felelőstől.",
       "tryIt": "Próbálja ki most:"
     }
   }

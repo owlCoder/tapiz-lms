@@ -137,7 +137,7 @@
   },
   "roles": {
     "superAdmin": "Szuper Admin",
-    "facultyManager": "Kari Vezető",
+    "facultyManager": "Kari felelős",
     "assistant": "Oktatói Személyzet",
     "student": "Hallgató"
   },

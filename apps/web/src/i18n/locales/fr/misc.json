@@ -195,7 +195,7 @@
   "shared": {
     "closeTitle": "Fermer",
     "userFallback": "Utilisateur",
-    "managerFallback": "Responsable",
+    "managerFallback": "collègue",
     "deviceTablet": "Tablette",
     "deviceMobile": "Appareil mobile",
     "sessionUnavailable": "Les données de session ne sont pas disponibles.",

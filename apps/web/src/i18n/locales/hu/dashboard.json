@@ -13,7 +13,7 @@
     "morning": "Jó reggelt",
     "afternoon": "Jó napot",
     "evening": "Jó estét",
-    "managerFallback": "Menedzser",
+    "managerFallback": "kolléga",
     "days": {
       "0": "VAS",
       "1": "HÉT",
@@ -192,9 +192,9 @@
       "universities": "Egyetemek",
       "assistants": "Oktatók",
       "students": "Hallgatók",
-      "managers": "Menedzserek",
+      "managers": "Felelősök",
       "registered": "regisztrált",
-      "facultyManagers": "kar menedzserek",
+      "facultyManagers": "kari felelősök",
       "active": "aktív"
     },
     "modules": {
@@ -208,7 +208,7 @@
       "assistantsDesc": "Oktatók kezelése",
       "students": "Hallgatók",
       "studentsDesc": "Hallgatók kezelése",
-      "managers": "Menedzserek",
+      "managers": "Felelősök",
       "managersDesc": "Karok felelősei"
     }
   },
@@ -320,7 +320,7 @@
     "retry": "Újra"
   },
   "fm": {
-    "label": "Kar menedzser · tapiz LMS",
+    "label": "Kari felelős · tapiz LMS",
     "sections": {
       "facultyOverview": "Kari áttekintés",
       "modules": "Modulok",

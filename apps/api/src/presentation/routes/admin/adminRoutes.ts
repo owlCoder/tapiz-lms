@@ -50,13 +50,13 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     adminUserUpdateManager: async (c, { params, body }) => {
       const result = await adminService.updateFacultyManager(params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, adminUserUpdateManagerContract, 200, { message: "Menadžer ažuriran" });
+      return respond(c, adminUserUpdateManagerContract, 200, { message: "Zaduženo lice fakulteta je ažurirano" });
     },
 
     adminUserActivateManager: async (c, { params, body }) => {
       const result = await adminService.updateFacultyManager(params.id, { isActive: body.isActive });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, adminUserActivateManagerContract, 200, { message: "Status menadžera ažuriran" });
+      return respond(c, adminUserActivateManagerContract, 200, { message: "Status zaduženog lica je ažuriran" });
     },
 
     adminUserResetManagerPassword: async (c, { params }) => {
@@ -77,7 +77,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
         entityType: "faculty_manager",
         entityId: params.id,
       });
-      return respond(c, adminUserDeleteManagerContract, 200, { message: "Menadžer obrisan" });
+      return respond(c, adminUserDeleteManagerContract, 200, { message: "Zaduženo lice fakulteta je obrisano" });
     },
 
     // ── Assistants ────────────────────────────────────────────────────────

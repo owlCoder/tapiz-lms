@@ -168,7 +168,7 @@
   "shared": {
     "closeTitle": "Zatvori",
     "userFallback": "Korisnik",
-    "managerFallback": "Menadžer",
+    "managerFallback": "kolega",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobilni uređaj",
     "sessionUnavailable": "Podaci o sesiji nisu dostupni.",

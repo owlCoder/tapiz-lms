@@ -13,7 +13,7 @@
     "morning": "Bonjour",
     "afternoon": "Bon après-midi",
     "evening": "Bonsoir",
-    "managerFallback": "Responsable",
+    "managerFallback": "collègue",
     "days": {
       "0": "DIM",
       "1": "LUN",
@@ -192,9 +192,9 @@
       "universities": "Universités",
       "assistants": "Enseignants",
       "students": "Étudiants",
-      "managers": "Gestionnaires",
+      "managers": "Référents",
       "registered": "inscrits",
-      "facultyManagers": "gestionnaires de faculté",
+      "facultyManagers": "référents de faculté",
       "active": "actifs"
     },
     "modules": {
@@ -208,8 +208,8 @@
       "assistantsDesc": "Gérer le corps enseignant",
       "students": "Étudiants",
       "studentsDesc": "Gérer les étudiants",
-      "managers": "Gestionnaires",
-      "managersDesc": "Responsables de faculté"
+      "managers": "Référents",
+      "managersDesc": "Référents de faculté"
     }
   },
   "systemStatus": {
@@ -320,7 +320,7 @@
     "retry": "Réessayer"
   },
   "fm": {
-    "label": "Gestionnaire de faculté · tapiz LMS",
+    "label": "Référent de faculté · tapiz LMS",
     "sections": {
       "facultyOverview": "Aperçu de la faculté",
       "modules": "Modules",

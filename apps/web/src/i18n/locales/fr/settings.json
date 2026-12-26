@@ -137,7 +137,7 @@
   },
   "roles": {
     "superAdmin": "Super administrateur",
-    "facultyManager": "Gestionnaire de faculté",
+    "facultyManager": "Référent de faculté",
     "assistant": "Personnel enseignant",
     "student": "Étudiant"
   },

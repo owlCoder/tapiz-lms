@@ -165,7 +165,7 @@
   "shared": {
     "closeTitle": "Затвори",
     "userFallback": "Корисник",
-    "managerFallback": "Менаџер",
+    "managerFallback": "колега",
     "deviceTablet": "Таблет",
     "deviceMobile": "Мобилни уређај",
     "sessionUnavailable": "Подаци о сесији нису доступни.",

@@ -35,7 +35,7 @@ const NEW_ACCOUNT_GRACE = 1;
 const ROLE_LABELS: Record<string, string> = {
   student: "Student",
   assistant: "Asistent",
-  faculty_manager: "Menadžer fakulteta",
+  faculty_manager: "Zaduženo lice fakulteta",
   super_admin: "Administrator",
 };
 

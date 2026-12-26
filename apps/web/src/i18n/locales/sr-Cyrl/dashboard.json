@@ -13,7 +13,7 @@
     "morning": "Добро јутро",
     "afternoon": "Добар дан",
     "evening": "Добро вече",
-    "managerFallback": "Менаџер",
+    "managerFallback": "колега",
     "days": {
       "0": "НЕД",
       "1": "ПОН",
@@ -193,9 +193,9 @@
       "universities": "Универзитета",
       "assistants": "Асистената",
       "students": "Студената",
-      "managers": "Менаџера",
+      "managers": "Задужених лица",
       "registered": "регистрованих",
-      "facultyManagers": "менаџери факултета",
+      "facultyManagers": "задужена лица факултета",
       "active": "активних"
     },
     "modules": {
@@ -209,7 +209,7 @@
       "assistantsDesc": "Управљање наставним особљем",
       "students": "Студенти",
       "studentsDesc": "Управљање студентима",
-      "managers": "Менаџери",
+      "managers": "Задужена лица",
       "managersDesc": "Одговорна лица за факултет"
     }
   },
@@ -321,7 +321,7 @@
     "retry": "Покушај поново"
   },
   "fm": {
-    "label": "Менаџер факултета · tapiz LMS",
+    "label": "Задужено лице факултета · tapiz LMS",
     "sections": {
       "facultyOverview": "Преглед факултета",
       "modules": "Модули",

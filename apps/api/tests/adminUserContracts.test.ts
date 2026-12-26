@@ -176,7 +176,7 @@ test("adminUserUpdateManager: a super_admin updates a manager, gets the legacy S
 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
-  assert.equal(body.message, "Menadžer ažuriran");
+  assert.equal(body.message, "Zaduženo lice fakulteta je ažurirano");
 });
 
 test("adminUserActivateManager: activating a manager returns the legacy Serbian message", async () => {
@@ -190,7 +190,7 @@ test("adminUserActivateManager: activating a manager returns the legacy Serbian 
 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
-  assert.equal(body.message, "Status menadžera ažuriran");
+  assert.equal(body.message, "Status zaduženog lica je ažuriran");
 });
 
 test("adminUserResetManagerPassword: returns the literal temporaryPassword field", async () => {
@@ -219,7 +219,7 @@ test("adminUserDeleteManager: deleting a manager returns the legacy Serbian mess
 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
-  assert.equal(body.message, "Menadžer obrisan");
+  assert.equal(body.message, "Zaduženo lice fakulteta je obrisano");
 });
 
 // ── Assistants ───────────────────────────────────────────────────────────

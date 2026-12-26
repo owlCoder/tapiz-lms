@@ -108,15 +108,15 @@
         "desc": "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet."
       },
       "managers": {
-        "title": "Menadžeri",
-        "desc": "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima."
+        "title": "Zadužena lica",
+        "desc": "Otvorite naloge zaduženim licima i dodelite ih fakultetima."
       }
     }
   },
   "fmGuide": {
-    "badge": "Tapiz LMS · faculty manager",
-    "title": "eUputstvo - Panel menadžera fakulteta",
-    "intro": "Kao menadžer fakulteta upravljate osobljem i studentima unutar vašeg fakulteta. Ispod je pregled ključnih funkcija.",
+    "badge": "Tapiz LMS · zaduženo lice fakulteta",
+    "title": "Uputstvo: panel zaduženog lica fakulteta",
+    "intro": "Kao zaduženo lice fakulteta upravljate osobljem i studentima svog fakulteta. Ispod je pregled ključnih funkcija.",
     "note": "Napomena",
     "noteText": "Akcije koje vršite primenjuju se isključivo na asistente i studente vašeg fakulteta. Za promene na nivou institucije obratite se super administratoru.",
     "close": "Zatvori",

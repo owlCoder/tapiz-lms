@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Visite du produit",
-    "description": "Essayez Tapiz LMS en tant qu'étudiant, assistant, responsable de faculté ou administrateur. Une démo en direct, sans compte."
+    "description": "Essayez Tapiz LMS en tant qu'étudiant, assistant, référent de faculté ou administrateur. Une démo en direct, sans compte."
   },
   "navLabel": "Visite du produit",
   "hero": {
@@ -47,13 +47,13 @@
     "roleFilters": {
       "all": "Tout le monde",
       "superAdmin": "Administrateurs",
-      "facultyManager": "Responsables de faculté",
+      "facultyManager": "Référents de faculté",
       "assistant": "Assistants"
     },
     "searchInstitutions": "Rechercher une faculté ou une université",
     "noInstitutions": "Aucun établissement ne correspond à cette recherche.",
     "institutionDepartments": "Départements",
-    "institutionManagers": "Responsables",
+    "institutionManagers": "Référents",
     "institutionStudents": "Étudiants",
     "statusActive": "Actif",
     "statusPaused": "En pause",
@@ -163,8 +163,8 @@
       }
     },
     "facultyManager": {
-      "label": "Responsable de faculté",
-      "tabTitle": "Ce que voit un responsable de faculté",
+      "label": "Référent de faculté",
+      "tabTitle": "Ce que voit un référent de faculté",
       "description": "Une vue à l'échelle de la faculté : qui enseigne quoi, comment la charge est répartie, et où l'attention est nécessaire.",
       "groups": [
         "Toute la structure de la faculté dans une hiérarchie claire",
@@ -208,7 +208,7 @@
         "Structure et statut de chaque établissement, en un coup d'œil",
         "Un historique d'audit complet pour chaque action sensible",
         "Quotas de stockage et règles de types de fichiers",
-        "Gestion des comptes responsables de faculté et assistants"
+        "Gestion des comptes des référents et des assistants"
       ],
       "demo": {
         "frameTitle": "Statut de licence",

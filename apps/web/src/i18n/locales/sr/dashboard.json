@@ -13,7 +13,7 @@
     "morning": "Dobro jutro",
     "afternoon": "Dobar dan",
     "evening": "Dobro veče",
-    "managerFallback": "Menadžer",
+    "managerFallback": "kolega",
     "days": {
       "0": "NED",
       "1": "PON",
@@ -193,9 +193,9 @@
       "universities": "Univerziteta",
       "assistants": "Asistenata",
       "students": "Studenata",
-      "managers": "Menadžera",
+      "managers": "Zaduženih lica",
       "registered": "registrovanih",
-      "facultyManagers": "menadžeri fakulteta",
+      "facultyManagers": "zadužena lica fakulteta",
       "active": "aktivnih"
     },
     "modules": {
@@ -209,7 +209,7 @@
       "assistantsDesc": "Upravljanje nastavnim osobljem",
       "students": "Studenti",
       "studentsDesc": "Upravljanje studentima",
-      "managers": "Menadžeri",
+      "managers": "Zadužena lica",
       "managersDesc": "Odgovorna lica za fakultet"
     }
   },
@@ -321,7 +321,7 @@
     "retry": "Pokušaj ponovo"
   },
   "fm": {
-    "label": "Menadžer fakulteta · tapiz LMS",
+    "label": "Zaduženo lice fakulteta · tapiz LMS",
     "sections": {
       "facultyOverview": "Pregled fakulteta",
       "modules": "Moduli",

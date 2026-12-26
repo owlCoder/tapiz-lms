@@ -195,7 +195,7 @@
   "shared": {
     "closeTitle": "Bezárás",
     "userFallback": "Felhasználó",
-    "managerFallback": "Vezető",
+    "managerFallback": "kolléga",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobileszköz",
     "sessionUnavailable": "A munkamenet adatai nem érhetők el.",

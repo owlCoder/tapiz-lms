@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Termékbemutató",
-    "description": "Próbálja ki a Tapiz LMS-t diákként, gyakornokként, kari menedzserként vagy adminként. Élő demó, fiók nélkül."
+    "description": "Próbálja ki a Tapiz LMS-t hallgatóként, tanársegédként, kari felelősként vagy adminként. Élő demó, fiók nélkül."
   },
   "navLabel": "Termékbemutató",
   "hero": {
@@ -47,13 +47,13 @@
     "roleFilters": {
       "all": "Mindenki",
       "superAdmin": "Adminisztrátorok",
-      "facultyManager": "Kari menedzserek",
+      "facultyManager": "Kari felelősök",
       "assistant": "Gyakornokok"
     },
     "searchInstitutions": "Kar vagy egyetem keresése",
     "noInstitutions": "Nincs a keresésnek megfelelő intézmény.",
     "institutionDepartments": "Tanszék",
-    "institutionManagers": "Menedzser",
+    "institutionManagers": "Felelősök",
     "institutionStudents": "Diák",
     "statusActive": "Aktív",
     "statusPaused": "Szüneteltetve",
@@ -163,8 +163,8 @@
       }
     },
     "facultyManager": {
-      "label": "Kari menedzser",
-      "tabTitle": "Amit egy kari menedzser lát",
+      "label": "Kari felelős",
+      "tabTitle": "Mit lát a kari felelős",
       "description": "Kar-szintű áttekintés: ki mit tanít, hogyan oszlik meg a terhelés, és hol van szükség figyelemre.",
       "groups": [
         "A teljes kari struktúra egy hierarchiában",
@@ -208,7 +208,7 @@
         "Minden intézmény felépítése és állapota egy pillantásra",
         "Teljes naplózás minden érzékeny művelethez",
         "Tárhelykvóták és fájltípus-szabályzatok",
-        "Kari menedzser- és gyakornokfiók-kezelés"
+        "Felelősi és tanársegédi fiókok kezelése"
       ],
       "demo": {
         "frameTitle": "Licencállapot",

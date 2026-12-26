@@ -108,15 +108,15 @@
         "desc": "Hallgatók aktiválása vagy deaktiválása, és karuk megváltoztatása."
       },
       "managers": {
-        "title": "Menedzserek",
-        "desc": "Hozzon létre kari menedzser fiókokat és rendelje hozzá őket karokhoz."
+        "title": "Felelősök",
+        "desc": "Hozzon létre felelősi fiókokat, és rendelje őket karokhoz."
       }
     }
   },
   "fmGuide": {
-    "badge": "Tapiz LMS · kari menedzser",
-    "title": "Útmutató - Kari menedzser panel",
-    "intro": "Kari menedzserként Ön kezeli a karon dolgozó oktatókat és hallgatókat. Az alábbiakban a főbb funkciók áttekintése látható.",
+    "badge": "Tapiz LMS · kari felelős",
+    "title": "Útmutató: kari felelős panel",
+    "intro": "Kari felelősként Ön kezeli a kar oktatóit és hallgatóit. Az alábbiakban a fő funkciók láthatók.",
     "note": "Megjegyzés",
     "noteText": "Az Ön által végrehajtott műveletek kizárólag a kari oktatókra és hallgatókra vonatkoznak. Intézményi szintű változtatásokhoz forduljon a szuper adminisztrátorhoz.",
     "close": "Bezárás",

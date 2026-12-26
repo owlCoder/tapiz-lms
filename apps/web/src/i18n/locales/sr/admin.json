@@ -82,7 +82,7 @@
     "forms": {
       "newUniversity": "Novi univerzitet",
       "newFaculty": "Novi fakultet",
-      "newManager": "Novi menadžer fakulteta"
+      "newManager": "Novo zaduženo lice fakulteta"
     }
   },
   "assistants": {
@@ -207,13 +207,13 @@
     "emptyDesc": "Uvezite spisak studenata ili sačekajte odobrenje naloga."
   },
   "facultyManagers": {
-    "title": "Menadžeri fakulteta",
-    "subtitle": "Upravljanje pristupom po fakultetima · {{count}} menadžera",
-    "section": "Lista menadžera",
-    "empty": "Nema menadžera",
-    "toggleOpen": "Novi menadžer",
+    "title": "Zadužena lica fakulteta",
+    "subtitle": "Upravljanje pristupom po fakultetima · naloga: {{count}}",
+    "section": "Lista zaduženih lica",
+    "empty": "Nema zaduženih lica",
+    "toggleOpen": "Novo zaduženo lice",
     "toggleClose": "Zatvori",
-    "info": "Pregled i upravljanje menadžerima fakulteta - kreiranje naloga, izmena podataka i kontrola pristupa.",
+    "info": "Nalozi zaduženih lica fakulteta: otvaranje, izmena podataka i kontrola pristupa.",
     "columns": {
       "name": "IME",
       "email": "E-mail",
@@ -223,16 +223,16 @@
     },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
-      "deactivateDesc": "Menadžer neće moći da se prijavi na sistem.",
+      "deactivateDesc": "Zaduženo lice više neće moći da se prijavi na sistem.",
       "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
-      "activateDesc": "Menadžer će ponovo moći da se prijavi na sistem.",
+      "activateDesc": "Zaduženo lice će ponovo moći da se prijavi na sistem.",
       "deactivateLabel": "Deaktiviraj",
       "activateLabel": "Aktiviraj",
       "deleteTitle": "Obrisati \"{{firstName}} {{lastName}}\"?",
-      "deleteDesc": "Nalog menadžera će biti trajno obrisan. Ova akcija je nepovratna.",
+      "deleteDesc": "Nalog zaduženog lica biće trajno obrisan. Ova akcija je nepovratna.",
       "deleteLabel": "Obriši",
       "resetTitle": "Resetovati lozinku?",
-      "resetDesc": "Lozinka menadžera {{firstName}} {{lastName}} biće resetovana. Prikazaće se privremena lozinka.",
+      "resetDesc": "Lozinka za {{firstName}} {{lastName}} biće resetovana. Prikazaće se privremena lozinka.",
       "resetLabel": "Resetuj lozinku",
       "resetSuccessTitle": "Lozinka je resetovana",
       "resetSuccessDesc": "Privremena lozinka za {{firstName}} {{lastName}}:",
@@ -772,7 +772,7 @@
       "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a - bez prijave, sesije ili kolačića.",
       "authHeader": "Svaki zahtev mora imati ovaj header:",
       "endpoints": "Podaci kojima pristupa svaka dozvola:",
-      "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili pitajte asistenta odnosno menadžera fakulteta za oznaku odgovarajućeg predmeta.",
+      "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili ih zatražite od asistenta odnosno zaduženog lica fakulteta.",
       "tryIt": "Isprobaj odmah:"
     }
   },

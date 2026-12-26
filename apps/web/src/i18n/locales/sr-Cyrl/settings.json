@@ -137,7 +137,7 @@
   },
   "roles": {
     "superAdmin": "Супер Админ",
-    "facultyManager": "Менаџер факултета",
+    "facultyManager": "Задужено лице факултета",
     "assistant": "Наставно особље",
     "student": "Студент"
   },

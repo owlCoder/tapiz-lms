@@ -137,7 +137,7 @@
   },
   "roles": {
     "superAdmin": "Super Admin",
-    "facultyManager": "Faculty Manager",
+    "facultyManager": "Zaduženo lice fakulteta",
     "assistant": "Nastavno Osoblje",
     "student": "Student"
   },

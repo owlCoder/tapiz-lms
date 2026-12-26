@@ -13,7 +13,7 @@
     "morning": "Good morning",
     "afternoon": "Good afternoon",
     "evening": "Good evening",
-    "managerFallback": "Manager",
+    "managerFallback": "colleague",
     "days": {
       "0": "SUN",
       "1": "MON",
@@ -192,9 +192,9 @@
       "universities": "Universities",
       "assistants": "Assistants",
       "students": "Students",
-      "managers": "Managers",
+      "managers": "Coordinators",
       "registered": "registered",
-      "facultyManagers": "faculty managers",
+      "facultyManagers": "faculty coordinators",
       "active": "active"
     },
     "modules": {
@@ -208,7 +208,7 @@
       "assistantsDesc": "Manage teaching staff",
       "students": "Students",
       "studentsDesc": "Manage students",
-      "managers": "Managers",
+      "managers": "Coordinators",
       "managersDesc": "Faculty responsible persons"
     }
   },
@@ -320,7 +320,7 @@
     "retry": "Try again"
   },
   "fm": {
-    "label": "Faculty manager · tapiz LMS",
+    "label": "Faculty coordinator · tapiz LMS",
     "sections": {
       "facultyOverview": "Faculty overview",
       "modules": "Modules",

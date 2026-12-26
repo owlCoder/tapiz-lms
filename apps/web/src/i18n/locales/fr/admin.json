@@ -82,7 +82,7 @@
     "forms": {
       "newUniversity": "Nouvelle université",
       "newFaculty": "Nouvelle faculté",
-      "newManager": "Nouveau responsable de faculté"
+      "newManager": "Nouveau référent de faculté"
     }
   },
   "assistants": {
@@ -207,9 +207,9 @@
     "emptyDesc": "Importez votre liste d'étudiants ou attendez l'approbation des comptes."
   },
   "facultyManagers": {
-    "title": "Responsables de faculté",
-    "subtitle": "Gestion des accès par faculté · {{count}} responsables",
-    "section": "Liste des responsables",
+    "title": "Référents de faculté",
+    "subtitle": "Gestion des accès par faculté · comptes : {{count}}",
+    "section": "Liste des référents",
     "columns": {
       "name": "NOM",
       "email": "E-mail",
@@ -217,19 +217,19 @@
       "status": "Statut",
       "actions": "Actions"
     },
-    "empty": "Aucun responsable",
-    "toggleOpen": "Nouveau responsable",
+    "empty": "Aucun référent",
+    "toggleOpen": "Nouveau référent",
     "toggleClose": "Fermer",
-    "info": "Vue d'ensemble et gestion des responsables de faculté - création de compte, modification des données et contrôle d'accès.",
+    "info": "Comptes des référents de faculté : création, modification et contrôle des accès.",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
-      "deactivateDesc": "Le responsable ne pourra plus se connecter au système.",
+      "deactivateDesc": "Le référent ne pourra plus se connecter.",
       "activateTitle": "Activer {{firstName}} {{lastName}} ?",
-      "activateDesc": "Le responsable pourra se connecter à nouveau.",
+      "activateDesc": "Le référent pourra se connecter à nouveau.",
       "deactivateLabel": "Désactiver",
       "activateLabel": "Activer",
       "deleteTitle": "Supprimer \"{{firstName}} {{lastName}}\" ?",
-      "deleteDesc": "Le compte du responsable sera définitivement supprimé. Cette action est irréversible.",
+      "deleteDesc": "Le compte du référent sera définitivement supprimé. Cette action est irréversible.",
       "deleteLabel": "Supprimer",
       "resetTitle": "Réinitialiser le mot de passe ?",
       "resetDesc": "Le mot de passe de {{firstName}} {{lastName}} sera réinitialisé. Un mot de passe temporaire s'affichera.",
@@ -772,7 +772,7 @@
       "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer - sans connexion, session ni cookies.",
       "authHeader": "Chaque requête doit inclure cet en-tête :",
       "endpoints": "Données auxquelles chaque autorisation donne accès :",
-      "note": "Les identifiants de matière et d'étudiant sont des identifiants internes à Tapiz. Retrouvez-les dans un rapport existant, ou demandez-les à un assistant ou au responsable de la faculté.",
+      "note": "Les identifiants de matière et d'étudiant sont internes à Tapiz. Retrouvez-les dans un rapport existant, ou demandez-les à un assistant ou au référent de faculté.",
       "tryIt": "Essayer maintenant :"
     }
   }

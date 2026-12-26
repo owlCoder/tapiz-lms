@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Pregled proizvoda",
-    "description": "Isprobajte Tapiz LMS kao student, asistent, menadžer fakulteta ili administrator. Živa demo verzija, bez naloga."
+    "description": "Isprobajte Tapiz LMS kao student, asistent, zaduženo lice fakulteta ili administrator. Živa demo verzija, bez naloga."
   },
   "navLabel": "Pregled proizvoda",
   "hero": {
@@ -46,13 +46,13 @@
     "roleFilters": {
       "all": "Svi",
       "superAdmin": "Administratori",
-      "facultyManager": "Menadžeri fakulteta",
+      "facultyManager": "Zadužena lica fakulteta",
       "assistant": "Asistenti"
     },
     "searchInstitutions": "Pretražite fakultete ili univerzitete",
     "noInstitutions": "Nema institucija koje odgovaraju pretrazi.",
     "institutionDepartments": "Katedre",
-    "institutionManagers": "Menadžeri",
+    "institutionManagers": "Zadužena lica",
     "institutionStudents": "Studenti",
     "statusActive": "Aktivno",
     "statusPaused": "Pauzirano",
@@ -165,8 +165,8 @@
       }
     },
     "facultyManager": {
-      "label": "Menadžer fakulteta",
-      "tabTitle": "Šta vidi menadžer fakulteta",
+      "label": "Zaduženo lice fakulteta",
+      "tabTitle": "Šta vidi zaduženo lice fakulteta",
       "description": "Pregled celog fakulteta: ko šta predaje, kako je raspoređeno opterećenje i gde je potrebna pažnja.",
       "groups": [
         "Kompletna struktura fakulteta u jednoj hijerarhiji",
@@ -210,7 +210,7 @@
         "Struktura i status svake institucije, na uvid",
         "Potpuna evidencija svake osetljive akcije",
         "Kvote skladišta i pravila za tipove fajlova",
-        "Upravljanje nalozima menadžera i asistenata"
+        "Upravljanje nalozima zaduženih lica i asistenata"
       ],
       "demo": {
         "frameTitle": "Status licence",

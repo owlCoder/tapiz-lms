@@ -168,7 +168,7 @@
   "shared": {
     "closeTitle": "Close",
     "userFallback": "User",
-    "managerFallback": "Manager",
+    "managerFallback": "colleague",
     "deviceTablet": "Tablet",
     "deviceMobile": "Mobile device",
     "sessionUnavailable": "Session data is not available.",

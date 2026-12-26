@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Product tour",
-    "description": "Try Tapiz LMS as a student, assistant, faculty manager or admin. A live, click-around demo, no account needed."
+    "description": "Try Tapiz LMS as a student, assistant, faculty coordinator or admin. A live, click-around demo, no account needed."
   },
   "navLabel": "Product tour",
   "hero": {
@@ -47,13 +47,13 @@
     "roleFilters": {
       "all": "Everyone",
       "superAdmin": "Administrators",
-      "facultyManager": "Faculty managers",
+      "facultyManager": "Faculty coordinators",
       "assistant": "Assistants"
     },
     "searchInstitutions": "Search faculties or universities",
     "noInstitutions": "No institutions match that search.",
     "institutionDepartments": "Departments",
-    "institutionManagers": "Managers",
+    "institutionManagers": "Coordinators",
     "institutionStudents": "Students",
     "statusActive": "Active",
     "statusPaused": "Paused",
@@ -157,8 +157,8 @@
       }
     },
     "facultyManager": {
-      "label": "Faculty manager",
-      "tabTitle": "What a faculty manager sees",
+      "label": "Faculty coordinator",
+      "tabTitle": "What a faculty coordinator sees",
       "description": "A department-wide view: who is teaching what, how the workload is distributed, and where attention is needed.",
       "groups": [
         "The full faculty structure in one hierarchy",
@@ -194,7 +194,7 @@
         "Structure and status of every institution, at a glance",
         "A full audit trail for every sensitive action",
         "Storage quotas and file-type policies",
-        "Faculty manager and assistant account management"
+        "Coordinator and assistant account management"
       ],
       "demos": {
         "institutions": {
