@@ -84,7 +84,7 @@ export function DocsEmptyState({ importing, onCreate, onImport }: Props) {
         }}
       />
 
-      <section className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-border/65 bg-ink-200/78 shadow-xl backdrop-blur">
+      <section className="relative w-full max-w-5xl overflow-hidden tapiz-card rounded-3xl">
         <div className="grid items-center gap-8 p-7 lg:grid-cols-[1.08fr_0.92fr] lg:p-9">
           <div className="text-left">
             <div className="mb-5 flex items-center gap-3">

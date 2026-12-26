@@ -90,7 +90,7 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
      * column with a right border rather than a detached card, so Docs and Decks read as the same
      * surface. The shell owns the height, so the browser never resizes with the right pane.
      */
-    <div className="documents-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg">
+    <div className="documents-workspace relative flex min-h-0 w-full flex-none overflow-hidden tapiz-card rounded-2xl bg-ink-100">
       {!wm.selectedId ? (
         <div className="documents-browser-pane relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
           <DocumentBrowser sections={wm.sections} wm={wm} isLoading={wm.isLoading} />

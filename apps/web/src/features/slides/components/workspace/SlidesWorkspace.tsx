@@ -374,7 +374,7 @@ export function SlidesWorkspace({
     <DeckImageProvider value={resolveDeckImageUrl}>
     <div
       ref={workspaceRef}
-      className={`${fullscreenTransitionClass} slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg${
+      className={`${fullscreenTransitionClass} slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden tapiz-card rounded-2xl bg-ink-100${
         editorFullscreen ? " is-fullscreen" : ""
       }`}
     >

@@ -90,7 +90,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
 
   return (
     <div
-      className="flex flex-col border transition-colors duration-150"
+      className="flex flex-col overflow-hidden rounded-lg border transition-colors duration-150"
       style={{
         borderColor: isFocused ? "var(--color-primary-300)" : "var(--color-border-hi)",
         background: "var(--color-ink-300)",
