@@ -14,14 +14,6 @@ const MAP: [string, string][] = [
   ["Š", "Ш"], ["T", "Т"], ["U", "У"], ["V", "В"], ["Z", "З"], ["Ž", "Ж"],
 ];
 
-export function nameInitials(text: string): string {
-  return text
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0].toUpperCase())
-    .join("");
-}
-
 export function latinToCyrillic(text: string): string {
   let result = text;
   for (const [lat, cyr] of MAP) {

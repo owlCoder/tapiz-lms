@@ -8,7 +8,7 @@ import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
 import { Table, BarChart, Surface, EmptyState } from "@tapizlabs/ui";
-import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { LmsMark } from "../../shared/components/ui/LmsMark";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import {
   segmentedTabButtonClass,
@@ -104,7 +104,7 @@ export default function PublicFormResultsPage() {
         <div className="flex items-center justify-center gap-2 py-6">
           <span className="text-xs text-txt-3">{t("publicResults.generatedBy")}</span>
           <div className="flex items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 py-1">
-            <EcosystemLogoMark variant="lms" size={14} tone="mono" />
+            <LmsMark size={14} />
             <span className="text-xs font-bold tracking-tight text-txt-1">Tapiz LMS</span>
           </div>
         </div>

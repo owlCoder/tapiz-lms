@@ -194,9 +194,7 @@
     "editDataDescAssistant": "Change your first name, last name or email address.",
     "editDataDescStudent": "Change your first name, last name or group number.",
     "deactivate": "Deactivate account",
-    "deactivateDesc": "Permanently disables access. Data remains saved.",
-    "connectedApps": "Connected apps",
-    "connectedAppsDesc": "Manage third-party apps you've authorized to access your account."
+    "deactivateDesc": "Permanently disables access. Data remains saved."
   },
   "storage": {
     "title": "Storage",

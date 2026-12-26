@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { EcosystemLogoMark } from "./EcosystemLogoMark";
+import { LmsMark } from "./LmsMark";
 import { PoweredBy } from "./PoweredBy";
 
 interface PublicPageShellProps {
@@ -27,7 +27,7 @@ export function PublicPageShell({ children }: PublicPageShellProps) {
           style={{ background: "linear-gradient(90deg, var(--color-primary-300), var(--color-signal-400))" }}
         />
         <Link to="/" className="flex items-center gap-2">
-          <EcosystemLogoMark variant="lms" size={22} tone="mono" />
+          <LmsMark size={22} />
           <span className="text-sm font-semibold text-txt-1">Tapiz LMS</span>
         </Link>
       </header>

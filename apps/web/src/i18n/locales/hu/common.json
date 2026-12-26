@@ -519,12 +519,6 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Közzététel előtt oldja meg a tantárgyi terv kritikus hibáit.",
     "TWO_FA_DELIVERY_ERROR": "Az ellenőrző kódot nem sikerült elküldeni. Próbálja újra.",
     "TWO_FA_INTERNAL_ERROR": "Az ellenőrző kódot nem sikerült ellenőrizni. Próbálja újra.",
-    "WEBAUTHN_CHALLENGE_EXPIRED": "A bejelentkezési kérés lejárt. Próbálja újra.",
-    "WEBAUTHN_CREDENTIAL_EXISTS": "Ez a hozzáférési kulcs már regisztrálva van.",
-    "WEBAUTHN_CREDENTIAL_NOT_FOUND": "A hozzáférési kulcs nem található.",
-    "WEBAUTHN_TOO_MANY_CREDENTIALS": "Elérte a hozzáférési kulcsok maximális számát.",
-    "WEBAUTHN_UNKNOWN_CREDENTIAL": "Ezt a hozzáférési kulcsot nem sikerült ellenőrizni.",
-    "WEBAUTHN_VERIFICATION_FAILED": "Ezt a hozzáférési kulcsot nem sikerült ellenőrizni.",
     "BOT_CHECK_FAILED": "A robotok elleni ellenőrzés nem sikerült. Várjon egy pillanatot, és próbálja újra."
   },
   "success": {

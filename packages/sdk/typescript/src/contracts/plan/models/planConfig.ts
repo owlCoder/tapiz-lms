@@ -74,11 +74,6 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
 
 export const PLAN_LIMITS = FALLBACK_PLAN_CATALOG.limits;
 
-export const PLAN_FEATURES: Record<PlanType, PlanFeature[]> = {
-  starter: FALLBACK_PLAN_CATALOG.limits.starter.features,
-  pro: FALLBACK_PLAN_CATALOG.limits.pro.features,
-  institution: FALLBACK_PLAN_CATALOG.limits.institution.features,
-};
 
 export interface PlanDefinitionDto {
   id: number;

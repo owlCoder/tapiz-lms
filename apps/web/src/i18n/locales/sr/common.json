@@ -519,12 +519,6 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Rešite kritične probleme u planu predmeta pre objave.",
     "TWO_FA_DELIVERY_ERROR": "Verifikacioni kod nije mogao da se pošalje. Pokušajte ponovo.",
     "TWO_FA_INTERNAL_ERROR": "Verifikacioni kod nije mogao da se proveri. Pokušajte ponovo.",
-    "WEBAUTHN_CHALLENGE_EXPIRED": "Zahtev za prijavu je istekao. Pokušajte ponovo.",
-    "WEBAUTHN_CREDENTIAL_EXISTS": "Ovaj pristupni ključ je već registrovan.",
-    "WEBAUTHN_CREDENTIAL_NOT_FOUND": "Pristupni ključ nije pronađen.",
-    "WEBAUTHN_TOO_MANY_CREDENTIALS": "Dostigli ste najveći broj pristupnih ključeva.",
-    "WEBAUTHN_UNKNOWN_CREDENTIAL": "Ovaj pristupni ključ nije mogao da se potvrdi.",
-    "WEBAUTHN_VERIFICATION_FAILED": "Ovaj pristupni ključ nije mogao da se potvrdi.",
     "BOT_CHECK_FAILED": "Provera da niste bot nije uspela. Sačekajte trenutak i pokušajte ponovo."
   },
   "success": {

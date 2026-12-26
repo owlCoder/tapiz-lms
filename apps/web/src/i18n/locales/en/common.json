@@ -520,12 +520,6 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Resolve the critical course-plan issues before publishing.",
     "TWO_FA_DELIVERY_ERROR": "The verification code could not be sent. Please try again.",
     "TWO_FA_INTERNAL_ERROR": "The verification code could not be checked. Please try again.",
-    "WEBAUTHN_CHALLENGE_EXPIRED": "The sign-in request expired. Please try again.",
-    "WEBAUTHN_CREDENTIAL_EXISTS": "This passkey is already registered.",
-    "WEBAUTHN_CREDENTIAL_NOT_FOUND": "Passkey not found.",
-    "WEBAUTHN_TOO_MANY_CREDENTIALS": "You have reached the maximum number of passkeys.",
-    "WEBAUTHN_UNKNOWN_CREDENTIAL": "This passkey could not be verified.",
-    "WEBAUTHN_VERIFICATION_FAILED": "This passkey could not be verified.",
     "BOT_CHECK_FAILED": "The check that you are not a bot failed. Wait a moment and try again."
   },
   "success": {

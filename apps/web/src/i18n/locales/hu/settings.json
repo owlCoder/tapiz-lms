@@ -194,9 +194,7 @@
     "editDataDescAssistant": "Módosítsa keresztnevét, vezetéknevét vagy e-mail-címét.",
     "editDataDescStudent": "Módosítsa keresztnevét, vezetéknevét vagy csoportszámát.",
     "deactivate": "Fiók deaktiválása",
-    "deactivateDesc": "Véglegesen letiltja a hozzáférést. Az adatok megmaradnak.",
-    "connectedApps": "Csatlakoztatott alkalmazások",
-    "connectedAppsDesc": "Kezelje a fiókjához hozzáférést kapott harmadik féltől származó alkalmazásokat."
+    "deactivateDesc": "Véglegesen letiltja a hozzáférést. Az adatok megmaradnak."
   },
   "storage": {
     "title": "Tárhely",

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
+import { LmsMark } from "../../../../shared/components/ui/LmsMark";
 import { ArrowIcon } from "./AppInfoIcons";
 import { BRAND } from "../../../../config/brand";
 import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
@@ -23,7 +23,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
     <div className="flex flex-col gap-5 bg-ink-200 p-5">
       <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-ink-300/25 p-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-border/70 bg-ink-200">
-          <EcosystemLogoMark variant="lms" size={32} tone="mono" className="text-txt-1" />
+          <LmsMark size={32} className="text-txt-1" />
         </span>
         <div className="min-w-0">
           <div className="font-display font-bold text-sm text-txt-1 leading-tight">Tapiz LMS</div>

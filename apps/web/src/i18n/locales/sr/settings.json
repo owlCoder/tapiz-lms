@@ -194,9 +194,7 @@
     "editDataDescAssistant": "Promenite ime, prezime ili email adresu.",
     "editDataDescStudent": "Promenite ime, prezime ili broj grupe.",
     "deactivate": "Deaktiviranje naloga",
-    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani.",
-    "connectedApps": "Povezane aplikacije",
-    "connectedAppsDesc": "Upravljajte aplikacijama trećih strana kojima ste dozvolili pristup nalogu."
+    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
   },
   "storage": {
     "title": "Skladište",

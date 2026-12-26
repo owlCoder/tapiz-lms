@@ -519,12 +519,6 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Corrigez les problèmes critiques du plan avant publication.",
     "TWO_FA_DELIVERY_ERROR": "Le code de vérification n'a pas pu être envoyé. Veuillez réessayer.",
     "TWO_FA_INTERNAL_ERROR": "Le code de vérification n'a pas pu être vérifié. Veuillez réessayer.",
-    "WEBAUTHN_CHALLENGE_EXPIRED": "La demande de connexion a expiré. Veuillez réessayer.",
-    "WEBAUTHN_CREDENTIAL_EXISTS": "Cette clé d'accès est déjà enregistrée.",
-    "WEBAUTHN_CREDENTIAL_NOT_FOUND": "Clé d'accès introuvable.",
-    "WEBAUTHN_TOO_MANY_CREDENTIALS": "Vous avez atteint le nombre maximal de clés d'accès.",
-    "WEBAUTHN_UNKNOWN_CREDENTIAL": "Cette clé d'accès n'a pas pu être vérifiée.",
-    "WEBAUTHN_VERIFICATION_FAILED": "Cette clé d'accès n'a pas pu être vérifiée.",
     "BOT_CHECK_FAILED": "La vérification anti-robot a échoué. Patientez un instant et réessayez."
   },
   "success": {

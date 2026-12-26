@@ -194,9 +194,7 @@
     "editDataDescAssistant": "Modifiez votre prénom, nom ou adresse e-mail.",
     "editDataDescStudent": "Modifiez votre prénom, nom ou numéro de groupe.",
     "deactivate": "Désactiver le compte",
-    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées.",
-    "connectedApps": "Applications connectées",
-    "connectedAppsDesc": "Gérez les applications tierces autorisées à accéder à votre compte."
+    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées."
   },
   "storage": {
     "title": "Stockage",

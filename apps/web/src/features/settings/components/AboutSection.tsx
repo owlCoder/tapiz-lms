@@ -11,7 +11,7 @@ import {
   Package,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { EcosystemLogoMark } from "../../../shared/components/ui/EcosystemLogoMark";
+import { LmsMark } from "../../../shared/components/ui/LmsMark";
 import { dateLocale } from "../../../utils/date";
 import { SettingsPageSection } from "./shared/SettingsPageSection";
 import { BRAND } from "../../../config/brand";
@@ -84,7 +84,7 @@ export function AboutSection() {
           <div className="about-brand-hero relative flex items-center gap-4 overflow-hidden px-5 py-6 sm:px-6">
             <div className="about-brand-orbits" aria-hidden="true"><i /><i /><i /></div>
             <div className="about-brand-mark grid size-13 shrink-0 place-items-center rounded-2xl">
-              <EcosystemLogoMark variant="lms" size={31} tone="mono" />
+              <LmsMark size={31} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
