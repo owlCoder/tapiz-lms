@@ -170,7 +170,7 @@ Writing these down is not authorization to run them.
   *before* the new runtime is promoted. Zero writers briefly is safe; two writers
   is not.
 - Preserve authentication secrets (JWT, refresh, `CRON_SECRET`)
-  verbatim between runtimes; rotating any logs out every session and breaks OAuth
+  verbatim between runtimes; rotating any logs out every session
   clients. Rotate later, deliberately.
 - Before moving `api.tapiz.site` or `LMS_API_BASE_URL`, verify on a temporary
   hostname: health, login, refresh, QR scan, quiz flush, CORS origins

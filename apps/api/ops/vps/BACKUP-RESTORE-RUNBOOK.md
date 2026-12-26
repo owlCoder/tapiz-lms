@@ -52,7 +52,7 @@ touching production.
 4. Optionally start the API against the copy with side effects blocked: leave
    `MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, `PDF_SERVICE_URL`,
    `EXCEL_SERVICE_URL` and billing provider credentials unset, use fresh throwaway
-   JWT/OAuth/`CRON_SECRET` values, and bind to localhost only. A restored dataset
+   JWT/`CRON_SECRET` values, and bind to localhost only. A restored dataset
    contains real email addresses and storage keys; nothing may send mail or touch
    real storage.
 5. Record the outcome (date, backup id or dump timestamp, row-count comparison,
