@@ -206,7 +206,7 @@ former database:
 
 ```bash
 docker run --rm -i -v "$PWD:/s" grafana/k6 run /s/k6-scan-burst.js \
-  -e LOADTEST_API_BASE_URL=https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app \
+  -e LOADTEST_API_BASE_URL=https://<preview-deployment>.vercel.app \
   -e LOADTEST_SCAN_COUNT=100 -e LOADTEST_SUBJECT_CODE=DEMO-BP -e LOADTEST_QR_TOKEN=demo-bp-live
 ```
 

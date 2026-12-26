@@ -152,8 +152,8 @@ test("authRegister: normalizes the enrollment year sent by browser selects befor
       indexNumber: 51,
       enrollmentYear: " 2026 ",
       lastName: "Jovanović",
-      firstName: "Danijel",
-      email: "danijel.pr51.2026@uns.ac.rs",
+      firstName: "Petar",
+      email: "petar.pr51.2026@uns.ac.rs",
       password: "password123",
     }),
   });
