@@ -2,26 +2,11 @@
   "name": "@tapizlabs/ui",
   "version": "3.2.0",
   "private": true,
-  "description": "Centralized design system, theming foundation, and reusable React UI components for the Tapiz platform.",
+  "description": "Design system of Tapiz LMS: tokens, theme and React components.",
   "license": "MIT",
   "type": "module",
   "types": "./dist/index.d.ts",
-  "author": "Tapiz UI",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/owlCoder/tapiz-design-system.git"
-  },
-  "homepage": "https://github.com/owlCoder/tapiz-design-system#readme",
-  "bugs": {
-    "url": "https://github.com/owlCoder/tapiz-design-system/issues"
-  },
-  "keywords": [
-    "tapiz",
-    "design-system",
-    "ui",
-    "react",
-    "tailwindcss"
-  ],
+  "author": "Stative Software Solutions",
   "sideEffects": [
     "*.css",
     "./theme.css",
@@ -45,23 +30,12 @@
     },
     "./fonts.css": "./fonts.css"
   },
-  "files": [
-    "dist",
-    "theme.css",
-    "tailwind-theme.css",
-    "fonts.css",
-    "LICENSE",
-    "README.md",
-    "CHANGELOG.md",
-    "FRAMEWORK_BOUNDARY.md"
-  ],
   "scripts": {
     "build": "tsup && npm run build:css && npm run build:assets",
     "dev": "tsup --watch --onSuccess \"npm run build:css && npm run build:assets\"",
     "build:assets": "node scripts/build-assets.mjs",
     "build:css": "node scripts/copy-theme.mjs",
-    "typecheck": "tsc --noEmit",
-    "pack:check": "npm pack --dry-run"
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "react": ">=19",
