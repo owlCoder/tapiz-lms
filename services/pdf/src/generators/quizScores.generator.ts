@@ -94,6 +94,6 @@ export function generateQuizScoresPdf(body: QuizScoresBody): Uint8Array {
     },
   });
 
-  drawFooter(doc, "Tapiz Quiz");
+  drawFooter(doc);
   return doc.output("arraybuffer") as unknown as Uint8Array;
 }

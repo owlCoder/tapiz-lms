@@ -2,6 +2,8 @@ import ExcelJS from "exceljs";
 import type { QuestionDef, ResponseDef } from "../schemas/forms.schema";
 import { buildResponsesSheet } from "./forms/responsesSheet";
 import { buildSummarySheet } from "./forms/summarySheet";
+import { BRAND } from "../core/brand";
+import { addPrintFooter } from "../core/printFooter";
 
 export async function generateFormsExcel(
   formTitle: string | undefined,
@@ -9,7 +11,8 @@ export async function generateFormsExcel(
   responses: ResponseDef[],
 ): Promise<ArrayBuffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Tapiz";
+  workbook.creator = BRAND.product;
+  workbook.company = BRAND.company;
   workbook.created = new Date();
 
   const title = formTitle ?? "Odgovori";
@@ -21,5 +24,6 @@ export async function generateFormsExcel(
   buildResponsesSheet(ws, title, questions, responses);
   buildSummarySheet(ss, title, questions, responses);
 
+  addPrintFooter(workbook);
   return workbook.xlsx.writeBuffer();
 }

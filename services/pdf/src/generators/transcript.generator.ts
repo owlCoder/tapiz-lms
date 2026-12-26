@@ -67,6 +67,6 @@ export function generateTranscriptPdf(body: TranscriptBody): Uint8Array {
     margin: { left: 12, right: 12 },
   });
 
-  drawFooter(doc, "Tapiz Transcript");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

@@ -16,7 +16,7 @@ export function generateTeamsPdf(body: TeamsPdfBody): Uint8Array {
     doc,
     pageW,
     body.subjectName,
-    `Tapiz Boards · izvoz timova · ${body.academicYear} · ${body.teamsCount} timova`,
+    `Tapiz LMS · izvoz timova · ${body.academicYear} · ${body.teamsCount} timova`,
   );
 
   autoTable(doc, {
@@ -42,6 +42,6 @@ export function generateTeamsPdf(body: TeamsPdfBody): Uint8Array {
     },
   });
 
-  drawFooter(doc, "Tapiz Boards");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

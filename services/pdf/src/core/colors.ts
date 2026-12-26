@@ -1,21 +1,20 @@
 // ──────────────────────────────────────────────────────────────────
-//  Color Palette — matches Tapiz UI CSS custom properties
-//  Primary: Light Ocean (--color-primary-* series)
-//  Print-safe: light backgrounds only, no dark fills except accents
+//  Color Palette — Tapiz LMS: ink, lime, paper
+//  Print-safe: light backgrounds only, ink for accents
 // ──────────────────────────────────────────────────────────────────
 export type RGB = [number, number, number];
 export const C: Record<string, RGB> = {
   // Primary — Light Ocean
-  primary:    [30,  66,  113],  // 500  #1e4271  (light-ocean primary-500)
-  primary50:  [238, 242, 247],  // 50   #eef2f7
-  primary100: [224, 232, 242],  // 100  approx tint of primary-300
-  primary200: [186, 205, 227],  // 200  approx tint of primary-300
-  primary300: [47,  106, 182],  // 300  #2f6ab6  (light-ocean primary-300)
-  primary400: [38,  85,  147],  // 400  #265593  (light-ocean primary-400)
-  primary600: [30,  66,  113],  // 600  #1e4271
-  primary700: [24,  53,  90],   // 700  darker shade of primary-500
-  primary800: [18,  40,  68],   // 800  darker shade of primary-500
-  primary900: [12,  27,  45],   // 900  darker shade of primary-500
+  primary:    [16,  17,  18],   // ink #101112
+  primary50:  [241, 241, 236],  // paper #f1f1ec
+  primary100: [232, 232, 225],
+  primary200: [220, 220, 211],  // line #dcdcd3
+  primary300: [83,  86,  79],   // muted #53564f
+  primary400: [16,  17,  18],
+  primary600: [16,  17,  18],
+  primary700: [16,  17,  18],
+  primary800: [16,  17,  18],
+  primary900: [16,  17,  18],
 
   // Semantic — print-safe, light tint backgrounds
   emerald:    [15,  145, 132],  // #0f9184 (light-ocean success-400)
@@ -28,15 +27,17 @@ export const C: Record<string, RGB> = {
   blue50:     [239, 246, 255],
 
   // Grayscale — light mode (white paper)
-  gray50:  [249, 250, 251],
-  gray100: [243, 244, 246],
-  gray200: [229, 231, 235],
-  gray300: [209, 213, 219],
-  gray400: [156, 163, 175],
-  gray500: [107, 114, 128],
-  gray600: [75,  85,  99],
-  gray700: [55,  65,  81],
-  gray800: [31,  41,  55],
-  gray900: [17,  24,  39],
+  gray50:  [248, 248, 245],
+  gray100: [241, 241, 236],  // paper
+  gray200: [220, 220, 211],  // line
+  gray300: [198, 198, 187],
+  gray400: [128, 131, 122],
+  gray500: [83,  86,  79],   // muted
+  gray600: [83,  86,  79],   // muted
+  gray700: [51,  53,  47],
+  gray800: [32,  33,  30],
+  gray900: [16,  17,  18],   // ink
   white:   [255, 255, 255],
+  // A fill behind ink text only, never a text colour.
+  lime:    [198, 255, 61],   // #c6ff3d
 };

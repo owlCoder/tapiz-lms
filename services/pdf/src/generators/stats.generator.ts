@@ -122,6 +122,6 @@ export function generateStatsPdf(body: StatsBody, summary: AttendanceSummary): U
     });
   }
 
-  drawFooter(doc, "Tapiz Stats");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

@@ -147,7 +147,7 @@ function drawTitle(doc: jsPDF, body: AcademicCalendarBody): void {
   doc.setLineWidth(0.25);
   doc.roundedRect(PAGE_MARGIN, 9, pageW - PAGE_MARGIN * 2, 22, 4, 4, "FD");
   const hasInstitutionBrand = drawInstitutionBrand(doc, body);
-  if (!hasInstitutionBrand) drawHeaderBrand(doc, PAGE_MARGIN + 39, 20, "LMS");
+  if (!hasInstitutionBrand) drawHeaderBrand(doc, PAGE_MARGIN + 39, 20);
   const dividerX = hasInstitutionBrand ? PAGE_MARGIN + 98 : PAGE_MARGIN + 45;
   const titleX = dividerX + 5;
   doc.setDrawColor(...C.primary200);
@@ -432,15 +432,6 @@ export function generateAcademicCalendarPdf(
     gridW,
     t.weekdays,
   );
-  doc.setFont(FONT, "normal");
-  doc.setFontSize(6.5);
-  doc.setTextColor(...C.gray500);
-  doc.text(
-    t.generatedBy,
-    pageW - PAGE_MARGIN,
-    doc.internal.pageSize.getHeight() - 8,
-    { align: "right" },
-  );
-  drawFooter(doc, "Tapiz Labs");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

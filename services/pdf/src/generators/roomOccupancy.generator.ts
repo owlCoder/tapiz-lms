@@ -185,6 +185,6 @@ export function generateRoomOccupancyPdf(body: RoomOccupancyBody): Uint8Array {
     y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + ROOM_GAP;
   }
 
-  drawFooter(doc, "Tapiz Labs");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

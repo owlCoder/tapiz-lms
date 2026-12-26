@@ -7,7 +7,7 @@ import type { ColStats } from "../services/scoresheet.service";
 type Col = ScoresheetBody["columns"][number];
 
 const COMPONENT_COLORS: RGB[] = [
-  C.emerald, C.blue, C.primary, C.amber, C.primary700, C.primary300, C.gray600,
+  C.emerald, C.blue, C.primary, C.amber, C.primary300,
 ];
 
 export function componentColor(colIndex: number): RGB {

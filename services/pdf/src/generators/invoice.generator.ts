@@ -39,9 +39,9 @@ export function generateInvoicePdf(body: InvoiceBody): Uint8Array {
   const margin = 16;
   const docTitle = DOC_TITLES[body.docType];
 
-  // ── Logo dobavljača (Tapiz LMS) gore levo — levi rub poravnat sa naslovom.
+  // ── Logo proizvoda (Tapiz LMS) gore levo — levi rub poravnat sa naslovom.
   // drawHeaderBrand crta desno-poravnato do rightX, a ukupna širina brenda je ~34mm.
-  drawHeaderBrand(doc, margin + 34, 14, "LMS");
+  drawHeaderBrand(doc, margin + 34, 14);
 
   // ── Naslov + broj/datumi (gore desno) ──────────────────────────────
   doc.setFont(FONT, "bold");

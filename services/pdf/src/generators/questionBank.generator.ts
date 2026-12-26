@@ -153,6 +153,6 @@ export function generateQuestionBankPdf(body: QuestionBankBody): Uint8Array {
     renderQuestion(doc, questions[qi]!, qi, includeAnswers, pageW, margin, yRef);
   }
 
-  drawFooter(doc, "Tapiz Question Bank");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

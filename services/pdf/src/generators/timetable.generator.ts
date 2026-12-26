@@ -163,7 +163,7 @@ export function generateTimetablePdf(body: TimetableBody): Uint8Array {
     drawSemester(doc, t, studyProgramLabel, academicYear, section.semester, section.rows);
   });
 
-  drawFooter(doc, "Tapiz Labs");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }
 

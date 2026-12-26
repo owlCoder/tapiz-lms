@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { BRAND } from "../../core/brand";
 import { C, type RGB } from "../../core/colors";
 import { formatDateTime } from "../text";
 import { FONT } from "./fonts";
@@ -44,36 +45,36 @@ export function drawPageHeader(
   drawHeaderBrand(doc, pageW - 9, headerH / 2);
 }
 
-// LMS "Niti" (threads) mark — bar `M18 8 V34 H36` / accent `M30 14 L40 24` on a 48-unit grid,
-// per _local/reference/logo-icon-system.md. Ink `#221c30`; LMS's accent doesn't cross the bar so
-// no halo stroke is needed (unlike multi-segment glyphs). Drawn as raw strokes here (not an SVG
-// import) since jsPDF has no SVG path support — do not redraw/re-derive the geometry, this is a
-// 1:1 scale-and-translate of the same path data `EcosystemLogoMark.tsx` (apps/web) renders.
-const LOGO_INK: [number, number, number] = [0x22, 0x1c, 0x30];
-const LOGO_ACCENT: [number, number, number] = [0x5b, 0x74, 0xe8];
+// Tapiz LMS mark on a 48-unit grid: an ink tile with six slanted pills (an open book), one lime.
+// jsPDF has no SVG support, so this is a 1:1 translation of the logo's paths.
+const LOGO_PILLS: ReadonlyArray<{ from: [number, number]; to: [number, number]; fill: RGB }> = [
+  { from: [12, 13], to: [21, 16], fill: C.white! },
+  { from: [12, 22], to: [21, 25], fill: C.white! },
+  { from: [12, 31], to: [21, 34], fill: C.white! },
+  { from: [36, 13], to: [27, 16], fill: C.white! },
+  { from: [36, 22], to: [27, 25], fill: C.lime! },
+  { from: [36, 31], to: [27, 34], fill: C.white! },
+];
 
-/** Draws the LMS glyph (mono ink, no tile) at design size `48 * scale` mm, top-left at (x, y). */
-function drawLmsGlyph(doc: jsPDF, x: number, y: number, scale: number): void {
-  const p = (vx: number, vy: number): [number, number] => [x + vx * scale, y + vy * scale];
+/** Draws the mark `size` mm wide, top-left at (x, y). */
+function drawLmsMark(doc: jsPDF, x: number, y: number, size: number): void {
+  const scale = size / 48;
+  doc.setFillColor(...C.gray900!);
+  doc.roundedRect(x, y, size, size, 12 * scale, 12 * scale, "F");
 
   doc.setLineCap("round");
-  doc.setLineJoin("round");
-
-  // Ink bar: "L" shape, two segments (M18 8 V34 H36).
-  doc.setDrawColor(...LOGO_INK);
-  doc.setLineWidth(9 * scale);
-  doc.line(...p(18, 8), ...p(18, 34));
-  doc.line(...p(18, 34), ...p(36, 34));
-
-  // Accent thread: diagonal flick (M30 14 L40 24) — doesn't cross the bar, no halo needed.
-  doc.setDrawColor(...LOGO_ACCENT);
-  doc.setLineWidth(9 * scale);
-  doc.line(...p(30, 14), ...p(40, 24));
+  doc.setLineWidth(5.6 * scale);
+  for (const { from, to, fill } of LOGO_PILLS) {
+    doc.setDrawColor(...fill);
+    doc.line(x + from[0] * scale, y + from[1] * scale, x + to[0] * scale, y + to[1] * scale);
+  }
+  doc.setLineCap("butt");
 }
 
-export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number, chip = "LMS"): void {
+export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number): void {
   const word = "Tapiz";
-  const logoSz = 6;
+  const chip = "LMS";
+  const logoSz = 7;
   const gap = 2.2;
   const chipPad = 1.8;
 
@@ -85,40 +86,45 @@ export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number, chi
   const totalW = logoSz + gap + wordW + gap + chipW;
   const startX = rightX - totalW;
 
-  const ly = centerY - logoSz / 2;
-  drawLmsGlyph(doc, startX, ly, logoSz / 48);
+  drawLmsMark(doc, startX, centerY - logoSz / 2, logoSz);
 
   const wx = startX + logoSz + gap;
   doc.setFont(FONT, "bold");
   doc.setFontSize(12);
-  doc.setTextColor(...C.gray900);
+  doc.setTextColor(...C.gray900!);
   doc.text(word, wx, centerY, { baseline: "middle" });
 
   const cx = wx + wordW + gap;
-  doc.setFillColor(...C.primary50);
-  doc.setDrawColor(...C.primary300);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(cx, centerY - 2.4, chipW, 4.8, 0.8, 0.8, "FD");
-  doc.setFont(FONT, "bold");
+  doc.setFillColor(...C.lime!);
+  doc.roundedRect(cx, centerY - 2.4, chipW, 4.8, 0.8, 0.8, "F");
   doc.setFontSize(6.5);
-  doc.setTextColor(...C.primary);
+  doc.setTextColor(...C.gray900!);
   doc.text(chip, cx + chipW / 2, centerY, { align: "center", baseline: "middle" });
 }
 
-export function drawFooter(doc: jsPDF, brand: string): void {
+/**
+ * Footer on every page. `lead` is the product name, or the seller on an invoice. Also records the
+ * product in the document properties.
+ */
+export function drawFooter(doc: jsPDF, lead: string = BRAND.product): void {
   const totalPages = (doc.internal as unknown as { getNumberOfPages: () => number }).getNumberOfPages();
   const pageH = doc.internal.pageSize.getHeight();
   const pageW = doc.internal.pageSize.getWidth();
-  const footerText = `${brand} · ${formatDateTime(new Date().toISOString())}`;
+  const poweredBy = lead.includes(BRAND.company) ? null : BRAND.poweredBy;
+  const footerText = [lead, poweredBy, BRAND.websiteLabel, formatDateTime(new Date().toISOString())]
+    .filter(Boolean)
+    .join(" · ");
+
+  doc.setProperties({ creator: `${BRAND.product}. ${BRAND.poweredBy}` });
 
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
-    doc.setDrawColor(...C.gray200);
+    doc.setDrawColor(...C.gray200!);
     doc.setLineWidth(0.3);
     doc.line(9, pageH - 12, pageW - 9, pageH - 12);
     doc.setFontSize(6.5);
     doc.setFont(FONT, "normal");
-    doc.setTextColor(...C.gray400);
+    doc.setTextColor(...C.gray500!);
     doc.text(footerText, 9, pageH - 7);
     doc.text(`${i} / ${totalPages}`, pageW - 9, pageH - 7, { align: "right" });
   }

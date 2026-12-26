@@ -1,6 +1,8 @@
 import ExcelJS from "exceljs";
 import { C, argb } from "../core/colors";
 import type { RegistrationRow } from "../schemas/examRegistrations.schema";
+import { BRAND } from "../core/brand";
+import { addPrintFooter } from "../core/printFooter";
 
 function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "";
@@ -17,7 +19,8 @@ export async function generateExamRegistrationsExcel(
   registrations: RegistrationRow[],
 ): Promise<ArrayBuffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Tapiz";
+  workbook.creator = BRAND.product;
+  workbook.company = BRAND.company;
   workbook.created = new Date();
 
   const ws = workbook.addWorksheet("Prijavljeni", {
@@ -99,5 +102,6 @@ export async function generateExamRegistrationsExcel(
   ws.getColumn(4).width = 22;
   if (hasSeats) ws.getColumn(5).width = 12;
 
+  addPrintFooter(workbook);
   return workbook.xlsx.writeBuffer();
 }

@@ -121,6 +121,6 @@ export function generateRosterPdf(body: RosterBody): Uint8Array {
     doc.line(124, endY + 11, pageW - 9, endY + 11);
   }
 
-  drawFooter(doc, "Tapiz LMS");
+  drawFooter(doc);
   return doc.output("arraybuffer") as unknown as Uint8Array;
 }

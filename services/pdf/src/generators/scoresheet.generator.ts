@@ -121,6 +121,6 @@ export function generateScoresheetPdf(
     drawStatisticsPages(doc, pageW, title, statsCols, statistics);
   }
 
-  drawFooter(doc, "Tapiz Sheets");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

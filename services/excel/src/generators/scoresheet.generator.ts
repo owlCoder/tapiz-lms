@@ -4,6 +4,8 @@ import type { ColStats } from "../services/scoresheet.service";
 import { buildDashboardSheet } from "./scoresheet/dashboardSheet";
 import { buildMainSheet } from "./scoresheet/mainSheet";
 import { buildStatisticsSheet } from "./scoresheet/statisticsSheet";
+import { BRAND } from "../core/brand";
+import { addPrintFooter } from "../core/printFooter";
 
 export async function generateScoresheetExcel(
   sheetName: string | undefined,
@@ -14,7 +16,8 @@ export async function generateScoresheetExcel(
   rows: RowDef[],
 ): Promise<ArrayBuffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Tapiz";
+  workbook.creator = BRAND.product;
+  workbook.company = BRAND.company;
   workbook.created = new Date();
 
   const mainWs = workbook.addWorksheet(sheetName ?? "Tabela poena", {
@@ -31,5 +34,6 @@ export async function generateScoresheetExcel(
   buildStatisticsSheet(statsWs, visibleCols, statistics, rows, subjectName, academicYear);
   buildDashboardSheet(dashWs, visibleCols, statistics, rows, subjectName, academicYear);
 
+  addPrintFooter(workbook);
   return workbook.xlsx.writeBuffer();
 }

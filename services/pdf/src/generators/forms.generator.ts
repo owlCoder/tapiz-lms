@@ -39,6 +39,6 @@ export function generateFormsPdf(body: FormsBody): Uint8Array {
     margin: { left: 12, right: 12 },
   });
 
-  drawFooter(doc, "Tapiz Forms");
+  drawFooter(doc);
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
 }

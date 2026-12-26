@@ -128,7 +128,7 @@ export function generateSessionsPdf(
     });
   }
 
-  drawFooter(doc, "Tapiz Sessions");
+  drawFooter(doc);
 
   const slug     = subjectName.toLowerCase().replace(/\s+/g, "_");
   const filename = `termini_${slug}_${new Date().toISOString().slice(0, 10)}.pdf`;
