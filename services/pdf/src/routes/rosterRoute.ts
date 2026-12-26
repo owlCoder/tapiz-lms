@@ -6,8 +6,7 @@ import { asciiFilename } from "../helpers/text";
 
 export const rosterRouter = new Hono();
 
-// Browser-called from apps/web (like the other export routes), so no `x-api-secret`:
-// the caller is the signed-in user's own session, not apps/api. See pdf/CLAUDE.md.
+// Browser-called from apps/web; the LMS user token is checked in app.ts. See pdf/CLAUDE.md.
 rosterRouter.post("/", async (c: Context) => {
   const raw = await c.req.json().catch(() => null);
   const parsed = RosterBodySchema.safeParse(raw);

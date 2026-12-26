@@ -12,7 +12,16 @@ transcriptRouter.post("/", async (c: Context) => {
   if (!parsed.success)
     return c.json({ error: "Neispravan payload", details: parsed.error.flatten() }, 400);
 
-  const body     = parsed.data;
+  let body = parsed.data;
+  // A student gets a document in their own name only: the name comes from the verified token and
+  // whatever the browser sent about the student is dropped.
+  const user = c.get("lmsUser");
+  if (user?.role === "student") {
+    const name = `${user.firstName} ${user.lastName}`.trim();
+    if (!name) return c.json({ error: "Forbidden" }, 403);
+    body = { ...body, student: { name } };
+  }
+
   const pdf      = generateTranscriptPdf(body);
   const filename = asciiFilename(
     `uverenje_${body.student.name.replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.pdf`,

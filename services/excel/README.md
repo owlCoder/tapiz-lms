@@ -92,6 +92,8 @@ This project is designed for Vercel serverless deployment — no build step is n
 
 ## API Reference
 
+Every generating endpoint requires authentication: `Authorization: Bearer <LMS access token>`, verified with `EXCEL_LMS_JWT_SECRET`. All exports are for staff (assistant, faculty manager, super admin).
+
 All endpoints are prefixed with `/api/excel`. A health check is available at:
 
 ```

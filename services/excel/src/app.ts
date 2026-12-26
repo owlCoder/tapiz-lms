@@ -3,6 +3,7 @@ import { Hono }        from "hono";
 import { cors }        from "hono/cors";
 import { bodyLimit }   from "hono/body-limit";
 import { errorHandler } from "./middleware/errorHandler";
+import { requireLmsUser, STAFF_ROLES } from "./middleware/lmsAuth";
 import { scoresheetRouter } from "./routes/scoresheetRoute";
 import { formsRouter }      from "./routes/formsRoute";
 import { examRegistrationsRouter } from "./routes/examRegistrationsRoute";
@@ -19,9 +20,17 @@ app.use("*", cors({ origin: allowedOrigins }));
 app.use("/api/excel/*", bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 
 // ── Excel routes ───────────────────────────────────────────────────────────
-app.route("/api/excel/score-sheet", scoresheetRouter);
-app.route("/api/excel/forms",       formsRouter);
-app.route("/api/excel/exam-registrations", examRegistrationsRouter);
+// The LMS UI offers all three exports to staff only.
+const staffOnly = requireLmsUser(STAFF_ROLES);
+
+function mountExport(path: string, router: Hono): void {
+  app.use(`${path}/*`, staffOnly);
+  app.route(path, router);
+}
+
+mountExport("/api/excel/score-sheet",        scoresheetRouter);
+mountExport("/api/excel/forms",              formsRouter);
+mountExport("/api/excel/exam-registrations", examRegistrationsRouter);
 
 // ── Health check ───────────────────────────────────────────────────────────
 app.get("/api/excel/health", (c) =>
