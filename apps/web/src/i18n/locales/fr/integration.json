@@ -6,7 +6,7 @@
   "hero": {
     "pill": "Pour les facultés et universités",
     "title": "Tapiz - le dossier d'information complet.",
-    "description": "Tout ce qu'il faut à une faculté ou une université pour évaluer Tapiz - coûts, économies, tarifs, sécurité et déploiement, en neuf volets courts.",
+    "description": "Tout ce qu'il faut à une faculté ou une université pour évaluer Tapiz - coûts, économies, tarifs, sécurité et déploiement, en huit volets courts.",
     "contactCta": "Contactez-nous",
     "tryFreeCta": "Essayer gratuitement"
   },
@@ -18,8 +18,7 @@
     "pilot": "Pilote",
     "pricing": "Tarifs",
     "security": "Sécurité",
-    "onboarding": "Déploiement",
-    "ecosystem": "Écosystème"
+    "onboarding": "Déploiement"
   },
   "overview": {
     "pill": "Pour les facultés et universités",
@@ -57,7 +56,7 @@
         "items": [
           "De vraies applications Android pour étudiants et administration - pas un habillage web",
           "Tout est aussi sur le web, depuis n'importe quel appareil",
-          "Un seul compte pour tout l'écosystème Tapiz"
+          "Le même compte sur le web et dans les applications Android"
         ]
       }
     ],
@@ -351,23 +350,23 @@
         }
       ]
     },
-    "growthTitle": "Croissance dans l'écosystème - vous ne vous arrêtez pas au LMS",
+    "growthTitle": "Une adoption des fonctionnalités étape par étape",
     "growthIntro": "Les facultés restent rarement sur un seul outil. Le parcours type au cours de la première année :",
     "growthTimeline": [
       {
         "when": "Mois 1–2",
-        "what": "Tapiz LMS pour l'enseignement",
-        "body": "Présences, notes, supports - le flux de travail de base."
+        "what": "Présences et points",
+        "body": "Relevés de présence, tableaux de points et supports - le flux de travail de base."
       },
       {
         "when": "Mois 3–6",
-        "what": "Tapiz Boards pour les projets et travaux de fin d'études",
-        "body": "Les départements commencent à suivre les mémoires et travaux de fin d'études via des tableaux kanban - sans connexion supplémentaire."
+        "what": "Évaluations",
+        "body": "Les quiz, les activités pratiques et les annonces entrent dans l'enseignement courant."
       },
       {
         "when": "Mois 6–12",
-        "what": "Tapiz Mail et Whiteboard en usage quotidien",
-        "body": "La correspondance officielle et les consultations en ligne rejoignent le même écosystème - un seul compte, tout au même endroit."
+        "what": "Examens et rapports",
+        "body": "Inscriptions aux examens, rapports et analyses pour les départements et la direction."
       }
     ],
     "disclaimer": "Ces chiffres sont des projections types fondées sur les schémas habituels d'adoption de plateformes similaires dans l'enseignement, et non une mesure de votre faculté en particulier. Votre rythme dépend de la taille de la faculté et du nombre de matières engagées dans le pilote - l'offre de programme pilote permet de convenir ensemble d'indicateurs adaptés à votre situation."
@@ -535,7 +534,7 @@
         "items": [
           {
             "question": "Où se trouvent physiquement nos données ?",
-            "answer": "Sur l'infrastructure de fournisseurs cloud de premier plan (Vercel pour les applications, Aiven pour les bases de données, Cloudflare R2 pour les fichiers), dans des centres de données de l'Union européenne. Les données ne quittent pas la région UE."
+            "answer": "Sur l'infrastructure de fournisseurs cloud de premier plan (Vercel pour les applications, un service de base de données géré, Cloudflare R2 pour les fichiers), dans des centres de données de l'Union européenne. Les données ne quittent pas la région UE."
           },
           {
             "question": "Les données sont-elles chiffrées ?",
@@ -551,7 +550,7 @@
           },
           {
             "question": "Comment suivez-vous les erreurs et les performances ?",
-            "answer": "Un système interne de suivi des erreurs, des performances et d'alerte (Tapiz Sentinel) surveille la production 24 h/24 - les incidents sont le plus souvent détectés et résolus avant que les utilisateurs ne les signalent."
+            "answer": "Un système interne de suivi des erreurs, des performances et d'alerte surveille la production 24 h/24 - les incidents sont le plus souvent détectés et résolus avant que les utilisateurs ne les signalent."
           }
         ]
       },
@@ -560,7 +559,7 @@
         "items": [
           {
             "question": "Comment la connexion des utilisateurs est-elle gérée ?",
-            "answer": "Authentification unique centralisée - un compte pour tous les produits Tapiz - via le standard OAuth 2.0 avec PKCE. Les mots de passe ne sont stockés que sous forme hachée ; l'authentification à deux facteurs (TOTP 2FA) est disponible sur chaque compte."
+            "answer": "Chaque utilisateur se connecte avec son propre compte (adresse e-mail et mot de passe). Les mots de passe ne sont stockés que sous forme hachée, l'authentification à deux facteurs (TOTP 2FA) est disponible sur chaque compte et les formulaires de connexion sont protégés contre les requêtes automatisées."
           },
           {
             "question": "Qui a accès aux données de notre faculté ?",
@@ -585,7 +584,7 @@
           },
           {
             "question": "Sommes-nous captifs de Tapiz (vendor lock-in) ?",
-            "answer": "Non. L'export de données est une fonction standard, pas un service à part. L'écosystème est aussi volontairement faiblement couplé : les outils compagnons ne dépendent du système central qu'à la connexion - la panne d'un composant n'entraîne pas les autres."
+            "answer": "Non. L'export de données est une fonction standard, pas un service à part."
           }
         ]
       }
@@ -646,55 +645,5 @@
     },
     "midSemesterTitle": "Démarrer en cours de semestre ?",
     "midSemesterBody": "C'est possible. Présences et points sont saisis à partir du jour du déploiement, et les registres existants sont importés dans les feuilles de notes - pas besoin de réinitialiser le semestre. Le moment le plus naturel reste néanmoins le début de semestre ou la rentrée d'octobre."
-  },
-  "ecosystem": {
-    "pill": "Il grandit avec vous",
-    "title": "Vous n'achetez pas un outil. Vous débloquez une plateforme.",
-    "description": "Tapiz LMS est le centre, mais le même compte ouvre tout un ensemble d'outils d'enseignement et de collaboration - sans nouvelles inscriptions, sans nouveaux mots de passe ni contrats. Chaque outil fonctionne aussi seul : ce n'est pas un pack à utiliser en entier, mais une plateforme à débloquer à votre rythme.",
-    "toolsTitle": "Les outils que votre faculté obtient avec le même compte",
-    "tools": [
-      {
-        "name": "Tapiz LMS - le centre",
-        "body": "Matières, présences QR, feuilles de notes, supports, quiz, permanences, notifications, analytique. Web + applications Android natives pour étudiants et administration. Comptes, rôles et licences de tout le reste vivent ici."
-      },
-      {
-        "name": "Tapiz Boards - organisation d'équipes",
-        "body": "Tableaux kanban pour projets étudiants, départements et équipes de recherche - tâches, échéances, collaboration. Idéal pour suivre mémoires et travaux de fin d'études."
-      },
-      {
-        "name": "Tapiz Whiteboard - un tableau pour enseigner",
-        "body": "Un tableau blanc numérique pour cours, permanences et travail à distance - dessiner et expliquer en temps réel, sans installation, dans le navigateur."
-      },
-      {
-        "name": "Tapiz Mail - e-mail universitaire",
-        "body": "Une boîte universitaire intégrée à Tapiz (plan Pro) - la correspondance officielle au même endroit que les cours, au lieu d'adresses privées dispersées."
-      },
-      {
-        "name": "Tapiz Forms et Docs - travail institutionnel",
-        "body": "Enquêtes et formulaires à travers départements et équipes et un espace partagé pour les documents institutionnels (plan Campus)."
-      },
-      {
-        "name": "Tapiz Cloud - transparence",
-        "body": "Une page de statut publique où chacun - votre service IT comme vos étudiants - voit en temps réel la disponibilité de chaque composant."
-      }
-    ],
-    "architectureTitle": "Une architecture qui protège la faculté, pas le fournisseur",
-    "architectureBody": "L'écosystème suit le principe « hub & spokes » : le LMS est le centre d'identité, et chaque outil compagnon est une application autonome qui ne dépend du centre qu'à la connexion, jamais pendant le travail. Concrètement :",
-    "architecturePoints": [
-      {
-        "title": "Pas d'effet domino",
-        "body": "si un composant est indisponible, les autres continuent normalement."
-      },
-      {
-        "title": "Pas de contrainte",
-        "body": "vous n'utilisez que le LMS ? Très bien. Vous ajoutez Boards l'an prochain ? Mêmes comptes, zéro migration."
-      },
-      {
-        "title": "Pas de captivité",
-        "body": "chaque outil a son export de données ; aucun ne tient les données d'un autre en otage."
-      }
-    ],
-    "adminTitle": "Un abonnement, une administration",
-    "adminBody": "Pour la direction, cela signifie un contrat, une facture annuelle, une liste d'utilisateurs - au lieu de cinq outils différents avec cinq inscriptions, cinq politiques de confidentialité et cinq endroits où les données fuient. Quand un étudiant est diplômé ou qu'un assistant part, un seul compte est fermé et l'accès disparaît partout."
   }
 }

@@ -6,7 +6,7 @@
   "hero": {
     "pill": "Karoknak és egyetemeknek",
     "title": "Tapiz - a teljes tájékoztató anyag.",
-    "description": "Minden, ami egy karnak vagy egyetemnek kell a Tapiz megítéléséhez - költségek, megtakarítás, árak, biztonság és bevezetés, kilenc rövid részben.",
+    "description": "Minden, ami egy karnak vagy egyetemnek kell a Tapiz megítéléséhez - költségek, megtakarítás, árak, biztonság és bevezetés, nyolc rövid részben.",
     "contactCta": "Lépjen kapcsolatba velünk",
     "tryFreeCta": "Ingyenes kipróbálás"
   },
@@ -18,8 +18,7 @@
     "pilot": "Pilot",
     "pricing": "Árak",
     "security": "Biztonság",
-    "onboarding": "Bevezetés",
-    "ecosystem": "Ökoszisztéma"
+    "onboarding": "Bevezetés"
   },
   "overview": {
     "pill": "Karoknak és egyetemeknek",
@@ -57,7 +56,7 @@
         "items": [
           "Valódi Android alkalmazások hallgatóknak és adminisztrációnak - nem web-csomagolás",
           "Minden funkció elérhető weben is, bármilyen eszközről",
-          "Egyetlen fiók a teljes Tapiz ökoszisztémához"
+          "Ugyanaz a fiók a weben és az Android alkalmazásokban"
         ]
       }
     ],
@@ -351,23 +350,23 @@
         }
       ]
     },
-    "growthTitle": "Növekedés az ökoszisztémában - nem áll meg az LMS-nél",
+    "growthTitle": "A funkciók fokozatos bevezetése",
     "growthIntro": "A karok ritkán maradnak egyetlen eszköznél. A tipikus út az első évben:",
     "growthTimeline": [
       {
         "when": "1–2. hónap",
-        "what": "Tapiz LMS az oktatáshoz",
-        "body": "Jelenlét, pontok, tananyagok - az alapvető munkafolyamat."
+        "what": "Jelenlét és pontok",
+        "body": "Jelenléti nyilvántartás, pontozótáblák és tananyagok - az alapvető munkafolyamat."
       },
       {
         "when": "3–6. hónap",
-        "what": "Tapiz Boards a projektekhez és szakdolgozatokhoz",
-        "body": "A tanszékek elkezdik kanban táblákon nyomon követni a szemináriumi és diplomamunkákat - külön bejelentkezés nélkül."
+        "what": "Számonkérések",
+        "body": "A kvízek, gyakorlati tevékenységek és hirdetmények a mindennapi oktatás részévé válnak."
       },
       {
         "when": "6–12. hónap",
-        "what": "Tapiz Mail és Whiteboard a napi használatban",
-        "body": "A hivatalos levelezés és az online konzultációk is ugyanabba az ökoszisztémába kerülnek - egy fiók, minden egy helyen."
+        "what": "Vizsgák és jelentések",
+        "body": "Vizsgajelentkezés, jelentések és elemzések a tanszékek és a kar vezetése számára."
       }
     ],
     "disclaimer": "Ezek a számok tipikus előrejelzések, amelyek hasonló oktatási platformok szokásos bevezetési mintáin alapulnak, nem az Ön konkrét karának mérése. A tényleges ütem a kar méretétől és a pilotban részt vevő tárgyak számától függ - a pilot programban az Önre szabott mutatókban állapodunk meg."
@@ -535,7 +534,7 @@
         "items": [
           {
             "question": "Fizikailag hol vannak az adataink?",
-            "answer": "Vezető felhőszolgáltatók infrastruktúráján (Vercel az alkalmazásokhoz, Aiven az adatbázisokhoz, Cloudflare R2 a fájlokhoz), uniós adatközpontokban. Az adatok nem hagyják el az EU-régiót."
+            "answer": "Vezető felhőszolgáltatók infrastruktúráján (Vercel az alkalmazásokhoz, felügyelt adatbázis-szolgáltatás, Cloudflare R2 a fájlokhoz), uniós adatközpontokban. Az adatok nem hagyják el az EU-régiót."
           },
           {
             "question": "Titkosítottak az adatok?",
@@ -551,7 +550,7 @@
           },
           {
             "question": "Hogyan követik a hibákat és a teljesítményt?",
-            "answer": "Egy belső hibakövető, teljesítmény- és riasztási rendszer (Tapiz Sentinel) 24/7 felügyeli az éles rendszert - az incidenseket többnyire még azelőtt észleljük és orvosoljuk, hogy a felhasználók jelentenék."
+            "answer": "Egy belső hibakövető, teljesítmény- és riasztási rendszer 24/7 felügyeli az éles rendszert - az incidenseket többnyire még azelőtt észleljük és orvosoljuk, hogy a felhasználók jelentenék."
           }
         ]
       },
@@ -560,7 +559,7 @@
         "items": [
           {
             "question": "Hogyan van megoldva a felhasználói bejelentkezés?",
-            "answer": "Központosított egyszeri bejelentkezés - egy fiók minden Tapiz termékhez - az iparági szabvány OAuth 2.0 PKCE-vel. A jelszavak kizárólag hash formában tárolódnak; a kétfaktoros hitelesítés (TOTP 2FA) minden fiókon elérhető."
+            "answer": "Minden felhasználó a saját fiókjával jelentkezik be (e-mail-cím és jelszó). A jelszavak kizárólag hash formában tárolódnak, a kétfaktoros hitelesítés (TOTP 2FA) minden fiókon elérhető, a bejelentkezési űrlapok pedig védettek az automatizált kérésekkel szemben."
           },
           {
             "question": "Ki fér hozzá a karunk adataihoz?",
@@ -585,7 +584,7 @@
           },
           {
             "question": "Be vagyunk zárva a Tapizba (vendor lock-in)?",
-            "answer": "Nem. Az adatexport szabványos funkció, nem külön szolgáltatás. Az ökoszisztéma szándékosan lazán csatolt is: a kísérő eszközök csak bejelentkezéskor függenek a központi rendszertől - egy komponens kiesése nem viszi le a többit."
+            "answer": "Nem. Az adatexport szabványos funkció, nem külön szolgáltatás."
           }
         ]
       }
@@ -646,55 +645,5 @@
     },
     "midSemesterTitle": "Bevezetés a szemeszter közepén?",
     "midSemesterBody": "Lehetséges. A jelenlét és a pontok a bevezetés napjától kerülnek rögzítésre, a meglévő nyilvántartás pedig importálható a pontozótáblákba - a szemesztert nem kell nullázni. A legtermészetesebb indulás azonban mégis a szemeszter eleje vagy az októberi felvétel."
-  },
-  "ecosystem": {
-    "pill": "Önnel együtt növekszik",
-    "title": "Nem egy eszközt vásárol. Egy platformot nyit meg.",
-    "description": "A Tapiz LMS a központ, de ugyanaz a fiók megnyitja az oktatási és együttműködési eszközök teljes körét - új regisztráció, új jelszó és új szerződés nélkül. Minden eszköz önmagában is működik: ez nem egy csomag, amit teljes egészében kell használnia, hanem egy platform, amelyet saját ütemében nyit meg.",
-    "toolsTitle": "Eszközök, amelyeket a kar ugyanazzal a fiókkal kap",
-    "tools": [
-      {
-        "name": "Tapiz LMS - a központ",
-        "body": "Tárgyak, QR-kódos jelenlét, pontozótáblák, tananyagok, kvízek, fogadóórák, értesítések, analitika. Web + natív Android alkalmazások hallgatóknak és adminisztrációnak. Itt élnek a fiókok, a szerepkörök és a licencek minden máshoz."
-      },
-      {
-        "name": "Tapiz Boards - csapatszervezés",
-        "body": "Kanban táblák hallgatói projektekhez, tanszékekhez és kutatócsoportokhoz - feladatok, határidők, együttműködés. Ideális szakdolgozatok és diplomamunkák nyomon követésére."
-      },
-      {
-        "name": "Tapiz Whiteboard - tábla az oktatáshoz",
-        "body": "Digitális tábla előadásokhoz, fogadóórákhoz és távoli munkához - rajzolás és magyarázat valós időben, telepítés nélkül, a böngészőben."
-      },
-      {
-        "name": "Tapiz Mail - egyetemi e-mail",
-        "body": "Egyetemi postafiók integrálva a Tapizba (Pro csomag) - hivatalos levelezés ugyanott, ahol a tárgyak, nem szétszórva magánfiókok között."
-      },
-      {
-        "name": "Tapiz Forms és Docs - intézményi munka",
-        "body": "Felmérések és űrlapok tanszékek és csapatok között, valamint megosztott munkatér intézményi dokumentumokhoz (Campus csomag)."
-      },
-      {
-        "name": "Tapiz Cloud - átláthatóság",
-        "body": "Nyilvános státuszoldal, ahol bárki - az informatikai osztálya és a hallgatói is - valós időben látja minden komponens elérhetőségét."
-      }
-    ],
-    "architectureTitle": "Egy architektúra, amely a kart védi, nem a szolgáltatót",
-    "architectureBody": "Az ökoszisztéma a „hub és küllők” elvet követi: az LMS az identitásközpont, minden kísérő eszköz pedig önálló alkalmazás, amely csak bejelentkezéskor függ a központtól - soha munka közben. Ez a gyakorlatban azt jelenti:",
-    "architecturePoints": [
-      {
-        "title": "Nincs dominóhatás",
-        "body": "ha bármelyik komponens nem elérhető, a többi normálisan tovább működik."
-      },
-      {
-        "title": "Nincs kényszer",
-        "body": "csak az LMS-t használja? Rendben. Jövőre hozzáadja a Boardst? Ugyanazok a fiókok, nulla migráció."
-      },
-      {
-        "title": "Nincs bezártság",
-        "body": "minden eszköznek van adatexportja; egyik sem tartja túszul a másik adatait."
-      }
-    ],
-    "adminTitle": "Egy előfizetés, egy adminisztráció",
-    "adminBody": "A kari vezetés számára ez egy szerződést, egy éves számlát, egy felhasználói listát jelent - öt különböző eszköz helyett öt regisztrációval, öt adatvédelmi szabályzattal és öt hellyel, ahol az adat szivároghat. Amikor egy hallgató diplomázik vagy egy demonstrátor távozik, egyetlen fiók bezárásával mindenhol megszűnik a hozzáférés."
   }
 }

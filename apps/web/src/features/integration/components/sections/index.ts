@@ -6,4 +6,3 @@ export { PilotSection } from "./PilotSection";
 export { PricingSection } from "./PricingSection";
 export { SecuritySection } from "./SecuritySection";
 export { OnboardingSection } from "./OnboardingSection";
-export { EcosystemSection } from "./EcosystemSection";

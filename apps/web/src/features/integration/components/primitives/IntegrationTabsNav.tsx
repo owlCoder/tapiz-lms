@@ -2,7 +2,6 @@ import {
   BarChart,
   CreditCard,
   GitCompare,
-  Globe,
   Layers,
   Shield,
   Trophy,
@@ -21,7 +20,6 @@ const TAB_ICONS: Record<IntegrationSectionId, typeof Layers> = {
   pricing: CreditCard,
   security: Shield,
   onboarding: Users,
-  ecosystem: Globe,
 };
 
 export function IntegrationTabsNav({ activeId, onChange }: { activeId: IntegrationSectionId; onChange: (id: IntegrationSectionId) => void }) {

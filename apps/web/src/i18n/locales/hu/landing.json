@@ -144,8 +144,8 @@
     "terms": "Felhasználási feltételek",
     "privacyTitle": "Adatvédelmi irányelvek",
     "termsTitle": "Felhasználási feltételek",
-    "legalPrefix": "Tapiz · jogi információk",
-    "lastUpdated": "Utolsó frissítés: 2026. június 8.",
+    "legalPrefix": "Tapiz LMS · jogi információk",
+    "lastUpdated": "Utolsó frissítés: 2026. december 26.",
     "aria": {
       "productLinks": "Footer termék linkek",
       "ecosystemLinks": "Footer ökoszisztéma linkek",
@@ -156,19 +156,19 @@
     "privacySections": [
       {
         "title": "1. Bevezetés és hatály",
-        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) az adatokat, amikor a Tapiz ökoszisztémát használja, beleértve a nyilvános oldalt, az egyes termékeket (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), az adminisztrációs felületeket és a kapcsolódó szolgáltatásokat. Leírja, mit gyűjtünk, miért kezeljük, meddig őrizzük meg, és milyen jogok illetik meg a felhasználókat.\n\nA Tapiz termékei egyéni felhasználók és intézmények számára készültek. A terméktől és a bevezetés módjától függően vagy Ön, vagy az intézménye határozza meg az adatkezelés célját, míg a Stative Software Solutions a technikai platformot, biztonságot, tárhelyet, támogatást és az egyes szolgáltatások működtetéséhez szükséges funkciókat biztosítja."
+        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) az adatokat, amikor a Tapiz LMS-t használja, beleértve a nyilvános oldalt, a webes és Android alkalmazásokat, az adminisztrációs felületeket és a kapcsolódó szolgáltatásokat. Leírja, mit gyűjtünk, miért kezeljük, meddig őrizzük meg, és milyen jogok illetik meg a felhasználókat.\n\nA Tapiz LMS egyéni felhasználók és intézmények számára készült. A bevezetés módjától függően vagy Ön, vagy az intézménye határozza meg az adatkezelés célját, míg a Stative Software Solutions a technikai platformot, biztonságot, tárhelyet, támogatást és a szolgáltatás működtetéséhez szükséges funkciókat biztosítja."
       },
       {
         "title": "2. Kezelt adatok",
-        "text": "A szolgáltatás megbízható működéséhez szükséges adatokat kezeljük: név, email, fiókszerepkör, valamint terméktől függő adatok, például oktatási foglalkozások, jelenléti nyilvántartások, projekttáblák, rajztábla-tartalom, felügyelt alkalmazások és állapot-incidensek, attól függően, mely termékeket használja.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, sikeres és sikertelen hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint a biztonsághoz, stabilitáshoz és hibakereséshez szükséges diagnosztikai naplókat."
+        "text": "A szolgáltatás megbízható működéséhez szükséges adatokat kezeljük: név, email, fiókszerepkör, valamint oktatási adatok, például foglalkozások, jelenléti nyilvántartások, pontszámok, jegyek, tananyagok, kvízek és beadott munkák, attól függően, mely funkciókat használja.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, sikeres és sikertelen hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint a biztonsághoz, stabilitáshoz és hibakereséshez szükséges diagnosztikai naplókat."
       },
       {
         "title": "3. Az adatkezelés céljai",
-        "text": "Az adatokat az egyes termékek alapfunkcióinak működtetésére, a megosztott fiók és jogosultságok kezelésére az egész ökoszisztémában, jogosult felhasználóknak szóló analitika biztosítására, exportok/jelentések generálására és a fiókbiztonság fenntartására használjuk. A Tapiz nem használja adatait reklámra, marketingprofilozásra vagy harmadik félnek történő értékesítésre.\n\nAz elemzések és nyilvántartások csak az adott termék jogosult felhasználóinak láthatók. Például egy hallgató a saját előrehaladását látja a Tapiz LMS-ben, míg egy Tapiz Boards felhasználó csak azokat a táblákat látja, amelyekhez hozzáférése van."
+        "text": "Az adatokat a platform alapfunkcióinak működtetésére, a fiók és a jogosultságok kezelésére, jogosult felhasználóknak szóló analitika biztosítására, exportok/jelentések generálására és a fiókbiztonság fenntartására használjuk. A Tapiz nem használja adatait reklámra, marketingprofilozásra vagy harmadik félnek történő értékesítésre.\n\nAz elemzések és nyilvántartások csak a jogosult felhasználóknak láthatók. Például egy hallgató a saját előrehaladását látja a Tapiz LMS-ben, míg az oktatók csak azokat a tantárgyakat látják, amelyekhez hozzáférésük van."
       },
       {
         "title": "4. Jogalap és szerepek",
-        "text": "Az adatkezelés alapja lehet az Önnel vagy intézményével kötött szerződés, a biztonságos és megbízható platform működtetéséhez fűződő jogos érdek, jogi kötelezettség, ahol alkalmazandó, vagy hozzájárulás, ha az szükséges. A pontos jogalap országtól, terméktől és fiók típusától függhet.\n\nHa egy intézmény saját működéséhez használ egy Tapiz terméket, az intézmény általában adatkezelő, a Stative Software Solutions pedig adatfeldolgozó. A fiókbiztonság, a platformszintű identitás, a támogatás és a nyilvános weboldal esetében a Stative Software Solutions önálló adatkezelőként jár el."
+        "text": "Az adatkezelés alapja lehet az Önnel vagy intézményével kötött szerződés, a biztonságos és megbízható platform működtetéséhez fűződő jogos érdek, jogi kötelezettség, ahol alkalmazandó, vagy hozzájárulás, ha az szükséges. A pontos jogalap országtól és a fiók típusától függhet.\n\nHa egy intézmény saját működéséhez használja a Tapiz LMS-t, az intézmény általában adatkezelő, a Stative Software Solutions pedig adatfeldolgozó. A fiókbiztonság, a bejelentkezés, a támogatás és a nyilvános weboldal esetében a Stative Software Solutions önálló adatkezelőként jár el."
       },
       {
         "title": "5. Megosztás és alvállalkozók",
@@ -176,15 +176,15 @@
       },
       {
         "title": "6. Biztonság és hozzáférés",
-        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és a kritikus szolgáltatási folyamatok felügyelete, egységesen az egész ökoszisztémában.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az erős jelszavak, a 2FA és a hozzáférés megadására/visszavonására vonatkozó világos belső eljárások használatát."
+        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és a kritikus szolgáltatási folyamatok felügyelete, egységesen az egész platformon.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az erős jelszavak, a 2FA és a hozzáférés megadására/visszavonására vonatkozó világos belső eljárások használatát."
       },
       {
         "title": "7. Megőrzés, archiválás és törlés",
-        "text": "Az adatokat addig őrizzük meg, ameddig szükséges az egyes termékek nyújtásához, szerződéses kötelezettségekhez, biztonsági ellenőrzésekhez, viták rendezéséhez és jogi követelmények teljesítéséhez. A megőrzési idő terméktől, fiók típusától és a helyi jogszabályoktól függhet.\n\nKérésre vagy fiókbeállítás szerint az adatok törölhetők, anonimizálhatók vagy exportálhatók. A biztonsági mentések korlátozott ideig tartalmazhatnak adatokat, kizárólag helyreállítási, folytonossági és biztonsági célból."
+        "text": "Az adatokat addig őrizzük meg, ameddig szükséges a szolgáltatás nyújtásához, szerződéses kötelezettségekhez, biztonsági ellenőrzésekhez, viták rendezéséhez és jogi követelmények teljesítéséhez. A megőrzési idő a fiók típusától és a helyi jogszabályoktól függhet.\n\nKérésre vagy fiókbeállítás szerint az adatok törölhetők, anonimizálhatók vagy exportálhatók. A biztonsági mentések korlátozott ideig tartalmazhatnak adatokat, kizárólag helyreállítási, folytonossági és biztonsági célból."
       },
       {
         "title": "8. Sütik és helyi tárhely",
-        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, a munkamenet folytonosságához a termékek között, a visszaélés-megelőzéshez, a nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket a mechanizmusokat nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa a jövőben további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és, ahol szükséges, a hozzájárulási beállításoknak megfelelően használjuk."
+        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, a munkamenet folytonosságához, a visszaélés-megelőzéshez, a nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket a mechanizmusokat nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa a jövőben további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és, ahol szükséges, a hozzájárulási beállításoknak megfelelően használjuk."
       },
       {
         "title": "9. Felhasználói jogok",
@@ -196,17 +196,17 @@
       },
       {
         "title": "11. Változások és kapcsolat",
-        "text": "Az irányelvet frissíthetjük, amikor új termékeket vagy funkciókat vezetünk be, megváltoztatjuk az adatkezelési tevékenységeket, jogszabályi megfelelést biztosítunk, vagy fejlesztjük a biztonsági eljárásokat. A lényeges változásokat az alkalmazásban, emailben vagy a nyilvános weboldalon közzétett értesítésben jelezzük.\n\nAdatvédelmi, biztonsági vagy adatkérési ügyekben forduljon intézménye adminisztrátorához (ahol alkalmazandó), vagy a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
+        "text": "Az irányelvet frissíthetjük, amikor új funkciókat vezetünk be, megváltoztatjuk az adatkezelési tevékenységeket, jogszabályi megfelelést biztosítunk, vagy fejlesztjük a biztonsági eljárásokat. A lényeges változásokat az alkalmazásban, emailben vagy a nyilvános weboldalon közzétett értesítésben jelezzük.\n\nAdatvédelmi, biztonsági vagy adatkérési ügyekben forduljon intézménye adminisztrátorához (ahol alkalmazandó), vagy a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
       }
     ],
     "termsSections": [
       {
         "title": "1. Feltételek elfogadása",
-        "text": "Bármely Tapiz termék használatával, fiók létrehozásával, bejelentkezéssel vagy funkciók elérésével elfogadja ezeket a Felhasználási feltételeket. Ha nem fogadja el őket, ne használja a platformot.\n\nEzek a feltételek a nyilvános weboldalra, a megosztott fiók-/identitásrendszerre és az ökoszisztéma minden egyes termékére (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), valamint a Stative Software Solutions által elérhetővé tett további kapcsolódó szolgáltatásokra vonatkoznak."
+        "text": "A Tapiz LMS használatával, fiók létrehozásával, bejelentkezéssel vagy funkciók elérésével elfogadja ezeket a Felhasználási feltételeket. Ha nem fogadja el őket, ne használja a platformot.\n\nEzek a feltételek a nyilvános weboldalra, a felhasználói fiókokra és a Tapiz LMS platformra, valamint a Stative Software Solutions által elérhetővé tett további kapcsolódó szolgáltatásokra vonatkoznak."
       },
       {
         "title": "2. Szerepkörök és felelősségek",
-        "text": "A Tapiz több szerepkört támogat a terméktől és a fiók típusától függően. Minden szerepkör eltérő jogosultságokkal rendelkezik, és a felhasználók csak a számukra kijelölt keretek között használhatják a platformot.\n\nHa egy intézmény kezel egy fiókot, felelős a szerepkörök megfelelő kiosztásáért, a felhasználói identitás ellenőrzéséért és a rendszerből származó információk alapján hozott belső döntésekért."
+        "text": "A Tapiz több szerepkört támogat a fiók típusától függően. Minden szerepkör eltérő jogosultságokkal rendelkezik, és a felhasználók csak a számukra kijelölt keretek között használhatják a platformot.\n\nHa egy intézmény kezel egy fiókot, felelős a szerepkörök megfelelő kiosztásáért, a felhasználói identitás ellenőrzéséért és a rendszerből származó információk alapján hozott belső döntésekért."
       },
       {
         "title": "3. Fiókok, hitelesítés és biztonság",
@@ -214,23 +214,23 @@
       },
       {
         "title": "4. Megengedett használat",
-        "text": "A platform az egyes termékeknek megfelelő, jogszerű személyes, oktatási és szervezeti célokra használható: oktatási nyilvántartások, projekttervezés, közös diagramok, felügyelet és kapcsolódó munkafolyamatok.\n\nTilos a platformot rendszertámadásra, jogosulatlan adatkinyerésre, más felhasználók zavarására, rosszindulatú kód bevitelére, jogosultságok megkerülésére, más személy megszemélyesítésére vagy bármely termék integritásának veszélyeztetésére használni."
+        "text": "A platform jogszerű személyes, oktatási és szervezeti célokra használható: oktatási nyilvántartások, értékelések, tananyagok és kapcsolódó munkafolyamatok.\n\nTilos a platformot rendszertámadásra, jogosulatlan adatkinyerésre, más felhasználók zavarására, rosszindulatú kód bevitelére, jogosultságok megkerülésére, más személy megszemélyesítésére vagy a platform integritásának veszélyeztetésére használni."
       },
       {
         "title": "5. Tartalmi integritás",
-        "text": "A Tapizt úgy terveztük, hogy pontos és ellenőrizhető nyilvántartásokat támogasson az összes termékén keresztül. Nyilvántartások meghamisítása, megosztott adatok manipulálása, jogosulatlan bevitel vagy jogosulatlan módosítás tilos.\n\nA visszaélés következményeit egy intézmény által kezelt fiókon belül az adott intézmény határozza meg saját szabályzata szerint. A Stative Software Solutions technikai naplókat adhat át, amikor arra eseményellenőrzéshez, biztonsági elemzéshez vagy incidenskezeléshez szükség van."
+        "text": "A Tapizt úgy terveztük, hogy pontos és ellenőrizhető nyilvántartásokat támogasson az egész platformon. Nyilvántartások meghamisítása, megosztott adatok manipulálása, jogosulatlan bevitel vagy jogosulatlan módosítás tilos.\n\nA visszaélés következményeit egy intézmény által kezelt fiókon belül az adott intézmény határozza meg saját szabályzata szerint. A Stative Software Solutions technikai naplókat adhat át, amikor arra eseményellenőrzéshez, biztonsági elemzéshez vagy incidenskezeléshez szükség van."
       },
       {
         "title": "6. Felhasználói és intézményi tartalom",
-        "text": "A felhasználók és intézmények megtartják jogaikat a bármely Tapiz termékhez hozzáadott tartalom felett: dokumentumok, táblák, rajztáblák, űrlapok, válaszok, megjegyzések és más adatok. A Stative Software Solutions nem szerzi meg e tartalom tulajdonjogát.\n\nÖn korlátozott jogot biztosít a Stative Software Solutionsnak arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, az alkalmazásbeli megjelenítéshez, jelentések készítéséhez, biztonsági mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
+        "text": "A felhasználók és intézmények megtartják jogaikat a Tapiz LMS-hez hozzáadott tartalom felett: dokumentumok, tananyagok, űrlapok, válaszok, megjegyzések és más adatok. A Stative Software Solutions nem szerzi meg e tartalom tulajdonjogát.\n\nÖn korlátozott jogot biztosít a Stative Software Solutionsnak arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, az alkalmazásbeli megjelenítéshez, jelentések készítéséhez, biztonsági mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
       },
       {
         "title": "7. Elérhetőség és karbantartás",
-        "text": "A Stative Software Solutions arra törekszik, hogy minden terméket stabilan, gyorsan és elérhetően tartson. Ugyanakkor tervezett munkálatok, átmeneti leállás, hálózati problémák, harmadik féltől való függőségek vagy más események befolyásolhatják egy vagy több termék elérhetőségét.\n\nA tervezett karbantartást lehetőség szerint előre jelezzük a Tapiz Cloud állapotoldalán, az alkalmazásban vagy más megfelelő csatornán. Külön SLA-vállalások csak intézménnyel kötött megállapodás esetén érvényesek."
+        "text": "A Stative Software Solutions arra törekszik, hogy a szolgáltatást stabilan, gyorsan és elérhetően tartsa. Ugyanakkor tervezett munkálatok, átmeneti leállás, hálózati problémák, harmadik féltől való függőségek vagy más események befolyásolhatják a szolgáltatás elérhetőségét.\n\nA tervezett karbantartást lehetőség szerint előre jelezzük az állapotoldalon, az alkalmazásban vagy más megfelelő csatornán. Külön SLA-vállalások csak intézménnyel kötött megállapodás esetén érvényesek."
       },
       {
         "title": "8. Előfizetések, csomagok és fizetés",
-        "text": "Az ökoszisztéma egyes funkciói csak fizetős csomagban vagy intézményi megállapodás keretében érhetők el. A csomagok, limitek, árak, próbaidőszakok és lemondási szabályok az alkalmazásban, kereskedelmi ajánlatban vagy intézményi megállapodásban szerepelnek.\n\nHa a fizetési kötelezettségek nem teljesülnek, a Stative Software Solutions korlátozhatja a fizetős funkciók elérését az érintett termékeken, felfüggesztheti a megújítást, vagy olvasási módba helyezheti az érintett munkaterületet a kötelezettségek rendezéséig."
+        "text": "Egyes funkciók csak fizetős csomagban vagy intézményi megállapodás keretében érhetők el. A csomagok, limitek, árak, próbaidőszakok és lemondási szabályok az alkalmazásban, kereskedelmi ajánlatban vagy intézményi megállapodásban szerepelnek.\n\nHa a fizetési kötelezettségek nem teljesülnek, a Stative Software Solutions korlátozhatja a fizetős funkciók elérését, felfüggesztheti a megújítást, vagy olvasási módba helyezheti az érintett munkaterületet a kötelezettségek rendezéséig."
       },
       {
         "title": "9. Integrációk és harmadik felek",
@@ -238,22 +238,20 @@
       },
       {
         "title": "10. Szellemi tulajdon",
-        "text": "Minden Tapiz termék szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Danijel Jovanović (Stative Software Solutions) vagy licencadói tulajdonát képezik. Másolás, visszafejtés, továbbértékesítés vagy versengő termék létrehozása jogosulatlan platformhozzáférés alapján nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre, csomagja és bármely intézményi megállapodás szerint."
+        "text": "A Tapiz LMS szoftvere, dizájnja, felhasználói felülete, márkaelemei, dokumentációja, logói és technikai megoldásai Danijel Jovanović (Stative Software Solutions) vagy licencadói tulajdonát képezik. Másolás, visszafejtés, továbbértékesítés vagy versengő termék létrehozása jogosulatlan platformhozzáférés alapján nem megengedett.\n\nEzek a feltételek korlátozott, visszavonható és át nem ruházható használati jogot biztosítanak az Ön szerepköre, csomagja és bármely intézményi megállapodás szerint."
       },
       {
         "title": "11. Felelősség korlátozása",
-        "text": "A Tapiz termékei technikai platformként kerülnek biztosításra. Ha egy intézmény saját működéséhez használ egy terméket, az intézmény felelős marad saját döntéseiért, szabályzatainak pontosságáért és a felhasználóival folytatott kommunikációért.\n\nA jog által megengedett mértékben a Stative Software Solutions nem felel közvetett károkért, elmaradt haszonért, visszaélésből eredő adatvesztésért, intézményi döntésekért vagy a platform ésszerű ellenőrzésén kívül eső eseményekért."
+        "text": "A Tapiz LMS technikai platformként kerül biztosításra. Ha egy intézmény saját működéséhez használja azt, az intézmény felelős marad saját döntéseiért, szabályzatainak pontosságáért és a felhasználóival folytatott kommunikációért.\n\nA jog által megengedett mértékben a Stative Software Solutions nem felel közvetett károkért, elmaradt haszonért, visszaélésből eredő adatvesztésért, intézményi döntésekért vagy a platform ésszerű ellenőrzésén kívül eső eseményekért."
       },
       {
         "title": "12. Változások, megszüntetés és kapcsolat",
-        "text": "A Stative Software Solutions frissítheti ezeket a feltételeket bármely termék változása, új funkciók bevezetése, jogszabályváltozás vagy biztonsági eljárások fejlesztése esetén. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nA felhasználó vagy intézmény bármely termék használatát megszüntetheti a vonatkozó csomag, megállapodás és adatexport-szabályok szerint. A feltételekkel, egy fiókkal vagy intézményi megállapodással kapcsolatos kérdés esetén forduljon a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
+        "text": "A Stative Software Solutions frissítheti ezeket a feltételeket a szolgáltatás változása, új funkciók bevezetése, jogszabályváltozás vagy biztonsági eljárások fejlesztése esetén. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nA felhasználó vagy intézmény a szolgáltatás használatát megszüntetheti a vonatkozó csomag, megállapodás és adatexport-szabályok szerint. A feltételekkel, egy fiókkal vagy intézményi megállapodással kapcsolatos kérdés esetén forduljon a Stative Software Solutions (support@stative.nl) hivatalos támogatási csatornájához."
       }
     ],
-    "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz ökoszisztéma az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra, csapatokra és intézményekre.",
+    "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra és intézményekre.",
     "backToLanding": "Vissza a főoldalra",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva.",
-    "ecoCardTitle": "Egy fiók a teljes ökoszisztémához",
-    "ecoCardBody": "Jelentkezzen be egyszer, és nyisson meg bármely Tapiz terméket."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva."
   },
   "legal": {
     "eyebrow": "Jogi dokumentumok",

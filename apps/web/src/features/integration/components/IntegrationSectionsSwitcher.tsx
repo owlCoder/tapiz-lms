@@ -1,7 +1,6 @@
 import type { IntegrationSectionId } from "../models/integrationSections";
 import {
   CostsSection,
-  EcosystemSection,
   OnboardingSection,
   OverviewSection,
   PilotSection,
@@ -20,7 +19,6 @@ const SECTION_COMPONENTS: Record<IntegrationSectionId, React.ComponentType> = {
   pricing: PricingSection,
   security: SecuritySection,
   onboarding: OnboardingSection,
-  ecosystem: EcosystemSection,
 };
 
 export function IntegrationSectionsSwitcher({ activeId }: { activeId: IntegrationSectionId }) {

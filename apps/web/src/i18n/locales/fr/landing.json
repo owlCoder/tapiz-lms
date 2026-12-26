@@ -144,8 +144,8 @@
     "terms": "Conditions d'utilisation",
     "privacyTitle": "Politique de confidentialité",
     "termsTitle": "Conditions d'utilisation",
-    "legalPrefix": "Tapiz · mentions légales",
-    "lastUpdated": "Dernière mise à jour : 8 juin 2026.",
+    "legalPrefix": "Tapiz LMS · mentions légales",
+    "lastUpdated": "Dernière mise à jour : 26 décembre 2026.",
     "aria": {
       "productLinks": "Liens du footer produit",
       "ecosystemLinks": "Liens du footer écosystème",
@@ -156,19 +156,19 @@
     "privacySections": [
       {
         "title": "1. Introduction et champ d'application",
-        "text": "Cette Politique de confidentialité explique comment Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) traite les données lorsque vous utilisez l'écosystème Tapiz, notamment le site public, les produits individuels (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nLes produits Tapiz sont conçus pour les particuliers comme pour les établissements. Selon le produit et le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Stative Software Solutions fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement de chaque service."
+        "text": "Cette Politique de confidentialité explique comment Stative Software Solutions (Danijel Jovanović, https://stative.nl, support@stative.nl) traite les données lorsque vous utilisez Tapiz LMS, notamment le site public, les applications web et Android, les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nTapiz LMS est conçu pour les particuliers comme pour les établissements. Selon le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Stative Software Solutions fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement du service."
       },
       {
         "title": "2. Données traitées",
-        "text": "Nous traitons les données nécessaires au fonctionnement fiable du service : nom, adresse email, rôle du compte, ainsi que des données propres à chaque produit telles que les séances d'enseignement, les relevés de présence, les tableaux de projet, le contenu des tableaux blancs, les applications surveillées et les incidents de statut, selon les produits que vous utilisez.\n\nNous traitons également des données techniques telles que l'heure de connexion, l'adresse IP, le type de navigateur, les événements d'audit, les tentatives d'authentification réussies ou échouées, les préférences de langue et de thème, ainsi que les journaux nécessaires à la sécurité, à la stabilité et au diagnostic."
+        "text": "Nous traitons les données nécessaires au fonctionnement fiable du service : nom, adresse email, rôle du compte, ainsi que des données d'enseignement telles que les séances, les relevés de présence, les points, les notes, les supports, les quiz et les travaux remis, selon les fonctionnalités que vous utilisez.\n\nNous traitons également des données techniques telles que l'heure de connexion, l'adresse IP, le type de navigateur, les événements d'audit, les tentatives d'authentification réussies ou échouées, les préférences de langue et de thème, ainsi que les journaux nécessaires à la sécurité, à la stabilité et au diagnostic."
       },
       {
         "title": "3. Finalités du traitement",
-        "text": "Les données servent à faire fonctionner les fonctionnalités essentielles de chaque produit, à gérer votre compte partagé et vos droits à travers l'écosystème, à fournir de l'analytique aux utilisateurs autorisés, à générer des exports/rapports et à maintenir la sécurité du compte. Tapiz n'utilise pas vos données pour la publicité, le profilage marketing ou la vente à des tiers.\n\nL'analytique et les relevés ne sont visibles que par les utilisateurs autorisés du produit concerné. Par exemple, un étudiant voit sa propre progression dans Tapiz LMS, tandis qu'un utilisateur de Tapiz Boards ne voit que les tableaux auxquels il a accès."
+        "text": "Les données servent à faire fonctionner les fonctionnalités essentielles de la plateforme, à gérer votre compte et vos droits, à fournir de l'analytique aux utilisateurs autorisés, à générer des exports/rapports et à maintenir la sécurité du compte. Tapiz n'utilise pas vos données pour la publicité, le profilage marketing ou la vente à des tiers.\n\nL'analytique et les relevés ne sont visibles que par les utilisateurs autorisés. Par exemple, un étudiant voit sa propre progression dans Tapiz LMS, tandis que le personnel ne voit que les matières auxquelles il a accès."
       },
       {
         "title": "4. Base juridique et rôles",
-        "text": "Le traitement peut reposer sur un contrat avec vous ou votre établissement, l'intérêt légitime d'exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque cela est requis. La base juridique exacte peut dépendre du pays, du produit et du type de compte.\n\nLorsqu'un établissement utilise un produit Tapiz pour ses propres opérations, l'établissement est généralement responsable du traitement et Stative Software Solutions agit comme sous-traitant. Pour la sécurité du compte, l'identité à l'échelle de la plateforme, l'assistance et le site public, Stative Software Solutions agit comme responsable de traitement indépendant."
+        "text": "Le traitement peut reposer sur un contrat avec vous ou votre établissement, l'intérêt légitime d'exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque cela est requis. La base juridique exacte peut dépendre du pays et du type de compte.\n\nLorsqu'un établissement utilise Tapiz LMS pour ses propres opérations, l'établissement est généralement responsable du traitement et Stative Software Solutions agit comme sous-traitant. Pour la sécurité du compte, la connexion, l'assistance et le site public, Stative Software Solutions agit comme responsable de traitement indépendant."
       },
       {
         "title": "5. Partage et sous-traitants",
@@ -176,15 +176,15 @@
       },
       {
         "title": "6. Sécurité et contrôle d'accès",
-        "text": "Tapiz applique des mesures techniques et organisationnelles : chiffrement en transit, contrôle d'accès par rôle, authentification à deux facteurs, journaux d'audit, privilèges administratifs limités, sauvegardes et supervision des flux critiques, appliquées de manière cohérente dans tout l'écosystème.\n\nAucun système n'est totalement exempt de risque. Nous améliorons régulièrement les contrôles, surveillons les signaux d'incident, limitons l'accès aux données et encourageons des mots de passe forts, la 2FA et des procédures internes claires pour l'attribution et le retrait des accès."
+        "text": "Tapiz applique des mesures techniques et organisationnelles : chiffrement en transit, contrôle d'accès par rôle, authentification à deux facteurs, journaux d'audit, privilèges administratifs limités, sauvegardes et supervision des flux critiques, appliquées de manière cohérente sur toute la plateforme.\n\nAucun système n'est totalement exempt de risque. Nous améliorons régulièrement les contrôles, surveillons les signaux d'incident, limitons l'accès aux données et encourageons des mots de passe forts, la 2FA et des procédures internes claires pour l'attribution et le retrait des accès."
       },
       {
         "title": "7. Conservation, archivage et suppression",
-        "text": "Les données sont conservées aussi longtemps que nécessaire pour fournir chaque produit, exécuter les obligations contractuelles, effectuer des contrôles de sécurité, résoudre des litiges et respecter les obligations légales. Les durées de conservation peuvent dépendre du produit, du type de compte et du droit local.\n\nSur demande ou selon les paramètres du compte, les données peuvent être supprimées, anonymisées ou exportées. Les sauvegardes peuvent conserver des données pendant une période limitée uniquement pour la reprise, la continuité et la sécurité."
+        "text": "Les données sont conservées aussi longtemps que nécessaire pour fournir le service, exécuter les obligations contractuelles, effectuer des contrôles de sécurité, résoudre des litiges et respecter les obligations légales. Les durées de conservation peuvent dépendre du type de compte et du droit local.\n\nSur demande ou selon les paramètres du compte, les données peuvent être supprimées, anonymisées ou exportées. Les sauvegardes peuvent conserver des données pendant une période limitée uniquement pour la reprise, la continuité et la sécurité."
       },
       {
         "title": "8. Cookies et stockage local",
-        "text": "Nous utilisons des cookies et du stockage local nécessaires à la connexion, à la continuité de session entre les produits, à la prévention des abus, aux préférences de langue et de thème et au fonctionnement de base de l'application. Ces mécanismes ne servent pas à vendre des données ni à diffuser de la publicité de tiers.\n\nSi des outils analytiques ou marketing supplémentaires sont introduits à l'avenir, ils seront clairement identifiés et utilisés uniquement conformément au droit applicable et aux paramètres de consentement requis."
+        "text": "Nous utilisons des cookies et du stockage local nécessaires à la connexion, à la continuité de la session, à la prévention des abus, aux préférences de langue et de thème et au fonctionnement de base de l'application. Ces mécanismes ne servent pas à vendre des données ni à diffuser de la publicité de tiers.\n\nSi des outils analytiques ou marketing supplémentaires sont introduits à l'avenir, ils seront clairement identifiés et utilisés uniquement conformément au droit applicable et aux paramètres de consentement requis."
       },
       {
         "title": "9. Droits des utilisateurs",
@@ -196,17 +196,17 @@
       },
       {
         "title": "11. Modifications et contact",
-        "text": "Cette politique peut être mise à jour lors de l'introduction de nouveaux produits ou fonctionnalités, d'un changement de traitement, d'une évolution réglementaire ou d'une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l'application, par email ou via un avis sur le site public.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l'administrateur de votre établissement (le cas échéant) ou le canal d'assistance officiel de Stative Software Solutions (support@stative.nl)."
+        "text": "Cette politique peut être mise à jour lors de l'introduction de nouvelles fonctionnalités, d'un changement de traitement, d'une évolution réglementaire ou d'une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l'application, par email ou via un avis sur le site public.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l'administrateur de votre établissement (le cas échéant) ou le canal d'assistance officiel de Stative Software Solutions (support@stative.nl)."
       }
     ],
     "termsSections": [
       {
         "title": "1. Acceptation des conditions",
-        "text": "En utilisant un produit Tapiz quel qu'il soit, en créant un compte, en vous connectant ou en accédant à des fonctionnalités, vous acceptez ces Conditions d'utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s'appliquent au site public, au système de compte/identité partagé et à chaque produit individuel de l'écosystème (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), ainsi qu'aux autres services associés mis à disposition par Stative Software Solutions."
+        "text": "En utilisant Tapiz LMS, en créant un compte, en vous connectant ou en accédant à des fonctionnalités, vous acceptez ces Conditions d'utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s'appliquent au site public, aux comptes utilisateurs et à la plateforme Tapiz LMS, ainsi qu'aux autres services associés mis à disposition par Stative Software Solutions."
       },
       {
         "title": "2. Rôles et responsabilités",
-        "text": "Tapiz prend en charge plusieurs rôles selon le produit et le type de compte. Chaque rôle dispose de permissions différentes et l'utilisateur doit se limiter au cadre d'autorisation qui lui est attribué.\n\nLorsqu'un établissement gère un compte, il est responsable de l'attribution correcte des rôles, de la vérification de l'identité des utilisateurs et des décisions internes prises à partir des informations du système."
+        "text": "Tapiz prend en charge plusieurs rôles selon le type de compte. Chaque rôle dispose de permissions différentes et l'utilisateur doit se limiter au cadre d'autorisation qui lui est attribué.\n\nLorsqu'un établissement gère un compte, il est responsable de l'attribution correcte des rôles, de la vérification de l'identité des utilisateurs et des décisions internes prises à partir des informations du système."
       },
       {
         "title": "3. Comptes, authentification et sécurité",
@@ -214,23 +214,23 @@
       },
       {
         "title": "4. Utilisation autorisée",
-        "text": "La plateforme peut être utilisée à des fins personnelles, éducatives et organisationnelles licites, adaptées à chaque produit : relevés d'enseignement, planification de projets, schémas collaboratifs, surveillance et flux de travail associés.\n\nIl est interdit d'utiliser la plateforme pour attaquer des systèmes, extraire des données sans autorisation, perturber d'autres utilisateurs, introduire du code malveillant, contourner les permissions, usurper l'identité d'une autre personne ou compromettre l'intégrité d'un produit quelconque."
+        "text": "La plateforme peut être utilisée à des fins personnelles, éducatives et organisationnelles licites, telles que les relevés d'enseignement, les évaluations, les supports et les flux de travail associés.\n\nIl est interdit d'utiliser la plateforme pour attaquer des systèmes, extraire des données sans autorisation, perturber d'autres utilisateurs, introduire du code malveillant, contourner les permissions, usurper l'identité d'une autre personne ou compromettre l'intégrité de la plateforme."
       },
       {
         "title": "5. Intégrité du contenu",
-        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables à travers ses produits. La falsification de relevés, la manipulation de données partagées, la saisie non autorisée ou les modifications non autorisées sont interdites.\n\nLes conséquences d'un abus au sein d'un compte géré par un établissement sont déterminées par cet établissement selon ses propres règles. Stative Software Solutions peut fournir des journaux techniques lorsque cela est nécessaire pour vérifier un événement, analyser la sécurité ou résoudre un incident."
+        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables sur toute la plateforme. La falsification de relevés, la manipulation de données partagées, la saisie non autorisée ou les modifications non autorisées sont interdites.\n\nLes conséquences d'un abus au sein d'un compte géré par un établissement sont déterminées par cet établissement selon ses propres règles. Stative Software Solutions peut fournir des journaux techniques lorsque cela est nécessaire pour vérifier un événement, analyser la sécurité ou résoudre un incident."
       },
       {
         "title": "6. Contenu des utilisateurs et établissements",
-        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz : documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Stative Software Solutions n'en devient pas propriétaire.\n\nVous accordez à Stative Software Solutions un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
+        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à Tapiz LMS : documents, supports, formulaires, réponses, commentaires et autres données. Stative Software Solutions n'en devient pas propriétaire.\n\nVous accordez à Stative Software Solutions un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
       },
       {
         "title": "7. Disponibilité et maintenance",
-        "text": "Stative Software Solutions vise à maintenir chaque produit stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité d'un ou plusieurs produits.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut de Tapiz Cloud, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
+        "text": "Stative Software Solutions vise à maintenir le service stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité du service.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
       },
       {
         "title": "8. Abonnements, plans et paiement",
-        "text": "Certaines fonctionnalités de l'écosystème peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Stative Software Solutions peut limiter l'accès aux fonctionnalités payantes des produits concernés, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
+        "text": "Certaines fonctionnalités peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Stative Software Solutions peut limiter l'accès aux fonctionnalités payantes, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
       },
       {
         "title": "9. Intégrations et services tiers",
@@ -238,22 +238,20 @@
       },
       {
         "title": "10. Propriété intellectuelle",
-        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de chaque produit Tapiz appartiennent à Danijel Jovanović (Stative Software Solutions) ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
+        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de Tapiz LMS appartiennent à Danijel Jovanović (Stative Software Solutions) ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
       },
       {
         "title": "11. Limitation de responsabilité",
-        "text": "Les produits Tapiz sont fournis en tant que plateformes techniques. Lorsqu'un établissement utilise un produit pour ses propres opérations, l'établissement reste responsable de ses propres décisions, de l'exactitude de ses règles et de la communication avec ses utilisateurs.\n\nDans la mesure permise par la loi, Stative Software Solutions n'est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors du contrôle raisonnable de la plateforme."
+        "text": "Tapiz LMS est fourni en tant que plateforme technique. Lorsqu'un établissement l'utilise pour ses propres opérations, l'établissement reste responsable de ses propres décisions, de l'exactitude de ses règles et de la communication avec ses utilisateurs.\n\nDans la mesure permise par la loi, Stative Software Solutions n'est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors du contrôle raisonnable de la plateforme."
       },
       {
         "title": "12. Modifications, résiliation et contact",
-        "text": "Stative Software Solutions peut mettre à jour ces conditions lorsqu'un produit évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser un produit selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Stative Software Solutions (support@stative.nl)."
+        "text": "Stative Software Solutions peut mettre à jour ces conditions lorsque le service évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser le service selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Stative Software Solutions (support@stative.nl)."
       }
     ],
-    "legalIntro": "Ces documents expliquent comment l'écosystème Tapiz traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs, aux équipes et aux établissements.",
+    "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs et aux établissements.",
     "backToLanding": "Retour à l'accueil",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés.",
-    "ecoCardTitle": "Un seul compte pour tout l'écosystème",
-    "ecoCardBody": "Connectez-vous une fois et ouvrez n'importe quel produit Tapiz."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés."
   },
   "legal": {
     "eyebrow": "Mentions légales",

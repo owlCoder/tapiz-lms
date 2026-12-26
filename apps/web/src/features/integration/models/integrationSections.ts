@@ -7,7 +7,6 @@ export const INTEGRATION_SECTION_IDS = [
   "pricing",
   "security",
   "onboarding",
-  "ecosystem",
 ] as const;
 
 export type IntegrationSectionId = (typeof INTEGRATION_SECTION_IDS)[number];

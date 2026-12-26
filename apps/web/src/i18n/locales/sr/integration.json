@@ -6,7 +6,7 @@
   "hero": {
     "pill": "Za fakultete i univerzitete",
     "title": "Tapiz - kompletan informativni paket.",
-    "description": "Sve što fakultetu ili univerzitetu treba za odluku o Tapiz-u - troškovi, uštede, cenovnik, bezbednost i uvođenje, u devet kratkih celina.",
+    "description": "Sve što fakultetu ili univerzitetu treba za odluku o Tapiz-u - troškovi, uštede, cenovnik, bezbednost i uvođenje, u osam kratkih celina.",
     "contactCta": "Kontaktirajte nas",
     "tryFreeCta": "Probajte besplatno"
   },
@@ -18,8 +18,7 @@
     "pilot": "Pilot",
     "pricing": "Cenovnik",
     "security": "Bezbednost",
-    "onboarding": "Uvođenje",
-    "ecosystem": "Ekosistem"
+    "onboarding": "Uvođenje"
   },
   "overview": {
     "pill": "Za fakultete i univerzitete",
@@ -57,7 +56,7 @@
         "items": [
           "Prave Android aplikacije za studente i administraciju - ne web wrapper",
           "Sve funkcije i na webu, sa bilo kog uređaja",
-          "Jedan nalog za ceo Tapiz ekosistem"
+          "Isti nalog na webu i u Android aplikacijama"
         ]
       }
     ],
@@ -351,23 +350,23 @@
         }
       ]
     },
-    "growthTitle": "Rast u ekosistemu - ne stajete na LMS-u",
+    "growthTitle": "Uvođenje funkcija korak po korak",
     "growthIntro": "Fakulteti retko ostaju samo na jednom alatu. Tipičan put u prvoj godini:",
     "growthTimeline": [
       {
         "when": "Mesec 1–2",
-        "what": "Tapiz LMS za nastavu",
-        "body": "Prisustvo, bodovi, materijali - osnovni radni tok."
+        "what": "Prisustvo i bodovi",
+        "body": "Evidencija prisustva, bodovne tabele i materijali - osnovni radni tok."
       },
       {
         "when": "Mesec 3–6",
-        "what": "Tapiz Boards za projekte i završne radove",
-        "body": "Katedre počinju da prate seminarske i diplomske radove kroz kanban table - bez dodatne prijave."
+        "what": "Provere znanja",
+        "body": "Kvizovi, praktične aktivnosti i obaveštenja ulaze u redovnu nastavu."
       },
       {
         "when": "Mesec 6–12",
-        "what": "Tapiz Mail i Whiteboard u svakodnevnoj upotrebi",
-        "body": "Službena prepiska i online konsultacije prelaze u isti ekosistem - jedan nalog, sve na jednom mestu."
+        "what": "Ispiti i izveštaji",
+        "body": "Prijave ispita, izveštaji i analitika za katedre i upravu fakulteta."
       }
     ],
     "disclaimer": "Ove brojke su tipične projekcije zasnovane na uobičajenim obrascima uvođenja sličnih platformi u obrazovanju, ne merenje vašeg konkretnog fakulteta. Vaš tempo zavisi od veličine fakulteta i broja predmeta u pilotu - u ponudi pilot programa dogovaramo merila prilagođena vama."
@@ -535,7 +534,7 @@
         "items": [
           {
             "question": "Gde se fizički nalaze naši podaci?",
-            "answer": "Na infrastrukturi vodećih cloud provajdera (Vercel za aplikacije, Aiven za baze podataka, Cloudflare R2 za fajlove), u data-centrima u Evropskoj uniji. Podaci ne napuštaju EU region."
+            "answer": "Na infrastrukturi vodećih cloud provajdera (Vercel za aplikacije, upravljana baza podataka, Cloudflare R2 za fajlove), u data-centrima u Evropskoj uniji. Podaci ne napuštaju EU region."
           },
           {
             "question": "Da li su podaci enkriptovani?",
@@ -551,7 +550,7 @@
           },
           {
             "question": "Kako pratite greške i performanse?",
-            "answer": "Interni sistem za praćenje grešaka, performansi i uzbunjivanje (Tapiz Sentinel) nadgleda produkciju 24/7 - incidenti se najčešće detektuju i rešavaju pre nego što ih korisnici prijave."
+            "answer": "Interni sistem za praćenje grešaka, performansi i uzbunjivanje nadgleda produkciju 24/7 - incidenti se najčešće detektuju i rešavaju pre nego što ih korisnici prijave."
           }
         ]
       },
@@ -560,7 +559,7 @@
         "items": [
           {
             "question": "Kako je rešena prijava korisnika?",
-            "answer": "Centralizovan single sign-on - jedan nalog za sve Tapiz proizvode - preko industrijskog standarda OAuth 2.0 sa PKCE. Lozinke se čuvaju isključivo heširane; dvofaktorska autentifikacija (TOTP 2FA) je dostupna svakom nalogu."
+            "answer": "Svaki korisnik se prijavljuje svojim nalogom (email adresa i lozinka). Lozinke se čuvaju isključivo heširane, dvofaktorska autentifikacija (TOTP 2FA) je dostupna svakom nalogu, a forme za prijavu su zaštićene od automatizovanih zahteva."
           },
           {
             "question": "Ko sve ima pristup podacima našeg fakulteta?",
@@ -585,7 +584,7 @@
           },
           {
             "question": "Da li smo zaključani za Tapiz (vendor lock-in)?",
-            "answer": "Ne. Izvoz podataka je standardna funkcija, ne posebna usluga. Arhitektura ekosistema je i namerno labavo spregnuta: prateći alati zavise od centralnog sistema samo pri prijavi - pad jedne komponente ne obara ostale."
+            "answer": "Ne. Izvoz podataka je standardna funkcija, ne posebna usluga."
           }
         ]
       }
@@ -646,55 +645,5 @@
     },
     "midSemesterTitle": "Uvođenje usred semestra?",
     "midSemesterBody": "Može. Prisustvo i bodovi se unose od dana uvođenja, a postojeća evidencija se uvozi kroz bodovne tabele - semestar ne mora da se „resetuje”. Ipak, najprirodniji trenutak za start je početak semestra ili oktobarski upis."
-  },
-  "ecosystem": {
-    "pill": "Raste sa vama",
-    "title": "Ne kupujete jedan alat. Otključavate platformu.",
-    "description": "Tapiz LMS je centar, ali isti nalog otvara ceo skup alata za nastavu i saradnju - bez novih registracija, lozinki i ugovora. Svaki alat radi i samostalno: ovo nije paket koji morate celi da koristite, nego platforma koju otključavate svojim tempom.",
-    "toolsTitle": "Alati koje vaš fakultet dobija istim nalogom",
-    "tools": [
-      {
-        "name": "Tapiz LMS - centar",
-        "body": "Predmeti, QR prisustvo, bodovne tabele, materijali, kvizovi, konsultacije, obaveštenja, analitika. Web i native Android aplikacije za studente i administraciju. Ovde žive nalozi, uloge i licence za sve ostalo."
-      },
-      {
-        "name": "Tapiz Boards - organizacija timova",
-        "body": "Kanban table za studentske projekte, katedre i naučne timove - zadaci, rokovi, saradnja. Idealno za praćenje seminarskih i završnih radova."
-      },
-      {
-        "name": "Tapiz Whiteboard - tabla za nastavu",
-        "body": "Digitalna bela tabla za predavanja, konsultacije i rad na daljinu - crtanje i objašnjavanje u realnom vremenu, bez instalacije, u pregledaču."
-      },
-      {
-        "name": "Tapiz Mail - univerzitetski imejl",
-        "body": "Univerzitetsko sanduče integrisano u Tapiz (Pro plan) - službena prepiska na istom mestu gde su i predmeti, umesto po privatnim adresama."
-      },
-      {
-        "name": "Tapiz Forms i Docs - institucionalni rad",
-        "body": "Ankete i formulari kroz departmane i timove i zajednički radni prostor za institucionalne dokumente (Campus plan)."
-      },
-      {
-        "name": "Tapiz Cloud - transparentnost rada",
-        "body": "Javna status stranica na kojoj svako - i vaša IT služba i studenti - u realnom vremenu vidi dostupnost svake komponente."
-      }
-    ],
-    "architectureTitle": "Arhitektura koja štiti fakultet, ne dobavljača",
-    "architectureBody": "Ekosistem je građen po principu „centar i paoci” (hub & spokes): LMS je centar identiteta, a svaki prateći alat je samostalna aplikacija koja od centra zavisi samo u trenutku prijave - nikada tokom rada. Praktične posledice za vas:",
-    "architecturePoints": [
-      {
-        "title": "Nema domino-efekta",
-        "body": "ako je bilo koja komponenta nedostupna, ostale nastavljaju da rade normalno."
-      },
-      {
-        "title": "Nema prisile",
-        "body": "koristite samo LMS? Odlično. Dodate Boards sledeće godine? Isti nalozi, nula migracije."
-      },
-      {
-        "title": "Nema lock-in-a",
-        "body": "svaki alat ima izvoz podataka; nijedan ne drži podatke drugog kao taoca."
-      }
-    ],
-    "adminTitle": "Jedna pretplata, jedna administracija",
-    "adminBody": "Za upravu fakulteta ovo znači jedan ugovor, jednu godišnju fakturu, jedan spisak korisnika - umesto pet različitih alata sa pet registracija, pet politika privatnosti i pet mesta gde podaci cure. Kada student diplomira ili asistent ode, gasi se jedan nalog i pristup nestaje svuda."
   }
 }

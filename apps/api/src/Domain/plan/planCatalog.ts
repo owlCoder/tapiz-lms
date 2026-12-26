@@ -21,7 +21,6 @@ export const FEATURE_KEYS = [
   "sso",
   "sla",
   "mail",
-  "boards_unlimited",
   "byos_storage",
   "api_keys",
 ] as const;
@@ -83,7 +82,6 @@ export const PLAN_LIMITS = {
       "quizzes",
       "practical_activities",
       "mail",
-      "boards_unlimited",
     ],
     // 4,990.00 RSD/month - mid-tier SaaS pricing for a department-sized faculty.
     price: { amountMinor: 499000, currency: "RSD", period: "month" },

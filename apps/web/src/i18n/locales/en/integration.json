@@ -6,7 +6,7 @@
   "hero": {
     "pill": "For faculties and universities",
     "title": "Tapiz - the complete information kit.",
-    "description": "Everything a faculty or university needs to evaluate Tapiz - costs, savings, pricing, security and onboarding, in nine short sections.",
+    "description": "Everything a faculty or university needs to evaluate Tapiz - costs, savings, pricing, security and onboarding, in eight short sections.",
     "contactCta": "Contact us",
     "tryFreeCta": "Try it free"
   },
@@ -18,8 +18,7 @@
     "pilot": "Pilot",
     "pricing": "Pricing",
     "security": "Security",
-    "onboarding": "Onboarding",
-    "ecosystem": "Ecosystem"
+    "onboarding": "Onboarding"
   },
   "overview": {
     "pill": "For faculties and universities",
@@ -57,7 +56,7 @@
         "items": [
           "Real Android apps for students and administration - not a web wrapper",
           "Everything also on the web, from any device",
-          "One account for the entire Tapiz ecosystem"
+          "The same account on the web and in the Android apps"
         ]
       }
     ],
@@ -351,23 +350,23 @@
         }
       ]
     },
-    "growthTitle": "Growth across the ecosystem - you don't stop at the LMS",
+    "growthTitle": "Adopting features step by step",
     "growthIntro": "Faculties rarely stay on just one tool. A typical path over the first year:",
     "growthTimeline": [
       {
         "when": "Month 1–2",
-        "what": "Tapiz LMS for teaching",
-        "body": "Attendance, grades, materials - the core workflow."
+        "what": "Attendance and points",
+        "body": "Attendance records, scoresheets and materials - the core workflow."
       },
       {
         "when": "Month 3–6",
-        "what": "Tapiz Boards for projects and theses",
-        "body": "Departments start tracking seminar papers and theses through kanban boards - no extra sign-up needed."
+        "what": "Assessments",
+        "body": "Quizzes, practical activities and announcements become part of regular teaching."
       },
       {
         "when": "Month 6–12",
-        "what": "Tapiz Mail and Whiteboard in everyday use",
-        "body": "Official correspondence and online office hours move into the same ecosystem - one account, everything in one place."
+        "what": "Exams and reports",
+        "body": "Exam registration, reports and analytics for departments and faculty leadership."
       }
     ],
     "disclaimer": "These figures are typical projections based on common adoption patterns for similar platforms in education, not a measurement of your specific faculty. Your pace depends on faculty size and the number of subjects in the pilot - in the pilot program offer we agree on metrics tailored to you."
@@ -535,7 +534,7 @@
         "items": [
           {
             "question": "Where is our data physically located?",
-            "answer": "On infrastructure of leading cloud providers (Vercel for applications, Aiven for databases, Cloudflare R2 for files), in data centres in the European Union. Data does not leave the EU region."
+            "answer": "On infrastructure of leading cloud providers (Vercel for applications, a managed database service, Cloudflare R2 for files), in data centres in the European Union. Data does not leave the EU region."
           },
           {
             "question": "Is the data encrypted?",
@@ -551,7 +550,7 @@
           },
           {
             "question": "How do you track errors and performance?",
-            "answer": "An internal error, performance and alerting system (Tapiz Sentinel) monitors production 24/7 - incidents are usually detected and resolved before users report them."
+            "answer": "An internal error, performance and alerting system monitors production 24/7 - incidents are usually detected and resolved before users report them."
           }
         ]
       },
@@ -560,7 +559,7 @@
         "items": [
           {
             "question": "How is user sign-in handled?",
-            "answer": "Centralised single sign-on - one account for all Tapiz products - via the industry-standard OAuth 2.0 with PKCE. Passwords are stored only as hashes; two-factor authentication (TOTP 2FA) is available on every account."
+            "answer": "Every user signs in with their own account (email address and password). Passwords are stored only as hashes, two-factor authentication (TOTP 2FA) is available on every account, and the sign-in forms are protected against automated requests."
           },
           {
             "question": "Who can access our faculty's data?",
@@ -585,7 +584,7 @@
           },
           {
             "question": "Are we locked in to Tapiz?",
-            "answer": "No. Data export is a standard feature, not a special service. The ecosystem is also deliberately loosely coupled: companion tools depend on the central system only at sign-in - one component going down does not take the others with it."
+            "answer": "No. Data export is a standard feature, not a special service."
           }
         ]
       }
@@ -646,55 +645,5 @@
     },
     "midSemesterTitle": "Starting mid-semester?",
     "midSemesterBody": "Possible. Attendance and points are recorded from the day of onboarding, and existing records are imported into score sheets - the semester doesn't have to reset. Still, the most natural start is the beginning of a semester or the autumn intake."
-  },
-  "ecosystem": {
-    "pill": "Grows with you",
-    "title": "You're not buying one tool. You're unlocking a platform.",
-    "description": "Tapiz LMS is the centre, but the same account opens a whole set of teaching and collaboration tools - no new registrations, passwords or contracts. Each tool also works on its own: this is not a bundle you must use in full, but a platform you unlock at your own pace.",
-    "toolsTitle": "Tools your faculty gets with the same account",
-    "tools": [
-      {
-        "name": "Tapiz LMS - the centre",
-        "body": "Subjects, QR attendance, score sheets, materials, quizzes, office hours, notifications, analytics. Web + native Android apps for students and administration. Accounts, roles and licenses for everything else live here."
-      },
-      {
-        "name": "Tapiz Boards - team organisation",
-        "body": "Kanban boards for student projects, departments and research teams - tasks, deadlines, collaboration. Ideal for tracking seminar papers and theses."
-      },
-      {
-        "name": "Tapiz Whiteboard - a board for teaching",
-        "body": "A digital whiteboard for lectures, office hours and remote work - drawing and explaining in real time, no installation, in the browser."
-      },
-      {
-        "name": "Tapiz Mail - university email",
-        "body": "A university mailbox integrated into Tapiz (Pro plan) - official correspondence in the same place as the courses, instead of scattered across private addresses."
-      },
-      {
-        "name": "Tapiz Forms and Docs - institutional work",
-        "body": "Surveys and forms across departments and teams and a shared workspace for institutional documents (Campus plan)."
-      },
-      {
-        "name": "Tapiz Cloud - transparency",
-        "body": "A public status page where anyone - your IT department and your students - sees the availability of every component in real time."
-      }
-    ],
-    "architectureTitle": "An architecture that protects the faculty, not the vendor",
-    "architectureBody": "The ecosystem follows a hub-and-spokes principle: the LMS is the identity centre, and every companion tool is a standalone application that depends on the centre only at sign-in, never while working. What that means in practice:",
-    "architecturePoints": [
-      {
-        "title": "No domino effect",
-        "body": "if any component is unavailable, the others keep working normally."
-      },
-      {
-        "title": "No forcing",
-        "body": "using only the LMS is fine; adding Boards next year means the same accounts and zero migration."
-      },
-      {
-        "title": "No lock-in",
-        "body": "every tool has data export; none holds another's data hostage."
-      }
-    ],
-    "adminTitle": "One subscription, one administration",
-    "adminBody": "For faculty leadership this means one contract, one annual invoice, one user list - instead of five different tools with five registrations, five privacy policies and five places where data leaks. When a student graduates or an assistant leaves, one account is closed and access disappears everywhere."
   }
 }
