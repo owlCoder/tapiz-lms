@@ -3,15 +3,16 @@ import { useNavigate } from "react-router-dom";
 import { useNamespace } from "@/i18n/useNamespace";
 import type { AgendaItemDto } from "@tapizlabs/sdk/contracts";
 import { agendaTargetPath } from "../agendaTargetPath";
+import { dateLocale } from "../../../utils/date";
 
 const statusVariant = { upcoming: "muted", open: "info", closed: "muted", completed: "muted", registered: "success", submitted: "success", responded: "success" } as const;
 
 
 export function AgendaList({ items }: { items: AgendaItemDto[] }) {
-  const { t, i18n } = useNamespace("agenda");
+  const { t } = useNamespace("agenda");
   const navigate = useNavigate();
   const grouped = items.reduce<Map<string, AgendaItemDto[]>>((result, item) => {
-    const date = new Date(item.startsAt).toLocaleDateString(i18n.language, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    const date = new Date(item.startsAt).toLocaleDateString(dateLocale(), { weekday: "long", year: "numeric", month: "long", day: "numeric" });
     result.set(date, [...(result.get(date) ?? []), item]);
     return result;
   }, new Map());
@@ -22,7 +23,7 @@ export function AgendaList({ items }: { items: AgendaItemDto[] }) {
       <h2 className="px-1 text-sm font-semibold capitalize text-txt-2">{date}</h2>
       <Surface radius="xl" padding="none" className="overflow-hidden">
         {dayItems.map((item, index) => <div key={item.id} className={`flex flex-wrap items-center gap-3 p-3 ${index > 0 ? "border-t border-border/50" : ""}`}>
-          <div className="min-w-20 text-sm font-medium text-txt-2">{new Date(item.startsAt).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" })}</div>
+          <div className="min-w-20 text-sm font-medium text-txt-2">{new Date(item.startsAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}</div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-txt-1">{item.title}</p>
             <p className="truncate text-xs-plus text-txt-3">{item.subjectName ?? t(`kind.${item.kind}`)}{item.location ? ` · ${item.location}` : ""}</p>

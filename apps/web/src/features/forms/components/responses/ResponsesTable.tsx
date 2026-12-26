@@ -5,6 +5,7 @@ import * as Icon from "@tapizlabs/ui";
 import { FormResponse } from "../../models/FormResponse";
 import { ConfirmDialog, DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
+import { dateLocale } from "../../../../utils/date";
 
 interface ResponsesTableProps {
   responses: FormResponse[];
@@ -21,7 +22,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   const [confirmId, setConfirmId] = useState<number | null>(null);
 
   const formatDate = (dateStr: string) =>
-    new Date(dateStr).toLocaleString(i18n.language, {
+    new Date(dateStr).toLocaleString(dateLocale(), {
       day: "2-digit", month: "2-digit", year: "numeric",
       hour: "2-digit", minute: "2-digit",
     });

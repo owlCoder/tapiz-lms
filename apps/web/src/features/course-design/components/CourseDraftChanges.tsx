@@ -2,11 +2,12 @@ import { useState } from "react";
 import type { CourseDesignNode, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
 import { Button, Check, ConfirmDialog, Edit, InfoBanner, RotateCcw, SectionCard, StatusBadge, Surface, WarningTriangle } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
+import { dateLocale } from "../../../utils/date";
 
 interface Props { workspace: CourseDesignWorkspace; publishing: boolean; discarding: boolean; onEdit: (node: CourseDesignNode) => void; onPublish: () => void; onDiscard: () => void }
 
 export function CourseDraftChanges({ workspace, publishing, discarding, onEdit, onPublish, onDiscard }: Props) {
-  const { t, i18n } = useTranslation("courseDesign");
+  const { t } = useTranslation("courseDesign");
   const [confirm, setConfirm] = useState<"publish" | "discard" | null>(null);
   const critical = workspace.diagnostics.filter((item) => item.severity === "critical");
   return (
@@ -16,7 +17,7 @@ export function CourseDraftChanges({ workspace, publishing, discarding, onEdit, 
         <SectionCard title={t("changes.title")} description={t("changes.description")} action={<StatusBadge variant={workspace.hasDraft ? "pending" : "success"} label={workspace.hasDraft ? t("status.draft") : t("status.published")} />}>
           {workspace.changes.length === 0 ? <div className="py-10 text-center"><Check size={32} className="mx-auto text-good" /><h3 className="mt-3 text-base font-semibold text-txt-1">{t("changes.emptyTitle")}</h3><p className="mt-1 text-sm text-txt-3">{t("changes.emptyDescription")}</p></div> : <div className="space-y-3">{workspace.changes.map((change) => {
             const node = workspace.nodes.find((entry) => entry.key === change.nodeKey)!;
-            return <Surface key={change.nodeKey} variant="muted" radius="lg" padding="md" className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center"><div><div className="flex items-center gap-2"><h3 className="font-semibold text-txt-1">{change.title}</h3><StatusBadge variant="info" label={t(`kinds.${change.kind}`)} /></div><div className="mt-3 grid gap-3 sm:grid-cols-2"><Diff label={t("changes.availableFrom")} before={node.current.availableFrom} after={node.planned.availableFrom} locale={i18n.language} /><Diff label={t("changes.availableUntil")} before={node.current.availableUntil} after={node.planned.availableUntil} locale={i18n.language} /><Diff label={t("changes.estimatedMinutes")} before={String(node.currentEstimatedMinutes)} after={String(node.plannedEstimatedMinutes)} /></div></div><Button variant="secondary" size="sm" icon={<Edit size={15} />} onClick={() => onEdit(node)}>{t("actions.edit")}</Button></Surface>;
+            return <Surface key={change.nodeKey} variant="muted" radius="lg" padding="md" className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center"><div><div className="flex items-center gap-2"><h3 className="font-semibold text-txt-1">{change.title}</h3><StatusBadge variant="info" label={t(`kinds.${change.kind}`)} /></div><div className="mt-3 grid gap-3 sm:grid-cols-2"><Diff label={t("changes.availableFrom")} before={node.current.availableFrom} after={node.planned.availableFrom} locale={dateLocale()} /><Diff label={t("changes.availableUntil")} before={node.current.availableUntil} after={node.planned.availableUntil} locale={dateLocale()} /><Diff label={t("changes.estimatedMinutes")} before={String(node.currentEstimatedMinutes)} after={String(node.plannedEstimatedMinutes)} /></div></div><Button variant="secondary" size="sm" icon={<Edit size={15} />} onClick={() => onEdit(node)}>{t("actions.edit")}</Button></Surface>;
           })}</div>}
         </SectionCard>
         <div className="space-y-5">

@@ -2,15 +2,16 @@ import { useState } from "react";
 import type { CourseDesignNode, CourseDesignWorkloadBucket, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
 import { Button, CalendarWeek, Clock, Edit, InfoBanner, SectionCard, SegmentedTabs, Sparkline, StatusBadge, Surface, WarningTriangle } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
+import { dateLocale } from "../../../utils/date";
 
 export function CourseWorkloadPlan({ workspace, onEdit }: { workspace: CourseDesignWorkspace; onEdit: (node: CourseDesignNode) => void }) {
-  const { t, i18n } = useTranslation("courseDesign");
+  const { t } = useTranslation("courseDesign");
   const [mode, setMode] = useState<"planned" | "current">("planned");
   const buckets = workspace.workload[mode];
   const dated = buckets.filter((bucket) => bucket.key !== "unscheduled");
   const unscheduled = buckets.find((bucket) => bucket.key === "unscheduled");
   const max = Math.max(workspace.workload.overloadThresholdMinutes, ...dated.map((bucket) => bucket.totalMinutes));
-  const formatDate = (value: string | null) => value ? new Intl.DateTimeFormat(i18n.language, { day: "2-digit", month: "short" }).format(new Date(value)) : "";
+  const formatDate = (value: string | null) => value ? new Intl.DateTimeFormat(dateLocale(), { day: "2-digit", month: "short" }).format(new Date(value)) : "";
   return (
     <div className="space-y-5">
       <InfoBanner text={t("workload.info", { hours: workspace.workload.overloadThresholdMinutes / 60 })} />

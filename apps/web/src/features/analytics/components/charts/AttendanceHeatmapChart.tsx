@@ -18,6 +18,7 @@ import { useMemo } from "react";
 import { EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AttendanceHeatmap, AttendanceHeatmapCell } from "../../../../shared/models/AttendanceStats";
+import { dateLocale } from "../../../../utils/date";
 
 interface Props {
   heatmap: AttendanceHeatmap;
@@ -46,7 +47,8 @@ function cellTextClass(rate: number): string {
 }
 
 export function AttendanceHeatmapChart({ heatmap }: Props) {
-  const { t, i18n } = useNamespace("analytics");
+  const { t } = useNamespace("analytics");
+  const locale = dateLocale();
 
   // The grid renders only the weekdays and hours that were actually taught, so nothing in it says
   // WHICH calendar period is on screen. `retentionNotice` above the chart is a fixed sentence about
@@ -60,10 +62,10 @@ export function AttendanceHeatmapChart({ heatmap }: Props) {
     const format = (iso: string) => {
       const parsed = new Date(`${iso}T00:00:00`);
       if (Number.isNaN(parsed.getTime())) return iso;
-      return parsed.toLocaleDateString(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric" });
+      return parsed.toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
     };
     return t("charts.heatmap.dateRange", { from: format(heatmap.windowStart), to: format(heatmap.windowEnd) });
-  }, [heatmap.windowStart, heatmap.windowEnd, i18n.language, t]);
+  }, [heatmap.windowStart, heatmap.windowEnd, locale, t]);
 
   // Index cells by "day:hour" once, and derive the hour range actually taught so the grid does
   // not render 24 mostly-empty columns for a subject that only ever meets between 08:00 and 20:00.

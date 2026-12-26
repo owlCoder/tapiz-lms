@@ -3,6 +3,7 @@ import * as Icon from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { Tooltip } from "@tapizlabs/ui";
 import { ActionMenu, Button } from "@tapizlabs/ui";
+import { dateLocale } from "../../../utils/date";
 
 function formatDt(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
@@ -78,7 +79,7 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
         <div className="rounded-xl border border-border/50 bg-ink-300/35 p-3">
           <span className="flex items-center gap-1.5 text-xs font-medium text-txt-3">
             <Icon.Calendar size={14} />
-            {new Date(form.createdAt).toLocaleDateString(i18n.language)}
+            {new Date(form.createdAt).toLocaleDateString(dateLocale())}
           </span>
         </div>
       </div>

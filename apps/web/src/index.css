@@ -72,53 +72,6 @@
   margin-bottom: 1.25rem;
 }
 
-@media (min-width: 64rem) {
-  :where(div:has(> .page-header + .app-info-banner)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 0.75fr);
-    column-gap: 0;
-    row-gap: 1.25rem;
-  }
-
-  :where(div:has(> .page-header + .app-info-banner)) > .page-header {
-    grid-column: 1;
-    position: relative;
-    overflow: visible;
-    margin: 0 !important;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  :where(div:has(> .page-header + .app-info-banner)) > .page-header::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    z-index: -1;
-    width: 160%;
-    border: 1px solid var(--tapiz-card-border);
-    border-radius: var(--tapiz-radius-card);
-    background: var(--tapiz-header-bg);
-    box-shadow: var(--tapiz-card-shadow);
-  }
-
-  :where(div:has(> .page-header + .app-info-banner)) > .app-info-banner {
-    grid-column: 2;
-    align-self: center;
-    position: relative;
-    z-index: 2;
-    margin: 1.25rem 1.25rem 1.25rem 0 !important;
-    border-radius: 0.75rem;
-    padding: 1rem 1.125rem;
-    box-shadow: none;
-  }
-
-  :where(div:has(> .page-header + .app-info-banner))
-    > :not(.page-header):not(.app-info-banner) {
-    grid-column: 1 / -1;
-  }
-}
-
 /* Tapiz UI framework polish overrides
    Keep the local app theme as the source of truth while consuming @tapizlabs/ui. */
 :root {

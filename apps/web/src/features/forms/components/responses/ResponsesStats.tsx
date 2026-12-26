@@ -1,6 +1,7 @@
 // Summary stats bar above the responses table.
 import { useTranslation } from "react-i18next";
 import { FormResponse } from "../../models/FormResponse";
+import { dateLocale } from "../../../../utils/date";
 
 interface ResponsesStatsProps {
   responses: FormResponse[];
@@ -8,10 +9,10 @@ interface ResponsesStatsProps {
 }
 
 export function ResponsesStats({ responses, questionsCount }: ResponsesStatsProps) {
-  const { t, i18n } = useTranslation("forms");
+  const { t } = useTranslation("forms");
   const lastResponseDate = responses.length
     ? new Date(Math.max(...responses.map(r => new Date(r.submittedAt).getTime())))
-        .toLocaleDateString(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric" })
+        .toLocaleDateString(dateLocale(), { day: "2-digit", month: "2-digit", year: "numeric" })
     : "-";
 
   return (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Book, CheckSquare, ClipboardCheck, EmptyState, Eye, Layers, Search, StatusBadge, type StatusBadgeVariant } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import type { CoursePreviewItem, CoursePreviewStatus } from "@tapizlabs/sdk/course-preview";
+import { dateLocale } from "../../../utils/date";
 
 const STATUS_VARIANTS: Record<CoursePreviewStatus, StatusBadgeVariant> = { visible: "active", locked: "warning", scheduled: "pending", expired: "inactive", hidden: "default", mixed: "warning" };
 const STATUS_COLOR: Record<CoursePreviewStatus, string> = { visible: "var(--color-good)", locked: "var(--color-warning)", scheduled: "var(--color-primary-300)", expired: "var(--color-txt-4)", hidden: "var(--color-txt-3)", mixed: "var(--color-warning)" };
@@ -14,10 +15,10 @@ function ItemIcon({ kind }: { kind: CoursePreviewItem["kind"] }) {
 }
 
 export function CoursePreviewList({ items }: { items: CoursePreviewItem[] }) {
-  const { t, i18n } = useTranslation("coursePreview");
+  const { t } = useTranslation("coursePreview");
   const [filter, setFilter] = useState<"all" | CoursePreviewItem["kind"]>("all");
   const visibleItems = filter === "all" ? items : items.filter((entry) => entry.kind === filter);
-  const formatDate = (value: string | null) => value ? new Date(value).toLocaleString(i18n.language) : null;
+  const formatDate = (value: string | null) => value ? new Date(value).toLocaleString(dateLocale()) : null;
   const filters: Array<"all" | CoursePreviewItem["kind"]> = ["all", "material", "quiz", "activity", "syllabus"];
 
   return (
