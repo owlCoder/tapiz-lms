@@ -2,12 +2,19 @@
 // pdf/excel export microservices (tapiz-services/pdf, tapiz-services/excel) — these are
 // separate HTTP services from apps/api, so they are intentionally not behind @tapizlabs/sdk.
 import { startSpan } from "@tapizlabs/telemetry";
+import { ensureFreshToken } from "@tapizlabs/sdk/client";
+
+/** Both services accept only the signed-in user's own access token from the browser. */
+export async function exportRequestHeaders(): Promise<Record<string, string>> {
+  const token = await ensureFreshToken();
+  return { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+}
 
 export async function fetchExportBlob(url: string, payload: unknown, spanName?: string): Promise<Blob> {
   const run = async () => {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await exportRequestHeaders(),
       body: JSON.stringify(payload),
     });
 

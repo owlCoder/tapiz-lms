@@ -6,8 +6,8 @@ import type { Column } from "../../../shared/models/Column";
 import type { SheetFull } from "../../../shared/models/SheetFull";
 import type { SheetSummary } from "../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
-import { excelService } from "@tapizlabs/sdk/score-sheets";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
+import { fetchAndDownloadExport } from "../../../lib/exportApi";
 import { mapWithConcurrency } from "../../../utils/concurrency";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -210,7 +210,8 @@ export function useSheetMutations({
     if (!sheet) return;
     setExportingExcel(true);
     try {
-      await excelService.exportScoreSheet(
+      await fetchAndDownloadExport(
+        `${env.excelApiUrl}/api/excel/score-sheet`,
         {
           sheetName: sheet.name, subjectName: sheet.name, academicYear: sheet.academicYear,
           columns: sheet.columns.filter((c) => !c.isHidden).map((c) => ({ id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, isHidden: c.isHidden })),

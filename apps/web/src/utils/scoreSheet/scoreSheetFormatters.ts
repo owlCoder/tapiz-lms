@@ -1,4 +1,5 @@
 import { Column } from "../../shared/models/Column";
+import { exportRequestHeaders } from "../../lib/exportApi";
 import { effectivePassThreshold } from "./scoreSheetCalculations";
 
 export function currentAcademicYear(): string {
@@ -31,7 +32,7 @@ export async function exportScoreSheetPdf(
 
   const response = await fetch(`${PDF_API}/api/pdf/scoresheet`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await exportRequestHeaders(),
     body: JSON.stringify({
       name: sheet.name,
       ...(title && title.trim() ? { title: title.trim() } : {}),

@@ -2,8 +2,9 @@ import { useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
 import type { ExamTerm } from "@tapizlabs/sdk/exams";
-import { examExcelService } from "@tapizlabs/sdk/exams";
 import { ActionMenu, Button, Checkbox, EmptyState, SidePanel } from "@tapizlabs/ui";
+import { env } from "../../../lib/env";
+import { fetchAndDownloadExport } from "../../../lib/exportApi";
 import * as Icon from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
@@ -72,7 +73,8 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      await examExcelService.exportExamRegistrations(
+      await fetchAndDownloadExport(
+        `${env.excelApiUrl}/api/excel/exam-registrations`,
         {
           termName: term.name,
           subjectName,
