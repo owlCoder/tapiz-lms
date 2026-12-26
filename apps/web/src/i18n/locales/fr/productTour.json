@@ -202,10 +202,10 @@
     "admin": {
       "label": "Administrateur",
       "tabTitle": "Ce que voit un administrateur",
-      "description": "Un contrôle à l'échelle de l'établissement : licences, forfaits, stockage et chaque action sensible, journalisée et auditable.",
+      "description": "Contrôle sur toute l'institution : facultés, comptes, stockage et chaque action sensible, journalisée et vérifiable.",
       "groups": [
         "Universités, facultés et départements au même endroit",
-        "Statut de licence et de forfait par établissement, en un coup d'œil",
+        "Structure et statut de chaque établissement, en un coup d'œil",
         "Un historique d'audit complet pour chaque action sensible",
         "Quotas de stockage et règles de types de fichiers",
         "Gestion des comptes responsables de faculté et assistants"
@@ -221,12 +221,7 @@
         "institutions": {
           "tab": "Établissements",
           "frameTitle": "Facultés et universités",
-          "caption": "Tous les établissements de la plateforme avec forfait, structure et statut. Commencez à taper pour en trouver un."
-        },
-        "license": {
-          "tab": "Licences",
-          "frameTitle": "Statut de licence",
-          "caption": "Licences utilisées, niveau de forfait et date de renouvellement par établissement, pour que rien n'expire sans prévenir."
+          "caption": "Tous les établissements de la plateforme avec leur structure et leur statut. Commencez à taper pour en trouver un."
         },
         "audit": {
           "tab": "Journal d'audit",

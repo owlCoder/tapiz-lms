@@ -10,24 +10,11 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-/**
- * `requireFeature("analytics")` (the gate on stats/student-stats/matrix) reads
- * `c.get("planDefinitionService")`, which in the real app is injected by a single `app.use("*", ...)`
- * in `app.ts` (see `registerRoutes`) — not per-router. Mirror that here so the gate can actually be
- * exercised; `planFeatures` defaults to `["analytics"]` so existing tests keep passing without
- * having to know about the gate, and the analytics-gating test below overrides it to `[]`.
- */
-async function buildApp(attendanceService: Partial<IAttendanceService>, planFeatures: string[] = ["analytics"]) {
+async function buildApp(attendanceService: Partial<IAttendanceService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createAttendanceRouter } = await import("../src/presentation/routes/attendance/attendanceRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", (c, next) => {
-    c.set("planDefinitionService", {
-      getPlanByName: async () => ({ ok: true, value: { features: planFeatures } }),
-    } as never);
-    return next();
-  });
   app.route("/attendance", createAttendanceRouter(attendanceService as IAttendanceService));
   return app;
 }
@@ -353,19 +340,6 @@ test("attendanceAll: a limit over 100 is rejected with 400", async () => {
 
 // ── attendanceStats (GET /attendance/stats) — analytics-gated ────────────────
 
-test("attendanceStats: an assistant without the analytics feature is rejected with 403 (requireFeature gate preserved)", async () => {
-  const app = await buildApp(
-    { getStatsBySubject: async () => ({ ok: true, value: { totalStudents: 0, totalSessions: 0, totalAttendances: 0, perSession: [], perStudent: [] } }) },
-    [], // plan has no features, including no "analytics"
-  );
-
-  const res = await app.request("/attendance/stats?subjectId=3", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("attendanceStats: an assistant gets the AttendanceStats shape as 200", async () => {
   const app = await buildApp({
     getStatsBySubject: async () => ({
@@ -472,16 +446,6 @@ test("attendanceHeatmap: a student token is rejected with 403 (assistant-only)",
 
   const res = await app.request("/attendance/heatmap?subjectId=3", {
     headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
-test("attendanceHeatmap: an assistant without the analytics feature is rejected with 403", async () => {
-  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) }, []);
-
-  const res = await app.request("/attendance/heatmap?subjectId=3", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
   });
 
   assert.equal(res.status, 403);

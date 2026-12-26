@@ -34,7 +34,6 @@ export const documentTreeContract = defineContract({
   method: "get",
   path: "/subject/:subjectId/tree",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -48,7 +47,6 @@ export const documentCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createDocumentSchema, contentType: "application/json" },
   responses: withErrors({
@@ -62,7 +60,6 @@ export const documentGetByIdContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
   responses: withErrors({
@@ -76,7 +73,6 @@ export const documentUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   // Android-excluded (codegen limitation, not a behavior change): the request body's `content`
   // field (`tiptapDoc` in documentSchemas.ts) is `.passthrough()` (intentional — Tiptap JSON docs
   // carry arbitrary node-specific keys) combined with a literal-typed `type: "doc"` field, which
@@ -98,7 +94,6 @@ export const documentDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: documentIdParamSchema },
   responses: withErrors({
@@ -112,7 +107,6 @@ export const documentDuplicateContract = defineContract({
   method: "post",
   path: "/:id/duplicate",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: duplicateDocumentSchema, contentType: "application/json" },
   responses: withErrors({
@@ -126,7 +120,6 @@ export const documentMoveContract = defineContract({
   method: "post",
   path: "/:id/move",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: moveDocumentSchema, contentType: "application/json" },
   responses: withErrors({
@@ -142,7 +135,6 @@ export const documentAcquireLeaseContract = defineContract({
   method: "post",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: acquireLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -156,7 +148,6 @@ export const documentRefreshLeaseContract = defineContract({
   method: "patch",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: refreshLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -170,7 +161,6 @@ export const documentReleaseLeaseContract = defineContract({
   method: "delete",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: releaseLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -186,7 +176,6 @@ export const documentGetSharesContract = defineContract({
   method: "get",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
   responses: withErrors({
@@ -200,7 +189,6 @@ export const documentShareContract = defineContract({
   method: "post",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: shareDocumentSchema, contentType: "application/json" },
   responses: withErrors({
@@ -214,7 +202,6 @@ export const documentUnshareContract = defineContract({
   method: "delete",
   path: "/:id/shares/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentShareParamSchema },
   responses: withErrors({
@@ -235,7 +222,6 @@ export const documentExportArchiveContract = defineContract({
   method: "get",
   path: "/:id/archive",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
   responses: withErrors({
@@ -258,7 +244,6 @@ export const documentExportArchiveBulkContract = defineContract({
   method: "post",
   path: "/archive/bulk",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: bulkArchiveSchema },
   responses: withErrors({
@@ -278,7 +263,6 @@ export const documentTemplateListContract = defineContract({
   method: "get",
   path: "/templates",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -292,7 +276,6 @@ export const documentTemplateGetContract = defineContract({
   method: "get",
   path: "/templates/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema },
   responses: withErrors({
@@ -306,7 +289,6 @@ export const documentTemplateCreateContract = defineContract({
   method: "post",
   path: "/templates",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createDocumentTemplateSchema },
   responses: withErrors({
@@ -322,7 +304,6 @@ export const documentTemplateUpdateContract = defineContract({
   method: "put",
   path: "/templates/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema, body: updateDocumentTemplateSchema },
   responses: withErrors({
@@ -336,7 +317,6 @@ export const documentTemplateDeleteContract = defineContract({
   method: "delete",
   path: "/templates/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema },
   responses: withErrors({

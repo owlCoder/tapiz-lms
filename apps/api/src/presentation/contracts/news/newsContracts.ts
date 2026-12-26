@@ -10,7 +10,6 @@ export const listPublicNewsContract = defineContract({
   method: "get",
   path: "/public",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: {
@@ -25,7 +24,6 @@ export const listAllNewsContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -39,7 +37,6 @@ export const createNewsContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createNewsSchema, contentType: "application/json" },
   responses: withErrors({
@@ -53,7 +50,6 @@ export const updateNewsContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema, body: updateNewsSchema, contentType: "application/json" },
   responses: withErrors({
@@ -67,7 +63,6 @@ export const deleteNewsContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema },
   responses: withErrors({

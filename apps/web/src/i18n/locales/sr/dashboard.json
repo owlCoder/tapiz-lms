@@ -115,7 +115,7 @@
       "monthlyAvg": "{{pct}}% mesečni prosek"
     },
     "sections": {
-      "accountContext": "Licenca i institucija",
+      "accountContext": "Institucija",
       "kpi": "Ključni pokazatelji",
       "attendanceSubjects": "Prisustvo i predmeti",
       "monthly": "Mesečni pregled i studenti u riziku",
@@ -320,128 +320,9 @@
     "error": "Istoriju prijava nije moguće učitati.",
     "retry": "Pokušaj ponovo"
   },
-  "plan": {
-    "statusTitle": "Status licence",
-    "active": "Aktivna",
-    "planLabel": "Plan",
-    "featuresLabel": "Uključene funkcije",
-    "upgradeBtn": "Nadogradite plan",
-    "expiry": "Istek: godišnja licenca",
-    "expiryDate": "Ističe",
-    "graceUntil": "Grace do",
-    "starter": {
-      "price": "Besplatno",
-      "period": "",
-      "badge": "Uvek besplatno",
-      "desc": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-      "features": [
-        "Do 2 predmeta",
-        "QR evidencija prisustva",
-        "Bodovne tabele",
-        "PDF izvoz",
-        "2FA zaštita"
-      ],
-      "cta": "Počni odmah"
-    },
-    "pro": {
-      "price": "0,00",
-      "period": "Godišnja licenca",
-      "badge": "Najpopularniji",
-      "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
-      "features": [
-        "Do 10 predmeta",
-        "Napredna analitika i trendovi",
-        "Upravljanje studentima i grupama",
-        "CSV + PDF izvoz",
-        "Kvizovi i provera znanja",
-        "Prioritetna podrška"
-      ],
-      "cta": "Kreirajte Pro nalog"
-    },
-    "institution": {
-      "price": "Po dogovoru",
-      "period": "",
-      "badge": "",
-      "desc": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
-      "features": [
-        "Sve iz Pro plana",
-        "Višekorisnički admin panel",
-        "SSO integracija",
-        "Prilagođen onboarding",
-        "SLA garancija dostupnosti",
-        "Dedicirani account manager"
-      ],
-      "cta": "Kontaktirajte nas"
-    },
-    "dialog": {
-      "title": "Nadogradite plan",
-      "subtitle": "Otključajte više predmeta i naprednih funkcionalnosti",
-      "contact": "Za pitanja kontaktirajte"
-    },
-    "upgradePrompt": {
-      "title": "Nadogradite plan",
-      "subtitle": "Ova funkcionalnost nije dostupna u vašem planu.",
-      "cta": "Pogledajte planove",
-      "eyebrow": "Nije uključeno u vaš plan",
-      "featureTitle": "{{feature}} je deo {{plan}} plana",
-      "railTitle": "Šta još dobijate uz {{plan}}"
-    },
-    "allStandardFeatures": "Ovaj plan uključuje sve standardne funkcije platforme.",
-    "features": {
-      "analytics": {
-        "name": "Analitika",
-        "desc": "Trendovi prisustva, poređenje predmeta i rani signali za studente kojima treba pomoć, na jednom mestu."
-      },
-      "decks": {
-        "name": "Tapiz Decks",
-        "desc": "Pravite prezentacije uz predmet i pokrećete ih preko celog ekrana, bez izvoza u drugu aplikaciju."
-      },
-      "documents": {
-        "name": "Tapiz Docs",
-        "desc": "Uređivač za silabuse, materijale i uputstva, sa folderima po predmetu i objavljivanjem studentima."
-      },
-      "forms": {
-        "name": "Tapiz Forms",
-        "desc": "Ankete, prijave i formulari za utiske, sa odgovorima koji stižu uživo i izvozom u CSV."
-      },
-      "mail": {
-        "name": "Univerzitetska pošta",
-        "desc": "Pošta na institucionalnom nalogu, direktno iz Tapiza, uz isti nalog i prava pristupa."
-      },
-      "materials": {
-        "name": "Materijali",
-        "desc": "Fajlovi i linkovi organizovani po predmetu, vidljivi studentima kada ih objavite."
-      },
-      "posts": {
-        "name": "Objave",
-        "desc": "Obaveštenja za studente po predmetu, na vebu i u Android aplikaciji."
-      },
-      "quizzes": {
-        "name": "Kvizovi i ocenjivanje",
-        "desc": "Provere znanja sa bankom pitanja, automatskim bodovanjem i pregledom rezultata."
-      },
-      "notifications": {
-        "name": "Obaveštenja",
-        "desc": "Slanje poruka studentima po predmetu ili grupi, bez mejlova i grupa sa strane."
-      },
-      "practical_activities": {
-        "name": "Praktične aktivnosti",
-        "desc": "Vežbe i zadaci uz predmet, sa bodovanjem po studentu."
-      },
-      "absence_reports": {
-        "name": "Izveštaji o odsustvima",
-        "desc": "Pregled izostanaka po studentu i predmetu, spreman za izvoz."
-      },
-      "csv_export": {
-        "name": "CSV izvoz",
-        "desc": "Izvoz spiskova, prisustva i bodova u tabelu za dalju obradu."
-      }
-    }
-  },
   "fm": {
     "label": "Menadžer fakulteta · tapiz LMS",
     "sections": {
-      "licenseStatus": "Status licence",
       "facultyOverview": "Pregled fakulteta",
       "modules": "Moduli",
       "healthScore": "Ocena stanja fakulteta",

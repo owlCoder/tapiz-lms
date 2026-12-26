@@ -8,7 +8,6 @@ export const integrationCatalogListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({ 200: { json: integrationCatalogResponseSchema } }, [401, 403, 500]),

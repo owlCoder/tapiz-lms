@@ -9,7 +9,6 @@ export const assistantGetAllContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -23,7 +22,6 @@ export const assistantUpdateMyInstitutionContract = defineContract({
   method: "patch",
   path: "/me/institution",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateInstitutionSchema, contentType: "application/json" },
   responses: withErrors({

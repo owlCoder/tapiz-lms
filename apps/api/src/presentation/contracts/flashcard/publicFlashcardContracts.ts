@@ -10,7 +10,6 @@ export const publicFlashcardSetGetContract = defineContract({
   method: "get",
   path: "/:token",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardPublicTokenParamSchema },
   responses: withErrors({

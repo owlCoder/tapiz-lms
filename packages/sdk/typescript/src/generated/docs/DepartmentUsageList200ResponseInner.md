@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **departmentId** | **number** |  | [default to undefined]
 **departmentName** | **string** |  | [default to undefined]
 **maxStorageBytes** | **number** |  | [default to undefined]
-**maxLicenseSeats** | **number** |  | [default to undefined]
 **activeStudentCount** | **number** |  | [default to undefined]
 **bySmer** | [**Array&lt;DepartmentUsageList200ResponseInnerBySmerInner&gt;**](DepartmentUsageList200ResponseInnerBySmerInner.md) |  | [default to undefined]
 
@@ -21,7 +20,6 @@ const instance: DepartmentUsageList200ResponseInner = {
     departmentId,
     departmentName,
     maxStorageBytes,
-    maxLicenseSeats,
     activeStudentCount,
     bySmer,
 };

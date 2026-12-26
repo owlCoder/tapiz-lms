@@ -17,7 +17,6 @@ export const rotateSessionContract = defineContract({
   method: "post",
   path: "/rotate/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sessionIdParamSchema },
   responses: withErrors({
@@ -31,7 +30,6 @@ export const generateSessionContract = defineContract({
   method: "post",
   path: "/generate",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   // Android-excluded: subjectId/sessionNumber are `z.union([number, numeric-string])` (legacy
   // body-shape compat), which openapi-generator turns into empty placeholder classes that always
   // serialize to `{}` on Kotlin — unusable until that schema/codegen gap has a real fix. Android
@@ -49,7 +47,6 @@ export const activeSessionsContract = defineContract({
   method: "get",
   path: "/active",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
   responses: withErrors({
@@ -63,7 +60,6 @@ export const sessionListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
   responses: withErrors({
@@ -77,7 +73,6 @@ export const deleteSessionContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sessionIdParamSchema },
   responses: withErrors({
@@ -91,7 +86,6 @@ export const invalidateSessionContract = defineContract({
   method: "post",
   path: "/invalidate",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   // Android-excluded: sessionId is `z.union([number, numeric-string])` (legacy body-shape
   // compat), same empty-placeholder-class codegen gap as sessionGenerate above. Android keeps
   // calling this through the hand-written AssistantApi.
@@ -110,7 +104,6 @@ export const studentSessionsContract = defineContract({
   method: "get",
   path: "/student",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
   responses: withErrors({

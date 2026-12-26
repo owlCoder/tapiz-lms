@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IDeckService } from "../src/Domain/services/decks/IDeckService";
 import type { IDeckFolderService } from "../src/Domain/services/decks/IDeckFolderService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -12,29 +11,14 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildDeckApp(
   deckService: Partial<IDeckService>,
-  planFeatures: string[] = ["decks"],
   transferService: unknown = undefined,
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createDeckRouter } = await import("../src/presentation/routes/decks/deckRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route(
     "/decks",
     createDeckRouter(
@@ -46,19 +30,14 @@ async function buildDeckApp(
   return app;
 }
 
-async function buildFolderApp(folderService: Partial<IDeckFolderService>, planFeatures: string[] = ["decks"]) {
+async function buildFolderApp(folderService: Partial<IDeckFolderService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createDeckFolderRouter } = await import("../src/presentation/routes/decks/deckFolderRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route("/deck-folders", createDeckFolderRouter(folderService as IDeckFolderService));
   return app;
 }
-
 
 /** Real transfer service with images stubbed; see the documents test for the rationale. */
 async function realTransferService() {
@@ -608,7 +587,6 @@ test("deckExportArchiveBulk: returns a ZIP containing one archive per requested 
         return { ok: true, value: { ...exportableDeck, title: `Prezentacija ${id}` } };
       },
     },
-    ["decks"],
     await realTransferService(),
   );
 
@@ -634,7 +612,6 @@ test("deckExportArchiveBulk: one inaccessible id fails the whole export", async 
         ? { ok: false, error: "Nemate pristup ovoj prezentaciji", statusCode: 403 }
         : { ok: true, value: exportableDeck }),
     },
-    ["decks"],
     await realTransferService(),
   );
 
@@ -648,7 +625,7 @@ test("deckExportArchiveBulk: one inaccessible id fails the whole export", async 
 });
 
 test("deckExportArchiveBulk: an empty id list is rejected with 400", async () => {
-  const app = await buildDeckApp({}, ["decks"], await realTransferService());
+  const app = await buildDeckApp({}, await realTransferService());
   const res = await app.request("/decks/archive/bulk", {
     method: "POST",
     headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },

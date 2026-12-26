@@ -21,7 +21,6 @@ export interface DepartmentUsageList200ResponseInner {
     'departmentId': number;
     'departmentName': string;
     'maxStorageBytes': number | null;
-    'maxLicenseSeats': number | null;
     'activeStudentCount': number;
     'bySmer': Array<DepartmentUsageList200ResponseInnerBySmerInner>;
 }

@@ -6,5 +6,4 @@ export const departmentQuotaParamSchema = z.object({
 
 export const upsertDepartmentQuotaSchema = z.object({
   maxStorageBytes: z.number().int().positive().nullable().optional(),
-  maxLicenseSeats: z.number().int().positive().nullable().optional(),
 });

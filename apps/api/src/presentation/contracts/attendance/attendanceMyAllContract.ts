@@ -8,7 +8,6 @@ export const myAllAttendanceContract = defineContract({
   method: "get",
   path: "/my-all",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({

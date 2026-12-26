@@ -1,15 +1,10 @@
 import type { AppRepositories } from "../repositories";
 import { PUBLIC_CLIENT_URL } from "../../../shared/config";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
 import type { IEmailService } from "../../../Domain/ports/IEmailService";
-import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import type { IStorageSettingsService } from "../../../Domain/services/storageSettings/IStorageSettingsService";
 import type { IRetentionService } from "../../../Domain/services/maintenance/IRetentionService";
-import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
-import { LicenseService } from "../../../Application/services/license/LicenseService";
-import { LicenseMailClient } from "../../../Application/services/license/LicenseMailClient";
 import { StorageSettingsService } from "../../../Application/services/storageSettings/StorageSettingsService";
 import { RetentionService } from "../../../Application/services/maintenance/RetentionService";
 import { StorageQuotaAlertService } from "../../../Application/services/storage/StorageQuotaAlertService";
@@ -17,16 +12,11 @@ import { StorageQuotaAlertMailClient } from "../../../Application/services/stora
 import { WeeklyDigestService } from "../../../Application/services/report/WeeklyDigestService";
 import { DigestService } from "../../../Application/services/report/DigestService";
 import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
-import { buildBillingServices } from "./buildBillingServices";
-import type { InvoiceDunningService } from "../../../Application/services/billing/InvoiceDunningService";
 import type { Db } from "../../db/index";
 import { createIntegrationHealthService } from "../../health/createIntegrationHealthService";
 import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
 
 export interface InfraServices {
-  licenseService: ILicenseService;
-  invoiceService: IInvoiceService;
-  invoiceDunningService: InvoiceDunningService;
   storageSettingsService: IStorageSettingsService;
   storageQuotaAlertService: StorageQuotaAlertService;
   retentionService: IRetentionService;
@@ -36,40 +26,17 @@ export interface InfraServices {
 }
 
 /**
- * License / billing / storage-admin / retention / weekly-digest — grouped here because they all
- * share the same `HttpStorageAdminClient` and env-driven mail clients, not because they're one
- * product domain. Kept out of the top-level `buildServices` catch-all per CLAUDE.md's DI rule
- * ("add new repositories/services to the matching build*.ts module"). `planDefinitionService`
- * itself is built separately in `buildServices` (needed earlier by `buildSubjectServices`) and
- * is not part of this group — `LicenseService` depends on the repository directly, not the service.
+ * Storage-admin, retention and digest services, grouped because they share the same
+ * `HttpStorageAdminClient` and env-driven mail clients.
  */
 export function buildInfraServices(
   r: AppRepositories,
   logger: ILogger,
-  auditService: IAuditService,
   reportService: IReportBaseService,
   emailService: IEmailService,
   db: Db,
 ): InfraServices {
-  const licenseMailClient = new LicenseMailClient({
-    baseUrl: process.env.MAIL_SERVICE_URL ?? "",
-    secret: process.env.MAIL_SERVICE_SECRET ?? "",
-  });
   const storageAdminClient = new HttpStorageAdminClient({ baseUrl: process.env.STORAGE_SERVICE_URL ?? "" });
-  const licenseService = new LicenseService(
-    r.licenseRepo,
-    r.facultyRepo,
-    r.universityRepo,
-    r.planDefinitionRepo,
-    storageAdminClient,
-    logger,
-    r.invoiceRepo,
-    licenseMailClient,
-    auditService,
-  );
-
-  const { invoiceService, invoiceDunningService } = buildBillingServices(r, logger, licenseService, auditService);
-
   const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
   const retentionService = new RetentionService(r.retentionRepo, logger);
 
@@ -105,9 +72,6 @@ export function buildInfraServices(
   const integrationHealthService = createIntegrationHealthService(db);
 
   return {
-    licenseService,
-    invoiceService,
-    invoiceDunningService,
     storageSettingsService,
     storageQuotaAlertService,
     retentionService,

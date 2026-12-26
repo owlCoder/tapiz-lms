@@ -6,7 +6,7 @@ import { sessionIdParamSchema } from "../../schemas/attendance/attendanceSchemas
 export const attendanceSessionRosterContract = defineContract({
   operationId: "attendanceSessionRoster", tags: ["attendance"], method: "get",
   path: "/session-roster/:sessionId",
-  security: { type: "bearer", roles: ["assistant"] }, requiredFeatures: [],
+  security: { type: "bearer", roles: ["assistant"] }, 
   clientTargets: ["typescript", "android"], request: { params: sessionIdParamSchema },
   responses: withErrors({ 200: { json: z.array(z.object({
     student: z.object({ id: z.int(), firstName: z.string(), lastName: z.string(),
@@ -19,7 +19,7 @@ export const attendanceSessionRosterContract = defineContract({
 export const attendanceSessionBufferContract = defineContract({
   operationId: "attendanceSessionBuffer", tags: ["attendance"], method: "get",
   path: "/session-buffer/:sessionId",
-  security: { type: "bearer", roles: ["assistant"] }, requiredFeatures: [],
+  security: { type: "bearer", roles: ["assistant"] }, 
   clientTargets: ["typescript"], request: { params: sessionIdParamSchema },
   responses: withErrors({ 200: { json: z.object({
     cacheAvailable: z.boolean(),

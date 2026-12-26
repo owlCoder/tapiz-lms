@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **departmentId** | **number** |  | [default to undefined]
 **maxStorageBytes** | **number** |  | [default to undefined]
-**maxLicenseSeats** | **number** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
 ## Example
@@ -18,7 +17,6 @@ import { DepartmentQuotaGet200Response } from '@tapizlabs/sdk-generated-ts';
 const instance: DepartmentQuotaGet200Response = {
     departmentId,
     maxStorageBytes,
-    maxLicenseSeats,
     updatedAt,
 };
 ```

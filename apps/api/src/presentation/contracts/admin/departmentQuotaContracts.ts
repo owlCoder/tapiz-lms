@@ -12,7 +12,6 @@ export const departmentQuotaGetContract = defineContract({
   method: "get",
   path: "/departments/:departmentId/quota",
   security: departmentQuotaSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentQuotaParamSchema },
   responses: withErrors({
@@ -26,7 +25,6 @@ export const departmentQuotaUpsertContract = defineContract({
   method: "put",
   path: "/departments/:departmentId/quota",
   security: departmentQuotaSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentQuotaParamSchema, body: upsertDepartmentQuotaSchema, contentType: "application/json" },
   responses: withErrors({

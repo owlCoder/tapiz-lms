@@ -7,7 +7,6 @@ import type { ISubmissionGradingService } from "../src/Domain/services/knowledge
 import type { IQuestionTagService } from "../src/Domain/services/knowledge/IQuestionTagService";
 import type { IQuizService } from "../src/Domain/services/knowledge/IQuizService";
 import type { IQuestionBankService } from "../src/Domain/services/knowledge/IQuestionBankService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -15,32 +14,14 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// `knowledgePracticalCreate` carries `requiredFeatures: ["practical_activities"]` —
-// `requireFeature` (planGuard.ts) reads `c.get("planDefinitionService")`, which the real app
-// wires as global middleware (`app.ts`). Same fake/wiring pattern as `materialContracts.test.ts`.
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildPracticalApp(
   practicalService: Partial<IPracticalActivityService>,
   submissionService: Partial<ISubmissionGradingService> = {},
-  planFeatures: string[] = ["practical_activities"],
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createPracticalRouter } = await import("../src/presentation/routes/knowledge/practicalRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route(
     "/knowledge/practical",
     createPracticalRouter(practicalService as IPracticalActivityService, submissionService as ISubmissionGradingService),

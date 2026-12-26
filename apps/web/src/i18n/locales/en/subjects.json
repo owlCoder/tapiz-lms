@@ -453,8 +453,7 @@
     "emptyInactive": "You have no inactive subjects.",
     "dragTooltip": "Drag to reorder",
     "hiddenSubjects_one": "+{{count}} hidden subject",
-    "hiddenSubjects_other": "+{{count}} hidden subjects",
-    "upgradeForAccess": "Upgrade for full access"
+    "hiddenSubjects_other": "+{{count}} hidden subjects"
   },
   "card": {
     "inactive": "inactive",

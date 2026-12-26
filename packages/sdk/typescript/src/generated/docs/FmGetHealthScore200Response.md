@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **attendance** | [**FmGetHealthScore200ResponseAttendance**](FmGetHealthScore200ResponseAttendance.md) |  | [default to undefined]
 **grades** | [**FmGetHealthScore200ResponseAttendance**](FmGetHealthScore200ResponseAttendance.md) |  | [default to undefined]
 **activity** | [**FmGetHealthScore200ResponseAttendance**](FmGetHealthScore200ResponseAttendance.md) |  | [default to undefined]
-**licenseUtilization** | [**FmGetHealthScore200ResponseAttendance**](FmGetHealthScore200ResponseAttendance.md) |  | [default to undefined]
 
 ## Example
 
@@ -23,7 +22,6 @@ const instance: FmGetHealthScore200Response = {
     attendance,
     grades,
     activity,
-    licenseUtilization,
 };
 ```
 

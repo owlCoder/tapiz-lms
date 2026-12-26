@@ -201,7 +201,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildPersonalizationRepositories(repoDb),
     ...buildCourseHealthRepositories(logger),
     ...buildCourseDesignRepositories(repoDb),
-    ...buildInfraRepositories(repoDb, logger),
+    ...buildInfraRepositories(repoDb),
     ...buildApiKeyRepositories(repoDb),
     apiContractRepo: new ApiContractRepository(repoDb("ApiContractRepository")),
     dataQualityRepo: new DataQualityRepository(repoDb("DataQualityRepository")),

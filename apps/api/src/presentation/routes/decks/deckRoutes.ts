@@ -7,7 +7,6 @@ import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
 import { deckIdParamSchema } from "../../schemas/decks/deckSchemas";
 import {
@@ -212,7 +211,6 @@ export function createDeckRouter(
     "/import",
     authenticate,
     authorize("assistant"),
-    requireFeature("decks"),
     async (c) => {
       const assistantId = c.get("user").sub;
 
@@ -269,7 +267,6 @@ export function createDeckRouter(
     "/:id/images",
     authenticate,
     authorize("assistant"),
-    requireFeature("decks"),
     async (c) => {
       const { id: deckId } = parseParams(c, deckIdParamSchema);
       const assistantId = c.get("user").sub;
@@ -309,7 +306,6 @@ export function createDeckRouter(
     "/:id/images/:fileId",
     authenticate,
     authorize("assistant"),
-    requireFeature("decks"),
     async (c) => {
       const { id: deckId } = parseParams(c, deckIdParamSchema);
       const fileId = c.req.param("fileId");

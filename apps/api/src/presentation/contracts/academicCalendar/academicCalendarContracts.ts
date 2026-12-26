@@ -39,7 +39,6 @@ export const academicCalendarListContract = defineContract({
   method: "get",
   path: "/",
   security: read,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: calendarScopeQuerySchema },
   responses: withErrors(
@@ -53,7 +52,6 @@ export const academicPeriodCreateContract = defineContract({
   method: "post",
   path: "/periods",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     body: academicPeriodCreateSchema,
@@ -70,7 +68,6 @@ export const academicPeriodPatchContract = defineContract({
   method: "patch",
   path: "/periods/:id",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     params: calendarIdParamSchema,
@@ -88,7 +85,6 @@ export const academicPeriodDeleteContract = defineContract({
   method: "delete",
   path: "/periods/:id",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: calendarIdParamSchema },
   responses: withErrors({ 204: { empty: true } }, [401, 403, 404, 500]),
@@ -99,7 +95,6 @@ export const academicBlackoutCreateContract = defineContract({
   method: "post",
   path: "/blackouts",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: blackoutCreateSchema, contentType: "application/json" },
   responses: withErrors(
@@ -113,7 +108,6 @@ export const academicBlackoutPatchContract = defineContract({
   method: "patch",
   path: "/blackouts/:id",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     params: calendarIdParamSchema,
@@ -131,7 +125,6 @@ export const academicBlackoutDeleteContract = defineContract({
   method: "delete",
   path: "/blackouts/:id",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: calendarIdParamSchema },
   responses: withErrors({ 204: { empty: true } }, [401, 403, 404, 500]),
@@ -142,7 +135,6 @@ export const academicCalendarCategoriesContract = defineContract({
   method: "get",
   path: "/categories",
   security: read,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: calendarFacultyYearQuerySchema.pick({ facultyId: true }) },
   responses: withErrors(
@@ -156,7 +148,6 @@ export const academicCalendarCategoryCreateContract = defineContract({
   method: "post",
   path: "/categories",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     body: academicCalendarCategoryCreateSchema,
@@ -173,7 +164,6 @@ export const academicCalendarCategoryPatchContract = defineContract({
   method: "patch",
   path: "/categories/:key",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     params: calendarCategoryKeyParamSchema,
@@ -192,7 +182,6 @@ export const academicCalendarCategoryDeleteContract = defineContract({
   method: "delete",
   path: "/categories/:key",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     params: calendarCategoryKeyParamSchema,
@@ -206,7 +195,6 @@ export const academicCalendarCsvExportContract = defineContract({
   method: "get",
   path: "/export.csv",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: calendarFacultyYearQuerySchema },
   responses: withErrors(
@@ -220,7 +208,6 @@ export const academicCalendarPdfExportContract = defineContract({
   method: "get",
   path: "/export.pdf",
   security: read,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: calendarFacultyYearQuerySchema },
   responses: withErrors(
@@ -234,7 +221,6 @@ export const academicCalendarCsvImportContract = defineContract({
   method: "post",
   path: "/import.csv",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     body: academicCalendarImportSchema,
@@ -251,7 +237,6 @@ export const academicCalendarCopyContract = defineContract({
   method: "post",
   path: "/copy-template",
   security: manage,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     body: academicCalendarCopySchema,

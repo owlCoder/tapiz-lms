@@ -19,7 +19,6 @@ export const deckFolderCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { body: createDeckFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -33,7 +32,6 @@ export const deckFolderUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckFolderIdParamSchema, body: updateDeckFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -47,7 +45,6 @@ export const deckFolderMoveContract = defineContract({
   method: "post",
   path: "/:id/move",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckFolderIdParamSchema, body: moveDeckFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -61,7 +58,6 @@ export const deckFolderDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckFolderIdParamSchema },
   responses: withErrors({
@@ -75,7 +71,6 @@ export const deckFolderShareContract = defineContract({
   method: "post",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckFolderIdParamSchema, body: shareDeckFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -89,7 +84,6 @@ export const deckFolderUnshareContract = defineContract({
   method: "delete",
   path: "/:id/shares/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckFolderShareParamSchema },
   responses: withErrors({

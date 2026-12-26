@@ -7,17 +7,15 @@
   },
   "universities": {
     "title": "Egyetemek",
-    "subtitle": "{{count}} {{label}} · Licenc- és tervkezelés",
+    "subtitle": "{{count}} {{label}} · Intézmények kezelése",
     "toggleOpen": "Új egyetem",
     "toggleClose": "Bezárás",
-    "info": "Az összes egyetem áttekintése adatokkal, tervvel és licenckezeléssel.",
+    "info": "Az összes egyetem és adataik áttekintése.",
     "section": "Egyetemi lista",
     "columns": {
       "name": "NÉV",
       "short": "Rövidítés",
       "city": "Város",
-      "plan": "Terv",
-      "license": "Licenc",
       "actions": "Műveletek"
     },
     "empty": "Nincs egyetem",
@@ -31,13 +29,7 @@
     "status": {
       "active": "Aktív",
       "inactive": "Inaktív",
-      "licenseActive": "Aktív",
       "archived": "Archivált"
-    },
-    "plans": {
-      "starter": "Starter",
-      "pro": "Pro",
-      "institution": "Campus"
     },
     "filters": {
       "label": "Szűrők:",
@@ -52,10 +44,6 @@
       "city": "Város (opcionális)",
       "university": "Egyetem",
       "faculty": "Kar",
-      "plan": "Terv",
-      "planExpires": "Lejárat (opcionális)",
-      "licenseExpires": "Licenc lejárta (opcionális)",
-      "licenseActive": "Licenc aktív",
       "email": "E-mail",
       "firstName": "Keresztnév",
       "lastName": "Vezetéknév",
@@ -76,7 +64,6 @@
     },
     "actions": {
       "edit": "Szerkesztés",
-      "license": "Licenc",
       "logo": "Logó",
       "delete": "Törlés",
       "institution": "Intézmény",
@@ -101,7 +88,7 @@
   "assistants": {
     "title": "Oktatók",
     "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
-    "info": "Az összes oktató áttekintése kereséssel, intézményváltással és fiókaktiválással. A terv a kartól öröklődik.",
+    "info": "Az összes tanársegéd áttekintése kereséssel, intézményváltással és fiókaktiválással.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "Oktatók listája",
     "columns": {
@@ -131,14 +118,12 @@
     "subtitleEmpty": "Bontson ki egy egyetemet a karok kezeléséhez",
     "toggleOpen": "Új kar",
     "toggleClose": "Bezárás",
-    "info": "Karok kezelése egyetemenként - adatok, tervek és licencek szerkesztése.",
+    "info": "Karok kezelése egyetemenként és adataik szerkesztése.",
     "sectionUniversity": "Egyetem kiválasztása",
     "section": "Egyetemek",
     "columns": {
       "name": "NÉV",
       "short": "Rövid",
-      "plan": "Csomag",
-      "license": "Licenc",
       "actions": "Műveletek"
     },
     "universityLabel": "Egyetem",
@@ -256,119 +241,6 @@
       "resetPasswordClose": "Bezárás"
     }
   },
-  "billing": {
-    "title": "Számlák",
-    "subtitle": "ÁFA-számlák kiállítása intézményeknek · {{count}} rekord",
-    "info": "A számlák licenchez kötött jogi személyeknek (kar/egyetem) kerülnek kiállításra. Fizetés átutalással; amikor a számlát fizetettnek jelölöd, a kapcsolt licenc automatikusan aktiválódik.",
-    "newSection": "Új számla (piszkozat)",
-    "listSection": "Összes számla",
-    "searchPlaceholder": "Keresés szám, vevő, állapot szerint…",
-    "empty": "Nincs számla.",
-    "form": {
-      "boundType": "Intézmény típusa",
-      "faculty": "Kar",
-      "university": "Egyetem",
-      "plan": "Csomag",
-      "durationDays": "Időtartam (nap)",
-      "buyerLegalName": "Vevő cégneve",
-      "buyerName": "Vevő neve",
-      "buyerPib": "Adószám (PIB)",
-      "buyerPibPlaceholder": "csak számjegyek",
-      "buyerVatId": "ÁFA-szám",
-      "buyerAddress": "Cím",
-      "buyerCity": "Város",
-      "buyerEmail": "E-mail (küldéshez)",
-      "lines": "Tételek",
-      "lineDescription": "Tétel leírása",
-      "quantity": "Menny.",
-      "unitPriceMinor": "Ár (alapegység)",
-      "addLine": "Tétel hozzáadása",
-      "paymentRef": "Fizetési hivatkozás",
-      "paymentRefPlaceholder": "pl. 97 vagy kivonatszám",
-      "voidReason": "Sztornó oka",
-      "voidReasonPlaceholder": "A jóváírás indoklása",
-      "titleNew": "Új számla (piszkozat)",
-      "titleEdit": "Piszkozat szerkesztése",
-      "subtitleNew": "Számlapiszkozat létrehozása",
-      "subtitleEdit": "Piszkozat adatainak szerkesztése",
-      "unitPriceMajor": "Ár (RSD)",
-      "subtotal": "Nettó",
-      "vat": "ÁFA (20%)",
-      "total": "Összesen",
-      "sectionBuyer": "Intézmény és vevő",
-      "sectionLines": "Tételek",
-      "applyDiscount": "{{percent}}% korai megújítási kedvezmény alkalmazása",
-      "discountApplied": "Korai megújítási kedvezmény alkalmazva ({{percent}}%)"
-    },
-    "discount": {
-      "eligibleBanner": "Ez az intézmény licence jogosult a korai megújítási kedvezményre ({{percent}}% kedvezmény) - a lejárat előtt 60+ nappal újít meg. Használd a „Kedvezmény alkalmazása” gombot az egyes tételeknél, hogy megjelenjen a számlán."
-    },
-    "errors": {
-      "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
-      "noLines": "Adj hozzá legalább egy tételt leírással.",
-      "generic": "A piszkozat létrehozása sikertelen.",
-      "taxFieldsRequired": "A vevő adómezői (cégnév, cím, PIB) kötelezőek a kiállításhoz"
-    },
-    "columns": {
-      "number": "Szám",
-      "buyer": "Vevő",
-      "status": "Állapot",
-      "total": "Összesen",
-      "issued": "Kiállítva",
-      "due": "Esedékesség",
-      "actions": "Műveletek"
-    },
-    "statuses": {
-      "draft": "Piszkozat",
-      "issued": "Kiállítva",
-      "paid": "Fizetve",
-      "void": "Sztornózva"
-    },
-    "actions": {
-      "createDraft": "Piszkozat létrehozása",
-      "issue": "Kiállítás",
-      "markPaid": "Fizetettnek jelöl",
-      "download": "PDF letöltése",
-      "void": "Sztornó",
-      "paymentRefPrompt": "Add meg a fizetési hivatkozást:",
-      "voidPrompt": "Sztornó oka:",
-      "edit": "Szerkesztés",
-      "saveDraft": "Piszkozat mentése"
-    },
-    "toasts": {
-      "issued": "Számla kiállítva",
-      "paid": "Számla fizetettnek jelölve",
-      "voided": "Számla sztornózva",
-      "created": "Számlapiszkozat létrehozva",
-      "updated": "Számlapiszkozat frissítve",
-      "paidNoLicense": "A számla kifizetve, de nincs intézményhez kötve - a licenc NEM lett aktiválva.",
-      "paidLicenseFailed": "A számla kifizetve, de a licenc aktiválása sikertelen."
-    }
-  },
-  "billingUsage": {
-    "title": "Használat",
-    "subtitle": "Aktív hallgatók, tárhelyhasználat és kvóta intézményenként - a használat alapú számlázás alapja.",
-    "info": "Bontson ki egy egyetemet, hogy lássa a karok jelenlegi időszaki használatát.",
-    "fields": {
-      "activeStudents": "Aktív hallgatók",
-      "storage": "Tárhely",
-      "period": "Időszak"
-    },
-    "empty": "Használati áttekintés betöltése…",
-    "noUniversities": "Nem található egyetem.",
-    "noFaculties": "Ennek az egyetemnek még nincs kara.",
-    "errors": {
-      "generic": "A használati adatok betöltése sikertelen."
-    },
-    "forecast": {
-      "notEnoughData": "Még nincs elég használati előzmény a trend előrejelzéséhez - nézzen vissza néhány hónap múlva.",
-      "eta": "A jelenlegi növekedési ütem mellett a tárhelykvóta körülbelül {{count}} nap múlva merül ki.",
-      "alreadyExceeded": "A tárhelyhasználat már meghaladta a kvótát.",
-      "stable": "A tárhelyhasználat stabil vagy nem növekszik - nem várható kvótatúllépés.",
-      "show": "Előrejelzés megjelenítése",
-      "hide": "Előrejelzés elrejtése"
-    }
-  },
   "departmentUsage": {
     "title": "Tanszéki használat",
     "subtitle": "Kiosztott tárhely-/hely-kvóta és aktív hallgatók tanszékenként.",
@@ -376,8 +248,7 @@
     "columns": {
       "name": "Tanszék",
       "activeStudents": "Aktív hallgatók",
-      "maxStorage": "Tárhelykvóta",
-      "maxSeats": "Helykvóta"
+      "maxStorage": "Tárhelykvóta"
     },
     "noQuota": "Nincs beállítva",
     "empty": "Nem található tanszék.",
@@ -387,73 +258,6 @@
       "generic": "A tanszéki használati adatok betöltése sikertelen."
     },
     "emptyDesc": "A tanszékek akkor jelennek meg itt, ha kvótát kapnak."
-  },
-  "licenses": {
-    "title": "Licencek",
-    "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",
-    "info": "Kezelje egy helyről a licencek kiadását, kézbesítését és teljes életciklusát. A csomagok aktív licencekből származnak, nem kézzel állítódnak.",
-    "issueSection": "Új licenc",
-    "listSection": "Licenclista",
-    "searchPlaceholder": "Szűrés státusz, csomag, e-mail vagy kulcs alapján...",
-    "empty": "Nincs licenc",
-    "columns": {
-      "key": "Kulcs",
-      "plan": "Csomag",
-      "status": "Státusz",
-      "recipient": "Címzett",
-      "binding": "Hozzárendelés",
-      "expires": "Lejárat",
-      "actions": "Műveletek"
-    },
-    "form": {
-      "plan": "Csomag",
-      "durationDays": "Időtartam (nap)",
-      "trialDays": "Próbaidő (nap)",
-      "email": "Címzett e-mail-címe",
-      "emailPlaceholder": "cimzett@intezmeny.edu",
-      "discountNote": "Kedvezmény / megjegyzés",
-      "discountPlaceholder": "pl. partner-50, demo, upgrade",
-      "maxSubjects": "Max tárgy",
-      "maxStorage": "Max tárhely (MB)",
-      "unlimited": "Korlátlan",
-      "isTrial": "Próbalicenc",
-      "sendEmail": "Küldés e-mailben"
-    },
-    "actions": {
-      "issue": "Kiadás",
-      "copy": "Másolás",
-      "send": "Küldés",
-      "deactivate": "Deaktiválás",
-      "reactivate": "Újraaktiválás",
-      "revoke": "Visszavonás",
-      "extend30": "+30n",
-      "upgrade": "Frissítés",
-      "details": "Részletek",
-      "delete": "Törlés"
-    },
-    "deleteTitle": "Licenc törlése",
-    "deleteDesc": "Biztosan véglegesen törli a(z) {{key}} licencet? Ez a művelet nem vonható vissza.",
-    "labels": {
-      "trial": "próba"
-    },
-    "statuses": {
-      "unused": "Felhasznalatlan",
-      "active": "Aktiv",
-      "revoked": "Visszavont",
-      "expired": "Lejart",
-      "deactivated": "Deaktivalt",
-      "none": "Nincs licenc"
-    },
-    "binding": {
-      "faculty": "Kar",
-      "university": "Egyetem"
-    },
-    "detailsSection": "Licenc részletei",
-    "detailLabels": {
-      "issuedAt": "Kiállítva",
-      "activatedAt": "Aktiválva",
-      "discountNote": "Megjegyzés"
-    }
   },
   "fm": {
     "assistantForm": {
@@ -594,45 +398,6 @@
         }
       }
     },
-    "license": {
-      "title": "Licenc",
-      "subtitle": "Tekintse át a kar jelenlegi csomagját, és szükség esetén aktiváljon új licenckulcsot.",
-      "info": "A kari csomag az aktív licencből származik. Egy érvényes kulcs megadása azonnal frissíti a tényleges csomagot.",
-      "panelTitle": "Jelenlegi licenc",
-      "panelSubtitle": "A csomag és a hozzáférés az aktív licenckulcsból származik.",
-      "fields": {
-        "plan": "Csomag",
-        "status": "Státusz",
-        "expires": "Lejárat",
-        "graceUntil": "Türelmi idő vége",
-        "currentKey": "Jelenlegi licenckulcs",
-        "activationId": "Aktivációs ID",
-        "key": "Licenckulcs megadása"
-      },
-      "activate": "Licenc aktiválása",
-      "activateError": "A licenc aktiválása nem sikerült.",
-      "activateSuccess": "A licenc sikeresen aktiválva.",
-      "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot - a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
-      "idActivationText": "Az aktiválási azonosító egyedi azonosító, amelyet a licenc fiókjához vagy intézményéhez rendelésekor használtunk. Adja meg az ügyfélszolgálatnak, ha kérik."
-    },
-    "costDashboard": {
-      "title": "Költség irányítópult",
-      "subtitle": "A csomag ára, a tárhelyhasználat és a licencférőhelyek egy helyen a kara számára.",
-      "info": "A költségek az aktív csomagból, a tárhelyhasználatból és a licencférőhely-korlátokból származnak.",
-      "overviewTitle": "Költség irányítópult",
-      "loading": "Költségösszesítő betöltése...",
-      "planPrice": "Csomag ára",
-      "perMonth": "hónap",
-      "storageUsed": "Felhasznált tárhely",
-      "seatsUsed": "Felhasznált férőhelyek",
-      "storageMeter": "Tárhely",
-      "seatsMeter": "Licencférőhelyek",
-      "unlimited": "Korlátlan",
-      "caveat": "A licencférőhelyek a létrehozott tantárgyakat mutatják az aktív licenc férőhely-korlátjához viszonyítva. Túllépési költség nincs kiszámítva - a használat csak a kvótája mellett jelenik meg.",
-      "errors": {
-        "generic": "A költségösszesítő betöltése sikertelen."
-      }
-    },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket - hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
       "columns": {
@@ -664,16 +429,13 @@
       "quota": {
         "action": "Kvóta",
         "title": "Tanszéki kvóta",
-        "subtitle": "{{name}} - a kar teljes kvótájából a tanszéknek elkülönített tárhely és licenchely",
+        "subtitle": "{{name}} - a tanszék számára elkülönített tárhely",
         "maxStorageGb": "Max. tárhely (GB)",
         "maxStorageGbPlaceholder": "Üres = nincs tanszéki korlát",
-        "maxLicenseSeats": "Max. licenchelyek száma",
-        "maxLicenseSeatsPlaceholder": "Üres = nincs tanszéki korlát",
         "save": "Mentés",
         "cancel": "Mégse",
         "toastSaved": "Tanszéki kvóta mentve",
-        "toastError": "A tanszéki kvóta mentése sikertelen",
-        "errorExceedsFaculty": "A tanszéki kvóták összege meghaladná a kar saját (terv/licenc) kvótáját."
+        "toastError": "A tanszéki kvóta mentése sikertelen"
       },
       "subjectAssignment": {
         "action": "Tantárgyak",
@@ -768,11 +530,9 @@
       "bandYellow": "Figyelmet igényel",
       "grades": "Jegyek",
       "gradesDetail": "Átmenési arány az értékelt osztályzási oszlopokban",
-      "licenseUtilization": "Licenc kihasználtság",
-      "licenseUtilizationDetail": "Felhasznált tantárgyak a licencelt helyek korlátjához képest",
       "loading": "Egészségi pontszám számítása...",
       "noData": "Még nincs adat",
-      "subtitle": "Egyetlen 0-100 közötti pontszám, amely összefoglalja kar jelenlegi állapotát a jelenlét, jegyek, aktivitás és licenchasználat alapján.",
+      "subtitle": "Egyetlen 0–100 közötti pontszám, amely a jelenlét, a jegyek és az aktivitás alapján összegzi a kar aktuális állapotát.",
       "title": "Intézményi egészségi pontszám"
     }
   },
@@ -821,65 +581,147 @@
     "searchPlaceholder": "Bejegyzések keresése...",
     "noResults": "Nincs a keresésnek megfelelő bejegyzés."
   },
-  "plans": {
-    "title": "Csomagok",
-    "subtitle": "Előfizetési csomagok és funkciók kezelése",
-    "info": "Itt módosíthatja a csomag nevét és a benne szereplő funkciókat. A változások azonnal érvényesek lesznek.",
+  "dataQuality": {
+    "title": "Adatminőségi kivételközpont",
+    "subtitle": "Diagnosztika explicit kivételállapottal.",
+    "exceptions": "Kivételek",
+    "empty": "Nincs kivétel.",
+    "resolutionPrompt": "Adjon rövid magyarázatot a változáshoz.",
+    "resolutionLabel": "Megjegyzés",
+    "resolutionPlaceholder": "Mit ellenőrzött vagy módosított?",
+    "resolveTitle": "Kivétel megoldása",
+    "ignoreTitle": "Kivétel figyelmen kívül hagyása",
+    "myFaculty": "Saját karom",
+    "lastRun": "Utolsó vizsgálat: {{status}} · {{count}} kivétel",
+    "universityPlaceholder": "Egyetem",
+    "facultyPlaceholder": "Kar",
+    "universityLabel": "Egyetem",
+    "facultyLabel": "Kar",
+    "chooseUniversity": "Válasszon egyetemet",
+    "chooseUniversityFirst": "Először válasszon egyetemet",
+    "loadingUniversities": "Egyetemek betöltése…",
+    "loadingFaculties": "Karok betöltése…",
+    "noFaculties": "Nincs kar ehhez az intézményhez",
+    "allFaculties": "Teljes intézmény",
     "columns": {
-      "name": "NÉV",
-      "label": "Megjelenítés",
-      "features": "Funkciók",
-      "maxSubjects": "Max tárgy",
-      "maxStorage": "Max tárhely",
+      "check": "Ellenőrzés",
+      "entity": "Entitás",
+      "severity": "Súlyosság",
+      "status": "Állapot",
+      "lastSeen": "Utoljára látva",
       "actions": "Műveletek"
     },
-    "unlimited": "Korlátlan",
-    "editTitle": "Csomag szerkesztése",
-    "featureSection": "Tartalmazott funkciók",
-    "labelField": "Csomag neve (megjelenítés)",
-    "maxSubjectsField": "Max tantárgy (üres = korlátlan)",
-    "maxStorageField": "Max tárhely MB-ban (üres = korlátlan)",
-    "save": "Mentés",
-    "cancel": "Mégse",
-    "loading": "Betöltés...",
-    "empty": "Nincs csomag",
-    "toastUpdated": "Csomag frissítve.",
-    "toastUpdateError": "Hiba a frissítéskor.",
-    "features": {
-      "qr_attendance": "QR jelenlét",
-      "score_sheets": "Értékelési táblák",
-      "pdf_export": "PDF exportálás",
-      "two_fa": "Kétfaktoros hitelesítés",
-      "materials": "Anyagok",
-      "posts": "Bejegyzések",
-      "notifications": "Értesítések",
-      "analytics": "Analitika",
-      "quizzes": "Kvízek",
-      "practical_activities": "Gyakorlati tevékenységek",
-      "forms": "Űrlapok",
-      "csv_export": "CSV exportálás",
-      "documents": "Dokumentumok",
-      "absence_reports": "Hiányzási jelentések",
-      "admin_panel": "Admin panel",
-      "sso": "SSO",
-      "sla": "SLA",
-      "mail": "Levelezés",
-      "all": "Összes (korlátlan)"
+    "actions": {
+      "run": "Vizsgálat",
+      "acknowledge": "Nyugtázás",
+      "resolve": "Megoldás",
+      "reopen": "Újranyitás",
+      "cancel": "Mégse",
+      "confirm": "Megerősítés"
     }
   },
-  "dataQuality": { "title": "Adatminőségi kivételközpont", "subtitle": "Diagnosztika explicit kivételállapottal.", "exceptions": "Kivételek", "empty": "Nincs kivétel.", "resolutionPrompt": "Adjon rövid magyarázatot a változáshoz.", "resolutionLabel": "Megjegyzés", "resolutionPlaceholder": "Mit ellenőrzött vagy módosított?", "resolveTitle": "Kivétel megoldása", "ignoreTitle": "Kivétel figyelmen kívül hagyása", "myFaculty": "Saját karom", "lastRun": "Utolsó vizsgálat: {{status}} · {{count}} kivétel", "universityPlaceholder": "Egyetem", "facultyPlaceholder": "Kar", "universityLabel": "Egyetem", "facultyLabel": "Kar", "chooseUniversity": "Válasszon egyetemet", "chooseUniversityFirst": "Először válasszon egyetemet", "loadingUniversities": "Egyetemek betöltése…", "loadingFaculties": "Karok betöltése…", "noFaculties": "Nincs kar ehhez az intézményhez", "allFaculties": "Teljes intézmény", "columns": { "check": "Ellenőrzés", "entity": "Entitás", "severity": "Súlyosság", "status": "Állapot", "lastSeen": "Utoljára látva", "actions": "Műveletek" }, "actions": { "run": "Vizsgálat", "acknowledge": "Nyugtázás", "resolve": "Megoldás", "reopen": "Újranyitás", "cancel": "Mégse", "confirm": "Megerősítés" } },
   "integrationCatalog": {
-    "title": "Integrációs katalógus", "subtitle": "Tekintse meg, mi kapcsolódik a Tapizhoz, mi beépített, és mi áll készen.", "info": "Ez a nézet csak biztonságos állapotadatokat mutat. Hitelesítő adatok, URL-ek, hatókörök és titkok nem jelennek meg.", "error": "Az integrációk állapota nem tölthető be.", "configurationLabel": "Beállítás", "connectionLabel": "Kapcsolat", "capabilitiesLabel": "Mit tesz lehetővé", "lastCheck": "Ellenőrizve: {{value}}",
-    "kinds": { "external_provider": "Külső szolgáltatás", "built_in_export": "Beépített" },
-    "configurationStates": { "configured": "Beállítva", "not_configured": "Beállítás szükséges", "not_applicable": "Nem szükséges", "unknown": "Ismeretlen" },
-    "connectionStates": { "connected": "Kapcsolódva", "degraded": "Korlátozott", "disconnected": "Nincs kapcsolat", "not_configured": "Nincs kapcsolat", "not_applicable": "Nem kell kapcsolat", "unknown": "Ismeretlen" },
-    "healthStates": { "operational": "Működik", "degraded": "Korlátozott", "unavailable": "Nem érhető el", "unknown": "Nincs ellenőrizve" },
-    "sections": { "externalEyebrow": "Külső szolgáltatások", "externalTitle": "A Tapizhoz beállított szolgáltatók", "externalDescription": "Ezeket a szolgáltatásokat a telepítési környezet kezeli. A katalógus az állapotot mutatja, a beállításokat és titkokat nem.", "builtInEyebrow": "Beépített exportok", "builtInTitle": "Külső kapcsolat nélkül működő funkciók", "builtInDescription": "Ezek a funkciók a Tapizon belül futnak, ezért külön jelennek meg a külső integrációktól." },
-    "summary": { "externalProviders": "Külső szolgáltatók", "externalProvidersHint": "A Tapiz által ellenőrzött szolgáltatások", "configured": "Beállítva", "configuredHint": "Használatra kész külső szolgáltatók", "attention": "Figyelmet igényel", "attentionHint": "Beállítási vagy állapotprobléma" },
-    "emptyTitle": "Nincs integráció ebben a csoportban", "emptyDescription": "Itt jelenleg nincs beállítani vagy figyelni való.",
-    "providers": { "email": { "name": "E-mail küldés", "description": "A platform értesítéseit és tranzakciós e-mailjeit küldi." }, "storage": { "name": "Fájltárolás", "description": "A platform által feltöltött és létrehozott fájlokat tárolja." }, "pdf": { "name": "PDF export", "description": "A Tapiz adataiból támogatott PDF-exportokat készít." }, "excel": { "name": "Táblázatexport", "description": "A támogatott jelentésekből táblázatexportokat készít." }, "calendar": { "name": "Naptárexport", "description": "A Tapiz dátumait külső szolgáltató nélkül naptárfolyamként exportálja." } },
-    "capabilities": { "email": { "delivery": "Platform e-mailek küldése" }, "storage": { "files": "Platformfájlok olvasása és tárolása" }, "exports": { "pdf": "PDF-exportok létrehozása", "spreadsheets": "Táblázatexportok létrehozása", "calendar": "Naptárdátumok exportálása" } },
-    "errors": { "service_unreachable": "A szolgáltatás nem érhető el", "not_configured": "A szolgáltató nincs beállítva", "readiness_failed": "Az ellenőrzés sikertelen", "readiness_unavailable": "Az ellenőrzés nem érhető el", "smtp_unreachable": "Az e-mail szolgáltatás nem érhető el", "provider_unreachable": "A szolgáltató nem érhető el", "probe_failed": "Az állapotellenőrzés sikertelen", "db_fallback": "Adatbázis-tartalék használata", "service_responding": "A szolgáltatás válaszol", "local_ics_export": "Beépített export", "responding": "Válaszol", "connected": "Kapcsolódva", "smtp_reachable": "Az e-mail szolgáltatás elérhető", "provider_reachable": "A szolgáltató elérhető" }
+    "title": "Integrációs katalógus",
+    "subtitle": "Tekintse meg, mi kapcsolódik a Tapizhoz, mi beépített, és mi áll készen.",
+    "info": "Ez a nézet csak biztonságos állapotadatokat mutat. Hitelesítő adatok, URL-ek, hatókörök és titkok nem jelennek meg.",
+    "error": "Az integrációk állapota nem tölthető be.",
+    "configurationLabel": "Beállítás",
+    "connectionLabel": "Kapcsolat",
+    "capabilitiesLabel": "Mit tesz lehetővé",
+    "lastCheck": "Ellenőrizve: {{value}}",
+    "kinds": {
+      "external_provider": "Külső szolgáltatás",
+      "built_in_export": "Beépített"
+    },
+    "configurationStates": {
+      "configured": "Beállítva",
+      "not_configured": "Beállítás szükséges",
+      "not_applicable": "Nem szükséges",
+      "unknown": "Ismeretlen"
+    },
+    "connectionStates": {
+      "connected": "Kapcsolódva",
+      "degraded": "Korlátozott",
+      "disconnected": "Nincs kapcsolat",
+      "not_configured": "Nincs kapcsolat",
+      "not_applicable": "Nem kell kapcsolat",
+      "unknown": "Ismeretlen"
+    },
+    "healthStates": {
+      "operational": "Működik",
+      "degraded": "Korlátozott",
+      "unavailable": "Nem érhető el",
+      "unknown": "Nincs ellenőrizve"
+    },
+    "sections": {
+      "externalEyebrow": "Külső szolgáltatások",
+      "externalTitle": "A Tapizhoz beállított szolgáltatók",
+      "externalDescription": "Ezeket a szolgáltatásokat a telepítési környezet kezeli. A katalógus az állapotot mutatja, a beállításokat és titkokat nem.",
+      "builtInEyebrow": "Beépített exportok",
+      "builtInTitle": "Külső kapcsolat nélkül működő funkciók",
+      "builtInDescription": "Ezek a funkciók a Tapizon belül futnak, ezért külön jelennek meg a külső integrációktól."
+    },
+    "summary": {
+      "externalProviders": "Külső szolgáltatók",
+      "externalProvidersHint": "A Tapiz által ellenőrzött szolgáltatások",
+      "configured": "Beállítva",
+      "configuredHint": "Használatra kész külső szolgáltatók",
+      "attention": "Figyelmet igényel",
+      "attentionHint": "Beállítási vagy állapotprobléma"
+    },
+    "emptyTitle": "Nincs integráció ebben a csoportban",
+    "emptyDescription": "Itt jelenleg nincs beállítani vagy figyelni való.",
+    "providers": {
+      "email": {
+        "name": "E-mail küldés",
+        "description": "A platform értesítéseit és tranzakciós e-mailjeit küldi."
+      },
+      "storage": {
+        "name": "Fájltárolás",
+        "description": "A platform által feltöltött és létrehozott fájlokat tárolja."
+      },
+      "pdf": {
+        "name": "PDF export",
+        "description": "A Tapiz adataiból támogatott PDF-exportokat készít."
+      },
+      "excel": {
+        "name": "Táblázatexport",
+        "description": "A támogatott jelentésekből táblázatexportokat készít."
+      },
+      "calendar": {
+        "name": "Naptárexport",
+        "description": "A Tapiz dátumait külső szolgáltató nélkül naptárfolyamként exportálja."
+      }
+    },
+    "capabilities": {
+      "email": {
+        "delivery": "Platform e-mailek küldése"
+      },
+      "storage": {
+        "files": "Platformfájlok olvasása és tárolása"
+      },
+      "exports": {
+        "pdf": "PDF-exportok létrehozása",
+        "spreadsheets": "Táblázatexportok létrehozása",
+        "calendar": "Naptárdátumok exportálása"
+      }
+    },
+    "errors": {
+      "service_unreachable": "A szolgáltatás nem érhető el",
+      "not_configured": "A szolgáltató nincs beállítva",
+      "readiness_failed": "Az ellenőrzés sikertelen",
+      "readiness_unavailable": "Az ellenőrzés nem érhető el",
+      "smtp_unreachable": "Az e-mail szolgáltatás nem érhető el",
+      "provider_unreachable": "A szolgáltató nem érhető el",
+      "probe_failed": "Az állapotellenőrzés sikertelen",
+      "db_fallback": "Adatbázis-tartalék használata",
+      "service_responding": "A szolgáltatás válaszol",
+      "local_ics_export": "Beépített export",
+      "responding": "Válaszol",
+      "connected": "Kapcsolódva",
+      "smtp_reachable": "Az e-mail szolgáltatás elérhető",
+      "provider_reachable": "A szolgáltató elérhető"
+    }
   },
   "apiKeys": {
     "title": "API kulcsok",

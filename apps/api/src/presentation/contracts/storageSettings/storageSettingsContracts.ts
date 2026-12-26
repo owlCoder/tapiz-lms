@@ -12,7 +12,6 @@ export const storageSettingsCurrentContract = defineContract({
   method: "get",
   path: "/current",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -26,7 +25,6 @@ export const storageSettingsEnableByosContract = defineContract({
   method: "put",
   path: "/byos",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: { body: enableByosStorageSchema, contentType: "application/json" },
   responses: withErrors({
@@ -40,7 +38,6 @@ export const storageSettingsDisableByosContract = defineContract({
   method: "delete",
   path: "/byos",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({

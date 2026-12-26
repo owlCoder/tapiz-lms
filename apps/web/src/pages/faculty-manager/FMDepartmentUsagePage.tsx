@@ -32,15 +32,12 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
         <td className="px-4 py-3 text-sm text-txt-3 whitespace-nowrap">
           {row.maxStorageBytes != null ? formatBytes(row.maxStorageBytes) : t("departmentUsage.noQuota")}
         </td>
-        <td className="px-4 py-3 text-sm text-txt-3 whitespace-nowrap">
-          {row.maxLicenseSeats ?? t("departmentUsage.noQuota")}
-        </td>
       </tr>
       {expanded && hasSmerBreakdown && row.bySmer.map((s) => (
         <tr key={s.smer} className="border-b border-border/60 last:border-b-0 bg-ink-300/20">
           <td className="px-4 py-2.5 pl-9 text-xs text-txt-4 whitespace-nowrap">{t("departmentUsage.smer")} · {s.smer}</td>
           <td className="px-4 py-2.5 text-xs text-txt-4 whitespace-nowrap">{s.activeStudentCount}</td>
-          <td className="px-4 py-2.5" colSpan={2} />
+          <td className="px-4 py-2.5" />
         </tr>
       ))}
     </>
@@ -78,7 +75,6 @@ export default function FMDepartmentUsagePage() {
                     t("departmentUsage.columns.name"),
                     t("departmentUsage.columns.activeStudents"),
                     t("departmentUsage.columns.maxStorage"),
-                    t("departmentUsage.columns.maxSeats"),
                   ].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left text-2xs font-semibold text-txt-4 whitespace-nowrap">{h}</th>
                   ))}
@@ -86,10 +82,10 @@ export default function FMDepartmentUsagePage() {
               </thead>
               <tbody>
                 {usage.isLoading && (
-                  <tr><td colSpan={4}><PageLoadingState size="compact" /></td></tr>
+                  <tr><td colSpan={3}><PageLoadingState size="compact" /></td></tr>
                 )}
                 {usage.isError && (
-                  <tr><td colSpan={4} className="px-3 py-6">
+                  <tr><td colSpan={3} className="px-3 py-6">
                     <TableEmptyState size="compact" glyph="billing" message={t("departmentUsage.errors.generic")} />
                   </td></tr>
                 )}
@@ -102,7 +98,7 @@ export default function FMDepartmentUsagePage() {
                   />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
-                  <tr><td colSpan={4}><TableEmptyState glyph="billing" message={t("departmentUsage.empty")} description={t("departmentUsage.emptyDesc")} /></td></tr>
+                  <tr><td colSpan={3}><TableEmptyState glyph="billing" message={t("departmentUsage.empty")} description={t("departmentUsage.emptyDesc")} /></td></tr>
                 )}
               </tbody>
             </table>

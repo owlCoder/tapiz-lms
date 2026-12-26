@@ -50,32 +50,11 @@ Zamenjuje `weekly-digest.yml` (čita `digestCadence` po korisniku umesto starog 
 
 Ostaje kao manuelni fallback dok `digest-weekly.yml` ne odradi čist produkcioni run; ruta i dalje radi i base URL se ažurira zajedno sa ostalima (da ručno pokretanje tokom VPS sezone gađa aktivni runtime), ali fajl se ne briše niti mu se vraća schedule kao deo ovog zadatka.
 
-## Invoice Dunning Reminders
-
-**Fajl:** `.github/workflows/invoice-dunning.yml`
-**Raspored:** `0 9 * * *` (09:00 UTC svaki dan)
-**Endpoint:** `POST /api/billing/dunning/run`
-**Auth:** `Authorization: Bearer <CRON_SECRET>`
-
-## License Expiry Reminders
-
-**Fajl:** `.github/workflows/license-expiry-reminders.yml`
-**Raspored:** `0 8 * * *` (08:00 UTC svaki dan)
-**Endpoint:** `POST /api/admin/licenses/send-expiry-reminders`
-**Auth:** `Authorization: Bearer <CRON_SECRET>`
-
 ## Storage Quota Alerts
 
 **Fajl:** `.github/workflows/storage-quota-alerts.yml`
 **Raspored:** `0 8 * * *` (08:00 UTC svaki dan)
 **Endpoint:** `POST /api/storage/quota-alerts/run`
-**Auth:** `Authorization: Bearer <CRON_SECRET>`
-
-## Billing Usage Snapshots
-
-**Fajl:** `.github/workflows/billing-usage-snapshots.yml`
-**Raspored:** `0 6 1 * *` (1. u mesecu, 06:00 UTC)
-**Endpoint:** `POST /api/billing/usage-snapshots/run`
 **Auth:** `Authorization: Bearer <CRON_SECRET>`
 
 ## Data Retention Run

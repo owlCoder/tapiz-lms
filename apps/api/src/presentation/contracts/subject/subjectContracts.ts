@@ -21,7 +21,6 @@ export const subjectGetAllContract = defineContract({
   path: "/",
   // Legacy handler had only `authenticate` (no `authorize(...)`) — any authenticated role.
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -35,7 +34,6 @@ export const subjectGetAvailableStudentsContract = defineContract({
   method: "get",
   path: "/:subjectId/available-students",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, query: availableStudentsQuerySchema },
   responses: withErrors({
@@ -49,7 +47,6 @@ export const subjectGetMyContract = defineContract({
   method: "get",
   path: "/my",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -63,7 +60,6 @@ export const subjectGetMyInactiveContract = defineContract({
   method: "get",
   path: "/my/inactive",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -77,7 +73,6 @@ export const subjectGetEnrolledContract = defineContract({
   method: "get",
   path: "/enrolled",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -91,7 +86,6 @@ export const subjectGetBrowsableContract = defineContract({
   method: "get",
   path: "/browsable",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -105,7 +99,6 @@ export const subjectSelfEnrollContract = defineContract({
   method: "post",
   path: "/:id/self-enroll",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -119,7 +112,6 @@ export const subjectSelfUnenrollContract = defineContract({
   method: "delete",
   path: "/:id/self-enroll",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -133,7 +125,6 @@ export const subjectEnrollByCodeContract = defineContract({
   method: "post",
   path: "/enroll-by-code",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollByCodeSchema, contentType: "application/json" },
   responses: withErrors({
@@ -147,7 +138,6 @@ export const subjectRegenerateEnrollCodeContract = defineContract({
   method: "post",
   path: "/:id/enroll-code",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -161,7 +151,6 @@ export const subjectCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSubjectSchema, contentType: "application/json" },
   responses: withErrors({
@@ -175,7 +164,6 @@ export const subjectCreateFromTemplateContract = defineContract({
   method: "post",
   path: "/from-template",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSubjectFromTemplateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -189,7 +177,6 @@ export const subjectTemplatePreviewContract = defineContract({
   method: "get",
   path: "/from-template/:templateSubjectId/preview",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectTemplatePreviewParamSchema, query: subjectTemplatePreviewQuerySchema },
   responses: withErrors({
@@ -203,7 +190,6 @@ export const subjectReorderContract = defineContract({
   method: "patch",
   path: "/reorder",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -217,7 +203,6 @@ export const subjectActivateContract = defineContract({
   method: "patch",
   path: "/:id/activate",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -231,7 +216,6 @@ export const subjectUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateSubjectSchema, contentType: "application/json", params: idParamSchema },
   responses: withErrors({
@@ -245,7 +229,6 @@ export const subjectDeactivateContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -259,7 +242,6 @@ export const subjectGetStudentsContract = defineContract({
   method: "get",
   path: "/:id/students",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -273,7 +255,6 @@ export const subjectGetStudentsPagedContract = defineContract({
   method: "get",
   path: "/:id/students/paged",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema, query: enrolledStudentsQuerySchema },
   responses: withErrors({
@@ -287,7 +268,6 @@ export const subjectEnrollStudentContract = defineContract({
   method: "post",
   path: "/:id/enroll",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollStudentSchema, contentType: "application/json", params: idParamSchema },
   responses: withErrors({
@@ -301,7 +281,6 @@ const subjectEnrollStudentsBulkContract = defineContract({
   method: "post",
   path: "/:id/enroll-bulk",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollStudentsBulkSchema, contentType: "application/json", params: idParamSchema },
   responses: withErrors({
@@ -315,7 +294,6 @@ export const subjectUnenrollStudentContract = defineContract({
   method: "delete",
   path: "/:id/enroll/:studentId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectStudentParamSchema },
   responses: withErrors({
@@ -329,7 +307,6 @@ export const subjectGetAssistantsContract = defineContract({
   method: "get",
   path: "/:id/assistants",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -343,7 +320,6 @@ export const subjectAddAssistantContract = defineContract({
   method: "post",
   path: "/:id/assistants",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addAssistantSchema, contentType: "application/json", params: idParamSchema },
   responses: withErrors({
@@ -357,7 +333,6 @@ export const subjectRemoveAssistantContract = defineContract({
   method: "delete",
   path: "/:id/assistants/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectAssistantParamSchema },
   responses: withErrors({
@@ -373,7 +348,6 @@ export const subjectGetStorageUsageContract = defineContract({
   // Assistant needs it to be co-owner of the subject (enforced in the service, same as other
   // subject-scoped assistant routes) — super_admin can inspect any subject's usage.
   security: { type: "bearer", roles: ["assistant", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: withErrors({

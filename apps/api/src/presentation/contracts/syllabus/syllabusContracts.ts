@@ -14,7 +14,6 @@ export const syllabusListContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant", "student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: syllabusSubjectIdParamSchema },
   responses: withErrors({
@@ -28,7 +27,6 @@ export const syllabusCreateContract = defineContract({
   method: "post",
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSyllabusWeekSchema, contentType: "application/json", params: syllabusSubjectIdParamSchema },
   responses: withErrors({
@@ -42,7 +40,6 @@ export const syllabusUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateSyllabusWeekSchema, contentType: "application/json", params: syllabusWeekIdParamSchema },
   responses: withErrors({
@@ -56,7 +53,6 @@ export const syllabusDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: syllabusWeekIdParamSchema },
   responses: withErrors({

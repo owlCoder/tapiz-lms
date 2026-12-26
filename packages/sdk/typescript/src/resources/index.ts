@@ -10,14 +10,11 @@ import { facultyAnalyticsService, facultyManagerService } from "./faculty-manage
 import { formService } from "./forms";
 import { bulkGradeImportService } from "./grades";
 import { bankService, practicalService, quizService } from "./knowledge";
-import { licenseService } from "./license";
-import { billingService } from "./billing";
 import { mailboxService } from "./mailbox";
 import { materialService } from "./materials";
 import { newsService } from "./news";
 import { notificationService } from "./notifications";
 import { officeHoursService } from "./office-hours";
-import { planService } from "./plan";
 import { postService } from "./posts";
 import { reportService } from "./reports";
 import { excelService, scoreSheetService, sheetVersionService } from "./score-sheets";
@@ -51,14 +48,11 @@ export * from "./faculty-manager";
 export * from "./forms";
 export * from "./grades";
 export * from "./knowledge";
-export * from "./license";
-export * from "./billing";
 export * from "./mailbox";
 export * from "./materials";
 export * from "./news";
 export * from "./notifications";
 export * from "./office-hours";
-export * from "./plan";
 export * from "./posts";
 export * from "./reports";
 export * from "./score-sheets";
@@ -95,14 +89,11 @@ export const resources = {
   forms: formService,
   grades: bulkGradeImportService,
   knowledge: { banks: bankService, quizzes: quizService, practical: practicalService },
-  license: licenseService,
-  billing: billingService,
   mailbox: mailboxService,
   materials: materialService,
   news: newsService,
   notifications: notificationService,
   officeHours: officeHoursService,
-  plan: planService,
   posts: postService,
   reports: reportService,
   excel: excelService,

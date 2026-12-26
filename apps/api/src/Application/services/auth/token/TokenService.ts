@@ -9,7 +9,6 @@ export class TokenService implements ITokenService {
     role: "assistant" | "student" | "super_admin" | "faculty_manager",
     firstName: string,
     lastName: string,
-    plan: import("../../../../Domain/types").PlanType = "starter",
     institutionalContext?: import("../../../../Domain/services/auth/token/ITokenService").InstitutionalContext,
   ): string {
     const payload = {
@@ -18,7 +17,7 @@ export class TokenService implements ITokenService {
       role,
       firstName,
       lastName,
-      plan,
+      plan: "institution" as const,
       universityId: institutionalContext?.universityId ?? null,
       universityShortName: institutionalContext?.universityShortName ?? null,
       universityName: institutionalContext?.universityName ?? null,
@@ -27,7 +26,6 @@ export class TokenService implements ITokenService {
       facultyName: institutionalContext?.facultyName ?? null,
       departmentId: institutionalContext?.departmentId ?? null,
       chairId: institutionalContext?.chairId ?? null,
-      planExpiresAt: institutionalContext?.planExpiresAt ?? null,
     };
     return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
   }

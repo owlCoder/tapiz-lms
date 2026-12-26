@@ -58,17 +58,6 @@ export class InstitutionService implements IInstitutionService {
     return result;
   }
 
-  async setUniversityLicense(id: number, plan: University["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<University>> {
-    const result = await this.universityRepo.update(id, {
-      plan,
-      licenseActive,
-      licenseExpiresAt,
-      licenseUpdatedAt: new Date(),
-    });
-    if (result.ok) await invalidateUniversitiesCache();
-    return result;
-  }
-
   // ── Faculties ───────────────────────────────────────────────────────────────
 
   async getFacultiesByUniversity(universityId: number): Promise<Result<Faculty[]>> {
@@ -113,18 +102,6 @@ export class InstitutionService implements IInstitutionService {
   async deleteFaculty(id: number): Promise<Result<void>> {
     const existing = await this.facultyRepo.findById(id);
     const result = await this.facultyRepo.delete(id);
-    if (result.ok) await invalidateFacultiesCache(existing.ok ? existing.value?.universityId : undefined);
-    return result;
-  }
-
-  async setFacultyLicense(id: number, plan: Faculty["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<Faculty>> {
-    const existing = await this.facultyRepo.findById(id);
-    const result = await this.facultyRepo.update(id, {
-      plan,
-      licenseActive,
-      licenseExpiresAt,
-      licenseUpdatedAt: new Date(),
-    });
     if (result.ok) await invalidateFacultiesCache(existing.ok ? existing.value?.universityId : undefined);
     return result;
   }

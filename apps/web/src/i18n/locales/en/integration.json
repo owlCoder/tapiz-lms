@@ -16,7 +16,6 @@
     "savings": "Savings & ROI",
     "projections": "Projections",
     "pilot": "Pilot",
-    "pricing": "Pricing",
     "security": "Security",
     "onboarding": "Onboarding"
   },
@@ -436,92 +435,6 @@
     "successFootnote": "If the metrics don't show clear value, we part ways without a single euro signed, and you export and keep your data.",
     "afterTitle": "After the pilot",
     "afterBody": "Faculties that continue move to the Pro plan - from €490 per year per faculty - with the price locked on the day the pilot is signed, so there's no increase between pilot and contract. All data entered during the pilot stays: no re-entry, the semester continues uninterrupted. For universities with multiple faculties we prepare a Campus quote."
-  },
-  "pricing": {
-    "pill": "Plans that scale with the institution",
-    "title": "Start free. Pay only when you see the value.",
-    "description": "Start with one subject, expand to a department, then adopt Tapiz as the central system for the whole faculty - without changing how you work and with no hidden costs.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Free",
-        "period": "forever - no card, no expiry",
-        "description": "Everything needed for one subject or a system trial.",
-        "features": [
-          "Up to 2 subjects",
-          "QR attendance",
-          "Score sheets",
-          "PDF export",
-          "2FA protection"
-        ]
-      },
-      "pro": {
-        "name": "Pro",
-        "badge": "Most popular",
-        "price": "from €490",
-        "period": "per year, per faculty",
-        "description": "A complete workspace for all assistants and teachers of one faculty.",
-        "features": [
-          "Up to 10 subjects",
-          "Course announcements and materials",
-          "Student and group management",
-          "Quizzes and knowledge checks",
-          "Practical activities",
-          "Notifications",
-          "PDF export",
-          "University email inside Tapiz (Mail)",
-          "Priority support"
-        ]
-      },
-      "campus": {
-        "name": "Campus",
-        "price": "Custom",
-        "period": "for faculties and universities with centralised management",
-        "description": "Everything in Pro, plus the institutional layer.",
-        "features": [
-          "Everything in the Pro plan",
-          "Full analytics and advanced reports",
-          "Session and subject comparison",
-          "Tapiz Forms across departments and teams",
-          "Tapiz Docs workspace for institutional materials",
-          "CSV export and absence reports"
-        ]
-      }
-    },
-    "footer": "All plans include SSL encryption, automatic backups and priority security updates. Each faculty gets its own file storage quota (Campus: custom quota by agreement).",
-    "contextTitle": "Putting the price in context",
-    "contextStats": [
-      {
-        "value": "< €1",
-        "label": "per student per year at a faculty of 500+ students (Pro)"
-      },
-      {
-        "value": "~€41",
-        "label": "per month - less than one Office license for a team"
-      },
-      {
-        "value": "2–4×",
-        "label": "cheaper than the realistic annual cost of self-hosted Moodle*"
-      }
-    ],
-    "contextFootnote": "* See the \"True costs\" section - a Moodle server plus IT maintenance realistically costs €1,200–2,400 per year.",
-    "procurementTitle": "How procurement works",
-    "procurementIntro": "We know how university procurement works, so the process is built for institutions, not credit cards:",
-    "procurementSteps": [
-      {
-        "title": "Enquiry",
-        "body": "Tell us your number of subjects and students; we return an official quote within 2 working days."
-      },
-      {
-        "title": "Pro-forma invoice",
-        "body": "With everything your accounting department needs."
-      },
-      {
-        "title": "Activation",
-        "body": "Once payment is recorded we activate the license; subjects and students are imported the same day."
-      }
-    ],
-    "procurementFootnote": "Billed once a year, in advance. No automatic renewal without your confirmation - before the license expires you receive a notice and a new quote."
   },
   "security": {
     "pill": "Technical FAQ",

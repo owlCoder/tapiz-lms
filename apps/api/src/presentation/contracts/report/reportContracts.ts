@@ -8,7 +8,6 @@ export const reportWeeklyContract = defineContract({
   method: "get",
   path: "/weekly",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -22,7 +21,6 @@ export const reportMonthlyContract = defineContract({
   method: "get",
   path: "/monthly",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({

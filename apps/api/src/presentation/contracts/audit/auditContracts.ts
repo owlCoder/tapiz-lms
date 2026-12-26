@@ -9,7 +9,6 @@ export const auditGetAllContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: auditQuerySchema },
   responses: withErrors({
@@ -23,7 +22,6 @@ export const auditGetForFacultyContract = defineContract({
   method: "get",
   path: "/my-faculty",
   security: { type: "bearer", roles: ["faculty_manager"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: auditQuerySchema },
   responses: withErrors({

@@ -16,7 +16,6 @@
     "savings": "Uštede i ROI",
     "projections": "Projekcije",
     "pilot": "Pilot",
-    "pricing": "Cenovnik",
     "security": "Bezbednost",
     "onboarding": "Uvođenje"
   },
@@ -436,92 +435,6 @@
     "successFootnote": "Ako merila ne pokažu jasnu vrednost - rastajemo se bez ijednog potpisanog evra, a podatke izvozite i zadržavate.",
     "afterTitle": "Šta posle pilota",
     "afterBody": "Fakulteti koji nastave posle pilota prelaze na Pro plan - od 490 EUR godišnje po fakultetu - sa cenom zaključanom na dan potpisivanja pilota, pa nema poskupljenja između pilota i ugovora. Svi podaci uneti tokom pilota ostaju: nema ponovnog unosa, semestar se nastavlja bez prekida. Za univerzitete sa više fakulteta pripremamo Campus ponudu po dogovoru."
-  },
-  "pricing": {
-    "pill": "Planovi koji skaliraju sa institucijom",
-    "title": "Počnite besplatno. Platite tek kad vidite vrednost.",
-    "description": "Počnite sa jednim predmetom, proširite na katedru, pa uvedite Tapiz kao centralni sistem za ceo fakultet - bez promene radnog toka i bez skrivenih troškova.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Besplatno",
-        "period": "zauvek - bez kartice, bez isteka",
-        "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-        "features": [
-          "Do 2 predmeta",
-          "QR evidencija prisustva",
-          "Bodovne tabele",
-          "PDF izvoz",
-          "2FA zaštita"
-        ]
-      },
-      "pro": {
-        "name": "Pro",
-        "badge": "Najpopularniji",
-        "price": "od 490 EUR",
-        "period": "godišnje, po fakultetu",
-        "description": "Kompletan radni prostor za sve asistente i nastavnike jednog fakulteta.",
-        "features": [
-          "Do 10 predmeta",
-          "Nastavne objave i materijali",
-          "Upravljanje studentima i grupama",
-          "Kvizovi i provera znanja",
-          "Praktične aktivnosti",
-          "Obaveštenja",
-          "PDF izvoz",
-          "Univerzitetski imejl u Tapiz-u (Mail)",
-          "Prioritetna podrška"
-        ]
-      },
-      "campus": {
-        "name": "Campus",
-        "price": "Po dogovoru",
-        "period": "za fakultete i univerzitete sa centralizovanim upravljanjem",
-        "description": "Sve iz Pro plana, plus institucionalni nivo.",
-        "features": [
-          "Sve iz Pro plana",
-          "Kompletna analitika i napredni izveštaji",
-          "Poređenje sesija i predmeta",
-          "Tapiz Forms kroz departmane i timove",
-          "Tapiz Docs radni prostor za institucionalne materijale",
-          "CSV izvoz i izveštaji o izostancima"
-        ]
-      }
-    },
-    "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne bezbednosne nadogradnje. Svaki fakultet dobija sopstvenu kvotu prostora za fajlove (Campus: prilagođena kvota po dogovoru).",
-    "contextTitle": "Da stavimo cenu u kontekst",
-    "contextStats": [
-      {
-        "value": "< 1 EUR",
-        "label": "po studentu godišnje na fakultetu od 500+ studenata (Pro)"
-      },
-      {
-        "value": "~41 EUR",
-        "label": "mesečno - manje od jedne službene licence za Office po timu"
-      },
-      {
-        "value": "2–4×",
-        "label": "jeftinije od realnog godišnjeg troška samostalnog Moodle hostovanja*"
-      }
-    ],
-    "contextFootnote": "* Vidi sekciju „Stvarni troškovi” - Moodle server i IT održavanje realno košta 1.200–2.400 EUR godišnje.",
-    "procurementTitle": "Kako izgleda nabavka",
-    "procurementIntro": "Znamo kako funkcionišu fakultetske nabavke - zato je proces napravljen za institucije, ne za kreditne kartice:",
-    "procurementSteps": [
-      {
-        "title": "Upit",
-        "body": "Javite nam broj predmeta i studenata; vraćamo zvaničnu ponudu u roku od 2 radna dana."
-      },
-      {
-        "title": "Predračun / profaktura",
-        "body": "Sa svim elementima potrebnim vašoj službi računovodstva."
-      },
-      {
-        "title": "Aktivacija",
-        "body": "Po evidentiranoj uplati aktiviramo licencu; predmeti i studenti se uvoze isti dan."
-      }
-    ],
-    "procurementFootnote": "Plaćanje jednom godišnje, unapred. Nema automatskog produženja bez vaše potvrde - pre isteka licence dobijate obaveštenje i novu ponudu."
   },
   "security": {
     "pill": "Tehnički FAQ",

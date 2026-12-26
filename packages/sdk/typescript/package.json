@@ -87,17 +87,9 @@
       "types": "./dist/resources/knowledge/index.d.ts",
       "import": "./dist/resources/knowledge/index.js"
     },
-    "./license": {
-      "types": "./dist/resources/license/index.d.ts",
-      "import": "./dist/resources/license/index.js"
-    },
     "./mailbox": {
       "types": "./dist/resources/mailbox/index.d.ts",
       "import": "./dist/resources/mailbox/index.js"
-    },
-    "./billing": {
-      "types": "./dist/resources/billing/index.d.ts",
-      "import": "./dist/resources/billing/index.js"
     },
     "./materials": {
       "types": "./dist/resources/materials/index.d.ts",
@@ -166,10 +158,6 @@
     "./office-hours": {
       "types": "./dist/resources/office-hours/index.d.ts",
       "import": "./dist/resources/office-hours/index.js"
-    },
-    "./plan": {
-      "types": "./dist/resources/plan/index.d.ts",
-      "import": "./dist/resources/plan/index.js"
     },
     "./posts": {
       "types": "./dist/resources/posts/index.d.ts",

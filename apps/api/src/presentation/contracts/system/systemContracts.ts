@@ -26,7 +26,6 @@ export const healthFullContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -40,7 +39,6 @@ export const healthLiveContract = defineContract({
   method: "get",
   path: "/live",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -54,7 +52,6 @@ export const healthReadyContract = defineContract({
   method: "get",
   path: "/ready",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -69,7 +66,6 @@ export const healthStatusContract = defineContract({
   method: "get",
   path: "/status",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: {

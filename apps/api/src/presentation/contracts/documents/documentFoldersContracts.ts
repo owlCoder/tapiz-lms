@@ -16,7 +16,6 @@ export const documentFolderCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -30,7 +29,6 @@ export const documentFolderUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: folderIdParamSchema, body: updateFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -44,7 +42,6 @@ export const documentFolderMoveContract = defineContract({
   method: "post",
   path: "/:id/move",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderIdParamSchema, body: moveFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -58,7 +55,6 @@ export const documentFolderDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: folderIdParamSchema },
   responses: withErrors({
@@ -72,7 +68,6 @@ export const documentFolderShareContract = defineContract({
   method: "post",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderIdParamSchema, body: shareFolderSchema, contentType: "application/json" },
   responses: withErrors({
@@ -86,7 +81,6 @@ export const documentFolderUnshareContract = defineContract({
   method: "delete",
   path: "/:id/shares/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderShareParamSchema },
   responses: withErrors({

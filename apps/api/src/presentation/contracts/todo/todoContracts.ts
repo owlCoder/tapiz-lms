@@ -9,7 +9,6 @@ export const listTodosContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -23,7 +22,6 @@ export const createTodoContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createTodoSchema, contentType: "application/json" },
   responses: withErrors({
@@ -37,7 +35,6 @@ export const updateTodoContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateTodoSchema, contentType: "application/json", params: todoIdParamSchema },
   responses: withErrors({
@@ -51,7 +48,6 @@ export const deleteTodoContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: todoIdParamSchema },
   responses: withErrors({

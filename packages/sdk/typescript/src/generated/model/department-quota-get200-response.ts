@@ -17,7 +17,6 @@
 export interface DepartmentQuotaGet200Response {
     'departmentId': number;
     'maxStorageBytes': number | null;
-    'maxLicenseSeats': number | null;
     'updatedAt': string | null;
 }
 

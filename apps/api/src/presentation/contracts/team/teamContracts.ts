@@ -18,7 +18,6 @@ export const teamListContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: teamSubjectIdParamSchema },
   responses: withErrors({
@@ -32,7 +31,6 @@ export const teamCreateContract = defineContract({
   method: "post",
   path: "/subjects/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createTeamSchema, contentType: "application/json", params: teamSubjectIdParamSchema },
   responses: withErrors({
@@ -46,7 +44,6 @@ export const teamRandomizeContract = defineContract({
   method: "post",
   path: "/subjects/:subjectId/randomize",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: randomizeTeamsSchema, contentType: "application/json", params: teamSubjectIdParamSchema },
   responses: withErrors({
@@ -60,7 +57,6 @@ export const teamMyTeamContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId/my",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: teamSubjectIdParamSchema },
   responses: withErrors({
@@ -74,7 +70,6 @@ export const teamRenameContract = defineContract({
   method: "patch",
   path: "/:teamId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateTeamSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: withErrors({
@@ -88,7 +83,6 @@ export const teamDeleteContract = defineContract({
   method: "delete",
   path: "/:teamId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: teamIdParamSchema },
   responses: withErrors({
@@ -102,7 +96,6 @@ export const teamAddMemberContract = defineContract({
   method: "post",
   path: "/:teamId/members",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addTeamMemberSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: withErrors({
@@ -116,7 +109,6 @@ export const teamAddMembersBulkContract = defineContract({
   method: "post",
   path: "/:teamId/members/bulk",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: addTeamMembersBulkSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: withErrors({
@@ -130,7 +122,6 @@ export const teamRemoveMemberContract = defineContract({
   method: "delete",
   path: "/:teamId/members/:studentId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: teamMemberParamSchema },
   responses: withErrors({

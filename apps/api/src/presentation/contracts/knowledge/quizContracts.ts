@@ -46,7 +46,6 @@ export const quizDetailContract = defineContract({
   method: "get",
   path: "/:quizId",
   security: anyAuthenticatedSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -60,7 +59,6 @@ export const quizCreateContract = defineContract({
   method: "post",
   path: "/subject/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: createQuizBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -74,7 +72,6 @@ export const quizUpdateContract = defineContract({
   method: "patch",
   path: "/:quizId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema, body: updateQuizBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -88,7 +85,6 @@ export const quizDeleteContract = defineContract({
   method: "delete",
   path: "/:quizId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -102,7 +98,6 @@ export const quizResultsContract = defineContract({
   method: "get",
   path: "/:quizId/results",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -116,7 +111,6 @@ export const quizSyncGradesContract = defineContract({
   method: "post",
   path: "/:quizId/sync-grades",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -130,7 +124,6 @@ export const quizQuestionStatsContract = defineContract({
   method: "get",
   path: "/:quizId/question-stats",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -154,7 +147,6 @@ export const quizAvailabilityListContract = defineContract({
   method: "get",
   path: "/:quizId/availability",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({
@@ -168,7 +160,6 @@ export const quizAvailabilitySetContract = defineContract({
   method: "put",
   path: "/:quizId/availability/team/:teamId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizTeamWindowParamSchema, body: setQuizTeamWindowBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -182,7 +173,6 @@ export const quizAvailabilityClearContract = defineContract({
   method: "delete",
   path: "/:quizId/availability/team/:teamId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizTeamWindowParamSchema },
   responses: withErrors({
@@ -201,7 +191,6 @@ export const quizMyAvailabilityContract = defineContract({
   method: "get",
   path: "/:quizId/my-availability",
   security: { type: "bearer" as const, roles: ["student" as const] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
   responses: withErrors({

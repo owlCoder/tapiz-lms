@@ -3,7 +3,7 @@ import type { IFacultyRepository } from "../../../Domain/repositories/institutio
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { HttpStorageAdminClient } from "../../../Infrastructure/storage/HttpStorageAdminClient";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import type { LicenseBoundType } from "../../../Domain/models/License";
+import type { InstitutionBoundType } from "../../../Domain/models/InstitutionBoundType";
 import type { EnableByosStorageDto, StorageSettingsStatusDto } from "../../../Domain/dto/storageSettings/storageSettingsDtos";
 import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -16,19 +16,19 @@ export class StorageSettingsService implements IStorageSettingsService {
     private readonly logger: ILogger,
   ) {}
 
-  private scopeFor(boundType: LicenseBoundType, boundId: number): string {
+  private scopeFor(boundType: InstitutionBoundType, boundId: number): string {
     return `lms/${boundType}:${boundId}`;
   }
 
-  private async findBinding(boundType: LicenseBoundType, boundId: number) {
+  private async findBinding(boundType: InstitutionBoundType, boundId: number) {
     return boundType === "faculty" ? this.facultyRepo.findById(boundId) : this.universityRepo.findById(boundId);
   }
 
-  private async updateBinding(boundType: LicenseBoundType, boundId: number, data: { byosStorageEnabled: boolean; byosStorageProviderId: string | null }) {
+  private async updateBinding(boundType: InstitutionBoundType, boundId: number, data: { byosStorageEnabled: boolean; byosStorageProviderId: string | null }) {
     return boundType === "faculty" ? this.facultyRepo.update(boundId, data) : this.universityRepo.update(boundId, data);
   }
 
-  async getStatus(boundType: LicenseBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
+  async getStatus(boundType: InstitutionBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
     if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
@@ -38,7 +38,7 @@ export class StorageSettingsService implements IStorageSettingsService {
     });
   }
 
-  async enableByosStorage(boundType: LicenseBoundType, boundId: number, input: EnableByosStorageDto): Promise<Result<StorageSettingsStatusDto>> {
+  async enableByosStorage(boundType: InstitutionBoundType, boundId: number, input: EnableByosStorageDto): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
     if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
@@ -70,7 +70,7 @@ export class StorageSettingsService implements IStorageSettingsService {
     return Ok({ byosStorageEnabled: true, byosStorageProviderId: providerId });
   }
 
-  async disableByosStorage(boundType: LicenseBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
+  async disableByosStorage(boundType: InstitutionBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
     if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);

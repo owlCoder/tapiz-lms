@@ -41,7 +41,6 @@ export interface FacultyHealthScore {
   attendance: HealthSubScore;
   grades: HealthSubScore;
   activity: HealthSubScore;
-  licenseUtilization: HealthSubScore;
 }
 
 export type FmGetHealthScoreBand = FmGetHealthScore200ResponseBandEnum;

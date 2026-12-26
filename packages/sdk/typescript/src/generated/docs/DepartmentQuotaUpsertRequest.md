@@ -6,7 +6,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **maxStorageBytes** | **number** |  | [optional] [default to undefined]
-**maxLicenseSeats** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -15,7 +14,6 @@ import { DepartmentQuotaUpsertRequest } from '@tapizlabs/sdk-generated-ts';
 
 const instance: DepartmentQuotaUpsertRequest = {
     maxStorageBytes,
-    maxLicenseSeats,
 };
 ```
 

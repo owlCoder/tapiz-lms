@@ -1,6 +1,5 @@
 import bcrypt from "bcrypt";
 import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
-import type { PlanService } from "../plan/PlanService";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { Assistant } from "../../../Domain/models/Assistant";
@@ -17,7 +16,6 @@ const DUMMY_HASH = "$2b$12$invalidhashfortimingnoopXXXXXXXXXXXXXXXXXX";
 export class TokenBuilderService {
   constructor(
     readonly tokenService: ITokenService,
-    private readonly planService: PlanService,
     private readonly universityRepo: IUniversityRepository,
     private readonly facultyRepo: IFacultyRepository,
   ) {}
@@ -39,22 +37,9 @@ export class TokenBuilderService {
     return { faculty, university };
   }
 
-  resolvePlanExpiry(faculty: Faculty | null, university: University | null): string | null {
-    const now = new Date();
-    if (faculty?.licenseActive && (!faculty.licenseExpiresAt || faculty.licenseExpiresAt > now)) {
-      return faculty.licenseExpiresAt ? faculty.licenseExpiresAt.toISOString() : null;
-    }
-    if (university?.licenseActive && (!university.licenseExpiresAt || university.licenseExpiresAt > now)) {
-      return university.licenseExpiresAt ? university.licenseExpiresAt.toISOString() : null;
-    }
-    return null;
-  }
-
   async buildAssistantToken(assistant: Assistant): Promise<{ token: string; facultyLogoUrl: string | null }> {
     const institution = { facultyId: assistant.facultyId, universityId: assistant.universityId };
     const { faculty, university } = await this.loadInstitution(institution);
-    const effectivePlan = await this.planService.resolveEffectivePlanByInstitution(institution, { faculty, university });
-    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     const token = this.tokenService.generateToken(
       assistant.id,
@@ -62,7 +47,6 @@ export class TokenBuilderService {
       "assistant",
       assistant.firstName,
       assistant.lastName,
-      effectivePlan,
       {
         universityId: assistant.universityId,
         universityShortName: university?.shortName ?? null,
@@ -72,7 +56,6 @@ export class TokenBuilderService {
         facultyName: faculty?.name ?? null,
         departmentId: assistant.departmentId,
         chairId: assistant.chairId,
-        planExpiresAt,
       },
     );
     return { token, facultyLogoUrl: faculty?.logoUrl ?? null };
@@ -81,10 +64,8 @@ export class TokenBuilderService {
   async buildStudentToken(student: Student): Promise<{ token: string; facultyLogoUrl: string | null }> {
     const institution = { facultyId: student.facultyId, universityId: student.universityId };
     const { faculty, university } = await this.loadInstitution(institution);
-    const effectivePlan = await this.planService.resolveEffectivePlanByInstitution(institution, { faculty, university });
-    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
-    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, effectivePlan, {
+    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, {
       universityId: student.universityId ?? null,
       universityShortName: university?.shortName ?? null,
       universityName: university?.name ?? null,
@@ -93,7 +74,6 @@ export class TokenBuilderService {
       facultyName: faculty?.name ?? null,
       departmentId: null,
       chairId: null,
-      planExpiresAt,
     });
     return { token, facultyLogoUrl: faculty?.logoUrl ?? null };
   }
@@ -105,7 +85,6 @@ export class TokenBuilderService {
       "super_admin",
       admin.firstName,
       admin.lastName,
-      "institution",
       {
         universityId: null,
         universityShortName: null,
@@ -115,7 +94,6 @@ export class TokenBuilderService {
         facultyName: null,
         departmentId: null,
         chairId: null,
-        planExpiresAt: null,
       },
     );
   }
@@ -124,8 +102,6 @@ export class TokenBuilderService {
     const faculty = await findFacultyCached(this.facultyRepo, manager.facultyId);
     const univId = faculty?.universityId ?? null;
     const university = univId ? await findUniversityCached(this.universityRepo, univId) : null;
-    const fmPlan = await this.planService.resolveEffectivePlanByInstitution({ facultyId: manager.facultyId, universityId: univId }, { faculty, university });
-    const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     const token = this.tokenService.generateToken(
       manager.id,
@@ -133,7 +109,6 @@ export class TokenBuilderService {
       "faculty_manager",
       manager.firstName,
       manager.lastName,
-      fmPlan,
       {
         universityId: univId,
         universityShortName: university?.shortName ?? null,
@@ -143,7 +118,6 @@ export class TokenBuilderService {
         facultyName: faculty?.name ?? null,
         departmentId: null,
         chairId: null,
-        planExpiresAt,
       },
     );
     return { token, facultyLogoUrl: faculty?.logoUrl ?? null };

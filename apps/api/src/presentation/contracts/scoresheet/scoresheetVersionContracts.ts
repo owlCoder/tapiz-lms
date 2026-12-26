@@ -14,7 +14,6 @@ export const scoresheetVersionCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createScoresheetVersionBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -28,7 +27,6 @@ export const scoresheetVersionListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: scoresheetVersionQuerySchema },
   responses: withErrors({
@@ -45,7 +43,6 @@ export const scoresheetVersionGetContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: scoresheetVersionIdParamSchema },
   responses: withErrors({

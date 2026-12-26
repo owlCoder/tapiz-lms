@@ -5,7 +5,6 @@ import { Hono } from "hono";
 import type { IMaterialService } from "../src/Domain/services/material/IMaterialService";
 import type { IMaterialPublicTokenService } from "../src/Domain/services/material/IMaterialPublicTokenService";
 import type { IMaterialArchiveService } from "../src/Domain/services/material/IMaterialArchiveService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -13,33 +12,15 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// `materialCreate`/`materialSchedule` carry `requiredFeatures: ["materials"]` —
-// `requireFeature` (planGuard.ts) reads `c.get("planDefinitionService")`, which the real app
-// wires as global middleware. Same fake/wiring pattern as `notificationContracts.test.ts`.
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildApp(
   materialService: Partial<IMaterialService>,
   tokenService: Partial<IMaterialPublicTokenService> = {},
-  planFeatures: string[] = ["materials"],
   archiveService: Partial<IMaterialArchiveService> = {},
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createMaterialRouter } = await import("../src/presentation/routes/material/materialRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route(
     "/materials",
     createMaterialRouter(materialService as IMaterialService, tokenService as IMaterialPublicTokenService, archiveService as IMaterialArchiveService),
@@ -279,18 +260,6 @@ test("materialCreate: an empty title is rejected with 400 before reaching the se
   });
 
   assert.equal(res.status, 400);
-});
-
-test("materialCreate: an assistant whose plan lacks the `materials` feature is rejected with 403", async () => {
-  const app = await buildApp({ create: async () => ({ ok: true, value: sampleMaterial }) }, {}, []);
-
-  const res = await app.request("/materials/subject/3", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "New material" }),
-  });
-
-  assert.equal(res.status, 403);
 });
 
 // ── materialUpdate ───────────────────────────────────────────────────────────

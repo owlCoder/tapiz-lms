@@ -9,7 +9,6 @@ export const scoreSheetDistributionContract = defineContract({
   method: "get",
   path: "/:id/distribution",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema, query: columnIdOptionalQuerySchema },
   responses: withErrors({

@@ -23,7 +23,6 @@ export interface FmGetHealthScore200Response {
     'attendance': FmGetHealthScore200ResponseAttendance;
     'grades': FmGetHealthScore200ResponseAttendance;
     'activity': FmGetHealthScore200ResponseAttendance;
-    'licenseUtilization': FmGetHealthScore200ResponseAttendance;
 }
 
 export const FmGetHealthScore200ResponseBandEnum = {

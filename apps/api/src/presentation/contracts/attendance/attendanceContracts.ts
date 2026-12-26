@@ -42,7 +42,6 @@ export const scanAttendanceContract = defineContract({
   method: "post",
   path: "/scan",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: scanAttendanceBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -56,7 +55,6 @@ export const myAttendanceContract = defineContract({
   method: "get",
   path: "/my",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
   responses: withErrors({
@@ -74,7 +72,6 @@ export const myQrTokenContract = defineContract({
   method: "get",
   path: "/my-qr-token",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -95,7 +92,6 @@ export const scanStudentContract = defineContract({
   method: "post",
   path: "/scan-student",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: scanStudentBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -109,7 +105,6 @@ export const attendanceBySessionContract = defineContract({
   method: "get",
   path: "/by-session/:sessionId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sessionIdParamSchema },
   responses: withErrors({
@@ -123,7 +118,6 @@ export const allAttendanceContract = defineContract({
   method: "get",
   path: "/all",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   // Android-excluded: `AssistantApi.allAttendance` is declared in the hand-written interface but
   // never actually called by any repository/viewmodel (grepped `apps/android` for call sites —
   // none found). No real Android consumer today; keep TS-only until one exists, to avoid
@@ -141,7 +135,6 @@ export const attendanceStatsContract = defineContract({
   method: "get",
   path: "/stats",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
   responses: withErrors({
@@ -155,7 +148,6 @@ export const studentStatsContract = defineContract({
   method: "get",
   path: "/student-stats",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   // Android-excluded: no Android consumer found (grepped `apps/android` for "student-stats" —
   // only a stale doc mention in `docs/archive/04-tapiz-lms-android-merged.md`, no Kotlin call
   // site). Keep TS-only until a real consumer lands.
@@ -172,7 +164,6 @@ export const attendanceMatrixContract = defineContract({
   method: "get",
   path: "/matrix",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   // Android-excluded: no Android consumer found (grepped `apps/android` for "matrix" — only the
   // same stale doc mention as student-stats, no Kotlin call site). Keep TS-only.
   clientTargets: ["typescript"],
@@ -188,7 +179,6 @@ export const manualAttendanceContract = defineContract({
   method: "post",
   path: "/manual",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   // Android-excluded (codegen limitation, not a behavior change): the 201 response's
   // `student`/`session` fields are `.loose()` (intentional — preserves the documented
   // leaky-row behavior, see attendanceResponses.ts) and each also has a nested enum
@@ -211,7 +201,6 @@ const manualBulkAttendanceContract = defineContract({
   method: "post",
   path: "/manual-bulk",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: manualBulkAttendanceBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -225,7 +214,6 @@ export const deleteAttendanceContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attendanceIdParamSchema, query: subjectIdQuerySchema },
   responses: withErrors({

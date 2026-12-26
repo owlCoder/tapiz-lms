@@ -7,17 +7,15 @@
   },
   "universities": {
     "title": "Univerziteti",
-    "subtitle": "{{count}} {{label}} · Upravljanje licencama i planovima",
+    "subtitle": "{{count}} {{label}} · Upravljanje ustanovama",
     "toggleOpen": "Novi univerzitet",
     "toggleClose": "Zatvori",
-    "info": "Pregled svih univerziteta sa upravljanjem podacima, planovima i licencama.",
+    "info": "Pregled svih univerziteta i izmena njihovih podataka.",
     "section": "Lista univerziteta",
     "columns": {
       "name": "Naziv",
       "short": "Kratko",
       "city": "Grad",
-      "plan": "Plan",
-      "license": "Licenca",
       "actions": "Radnje"
     },
     "empty": "Nema univerziteta",
@@ -31,13 +29,7 @@
     "status": {
       "active": "Aktivan",
       "inactive": "Neaktivan",
-      "licenseActive": "Aktivna",
       "archived": "Arhivirano"
-    },
-    "plans": {
-      "starter": "Starter",
-      "pro": "Pro",
-      "institution": "Campus"
     },
     "filters": {
       "label": "Filteri:",
@@ -52,10 +44,6 @@
       "city": "Grad (opciono)",
       "university": "Univerzitet",
       "faculty": "Fakultet",
-      "plan": "Plan",
-      "planExpires": "Ističe (opciono)",
-      "licenseExpires": "Licenca ističe (opciono)",
-      "licenseActive": "Licenca aktivna",
       "email": "E-mail",
       "firstName": "Ime",
       "lastName": "Prezime",
@@ -76,7 +64,6 @@
     },
     "actions": {
       "edit": "Izmeni",
-      "license": "Licenca",
       "logo": "Logo",
       "delete": "Obriši",
       "institution": "Institucija",
@@ -103,7 +90,7 @@
     "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
     "section": "Lista asistenata",
     "empty": "Nema asistenata",
-    "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
+    "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga.",
     "searchPlaceholder": "Pretraga po imenu ili e-mail-u...",
     "columns": {
       "name": "Ime i prezime",
@@ -135,12 +122,10 @@
     "empty": "Nema fakulteta",
     "toggleOpen": "Novi fakultet",
     "toggleClose": "Zatvori",
-    "info": "Upravljanje fakultetima po univerzitetima - izmena podataka, planova i licenci.",
+    "info": "Upravljanje fakultetima po univerzitetima i izmena njihovih podataka.",
     "columns": {
       "name": "Naziv",
       "short": "Kratko",
-      "plan": "Plan",
-      "license": "Licenca",
       "actions": "Radnje"
     },
     "confirm": {
@@ -256,119 +241,6 @@
       "resetPasswordClose": "Zatvori"
     }
   },
-  "billing": {
-    "title": "Fakture",
-    "subtitle": "Izdavanje PDV faktura institucijama · {{count}} zapisa",
-    "info": "Fakture se izdaju pravnim licima (fakultet/univerzitet) vezanim za licencu. Plaćanje virmanom; kada označiš fakturu plaćenom, vezana licenca se automatski aktivira.",
-    "newSection": "Nova faktura (nacrt)",
-    "listSection": "Sve fakture",
-    "searchPlaceholder": "Pretraga po broju, kupcu, statusu…",
-    "empty": "Nema faktura.",
-    "form": {
-      "boundType": "Tip institucije",
-      "faculty": "Fakultet",
-      "university": "Univerzitet",
-      "plan": "Plan",
-      "durationDays": "Trajanje (dana)",
-      "buyerLegalName": "Pravno ime kupca",
-      "buyerName": "Naziv kupca",
-      "buyerPib": "PIB",
-      "buyerPibPlaceholder": "samo cifre",
-      "buyerVatId": "PDV broj",
-      "buyerAddress": "Adresa",
-      "buyerCity": "Grad",
-      "buyerEmail": "Email (za slanje)",
-      "lines": "Stavke",
-      "lineDescription": "Opis stavke",
-      "quantity": "Kol.",
-      "unitPriceMinor": "Cena (para)",
-      "addLine": "Dodaj stavku",
-      "paymentRef": "Poziv na broj / referenca uplate",
-      "paymentRefPlaceholder": "npr. 97 ili broj izvoda",
-      "voidReason": "Razlog storniranja",
-      "voidReasonPlaceholder": "Obrazloženje za knjižno odobrenje",
-      "titleNew": "Nova faktura (nacrt)",
-      "titleEdit": "Izmena nacrta",
-      "subtitleNew": "Kreiraj nacrt fakture",
-      "subtitleEdit": "Izmeni podatke nacrta",
-      "unitPriceMajor": "Cena (RSD)",
-      "subtotal": "Osnovica",
-      "vat": "PDV (20%)",
-      "total": "Ukupno",
-      "sectionBuyer": "Institucija i kupac",
-      "sectionLines": "Stavke",
-      "applyDiscount": "Primeni popust od {{percent}}% za ranu obnovu",
-      "discountApplied": "Popust za ranu obnovu primenjen ({{percent}}%)"
-    },
-    "discount": {
-      "eligibleBanner": "Licenca ove institucije ostvaruje popust za ranu obnovu ({{percent}}% popusta) - obnavlja se 60+ dana pre isteka. Koristi „Primeni popust” na svakoj stavci da se odrazi na fakturi."
-    },
-    "errors": {
-      "pickInstitution": "Izaberite instituciju (fakultet ili univerzitet).",
-      "noLines": "Dodaj bar jednu stavku sa opisom.",
-      "generic": "Kreiranje nacrta nije uspelo.",
-      "taxFieldsRequired": "Poreska polja kupca (pun naziv, adresa, PIB) su obavezna za izdavanje"
-    },
-    "columns": {
-      "number": "Broj",
-      "buyer": "Kupac",
-      "status": "Status",
-      "total": "Ukupno",
-      "issued": "Izdato",
-      "due": "Rok",
-      "actions": "Radnje"
-    },
-    "statuses": {
-      "draft": "Nacrt",
-      "issued": "Izdato",
-      "paid": "Plaćeno",
-      "void": "Stornirano"
-    },
-    "actions": {
-      "createDraft": "Kreiraj nacrt",
-      "issue": "Izdaj",
-      "markPaid": "Označi plaćeno",
-      "download": "Preuzmi PDF",
-      "void": "Storniraj",
-      "paymentRefPrompt": "Unesite poziv na broj / referencu uplate:",
-      "voidPrompt": "Razlog storniranja:",
-      "edit": "Izmeni",
-      "saveDraft": "Sačuvaj nacrt"
-    },
-    "toasts": {
-      "issued": "Faktura je izdata",
-      "paid": "Faktura je označena kao plaćena",
-      "voided": "Faktura je stornirana",
-      "created": "Nacrt fakture je kreiran",
-      "updated": "Nacrt fakture je izmenjen",
-      "paidNoLicense": "Faktura plaćena, ali nije vezana za instituciju - licenca NIJE aktivirana.",
-      "paidLicenseFailed": "Faktura plaćena, ali aktivacija licence nije uspela."
-    }
-  },
-  "billingUsage": {
-    "title": "Potrošnja",
-    "subtitle": "Aktivni studenti, iskorišćen prostor za skladištenje i kvota po instituciji - osnova za obračun potrošnje.",
-    "info": "Proširite univerzitet da vidite potrošnju njegovih fakulteta za tekući period.",
-    "fields": {
-      "activeStudents": "Aktivni studenti",
-      "storage": "Skladište",
-      "period": "Period"
-    },
-    "empty": "Učitavanje pregleda potrošnje…",
-    "noUniversities": "Nema pronađenih univerziteta.",
-    "noFaculties": "Ovaj univerzitet još uvek nema fakultete.",
-    "errors": {
-      "generic": "Učitavanje potrošnje nije uspelo."
-    },
-    "forecast": {
-      "notEnoughData": "Još uvek nema dovoljno istorijskih podataka za projekciju trenda - proverite ponovo za nekoliko meseci.",
-      "eta": "Pri trenutnoj stopi rasta, kvota za skladištenje će biti prekoračena za oko {{count}} dana.",
-      "alreadyExceeded": "Potrošnja skladišta je već prekoračila kvotu.",
-      "stable": "Potrošnja skladišta je stabilna ili ne raste - ne očekuje se prekoračenje kvote.",
-      "show": "Prikaži projekciju",
-      "hide": "Sakrij projekciju"
-    }
-  },
   "departmentUsage": {
     "title": "Potrošnja departmana",
     "subtitle": "Dodeljena kvota skladišta/mesta i aktivni studenti po departmanu.",
@@ -376,8 +248,7 @@
     "columns": {
       "name": "Departman",
       "activeStudents": "Aktivni studenti",
-      "maxStorage": "Kvota skladišta",
-      "maxSeats": "Kvota mesta"
+      "maxStorage": "Kvota skladišta"
     },
     "noQuota": "Nije podešeno",
     "empty": "Nema pronađenih departmana.",
@@ -387,73 +258,6 @@
       "generic": "Učitavanje potrošnje departmana nije uspelo."
     },
     "emptyDesc": "Katedre se pojavljuju ovde kada im se dodele kvote."
-  },
-  "licenses": {
-    "title": "Licence",
-    "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",
-    "info": "Upravljajte izdavanjem, slanjem i životnim ciklusom licenci na jednom mestu. Plan se izvodi iz aktivne licence, ne menja se ručno.",
-    "issueSection": "Nova licenca",
-    "listSection": "Lista licenci",
-    "searchPlaceholder": "Filtriraj po statusu, planu, e-mail-u ili ključu...",
-    "empty": "Nema licenci",
-    "columns": {
-      "key": "Ključ",
-      "plan": "Plan",
-      "status": "Status",
-      "recipient": "Primalac",
-      "binding": "Vezivanje",
-      "expires": "Istek",
-      "actions": "Radnje"
-    },
-    "form": {
-      "plan": "Plan",
-      "durationDays": "Trajanje (dani)",
-      "trialDays": "Trajanje trial-a (dani)",
-      "email": "E-mail primaoca",
-      "emailPlaceholder": "primalac@institucija.edu",
-      "discountNote": "Popust / napomena",
-      "discountPlaceholder": "npr. partner-50, demo, upgrade",
-      "maxSubjects": "Maks predmeta",
-      "maxStorage": "Maks prostor (MB)",
-      "unlimited": "Neograničeno",
-      "isTrial": "Trial licenca",
-      "sendEmail": "Pošalji mejlom"
-    },
-    "actions": {
-      "issue": "Izdaj",
-      "copy": "Kopiraj",
-      "send": "Pošalji",
-      "deactivate": "Deaktiviraj",
-      "reactivate": "Reaktiviraj",
-      "revoke": "Poništi",
-      "extend30": "+30d",
-      "upgrade": "Upgrade",
-      "details": "Detalji",
-      "delete": "Obriši"
-    },
-    "deleteTitle": "Brisanje licence",
-    "deleteDesc": "Da li ste sigurni da želite trajno da obrišete licencu {{key}}? Ova akcija je nepovratna.",
-    "labels": {
-      "trial": "trial"
-    },
-    "statuses": {
-      "unused": "Neiskorišćena",
-      "active": "Aktivna",
-      "revoked": "Poništena",
-      "expired": "Istekla",
-      "deactivated": "Deaktivirana",
-      "none": "Nema licence"
-    },
-    "binding": {
-      "faculty": "Fakultet",
-      "university": "Univerzitet"
-    },
-    "detailsSection": "Detalji licence",
-    "detailLabels": {
-      "issuedAt": "Izdato",
-      "activatedAt": "Aktivirano",
-      "discountNote": "Napomena"
-    }
   },
   "fm": {
     "assistantForm": {
@@ -594,45 +398,6 @@
         }
       }
     },
-    "license": {
-      "title": "Licenca",
-      "subtitle": "Pregledajte trenutni plan fakulteta i aktivirajte novi licencni ključ kada je potrebno.",
-      "info": "Plan fakulteta se izvodi iz aktivne licence. Unos važećeg ključa odmah osvežava efektivni plan.",
-      "panelTitle": "Trenutna licenca",
-      "panelSubtitle": "Plan i pristup se izvode iz aktivnog licencnog ključa.",
-      "fields": {
-        "plan": "Plan",
-        "status": "Status",
-        "expires": "Istek",
-        "graceUntil": "Grace do",
-        "currentKey": "Trenutni licencni ključ",
-        "activationId": "ID aktivacije",
-        "key": "Unesite licencni ključ"
-      },
-      "activate": "Aktiviraj licencu",
-      "activateError": "Aktivacija licence nije uspela.",
-      "activateSuccess": "Licenca je uspešno aktivirana.",
-      "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% - licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
-      "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen prilikom primene licence na vaš nalog ili ustanovu. Priložite ga korisničkoj podršci ako ga zatraže."
-    },
-    "costDashboard": {
-      "title": "Kontrolna tabla troškova",
-      "subtitle": "Cena plana, potrošnja skladišta i mesta u licenci za vaš fakultet na jednom mestu.",
-      "info": "Troškovi se agregiraju iz aktivnog plana, potrošnje skladišta i limita mesta u licenci.",
-      "overviewTitle": "Kontrolna tabla troškova",
-      "loading": "Učitavanje pregleda troškova...",
-      "planPrice": "Cena plana",
-      "perMonth": "mesec",
-      "storageUsed": "Iskorišćeno skladište",
-      "seatsUsed": "Iskorišćena mesta",
-      "storageMeter": "Skladište",
-      "seatsMeter": "Mesta u licenci",
-      "unlimited": "Neograničeno",
-      "caveat": "Mesta u licenci prikazuju broj kreiranih predmeta u odnosu na limit mesta aktivne licence. Trošak prekoračenja se ne računa - potrošnja se prikazuje samo uz svoj limit.",
-      "errors": {
-        "generic": "Učitavanje pregleda troškova nije uspelo."
-      }
-    },
     "departments": {
       "info": "Upravljanje departmanima i katedrama - kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
       "columns": {
@@ -664,16 +429,13 @@
       "quota": {
         "action": "Kvota",
         "title": "Kvota departmana",
-        "subtitle": "{{name}} - prostor za skladištenje i broj licenci izdvojeni iz ukupne kvote fakulteta",
+        "subtitle": "{{name}} - prostor za skladištenje izdvojen za departman",
         "maxStorageGb": "Maks. prostor (GB)",
         "maxStorageGbPlaceholder": "Prazno = nema posebnog limita za departman",
-        "maxLicenseSeats": "Maks. broj licenci",
-        "maxLicenseSeatsPlaceholder": "Prazno = nema posebnog limita za departman",
         "save": "Sačuvaj",
         "cancel": "Otkaži",
         "toastSaved": "Kvota departmana sačuvana",
-        "toastError": "Čuvanje kvote departmana nije uspelo",
-        "errorExceedsFaculty": "Zbir kvota departmana bi prevazišao sopstvenu kvotu fakulteta (plan/licenca)."
+        "toastError": "Čuvanje kvote departmana nije uspelo"
       },
       "subjectAssignment": {
         "action": "Predmeti",
@@ -761,7 +523,7 @@
     "healthScore": {
       "loading": "Izračunavanje ocene stanja...",
       "title": "Ocena stanja fakulteta",
-      "subtitle": "Jedinstvena ocena od 0 do 100 koja sažima trenutno stanje vašeg fakulteta na osnovu prisustva, ocena, aktivnosti i iskorišćenosti licence.",
+      "subtitle": "Jedinstvena ocena od 0 do 100 koja sažima trenutno stanje vašeg fakulteta na osnovu prisustva, ocena i aktivnosti.",
       "bandGreen": "Zdravo stanje",
       "bandYellow": "Potrebna pažnja",
       "bandRed": "Rizično stanje",
@@ -771,8 +533,6 @@
       "gradesDetail": "Prolaznost na ocenjenim kolonama tabele",
       "activity": "Aktivnost",
       "activityDetail": "Učestalost prijava asistenata + korišćenje platforme",
-      "licenseUtilization": "Iskorišćenost licence",
-      "licenseUtilizationDetail": "Iskorišćeni predmeti u odnosu na limit licence",
       "noData": "Još nema podataka"
     }
   },
@@ -821,65 +581,147 @@
     "searchPlaceholder": "Pretraga vesti...",
     "noResults": "Nema rezultata za ovu pretragu."
   },
-  "plans": {
-    "title": "Planovi",
-    "subtitle": "Upravljanje planovima pretplate i funkcionalnostima",
-    "info": "Ovde možete da menjate naziv plana i koje funkcionalnosti sadrži. Promene se odmah primenjuju na sve korisnike tog plana.",
+  "dataQuality": {
+    "title": "Provera ispravnosti podataka",
+    "subtitle": "Pronađite nepotpune, neusaglašene ili sumnjive podatke i pratite njihovo rešavanje.",
+    "exceptions": "Pronađeni problemi",
+    "empty": "Nema pronađenih problema.",
+    "resolutionPrompt": "Dodajte kratko objašnjenje za ovu promenu.",
+    "resolutionLabel": "Napomena",
+    "resolutionPlaceholder": "Šta je provereno ili urađeno?",
+    "resolveTitle": "Označi problem kao rešen",
+    "ignoreTitle": "Zanemari problem",
+    "myFaculty": "Moj fakultet",
+    "lastRun": "Poslednja provera: {{status}} · {{count}} problema",
+    "universityPlaceholder": "Univerzitet",
+    "facultyPlaceholder": "Fakultet",
+    "universityLabel": "Univerzitet",
+    "facultyLabel": "Fakultet",
+    "chooseUniversity": "Izaberite univerzitet",
+    "chooseUniversityFirst": "Prvo izaberite univerzitet",
+    "loadingUniversities": "Učitavanje univerziteta…",
+    "loadingFaculties": "Učitavanje fakulteta…",
+    "noFaculties": "Nema fakulteta za ovu ustanovu",
+    "allFaculties": "Cela ustanova",
     "columns": {
-      "name": "Naziv",
-      "label": "Naziv (prikaz)",
-      "features": "Funkcionalnosti",
-      "maxSubjects": "Maks predmeta",
-      "maxStorage": "Maks prostor",
+      "check": "Provera",
+      "entity": "Vrsta podatka",
+      "severity": "Ozbiljnost",
+      "status": "Status",
+      "lastSeen": "Poslednji put",
       "actions": "Radnje"
     },
-    "unlimited": "Neograničeno",
-    "editTitle": "Izmeni plan",
-    "featureSection": "Uključene funkcionalnosti",
-    "labelField": "Naziv plana (prikaz)",
-    "maxSubjectsField": "Maks predmeta (prazno = neograničeno)",
-    "maxStorageField": "Maks prostor u MB (prazno = neograničeno)",
-    "save": "Sačuvaj",
-    "cancel": "Odustani",
-    "loading": "Učitavanje...",
-    "empty": "Nema planova",
-    "toastUpdated": "Plan je uspešno izmenjen.",
-    "toastUpdateError": "Greška pri izmeni plana.",
-    "features": {
-      "qr_attendance": "QR prisustvo",
-      "score_sheets": "Tabele ocena",
-      "pdf_export": "PDF izvoz",
-      "two_fa": "Dvofaktorska autentifikacija",
-      "materials": "Materijali",
-      "posts": "Objave",
-      "notifications": "Notifikacije",
-      "analytics": "Analitika",
-      "quizzes": "Kvizovi",
-      "practical_activities": "Praktične aktivnosti",
-      "forms": "Forme",
-      "csv_export": "CSV izvoz",
-      "documents": "Dokumenti",
-      "absence_reports": "Izveštaji odsustva",
-      "admin_panel": "Admin panel",
-      "sso": "SSO",
-      "sla": "SLA",
-      "mail": "Pošta",
-      "all": "Sve (neograničeno)"
+    "actions": {
+      "run": "Pokreni proveru",
+      "acknowledge": "Potvrdi",
+      "resolve": "Reši",
+      "reopen": "Ponovo otvori",
+      "cancel": "Otkaži",
+      "confirm": "Potvrdi"
     }
   },
-  "dataQuality": { "title": "Provera ispravnosti podataka", "subtitle": "Pronađite nepotpune, neusaglašene ili sumnjive podatke i pratite njihovo rešavanje.", "exceptions": "Pronađeni problemi", "empty": "Nema pronađenih problema.", "resolutionPrompt": "Dodajte kratko objašnjenje za ovu promenu.", "resolutionLabel": "Napomena", "resolutionPlaceholder": "Šta je provereno ili urađeno?", "resolveTitle": "Označi problem kao rešen", "ignoreTitle": "Zanemari problem", "myFaculty": "Moj fakultet", "lastRun": "Poslednja provera: {{status}} · {{count}} problema", "universityPlaceholder": "Univerzitet", "facultyPlaceholder": "Fakultet", "universityLabel": "Univerzitet", "facultyLabel": "Fakultet", "chooseUniversity": "Izaberite univerzitet", "chooseUniversityFirst": "Prvo izaberite univerzitet", "loadingUniversities": "Učitavanje univerziteta…", "loadingFaculties": "Učitavanje fakulteta…", "noFaculties": "Nema fakulteta za ovu ustanovu", "allFaculties": "Cela ustanova", "columns": { "check": "Provera", "entity": "Vrsta podatka", "severity": "Ozbiljnost", "status": "Status", "lastSeen": "Poslednji put", "actions": "Radnje" }, "actions": { "run": "Pokreni proveru", "acknowledge": "Potvrdi", "resolve": "Reši", "reopen": "Ponovo otvori", "cancel": "Otkaži", "confirm": "Potvrdi" } },
   "integrationCatalog": {
-    "title": "Povezane usluge", "subtitle": "Pogledajte šta se povezuje sa Tapiz-om, šta je ugrađeno i da li je spremno za rad.", "info": "Ovde se prikazuju samo bezbedni podaci o stanju. Pristupni podaci, adrese, opsezi i tajne se nikada ne prikazuju.", "error": "Stanje povezanih usluga nije moguće učitati.", "configurationLabel": "Podešavanje", "connectionLabel": "Veza", "capabilitiesLabel": "Šta omogućava", "lastCheck": "Provereno {{value}}",
-    "kinds": { "external_provider": "Spoljna usluga", "built_in_export": "Ugrađeno" },
-    "configurationStates": { "configured": "Podešeno", "not_configured": "Potrebno podešavanje", "not_applicable": "Nije potrebno", "unknown": "Nepoznato" },
-    "connectionStates": { "connected": "Povezano", "degraded": "Ograničeno", "disconnected": "Nije povezano", "not_configured": "Nije povezano", "not_applicable": "Veza nije potrebna", "unknown": "Nepoznato" },
-    "healthStates": { "operational": "Radi ispravno", "degraded": "Ograničeno", "unavailable": "Nedostupno", "unknown": "Nije provereno" },
-    "sections": { "externalEyebrow": "Spoljne usluge", "externalTitle": "Spoljne usluge povezane sa Tapiz-om", "externalDescription": "Ove usluge podešava administrator sistema. Ovde možete proveriti da li su spremne za rad, bez prikazivanja lozinki i drugih poverljivih podataka.", "builtInEyebrow": "Ugrađeni izvozi", "builtInTitle": "Funkcije koje rade bez spoljne usluge", "builtInDescription": "Ove mogućnosti rade unutar Tapiz-a i prikazane su odvojeno da se ne bi pomešale sa spoljnim integracijama." },
-    "summary": { "externalProviders": "Spoljne usluge", "externalProvidersHint": "Usluge koje Tapiz proverava", "configured": "Podešeno", "configuredHint": "Spoljne usluge spremni za rad", "attention": "Zahteva pažnju", "attentionHint": "Problem sa podešavanjem ili radom usluge" },
-    "emptyTitle": "Nema integracija u ovoj grupi", "emptyDescription": "Trenutno nema ničega za podešavanje ili praćenje.",
-    "providers": { "email": { "name": "Slanje e-pošte", "description": "Šalje obaveštenja platforme i transakcione poruke." }, "storage": { "name": "Skladište datoteka", "description": "Čuva datoteke koje platforma primi ili generiše." }, "pdf": { "name": "PDF izvoz", "description": "Pravi podržane PDF izvoze iz podataka Tapiz-a." }, "excel": { "name": "Izvoz tabela", "description": "Pravi izvoze tabela za podržane izveštaje." }, "calendar": { "name": "Izvoz kalendara", "description": "Izvozi datume iz Tapiz-a kao datoteku kalendara bez spoljnog pružaoca." } },
-    "capabilities": { "email": { "delivery": "Slanje e-pošte platforme" }, "storage": { "files": "Čitanje i čuvanje datoteka platforme" }, "exports": { "pdf": "Generisanje PDF izvoza", "spreadsheets": "Generisanje izvoza tabela", "calendar": "Izvoz datuma kalendara" } },
-    "errors": { "service_unreachable": "Usluga nije dostupna", "not_configured": "Usluga nije podešena", "readiness_failed": "Provera nije uspela", "readiness_unavailable": "Provera nije dostupna", "smtp_unreachable": "Usluga e-pošte nije dostupna", "provider_unreachable": "Usluga nije dostupna", "probe_failed": "Provera stanja nije uspela", "db_fallback": "Koristi se rezervna baza", "service_responding": "Usluga odgovara", "local_ics_export": "Ugrađeni izvoz", "responding": "Odgovara", "connected": "Povezano", "smtp_reachable": "Usluga e-pošte je dostupna", "provider_reachable": "Usluga je dostupna" }
+    "title": "Povezane usluge",
+    "subtitle": "Pogledajte šta se povezuje sa Tapiz-om, šta je ugrađeno i da li je spremno za rad.",
+    "info": "Ovde se prikazuju samo bezbedni podaci o stanju. Pristupni podaci, adrese, opsezi i tajne se nikada ne prikazuju.",
+    "error": "Stanje povezanih usluga nije moguće učitati.",
+    "configurationLabel": "Podešavanje",
+    "connectionLabel": "Veza",
+    "capabilitiesLabel": "Šta omogućava",
+    "lastCheck": "Provereno {{value}}",
+    "kinds": {
+      "external_provider": "Spoljna usluga",
+      "built_in_export": "Ugrađeno"
+    },
+    "configurationStates": {
+      "configured": "Podešeno",
+      "not_configured": "Potrebno podešavanje",
+      "not_applicable": "Nije potrebno",
+      "unknown": "Nepoznato"
+    },
+    "connectionStates": {
+      "connected": "Povezano",
+      "degraded": "Ograničeno",
+      "disconnected": "Nije povezano",
+      "not_configured": "Nije povezano",
+      "not_applicable": "Veza nije potrebna",
+      "unknown": "Nepoznato"
+    },
+    "healthStates": {
+      "operational": "Radi ispravno",
+      "degraded": "Ograničeno",
+      "unavailable": "Nedostupno",
+      "unknown": "Nije provereno"
+    },
+    "sections": {
+      "externalEyebrow": "Spoljne usluge",
+      "externalTitle": "Spoljne usluge povezane sa Tapiz-om",
+      "externalDescription": "Ove usluge podešava administrator sistema. Ovde možete proveriti da li su spremne za rad, bez prikazivanja lozinki i drugih poverljivih podataka.",
+      "builtInEyebrow": "Ugrađeni izvozi",
+      "builtInTitle": "Funkcije koje rade bez spoljne usluge",
+      "builtInDescription": "Ove mogućnosti rade unutar Tapiz-a i prikazane su odvojeno da se ne bi pomešale sa spoljnim integracijama."
+    },
+    "summary": {
+      "externalProviders": "Spoljne usluge",
+      "externalProvidersHint": "Usluge koje Tapiz proverava",
+      "configured": "Podešeno",
+      "configuredHint": "Spoljne usluge spremni za rad",
+      "attention": "Zahteva pažnju",
+      "attentionHint": "Problem sa podešavanjem ili radom usluge"
+    },
+    "emptyTitle": "Nema integracija u ovoj grupi",
+    "emptyDescription": "Trenutno nema ničega za podešavanje ili praćenje.",
+    "providers": {
+      "email": {
+        "name": "Slanje e-pošte",
+        "description": "Šalje obaveštenja platforme i transakcione poruke."
+      },
+      "storage": {
+        "name": "Skladište datoteka",
+        "description": "Čuva datoteke koje platforma primi ili generiše."
+      },
+      "pdf": {
+        "name": "PDF izvoz",
+        "description": "Pravi podržane PDF izvoze iz podataka Tapiz-a."
+      },
+      "excel": {
+        "name": "Izvoz tabela",
+        "description": "Pravi izvoze tabela za podržane izveštaje."
+      },
+      "calendar": {
+        "name": "Izvoz kalendara",
+        "description": "Izvozi datume iz Tapiz-a kao datoteku kalendara bez spoljnog pružaoca."
+      }
+    },
+    "capabilities": {
+      "email": {
+        "delivery": "Slanje e-pošte platforme"
+      },
+      "storage": {
+        "files": "Čitanje i čuvanje datoteka platforme"
+      },
+      "exports": {
+        "pdf": "Generisanje PDF izvoza",
+        "spreadsheets": "Generisanje izvoza tabela",
+        "calendar": "Izvoz datuma kalendara"
+      }
+    },
+    "errors": {
+      "service_unreachable": "Usluga nije dostupna",
+      "not_configured": "Usluga nije podešena",
+      "readiness_failed": "Provera nije uspela",
+      "readiness_unavailable": "Provera nije dostupna",
+      "smtp_unreachable": "Usluga e-pošte nije dostupna",
+      "provider_unreachable": "Usluga nije dostupna",
+      "probe_failed": "Provera stanja nije uspela",
+      "db_fallback": "Koristi se rezervna baza",
+      "service_responding": "Usluga odgovara",
+      "local_ics_export": "Ugrađeni izvoz",
+      "responding": "Odgovara",
+      "connected": "Povezano",
+      "smtp_reachable": "Usluga e-pošte je dostupna",
+      "provider_reachable": "Usluga je dostupna"
+    }
   },
   "apiKeys": {
     "title": "API ključevi",
@@ -935,7 +777,31 @@
     }
   },
   "centerMetrics": {
-    "apiKeys": { "total": "Ukupno ključeva", "totalHint": "Vidljivo u ovom opsegu", "active": "Aktivni", "activeHint": "Spremni za integracije", "revoked": "Opozvani", "revokedHint": "Više se ne prihvataju", "requests": "Zahtevi", "requestsHint": "Zabeleženo korišćenje" },
-    "dataQuality": { "scopeRequired": "Izaberite opseg za početak", "scope": "Aktivni opseg", "scopeHint": "Pronađeni problemi i skeniranja su izdvojeni po ustanovi ili fakultetu.", "total": "Ukupno problema", "totalHint": "Rezultati poslednje provere", "critical": "Kritični / visoki", "criticalHint": "Prvo zahteva pažnju", "open": "Otvoreni", "openHint": "Čekaju obradu", "resolved": "Rešeni / zastareli", "resolvedHint": "Provera još nije pokrenuta", "assignedTo": "Dodeljeno", "error": "Nije moguće učitati nalaze kvaliteta podataka.", "runsError": "Nije moguće učitati istoriju provera." }
+    "apiKeys": {
+      "total": "Ukupno ključeva",
+      "totalHint": "Vidljivo u ovom opsegu",
+      "active": "Aktivni",
+      "activeHint": "Spremni za integracije",
+      "revoked": "Opozvani",
+      "revokedHint": "Više se ne prihvataju",
+      "requests": "Zahtevi",
+      "requestsHint": "Zabeleženo korišćenje"
+    },
+    "dataQuality": {
+      "scopeRequired": "Izaberite opseg za početak",
+      "scope": "Aktivni opseg",
+      "scopeHint": "Pronađeni problemi i skeniranja su izdvojeni po ustanovi ili fakultetu.",
+      "total": "Ukupno problema",
+      "totalHint": "Rezultati poslednje provere",
+      "critical": "Kritični / visoki",
+      "criticalHint": "Prvo zahteva pažnju",
+      "open": "Otvoreni",
+      "openHint": "Čekaju obradu",
+      "resolved": "Rešeni / zastareli",
+      "resolvedHint": "Provera još nije pokrenuta",
+      "assignedTo": "Dodeljeno",
+      "error": "Nije moguće učitati nalaze kvaliteta podataka.",
+      "runsError": "Nije moguće učitati istoriju provera."
+    }
   }
 }

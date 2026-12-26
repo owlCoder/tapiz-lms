@@ -458,8 +458,7 @@
     "dragTooltip": "Prevuci za promenu redosleda",
     "hiddenSubjects_one": "+{{count}} skriven predmet",
     "hiddenSubjects_few": "+{{count}} skrivena predmeta",
-    "hiddenSubjects_other": "+{{count}} skrivenih predmeta",
-    "upgradeForAccess": "Nadogradite za puni pristup"
+    "hiddenSubjects_other": "+{{count}} skrivenih predmeta"
   },
   "card": {
     "inactive": "neaktivan",

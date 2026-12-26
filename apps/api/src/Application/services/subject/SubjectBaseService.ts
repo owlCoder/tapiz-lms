@@ -9,8 +9,6 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { getOrSet, invalidateMany, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
-import type { PlanType } from "../../../Domain/types";
-import type { IPlanDefinitionService } from "../../../Domain/services/plan/IPlanDefinitionService";
 import { QR_ROTATE_INTERVAL_MAX_SEC, QR_ROTATE_INTERVAL_MIN_SEC } from "../../../shared/config";
 
 const SUBJECT_TTL = 60;
@@ -40,7 +38,6 @@ export class SubjectBaseService implements ISubjectBaseService {
     private readonly subjectRepo: ISubjectBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
-    private readonly planDefinitionService: IPlanDefinitionService,
   ) {}
 
   private async invalidateLists(subjectIds: number[], actorId: number): Promise<void> {
@@ -56,14 +53,6 @@ export class SubjectBaseService implements ISubjectBaseService {
       // Unknown membership must not leave a former reader's list stale.
       await invalidatePattern(cacheKey("subjects") + ":*");
     }
-  }
-
-  private async resolveMaxSubjects(plan: PlanType): Promise<number> {
-    const result = await this.planDefinitionService.getPlanByName(plan);
-    if (result.ok && result.value) {
-      return result.value.maxSubjects ?? Number.POSITIVE_INFINITY;
-    }
-    return Number.POSITIVE_INFINITY;
   }
 
   async getAll(): Promise<Result<Subject[]>> {
@@ -91,7 +80,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     return this.subjectRepo.findAllByAssistant(assistantId);
   }
 
-  async create(assistantId: number, dto: CreateSubjectDto, plan: PlanType = "starter"): Promise<Result<Subject>> {
+  async create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> {
     if (!dto.name?.trim() || !dto.code?.trim())
       return ErrCode(MessageCode.SUBJECT_NAME_AND_CODE_REQUIRED);
 
@@ -115,11 +104,6 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (!assistantResult.ok) return assistantResult;
 
     const allSubjects = allResult.ok ? allResult.value : [];
-    const activeCount = allSubjects.filter((s) => s.isActive).length;
-    const maxSubjects = await this.resolveMaxSubjects(plan);
-    if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: maxSubjects });
-
     const nextOrder = allSubjects.length;
 
     const saveResult = await this.subjectRepo.save({
@@ -221,7 +205,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     return Ok(undefined);
   }
 
-  async activate(assistantId: number, subjectId: number, plan: PlanType = "starter"): Promise<Result<void>> {
+  async activate(assistantId: number, subjectId: number): Promise<Result<void>> {
     const [subjectResult, accessResult] = await Promise.all([
       this.subjectRepo.findById(subjectId),
       this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
@@ -231,11 +215,6 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     if (subject.isActive) return ErrCode(MessageCode.SUBJECT_ALREADY_ACTIVE);
-    const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
-    const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;
-    const maxSubjects = await this.resolveMaxSubjects(plan);
-    if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: maxSubjects });
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;

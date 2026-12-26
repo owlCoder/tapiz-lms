@@ -11,7 +11,6 @@ export const getPersonalizationContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: [...ALL_ROLES] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -25,7 +24,6 @@ export const updatePersonalizationContract = defineContract({
   method: "patch",
   path: "/",
   security: { type: "bearer", roles: [...ALL_ROLES] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updatePersonalizationBodySchema, contentType: "application/json" },
   responses: withErrors({

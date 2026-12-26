@@ -39,7 +39,6 @@ export const deckTreeContract = defineContract({
   method: "get",
   path: "/subject/:subjectId/tree",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -53,7 +52,6 @@ export const deckCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { body: createDeckSchema, contentType: "application/json" },
   responses: withErrors({
@@ -67,7 +65,6 @@ export const deckGetByIdContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
   responses: withErrors({
@@ -81,7 +78,6 @@ export const deckUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: updateDeckSchema, contentType: "application/json" },
   responses: withErrors({
@@ -95,7 +91,6 @@ export const deckDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
   responses: withErrors({
@@ -109,7 +104,6 @@ export const deckDuplicateContract = defineContract({
   method: "post",
   path: "/:id/duplicate",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: duplicateDeckSchema, contentType: "application/json" },
   responses: withErrors({
@@ -123,7 +117,6 @@ export const deckMoveContract = defineContract({
   method: "post",
   path: "/:id/move",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: moveDeckSchema, contentType: "application/json" },
   responses: withErrors({
@@ -142,7 +135,6 @@ export const deckSetLockContract = defineContract({
   method: "post",
   path: "/:id/lock",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: setDeckLockSchema, contentType: "application/json" },
   responses: withErrors({
@@ -158,7 +150,6 @@ export const deckAcquireLeaseContract = defineContract({
   method: "post",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: acquireDeckLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -172,7 +163,6 @@ export const deckRefreshLeaseContract = defineContract({
   method: "patch",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: refreshDeckLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -186,7 +176,6 @@ export const deckReleaseLeaseContract = defineContract({
   method: "delete",
   path: "/:id/lease",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: releaseDeckLeaseSchema, contentType: "application/json" },
   responses: withErrors({
@@ -202,7 +191,6 @@ export const deckGetSharesContract = defineContract({
   method: "get",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
   responses: withErrors({
@@ -216,7 +204,6 @@ export const deckShareContract = defineContract({
   method: "post",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: shareDeckSchema, contentType: "application/json" },
   responses: withErrors({
@@ -230,7 +217,6 @@ export const deckUnshareContract = defineContract({
   method: "delete",
   path: "/:id/shares/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckShareParamSchema },
   responses: withErrors({
@@ -248,7 +234,6 @@ export const deckExportArchiveContract = defineContract({
   method: "get",
   path: "/:id/archive",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
   responses: withErrors({
@@ -266,7 +251,6 @@ export const deckExportArchiveBulkContract = defineContract({
   method: "post",
   path: "/archive/bulk",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
   clientTargets: ["typescript"],
   request: { body: bulkArchiveSchema },
   responses: withErrors({

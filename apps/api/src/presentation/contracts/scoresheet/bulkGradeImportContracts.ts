@@ -21,7 +21,6 @@ export const bulkGradeImportPreviewContract = defineContract({
   method: "post",
   path: "/bulk-grade-import/preview",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { contentType: "multipart/form-data" },
   responses: withErrors({
@@ -35,7 +34,6 @@ export const bulkGradeImportCommitContract = defineContract({
   method: "post",
   path: "/bulk-grade-import/commit",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: bulkGradeCommitSchema, contentType: "application/json" },
   responses: withErrors({

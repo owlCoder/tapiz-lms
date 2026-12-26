@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IQuestionBankService } from "../src/Domain/services/knowledge/IQuestionBankService";
 import type { IQuestionTagService } from "../src/Domain/services/knowledge/IQuestionTagService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -12,32 +11,14 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// `knowledgeBankCreate`/`knowledgeBankImport` carry `requiredFeatures: ["quizzes"]` —
-// `requireFeature` (planGuard.ts) reads `c.get("planDefinitionService")`, which the real app
-// wires as global middleware (`app.ts`). Same fake/wiring pattern as `materialContracts.test.ts`.
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildApp(
   bankService: Partial<IQuestionBankService>,
   tagService?: Partial<IQuestionTagService>,
-  planFeatures: string[] = ["quizzes"],
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createBankRouter } = await import("../src/presentation/routes/knowledge/bankRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route(
     "/knowledge/banks",
     createBankRouter(bankService as IQuestionBankService, tagService as IQuestionTagService | undefined),
@@ -227,7 +208,7 @@ test("knowledgeBankImport: a schema-valid import returns the result as 201", asy
 // ── Tag routes: conditional mounting (only when tagService is provided) ───────
 
 test("knowledgeBankTagsList: when no tagService is supplied, the route does not exist (404)", async () => {
-  const app = await buildApp({ getBankDetail: async () => ({ ok: true, value: sampleBankDetail }) }, undefined);
+  const app = await buildApp({ getBankDetail: async () => ({ ok: true, value: sampleBankDetail }) });
 
   const res = await app.request("/knowledge/banks/1/tags", {
     headers: { authorization: `Bearer ${assistantToken()}` },
@@ -267,7 +248,7 @@ test("knowledgeBankTagCreate: when tagService is supplied, returns the created Q
 });
 
 test("knowledgeBankDrawByDistribution: when no tagService is supplied, the route does not exist (404)", async () => {
-  const app = await buildApp({}, undefined);
+  const app = await buildApp({});
 
   const res = await app.request("/knowledge/banks/1/draw-by-distribution", {
     method: "POST",

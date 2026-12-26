@@ -17,62 +17,6 @@
     "createAccount": "Commencer gratuitement",
     "haveAccount": "J’ai déjà un compte"
   },
-  "pricing": {
-    "badge": "tarifs",
-    "headline": "Des plans qui évoluent avec l’institution.",
-    "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
-    "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
-    "storageFeature": "{{amount}} de stockage de fichiers par faculté",
-    "storageFeatureUnlimited": "Quota de stockage personnalisé, sur devis",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Gratuit",
-        "badge": "Toujours gratuit",
-        "description": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
-        "features": [
-          "Jusqu'à 2 matières",
-          "Suivi des présences par QR",
-          "Feuilles de notes",
-          "Export PDF",
-          "Protection 2FA"
-        ],
-        "cta": "Commencer"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "dès 490 EUR",
-        "period": "par an, par faculté",
-        "badge": "Le plus populaire",
-        "description": "L’espace de travail complet pour tous les assistants et enseignants d’une faculté.",
-        "features": [
-          "Jusqu’à 10 matières",
-          "Publications et supports pédagogiques",
-          "Gestion des étudiants et des groupes",
-          "Quiz et évaluations des connaissances",
-          "Activités pratiques",
-          "Notifications",
-          "Export PDF",
-          "Messagerie universitaire dans Tapiz (Mail)",
-          "Support prioritaire"
-        ],
-        "cta": "Demander un devis"
-      },
-      "institution": {
-        "name": "Campus",
-        "price": "Sur devis",
-        "description": "Pour les facultés et universités qui pilotent l'enseignement de façon centralisée, avec des analyses sur tous les départements.",
-        "features": [
-          "Tout le plan Pro, avec un nombre de matières illimité",
-          "Analyses de l'assiduité et des résultats à l'échelle de l'établissement",
-          "Tapiz Forms pour les sondages, candidatures et retours dans tous les départements",
-          "Tapiz Docs et Tapiz Decks pour les supports et cours partagés",
-          "Rapports d'absence, export CSV et authentification unique pour tout l'établissement"
-        ],
-        "cta": "Nous contacter"
-      }
-    }
-  },
   "footer": {
     "links": {
       "login": "Se connecter",

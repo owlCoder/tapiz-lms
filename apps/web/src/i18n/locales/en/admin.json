@@ -7,17 +7,15 @@
   },
   "universities": {
     "title": "Universities",
-    "subtitle": "{{count}} {{label}} · License and plan management",
+    "subtitle": "{{count}} {{label}} · Institution management",
     "toggleOpen": "New university",
     "toggleClose": "Close",
-    "info": "Overview of all universities with data, plan and license management.",
+    "info": "Overview of all universities and their details.",
     "section": "University list",
     "columns": {
       "name": "Name",
       "short": "Short",
       "city": "City",
-      "plan": "Plan",
-      "license": "License",
       "actions": "Actions"
     },
     "empty": "No universities",
@@ -31,13 +29,7 @@
     "status": {
       "active": "Active",
       "inactive": "Inactive",
-      "licenseActive": "Active",
       "archived": "Archived"
-    },
-    "plans": {
-      "starter": "Starter",
-      "pro": "Pro",
-      "institution": "Campus"
     },
     "filters": {
       "label": "Filters:",
@@ -52,10 +44,6 @@
       "city": "City (optional)",
       "university": "University",
       "faculty": "Faculty",
-      "plan": "Plan",
-      "planExpires": "Expires (optional)",
-      "licenseExpires": "License expires (optional)",
-      "licenseActive": "License active",
       "email": "Email",
       "firstName": "First name",
       "lastName": "Last name",
@@ -76,7 +64,6 @@
     },
     "actions": {
       "edit": "Edit",
-      "license": "License",
       "logo": "Logo",
       "delete": "Delete",
       "institution": "Institution",
@@ -110,7 +97,7 @@
       "actions": "Actions"
     },
     "empty": "No assistants",
-    "info": "Overview of all assistants with search, institution change and account activation. Plan is inherited from the faculty.",
+    "info": "Overview of all assistants with search, institution change and account activation.",
     "searchPlaceholder": "Search by name or email...",
     "confirm": {
       "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
@@ -134,15 +121,13 @@
     "columns": {
       "name": "Name",
       "short": "Short",
-      "plan": "Plan",
-      "license": "License",
       "actions": "Actions"
     },
     "universityLabel": "University",
     "empty": "No faculties",
     "toggleOpen": "New faculty",
     "toggleClose": "Close",
-    "info": "Manage faculties by university - edit data, plans and licenses.",
+    "info": "Manage faculties by university and edit their details.",
     "confirm": {
       "deleteTitle": "Delete \"{{name}}\"?",
       "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost.",
@@ -256,119 +241,6 @@
       "resetPasswordClose": "Close"
     }
   },
-  "billing": {
-    "title": "Invoices",
-    "subtitle": "Issuing VAT invoices to institutions · {{count}} records",
-    "info": "Invoices are issued to legal entities (faculty/university) bound to a license. Payment by bank transfer; when you mark an invoice paid, the bound license is activated automatically.",
-    "newSection": "New invoice (draft)",
-    "listSection": "All invoices",
-    "searchPlaceholder": "Search by number, buyer, status…",
-    "empty": "No invoices.",
-    "form": {
-      "boundType": "Institution type",
-      "faculty": "Faculty",
-      "university": "University",
-      "plan": "Plan",
-      "durationDays": "Duration (days)",
-      "buyerLegalName": "Buyer legal name",
-      "buyerName": "Buyer name",
-      "buyerPib": "Tax ID (PIB)",
-      "buyerPibPlaceholder": "digits only",
-      "buyerVatId": "Vat ID",
-      "buyerAddress": "Address",
-      "buyerCity": "City",
-      "buyerEmail": "Email (for delivery)",
-      "lines": "Line items",
-      "lineDescription": "Item description",
-      "quantity": "Qty",
-      "unitPriceMinor": "Price (minor)",
-      "addLine": "Add line",
-      "paymentRef": "Payment reference",
-      "paymentRefPlaceholder": "e.g. 97 or statement no.",
-      "voidReason": "Void reason",
-      "voidReasonPlaceholder": "Justification for the credit note",
-      "titleNew": "New invoice (draft)",
-      "titleEdit": "Edit draft",
-      "subtitleNew": "Create an invoice draft",
-      "subtitleEdit": "Edit draft details",
-      "unitPriceMajor": "Price (RSD)",
-      "subtotal": "Subtotal",
-      "vat": "VAT (20%)",
-      "total": "Total",
-      "sectionBuyer": "Institution & buyer",
-      "sectionLines": "Line items",
-      "applyDiscount": "Apply {{percent}}% early-renewal discount",
-      "discountApplied": "Early-renewal discount applied ({{percent}}%)"
-    },
-    "discount": {
-      "eligibleBanner": "This institution's license qualifies for an early-renewal discount ({{percent}}% off) - renewing 60+ days before expiry. Use \"Apply discount\" on each line to reflect it in the invoice."
-    },
-    "errors": {
-      "pickInstitution": "Select an institution (faculty or university).",
-      "noLines": "Add at least one line item with a description.",
-      "generic": "Creating the draft failed.",
-      "taxFieldsRequired": "Buyer tax fields (legal name, address, PIB) are required to issue"
-    },
-    "columns": {
-      "number": "Number",
-      "buyer": "Buyer",
-      "status": "Status",
-      "total": "Total",
-      "issued": "Issued",
-      "due": "Due",
-      "actions": "Actions"
-    },
-    "statuses": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "paid": "Paid",
-      "void": "Void"
-    },
-    "actions": {
-      "createDraft": "Create draft",
-      "issue": "Issue",
-      "markPaid": "Mark paid",
-      "download": "Download PDF",
-      "void": "Void",
-      "paymentRefPrompt": "Enter payment reference:",
-      "voidPrompt": "Void reason:",
-      "edit": "Edit",
-      "saveDraft": "Save draft"
-    },
-    "toasts": {
-      "issued": "Invoice issued",
-      "paid": "Invoice marked as paid",
-      "voided": "Invoice voided",
-      "created": "Invoice draft created",
-      "updated": "Invoice draft updated",
-      "paidNoLicense": "Invoice paid, but it is not bound to an institution - license was NOT activated.",
-      "paidLicenseFailed": "Invoice paid, but license activation failed."
-    }
-  },
-  "billingUsage": {
-    "title": "Usage",
-    "subtitle": "Active students, storage usage and quota per institution - the basis for usage-based billing.",
-    "info": "Expand a university to see its faculties' current-period usage.",
-    "fields": {
-      "activeStudents": "Active students",
-      "storage": "Storage",
-      "period": "Period"
-    },
-    "empty": "Loading usage overview…",
-    "noUniversities": "No universities found.",
-    "noFaculties": "This university has no faculties yet.",
-    "errors": {
-      "generic": "Failed to load usage."
-    },
-    "forecast": {
-      "notEnoughData": "Not enough usage history yet to forecast a trend - check back after a couple of months.",
-      "eta": "At the current growth rate, storage quota will be exceeded in about {{count}} days.",
-      "alreadyExceeded": "Storage usage has already exceeded the quota.",
-      "stable": "Storage usage is stable or not growing - no quota overrun expected.",
-      "show": "Show forecast",
-      "hide": "Hide forecast"
-    }
-  },
   "departmentUsage": {
     "title": "Department Usage",
     "subtitle": "Allocated storage/seat quota and active students per department.",
@@ -376,8 +248,7 @@
     "columns": {
       "name": "Department",
       "activeStudents": "Active students",
-      "maxStorage": "Storage quota",
-      "maxSeats": "Seat quota"
+      "maxStorage": "Storage quota"
     },
     "noQuota": "Not set",
     "empty": "No departments found.",
@@ -387,73 +258,6 @@
       "generic": "Failed to load department usage."
     },
     "emptyDesc": "Departments appear here once quotas are assigned."
-  },
-  "licenses": {
-    "title": "Licenses",
-    "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",
-    "info": "Manage license issuance, delivery and lifecycle in one place. Plans are derived from active licenses, not toggled manually.",
-    "issueSection": "New license",
-    "listSection": "License list",
-    "searchPlaceholder": "Filter by status, plan, email or key...",
-    "empty": "No licenses",
-    "columns": {
-      "key": "KEY",
-      "plan": "Plan",
-      "status": "Status",
-      "recipient": "Recipient",
-      "binding": "Binding",
-      "expires": "Expires",
-      "actions": "Actions"
-    },
-    "form": {
-      "plan": "Plan",
-      "durationDays": "Duration (days)",
-      "trialDays": "Trial duration (days)",
-      "email": "Recipient email",
-      "emailPlaceholder": "recipient@institution.edu",
-      "discountNote": "Discount / note",
-      "discountPlaceholder": "e.g. partner-50, demo, upgrade",
-      "maxSubjects": "Max subjects",
-      "maxStorage": "Max storage (MB)",
-      "unlimited": "Unlimited",
-      "isTrial": "Trial license",
-      "sendEmail": "Send by email"
-    },
-    "actions": {
-      "issue": "Issue",
-      "copy": "Copy",
-      "send": "Send",
-      "deactivate": "Deactivate",
-      "reactivate": "Reactivate",
-      "revoke": "Revoke",
-      "extend30": "+30d",
-      "upgrade": "Upgrade",
-      "details": "Details",
-      "delete": "Delete"
-    },
-    "deleteTitle": "Delete license",
-    "deleteDesc": "Are you sure you want to permanently delete license {{key}}? This action cannot be undone.",
-    "labels": {
-      "trial": "trial"
-    },
-    "statuses": {
-      "unused": "Unused",
-      "active": "Active",
-      "revoked": "Revoked",
-      "expired": "Expired",
-      "deactivated": "Deactivated",
-      "none": "No license"
-    },
-    "binding": {
-      "faculty": "Faculty",
-      "university": "University"
-    },
-    "detailsSection": "License details",
-    "detailLabels": {
-      "issuedAt": "Issued",
-      "activatedAt": "Activated",
-      "discountNote": "Note"
-    }
   },
   "fm": {
     "assistantForm": {
@@ -594,45 +398,6 @@
         }
       }
     },
-    "license": {
-      "title": "License",
-      "subtitle": "Review the current faculty plan and activate a new license key when needed.",
-      "info": "The faculty plan is derived from the active license. Entering a valid key immediately refreshes the effective plan.",
-      "panelTitle": "Current license",
-      "panelSubtitle": "Plan and access are derived from the active license key.",
-      "fields": {
-        "plan": "Plan",
-        "status": "Status",
-        "expires": "Expires",
-        "graceUntil": "Grace until",
-        "currentKey": "Current license key",
-        "activationId": "Activation ID",
-        "key": "Enter license key"
-      },
-      "activate": "Activate license",
-      "activateError": "License activation failed.",
-      "activateSuccess": "License activated successfully.",
-      "idActivationText": "The activation ID is a unique identifier used when the licence was applied to your account or institution. Share it with support if they ask for it.",
-      "earlyRenewalBanner": "Renew now and save {{percent}}% - your license expires on {{date}}, which qualifies for our early-renewal discount."
-    },
-    "costDashboard": {
-      "title": "Cost Dashboard",
-      "subtitle": "Plan price, storage usage and license seats for your faculty in one place.",
-      "info": "Costs are aggregated from the active plan, storage usage and license seat limits.",
-      "overviewTitle": "Cost Dashboard",
-      "loading": "Loading cost summary...",
-      "planPrice": "Plan price",
-      "perMonth": "month",
-      "storageUsed": "Storage used",
-      "seatsUsed": "Seats used",
-      "storageMeter": "Storage",
-      "seatsMeter": "License seats",
-      "unlimited": "Unlimited",
-      "caveat": "License seats reflect subjects created against the active license's seat limit. No overage cost is calculated - usage is shown alongside its quota only.",
-      "errors": {
-        "generic": "Failed to load cost summary."
-      }
-    },
     "departments": {
       "info": "Manage departments and chairs - create, view and delete organizational units of the faculty.",
       "columns": {
@@ -664,16 +429,13 @@
       "quota": {
         "action": "Quota",
         "title": "Department quota",
-        "subtitle": "{{name}} - storage and license seats carved out of the faculty's overall quota",
+        "subtitle": "{{name}} - storage set aside for the department",
         "maxStorageGb": "Max storage (GB)",
         "maxStorageGbPlaceholder": "Empty = no department limit",
-        "maxLicenseSeats": "Max license seats",
-        "maxLicenseSeatsPlaceholder": "Empty = no department limit",
         "save": "Save",
         "cancel": "Cancel",
         "toastSaved": "Department quota saved",
-        "toastError": "Failed to save department quota",
-        "errorExceedsFaculty": "Sum of department quotas would exceed the faculty's own plan/license quota."
+        "toastError": "Failed to save department quota"
       },
       "subjectAssignment": {
         "action": "Subjects",
@@ -761,7 +523,7 @@
     "healthScore": {
       "loading": "Computing health score...",
       "title": "Institution health score",
-      "subtitle": "A single 0-100 score summarizing how healthy your faculty looks right now, based on attendance, grades, activity, and license usage.",
+      "subtitle": "A single 0-100 score summarizing how healthy your faculty looks right now, based on attendance, grades and activity.",
       "bandGreen": "Healthy",
       "bandYellow": "Needs attention",
       "bandRed": "At risk",
@@ -771,8 +533,6 @@
       "gradesDetail": "Pass rate across graded scoresheet columns",
       "activity": "Activity",
       "activityDetail": "Assistant login recency + platform usage",
-      "licenseUtilization": "License usage",
-      "licenseUtilizationDetail": "Subjects used vs. licensed seat limit",
       "noData": "No data yet"
     }
   },
@@ -821,53 +581,45 @@
     "searchPlaceholder": "Search posts...",
     "noResults": "No posts match your search."
   },
-  "plans": {
-    "title": "Plans",
-    "subtitle": "Manage subscription plans and features",
-    "info": "Here you can change a plan label and which features it includes. Changes apply immediately to all users on that plan.",
+  "dataQuality": {
+    "title": "Data Quality Exception Center",
+    "subtitle": "Diagnostics with explicit exception status.",
+    "exceptions": "Exceptions",
+    "empty": "No exceptions.",
+    "resolutionPrompt": "Add a short explanation for this change.",
+    "resolutionLabel": "Note",
+    "resolutionPlaceholder": "What was checked or changed?",
+    "resolveTitle": "Resolve exception",
+    "ignoreTitle": "Ignore exception",
+    "myFaculty": "My faculty",
+    "lastRun": "Last scan: {{status}} · {{count}} exceptions",
+    "universityPlaceholder": "University",
+    "facultyPlaceholder": "Faculty",
+    "universityLabel": "University",
+    "facultyLabel": "Faculty",
+    "chooseUniversity": "Choose a university",
+    "chooseUniversityFirst": "Choose a university first",
+    "loadingUniversities": "Loading universities…",
+    "loadingFaculties": "Loading faculties…",
+    "noFaculties": "No faculties for this institution",
+    "allFaculties": "Whole institution",
     "columns": {
-      "name": "Name",
-      "label": "Display label",
-      "features": "Features",
-      "maxSubjects": "Max subjects",
-      "maxStorage": "Max storage",
+      "check": "Check",
+      "entity": "Entity",
+      "severity": "Severity",
+      "status": "Status",
+      "lastSeen": "Last seen",
       "actions": "Actions"
     },
-    "unlimited": "Unlimited",
-    "editTitle": "Edit Plan",
-    "featureSection": "Included Features",
-    "labelField": "Plan label (display)",
-    "maxSubjectsField": "Max subjects (empty = unlimited)",
-    "maxStorageField": "Max storage in MB (empty = unlimited)",
-    "save": "Save",
-    "cancel": "Cancel",
-    "loading": "Loading...",
-    "empty": "No plans found",
-    "toastUpdated": "Plan updated successfully.",
-    "toastUpdateError": "Failed to update plan.",
-    "features": {
-      "qr_attendance": "QR Attendance",
-      "score_sheets": "Score Sheets",
-      "pdf_export": "PDF Export",
-      "two_fa": "Two-Factor Auth",
-      "materials": "Materials",
-      "posts": "Posts",
-      "notifications": "Notifications",
-      "analytics": "Analytics",
-      "quizzes": "Quizzes",
-      "practical_activities": "Practical Activities",
-      "forms": "Forms",
-      "csv_export": "CSV Export",
-      "documents": "Documents",
-      "absence_reports": "Absence Reports",
-      "admin_panel": "Admin Panel",
-      "sso": "SSO",
-      "sla": "SLA",
-      "mail": "Mail",
-      "all": "All (unlimited)"
+    "actions": {
+      "run": "Run scan",
+      "acknowledge": "Acknowledge",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
     }
   },
-  "dataQuality": { "title": "Data Quality Exception Center", "subtitle": "Diagnostics with explicit exception status.", "exceptions": "Exceptions", "empty": "No exceptions.", "resolutionPrompt": "Add a short explanation for this change.", "resolutionLabel": "Note", "resolutionPlaceholder": "What was checked or changed?", "resolveTitle": "Resolve exception", "ignoreTitle": "Ignore exception", "myFaculty": "My faculty", "lastRun": "Last scan: {{status}} · {{count}} exceptions", "universityPlaceholder": "University", "facultyPlaceholder": "Faculty", "universityLabel": "University", "facultyLabel": "Faculty", "chooseUniversity": "Choose a university", "chooseUniversityFirst": "Choose a university first", "loadingUniversities": "Loading universities…", "loadingFaculties": "Loading faculties…", "noFaculties": "No faculties for this institution", "allFaculties": "Whole institution", "columns": { "check": "Check", "entity": "Entity", "severity": "Severity", "status": "Status", "lastSeen": "Last seen", "actions": "Actions" }, "actions": { "run": "Run scan", "acknowledge": "Acknowledge", "resolve": "Resolve", "reopen": "Reopen", "cancel": "Cancel", "confirm": "Confirm" } },
   "integrationCatalog": {
     "title": "Integration catalog",
     "subtitle": "See what connects to Tapiz, what is built in, and whether each capability is ready.",
@@ -877,10 +629,30 @@
     "connectionLabel": "Connection",
     "capabilitiesLabel": "What this enables",
     "lastCheck": "Checked {{value}}",
-    "kinds": { "external_provider": "External service", "built_in_export": "Built in" },
-    "configurationStates": { "configured": "Configured", "not_configured": "Needs setup", "not_applicable": "Not required", "unknown": "Unknown" },
-    "connectionStates": { "connected": "Connected", "degraded": "Degraded", "disconnected": "Disconnected", "not_configured": "Not connected", "not_applicable": "No connection needed", "unknown": "Unknown" },
-    "healthStates": { "operational": "Healthy", "degraded": "Degraded", "unavailable": "Unavailable", "unknown": "Not checked" },
+    "kinds": {
+      "external_provider": "External service",
+      "built_in_export": "Built in"
+    },
+    "configurationStates": {
+      "configured": "Configured",
+      "not_configured": "Needs setup",
+      "not_applicable": "Not required",
+      "unknown": "Unknown"
+    },
+    "connectionStates": {
+      "connected": "Connected",
+      "degraded": "Degraded",
+      "disconnected": "Disconnected",
+      "not_configured": "Not connected",
+      "not_applicable": "No connection needed",
+      "unknown": "Unknown"
+    },
+    "healthStates": {
+      "operational": "Healthy",
+      "degraded": "Degraded",
+      "unavailable": "Unavailable",
+      "unknown": "Not checked"
+    },
     "sections": {
       "externalEyebrow": "External services",
       "externalTitle": "Providers configured for Tapiz",
@@ -899,9 +671,57 @@
     },
     "emptyTitle": "No integrations in this section",
     "emptyDescription": "There is nothing to configure or monitor here yet.",
-    "providers": { "email": { "name": "Email delivery", "description": "Sends platform notifications and transactional email." }, "storage": { "name": "File storage", "description": "Stores files uploaded and generated by the platform." }, "pdf": { "name": "PDF export service", "description": "Creates supported PDF exports from Tapiz data." }, "excel": { "name": "Spreadsheet export service", "description": "Creates spreadsheet exports for supported reports." }, "calendar": { "name": "Calendar export", "description": "Exports Tapiz dates as a calendar feed without an external provider." } },
-    "capabilities": { "email": { "delivery": "Send platform email" }, "storage": { "files": "Read and store platform files" }, "exports": { "pdf": "Generate PDF exports", "spreadsheets": "Generate spreadsheet exports", "calendar": "Export calendar dates" } },
-    "errors": { "service_unreachable": "Service unreachable", "not_configured": "Provider is not configured", "readiness_failed": "Readiness check failed", "readiness_unavailable": "Readiness check unavailable", "smtp_unreachable": "Email service is unreachable", "provider_unreachable": "Provider is unreachable", "probe_failed": "Health probe failed", "db_fallback": "Using database fallback", "service_responding": "Service responding", "local_ics_export": "Built-in export", "responding": "Responding", "connected": "Connected", "smtp_reachable": "Email service reachable", "provider_reachable": "Provider reachable" }
+    "providers": {
+      "email": {
+        "name": "Email delivery",
+        "description": "Sends platform notifications and transactional email."
+      },
+      "storage": {
+        "name": "File storage",
+        "description": "Stores files uploaded and generated by the platform."
+      },
+      "pdf": {
+        "name": "PDF export service",
+        "description": "Creates supported PDF exports from Tapiz data."
+      },
+      "excel": {
+        "name": "Spreadsheet export service",
+        "description": "Creates spreadsheet exports for supported reports."
+      },
+      "calendar": {
+        "name": "Calendar export",
+        "description": "Exports Tapiz dates as a calendar feed without an external provider."
+      }
+    },
+    "capabilities": {
+      "email": {
+        "delivery": "Send platform email"
+      },
+      "storage": {
+        "files": "Read and store platform files"
+      },
+      "exports": {
+        "pdf": "Generate PDF exports",
+        "spreadsheets": "Generate spreadsheet exports",
+        "calendar": "Export calendar dates"
+      }
+    },
+    "errors": {
+      "service_unreachable": "Service unreachable",
+      "not_configured": "Provider is not configured",
+      "readiness_failed": "Readiness check failed",
+      "readiness_unavailable": "Readiness check unavailable",
+      "smtp_unreachable": "Email service is unreachable",
+      "provider_unreachable": "Provider is unreachable",
+      "probe_failed": "Health probe failed",
+      "db_fallback": "Using database fallback",
+      "service_responding": "Service responding",
+      "local_ics_export": "Built-in export",
+      "responding": "Responding",
+      "connected": "Connected",
+      "smtp_reachable": "Email service reachable",
+      "provider_reachable": "Provider reachable"
+    }
   },
   "apiKeys": {
     "title": "API Keys",

@@ -137,14 +137,14 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
 
     subjectCreate: async (c, { body }) => {
       const user = c.get("user");
-      const result = await svc.create(user.sub, body, user.plan);
+      const result = await svc.create(user.sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectCreateContract, 201, result.value);
     },
 
     subjectCreateFromTemplate: async (c, { body }) => {
       const user = c.get("user");
-      const result = await subjectTemplateService.createFromTemplate(user.sub, body, user.plan);
+      const result = await subjectTemplateService.createFromTemplate(user.sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectCreateFromTemplateContract, 201, result.value);
     },
@@ -163,7 +163,7 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
 
     subjectActivate: async (c, { params }) => {
       const user = c.get("user");
-      const result = await svc.activate(user.sub, params.id, user.plan);
+      const result = await svc.activate(user.sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectActivateContract, 200, { message: "Predmet aktiviran" });
     },

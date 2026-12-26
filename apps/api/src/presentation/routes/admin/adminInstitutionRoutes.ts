@@ -17,8 +17,6 @@ import {
   adminInstitutionDeleteUniversityContract,
   adminInstitutionListChairsByDepartmentContract,
   adminInstitutionListDepartmentsByFacultyContract,
-  adminInstitutionSetFacultyLicenseContract,
-  adminInstitutionSetUniversityLicenseContract,
   adminInstitutionUpdateChairContract,
   adminInstitutionUpdateDepartmentContract,
   adminInstitutionUpdateFacultyContract,
@@ -81,10 +79,6 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
       return respond(c, adminInstitutionUpdateUniversityContract, 200, result.value);
     },
 
-    adminInstitutionSetUniversityLicense: (c) =>
-      respond(c, adminInstitutionSetUniversityLicenseContract, 410, {
-        message: "Ručno postavljanje plana je ukinuto. Koristite /api/admin/licenses.",
-      }),
 
     adminInstitutionDeleteUniversity: async (c, { params }) => {
       const result = await svc.deleteUniversity(params.id);
@@ -137,10 +131,6 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
       return respond(c, adminInstitutionUpdateFacultyContract, 200, result.value);
     },
 
-    adminInstitutionSetFacultyLicense: (c) =>
-      respond(c, adminInstitutionSetFacultyLicenseContract, 410, {
-        message: "Ručno postavljanje plana je ukinuto. Koristite /api/admin/licenses.",
-      }),
 
     adminInstitutionDeleteFaculty: async (c, { params }) => {
       const result = await svc.deleteFaculty(params.id);

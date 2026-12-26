@@ -9,7 +9,6 @@ export const myActivityLogContract = defineContract({
   method: "get",
   path: "/my",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: activityLogQuerySchema },
   responses: withErrors({
@@ -23,7 +22,6 @@ export const facultyActivityLogContract = defineContract({
   method: "get",
   path: "/faculty",
   security: { type: "bearer", roles: ["faculty_manager"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: activityLogQuerySchema },
   responses: withErrors({

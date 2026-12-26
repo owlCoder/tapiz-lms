@@ -17,62 +17,6 @@
     "createAccount": "Start for free",
     "haveAccount": "I already have an account"
   },
-  "pricing": {
-    "badge": "pricing",
-    "headline": "Plans that scale with the institution.",
-    "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
-    "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
-    "storageFeature": "{{amount}} file storage per faculty",
-    "storageFeatureUnlimited": "Custom file storage quota, per agreement",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Free",
-        "badge": "Always free",
-        "description": "Everything you need for one subject or piloting the system.",
-        "features": [
-          "Up to 2 subjects",
-          "QR attendance tracking",
-          "Score sheets",
-          "PDF export",
-          "2FA protection"
-        ],
-        "cta": "Get started"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "from 490 EUR",
-        "period": "per year, per faculty",
-        "badge": "Most popular",
-        "description": "The complete workspace for every assistant and teacher at one faculty.",
-        "features": [
-          "Up to 10 subjects",
-          "Teaching posts and materials",
-          "Student and group management",
-          "Quizzes and knowledge checks",
-          "Practical activities",
-          "Notifications",
-          "PDF export",
-          "University email inside Tapiz (Mail)",
-          "Priority support"
-        ],
-        "cta": "Request a quote"
-      },
-      "institution": {
-        "name": "Campus",
-        "price": "Custom pricing",
-        "description": "For faculties and universities that run teaching centrally, with analytics across every department.",
-        "features": [
-          "Everything in Pro, with unlimited subjects",
-          "Institution-wide analytics on attendance and results",
-          "Tapiz Forms for surveys, applications and feedback across departments",
-          "Tapiz Docs and Tapiz Decks for shared teaching materials and lectures",
-          "Absence reports, CSV export and single sign-on for the whole institution"
-        ],
-        "cta": "Contact us"
-      }
-    }
-  },
   "footer": {
     "links": {
       "login": "Sign in",

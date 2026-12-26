@@ -39,7 +39,6 @@ export const materialGetBySubjectGroupedContract = defineContract({
   method: "get",
   path: "/subject/:subjectId/grouped",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -53,7 +52,6 @@ export const materialGetBySubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, query: materialListQuerySchema },
   responses: withErrors({
@@ -73,7 +71,6 @@ export const materialGetAttachmentDownloadUrlContract = defineContract({
   method: "get",
   path: "/attachments/:attachmentId/download",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attachmentIdParamSchema },
   responses: withErrors({
@@ -87,7 +84,6 @@ export const materialGetByIdContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
@@ -101,7 +97,6 @@ export const materialCreateContract = defineContract({
   method: "post",
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["materials"],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, body: createMaterialBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -115,7 +110,6 @@ export const materialUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema, body: updateMaterialBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -129,7 +123,6 @@ export const materialReorderContract = defineContract({
   method: "post",
   path: "/reorder",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderMaterialsBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -143,7 +136,6 @@ export const materialScheduleContract = defineContract({
   method: "patch",
   path: "/:id/schedule",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["materials"],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema, body: scheduleMaterialBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -157,7 +149,6 @@ export const materialDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
@@ -171,7 +162,6 @@ export const materialDeleteAttachmentContract = defineContract({
   method: "delete",
   path: "/:id/attachments/:attachmentId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: materialIdParamSchema.merge(attachmentIdParamSchema) },
   responses: withErrors({
@@ -185,7 +175,6 @@ export const materialCreatePublicTokenContract = defineContract({
   method: "post",
   path: "/:id/public-token",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema, body: createMaterialPublicTokenBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -199,7 +188,6 @@ export const materialGetPublicTokenContract = defineContract({
   method: "get",
   path: "/:id/public-token",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
@@ -213,7 +201,6 @@ export const materialRevokePublicTokenContract = defineContract({
   method: "delete",
   path: "/:id/public-token",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
   responses: withErrors({
@@ -231,7 +218,6 @@ export const materialDownloadArchiveContract = defineContract({
   method: "get",
   path: "/subject/:subjectId/archive",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -269,7 +255,6 @@ export const publicMaterialGetContract = defineContract({
   method: "get",
   path: "/:token",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialPublicTokenParamSchema },
   responses: withErrors({
@@ -288,7 +273,6 @@ export const publicMaterialDownloadContract = defineContract({
   method: "get",
   path: "/:token/attachments/:attachmentId/download",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialPublicTokenParamSchema.merge(attachmentIdParamSchema) },
   responses: withErrors({

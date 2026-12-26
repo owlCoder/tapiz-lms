@@ -18,7 +18,6 @@ export const createSlotContract = defineContract({
   method: "post",
   path: "/slots",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createSlotBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -32,7 +31,6 @@ export const listSlotsContract = defineContract({
   method: "get",
   path: "/slots",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: upcomingQuerySchema },
   responses: withErrors({
@@ -46,7 +44,6 @@ export const getSlotBookingsContract = defineContract({
   method: "get",
   path: "/slots/:slotId/bookings",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: slotIdParamSchema },
   responses: withErrors({
@@ -60,7 +57,6 @@ export const updateSlotContract = defineContract({
   method: "patch",
   path: "/slots/:slotId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateSlotBodySchema, contentType: "application/json", params: slotIdParamSchema },
   responses: withErrors({
@@ -74,7 +70,6 @@ export const deleteSlotContract = defineContract({
   method: "delete",
   path: "/slots/:slotId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: slotIdParamSchema },
   responses: withErrors({
@@ -90,7 +85,6 @@ export const listBySubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -104,7 +98,6 @@ export const bookSlotContract = defineContract({
   method: "post",
   path: "/slots/:slotId/book",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: bookSlotBodySchema, contentType: "application/json", params: slotIdParamSchema },
   responses: withErrors({
@@ -118,7 +111,6 @@ export const cancelBookingContract = defineContract({
   method: "delete",
   path: "/slots/:slotId/book",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: slotIdParamSchema },
   responses: withErrors({
@@ -132,7 +124,6 @@ export const myBookingsContract = defineContract({
   method: "get",
   path: "/my-bookings",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({

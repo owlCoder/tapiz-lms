@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IPostService } from "../src/Domain/services/post/IPostService";
 import type { IPostTemplateService } from "../src/Domain/services/post/IPostTemplateService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -12,29 +11,14 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildApp(
   postService: Partial<IPostService>,
-  planFeatures: string[] = ["posts"],
   postTemplateService: Partial<IPostTemplateService> = {},
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createPostRouter } = await import("../src/presentation/routes/post/postRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route("/posts", createPostRouter(
     postService as IPostService,
     postTemplateService as IPostTemplateService,
@@ -218,18 +202,6 @@ test("postGetById: a schema-valid published post is returned as 200", async () =
 
 // ── postCreate ───────────────────────────────────────────────────────────────
 
-test("postCreate: an assistant without the `posts` feature is rejected with 403", async () => {
-  const app = await buildApp({ create: async () => ({ ok: true, value: samplePostModel }) }, []);
-
-  const res = await app.request("/posts/subject/5", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ title: "Hello", content: "Body" }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("postCreate: an invalid body (missing required fields) is rejected with 400 before reaching the service", async () => {
   const app = await buildApp({
     create: async () => ({ ok: true, value: samplePostModel }),
@@ -372,18 +344,6 @@ test("postUpdate: a schema-valid partial update returns 200 with the updated mod
 
 // ── postSchedule ─────────────────────────────────────────────────────────────
 
-test("postSchedule: without the `posts` feature is rejected with 403", async () => {
-  const app = await buildApp({ schedule: async () => ({ ok: true, value: samplePostModel }) }, []);
-
-  const res = await app.request("/posts/10/schedule", {
-    method: "PATCH",
-    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ publishAt: "2026-02-01T00:00:00.000Z" }),
-  });
-
-  assert.equal(res.status, 403);
-});
-
 test("postSchedule: a schema-valid body returns 200 with the scheduled model", async () => {
   const app = await buildApp({
     schedule: async () => ({ ok: true, value: samplePostModel }),
@@ -505,7 +465,7 @@ const sampleTemplate = {
 };
 
 test("postTemplateList: an assistant gets a schema-valid list as 200", async () => {
-  const app = await buildApp({}, ["posts"], {
+  const app = await buildApp({}, {
     list: async () => ({ ok: true, value: [sampleTemplate] }),
   });
 
@@ -525,7 +485,6 @@ test("postTemplateList: `/posts/templates` is not shadowed by `GET /posts/:id`",
   let getByIdCalled = false;
   const app = await buildApp(
     { getById: async () => { getByIdCalled = true; return { ok: true, value: samplePostDetail }; } },
-    ["posts"],
     { list: async () => ({ ok: true, value: [] }) },
   );
 
@@ -539,7 +498,7 @@ test("postTemplateList: `/posts/templates` is not shadowed by `GET /posts/:id`",
 });
 
 test("postTemplateCreate: a schema-valid body is created as 201", async () => {
-  const app = await buildApp({}, ["posts"], {
+  const app = await buildApp({}, {
     create: async () => ({ ok: true, value: sampleTemplate }),
   });
 
@@ -553,7 +512,7 @@ test("postTemplateCreate: a schema-valid body is created as 201", async () => {
 });
 
 test("postTemplateCreate: a body without content is rejected with 400", async () => {
-  const app = await buildApp({}, ["posts"], {
+  const app = await buildApp({}, {
     create: async () => ({ ok: true, value: sampleTemplate }),
   });
 
@@ -571,7 +530,7 @@ test("postTemplateUpdate: another assistant's template surfaces as 404, not 403"
   // indistinguishable from a missing one — and must stay that way in the response.
   const { ErrCode } = await import("../src/shared/result");
   const { MessageCode } = await import("../src/shared/errorCode");
-  const app = await buildApp({}, ["posts"], {
+  const app = await buildApp({}, {
     update: async () => ErrCode(MessageCode.POST_TEMPLATE_NOT_FOUND),
   });
 
@@ -587,7 +546,7 @@ test("postTemplateUpdate: another assistant's template surfaces as 404, not 403"
 });
 
 test("postTemplateDelete: a successful delete returns { ok: true }", async () => {
-  const app = await buildApp({}, ["posts"], {
+  const app = await buildApp({}, {
     delete: async () => ({ ok: true, value: undefined }),
   });
 

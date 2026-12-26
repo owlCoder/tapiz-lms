@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IQuizService } from "../src/Domain/services/knowledge/IQuizService";
 import type { IQuizAvailabilityService } from "../src/Domain/services/knowledge/IQuizAvailabilityService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 import type { IQuizReadRepository } from "../src/Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type {
   IQuizTeamWindowRepository,
@@ -18,16 +17,6 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildApp(
   availabilityService: Partial<IQuizAvailabilityService>,
   quizService: Partial<IQuizService> = {},
@@ -36,10 +25,6 @@ async function buildApp(
   const { createQuizRouter } = await import("../src/presentation/routes/knowledge/quizRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(["quizzes"]));
-    await next();
-  });
   app.route(
     "/knowledge/quizzes",
     createQuizRouter(quizService as IQuizService, availabilityService as IQuizAvailabilityService),

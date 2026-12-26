@@ -35,7 +35,6 @@ export const practicalBySubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: anyAuthenticatedSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
   responses: withErrors({
@@ -49,7 +48,6 @@ export const practicalDetailContract = defineContract({
   method: "get",
   path: "/:activityId",
   security: anyAuthenticatedSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
@@ -63,7 +61,6 @@ export const practicalCreateContract = defineContract({
   method: "post",
   path: "/subject/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: ["practical_activities"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: createPracticalBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -77,7 +74,6 @@ export const practicalUpdateContract = defineContract({
   method: "patch",
   path: "/:activityId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema, body: updatePracticalBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -91,7 +87,6 @@ export const practicalDeleteContract = defineContract({
   method: "delete",
   path: "/:activityId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
@@ -105,7 +100,6 @@ export const practicalAttachmentDeleteContract = defineContract({
   method: "delete",
   path: "/:activityId/attachments/:attachmentId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityAttachmentIdParamSchema },
   responses: withErrors({
@@ -119,7 +113,6 @@ export const practicalAttachmentDownloadContract = defineContract({
   method: "get",
   path: "/attachments/:attachmentId/download",
   security: anyAuthenticatedSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attachmentIdParamSchema },
   responses: withErrors({

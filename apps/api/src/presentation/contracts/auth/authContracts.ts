@@ -30,7 +30,6 @@ const registerContract = defineContract({
   method: "post",
   path: "/register",
   security: { type: "optionalBearer" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: registerStudentSchema, contentType: "application/json" },
   responses: withErrors({
@@ -44,7 +43,6 @@ export const loginContract = defineContract({
   method: "post",
   path: "/login",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: loginSchema, contentType: "application/json" },
   responses: {
@@ -60,7 +58,6 @@ export const unlockSessionContract = defineContract({
   method: "post",
   path: "/unlock-session",
   security: { type: "bearer", roles: ["assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: z.object({ password: z.string().min(1) }), contentType: "application/json" },
   responses: withErrors({ 200: { json: z.object({ ok: z.literal(true) }) } }, [400, 401, 403]),
@@ -72,7 +69,6 @@ export const verify2faContract = defineContract({
   method: "post",
   path: "/verify-2fa",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: verify2faSchema, contentType: "application/json" },
   responses: withErrors({
@@ -86,7 +82,6 @@ export const twoFAStatusContract = defineContract({
   method: "get",
   path: "/2fa-status",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -100,7 +95,6 @@ const toggle2faContract = defineContract({
   method: "post",
   path: "/toggle-2fa",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: toggle2faSchema, contentType: "application/json" },
   responses: withErrors({
@@ -114,7 +108,6 @@ const resetStudentPasswordContract = defineContract({
   method: "post",
   path: "/reset-student-password",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: resetStudentPasswordSchema, contentType: "application/json" },
   responses: withErrors({
@@ -128,7 +121,6 @@ const approveStudentContract = defineContract({
   method: "patch",
   path: "/approve-student/:id",
   security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -142,7 +134,6 @@ const approveStudentsContract = defineContract({
   method: "post",
   path: "/approve-students",
   security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     body: z.object({
@@ -162,7 +153,6 @@ const changePasswordContract = defineContract({
   method: "post",
   path: "/change-password",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: changePasswordSchema, contentType: "application/json" },
   responses: withErrors({
@@ -176,7 +166,6 @@ const changePasswordAssistantContract = defineContract({
   method: "post",
   path: "/change-password-assistant",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: changePasswordSchema, contentType: "application/json" },
   responses: withErrors({
@@ -190,7 +179,6 @@ export const getAssistantProfileContract = defineContract({
   method: "get",
   path: "/assistant-profile",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -204,7 +192,6 @@ const updateAssistantProfileContract = defineContract({
   method: "patch",
   path: "/assistant-profile",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateAssistantProfileSchema, contentType: "application/json" },
   responses: withErrors({
@@ -218,7 +205,6 @@ export const getAssistantEmailPreferencesContract = defineContract({
   method: "get",
   path: "/assistant-email-preferences",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -237,7 +223,6 @@ export const getStudentEmailPreferencesContract = defineContract({
   method: "get",
   path: "/student-email-preferences",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -251,7 +236,6 @@ const updateStudentEmailPreferencesContract = defineContract({
   method: "patch",
   path: "/student-email-preferences",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateStudentEmailPreferencesSchema, contentType: "application/json" },
   responses: withErrors({
@@ -265,7 +249,6 @@ const updateAssistantEmailPreferencesContract = defineContract({
   method: "patch",
   path: "/assistant-email-preferences",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateAssistantEmailPreferencesSchema, contentType: "application/json" },
   responses: withErrors({
@@ -280,7 +263,6 @@ export const getAssistantSessionLockContract = defineContract({
   method: "get",
   path: "/assistant-session-lock",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -294,7 +276,6 @@ const updateAssistantSessionLockContract = defineContract({
   method: "patch",
   path: "/assistant-session-lock",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateAssistantSessionLockSchema, contentType: "application/json" },
   responses: withErrors({
@@ -308,7 +289,6 @@ const deactivateAccountContract = defineContract({
   method: "post",
   path: "/deactivate-account",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: deactivateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -322,7 +302,6 @@ export const getStudentProfileContract = defineContract({
   method: "get",
   path: "/student-profile",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -336,7 +315,6 @@ const updateStudentProfileContract = defineContract({
   method: "patch",
   path: "/student-profile",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateStudentProfileSchema, contentType: "application/json" },
   responses: withErrors({
@@ -350,7 +328,6 @@ const deactivateStudentAccountContract = defineContract({
   method: "post",
   path: "/deactivate-student-account",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: deactivateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -364,7 +341,6 @@ export const refreshContract = defineContract({
   method: "post",
   path: "/refresh",
   security: { type: "optionalBearer" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: refreshSessionSchema, contentType: "application/json" },
   responses: withErrors({
@@ -378,7 +354,6 @@ export const listActiveSessionsContract = defineContract({
   method: "get",
   path: "/sessions",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({ 200: { json: z.array(activeSessionSchema) } }, [401, 403]),
@@ -390,7 +365,6 @@ const revokeActiveSessionContract = defineContract({
   method: "delete",
   path: "/sessions/:id",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sessionFamilyParamSchema },
   responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
@@ -402,7 +376,6 @@ const revokeOtherActiveSessionsContract = defineContract({
   method: "post",
   path: "/sessions/revoke-others",
   security: { type: "bearer", roles: ["student", "assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({ 200: { json: successEnvelopeSchema() } }, [400, 401, 403]),
@@ -414,7 +387,6 @@ export const getAdminProfileContract = defineContract({
   method: "get",
   path: "/admin-profile",
   security: { type: "bearer", roles: ["super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -428,7 +400,6 @@ const requestPasswordResetContract = defineContract({
   method: "post",
   path: "/request-password-reset",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: requestPasswordResetSchema, contentType: "application/json" },
   responses: {
@@ -443,7 +414,6 @@ const confirmPasswordResetContract = defineContract({
   method: "post",
   path: "/confirm-password-reset",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: confirmPasswordResetSchema, contentType: "application/json" },
   responses: {

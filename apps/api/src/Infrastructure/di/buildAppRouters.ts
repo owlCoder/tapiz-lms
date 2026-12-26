@@ -41,12 +41,6 @@ import { createDocumentRouter } from "../../presentation/routes/documents/docume
 import { createDocumentFolderRouter } from "../../presentation/routes/documents/documentFolderRoutes";
 import { createDeckRouter } from "../../presentation/routes/decks/deckRoutes";
 import { createDeckFolderRouter } from "../../presentation/routes/decks/deckFolderRoutes";
-import { createPlanRouter } from "../../presentation/routes/plan/planRoutes";
-import { createAdminLicenseRouter } from "../../presentation/routes/admin/adminLicenseRoutes";
-import { createAdminPlanRouter } from "../../presentation/routes/admin/adminPlanRoutes";
-import { createLicenseRouter } from "../../presentation/routes/license/licenseRoutes";
-import { createBillingRouter } from "../../presentation/routes/billing/billingRoutes";
-import { createBillingUsageSnapshotCronRouter } from "../../presentation/routes/billing/billingUsageSnapshotCronRoutes";
 import { createMailboxRouter } from "../../presentation/routes/mailbox/mailboxRoutes";
 import { createStorageSettingsRouter } from "../../presentation/routes/storageSettings/storageSettingsRoutes";
 import { createExamRouter } from "../../presentation/routes/exam/examRoutes";
@@ -179,15 +173,6 @@ export function buildAppRouters(
     deckFolders: createDeckFolderRouter(services.deckFolderService),
     mediaLibrary: createMediaLibraryRouter(
       new MediaLibraryService(services.subjectService, services.inlineImageService),
-    ),
-    plans: createPlanRouter(services.planDefinitionService),
-    adminLicenses: createAdminLicenseRouter(services.licenseService),
-    adminPlans: createAdminPlanRouter(services.planDefinitionService),
-    licenses: createLicenseRouter(services.licenseService),
-    billing: createBillingRouter(services.invoiceService),
-    billingUsageSnapshotCron: createBillingUsageSnapshotCronRouter(
-      services.invoiceService,
-      services.invoiceDunningService,
     ),
     mailbox: createMailboxRouter(services.mailboxClient),
     storageSettings: createStorageSettingsRouter(

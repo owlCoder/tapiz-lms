@@ -15,7 +15,6 @@ export const integrationGradesContract = defineContract({
   method: "get",
   path: "/grades",
   security: { type: "apiKey", scope: "grades:read" },
-  requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationGradesQuerySchema },
   responses: withErrors({
@@ -36,7 +35,6 @@ export const integrationGradesExportContract = defineContract({
   method: "get",
   path: "/grades/export",
   security: { type: "apiKey", scope: "grades:read" },
-  requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationGradesExportQuerySchema },
   responses: withErrors({
@@ -50,7 +48,6 @@ export const integrationStudentsContract = defineContract({
   method: "get",
   path: "/students",
   security: { type: "apiKey", scope: "students:read" },
-  requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationStudentsQuerySchema },
   responses: withErrors({
@@ -64,7 +61,6 @@ export const integrationChangelogContract = defineContract({
   method: "get",
   path: "/meta/changelog",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({ 200: { json: apiContractChangelogSchema } }, [500]),

@@ -9,7 +9,6 @@ import type { IUniversityRepository } from "../../../Domain/repositories/institu
 import type { AdminProfileDto, AdminTotpConfirmResult } from "../../../Domain/services/auth/IAuthService";
 import type { IAdminAuthService } from "../../../Domain/services/auth/IAdminAuthService";
 import type { ITokenService } from "../../../Domain/services/auth/token/ITokenService";
-import type { PlanService } from "../plan/PlanService";
 
 export type { IAdminAuthService };
 
@@ -21,7 +20,6 @@ export class AdminAuthService implements IAdminAuthService {
     private readonly facultyRepo: IFacultyRepository,
     private readonly universityRepo: IUniversityRepository,
     private readonly tokenService: ITokenService,
-    private readonly planService: PlanService,
   ) {}
 
   async getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>> {
@@ -65,40 +63,27 @@ export class AdminAuthService implements IAdminAuthService {
       ]);
       if (!fmResult.ok || !fmResult.value) return ErrCode(MessageCode.MANAGER_NOT_FOUND);
       const fm = fmResult.value;
-      let fmPlan: "starter" | "pro" | "institution" = "starter";
       let facShortName: string | null = null, facName: string | null = null;
       let univId: number | null = null, univShortName: string | null = null, univName: string | null = null;
-      let planExpiresAt: string | null = null;
       const fac = await this.facultyRepo.findById(fm.facultyId);
       if (fac.ok && fac.value) {
         facShortName = fac.value.shortName ?? null;
         facName = fac.value.name ?? null;
         univId = fac.value.universityId ?? null;
-        if (fac.value.licenseActive && (!fac.value.licenseExpiresAt || fac.value.licenseExpiresAt > new Date())) {
-          fmPlan = fac.value.plan ?? "starter";
-          planExpiresAt = fac.value.licenseExpiresAt ? fac.value.licenseExpiresAt.toISOString() : null;
-        }
       }
       if (univId) {
         const univ = await this.universityRepo.findById(univId);
         if (univ.ok && univ.value) {
           univShortName = univ.value.shortName ?? null;
           univName = univ.value.name ?? null;
-          if (!planExpiresAt && univ.value.licenseActive && (!univ.value.licenseExpiresAt || univ.value.licenseExpiresAt > new Date())) {
-            planExpiresAt = univ.value.licenseExpiresAt ? univ.value.licenseExpiresAt.toISOString() : null;
-          }
         }
       }
-
-      fmPlan = await this.planService.resolveEffectivePlanByInstitution({ facultyId: fm.facultyId, universityId: univId });
-
       const token = this.tokenService.generateToken(
         fm.id,
         fm.email,
         "faculty_manager",
         fm.firstName,
         fm.lastName,
-        fmPlan,
         {
           universityId: univId,
           universityShortName: univShortName,
@@ -108,7 +93,6 @@ export class AdminAuthService implements IAdminAuthService {
           facultyName: facName,
           departmentId: null,
           chairId: null,
-          planExpiresAt,
         },
       );
       return Ok({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
@@ -126,7 +110,6 @@ export class AdminAuthService implements IAdminAuthService {
       "super_admin",
       sa.firstName,
       sa.lastName,
-      "institution",
       {
         universityId: null,
         universityShortName: null,
@@ -136,7 +119,6 @@ export class AdminAuthService implements IAdminAuthService {
         facultyName: null,
         departmentId: null,
         chairId: null,
-        planExpiresAt: null,
       },
     );
     return Ok({ token, role: "super_admin", firstName: sa.firstName, lastName: sa.lastName, recoveryCodes: plainCodes });

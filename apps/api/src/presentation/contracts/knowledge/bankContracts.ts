@@ -43,7 +43,6 @@ export const banksBySubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, query: pageQuerySchema },
   responses: withErrors({
@@ -57,7 +56,6 @@ export const bankDeleteSummaryContract = defineContract({
   method: "get",
   path: "/:bankId/delete-summary",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
   responses: withErrors({
@@ -71,7 +69,6 @@ export const bankAttemptsExportContract = defineContract({
   method: "get",
   path: "/:bankId/attempts-export",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
   responses: withErrors({
@@ -85,7 +82,6 @@ export const bankDetailContract = defineContract({
   method: "get",
   path: "/:bankId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
   responses: withErrors({
@@ -99,7 +95,6 @@ export const bankQuestionsPagedContract = defineContract({
   method: "get",
   path: "/:bankId/questions",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, query: questionsPageQuerySchema },
   responses: withErrors({
@@ -113,7 +108,6 @@ export const bankDrawRandomContract = defineContract({
   method: "get",
   path: "/:bankId/random",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, query: drawRandomQuerySchema },
   responses: withErrors({
@@ -127,7 +121,6 @@ export const bankImportContract = defineContract({
   method: "post",
   path: "/subject/:subjectId/import",
   security: assistantSecurity,
-  requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: importBankBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -141,7 +134,6 @@ export const bankCreateContract = defineContract({
   method: "post",
   path: "/subject/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: bankNameBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -155,7 +147,6 @@ export const bankUpdateContract = defineContract({
   method: "patch",
   path: "/:bankId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: bankNameBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -169,7 +160,6 @@ export const bankDeleteContract = defineContract({
   method: "delete",
   path: "/:bankId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
   responses: withErrors({
@@ -183,7 +173,6 @@ export const bankLinkSubjectContract = defineContract({
   method: "post",
   path: "/:bankId/subjects/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: bankSubjectParamSchema },
   responses: withErrors({
@@ -197,7 +186,6 @@ export const bankUnlinkSubjectContract = defineContract({
   method: "delete",
   path: "/:bankId/subjects/:subjectId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankSubjectParamSchema },
   responses: withErrors({
@@ -213,7 +201,6 @@ export const bankQuestionCreateContract = defineContract({
   method: "post",
   path: "/:bankId/questions",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: createQuestionBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -227,7 +214,6 @@ export const bankQuestionBulkCreateContract = defineContract({
   method: "post",
   path: "/:bankId/questions/bulk",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: bulkQuestionsBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -241,7 +227,6 @@ export const bankQuestionUpdateContract = defineContract({
   method: "patch",
   path: "/:bankId/questions/:questionId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {
     params: bankQuestionIdParamSchema,
@@ -259,7 +244,6 @@ export const bankQuestionDeleteContract = defineContract({
   method: "delete",
   path: "/:bankId/questions/:questionId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankQuestionIdParamSchema },
   responses: withErrors({
@@ -275,7 +259,6 @@ export const bankTagsListContract = defineContract({
   method: "get",
   path: "/:bankId/tags",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
   responses: withErrors({
@@ -289,7 +272,6 @@ export const bankTagCreateContract = defineContract({
   method: "post",
   path: "/:bankId/tags",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: createTagBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -303,7 +285,6 @@ export const bankDrawByDistributionContract = defineContract({
   method: "post",
   path: "/:bankId/draw-by-distribution",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: drawByDistributionBodySchema, contentType: "application/json" },
   responses: withErrors({

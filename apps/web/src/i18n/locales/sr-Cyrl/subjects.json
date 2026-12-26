@@ -458,8 +458,7 @@
     "dragTooltip": "Превуци за промену редоследа",
     "hiddenSubjects_one": "+{{count}} скривен предмет",
     "hiddenSubjects_few": "+{{count}} скривена предмета",
-    "hiddenSubjects_other": "+{{count}} скривених предмета",
-    "upgradeForAccess": "Надоградите за пуни приступ"
+    "hiddenSubjects_other": "+{{count}} скривених предмета"
   },
   "card": {
     "inactive": "неактиван",

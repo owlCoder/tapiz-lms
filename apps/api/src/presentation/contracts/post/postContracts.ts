@@ -34,7 +34,6 @@ export const postListBySubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, query: postListQuerySchema },
   responses: withErrors({
@@ -48,7 +47,6 @@ export const postAttachmentDownloadContract = defineContract({
   method: "get",
   path: "/attachments/:attachmentId/download",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attachmentIdParamSchema },
   responses: withErrors({
@@ -62,7 +60,6 @@ export const postGetByIdContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema },
   responses: withErrors({
@@ -76,7 +73,6 @@ export const postCreateContract = defineContract({
   method: "post",
   path: "/subject/:subjectId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["posts"],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, body: createPostBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -90,7 +86,6 @@ export const postUpdateContract = defineContract({
   method: "patch",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema, body: updatePostBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -104,7 +99,6 @@ export const postScheduleContract = defineContract({
   method: "patch",
   path: "/:id/schedule",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["posts"],
   clientTargets: ["typescript"],
   request: { params: postIdParamSchema, body: schedulePostBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -118,7 +112,6 @@ export const postDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema },
   responses: withErrors({
@@ -142,7 +135,6 @@ export const postUploadAttachmentContract = defineContract({
   method: "post",
   path: "/:id/attachments",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: postIdParamSchema, contentType: "multipart/form-data" },
   responses: withErrors({
@@ -156,7 +148,6 @@ export const postVotePollContract = defineContract({
   method: "post",
   path: "/:id/poll/vote",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: postIdParamSchema, body: votePollBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -170,7 +161,6 @@ export const postDeleteAttachmentContract = defineContract({
   method: "delete",
   path: "/:id/attachments/:attachmentId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: postAttachmentParamsSchema },
   responses: withErrors({
@@ -188,7 +178,6 @@ export const postTemplateListContract = defineContract({
   method: "get",
   path: "/templates",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -202,7 +191,6 @@ export const postTemplateCreateContract = defineContract({
   method: "post",
   path: "/templates",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createPostTemplateBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -216,7 +204,6 @@ export const postTemplateUpdateContract = defineContract({
   method: "patch",
   path: "/templates/:templateId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updatePostTemplateBodySchema, contentType: "application/json", params: postTemplateIdParamSchema },
   responses: withErrors({
@@ -230,7 +217,6 @@ export const postTemplateDeleteContract = defineContract({
   method: "delete",
   path: "/templates/:templateId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: postTemplateIdParamSchema },
   responses: withErrors({

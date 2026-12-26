@@ -16,6 +16,5 @@
 
 export interface DepartmentQuotaUpsertRequest {
     'maxStorageBytes'?: number | null;
-    'maxLicenseSeats'?: number | null;
 }
 

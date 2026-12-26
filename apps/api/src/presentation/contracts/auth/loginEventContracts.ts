@@ -18,7 +18,6 @@ export const authSignInHistoryContract = defineContract({
     type: "bearer",
     roles: ["student", "assistant", "faculty_manager", "super_admin"],
   },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({

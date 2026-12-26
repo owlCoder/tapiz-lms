@@ -23,7 +23,6 @@ export const scoreSheetStudentSubjectsContract = defineContract({
   method: "get",
   path: "/student/subjects",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -37,7 +36,6 @@ export const scoreSheetStudentSheetContract = defineContract({
   method: "get",
   path: "/student/sheet/:sheetId",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: studentSheetIdParamSchema },
   responses: withErrors({
@@ -54,7 +52,6 @@ export const scoreSheetListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: scoreSheetListQuerySchema },
   responses: withErrors({
@@ -68,7 +65,6 @@ export const scoreSheetGetContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sheetIdParamSchema },
   responses: withErrors({
@@ -82,7 +78,6 @@ export const scoreSheetChangesContract = defineContract({
   method: "get",
   path: "/:id/changes",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema, query: scoreChangesQuerySchema },
   responses: withErrors({
@@ -96,7 +91,6 @@ export const scoreSheetCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSheetSchema, contentType: "application/json" },
   responses: withErrors({
@@ -110,7 +104,6 @@ export const scoreSheetRenameContract = defineContract({
   method: "patch",
   path: "/:id/rename",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: renameSheetSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: withErrors({
@@ -124,7 +117,6 @@ const scoreSheetDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
   responses: withErrors({
@@ -138,7 +130,6 @@ export const scoreSheetLockContract = defineContract({
   method: "patch",
   path: "/:id/lock",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
   responses: withErrors({
@@ -152,7 +143,6 @@ export const scoreSheetUnlockContract = defineContract({
   method: "patch",
   path: "/:id/unlock",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
   responses: withErrors({
@@ -168,7 +158,6 @@ export const scoreSheetAddColumnContract = defineContract({
   method: "post",
   path: "/:id/columns",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addColumnSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: withErrors({
@@ -182,7 +171,6 @@ export const scoreSheetCopyColumnsContract = defineContract({
   method: "post",
   path: "/:id/copy-columns",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: copyColumnsSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: withErrors({
@@ -196,7 +184,6 @@ export const scoreSheetReorderColumnsContract = defineContract({
   method: "post",
   path: "/:id/columns/reorder",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderColumnsSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: withErrors({
@@ -210,7 +197,6 @@ export const scoreSheetUpdateColumnContract = defineContract({
   method: "patch",
   path: "/columns/:colId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateColumnSchema, contentType: "application/json", params: columnIdParamSchema },
   responses: withErrors({
@@ -224,7 +210,6 @@ export const scoreSheetDeleteColumnContract = defineContract({
   method: "delete",
   path: "/columns/:colId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: columnIdParamSchema },
   responses: withErrors({
@@ -240,7 +225,6 @@ export const scoreSheetAddRowContract = defineContract({
   method: "post",
   path: "/:id/rows",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addRowSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: withErrors({
@@ -254,7 +238,6 @@ export const scoreSheetUpdateRowContract = defineContract({
   method: "patch",
   path: "/rows/:rowId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateRowSchema, contentType: "application/json", params: rowIdParamSchema },
   responses: withErrors({
@@ -268,7 +251,6 @@ export const scoreSheetDeleteRowContract = defineContract({
   method: "delete",
   path: "/rows/:rowId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: rowIdParamSchema },
   responses: withErrors({
@@ -285,7 +267,6 @@ export const scoreSheetSetCellContract = defineContract({
   method: "put",
   path: "/cells",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: setCellSchema, contentType: "application/json" },
   responses: withErrors({
@@ -301,7 +282,6 @@ export const scoreSheetImportStudentsContract = defineContract({
   method: "post",
   path: "/:id/import-students",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
   responses: withErrors({
@@ -315,7 +295,6 @@ export const scoreSheetTransferContract = defineContract({
   method: "post",
   path: "/transfer",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: transferSchema, contentType: "application/json" },
   responses: withErrors({

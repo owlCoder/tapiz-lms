@@ -22,39 +22,25 @@ function gbToBytes(gb: string): number | null {
   return Math.round(n * BYTES_PER_GB);
 }
 
-function errorCode(e: unknown): string | null {
-  if (e && typeof e === "object") {
-    const resp = (e as { response?: { data?: { code?: string } } }).response;
-    return resp?.data?.code ?? null;
-  }
-  return null;
-}
-
 interface FormProps {
   departmentName: string;
   onClose: () => void;
   initialMaxStorageBytes: number | null;
-  initialMaxLicenseSeats: number | null;
   isSaving: boolean;
-  onSave: (maxStorageBytes: number | null, maxLicenseSeats: number | null, onError: (message: string) => void) => void;
+  onSave: (maxStorageBytes: number | null, onError: (message: string) => void) => void;
 }
 
 /** Keyed by departmentId from the parent so its local form state re-derives fresh values per fetch, instead of syncing via effect. */
 function FMDepartmentQuotaForm({
-  departmentName, onClose, initialMaxStorageBytes, initialMaxLicenseSeats, isSaving, onSave,
+  departmentName, onClose, initialMaxStorageBytes, isSaving, onSave,
 }: FormProps) {
   const { t } = useTranslation("admin");
   const [maxStorageGb, setMaxStorageGb] = useState(() => bytesToGb(initialMaxStorageBytes));
-  const [maxLicenseSeats, setMaxLicenseSeats] = useState(() => (initialMaxLicenseSeats == null ? "" : String(initialMaxLicenseSeats)));
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const save = () => {
     setSaveError(null);
-    onSave(
-      gbToBytes(maxStorageGb),
-      maxLicenseSeats.trim() ? Math.round(Number(maxLicenseSeats)) : null,
-      setSaveError,
-    );
+    onSave(gbToBytes(maxStorageGb), setSaveError);
   };
 
   return (
@@ -88,17 +74,6 @@ function FMDepartmentQuotaForm({
             placeholder={t("fm.departments.quota.maxStorageGbPlaceholder")}
           />
         </Field>
-        <Field label={t("fm.departments.quota.maxLicenseSeats")}>
-          <input
-            type="number"
-            min={0}
-            step="1"
-            className={inputClass}
-            value={maxLicenseSeats}
-            onChange={(e) => setMaxLicenseSeats(e.target.value)}
-            placeholder={t("fm.departments.quota.maxLicenseSeatsPlaceholder")}
-          />
-        </Field>
         <FormError message={saveError} />
       </div>
     </SidePanel>
@@ -111,18 +86,12 @@ export function FMDepartmentQuotaPanel({ departmentId, departmentName, onClose, 
 
   if (departmentId == null || !quota.data) return null;
 
-  const save = (maxStorageBytes: number | null, maxLicenseSeats: number | null, onError: (message: string) => void) => {
+  const save = (maxStorageBytes: number | null, onError: (message: string) => void) => {
     quota.upsert.mutate(
-      { maxStorageBytes, maxLicenseSeats },
+      { maxStorageBytes },
       {
         onSuccess: onSaved,
-        onError: (e: unknown) => {
-          onError(
-            errorCode(e) === "DEPARTMENT_QUOTA_EXCEEDS_FACULTY_LIMIT"
-              ? t("fm.departments.quota.errorExceedsFaculty")
-              : t("fm.departments.quota.toastError"),
-          );
-        },
+        onError: () => onError(t("fm.departments.quota.toastError")),
       },
     );
   };
@@ -133,7 +102,6 @@ export function FMDepartmentQuotaPanel({ departmentId, departmentName, onClose, 
       departmentName={departmentName}
       onClose={onClose}
       initialMaxStorageBytes={quota.data.maxStorageBytes}
-      initialMaxLicenseSeats={quota.data.maxLicenseSeats}
       isSaving={quota.upsert.isPending}
       onSave={save}
     />

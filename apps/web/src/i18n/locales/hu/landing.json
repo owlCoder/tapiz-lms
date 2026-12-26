@@ -17,62 +17,6 @@
     "createAccount": "Ingyenes kezdés",
     "haveAccount": "Már van fiókom"
   },
-  "pricing": {
-    "badge": "árazás",
-    "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
-    "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
-    "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
-    "storageFeature": "{{amount}} fájltárhely karonként",
-    "storageFeatureUnlimited": "Egyedi fájltárhely-kvóta, megállapodás szerint",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Ingyenes",
-        "badge": "Mindaig ingyenes",
-        "description": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
-        "features": [
-          "Legfeljebb 2 tárgy",
-          "QR jelenlétkövetés",
-          "Pontozólapok",
-          "PDF export",
-          "2FA védelem"
-        ],
-        "cta": "Kezdés"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "490 EUR-tól",
-        "period": "évente, karonként",
-        "badge": "Legnépszerűbb",
-        "description": "Teljes munkaterület egy kar minden asszisztense és oktatója számára.",
-        "features": [
-          "Legfeljebb 10 tantárgy",
-          "Oktatási bejegyzések és anyagok",
-          "Hallgatói és csoportkezelés",
-          "Kvízek és tudásellenőrzések",
-          "Gyakorlati aktivitások",
-          "Értesítések",
-          "PDF export",
-          "Egyetemi e-mail a Tapizban (Mail)",
-          "Prioritásos támogatás"
-        ],
-        "cta": "Kérjen ajánlatot"
-      },
-      "institution": {
-        "name": "Campus",
-        "price": "Egyedi árazás",
-        "description": "Karoknak és egyetemeknek, amelyek központilag szervezik az oktatást, minden tanszékre kiterjedő elemzésekkel.",
-        "features": [
-          "Minden a Pro csomagból, korlátlan számú tantárggyal",
-          "Intézményi szintű elemzések a részvételről és az eredményekről",
-          "Tapiz Forms kérdőívekhez, jelentkezésekhez és visszajelzésekhez minden tanszéken",
-          "Tapiz Docs és Tapiz Decks a közös oktatási anyagokhoz és előadásokhoz",
-          "Hiányzási jelentések, CSV-exportálás és egyszeri bejelentkezés az egész intézménynek"
-        ],
-        "cta": "Kapcsolatfelvétel"
-      }
-    }
-  },
   "footer": {
     "links": {
       "login": "Bejelentkezés",

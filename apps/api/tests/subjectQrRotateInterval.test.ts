@@ -86,10 +86,6 @@ function buildService(opts: { ownerId?: number; subject?: Subject } = {}) {
     assign: async () => Ok(undefined),
   };
 
-  const planDefinitionService = {
-    getPlanByName: async () => Ok({ maxSubjects: null }),
-  };
-
   return {
     stored,
     getSaved: () => saved,
@@ -99,7 +95,6 @@ function buildService(opts: { ownerId?: number; subject?: Subject } = {}) {
         subjectRepo as never,
         assistantRepo as never,
         subjectAssistantRepo as never,
-        planDefinitionService as never,
       );
     },
   };

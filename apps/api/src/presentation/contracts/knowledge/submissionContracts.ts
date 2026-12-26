@@ -36,7 +36,6 @@ export const submissionsListContract = defineContract({
   method: "get",
   path: "/:activityId/submissions",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
@@ -56,7 +55,6 @@ export const gradingQueueContract = defineContract({
   method: "get",
   path: "/grading-queue",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -70,7 +68,6 @@ export const mySubmissionContract = defineContract({
   method: "get",
   path: "/:activityId/my-submission",
   security: studentSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
@@ -84,7 +81,6 @@ export const submissionFileDeleteContract = defineContract({
   method: "delete",
   path: "/:activityId/submit/:fileId",
   security: studentSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: activityFileIdParamSchema },
   responses: withErrors({
@@ -98,7 +94,6 @@ export const submissionFileDownloadContract = defineContract({
   method: "get",
   path: "/submission-files/:fileId/download",
   security: anyAuthenticatedSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: fileIdParamSchema },
   responses: withErrors({
@@ -113,7 +108,6 @@ export const duplicateGroupsContract = defineContract({
   method: "get",
   path: "/:activityId/duplicates",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
   responses: withErrors({
@@ -127,7 +121,6 @@ export const submissionGradeContract = defineContract({
   method: "patch",
   path: "/submissions/:submissionId/grade",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: submissionIdParamSchema, body: gradeSubmissionBodySchema, contentType: "application/json" },
   responses: withErrors({

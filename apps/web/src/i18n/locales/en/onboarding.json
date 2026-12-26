@@ -93,15 +93,15 @@
     "sections": {
       "universities": {
         "title": "Universities",
-        "desc": "Add universities, configure plan (Starter/Pro/Campus) and manage licenses."
+        "desc": "Add universities and edit their details."
       },
       "faculties": {
         "title": "Faculties",
-        "desc": "For each university you can create faculties and assign a plan and license."
+        "desc": "You can create faculties for each university."
       },
       "assistants": {
         "title": "Assistants",
-        "desc": "View all registered assistants, change their plan and institutional affiliation."
+        "desc": "View all registered assistants and change their institutional affiliation."
       },
       "students": {
         "title": "Students",

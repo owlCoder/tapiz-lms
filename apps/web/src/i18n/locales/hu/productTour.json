@@ -202,10 +202,10 @@
     "admin": {
       "label": "Adminisztrátor",
       "tabTitle": "Amit egy adminisztrátor lát",
-      "description": "Intézményszintű irányítás: licencek, csomagok, tárhely és minden érzékeny művelet naplózva és ellenőrizhető módon.",
+      "description": "Az egész intézmény irányítása: karok, fiókok, tárhely és minden érzékeny művelet naplózva és ellenőrizhetően.",
       "groups": [
         "Egyetemek, karok és tanszékek egy helyen",
-        "Licenc- és csomagállapot intézményenként, egy pillantással",
+        "Minden intézmény felépítése és állapota egy pillantásra",
         "Teljes naplózás minden érzékeny művelethez",
         "Tárhelykvóták és fájltípus-szabályzatok",
         "Kari menedzser- és gyakornokfiók-kezelés"
@@ -221,12 +221,7 @@
         "institutions": {
           "tab": "Intézmények",
           "frameTitle": "Karok és egyetemek",
-          "caption": "A platform összes intézménye csomaggal, struktúrával és állapottal. Kezdjen gépelni, és azonnal megtalálja."
-        },
-        "license": {
-          "tab": "Licencek",
-          "frameTitle": "Licencállapot",
-          "caption": "Felhasznált helyek, csomagszint és megújulási dátum intézményenként, hogy semmi ne járjon le előzetes jelzés nélkül."
+          "caption": "A platform összes intézménye felépítéssel és állapottal. Kezdjen gépelni, és azonnal megtalálja."
         },
         "audit": {
           "tab": "Napló",

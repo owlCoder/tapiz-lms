@@ -34,7 +34,7 @@ The remaining non-contract registrations are deliberate: `authTotpRoutes.ts`, CR
 
 ## Rules (both patterns)
 
-- Service owns authorization, ownership, plan limits, state transitions, and orchestration.
+- Service owns authorization, ownership, limits, state transitions, and orchestration.
 - Repository owns persistence and must not know HTTP/status/response details.
 - Keep DTO, schema, service interface, implementation, repository, and route/contract aligned.
 - Do not return raw database rows when DTO mapping exists or public API expects DTO.
@@ -132,11 +132,11 @@ Checks for MySQL-specific behaviour: `TAPIZ_MYSQL_TEST=1` runs `tests/*.integrat
 
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 
-Decided 2026-07-16 (analysis in `_local/reference/lms/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future Campus-plan feature. To keep that path cheap:
+Decided 2026-07-16 (analysis in `_local/reference/lms/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future option. To keep that path cheap:
 
 - `authenticate` puts a `TenantContext` (`universityId`/`facultyId` from JWT claims) on the request: `c.get("tenant")` (`Infrastructure/tenancy/tenantContext.ts`).
 - **New** repositories/services obtain their DB handle via `getDb(tenant)` (`Infrastructure/db/index.ts`) instead of importing `db` directly. It returns the shared `db` today — it is a seam, not a router. Existing repositories are NOT being migrated retroactively; convert opportunistically when touching one.
-- **Control-plane domains** (would stay central under any sharding): identity/auth users, `oauth`, `license`, `plan`, `billing`, `admin`/institution registry, `news`, `maintenance`/`system`. **Tenant domains** (would follow a tenant's DB): `subjects`, `sessions`, `attendance`, `grades/scoresheet`, `knowledge`, `materials`, `posts`, `forms`, `documents`, `officeHours`, `todos`, `notifications`, `activityLog`. Do not add new SQL that JOINs across this boundary — go through a service call instead, so the boundary stays severable.
+- **Control-plane domains** (would stay central under any sharding): identity/auth users, `oauth`, `admin`/institution registry, `news`, `maintenance`/`system`. **Tenant domains** (would follow a tenant's DB): `subjects`, `sessions`, `attendance`, `grades/scoresheet`, `knowledge`, `materials`, `posts`, `forms`, `documents`, `officeHours`, `todos`, `notifications`, `activityLog`. Do not add new SQL that JOINs across this boundary — go through a service call instead, so the boundary stays severable.
 
 Checks:
 

@@ -11,28 +11,14 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// requireFeature("forms") reads `c.get("planDefinitionService")`. Stub a middleware that
-// injects a fake service granting the "forms" feature for every plan, mirroring how other
-// contract tests (e.g. notificationContracts.test.ts's plan-gated send route) stub plan gating.
-function fakePlanDefinitionMiddleware(featuresGranted: string[] = ["forms"]) {
-  return async (c: { set: (key: string, value: unknown) => void }, next: () => Promise<void>) => {
-    c.set("planDefinitionService", {
-      getPlanByName: async () => ({ ok: true, value: { features: featuresGranted } }),
-    });
-    await next();
-  };
-}
-
 async function buildApp(
   formService: Partial<IFormService>,
   formStudentService: Partial<IFormStudentService> = {},
-  options: { featuresGranted?: string[] } = {},
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createFormRouter } = await import("../src/presentation/routes/form/formRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", fakePlanDefinitionMiddleware(options.featuresGranted ?? ["forms"]));
   app.route("/forms", createFormRouter(formService as IFormService, formStudentService as IFormStudentService));
   return app;
 }
@@ -235,16 +221,6 @@ test("formSubmitAuth: a schema-valid submission returns the preserved message + 
 });
 
 // ── Assistant routes (feature-gated: "forms") ─────────────────────────────────
-
-test("formListForAssistant: a plan lacking the 'forms' feature is rejected with 403", async () => {
-  const app = await buildApp({ listForAssistant: async () => ({ ok: true, value: [] }) }, {}, { featuresGranted: [] });
-
-  const res = await app.request("/forms", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
 
 test("formListForAssistant: an assistant on a plan with 'forms' gets a schema-valid list as 200", async () => {
   const app = await buildApp({

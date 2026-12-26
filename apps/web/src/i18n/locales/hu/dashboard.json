@@ -115,7 +115,7 @@
       "monthlyAvg": "{{pct}}% havi átlag"
     },
     "sections": {
-      "accountContext": "Licenc és intézmény",
+      "accountContext": "Intézmény",
       "kpi": "Kulcs mutatók",
       "attendanceSubjects": "Jelenlét és tárgyak",
       "monthly": "Havi áttekintés és veszélyeztetett hallgatók",
@@ -319,128 +319,9 @@
     "error": "A bejelentkezési előzmények nem tölthetők be.",
     "retry": "Újra"
   },
-  "plan": {
-    "statusTitle": "Licenc állapot",
-    "active": "Aktív",
-    "planLabel": "Csomag",
-    "featuresLabel": "Tartalmazza",
-    "upgradeBtn": "Csomag frissítése",
-    "expiry": "Lejárat: éves licenc",
-    "expiryDate": "Lejárat",
-    "graceUntil": "Grace eddig",
-    "starter": {
-      "price": "Ingyenes",
-      "period": "",
-      "badge": "Mindaig ingyenes",
-      "desc": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
-      "features": [
-        "Legfeljebb 2 tárgy",
-        "QR jelenlét követés",
-        "Pontozólapok",
-        "PDF exportálás",
-        "2FA védelem"
-      ],
-      "cta": "Kezdés"
-    },
-    "pro": {
-      "price": "0,00",
-      "period": "Éves licenc",
-      "badge": "Legnépszerűbb",
-      "desc": "Teljes hozzáférés az összes funkcióhoz aktív oktatók és tanárok számára.",
-      "features": [
-        "Legfeljebb 10 tantárgy",
-        "Haladó elemzések és trendek",
-        "Hallgatói és csoportkezelés",
-        "CSV + PDF exportálás",
-        "Kvízek és tudásfelmérés",
-        "Prioritásos támogatás"
-      ],
-      "cta": "Pro fiók létrehozása"
-    },
-    "institution": {
-      "price": "Egyedi árazás",
-      "period": "",
-      "badge": "",
-      "desc": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
-      "features": [
-        "Minden a Pro csomagban",
-        "Többfelhasználós admin panel",
-        "SSO integráció",
-        "Egyedi bevezetés",
-        "SLA rendelkezésre állási garancia",
-        "Dedikált fiókkezelő"
-      ],
-      "cta": "Kapcsolatfelvétel"
-    },
-    "dialog": {
-      "title": "Frissítse csomagját",
-      "subtitle": "Oldjon fel több tárgyat és speciális funkciókat",
-      "contact": "Kérdések esetén forduljon hozzánk"
-    },
-    "upgradePrompt": {
-      "title": "Frissítse csomagját",
-      "subtitle": "Ez a funkció nem érhető el az Ön csomagjában.",
-      "cta": "Csomagok megtekintése",
-      "eyebrow": "Nem része a csomagjának",
-      "featureTitle": "A {{plan}} csomag része: {{feature}}",
-      "railTitle": "A {{plan}} csomag további elemei"
-    },
-    "allStandardFeatures": "Ez a csomag a platform összes alapfunkcióját tartalmazza.",
-    "features": {
-      "analytics": {
-        "name": "Elemzések",
-        "desc": "Jelenléti trendek, tárgyak összevetése és korai jelzések a segítségre szoruló hallgatókról, egy helyen."
-      },
-      "decks": {
-        "name": "Tapiz Decks",
-        "desc": "Készítsen bemutatókat a tárgy mellett, és indítsa teljes képernyőn, más alkalmazásba exportálás nélkül."
-      },
-      "documents": {
-        "name": "Tapiz Docs",
-        "desc": "Szerkesztő tantervekhez, anyagokhoz és útmutatókhoz, tárgyankénti mappákkal és közzététellel a hallgatóknak."
-      },
-      "forms": {
-        "name": "Tapiz Forms",
-        "desc": "Felmérések, jelentkezések és visszajelző űrlapok, élőben érkező válaszokkal és CSV-exporttal."
-      },
-      "mail": {
-        "name": "Egyetemi levelezés",
-        "desc": "Intézményi levelezés közvetlenül a Tapizban, ugyanazzal a fiókkal és hozzáférési jogokkal."
-      },
-      "materials": {
-        "name": "Tananyagok",
-        "desc": "Tárgyanként rendezett fájlok és linkek, amelyeket a hallgatók a közzététel után látnak."
-      },
-      "posts": {
-        "name": "Hirdetmények",
-        "desc": "Tájékoztatás a hallgatóknak tárgyanként, weben és az Android alkalmazásban."
-      },
-      "quizzes": {
-        "name": "Kvízek és értékelés",
-        "desc": "Tudásfelmérés kérdésbankkal, automatikus pontozással és az eredmények áttekintésével."
-      },
-      "notifications": {
-        "name": "Értesítések",
-        "desc": "Üzenetek a hallgatóknak tárgyanként vagy csoportonként, külön e-mailek és csoportok nélkül."
-      },
-      "practical_activities": {
-        "name": "Gyakorlati feladatok",
-        "desc": "Gyakorlatok és feladatok a tárgy mellett, hallgatónkénti pontozással."
-      },
-      "absence_reports": {
-        "name": "Hiányzási jelentések",
-        "desc": "Hiányzások hallgatónként és tárgyanként, exportra készen."
-      },
-      "csv_export": {
-        "name": "CSV-export",
-        "desc": "Névsorok, jelenlét és pontszámok exportja táblázatba további feldolgozáshoz."
-      }
-    }
-  },
   "fm": {
     "label": "Kar menedzser · tapiz LMS",
     "sections": {
-      "licenseStatus": "Licenc állapot",
       "facultyOverview": "Kari áttekintés",
       "modules": "Modulok",
       "healthScore": "Intézményi egészségi pontszám",

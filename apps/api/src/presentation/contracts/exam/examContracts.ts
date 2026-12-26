@@ -33,7 +33,6 @@ export const examTermListContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId/terms",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examSubjectIdParamSchema },
   responses: withErrors({
@@ -47,7 +46,6 @@ export const examTermCreateContract = defineContract({
   method: "post",
   path: "/subjects/:subjectId/terms",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createExamTermSchema, contentType: "application/json", params: examSubjectIdParamSchema },
   responses: withErrors({
@@ -61,7 +59,6 @@ export const examTermUpdateContract = defineContract({
   method: "patch",
   path: "/terms/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateExamTermSchema, contentType: "application/json", params: examTermIdParamSchema },
   responses: withErrors({
@@ -75,7 +72,6 @@ export const examTermDeleteContract = defineContract({
   method: "delete",
   path: "/terms/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -89,7 +85,6 @@ export const examRegistrationListContract = defineContract({
   method: "get",
   path: "/terms/:id/registrations",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -103,7 +98,6 @@ export const examMyTermsContract = defineContract({
   method: "get",
   path: "/my",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -121,7 +115,6 @@ export const examRegisterContract = defineContract({
   method: "post",
   path: "/terms/:id/register",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: examRegisterSchema, contentType: "application/json", params: examTermIdParamSchema },
   responses: withErrors({
@@ -135,7 +128,6 @@ export const examUnregisterContract = defineContract({
   method: "delete",
   path: "/terms/:id/register",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -149,7 +141,6 @@ export const examAssignSlotContract = defineContract({
   method: "patch",
   path: "/terms/:id/registrations/:registrationId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: assignSlotSchema, contentType: "application/json", params: examRegistrationIdParamSchema },
   responses: withErrors({
@@ -163,7 +154,6 @@ export const examEligibilityListContract = defineContract({
   method: "get",
   path: "/terms/:id/eligibility",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -178,7 +168,6 @@ export const examEligibilitySetContract = defineContract({
   method: "put",
   path: "/terms/:id/eligibility",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: setEligibilityConditionsSchema, contentType: "application/json", params: examTermIdParamSchema },
   responses: withErrors({
@@ -192,7 +181,6 @@ export const examSeatingGenerateContract = defineContract({
   method: "post",
   path: "/terms/:id/seating",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -206,7 +194,6 @@ export const examSeatingListContract = defineContract({
   method: "get",
   path: "/terms/:id/seating",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
   responses: withErrors({
@@ -220,7 +207,6 @@ export const examPaperPackageListContract = defineContract({
   method: "get",
   path: "/subjects/:subjectId/papers",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examPaperSubjectIdParamSchema },
   responses: withErrors({
@@ -234,7 +220,6 @@ export const examPaperPackageCreateContract = defineContract({
   method: "post",
   path: "/subjects/:subjectId/papers",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createExamPaperPackageSchema, contentType: "application/json", params: examPaperSubjectIdParamSchema },
   responses: withErrors({
@@ -248,7 +233,6 @@ export const examPaperPackageGetContract = defineContract({
   method: "get",
   path: "/papers/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examPaperIdParamSchema },
   responses: withErrors({
@@ -262,7 +246,6 @@ export const examPaperPackageFinalizeContract = defineContract({
   method: "post",
   path: "/papers/:id/finalize",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examPaperIdParamSchema },
   responses: withErrors({
@@ -276,7 +259,6 @@ export const assessmentBlueprintGetContract = defineContract({
   method: "get",
   path: "/papers/:id/blueprint",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examPaperIdParamSchema },
   responses: withErrors({

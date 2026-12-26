@@ -7,7 +7,6 @@ import { LoginService } from "../../../Application/services/auth/LoginService";
 import { TokenBuilderService } from "../../../Application/services/auth/TokenBuilderService";
 import { AdminAuthService } from "../../../Application/services/auth/AdminAuthService";
 import { AuthService } from "../../../Application/services/auth/AuthService";
-import { PlanService } from "../../../Application/services/plan/PlanService";
 import { HttpEmailService } from "../../email/HttpEmailService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
@@ -21,7 +20,6 @@ export function buildAuthServices(
   logger: ILogger,
   emailService: HttpEmailService,
 ): Pick<AppServices, "authService" | "twoFactorService" | "loginAnomalyService"> {
-  const planService = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService = new TokenService();
   const totpSetupService = new TotpSetupService(r.studentRepo, r.assistantRepo);
   const twoFactorService = new TwoFactorService(
@@ -35,7 +33,7 @@ export function buildAuthServices(
   );
   const studentAccountSvc = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo, r.facultyRepo);
   const assistantAccountSvc = new AssistantAccountService(r.assistantRepo, emailService, r.facultyRepo);
-  const tokenBuilder = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
+  const tokenBuilder = new TokenBuilderService(tokenService, r.universityRepo, r.facultyRepo);
   const loginService = new LoginService(
     r.studentRepo,
     r.assistantRepo,
@@ -53,7 +51,6 @@ export function buildAuthServices(
     r.facultyRepo,
     r.universityRepo,
     tokenService,
-    planService,
   );
   const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, new RefreshTokenService(r.refreshTokenRepo));
 

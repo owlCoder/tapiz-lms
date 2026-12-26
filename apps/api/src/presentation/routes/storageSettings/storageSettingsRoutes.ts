@@ -3,7 +3,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IStorageSettingsService } from "../../../Domain/services/storageSettings/IStorageSettingsService";
-import type { LicenseBoundType } from "../../../Domain/models/License";
+import type { InstitutionBoundType } from "../../../Domain/models/InstitutionBoundType";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
   storageSettingsContractManifest,
@@ -14,7 +14,7 @@ import {
 import { respond } from "../../contracts/respond";
 
 /** Faculty binding takes priority over university (mirrors licenseRoutes.ts's binding resolution). */
-function boundContextOf(user: { facultyId?: number | null; universityId?: number | null }): { boundType: LicenseBoundType; boundId: number } | null {
+function boundContextOf(user: { facultyId?: number | null; universityId?: number | null }): { boundType: InstitutionBoundType; boundId: number } | null {
   if (user.facultyId) return { boundType: "faculty", boundId: user.facultyId };
   if (user.universityId) return { boundType: "university", boundId: user.universityId };
   return null;

@@ -40,7 +40,6 @@ export const publishedFlashcardSetListContract = defineContract({
   method: "get",
   path: "/mine",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -54,7 +53,6 @@ export const publishedFlashcardSetCreateContract = defineContract({
   method: "post",
   path: "/bank/:bankId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: publishFromBankBodySchema, contentType: "application/json", params: publishedBankIdParamSchema },
   responses: withErrors({
@@ -68,7 +66,6 @@ export const publishedFlashcardSetCardsContract = defineContract({
   method: "get",
   path: "/:id/cards",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSetIdParamSchema },
   responses: withErrors({
@@ -82,7 +79,6 @@ export const publishedFlashcardSetPublishContract = defineContract({
   method: "patch",
   path: "/:id/publish",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: setPublishedBodySchema, contentType: "application/json", params: publishedSetIdParamSchema },
   responses: withErrors({
@@ -96,7 +92,6 @@ export const publishedFlashcardSetDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSetIdParamSchema },
   responses: withErrors({
@@ -112,7 +107,6 @@ export const studentPublishedFlashcardSetListContract = defineContract({
   method: "get",
   path: "/subject/:subjectId",
   security: studentSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: publishedSubjectIdParamSchema },
   responses: withErrors({
@@ -131,7 +125,6 @@ export const studentPublishedFlashcardCardsContract = defineContract({
   method: "get",
   path: "/study/:id/cards",
   security: studentSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: publishedSetIdParamSchema },
   responses: withErrors({

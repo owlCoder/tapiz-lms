@@ -17,7 +17,6 @@ export const tagUpdateContract = defineContract({
   method: "patch",
   path: "/tags/:tagId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tagIdParamSchema, body: updateTagBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -31,7 +30,6 @@ export const tagDeleteContract = defineContract({
   method: "delete",
   path: "/tags/:tagId",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tagIdParamSchema },
   responses: withErrors({
@@ -45,7 +43,6 @@ export const questionBulkTagsSetContract = defineContract({
   method: "put",
   path: "/questions/bulk-tags",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: bulkSetQuestionTagsBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -59,7 +56,6 @@ export const questionTagsSetContract = defineContract({
   method: "put",
   path: "/questions/:questionId/tags",
   security: assistantSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: questionIdParamSchema, body: setQuestionTagsBodySchema, contentType: "application/json" },
   responses: withErrors({

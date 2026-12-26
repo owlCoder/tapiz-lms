@@ -18,18 +18,11 @@ type Schema = Record<string, any>;
 async function main(): Promise<void> {
   const { app } = await import("../../../src/app");
   const { db, closeDb } = await import("../../../src/Infrastructure/db");
-  const { planDefinitions } = await import("../../../src/Infrastructure/db/schema");
-  const { FEATURE_KEYS, PLAN_TYPES } = await import("../../../src/Domain/types");
   const { buildOpenApiDocument } = await import("../../../src/presentation/openapi/buildOpenApiDocument");
-
-  for (const name of PLAN_TYPES) {
-    await db.insert(planDefinitions).values({ name, label: name, features: [...FEATURE_KEYS] })
-      .onDuplicateKeyUpdate({ set: { features: [...FEATURE_KEYS] } });
-  }
 
   const doc = buildOpenApiDocument("tidb-check", "http://localhost/api") as unknown as Schema;
   const token = (role: string) => jwt.sign(
-    { sub: 1, role, universityId: 1, facultyId: 1, plan: PLAN_TYPES.at(-1), email: "sweep@demo.tapiz.local", firstName: "Sweep", lastName: "Sweep" },
+    { sub: 1, role, universityId: 1, facultyId: 1, plan: "institution", email: "sweep@demo.tapiz.local", firstName: "Sweep", lastName: "Sweep" },
     process.env.JWT_SECRET!,
     { expiresIn: "1h" },
   );

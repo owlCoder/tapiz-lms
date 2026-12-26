@@ -1,7 +1,6 @@
 /** Idempotent Android QA content, scoped to the existing demo institution on the isolated local API. */
 import { z } from "zod";
 import mysql, { type RowDataPacket } from "mysql2/promise";
-import Redis from "ioredis";
 
 const base = "http://127.0.0.1:3001/api";
 const marker = "Android QA";
@@ -35,8 +34,8 @@ async function waitForSubmitted(quizId: number, studentToken: string, expected: 
 async function signIn(email: string) {
   return z.object({ token: z.string() }).parse(await request("/auth/login", undefined, "POST", { email, password: "DemoLozinka123!" })).token;
 }
-async function enableDemoLicense() {
-  if (process.env.DB_PORT !== "13306" || process.env.VALKEY_URL !== "redis://127.0.0.1:16379") throw new Error("Local services only");
+async function seedDemoTeaching() {
+  if (process.env.DB_PORT !== "13306") throw new Error("Local services only");
   const connection = await mysql.createConnection({ host: process.env.DB_HOST, port: 13306, user: process.env.DB_USER,
     password: process.env.DB_PASSWORD, database: "tapiz_app" });
   try {
@@ -47,20 +46,12 @@ async function enableDemoLicense() {
     await connection.execute("INSERT IGNORE INTO subject_assistants (subject_id, assistant_id) SELECT s.id, s.assistant_id FROM subjects s INNER JOIN assistants a ON a.id = s.assistant_id WHERE a.email = ? AND s.code LIKE 'DEMO-%'", ["asistent@demo.tapiz.local"]);
     // Institutional calendar seed bypasses no auth: writes only this isolated demo faculty.
     await connection.execute("INSERT INTO academic_calendar_periods (scope_type, scope_id, academic_year, kind, name, starts_at, ends_at, created_by_user_id, updated_by_user_id) SELECT 'faculty', ?, '2026/2027', 'teaching', 'Android QA Nastava', UTC_TIMESTAMP() - INTERVAL 7 DAY, UTC_TIMESTAMP() + INTERVAL 30 DAY, fm.id, fm.id FROM faculty_managers fm WHERE fm.email = ? AND fm.faculty_id = ? AND NOT EXISTS (SELECT 1 FROM academic_calendar_periods p WHERE p.scope_type = 'faculty' AND p.scope_id = ? AND p.name = 'Android QA Nastava')", [faculty.id, "uprava@demo.tapiz.local", faculty.id, faculty.id]);
-    const key = "ANDROID-QA-LOCAL-LICENSE";
-    const expiresAt = new Date(Date.now() + 365 * 86_400_000);
-    await connection.execute("INSERT INTO licenses (`key`, plan, status, bound_type, bound_id, notes, activated_at, expires_at) VALUES (?, 'institution', 'active', 'faculty', ?, 'Android QA local fixture', UTC_TIMESTAMP(), ?) ON DUPLICATE KEY UPDATE status = 'active', expires_at = VALUES(expires_at)", [key, faculty.id, expiresAt]);
-    await connection.execute("UPDATE faculties SET plan = 'institution', license_active = 1, license_id = (SELECT id FROM licenses WHERE `key` = ?), license_expires_at = ? WHERE id = ? AND contact_email = ?", [key, expiresAt, faculty.id, "fakultet@demo.tapiz.local"]);
-    const cache = new Redis(process.env.VALKEY_URL);
-    try { await cache.del(`${process.env.CACHE_PREFIX}:license:faculty:${faculty.id}`, `${process.env.CACHE_PREFIX}:institution:faculty:${faculty.id}`); }
-    finally { await cache.quit(); }
   } finally { await connection.end(); }
 }
 async function main() {
-  await enableDemoLicense();
+  await seedDemoTeaching();
   const assistant = await signIn("asistent@demo.tapiz.local");
   const student = await signIn("student01@demo.tapiz.local");
-  await request("/licenses/current", assistant);
   const subject = (await rows("/subjects/my", assistant)).find((row) => String(row.code).startsWith("DEMO-"));
   const subjectId = identified.parse(subject).id;
   const now = Date.now();

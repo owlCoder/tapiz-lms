@@ -8,18 +8,15 @@ import { personalizationContractManifest } from "../contracts/personalization/pe
 import { institutionContractManifest } from "../contracts/institution/institutionContracts";
 import { newsContractManifest } from "../contracts/news/newsContracts";
 import { notificationContractManifest } from "../contracts/notification/notificationContracts";
-import { planContractManifest } from "../contracts/plan/planContracts";
 import { todoContractManifest } from "../contracts/todo/todoContracts";
 import { activityLogContractManifest } from "../contracts/activityLog/activityLogContracts";
 import { officeHoursContractManifest } from "../contracts/officeHours/officeHoursContracts";
 import { auditContractManifest } from "../contracts/audit/auditContracts";
 import { assistantContractManifest } from "../contracts/assistant/assistantContracts";
-import { licenseContractManifest } from "../contracts/license/licenseContracts";
 import { reportContractManifest } from "../contracts/report/reportContracts";
 import { studentContractManifest } from "../contracts/student/studentContracts";
 import { sessionContractManifest } from "../contracts/session/sessionContracts";
 import { healthContractManifest } from "../contracts/system/systemContracts";
-import { billingContractManifest } from "../contracts/billing/billingContracts";
 import { postContractManifest } from "../contracts/post/postContracts";
 import { materialContractManifest, publicMaterialContractManifest } from "../contracts/material/materialContracts";
 import { flashcardContractManifest } from "../contracts/flashcard/flashcardContracts";
@@ -44,8 +41,6 @@ import {
 } from "../contracts/facultyManager/facultyManagerContracts";
 import { adminInstitutionContractManifest } from "../contracts/admin/adminInstitutionContracts";
 import { adminUserContractManifest } from "../contracts/adminUser/adminUserContracts";
-import { licenseAdminContractManifest } from "../contracts/license/licenseAdminContracts";
-import { planAdminContractManifest } from "../contracts/plan/planAdminContracts";
 import { bankContractManifest } from "../contracts/knowledge/bankContracts";
 import { quizContractManifest } from "../contracts/knowledge/quizContracts";
 import { practicalContractManifest } from "../contracts/knowledge/practicalContracts";
@@ -91,18 +86,15 @@ export const MANIFESTS: readonly ContractManifest[] = [
   institutionContractManifest,
   newsContractManifest,
   notificationContractManifest,
-  planContractManifest,
   todoContractManifest,
   activityLogContractManifest,
   officeHoursContractManifest,
   auditContractManifest,
   assistantContractManifest,
-  licenseContractManifest,
   reportContractManifest,
   studentContractManifest,
   sessionContractManifest,
   healthContractManifest,
-  billingContractManifest,
   postContractManifest,
   materialContractManifest,
   publicMaterialContractManifest,
@@ -126,8 +118,6 @@ export const MANIFESTS: readonly ContractManifest[] = [
   fmStudyProgramContractManifest,
   adminInstitutionContractManifest,
   adminUserContractManifest,
-  licenseAdminContractManifest,
-  planAdminContractManifest,
   bankContractManifest,
   quizContractManifest,
   practicalContractManifest,

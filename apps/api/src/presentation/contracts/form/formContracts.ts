@@ -36,7 +36,6 @@ export const getPublicFormContract = defineContract({
   method: "get",
   path: "/public/:token",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tokenParamSchema },
   responses: withErrors({
@@ -50,7 +49,6 @@ export const getPublicFormResultsContract = defineContract({
   method: "get",
   path: "/public/:token/results",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tokenParamSchema },
   responses: withErrors({
@@ -64,7 +62,6 @@ export const submitPublicFormContract = defineContract({
   method: "post",
   path: "/public/:token/submit",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: submitResponseSchema, contentType: "application/json", params: tokenParamSchema },
   responses: withErrors({
@@ -80,7 +77,6 @@ export const listOpenFormsForSubjectContract = defineContract({
   method: "get",
   path: "/subject/:subjectId/open",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: formSubjectParamSchema },
   responses: withErrors({
@@ -94,7 +90,6 @@ export const getStudentFormViewContract = defineContract({
   method: "get",
   path: "/:id/student-view",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   // Student-only and not migrated to the generated client. Android already calls this via the
   // hand-written TapizApi.studentFormView(); the assistant forms domain (this PR's scope) is on
   // the SDK, the student fill-flow stays on TapizApi. (The old options-union codegen blocker is
@@ -112,7 +107,6 @@ export const getMyFormResponseContract = defineContract({
   method: "get",
   path: "/:id/my-response",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   // Android-excluded (codegen limitation, not a behavior change): `answersSchema` is
   // `z.record(z.string(), z.union([z.string(), z.array(z.string())]))` — same union-value
   // problem as `formSubmitAuth`'s request body (see below). Android still calls this route via
@@ -131,7 +125,6 @@ export const submitFormAsStudentContract = defineContract({
   method: "post",
   path: "/:id/submit-auth",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   // Android-excluded (codegen limitation, not a behavior change): the request body's `answers`
   // field (`answersSchema` in formResponses.ts) is `z.record(z.string(), z.union([z.string(),
   // z.array(z.string())]))` (answers are intentionally dynamic — single vs. multi-choice
@@ -155,7 +148,6 @@ export const listFormsForAssistantContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -169,7 +161,6 @@ export const createFormContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { body: createFormSchema, contentType: "application/json" },
   responses: withErrors({
@@ -183,7 +174,6 @@ export const getFormForAssistantContract = defineContract({
   method: "get",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: withErrors({
@@ -197,7 +187,6 @@ export const updateFormContract = defineContract({
   method: "put",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { body: updateFormSchema, contentType: "application/json", params: formIdParamSchema },
   responses: withErrors({
@@ -211,7 +200,6 @@ export const deleteFormContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: withErrors({
@@ -225,7 +213,6 @@ export const getFormResponsesContract = defineContract({
   method: "get",
   path: "/:id/responses",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   // Android-excluded by design (not the options union — that's fixed). The per-response
   // `answers` map is `record<string, string | string[]>` (single- vs multi-choice answers
   // genuinely differ in shape), which the Kotlin generator can't represent. Android reads
@@ -243,7 +230,6 @@ export const getFormResponseStatsContract = defineContract({
   method: "get",
   path: "/:id/response-stats",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: withErrors({
@@ -257,7 +243,6 @@ export const updateFormResponseContract = defineContract({
   method: "put",
   path: "/:id/responses/:responseId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { body: updateResponseSchema, contentType: "application/json", params: responseIdParamSchema },
   responses: withErrors({
@@ -271,7 +256,6 @@ export const deleteFormResponseContract = defineContract({
   method: "delete",
   path: "/:id/responses/:responseId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: responseIdParamSchema },
   responses: withErrors({
@@ -287,7 +271,6 @@ export const listFormSharesContract = defineContract({
   method: "get",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
   responses: withErrors({
@@ -301,7 +284,6 @@ export const shareFormContract = defineContract({
   method: "post",
   path: "/:id/shares",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { body: shareFormSchema, contentType: "application/json", params: formIdParamSchema },
   responses: withErrors({
@@ -315,7 +297,6 @@ export const unshareFormContract = defineContract({
   method: "delete",
   path: "/:id/shares/:assistantId",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: formShareAssistantParamSchema },
   responses: withErrors({

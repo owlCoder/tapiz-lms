@@ -39,7 +39,6 @@ export const adminUserListManagersContract = defineContract({
   method: "get",
   path: "/faculty-managers",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -53,7 +52,6 @@ export const adminUserGetManagersByFacultyContract = defineContract({
   method: "get",
   path: "/faculties/:facId/managers",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
   responses: withErrors({
@@ -67,7 +65,6 @@ export const adminUserCreateManagerContract = defineContract({
   method: "post",
   path: "/faculty-managers",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createFacultyManagerSchema, contentType: "application/json" },
   responses: withErrors({
@@ -81,7 +78,6 @@ export const adminUserUpdateManagerContract = defineContract({
   method: "patch",
   path: "/faculty-managers/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateFacultyManagerSchema, contentType: "application/json" },
   responses: withErrors({
@@ -100,7 +96,6 @@ export const adminUserActivateManagerContract = defineContract({
   method: "patch",
   path: "/faculty-managers/:id/activate",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -114,7 +109,6 @@ export const adminUserResetManagerPasswordContract = defineContract({
   method: "post",
   path: "/faculty-managers/:id/reset-password",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -128,7 +122,6 @@ export const adminUserDeleteManagerContract = defineContract({
   method: "delete",
   path: "/faculty-managers/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -144,7 +137,6 @@ export const adminUserListAssistantsContract = defineContract({
   method: "get",
   path: "/assistants",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: pagedEntityQuerySchema },
   responses: withErrors({
@@ -158,7 +150,6 @@ export const adminUserGetAssistantContract = defineContract({
   method: "get",
   path: "/assistants/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -172,7 +163,6 @@ export const adminUserUpdateAssistantInstitutionContract = defineContract({
   method: "patch",
   path: "/assistants/:id/institution",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateInstitutionSchema, contentType: "application/json" },
   responses: withErrors({
@@ -186,7 +176,6 @@ export const adminUserActivateAssistantContract = defineContract({
   method: "patch",
   path: "/assistants/:id/activate",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -202,7 +191,6 @@ export const adminUserListStudentsContract = defineContract({
   method: "get",
   path: "/students",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: studentPagedQuerySchema },
   responses: withErrors({
@@ -216,7 +204,6 @@ export const adminUserActivateStudentContract = defineContract({
   method: "patch",
   path: "/students/:id/activate",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
   responses: withErrors({
@@ -230,7 +217,6 @@ export const adminUserUpdateStudentFacultyContract = defineContract({
   method: "patch",
   path: "/students/:id/faculty",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateStudentFacultySchema, contentType: "application/json" },
   responses: withErrors({
@@ -246,7 +232,6 @@ export const adminUserUploadFacultyLogoContract = defineContract({
   method: "post",
   path: "/faculties/:id/logo",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: uploadFacultyLogoSchema, contentType: "application/json" },
   responses: withErrors({
@@ -260,7 +245,6 @@ export const adminUserDeleteFacultyLogoContract = defineContract({
   method: "delete",
   path: "/faculties/:id/logo",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -282,7 +266,6 @@ export const adminUserListUniversitiesContract = defineContract({
   method: "get",
   path: "/universities",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: withErrors({
@@ -296,7 +279,6 @@ export const adminUserGetUniversityContract = defineContract({
   method: "get",
   path: "/universities/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -310,7 +292,6 @@ export const adminUserCreateUniversityContract = defineContract({
   method: "post",
   path: "/universities",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createUniversitySchema, contentType: "application/json" },
   responses: withErrors({
@@ -324,7 +305,6 @@ export const adminUserUpdateUniversityContract = defineContract({
   method: "patch",
   path: "/universities/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateUniversitySchema, contentType: "application/json" },
   responses: withErrors({
@@ -338,7 +318,6 @@ export const adminUserDeleteUniversityContract = defineContract({
   method: "delete",
   path: "/universities/:id",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
   responses: withErrors({
@@ -352,7 +331,6 @@ export const adminUserListFacultiesContract = defineContract({
   method: "get",
   path: "/faculties",
   security: adminUserSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: facultiesByUniversityQuerySchema },
   responses: withErrors({

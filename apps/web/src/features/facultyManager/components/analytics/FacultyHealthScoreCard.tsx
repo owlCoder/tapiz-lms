@@ -25,7 +25,6 @@ export function FacultyHealthScoreCard() {
     { label: t("fm.healthScore.attendance"), detailLabel: t("fm.healthScore.attendanceDetail"), sub: data.attendance },
     { label: t("fm.healthScore.grades"), detailLabel: t("fm.healthScore.gradesDetail"), sub: data.grades },
     { label: t("fm.healthScore.activity"), detailLabel: t("fm.healthScore.activityDetail"), sub: data.activity },
-    { label: t("fm.healthScore.licenseUtilization"), detailLabel: t("fm.healthScore.licenseUtilizationDetail"), sub: data.licenseUtilization },
   ];
 
   return (
@@ -41,7 +40,7 @@ export function FacultyHealthScoreCard() {
         </div>
       </Surface>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {subScores.map(({ label, detailLabel, sub }) => (
           <SubScoreCell key={label} label={label} detailLabel={detailLabel} sub={sub} />
         ))}

@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IQuizService } from "../src/Domain/services/knowledge/IQuizService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -11,28 +10,11 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// `knowledgeQuizCreate` carries `requiredFeatures: ["quizzes"]` — `requireFeature` (planGuard.ts)
-// reads `c.get("planDefinitionService")`, which the real app wires as global middleware
-// (`app.ts`). Same fake/wiring pattern as `materialContracts.test.ts`.
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
-async function buildApp(quizService: Partial<IQuizService>, planFeatures: string[] = ["quizzes"]) {
+async function buildApp(quizService: Partial<IQuizService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createQuizRouter } = await import("../src/presentation/routes/knowledge/quizRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route("/knowledge/quizzes", createQuizRouter(quizService as IQuizService));
   return app;
 }

@@ -433,80 +433,6 @@ export const InstitutionsApiAxiosParamCreator = function (configuration?: Config
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        adminInstitutionSetFacultyLicense: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('adminInstitutionSetFacultyLicense', 'id', id)
-            const localVarPath = `/institutions/admin/faculties/{id}/license`
-                .replace('{id}', encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        adminInstitutionSetUniversityLicense: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('adminInstitutionSetUniversityLicense', 'id', id)
-            const localVarPath = `/institutions/admin/universities/{id}/license`
-                .replace('{id}', encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {AdminInstitutionUpdateChairRequest} adminInstitutionUpdateChairRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -973,30 +899,6 @@ export const InstitutionsApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async adminInstitutionSetFacultyLicense(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminInstitutionSetFacultyLicense(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['InstitutionsApi.adminInstitutionSetFacultyLicense']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async adminInstitutionSetUniversityLicense(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminInstitutionSetUniversityLicense(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['InstitutionsApi.adminInstitutionSetUniversityLicense']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {AdminInstitutionUpdateChairRequest} adminInstitutionUpdateChairRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1207,24 +1109,6 @@ export const InstitutionsApiFactory = function (configuration?: Configuration, b
         /**
          * 
          * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        adminInstitutionSetFacultyLicense(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.adminInstitutionSetFacultyLicense(id, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {number} id 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        adminInstitutionSetUniversityLicense(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.adminInstitutionSetUniversityLicense(id, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {number} id 
          * @param {AdminInstitutionUpdateChairRequest} adminInstitutionUpdateChairRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1392,22 +1276,6 @@ export interface InstitutionsApiInterface {
      * @throws {RequiredError}
      */
     adminInstitutionListDepartmentsByFaculty(facId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListDepartmentsByFaculty200ResponseInner>>;
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    adminInstitutionSetFacultyLicense(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void>;
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    adminInstitutionSetUniversityLicense(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
     /**
      * 
@@ -1588,26 +1456,6 @@ export class InstitutionsApi extends BaseAPI implements InstitutionsApiInterface
      */
     public adminInstitutionListDepartmentsByFaculty(facId: number, options?: RawAxiosRequestConfig) {
         return InstitutionsApiFp(this.configuration).adminInstitutionListDepartmentsByFaculty(facId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public adminInstitutionSetFacultyLicense(id: number, options?: RawAxiosRequestConfig) {
-        return InstitutionsApiFp(this.configuration).adminInstitutionSetFacultyLicense(id, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} id 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public adminInstitutionSetUniversityLicense(id: number, options?: RawAxiosRequestConfig) {
-        return InstitutionsApiFp(this.configuration).adminInstitutionSetUniversityLicense(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

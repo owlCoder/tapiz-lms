@@ -9,7 +9,6 @@ export const attendanceHeatmapContract = defineContract({
   method: "get",
   path: "/heatmap",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   // Android-excluded: same precedent as attendanceWeeklyTrend/attendanceMatrix — this is an
   // assistant desktop analytics view with no Android consumer today. Keep TS-only until one lands.
   clientTargets: ["typescript"],

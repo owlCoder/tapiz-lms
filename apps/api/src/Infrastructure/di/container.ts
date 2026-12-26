@@ -11,11 +11,9 @@ import { SessionRevocationReconciler } from "../../Application/services/auth/tok
 import { createSessionRevocationCronRouter } from "../../presentation/routes/auth/sessionRevocationCronRoutes";
 import { valkeySessionRevocationStore } from "../cache/sessionRevocationCache";
 import { buildAppRouters, type AppRouters } from "./buildAppRouters";
-import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
 export interface AppContainer {
   routers: AppRouters;
-  planDefinitionService: IPlanDefinitionService;
   quizSubmitFlush: QuizSubmitFlushService;
 }
 
@@ -43,7 +41,7 @@ export function buildContainer(db: Db): AppContainer {
   const routers = buildAppRouters(services, repos, quizSubmitFlush);
   routers.sessionRevocationCron = createSessionRevocationCronRouter(revocationReconciler);
 
-  return { routers, planDefinitionService: services.planDefinitionService, quizSubmitFlush };
+  return { routers, quizSubmitFlush };
 }
 
 export function startWorkers(

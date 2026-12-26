@@ -6,14 +6,12 @@ import { SubjectEnrollmentService } from "../../../Application/services/subject/
 import { SubjectService } from "../../../Application/services/subject/SubjectService";
 import { HttpStorageUsageClient } from "../../storage/HttpStorageUsageClient";
 import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
-import type { IPlanDefinitionService } from "../../../Domain/services/plan/IPlanDefinitionService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
 
 export function buildSubjectServices(
   r: AppRepositories,
-  planDefinitionService: IPlanDefinitionService,
   scopeResolver: SubjectScopeResolver,
   logger: ILogger,
 ): Pick<
@@ -22,7 +20,7 @@ export function buildSubjectServices(
 > {
   const assistantService = new AssistantBaseService(r.assistantRepo);
   const studentService = new StudentBaseService(r.studentRepo, r.subjectAssistantRepo);
-  const subjectBaseSvc = new SubjectBaseService(r.subjectBaseRepo, r.assistantRepo, r.subjectAssistantRepo, planDefinitionService);
+  const subjectBaseSvc = new SubjectBaseService(r.subjectBaseRepo, r.assistantRepo, r.subjectAssistantRepo);
   const storageUsageClient = new HttpStorageUsageClient({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",

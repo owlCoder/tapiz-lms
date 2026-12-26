@@ -54,7 +54,7 @@ export type HealthScoreBand = "green" | "yellow" | "red";
 export interface HealthSubScore {
   /** 0-100, already normalized. */
   score: number;
-  /** Weight used in the composite (0-1, all four sum to 1). */
+  /** Weight used in the composite (0-1, all three sum to 1). */
   weight: number;
   /** Raw figures behind the score, for display/debugging (e.g. `{ avgAttendanceRate: 82 }`). */
   detail: Record<string, number | null>;
@@ -71,5 +71,4 @@ export interface FacultyHealthScore {
   attendance: HealthSubScore;
   grades: HealthSubScore;
   activity: HealthSubScore;
-  licenseUtilization: HealthSubScore;
 }

@@ -10,7 +10,6 @@ export const listUniversitiesContract = defineContract({
   method: "get",
   path: "/universities",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
   responses: {
@@ -24,7 +23,6 @@ export const listFacultiesByUniversityContract = defineContract({
   method: "get",
   path: "/universities/:univId/faculties",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: universityIdParamSchema },
   responses: {
@@ -39,7 +37,6 @@ export const listDepartmentsByFacultyContract = defineContract({
   method: "get",
   path: "/faculties/:facId/departments",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: facultyIdParamSchema },
   responses: withErrors({
@@ -53,7 +50,6 @@ export const listChairsByDepartmentContract = defineContract({
   method: "get",
   path: "/departments/:deptId/chairs",
   security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentIdParamSchema },
   responses: withErrors({
@@ -67,7 +63,6 @@ export const listStudyProgramsByFacultyContract = defineContract({
   method: "get",
   path: "/faculties/:facId/study-programs",
   security: { type: "none" },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
   responses: withErrors({

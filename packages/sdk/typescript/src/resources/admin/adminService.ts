@@ -51,7 +51,7 @@ export const adminService = {
   archiveChair: (id: number, isActive: boolean) =>
     apiClient.patch(`${INST}/admin/chairs/${id}/archive`, { isActive }),
 
-  // Department quota allocation (faculty_manager, own faculty, or super_admin) — separate isolated domain, does not touch License/Invoice.
+  // Department quota allocation (faculty_manager, own faculty, or super_admin) — separate isolated domain.
   getDepartmentQuota: (departmentId: number) =>
     departmentsApi.departmentQuotaGet(departmentId).then((r) => r.data as unknown as DepartmentQuotaDto),
   upsertDepartmentQuota: (departmentId: number, payload: UpsertDepartmentQuotaPayload) =>
@@ -64,7 +64,6 @@ export const adminService = {
   updateFaculty: (id: number, data: { name: string; shortName: string }) =>
     apiClient.patch(`${INST}/admin/faculties/${id}`, data),
   deleteFaculty: (id: number) => apiClient.delete(`${INST}/admin/faculties/${id}`),
-  setFacultyLicense: (id: number, data: object) => apiClient.patch(`${INST}/admin/faculties/${id}/license`, data),
   uploadFacultyLogo: (id: number, data: { logoBase64: string }) => adminUserApi.adminUserUploadFacultyLogo(id, data),
   deleteFacultyLogo: (id: number) => adminUserApi.adminUserDeleteFacultyLogo(id),
 

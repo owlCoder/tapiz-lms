@@ -16,7 +16,6 @@ export const departmentUsageListContract = defineContract({
   method: "get",
   path: "/faculties/:facultyId/department-usage",
   security: departmentUsageSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentUsageParamSchema },
   responses: withErrors({

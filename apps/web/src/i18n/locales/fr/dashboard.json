@@ -115,7 +115,7 @@
       "monthlyAvg": "{{pct}}% de moyenne mensuelle"
     },
     "sections": {
-      "accountContext": "Licence et établissement",
+      "accountContext": "Établissement",
       "kpi": "Indicateurs clés",
       "attendanceSubjects": "Présence et matières",
       "monthly": "Aperçu mensuel et étudiants à risque",
@@ -319,128 +319,9 @@
     "error": "Impossible de charger l’historique des connexions.",
     "retry": "Réessayer"
   },
-  "plan": {
-    "statusTitle": "Statut de la licence",
-    "active": "Actif",
-    "planLabel": "Forfait",
-    "featuresLabel": "Fonctionnalités incluses",
-    "upgradeBtn": "Améliorer le forfait",
-    "expiry": "Expire : licence annuelle",
-    "expiryDate": "Expire le",
-    "graceUntil": "Grace jusqu'au",
-    "starter": {
-      "price": "Gratuit",
-      "period": "",
-      "badge": "Toujours gratuit",
-      "desc": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
-      "features": [
-        "Jusqu'à 2 matières",
-        "Suivi des présences par QR",
-        "Feuilles de notes",
-        "Export PDF",
-        "Protection 2FA"
-      ],
-      "cta": "Commencer"
-    },
-    "pro": {
-      "price": "0,00",
-      "period": "Licence annuelle",
-      "badge": "Le plus populaire",
-      "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
-      "features": [
-        "Jusqu’à 10 matières",
-        "Analyses avancées et tendances",
-        "Gestion des étudiants et des groupes",
-        "Export CSV + PDF",
-        "Quiz et évaluation des connaissances",
-        "Support prioritaire"
-      ],
-      "cta": "Créer un compte Pro"
-    },
-    "institution": {
-      "price": "Sur devis",
-      "period": "",
-      "badge": "",
-      "desc": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
-      "features": [
-        "Tout du forfait Pro",
-        "Panel admin multi-utilisateurs",
-        "Intégration SSO",
-        "Onboarding personnalisé",
-        "Garantie de disponibilité SLA",
-        "Gestionnaire de compte dédié"
-      ],
-      "cta": "Nous contacter"
-    },
-    "dialog": {
-      "title": "Améliorez votre forfait",
-      "subtitle": "Débloquez plus de matières et de fonctionnalités avancées",
-      "contact": "Pour toute question, contactez"
-    },
-    "upgradePrompt": {
-      "title": "Améliorez votre forfait",
-      "subtitle": "Cette fonctionnalité n'est pas disponible dans votre forfait.",
-      "cta": "Voir les forfaits",
-      "eyebrow": "Non inclus dans votre forfait",
-      "featureTitle": "{{feature}} fait partie du forfait {{plan}}",
-      "railTitle": "Également inclus avec {{plan}}"
-    },
-    "allStandardFeatures": "Ce plan inclut toutes les fonctionnalités standard de la plateforme.",
-    "features": {
-      "analytics": {
-        "name": "Analytique",
-        "desc": "Tendances de présence, comparaison des cours et signaux précoces pour les étudiants qui ont besoin d'aide, au même endroit."
-      },
-      "decks": {
-        "name": "Tapiz Decks",
-        "desc": "Créez des présentations à côté du cours et lancez-les en plein écran, sans export vers une autre application."
-      },
-      "documents": {
-        "name": "Tapiz Docs",
-        "desc": "Un éditeur pour les syllabus, supports et guides, avec des dossiers par cours et la publication aux étudiants."
-      },
-      "forms": {
-        "name": "Tapiz Forms",
-        "desc": "Sondages, inscriptions et formulaires de retour, avec des réponses en direct et un export CSV."
-      },
-      "mail": {
-        "name": "Messagerie universitaire",
-        "desc": "La messagerie institutionnelle directement dans Tapiz, avec le même compte et les mêmes droits d'accès."
-      },
-      "materials": {
-        "name": "Supports",
-        "desc": "Fichiers et liens organisés par cours, visibles par les étudiants dès leur publication."
-      },
-      "posts": {
-        "name": "Annonces",
-        "desc": "Informations pour les étudiants par cours, sur le web et dans l'application Android."
-      },
-      "quizzes": {
-        "name": "Quiz et évaluation",
-        "desc": "Contrôles de connaissances avec banque de questions, notation automatique et revue des résultats."
-      },
-      "notifications": {
-        "name": "Notifications",
-        "desc": "Envoyez des messages aux étudiants par cours ou par groupe, sans e-mails ni groupes à côté."
-      },
-      "practical_activities": {
-        "name": "Activités pratiques",
-        "desc": "Exercices et devoirs liés au cours, notés par étudiant."
-      },
-      "absence_reports": {
-        "name": "Rapports d'absences",
-        "desc": "Les absences par étudiant et par cours, prêtes à l'export."
-      },
-      "csv_export": {
-        "name": "Export CSV",
-        "desc": "Exportez listes, présences et notes vers un tableur pour la suite du travail."
-      }
-    }
-  },
   "fm": {
     "label": "Gestionnaire de faculté · tapiz LMS",
     "sections": {
-      "licenseStatus": "Statut de la licence",
       "facultyOverview": "Aperçu de la faculté",
       "modules": "Modules",
       "healthScore": "Score de santé de l'établissement",

@@ -204,10 +204,10 @@
     "admin": {
       "label": "Administrator",
       "tabTitle": "Šta vidi administrator",
-      "description": "Kontrola nad celom institucijom: licence, planovi, skladište i svaka osetljiva akcija, zabeležena i proverljiva.",
+      "description": "Kontrola nad celom institucijom: fakulteti, nalozi, skladište i svaka osetljiva akcija, zabeležena i proverljiva.",
       "groups": [
         "Univerziteti, fakulteti i katedre na jednom mestu",
-        "Status licence i plana po instituciji, na uvid",
+        "Struktura i status svake institucije, na uvid",
         "Potpuna evidencija svake osetljive akcije",
         "Kvote skladišta i pravila za tipove fajlova",
         "Upravljanje nalozima menadžera i asistenata"
@@ -223,12 +223,7 @@
         "institutions": {
           "tab": "Institucije",
           "frameTitle": "Fakulteti i univerziteti",
-          "caption": "Sve institucije na platformi sa planom, strukturom i statusom. Počnite da kucate i pronađite je odmah."
-        },
-        "license": {
-          "tab": "Licence",
-          "frameTitle": "Status licence",
-          "caption": "Zauzeta mesta, nivo plana i datum obnove po instituciji, da nijedna licenca ne istekne bez najave."
+          "caption": "Sve institucije na platformi sa strukturom i statusom. Počnite da kucate i pronađite je odmah."
         },
         "audit": {
           "tab": "Dnevnik izmena",

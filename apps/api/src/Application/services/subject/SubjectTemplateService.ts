@@ -4,7 +4,6 @@ import type { CreateSubjectFromTemplateDto } from "../../../Domain/dto/subject/C
 import type { SubjectFromTemplateResult } from "../../../Domain/dto/subject/SubjectFromTemplateResult";
 import type { SubjectTemplatePreview } from "../../../Domain/dto/subject/SubjectTemplatePreview";
 import type { ISubjectTemplateRepository } from "../../../Domain/repositories/subject/ISubjectTemplateRepository";
-import type { PlanType } from "../../../Domain/types";
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
@@ -31,7 +30,6 @@ export class SubjectTemplateService implements ISubjectTemplateService {
   async createFromTemplate(
     assistantId: number,
     dto: CreateSubjectFromTemplateDto,
-    plan?: PlanType,
   ): Promise<Result<SubjectFromTemplateResult>> {
     const {
       templateSubjectId, copyAssistantIds, copyMaterials,
@@ -44,7 +42,7 @@ export class SubjectTemplateService implements ISubjectTemplateService {
     const templateAssistants = await this.subjectService.getSubjectAssistants(assistantId, templateSubjectId);
     if (!templateAssistants.ok) return templateAssistants;
 
-    const created = await this.subjectService.create(assistantId, createDto, plan);
+    const created = await this.subjectService.create(assistantId, createDto);
     if (!created.ok) return created;
     const subject = created.value;
 

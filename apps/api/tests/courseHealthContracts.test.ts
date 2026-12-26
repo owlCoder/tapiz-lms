@@ -20,17 +20,11 @@ function token(role: "student" | "assistant") {
   return jwt.sign({ sub: 7, role, plan: "starter", email: `${role}@example.com`, facultyId: 2, universityId: 1 }, process.env.JWT_SECRET as string);
 }
 
-async function buildApp(service: Partial<ICourseHealthService>, planFeatures: string[] = ["analytics"]) {
+async function buildApp(service: Partial<ICourseHealthService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createCourseHealthRouter } = await import("../src/presentation/routes/courseHealth/courseHealthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", (c, next) => {
-    c.set("planDefinitionService", {
-      getPlanByName: async () => ({ ok: true, value: { features: planFeatures } }),
-    } as never);
-    return next();
-  });
   app.route("/course-health", createCourseHealthRouter(service as ICourseHealthService));
   return app;
 }
@@ -60,20 +54,5 @@ test("courseHealthSubject: rejects malformed subject ids before the service", as
   const app = await buildApp({ getSubjectHealth: async () => { called = true; return { ok: true, value: sample }; } });
   const response = await app.request("/course-health/subjects/nope", { headers: { authorization: `Bearer ${token("assistant")}` } });
   assert.equal(response.status, 400);
-  assert.equal(called, false);
-});
-
-test("courseHealthSubject: enforces the analytics plan feature", async () => {
-  let called = false;
-  const app = await buildApp({
-    getSubjectHealth: async () => {
-      called = true;
-      return { ok: true, value: sample };
-    },
-  }, []);
-  const response = await app.request("/course-health/subjects/3", {
-    headers: { authorization: `Bearer ${token("assistant")}` },
-  });
-  assert.equal(response.status, 403);
   assert.equal(called, false);
 });

@@ -453,8 +453,7 @@
     "emptyInactive": "Vous n'avez aucune matière inactive.",
     "dragTooltip": "Glisser pour réorganiser",
     "hiddenSubjects_one": "+{{count}} matière masquée",
-    "hiddenSubjects_other": "+{{count}} matières masquées",
-    "upgradeForAccess": "Améliorez pour un accès complet"
+    "hiddenSubjects_other": "+{{count}} matières masquées"
   },
   "card": {
     "inactive": "inactive",

@@ -1,6 +1,5 @@
 import type { ZodTypeAny, z } from "zod";
 import type { UserRole } from "../../Domain/types";
-import type { FeatureKey } from "../../Domain/types";
 
 type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
 
@@ -44,7 +43,6 @@ export interface RouteContract<
   method: HttpMethod;
   path: string;
   security: ContractSecurity;
-  requiredFeatures: FeatureKey[];
   clientTargets: ContractClientTarget[];
   request: TRequest;
   responses: TResponses;

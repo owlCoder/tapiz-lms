@@ -93,15 +93,15 @@
     "sections": {
       "universities": {
         "title": "Univerziteti",
-        "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Campus) i upravljajte licencama."
+        "desc": "Dodajte univerzitete i uredite njihove podatke."
       },
       "faculties": {
         "title": "Fakulteti",
-        "desc": "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu."
+        "desc": "Po svakom univerzitetu možete kreirati fakultete."
       },
       "assistants": {
         "title": "Asistenti",
-        "desc": "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu."
+        "desc": "Pregledajte sve registrovane asistente i menjajte njihovu institucionalnu vezu."
       },
       "students": {
         "title": "Studenti",

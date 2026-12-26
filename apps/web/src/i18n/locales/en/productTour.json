@@ -188,10 +188,10 @@
     "admin": {
       "label": "Admin",
       "tabTitle": "What an administrator sees",
-      "description": "Institution-wide control: licenses, plans, storage and every sensitive action, logged and auditable.",
+      "description": "Institution-wide control: faculties, accounts, storage and every sensitive action, logged and auditable.",
       "groups": [
         "Universities, faculties and departments in one place",
-        "License and plan status per institution, at a glance",
+        "Structure and status of every institution, at a glance",
         "A full audit trail for every sensitive action",
         "Storage quotas and file-type policies",
         "Faculty manager and assistant account management"
@@ -200,12 +200,7 @@
         "institutions": {
           "tab": "Institutions",
           "frameTitle": "Faculties and universities",
-          "caption": "Every institution on the platform with its plan, structure and status. Start typing to find one instantly."
-        },
-        "license": {
-          "tab": "Licenses",
-          "frameTitle": "License status",
-          "caption": "Seats in use, plan tier and renewal date per institution, so nothing lapses without warning."
+          "caption": "Every institution on the platform with its structure and status. Start typing to find one instantly."
         },
         "audit": {
           "tab": "Audit trail",

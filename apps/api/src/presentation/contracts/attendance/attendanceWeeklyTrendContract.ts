@@ -9,7 +9,6 @@ export const attendanceWeeklyTrendContract = defineContract({
   method: "get",
   path: "/weekly-trend",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["analytics"],
   // Android-excluded: no Android consumer today, same precedent as attendanceMatrixContract/
   // studentStatsContract. Keep TS-only until a real consumer lands.
   clientTargets: ["typescript"],

@@ -133,11 +133,10 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
     const confirmPayload = {
       sub: user.sub, email: user.email, role: user.role,
       firstName: user.firstName, lastName: user.lastName,
-      plan: user.plan ?? null,
+      plan: "institution",
       universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
       facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
       departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
-      planExpiresAt: user.planExpiresAt ?? null,
     };
     const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
     await withQrStore((redis) => redis.setex(qrKey(token), 60, `confirmed:${desktopToken}`));

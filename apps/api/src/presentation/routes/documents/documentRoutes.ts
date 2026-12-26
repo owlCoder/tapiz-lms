@@ -8,7 +8,6 @@ import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
 import { documentIdParamSchema } from "../../schemas/documents/documentSchemas";
 import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
@@ -259,7 +258,6 @@ export function createDocumentRouter(
     "/import",
     authenticate,
     authorize("assistant"),
-    requireFeature("documents"),
     async (c) => {
       const assistantId = c.get("user").sub;
 
@@ -320,7 +318,6 @@ export function createDocumentRouter(
     "/:id/images",
     authenticate,
     authorize("assistant"),
-    requireFeature("documents"),
     async (c) => {
       const { id: documentId } = parseParams(c, documentIdParamSchema);
       const assistantId = c.get("user").sub;
@@ -355,7 +352,6 @@ export function createDocumentRouter(
     "/:id/images/:fileId",
     authenticate,
     authorize("assistant"),
-    requireFeature("documents"),
     async (c) => {
       const { id: documentId } = parseParams(c, documentIdParamSchema);
       const fileId = c.req.param("fileId");

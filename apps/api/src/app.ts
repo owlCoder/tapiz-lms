@@ -25,13 +25,8 @@ const API_VERSION = process.env.API_VERSION?.trim() || "dev";
 let quizSubmitFlushForWorkers: QuizSubmitFlushService | null = null;
 
 function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
-  const { routers, planDefinitionService, quizSubmitFlush } = buildContainer(db);
+  const { routers, quizSubmitFlush } = buildContainer(db);
   quizSubmitFlushForWorkers = quizSubmitFlush;
-
-  app.use("*", (c, next) => {
-    c.set("planDefinitionService", planDefinitionService);
-    return next();
-  });
 
   app.route("/auth", routers.auth);
   app.route("/sessions", routers.session);
@@ -53,10 +48,6 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
   app.route("/public/flashcard-sets", routers.publicFlashcard);
   app.route("/knowledge", routers.knowledge);
   app.route("/institutions", routers.institution);
-  app.route("/admin/licenses", routers.adminLicenses);
-  app.route("/admin/plans", routers.adminPlans);
-  app.route("/admin/billing", routers.billing);
-  app.route("/billing", routers.billingUsageSnapshotCron);
   app.route("/admin", routers.admin);
   app.route("/admin", routers.departmentQuota);
   app.route("/admin", routers.studentImport);
@@ -105,8 +96,6 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
   app.route("/decks", routers.decks);
   app.route("/deck-folders", routers.deckFolders);
   app.route("/media-library", routers.mediaLibrary);
-  app.route("/plans", routers.plans);
-  app.route("/licenses", routers.licenses);
   app.route("/mailbox", routers.mailbox);
   app.route("/storage-settings", routers.storageSettings);
   app.route("/exams", routers.exams);

@@ -1,4 +1,3 @@
-import type { PlanType } from "./plan/planCatalog";
 export type UserRole = "student" | "assistant" | "faculty_manager" | "super_admin";
 
 /**
@@ -15,15 +14,13 @@ export function isSessionRefreshRole(role: string): role is SessionRefreshRole {
   return role === "student" || role === "assistant" || role === "super_admin";
 }
 
-export type { FeatureKey,  PlanType } from "./plan/planCatalog";
-export { FEATURE_KEYS, PLAN_LIMITS, PLAN_RANK, PLAN_TYPES, hasPlanFeature, isPlanType,  } from "./plan/planCatalog";
 
 export interface JwtPayload {
   sub: number;
   email: string;
   role: UserRole;
-  plan: PlanType;
-  planExpiresAt?: string | null;
+  /** Always the top tier. Nothing here reads it; the released Android app unlocks its screens by it. */
+  plan: "institution";
   firstName: string;
   lastName: string;
   universityId: number | null;

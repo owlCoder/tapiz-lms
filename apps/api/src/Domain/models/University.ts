@@ -1,4 +1,3 @@
-import type { PlanType } from "../types";
 
 export interface University {
   id: number;
@@ -8,7 +7,8 @@ export interface University {
   country: string | null;
   contactEmail: string | null;
   website: string | null;
-  plan: PlanType;
+  /** Stored from the time of paid plans; nothing depends on it. */
+  plan: "starter" | "pro" | "institution";
   licenseActive: boolean | null;
   licenseId?: number | null;
   licenseExpiresAt: Date | null;

@@ -1,4 +1,3 @@
-import type { PlanType } from "../../../types";
 
 export interface InstitutionalContext {
   universityId: number | null;
@@ -9,7 +8,6 @@ export interface InstitutionalContext {
   facultyName: string | null;
   departmentId: number | null;
   chairId: number | null;
-  planExpiresAt?: string | null;
 }
 
 export interface ITokenService {
@@ -19,7 +17,6 @@ export interface ITokenService {
     role: "assistant" | "student" | "super_admin" | "faculty_manager",
     firstName: string,
     lastName: string,
-    plan?: PlanType,
     institutionalContext?: InstitutionalContext,
   ): string;
   generateTempToken(userId: number, role: "super_admin" | "faculty_manager"): string;

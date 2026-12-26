@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema, withErrors } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   chairSchema,
   departmentSchema,
@@ -36,7 +36,6 @@ export const adminInstitutionCreateUniversityContract = defineContract({
   method: "post",
   path: "/universities",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createUniversityBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -50,33 +49,11 @@ export const adminInstitutionUpdateUniversityContract = defineContract({
   method: "patch",
   path: "/universities/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateUniversityBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: universitySchema },
   }, [400, 401, 403, 404, 500]),
-});
-
-/**
- * Mirrors the legacy handler: manual license editing was retired in favor of `/admin/licenses`,
- * so this endpoint always returns 410 with a fixed redirect-hint message, ignoring its body.
- */
-export const adminInstitutionSetUniversityLicenseContract = defineContract({
-  operationId: "adminInstitutionSetUniversityLicense",
-  tags: ["admin", "institutions"],
-  method: "patch",
-  path: "/universities/:id/license",
-  security: adminInstitutionSecurity,
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: { params: entityIdParamSchema },
-  responses: {
-    410: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
 });
 
 export const adminInstitutionDeleteUniversityContract = defineContract({
@@ -85,7 +62,6 @@ export const adminInstitutionDeleteUniversityContract = defineContract({
   method: "delete",
   path: "/universities/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -101,7 +77,6 @@ export const adminInstitutionCreateFacultyContract = defineContract({
   method: "post",
   path: "/faculties",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createFacultyBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -115,30 +90,11 @@ export const adminInstitutionUpdateFacultyContract = defineContract({
   method: "patch",
   path: "/faculties/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateFacultyBodySchema, contentType: "application/json" },
   responses: withErrors({
     200: { json: facultySchema },
   }, [400, 401, 403, 404, 500]),
-});
-
-/** Mirrors the legacy handler: same retired-license 410 as the university equivalent above. */
-export const adminInstitutionSetFacultyLicenseContract = defineContract({
-  operationId: "adminInstitutionSetFacultyLicense",
-  tags: ["admin", "institutions"],
-  method: "patch",
-  path: "/faculties/:id/license",
-  security: adminInstitutionSecurity,
-  requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
-  request: { params: entityIdParamSchema },
-  responses: {
-    410: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
 });
 
 export const adminInstitutionDeleteFacultyContract = defineContract({
@@ -147,7 +103,6 @@ export const adminInstitutionDeleteFacultyContract = defineContract({
   method: "delete",
   path: "/faculties/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -163,7 +118,6 @@ export const adminInstitutionListDepartmentsByFacultyContract = defineContract({
   method: "get",
   path: "/faculties/:facId/departments",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
   responses: withErrors({
@@ -177,7 +131,6 @@ export const adminInstitutionCreateDepartmentContract = defineContract({
   method: "post",
   path: "/departments",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createDepartmentBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -191,7 +144,6 @@ export const adminInstitutionUpdateDepartmentContract = defineContract({
   method: "patch",
   path: "/departments/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateDepartmentBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -205,7 +157,6 @@ export const adminInstitutionDeleteDepartmentContract = defineContract({
   method: "delete",
   path: "/departments/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -221,7 +172,6 @@ export const adminInstitutionListChairsByDepartmentContract = defineContract({
   method: "get",
   path: "/departments/:deptId/chairs",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: departmentIdParamSchema },
   responses: withErrors({
@@ -235,7 +185,6 @@ export const adminInstitutionCreateChairContract = defineContract({
   method: "post",
   path: "/chairs",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createChairBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -249,7 +198,6 @@ export const adminInstitutionUpdateChairContract = defineContract({
   method: "patch",
   path: "/chairs/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateChairBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -263,7 +211,6 @@ export const adminInstitutionDeleteChairContract = defineContract({
   method: "delete",
   path: "/chairs/:id",
   security: adminInstitutionSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -280,11 +227,9 @@ export const adminInstitutionContractManifest = defineContractRouter({
   routes: [
     adminInstitutionCreateUniversityContract,
     adminInstitutionUpdateUniversityContract,
-    adminInstitutionSetUniversityLicenseContract,
     adminInstitutionDeleteUniversityContract,
     adminInstitutionCreateFacultyContract,
     adminInstitutionUpdateFacultyContract,
-    adminInstitutionSetFacultyLicenseContract,
     adminInstitutionDeleteFacultyContract,
     adminInstitutionListDepartmentsByFacultyContract,
     adminInstitutionCreateDepartmentContract,

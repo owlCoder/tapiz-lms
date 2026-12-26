@@ -179,14 +179,14 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
 
   /**
    * Deterministic weighted "Institution Health Score" for a faculty manager's faculty — a single
-   * 0-100 number + green/yellow/red band, composed from 4 sub-scores. Runs 5 read-only queries
-   * (attendance, grades, assistant login recency, activity-log volume, license utilization) and
+   * 0-100 number + green/yellow/red band, composed from 3 sub-scores. Runs 4 read-only queries
+   * (attendance, grades, assistant login recency, activity-log volume) and
    * hands the raw rows to `computeHealthScore` (`healthScoreCalculator.ts`) for the actual scoring
    * — see that function's doc comment for the weighting/banding rationale.
    */
   getHealthScore(facultyId: number, sinceDate: Date): Promise<Result<FacultyHealthScore>> {
     return repoTry("FacultyAnalyticsRepository.getHealthScore", MessageCode.INTERNAL_ERROR, async () => {
-      const [attendanceRow, gradesRow, assistantActivityRow, logCountRow, licenseRow] = await Promise.all([
+      const [attendanceRow, gradesRow, assistantActivityRow, logCountRow] = await Promise.all([
         // Attendance: faculty-wide attended / (enrolled * sessions), sessions created since sinceDate.
         this.db.execute(sql`
           SELECT
@@ -243,17 +243,6 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           JOIN assistants a ON a.id = al.assistant_id
           WHERE a.facultyId = ${facultyId} AND al.created_at >= ${sinceDate}
         `),
-        // License utilization: subjects created vs. the faculty's active license seat limit.
-        // licenses uses plain snake_case DB columns (bound_type/bound_id/activated_at/max_subjects) —
-        // no quoting needed, unlike assistants/subjects/sessions.
-        this.db.execute(sql`
-          SELECT
-            (SELECT COUNT(*) FROM subjects sub JOIN assistants a ON a.id = sub.assistant_id
-              WHERE a.facultyId = ${facultyId}) AS subjects_used,
-            (SELECT max_subjects FROM licenses
-              WHERE bound_type = 'faculty' AND bound_id = ${facultyId} AND status = 'active'
-              ORDER BY (activated_at IS NULL) ASC, activated_at DESC LIMIT 1) AS max_subjects
-        `),
       ]);
 
       return computeHealthScore({
@@ -261,7 +250,6 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         grades: mysqlRows<{ passed?: number; graded?: number }>(gradesRow)[0],
         assistantActivity: mysqlRows<{ total?: number; recent?: number }>(assistantActivityRow)[0],
         logCount: mysqlRows<{ cnt?: number }>(logCountRow)[0],
-        license: mysqlRows<{ subjects_used?: number; max_subjects?: number | null }>(licenseRow)[0],
         sinceDate,
       });
     });

@@ -19,7 +19,6 @@ export const listDraftsContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -33,7 +32,6 @@ export const saveDraftContract = defineContract({
   method: "put",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: saveDraftBodySchema, contentType: "application/json" },
   responses: withErrors({
@@ -47,7 +45,6 @@ export const getDraftContract = defineContract({
   method: "get",
   path: "/:entityType",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityTypeParamSchema, query: entityIdQuerySchema },
   responses: withErrors({
@@ -61,7 +58,6 @@ export const deleteDraftContract = defineContract({
   method: "delete",
   path: "/:entityType",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityTypeParamSchema, query: entityIdQuerySchema },
   responses: withErrors({

@@ -93,15 +93,15 @@
     "sections": {
       "universities": {
         "title": "Universités",
-        "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Campus) et gérez les licences."
+        "desc": "Ajoutez des universités et modifiez leurs données."
       },
       "faculties": {
         "title": "Facultés",
-        "desc": "Pour chaque université, vous pouvez créer des facultés et leur attribuer un plan et une licence."
+        "desc": "Vous pouvez créer des facultés pour chaque université."
       },
       "assistants": {
         "title": "Enseignants",
-        "desc": "Consultez tous les enseignants inscrits, modifiez leur plan et leur affiliation institutionnelle."
+        "desc": "Consultez tous les assistants inscrits et modifiez leur rattachement."
       },
       "students": {
         "title": "Étudiants",

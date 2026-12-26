@@ -132,7 +132,6 @@ Available resource entrypoints include:
 @tapizlabs/sdk/attendance
 @tapizlabs/sdk/audit
 @tapizlabs/sdk/auth
-@tapizlabs/sdk/billing
 @tapizlabs/sdk/contracts
 @tapizlabs/sdk/dashboard
 @tapizlabs/sdk/documents
@@ -141,13 +140,11 @@ Available resource entrypoints include:
 @tapizlabs/sdk/forms
 @tapizlabs/sdk/grades
 @tapizlabs/sdk/knowledge
-@tapizlabs/sdk/license
 @tapizlabs/sdk/materials
 @tapizlabs/sdk/news
 @tapizlabs/sdk/notifications
 @tapizlabs/sdk/oauth
 @tapizlabs/sdk/office-hours
-@tapizlabs/sdk/plan
 @tapizlabs/sdk/posts
 @tapizlabs/sdk/reports
 @tapizlabs/sdk/score-sheets

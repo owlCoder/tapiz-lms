@@ -93,15 +93,15 @@
     "sections": {
       "universities": {
         "title": "Egyetemek",
-        "desc": "Adjon hozzá egyetemeket, konfigurálja a csomagot (Starter/Pro/Campus) és kezelje a licenceket."
+        "desc": "Adjon hozzá egyetemeket, és szerkessze adataikat."
       },
       "faculties": {
         "title": "Karok",
-        "desc": "Minden egyetemhez karokat hozhat létre és hozzájuk rendelhet csomagot és licencet."
+        "desc": "Minden egyetemhez létrehozhat karokat."
       },
       "assistants": {
         "title": "Oktatók",
-        "desc": "Tekintse meg az összes regisztrált oktatót, módosítsa csomagjukat és intézményi hovatartozásukat."
+        "desc": "Tekintse meg az összes regisztrált tanársegédet, és módosítsa intézményi kapcsolatukat."
       },
       "students": {
         "title": "Hallgatók",

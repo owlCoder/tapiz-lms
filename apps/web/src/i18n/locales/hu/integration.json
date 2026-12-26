@@ -16,7 +16,6 @@
     "savings": "Megtakarítás",
     "projections": "Előrejelzés",
     "pilot": "Pilot",
-    "pricing": "Árak",
     "security": "Biztonság",
     "onboarding": "Bevezetés"
   },
@@ -436,92 +435,6 @@
     "successFootnote": "Ha a mutatók nem mutatnak egyértelmű értéket - aláírt szerződés nélkül válunk el, Ön pedig exportálja és megtartja az adatait.",
     "afterTitle": "A pilot után",
     "afterBody": "A folytató karok a Pro csomagra váltanak - 490 EUR-tól évente karonként - az árral a pilot aláírásának napján rögzítve, tehát nincs áremelés a pilot és a szerződés között. A pilot alatt bevitt minden adat megmarad: nincs újbóli bevitel, a szemeszter megszakítás nélkül folytatódik. Több karú egyetemeknek Campus ajánlatot készítünk megegyezés szerint."
-  },
-  "pricing": {
-    "pill": "Csomagok, amelyek az intézménnyel skáláznak",
-    "title": "Kezdje ingyen. Fizessen, ha látja az értéket.",
-    "description": "Kezdje egy tárggyal, bővítse tanszékre, majd vezesse be a Tapizt a teljes kar központi rendszereként - a munkafolyamat megváltoztatása és rejtett költségek nélkül.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Ingyenes",
-        "period": "örökre - kártya és lejárat nélkül",
-        "description": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
-        "features": [
-          "Legfeljebb 2 tárgy",
-          "QR-kódos jelenlét",
-          "Pontozótáblák",
-          "PDF export",
-          "2FA védelem"
-        ]
-      },
-      "pro": {
-        "name": "Pro",
-        "badge": "Legnépszerűbb",
-        "price": "490 EUR-tól",
-        "period": "évente, karonként",
-        "description": "Teljes munkatér egy kar összes demonstrátorának és oktatójának.",
-        "features": [
-          "Legfeljebb 10 tárgy",
-          "Oktatási közlemények és tananyagok",
-          "Hallgatók és csoportok kezelése",
-          "Kvízek és tudásfelmérők",
-          "Gyakorlati tevékenységek",
-          "Értesítések",
-          "PDF export",
-          "Egyetemi e-mail a Tapizban (Mail)",
-          "Prioritásos támogatás"
-        ]
-      },
-      "campus": {
-        "name": "Campus",
-        "price": "Egyedi ajánlat",
-        "period": "központosított irányítású karoknak és egyetemeknek",
-        "description": "Minden a Pro csomagból, plusz az intézményi réteg.",
-        "features": [
-          "Minden a Pro csomagból",
-          "Teljes analitika és részletes jelentések",
-          "Szemeszter- és tárgyösszehasonlítás",
-          "Tapiz Forms tanszékek és csapatok között",
-          "Tapiz Docs munkatér intézményi anyagokhoz",
-          "CSV export és hiányzási jelentések"
-        ]
-      }
-    },
-    "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus mentéseket és prioritásos biztonsági frissítéseket. Minden kar saját fájltárolási kvótát kap (Campus: egyedi kvóta megegyezés szerint).",
-    "contextTitle": "Az ár kontextusban",
-    "contextStats": [
-      {
-        "value": "< 1 EUR",
-        "label": "hallgatónként évente egy 500+ hallgatós karon (Pro)"
-      },
-      {
-        "value": "~41 EUR",
-        "label": "havonta - kevesebb, mint egy Office licenc csapatonként"
-      },
-      {
-        "value": "2–4×",
-        "label": "olcsóbb, mint a saját üzemeltetésű Moodle reális éves költsége*"
-      }
-    ],
-    "contextFootnote": "* Lásd a „Valós költségek” részt - egy Moodle-szerver és informatikai karbantartás reálisan 1.200–2.400 EUR-ba kerül évente.",
-    "procurementTitle": "Hogyan zajlik a beszerzés",
-    "procurementIntro": "Tudjuk, hogyan működnek az egyetemi beszerzések - a folyamat ezért intézményekre van szabva, nem bankkártyákra:",
-    "procurementSteps": [
-      {
-        "title": "Megkeresés",
-        "body": "Küldje el a tárgyak és hallgatók számát; hivatalos ajánlatot küldünk 2 munkanapon belül."
-      },
-      {
-        "title": "Díjbekérő",
-        "body": "Mindennel, amire a könyvelési osztálynak szüksége van."
-      },
-      {
-        "title": "Aktiválás",
-        "body": "A befizetés igazolása után aktiváljuk a licencet; a tárgyak és hallgatók még aznap importálódnak."
-      }
-    ],
-    "procurementFootnote": "Fizetés évente egyszer, előre. Nincs automatikus megújítás az Ön megerősítése nélkül - a licenc lejárata előtt értesítést és új ajánlatot kap."
   },
   "security": {
     "pill": "Technikai GYIK",

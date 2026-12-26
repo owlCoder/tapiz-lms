@@ -18,10 +18,6 @@ async function buildApp(service: Partial<IApiUsageService>) {
   const { createApiUsageRouter } = await import("../src/presentation/routes/apiUsage/apiUsageRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", (c, next) => {
-    c.set("planDefinitionService", { getPlanByName: async () => ({ ok: true, value: { features: ["api_keys"] } }) } as never);
-    return next();
-  });
   app.route("/api-usage", createApiUsageRouter(service as IApiUsageService));
   return app;
 }

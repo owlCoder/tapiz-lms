@@ -3,14 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Subject } from "../../../../shared/models/Subject";
 import { SubjectSelector } from "./SubjectSelector";
 
-const { useMySubjects, useEnrolledSubjects, usePlan } = vi.hoisted(() => ({
+const { useMySubjects, useEnrolledSubjects } = vi.hoisted(() => ({
   useMySubjects: vi.fn(),
   useEnrolledSubjects: vi.fn(),
-  usePlan: vi.fn(),
 }));
 
 vi.mock("../../../../features/subjects", () => ({ useMySubjects, useEnrolledSubjects }));
-vi.mock("../../../../features/plan", () => ({ usePlan }));
 vi.mock("../../../../i18n/useNamespace", () => ({ useNamespace: () => ({ t: (key: string) => key }) }));
 vi.mock("../../shared/SubjectPicker", () => ({
   SubjectPicker: ({ subjects, selectedId, onSelect }: { subjects: Subject[]; selectedId: number | null; onSelect: (id: number) => void }) => (
@@ -31,7 +29,6 @@ const subjects: Subject[] = [
 describe("SubjectSelector persistence", () => {
   beforeEach(() => {
     localStorage.clear();
-    usePlan.mockReturnValue({ isStarter: false });
     useMySubjects.mockReturnValue({ data: subjects, isLoading: false });
     useEnrolledSubjects.mockReturnValue({ data: subjects, isLoading: false });
   });

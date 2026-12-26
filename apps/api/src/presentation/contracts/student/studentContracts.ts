@@ -9,7 +9,6 @@ export const studentFilterOptionsContract = defineContract({
   method: "get",
   path: "/filter-options",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -23,7 +22,6 @@ export const studentListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: studentListQuerySchema },
   responses: withErrors({
@@ -37,7 +35,6 @@ export const studentPendingContract = defineContract({
   method: "get",
   path: "/pending",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -51,7 +48,6 @@ export const studentMeContract = defineContract({
   method: "get",
   path: "/me",
   security: { type: "bearer", roles: ["student"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
   responses: withErrors({
@@ -65,7 +61,6 @@ export const studentUpdateContract = defineContract({
   method: "put",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateStudentBodySchema, contentType: "application/json", params: studentIdParamSchema },
   responses: withErrors({
@@ -79,7 +74,6 @@ export const studentDeleteContract = defineContract({
   method: "delete",
   path: "/:id",
   security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: studentIdParamSchema },
   responses: withErrors({

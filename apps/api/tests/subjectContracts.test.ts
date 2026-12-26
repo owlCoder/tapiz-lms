@@ -366,11 +366,11 @@ test("subjectSelfUnenroll: a student gets the legacy Serbian message as 200", as
 
 // ── subjectCreate ─────────────────────────────────────────────────────────────
 
-test("subjectCreate: an assistant gets a schema-valid 201 with the caller's sub/plan forwarded", async () => {
-  let received: { sub: number; dto: unknown; plan: unknown } | undefined;
+test("subjectCreate: an assistant gets a schema-valid 201 with the caller's sub forwarded", async () => {
+  let received: { sub: number; dto: unknown } | undefined;
   const app = await buildApp({
-    create: async (sub, dto, plan) => {
-      received = { sub, dto, plan };
+    create: async (sub, dto) => {
+      received = { sub, dto };
       return { ok: true, value: sampleSubject };
     },
   });
@@ -383,7 +383,6 @@ test("subjectCreate: an assistant gets a schema-valid 201 with the caller's sub/
 
   assert.equal(res.status, 201);
   assert.equal(received?.sub, 7);
-  assert.equal(received?.plan, "starter");
 });
 
 test("subjectCreate: a missing required field is rejected with 400 before reaching the service", async () => {
@@ -460,19 +459,6 @@ test("subjectActivate: an assistant gets the legacy Serbian message as 200", asy
   assert.equal(res.status, 200);
   const body = (await res.json()) as { message: string };
   assert.equal(body.message, "Predmet aktiviran");
-});
-
-test("subjectActivate: a service error (PLAN_SUBJECTS_LIMIT_REACHED) surfaces with its mapped 403 status code", async () => {
-  const { ErrCode } = await import("../src/shared/result");
-  const { MessageCode } = await import("../src/shared/errorCode");
-  const app = await buildApp({ activate: async () => ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: 5 }) });
-
-  const res = await app.request("/subjects/1/activate", {
-    method: "PATCH",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-
-  assert.equal(res.status, 403);
 });
 
 // ── subjectUpdate ─────────────────────────────────────────────────────────────

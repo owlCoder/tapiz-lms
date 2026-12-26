@@ -66,8 +66,6 @@ import type { IDeckService } from "../../Domain/services/decks/IDeckService";
 import type { InlineImageService } from "../../Application/services/media/InlineImageService";
 import type { TapizTransferService } from "../../Application/services/transfer/TapizTransferService";
 import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
-import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
-import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
 import { buildInfraServices, type InfraServices } from "./services/buildInfraServices";
 import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
@@ -150,7 +148,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
   inlineImageService:      InlineImageService;
   tapizTransferService:    TapizTransferService;
-  planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
@@ -174,10 +171,9 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     baseUrl: process.env.MAILBOX_SERVICE_URL    ?? "",
     secret:  process.env.MAILBOX_SERVICE_SECRET ?? "",
   });
-  const planDefinitionService = new PlanDefinitionService(r.planDefinitionRepo);
   const auth = buildAuthServices(r, logger, emailService);
   const scopeResolver = new SubjectScopeResolver(db);
-  const subject = buildSubjectServices(r, planDefinitionService, scopeResolver, logger);
+  const subject = buildSubjectServices(r, scopeResolver, logger);
   const academic = buildAcademicServices(r, logger, emailService);
   const content = buildContentServices(r, logger, storageService, scopeResolver);
   const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, r.subjectTemplateRepo);
@@ -185,7 +181,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const admin = buildAdminServices(r, logger, emailService);
   const documents = buildDocumentServices(r, logger, storageService, scopeResolver);
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
-  const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService, db);
+  const infra = buildInfraServices(r, logger, admin.reportService, emailService, db);
   const apiUsageCounters = new ApiUsageCounterStore();
   const studentApprovalService = new StudentApprovalService(r.studentRepo, content.auditService);
 
@@ -202,7 +198,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...admin,
     ...documents,
     ...decks,
-    planDefinitionService,
     ...infra,
     mailboxClient,
     ...buildPlanningServices(r),

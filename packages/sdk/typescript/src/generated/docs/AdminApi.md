@@ -14,8 +14,6 @@ All URIs are relative to */api*
 |[**adminInstitutionDeleteUniversity**](#admininstitutiondeleteuniversity) | **DELETE** /institutions/admin/universities/{id} | |
 |[**adminInstitutionListChairsByDepartment**](#admininstitutionlistchairsbydepartment) | **GET** /institutions/admin/departments/{deptId}/chairs | |
 |[**adminInstitutionListDepartmentsByFaculty**](#admininstitutionlistdepartmentsbyfaculty) | **GET** /institutions/admin/faculties/{facId}/departments | |
-|[**adminInstitutionSetFacultyLicense**](#admininstitutionsetfacultylicense) | **PATCH** /institutions/admin/faculties/{id}/license | |
-|[**adminInstitutionSetUniversityLicense**](#admininstitutionsetuniversitylicense) | **PATCH** /institutions/admin/universities/{id}/license | |
 |[**adminInstitutionUpdateChair**](#admininstitutionupdatechair) | **PATCH** /institutions/admin/chairs/{id} | |
 |[**adminInstitutionUpdateDepartment**](#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | |
 |[**adminInstitutionUpdateFaculty**](#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | |
@@ -571,112 +569,6 @@ const { status, data } = await apiInstance.adminInstitutionListDepartmentsByFacu
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **adminInstitutionSetFacultyLicense**
-> adminInstitutionSetFacultyLicense()
-
-
-### Example
-
-```typescript
-import {
-    AdminApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new AdminApi(configuration);
-
-let id: number; // (default to undefined)
-
-const { status, data } = await apiInstance.adminInstitutionSetFacultyLicense(
-    id
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**410** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **adminInstitutionSetUniversityLicense**
-> adminInstitutionSetUniversityLicense()
-
-
-### Example
-
-```typescript
-import {
-    AdminApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new AdminApi(configuration);
-
-let id: number; // (default to undefined)
-
-const { status, data } = await apiInstance.adminInstitutionSetUniversityLicense(
-    id
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
-|**410** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

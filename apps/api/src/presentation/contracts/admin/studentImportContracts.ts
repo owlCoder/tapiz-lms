@@ -16,7 +16,6 @@ export const studentImportPreviewContract = defineContract({
   method: "post",
   path: "/students/import/preview",
   security: studentImportSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: studentImportSchema, contentType: "application/json" },
   responses: withErrors({
@@ -30,7 +29,6 @@ export const studentImportCommitContract = defineContract({
   method: "post",
   path: "/students/import/commit",
   security: studentImportSecurity,
-  requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: studentImportSchema, contentType: "application/json" },
   responses: withErrors({

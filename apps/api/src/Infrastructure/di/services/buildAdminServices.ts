@@ -31,7 +31,7 @@ export function buildAdminServices(
     r.subjectAssistantRepo,
     r.subjectBaseRepo,
   );
-  const departmentQuotaService = new DepartmentQuotaService(r.departmentQuotaRepo, r.departmentRepo, r.licenseRepo, r.planDefinitionRepo, r.studentRepo);
+  const departmentQuotaService = new DepartmentQuotaService(r.departmentQuotaRepo, r.departmentRepo, r.studentRepo);
   const studentImportService = new StudentImportService(r.studentRepo, emailService, r.facultyRepo, logger);
 
   return { reportService, institutionService, adminService, fmService, departmentQuotaService, studentImportService };

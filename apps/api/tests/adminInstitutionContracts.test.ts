@@ -136,20 +136,6 @@ test("adminInstitutionUpdateUniversity: an empty body is rejected with 400 befor
   assert.equal(res.status, 400);
 });
 
-test("adminInstitutionSetUniversityLicense: always returns 410 with the retirement message, ignoring the service", async () => {
-  const app = await buildApp({});
-
-  const res = await app.request("/institutions/admin/universities/1/license", {
-    method: "PATCH",
-    headers: { authorization: `Bearer ${superAdminToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ plan: "pro", licenseActive: true }),
-  });
-
-  assert.equal(res.status, 410);
-  const body = (await res.json()) as { message: string };
-  assert.equal(body.message, "Ručno postavljanje plana je ukinuto. Koristite /api/admin/licenses.");
-});
-
 test("adminInstitutionDeleteUniversity: a super_admin deletes a university, gets the Serbian confirmation message", async () => {
   const app = await buildApp({ deleteUniversity: async () => ({ ok: true, value: undefined }) });
 
@@ -202,18 +188,6 @@ test("adminInstitutionUpdateFaculty: a super_admin updates a faculty, gets 200",
   });
 
   assert.equal(res.status, 200);
-});
-
-test("adminInstitutionSetFacultyLicense: always returns 410 with the retirement message", async () => {
-  const app = await buildApp({});
-
-  const res = await app.request("/institutions/admin/faculties/10/license", {
-    method: "PATCH",
-    headers: { authorization: `Bearer ${superAdminToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({}),
-  });
-
-  assert.equal(res.status, 410);
 });
 
 test("adminInstitutionDeleteFaculty: a super_admin deletes a faculty, gets the Serbian confirmation message", async () => {

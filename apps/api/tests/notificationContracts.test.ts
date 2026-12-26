@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { INotificationBaseService } from "../src/Domain/services/notification/INotificationBaseService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -11,25 +10,11 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "pro", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
-async function buildApp(notificationService: Partial<INotificationBaseService>, planFeatures: string[] = ["notifications"]) {
+async function buildApp(notificationService: Partial<INotificationBaseService>) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createNotificationRouter } = await import("../src/presentation/routes/notification/notificationRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route("/notifications", createNotificationRouter(notificationService as INotificationBaseService));
   return app;
 }
@@ -245,27 +230,6 @@ test("notificationMarkOneRead: a service error surfaces as the error's own statu
   });
 
   assert.equal(res.status, 403);
-});
-
-test("notificationSend: an assistant without the `notifications` feature is rejected with 403", async () => {
-  const app = await buildApp({ send: async () => ({ ok: true, value: { sent: 1 } }) }, []);
-
-  const res = await app.request("/notifications/send", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ subjectId: 5, message: "hello" }),
-  });
-
-  assert.equal(res.status, 403);
-  // The gate must emit the structured, locale-agnostic envelope (clients localize on `code`),
-  // not hardcoded prose. `params` carries the plan/feature for the upsell message.
-  const body = await res.json() as { code?: string; params?: Record<string, string>; message?: string };
-  assert.equal(body.code, "FEATURE_NOT_IN_PLAN");
-  assert.equal(body.params?.feature, "notifications");
-  // `params` also echoes the caller's effective `plan` for the upsell copy, but this fixture's
-  // token carries no `plan` claim and `JSON.stringify` drops undefined-valued keys, so it is
-  // absent here. The gate must not leak untranslated prose as the user-facing message either.
-  assert.equal(body.message, "Feature is not available on the caller's current plan");
 });
 
 test("notificationSend: an invalid body (empty message) is rejected with 400 before reaching the service", async () => {

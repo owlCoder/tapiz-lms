@@ -17,62 +17,6 @@
     "createAccount": "Započnite besplatno",
     "haveAccount": "Već imam nalog"
   },
-  "pricing": {
-    "badge": "cenovnik",
-    "headline": "Planovi koji skaliraju sa institucijom.",
-    "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
-    "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
-    "storageFeature": "{{amount}} prostora za fajlove po fakultetu",
-    "storageFeatureUnlimited": "Prilagođena kvota prostora za fajlove, po dogovoru",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Besplatno",
-        "badge": "Uvek besplatno",
-        "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-        "features": [
-          "Do 2 predmeta",
-          "QR evidencija prisustva",
-          "Bodovne tabele",
-          "PDF izvoz",
-          "2FA zaštita"
-        ],
-        "cta": "Počni odmah"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "od 490 EUR",
-        "period": "godišnje, po fakultetu",
-        "badge": "Najpopularniji",
-        "description": "Kompletan radni prostor za sve asistente i nastavnike jednog fakulteta.",
-        "features": [
-          "Do 10 predmeta",
-          "Nastavne objave i materijali",
-          "Upravljanje studentima i grupama",
-          "Kvizovi i provera znanja",
-          "Praktične aktivnosti",
-          "Obaveštenja",
-          "PDF izvoz",
-          "Univerzitetski imejl u Tapiz-u (Pošta)",
-          "Prioritetna podrška"
-        ],
-        "cta": "Zatražite ponudu"
-      },
-      "institution": {
-        "name": "Campus",
-        "price": "Po dogovoru",
-        "description": "Za fakultete i univerzitete koji vode nastavu centralno, uz analitiku na nivou svih departmana.",
-        "features": [
-          "Sve iz Pro plana, uz neograničen broj predmeta",
-          "Analitika prisustva i rezultata na nivou ustanove",
-          "Tapiz Forms za ankete, prijave i utiske kroz sve departmane",
-          "Tapiz Docs i Tapiz Decks za zajedničke materijale i predavanja",
-          "Izveštaji o izostancima, CSV izvoz i jedinstvena prijava za celu ustanovu"
-        ],
-        "cta": "Kontaktirajte nas"
-      }
-    }
-  },
   "footer": {
     "links": {
       "login": "Prijava",

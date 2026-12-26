@@ -1,6 +1,5 @@
 import type { Hono, MiddlewareHandler } from "hono";
 import { authenticate, authorize, optionalAuthenticate, requireBasicAuthHeader, requireHeader } from "../middleware/auth";
-import { requireFeature } from "../middleware/planGuard";
 import { authenticateApiKey, requireScope } from "../middleware/apiKeyAuth";
 import type { IApiKeyService } from "../../Domain/services/apiKey/IApiKeyService";
 import type { ApiKeyScope } from "../../Domain/models/ApiKey";
@@ -31,10 +30,6 @@ function middlewareFor(contract: RouteContract, apiKeyService?: IApiKeyService):
       break;
   }
 
-  for (const feature of contract.requiredFeatures) {
-    chain.push(requireFeature(feature));
-  }
-
   return chain;
 }
 
@@ -60,7 +55,7 @@ async function parseRequest(c: import("hono").Context, contract: RouteContract):
 
 /**
  * Registers every route in a contract manifest onto a Hono router. `method`/`path` and the
- * auth/feature middleware chain come exclusively from the manifest's contracts — `handlers`
+ * auth middleware chain come exclusively from the manifest's contracts — `handlers`
  * carries only handler functions, never path/method/middleware (single source of truth; no
  * parallel registration).
  *

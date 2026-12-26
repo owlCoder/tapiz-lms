@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IStorageSettingsService } from "../src/Domain/services/storageSettings/IStorageSettingsService";
-import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -11,30 +10,13 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
-// requireFeature("byos_storage") reads c.get("planDefinitionService") — same fake/wiring
-// pattern as knowledgePracticalContracts.test.ts/materialContracts.test.ts.
-function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
-  return {
-    listPlans: async () => ({ ok: true, value: [] }),
-    getPlan: async () => ({ ok: true, value: null }),
-    getPlanByName: async () => ({ ok: true, value: { id: 1, name: "institution", features } as never }),
-    createPlan: async () => ({ ok: true, value: {} as never }),
-    updatePlan: async () => ({ ok: true, value: {} as never }),
-  };
-}
-
 async function buildApp(
   storageSettingsService: Partial<IStorageSettingsService>,
-  planFeatures: string[] = ["byos_storage"],
 ) {
   const { errorHandler } = await import("../src/presentation/middleware/errorHandler");
   const { createStorageSettingsRouter } = await import("../src/presentation/routes/storageSettings/storageSettingsRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.use("*", async (c, next) => {
-    c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
-    await next();
-  });
   app.route("/storage-settings", createStorageSettingsRouter(storageSettingsService as IStorageSettingsService));
   return app;
 }
@@ -60,16 +42,6 @@ test("storageSettingsCurrent: a student role is rejected with 403 (route only al
 
   const res = await app.request("/storage-settings/current", {
     headers: { authorization: `Bearer ${studentToken()}` },
-  });
-
-  assert.equal(res.status, 403);
-});
-
-test("storageSettingsCurrent: a faculty_manager on a plan without byos_storage is rejected with 403 (plan gate)", async () => {
-  const app = await buildApp({ getStatus: async () => ({ ok: true, value: disabledStatus }) }, ["mail"]);
-
-  const res = await app.request("/storage-settings/current", {
-    headers: { authorization: `Bearer ${fmToken()}` },
   });
 
   assert.equal(res.status, 403);
@@ -128,18 +100,6 @@ test("storageSettingsCurrent: a service error surfaces with its mapped status co
   });
 
   assert.equal(res.status, 404);
-});
-
-test("storageSettingsEnableByos: a faculty_manager on a plan without byos_storage is rejected with 403 (plan gate)", async () => {
-  const app = await buildApp({ enableByosStorage: async () => ({ ok: true, value: enabledStatus }) }, ["mail"]);
-
-  const res = await app.request("/storage-settings/byos", {
-    method: "PUT",
-    headers: { authorization: `Bearer ${fmToken()}`, "content-type": "application/json" },
-    body: JSON.stringify(enableBody),
-  });
-
-  assert.equal(res.status, 403);
 });
 
 test("storageSettingsEnableByos: a missing required field (e.g. secretAccessKey) is rejected with 400 before reaching the service", async () => {

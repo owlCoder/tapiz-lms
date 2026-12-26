@@ -16,7 +16,6 @@
     "savings": "Économies & ROI",
     "projections": "Projections",
     "pilot": "Pilote",
-    "pricing": "Tarifs",
     "security": "Sécurité",
     "onboarding": "Déploiement"
   },
@@ -436,92 +435,6 @@
     "successFootnote": "Si les indicateurs ne montrent pas de valeur claire, nous nous quittons sans un euro signé, et vous exportez et conservez vos données.",
     "afterTitle": "Après le pilote",
     "afterBody": "Les facultés qui continuent passent au plan Pro - dès 490 € par an et par faculté - avec un prix verrouillé au jour de la signature du pilote, donc aucune hausse entre le pilote et le contrat. Toutes les données saisies pendant le pilote restent : pas de ressaisie, le semestre continue sans interruption. Pour les universités multi-facultés, nous préparons un devis Campus."
-  },
-  "pricing": {
-    "pill": "Des plans à l'échelle de l'institution",
-    "title": "Commencez gratuitement. Payez quand vous voyez la valeur.",
-    "description": "Commencez avec une matière, étendez à un département, puis adoptez Tapiz comme système central de toute la faculté - sans changer vos méthodes de travail et sans coûts cachés.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Gratuit",
-        "period": "pour toujours - sans carte, sans expiration",
-        "description": "Tout le nécessaire pour une matière ou un essai du système.",
-        "features": [
-          "Jusqu'à 2 matières",
-          "Présence par QR",
-          "Feuilles de notes",
-          "Export PDF",
-          "Protection 2FA"
-        ]
-      },
-      "pro": {
-        "name": "Pro",
-        "badge": "Le plus populaire",
-        "price": "dès 490 €",
-        "period": "par an, par faculté",
-        "description": "Un espace de travail complet pour tous les assistants et enseignants d'une faculté.",
-        "features": [
-          "Jusqu'à 10 matières",
-          "Annonces et supports de cours",
-          "Gestion des étudiants et des groupes",
-          "Quiz et contrôles de connaissances",
-          "Activités pratiques",
-          "Notifications",
-          "Export PDF",
-          "E-mail universitaire dans Tapiz (Mail)",
-          "Support prioritaire"
-        ]
-      },
-      "campus": {
-        "name": "Campus",
-        "price": "Sur devis",
-        "period": "pour facultés et universités à gestion centralisée",
-        "description": "Tout le plan Pro, plus la couche institutionnelle.",
-        "features": [
-          "Tout le plan Pro",
-          "Analytique complète et rapports avancés",
-          "Comparaison de sessions et de matières",
-          "Tapiz Forms à travers départements et équipes",
-          "Espace Tapiz Docs pour les documents institutionnels",
-          "Export CSV et rapports d'absences"
-        ]
-      }
-    },
-    "footer": "Tous les plans incluent le chiffrement SSL, des sauvegardes automatiques et des mises à jour de sécurité prioritaires. Chaque faculté dispose de son propre quota de stockage de fichiers (Campus : quota personnalisé sur accord).",
-    "contextTitle": "Le prix, mis en perspective",
-    "contextStats": [
-      {
-        "value": "< 1 €",
-        "label": "par étudiant et par an dans une faculté de 500+ étudiants (Pro)"
-      },
-      {
-        "value": "~41 €",
-        "label": "par mois - moins qu'une licence Office pour une équipe"
-      },
-      {
-        "value": "2–4×",
-        "label": "moins cher que le coût annuel réaliste d'un Moodle auto-hébergé*"
-      }
-    ],
-    "contextFootnote": "* Voir le volet « Coûts réels » - un serveur Moodle plus la maintenance IT coûte réalistement 1 200–2 400 € par an.",
-    "procurementTitle": "Comment se déroule l'achat",
-    "procurementIntro": "Nous savons comment fonctionnent les achats universitaires - le processus est donc conçu pour les institutions, pas pour les cartes bancaires :",
-    "procurementSteps": [
-      {
-        "title": "Demande",
-        "body": "Indiquez-nous le nombre de matières et d'étudiants ; nous renvoyons un devis officiel sous 2 jours ouvrés."
-      },
-      {
-        "title": "Facture pro forma",
-        "body": "Avec tous les éléments dont votre comptabilité a besoin."
-      },
-      {
-        "title": "Activation",
-        "body": "Au paiement constaté, la licence est activée ; matières et étudiants sont importés le jour même."
-      }
-    ],
-    "procurementFootnote": "Facturation annuelle, d'avance. Pas de reconduction automatique sans votre confirmation - avant l'échéance, vous recevez un avis et un nouveau devis."
   },
   "security": {
     "pill": "FAQ technique",

@@ -12,7 +12,6 @@ export const apiKeyListContract = defineContract({
   method: "get",
   path: "/",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { query: apiKeyListQuerySchema },
   responses: withErrors({
@@ -26,7 +25,6 @@ export const apiKeyCreateContract = defineContract({
   method: "post",
   path: "/",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { body: createApiKeySchema, contentType: "application/json" },
   responses: withErrors({
@@ -40,7 +38,6 @@ export const apiKeyRevokeContract = defineContract({
   method: "patch",
   path: "/:id/revoke",
   security: { type: "bearer", roles: ["faculty_manager", "super_admin"] },
-  requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { params: apiKeyIdParamSchema },
   responses: withErrors({
