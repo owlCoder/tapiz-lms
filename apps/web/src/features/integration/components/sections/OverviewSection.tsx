@@ -1,25 +1,21 @@
-import { CheckCircle, Clock, GraduationCap, QrCode, Smartphone } from "@tapizlabs/ui";
+import { CheckCircle, Clock, GraduationCap, Layers, QrCode, Smartphone } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
-import { StatGrid } from "../primitives/StatGrid";
+import { SectionTitle } from "../../../landing";
 
 type GetCard = { title: string; items: string[] };
-type Stat = { value: string; label: string };
 
 const GET_ICONS = [QrCode, GraduationCap, Smartphone];
 
 export function OverviewSection() {
   const { t } = useNamespace("integration");
   const cards = t("overview.get", { returnObjects: true }) as GetCard[];
-  const stats = t("overview.stats", { returnObjects: true }) as Stat[];
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader
+      <SectionTitle icon={<Layers size={13} />}
         eyebrow={t("overview.pill")}
         title={`${t("overview.titlePrefix")} ${t("overview.titleHighlight")}`}
-        description={t("overview.description")}
-        align="center"
+        text={t("overview.description")}
       />
 
       <div className="lp-integration-grid-2">
@@ -50,9 +46,6 @@ export function OverviewSection() {
           );
         })}
       </div>
-
-      <h2>{t("overview.statsTitle")}</h2>
-      <StatGrid stats={stats} />
     </article>
   );
 }

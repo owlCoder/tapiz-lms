@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import { RefreshCw } from "@tapizlabs/ui";
 import type { StatusView } from "../hooks/useStatusView";
 import { useLanguage } from "../../../shared/hooks/useLanguage";
+import { WeekStrip } from "../../../shared/components/ui/WeekStrip";
 
 const LOCALES: Record<string, string> = { "sr-Cyrl": "sr-Cyrl-RS", hu: "hu-HU", fr: "fr-FR", en: "en-GB" };
 
@@ -64,6 +65,7 @@ export function StatusOverview({
           {t("status.refresh")}
         </button>
       </div>
+      <WeekStrip />
     </div>
   );
 }

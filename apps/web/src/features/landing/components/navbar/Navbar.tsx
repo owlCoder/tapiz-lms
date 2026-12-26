@@ -1,12 +1,12 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Activity, ArrowRight, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
+import { Activity, HelpCircle, Layers, LayoutDashboard, Lock, Play, University, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
-import { LandingButton } from "../primitives/LandingButton";
+import { SiteButton } from "../site/SiteButton";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
 import { NavAccessibilityToggle } from "./NavAccessibilityToggle";
 
@@ -32,18 +32,19 @@ export function Navbar() {
   }, []);
 
   const items: LandingNavbarItem[] = [
-    { href: `${anchorPrefix}#features`, label: t("navbar.features") },
-    { href: `${anchorPrefix}#roles`, label: t("navbar.roles") },
-    { href: `${anchorPrefix}#faq`, label: t("navbar.faq") },
-    { href: "/product-tour", label: t("navbar.productTour") },
+    { href: `${anchorPrefix}#features`, label: t("navbar.features"), icon: <Layers size={15} /> },
+    { href: "/product-tour", label: t("navbar.productTour"), icon: <Play size={15} /> },
+    { href: "/integration", label: t("footer.links.forFaculties"), icon: <University size={15} /> },
+    { href: `${anchorPrefix}#faq`, label: t("navbar.faq"), icon: <HelpCircle size={15} /> },
   ];
+  const primaryIcon = isAuthenticated ? <LayoutDashboard size={16} /> : <UserPlus size={16} />;
 
   return (
     <LandingNavbarShell
       ariaNavLabel={t("navbar.menu")}
       brand={<Brand />}
       className={isScrolled ? "is-scrolled" : ""}
-      containerClassName="lp-container"
+      containerClassName="site-wrap"
       closeMenuLabel={t("navbar.closeMenu")}
       items={items}
       menuLabel={t("navbar.menu")}
@@ -55,24 +56,27 @@ export function Navbar() {
       desktopActions={(
         <Fragment>
           <NavAccessibilityToggle label={t("navbar.toggleAccessibility")} />
-          <Link to="/status" className="lp-icon-button lp-status-compact" title={t("navbar.status")} aria-label={t("navbar.status")}>
-            <Activity size={14} aria-hidden="true" />
+          <Link to="/status" className="site-icon-button site-status-link" title={t("navbar.status")} aria-label={t("navbar.status")}>
+            <Activity size={16} aria-hidden="true" />
           </Link>
           {!isAuthenticated && (
-            <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link>
+            <Link to="/login" className="site-login-link">
+              <Lock size={15} aria-hidden="true" />
+              {t("navbar.login")}
+            </Link>
           )}
-          <LandingButton href={authTarget.primaryHref} variant="secondary" className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
+          <SiteButton to={authTarget.primaryHref} icon={primaryIcon} variant="ink" className="is-compact">
+            {isAuthenticated ? authTarget.primaryLabel : t("footer.links.register")}
+          </SiteButton>
         </Fragment>
       )}
       mobileActions={(
         <Fragment>
-          <Link to="/status" className="lp-full-button lp-status-mobile">{t("navbar.status")}</Link>
+          <SiteButton to="/status" icon={<Activity size={16} />}>{t("navbar.status")}</SiteButton>
           {!isAuthenticated && (
-            <LandingButton href="/login" variant="secondary" className="lp-full-button">
-              {t("navbar.login")}
-            </LandingButton>
+            <SiteButton to="/login" icon={<Lock size={16} />}>{t("navbar.login")}</SiteButton>
           )}
-          <LandingButton href={authTarget.primaryHref} className="lp-full-button">{authTarget.primaryLabel}</LandingButton>
+          <SiteButton to={authTarget.primaryHref} icon={primaryIcon} variant="lime">{authTarget.primaryLabel}</SiteButton>
         </Fragment>
       )}
     />

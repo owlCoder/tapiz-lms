@@ -6,9 +6,9 @@
   "navLabel": "Termékbemutató",
   "hero": {
     "pill": "Termékbemutató",
-    "title": "Ne olvasson róla. Kattintson bele.",
-    "description": "Ez nem videó és nem képernyőkép-galéria. Ez a valódi Tapiz LMS fut itt helyben, egy teljes minta félévvel feltöltve. Írjon át egy jegyet, rögzítsen egy órát, szűrje a naplót, és pontosan látni fogja, milyen lenne a hete.",
-    "note": "Regisztráció, bankkártya és értékesítői hívás nélkül. Semmi, amit itt csinál, nincs elmentve vagy elküldve.",
+    "title": "Próbálja ki élőben a Tapiz LMS-t",
+    "description": "Ez a Tapiz LMS valódi felülete egy mintafélévvel feltöltve. Módosítson egy jegyet, rögzítsen egy órát vagy szűrje a módosítási naplót, és nézze meg, milyen lenne az Ön hete.",
+    "note": "Regisztráció nélkül. Amit itt tesz, azt nem tároljuk és nem küldjük el.",
     "stats": {
       "roles": {
         "value": "4",
@@ -242,7 +242,7 @@
     }
   },
   "cta": {
-    "eyebrow": "Most Ön jön",
+    "eyebrow": "Következő lépés",
     "title": "Most csinálja végig a saját tantárgyával.",
     "description": "Látta a minta félévet. A következő már az Öné lehet: az Ön diákjai, az Ön értékelési képlete, az Ön első órája még ma rögzítve.",
     "primary": "Kezdés ingyen",

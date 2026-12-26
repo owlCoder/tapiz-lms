@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { Check, Clock, Link2, Send, WarningTriangle } from "@tapizlabs/ui";
 import { PublicPageShell } from "../../../../shared/components/ui/PublicPageShell";
-import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
+import { PublicNotice } from "../../../../shared/components/ui/PublicNotice";
 import { formatPublicFormDateTime } from "./utils";
 import type { PublicFormStatus } from "./types";
 
@@ -28,33 +28,17 @@ export function PublicFormUnavailable({ title, message, variant = "error", openA
   const { t } = useTranslation("forms");
   const Icon = variant === "success" ? Check : variant === "warning" ? Clock : WarningTriangle;
   const showsOpenAt = status === "not-yet-open" && !!openAt;
-  const description = showsOpenAt ? `${message} ${formatPublicFormDateTime(openAt!)}` : message;
 
   return (
     <PublicPageShell>
-      <main className="mx-auto max-w-4xl px-6 py-10">
-        <ThemedSplitEmptyState
-          icon={<Icon size={24} />}
-          glyph="forms"
-          title={title}
-          description={description}
-          aside={(
-            <div>
-              <h3 className="font-display text-sm font-semibold text-txt-1">{t("public.stepsTitle")}</h3>
-              <div className="mt-4 grid gap-3">
-                {FORM_STEP_ICONS.map((StepIcon, index) => (
-                  <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                    <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
-                      <StepIcon size={15} />
-                    </span>
-                    <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        />
-      </main>
+      <PublicNotice
+        icon={<Icon size={26} />}
+        tone={variant}
+        title={title}
+        message={showsOpenAt ? `${message} ${formatPublicFormDateTime(openAt!)}` : message}
+        stepsTitle={t("public.stepsTitle")}
+        steps={FORM_STEP_ICONS.map((StepIcon, index) => ({ icon: <StepIcon size={16} />, text: t(`public.step${index + 1}`) }))}
+      />
     </PublicPageShell>
   );
 }

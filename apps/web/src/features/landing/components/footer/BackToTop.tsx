@@ -11,7 +11,7 @@ export function BackToTop() {
       type="button"
       aria-label={t("footer.aria.backToTop")}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`lp-back-to-top ${visible ? "is-visible" : ""}`}
+      className={`site-back-to-top ${visible ? "is-visible" : ""}`}
     >
       <ArrowRight size={14} />
     </button>

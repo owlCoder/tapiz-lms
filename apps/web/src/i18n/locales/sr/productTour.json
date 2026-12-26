@@ -6,9 +6,9 @@
   "navLabel": "Pregled proizvoda",
   "hero": {
     "pill": "Pregled proizvoda",
-    "title": "Prestanite da čitate o tome. Počnite da klikćete.",
-    "description": "Ovo nije video ni galerija slika. Ovo je pravi Tapiz LMS koji radi baš ovde, napunjen celim semestrom podataka. Izmenite ocenu, evidentirajte termin, filtrirajte dnevnik izmena i vidite tačno kako bi izgledala vaša nedelja.",
-    "note": "Bez registracije, bez kartice, bez poziva prodaje. Ništa što ovde uradite se ne čuva niti šalje bilo kome.",
+    "title": "Isprobajte Tapiz LMS uživo",
+    "description": "Ovo je stvarni interfejs Tapiz LMS-a, popunjen oglednim semestrom. Izmenite ocenu, evidentirajte termin ili filtrirajte dnevnik izmena i pogledajte kako bi izgledala Vaša nedelja.",
+    "note": "Bez registracije. Ništa što ovde uradite ne čuva se niti se šalje.",
     "stats": {
       "roles": {
         "value": "4",
@@ -244,7 +244,7 @@
     }
   },
   "cta": {
-    "eyebrow": "Vaš red",
+    "eyebrow": "Sledeći korak",
     "title": "Sada uradite isto sa svojim predmetom.",
     "description": "Videli ste ogledni semestar. Sledeći može biti vaš: vaši studenti, vaša formula ocenjivanja, vaš prvi termin evidentiran još danas.",
     "primary": "Počnite besplatno",

@@ -13,26 +13,27 @@ export function ProductTourTabsNav({ activeRole, onChange }: { activeRole: Produ
   const { t } = useNamespace("productTour");
 
   return (
-    <div className="lp-integration-tabs-shell">
-      <div className="lp-integration-tabs" role="tablist">
-        {PRODUCT_TOUR_ROLE_IDS.map((id) => {
-          const Icon = TAB_ICONS[id];
-          const isActive = id === activeRole;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`lp-integration-tab ${isActive ? "is-active" : ""}`}
-              onClick={() => onChange(id)}
-            >
-              <Icon size={15} aria-hidden="true" />
-              <span>{t(`roles.${id}.label`)}</span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="tour-roles" role="tablist">
+      {PRODUCT_TOUR_ROLE_IDS.map((id) => {
+        const Icon = TAB_ICONS[id];
+        const isActive = id === activeRole;
+        return (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            className={isActive ? "is-active" : ""}
+            onClick={() => onChange(id)}
+          >
+            <i aria-hidden="true"><Icon size={20} /></i>
+            <span>
+              <strong>{t(`roles.${id}.label`)}</strong>
+              <small>{t(`roles.${id}.tabTitle`)}</small>
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }

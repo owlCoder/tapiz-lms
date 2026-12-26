@@ -1,5 +1,6 @@
+import { BarChart } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 import { StatGrid } from "../primitives/StatGrid";
 import { IntegrationTable } from "../primitives/IntegrationTable";
 import { AnnualCostChart, CumulativeCostChart } from "../charts";
@@ -14,7 +15,7 @@ export function SavingsSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("savings.pill")} title={t("savings.title")} description={t("savings.description")} align="center" />
+      <SectionTitle icon={<BarChart size={13} />} eyebrow={t("savings.pill")} title={t("savings.title")} text={t("savings.description")} />
 
       <h2>{t("savings.annualChart.title")}</h2>
       <p className="lp-integration-footnote">{t("savings.annualChart.assumptions")}</p>

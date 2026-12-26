@@ -1,5 +1,6 @@
+import { Shield } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 
 type QaItem = { question: string; answer: string };
 type QaGroup = { title: string; items: QaItem[] };
@@ -10,7 +11,7 @@ export function SecuritySection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("security.pill")} title={t("security.title")} description={t("security.description")} align="center" />
+      <SectionTitle icon={<Shield size={13} />} eyebrow={t("security.pill")} title={t("security.title")} text={t("security.description")} />
 
       {groups.map((group) => (
         <div key={group.title}>

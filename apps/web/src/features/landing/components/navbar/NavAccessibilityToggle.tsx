@@ -28,7 +28,7 @@ export function NavAccessibilityToggle({ label }: { label: string }) {
             aria-label={label}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
-            className="lp-icon-button"
+            className="site-icon-button"
           >
             <Accessibility size={16} />
           </button>

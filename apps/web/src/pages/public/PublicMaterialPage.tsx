@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import { Button, Download, FileText, Folder } from "@tapizlabs/ui";
+import { Button, Clock, Download, FileText, Folder, WarningTriangle } from "@tapizlabs/ui";
+import { PublicNotice } from "../../shared/components/ui/PublicNotice";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";
 import { usePublicMaterialViewManager } from "../../features/materials";
@@ -24,17 +25,11 @@ export default function PublicMaterialPage() {
         )}
 
         {status === "expired" && (
-          <div className={styles.errorCard}>
-            <h2 className={styles.errorTitle}>{t("publicMaterial.linkExpiredTitle")}</h2>
-            <p className={styles.errorMsg}>{t("publicMaterial.linkExpiredMsg")}</p>
-          </div>
+          <PublicNotice icon={<Clock size={26} />} tone="warning" title={t("publicMaterial.linkExpiredTitle")} message={t("publicMaterial.linkExpiredMsg")} />
         )}
 
         {status === "notfound" && (
-          <div className={styles.errorCard}>
-            <h2 className={styles.errorTitle}>{t("publicMaterial.linkNotFoundTitle")}</h2>
-            <p className={styles.errorMsg}>{t("publicMaterial.linkNotFoundMsg")}</p>
-          </div>
+          <PublicNotice icon={<WarningTriangle size={26} />} tone="error" title={t("publicMaterial.linkNotFoundTitle")} message={t("publicMaterial.linkNotFoundMsg")} />
         )}
 
         {status === "ok" && material && (

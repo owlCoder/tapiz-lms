@@ -253,7 +253,9 @@
       "hotfix": "Gyorsjavítás"
     },
     "empty": "A változásnapló nem elérhető.",
-    "back": "Vissza"
+    "older": "Régebbi verziók",
+    "latest": "Legújabb kiadás",
+    "byType": "Módosítások típus szerint"
   },
   "whatsNew": {
     "title": "Újdonságok",
@@ -275,7 +277,7 @@
   "news": {
     "metaTitle": "Hírek",
     "metaDescription": "Tapiz legfrissebb hírei és karbantartási bejelentései.",
-    "label": "// hírek",
+    "label": "Hírek",
     "title": "Hírek és tájékoztatók",
     "listIntro": "Rövid hírek áttekintése. Kattintson egy kártyára a teljes bejegyzés megnyitásához.",
     "detailIntro": "Részletes bejegyzésnézet.",
@@ -315,5 +317,10 @@
   "featureUnavailable": {
     "tooltip": "Fejlesztés alatt, hamarosan újra elérhető",
     "message": "Ezt a funkciót éppen fejlesztjük, ezért rövid időre kikapcsoltuk. Hamarosan visszatér, és semmi nem vész el abból, amit eddig beállított."
+  },
+  "publicShell": {
+    "about": "Kezdőlap",
+    "privacy": "Adatvédelem",
+    "terms": "Felhasználási feltételek"
   }
 }

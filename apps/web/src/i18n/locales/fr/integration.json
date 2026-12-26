@@ -5,7 +5,7 @@
   },
   "hero": {
     "pill": "Pour les facultés et universités",
-    "title": "Tapiz LMS - le dossier d'information complet.",
+    "title": "Tapiz LMS pour votre établissement",
     "description": "Tout ce qu'il faut à une faculté ou une université pour évaluer Tapiz - coûts, économies, tarifs, sécurité et déploiement, en huit volets courts.",
     "contactCta": "Contactez-nous",
     "tryFreeCta": "Essayer gratuitement"
@@ -60,7 +60,6 @@
         ]
       }
     ],
-    "statsTitle": "Des chiffres qui parlent",
     "stats": [
       {
         "value": "0",

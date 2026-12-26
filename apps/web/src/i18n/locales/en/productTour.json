@@ -6,9 +6,9 @@
   "navLabel": "Product tour",
   "hero": {
     "pill": "Product tour",
-    "title": "Stop reading about it. Start clicking it.",
-    "description": "This is not a video or a screenshot gallery. It is the real Tapiz LMS running right here, loaded with a full sample semester. Edit a grade, mark a session, filter an audit trail, and see exactly how your week would feel.",
-    "note": "No sign-up, no card, no sales call. Nothing you do here is saved or sent anywhere.",
+    "title": "Try Tapiz LMS live",
+    "description": "This is the real Tapiz LMS interface, filled with a sample semester. Change a grade, record a session or filter the change log and see what your week would look like.",
+    "note": "No registration. Nothing you do here is stored or sent.",
     "stats": {
       "roles": {
         "value": "4",
@@ -221,7 +221,7 @@
     }
   },
   "cta": {
-    "eyebrow": "Your turn",
+    "eyebrow": "Next step",
     "title": "Now do it with your own subject.",
     "description": "You have seen the sample semester. The next one can be yours: your students, your grading formula, your first session marked before the day is out.",
     "primary": "Start free",

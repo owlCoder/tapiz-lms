@@ -253,7 +253,9 @@
       "hotfix": "Correctif urgent"
     },
     "empty": "Journal des modifications indisponible.",
-    "back": "Retour"
+    "older": "Versions précédentes",
+    "latest": "Dernière version",
+    "byType": "Modifications par type"
   },
   "whatsNew": {
     "title": "Nouveautés",
@@ -275,7 +277,7 @@
   "news": {
     "metaTitle": "Actualités",
     "metaDescription": "Dernières actualités Tapiz et annonces de maintenance.",
-    "label": "// actualités",
+    "label": "Actualités",
     "title": "Actualités et annonces",
     "listIntro": "Aperçu rapide des actualités. Cliquez sur une carte pour ouvrir la publication complète.",
     "detailIntro": "Affichage détaillé de la publication.",
@@ -315,5 +317,10 @@
   "featureUnavailable": {
     "tooltip": "En cours d'amélioration, bientôt de retour",
     "message": "Nous améliorons cette fonctionnalité et l'avons désactivée pour un court moment. Elle sera bientôt de retour, et rien de ce que vous avez déjà configuré ne sera perdu."
+  },
+  "publicShell": {
+    "about": "Page d’accueil",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation"
   }
 }

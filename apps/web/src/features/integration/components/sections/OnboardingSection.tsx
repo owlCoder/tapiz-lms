@@ -1,5 +1,6 @@
+import { Users } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 
 type TimelineItem = { when: string; what: string; body: string };
 type NeedGroup = { title: string; items: string[] };
@@ -12,7 +13,7 @@ export function OnboardingSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("onboarding.pill")} title={t("onboarding.title")} description={t("onboarding.description")} align="center" />
+      <SectionTitle icon={<Users size={13} />} eyebrow={t("onboarding.pill")} title={t("onboarding.title")} text={t("onboarding.description")} />
 
       <h2>{t("onboarding.timelineTitle")}</h2>
       <ul className="lp-integration-timeline">

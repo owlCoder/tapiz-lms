@@ -1,5 +1,6 @@
+import { Trophy } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 import { StatGrid } from "../primitives/StatGrid";
 import { IntegrationTable } from "../primitives/IntegrationTable";
 import { AdoptionCurveChart } from "../charts";
@@ -16,7 +17,7 @@ export function ProjectionsSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("projections.pill")} title={t("projections.title")} description={t("projections.description")} align="center" />
+      <SectionTitle icon={<Trophy size={13} />} eyebrow={t("projections.pill")} title={t("projections.title")} text={t("projections.description")} />
 
       <h2>{t("projections.chart.title")}</h2>
       <p className="lp-integration-footnote">{t("projections.chart.assumptions")}</p>

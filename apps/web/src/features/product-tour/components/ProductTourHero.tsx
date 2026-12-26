@@ -1,6 +1,6 @@
+import { Play } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Eyebrow } from "../../landing/components/primitives/Eyebrow";
-import { ThematicBgGlyphs } from "../../landing/components/primitives/ThematicGlyphs";
+import { PageHero } from "../../landing";
 
 const STAT_KEYS = ["roles", "screens", "setup"] as const;
 
@@ -8,24 +8,24 @@ export function ProductTourHero() {
   const { t } = useNamespace("productTour");
 
   return (
-    <section className="lp-integration-hero lp-tour-hero">
-      <ThematicBgGlyphs sectionClass="lp-tour-hero" />
-      <div className="lp-container">
-        <Eyebrow>{t("hero.pill")}</Eyebrow>
-        <h1>{t("hero.title")}</h1>
-        <p>{t("hero.description")}</p>
-
-        <dl className="lp-tour-hero-stats">
-          {STAT_KEYS.map((key) => (
-            <div key={key} className="lp-tour-hero-stat">
-              <dt>{t(`hero.stats.${key}.value`)}</dt>
-              <dd>{t(`hero.stats.${key}.label`)}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <p className="lp-tour-hero-note">{t("hero.note")}</p>
-      </div>
-    </section>
+    <PageHero
+      icon={<Play size={12} />}
+      eyebrow={t("hero.pill")}
+      title={t("hero.title")}
+      intro={t("hero.description")}
+      aside={(
+        <>
+          <dl className="site-facts is-three">
+            {STAT_KEYS.map((key) => (
+              <div key={key}>
+                <dt>{t(`hero.stats.${key}.label`)}</dt>
+                <dd>{t(`hero.stats.${key}.value`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="site-hero__note">{t("hero.note")}</p>
+        </>
+      )}
+    />
   );
 }

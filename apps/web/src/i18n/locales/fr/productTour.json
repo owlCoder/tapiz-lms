@@ -6,9 +6,9 @@
   "navLabel": "Visite du produit",
   "hero": {
     "pill": "Visite du produit",
-    "title": "Arrêtez de lire. Commencez à cliquer.",
-    "description": "Ce n'est ni une vidéo ni une galerie de captures. C'est le vrai Tapiz LMS qui tourne ici même, rempli d'un semestre complet. Modifiez une note, marquez une séance, filtrez un journal d'audit, et voyez exactement à quoi ressemblerait votre semaine.",
-    "note": "Sans inscription, sans carte, sans appel commercial. Rien de ce que vous faites ici n'est enregistré ni envoyé où que ce soit.",
+    "title": "Essayez Tapiz LMS en direct",
+    "description": "Voici la véritable interface de Tapiz LMS, remplie avec un semestre d’exemple. Modifiez une note, enregistrez une séance ou filtrez l’historique et voyez à quoi ressemblerait votre semaine.",
+    "note": "Sans inscription. Rien de ce que vous faites ici n’est enregistré ni envoyé.",
     "stats": {
       "roles": {
         "value": "4",
@@ -242,7 +242,7 @@
     }
   },
   "cta": {
-    "eyebrow": "À vous de jouer",
+    "eyebrow": "Étape suivante",
     "title": "Faites-le maintenant avec votre propre cours.",
     "description": "Vous avez vu le semestre d'exemple. Le prochain peut être le vôtre : vos étudiants, votre formule de notation, votre première séance marquée avant la fin de la journée.",
     "primary": "Commencer gratuitement",

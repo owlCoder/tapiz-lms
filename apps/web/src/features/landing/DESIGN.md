@@ -1,10 +1,14 @@
 # Tapiz LMS public pages
 
-The landing page, legal pages, status, changelog, product tour and integration page share the
-tokens of the app (`@tapizlabs/ui` theme): paper and ink, lime for the one action that matters,
-Geist for all text. Every button and link that acts carries an icon next to its text.
+Paper, ink and lime from the app's theme (`@tapizlabs/ui`), Geist for all text, and the fifteen
+teaching weeks as the recurring motif. Every button and link that acts carries an icon next to its
+text.
 
-- `styles/effects.css` holds the older `.lp-page` rules; the "Stative look" block at its end
-  overrides fonts, radii and panels.
-- `components/navbar` and `components/footer` are the shared header and footer.
-- The landing page itself is `pages/public/LandingPage.tsx` with `landing-page.css`.
+- `components/site` is the frame: `SiteLayout` (header, footer, back to top), `PageHero` (the ink
+  panel a subpage opens with), `SectionTitle`, `SiteButton` and `CtaBand`. Styles are in
+  `styles/site.css`.
+- `components/home` holds the landing sections (`styles/home.css`). Figures in the drawings are
+  invented.
+- `styles/documents.css` covers the legal pages and the change history. The status, news,
+  institutions and demo pages keep their styles in their own feature folder.
+- Pages opened from a shared link use `shared/components/ui/PublicPageShell` and `PublicNotice`.

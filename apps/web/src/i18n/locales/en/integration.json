@@ -5,7 +5,7 @@
   },
   "hero": {
     "pill": "For faculties and universities",
-    "title": "Tapiz LMS - the complete information kit.",
+    "title": "Tapiz LMS for your institution",
     "description": "Everything a faculty or university needs to evaluate Tapiz - costs, savings, pricing, security and onboarding, in eight short sections.",
     "contactCta": "Contact us",
     "tryFreeCta": "Try it free"
@@ -60,7 +60,6 @@
         ]
       }
     ],
-    "statsTitle": "Numbers that speak",
     "stats": [
       {
         "value": "0",

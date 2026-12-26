@@ -1,5 +1,6 @@
+import { GitCompare } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 import { IntegrationTable } from "../primitives/IntegrationTable";
 
 type CostRow = { item: string; statusQuo: string; moodle: string; tapiz: string; highlight?: boolean };
@@ -12,7 +13,7 @@ export function CostsSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("costs.pill")} title={t("costs.title")} description={t("costs.description")} align="center" />
+      <SectionTitle icon={<GitCompare size={13} />} eyebrow={t("costs.pill")} title={t("costs.title")} text={t("costs.description")} />
 
       <h2>{t("costs.tableTitle")}</h2>
       <IntegrationTable

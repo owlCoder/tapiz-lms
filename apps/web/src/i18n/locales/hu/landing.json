@@ -192,16 +192,21 @@
       }
     ],
     "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra és intézményekre.",
-    "backToLanding": "Vissza a főoldalra",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva.",
+    "tagline": "A teljes félév jelenléte, pontjai, tananyagai és határidői egy helyen.",
+    "groups": {
+      "product": "Termék",
+      "account": "Fiók",
+      "legal": "Állapot és feltételek"
+    }
   },
   "legal": {
     "eyebrow": "Jogi dokumentumok",
-    "contents": "Tartalom"
+    "contents": "Tartalom",
+    "sections": "Szakaszok száma: {{value}}"
   },
   "home": {
     "seoTitle": "Tapiz LMS: az egész félév egy helyen",
-    "title": "Az egész félév egy helyen",
     "lead": "Jelenlét, pontok, tananyagok, kvízek, határidők és értesítések iskoláknak, karoknak és egyetemeknek. A hallgató látja, mi következik, az oktató egyszer rögzít, az intézmény pedig ellenőrizhető nyilvántartást kap.",
     "signIn": "Bejelentkezés",
     "preview": {
@@ -224,6 +229,16 @@
           "title": "Vizsga: Adatbázisok",
           "when": "január 22."
         }
+      },
+      "points": {
+        "title": "Pontok a tárgyból",
+        "value": "62 / 100",
+        "threshold": "Az átmenéshez 51 pont kell"
+      },
+      "attendance": {
+        "title": "Jelenlét",
+        "value": "11 / 12",
+        "state": "A vizsgafeltétel teljesült"
       }
     },
     "roles": {
@@ -254,17 +269,27 @@
           "Tevékenységnapló és adatminőség",
           "Áttekintés tanszékenként és tantárgyanként"
         ]
-      }
+      },
+      "text": "Minden szerepkör azt látja, amire szüksége van, és semmi többet."
     },
     "features": {
-      "title": "Funkciók",
+      "title": "Eszközök minden tanítási napra",
       "attendance": {
         "title": "Jelenlét",
-        "text": "Az oktató megnyitja az alkalmat, a hallgatók beolvassák a kódot. A vizsgára bocsátás feltételeit a rendszer számolja."
+        "text": "Az oktató megnyitja az alkalmat, a hallgatók beolvassák a kódot. A vizsgára bocsátás feltételeit a rendszer számolja.",
+        "session": "12. óra: adatbázisok",
+        "count": "42 hallgatóból 38 jelen"
       },
       "points": {
         "title": "Pontozótáblák",
-        "text": "Oszlop minden részértékeléshez, képletek, küszöbök és a változások verziói."
+        "text": "Oszlop minden részértékeléshez, képletek, küszöbök és a változások verziói.",
+        "columns": {
+          "student": "Hallgató",
+          "lab": "Labor",
+          "midterm": "ZH",
+          "exam": "Vizsga",
+          "total": "Összesen"
+        }
       },
       "quizzes": {
         "title": "Kvízek",
@@ -289,7 +314,8 @@
       "analytics": {
         "title": "Elemzések",
         "text": "Jelenlét és eredmény tantárgyanként, a figyelmet igénylő hallgatókkal."
-      }
+      },
+      "lead": "Minden, amit egy tárgy a félévben használ, ugyanahhoz a hallgatói listához kötve."
     },
     "records": {
       "title": "Megbízható nyilvántartás",
@@ -308,6 +334,32 @@
       "export": {
         "title": "Adatexport",
         "text": "Táblák és igazolások PDF- és Excel-formátumban."
+      },
+      "lead": "A jegy hivatalos adat. Minden módosítás naplózódik, a beírt eredmények pedig nem tűnnek el.",
+      "log": {
+        "title": "Példa a módosítási naplóra",
+        "rows": [
+          {
+            "when": "12. hét, 14:02",
+            "who": "Tanársegéd",
+            "what": "Labor: 8 → 10"
+          },
+          {
+            "when": "12. hét, 09:40",
+            "who": "Oktató",
+            "what": "A ZH oszlop közzétéve"
+          },
+          {
+            "when": "11. hét, 16:15",
+            "who": "Tanársegéd",
+            "what": "Projektpontok beírva"
+          },
+          {
+            "when": "10. hét, 11:05",
+            "who": "Oktató",
+            "what": "Átmenési küszöb: 51"
+          }
+        ]
       }
     },
     "faq": {
@@ -331,12 +383,74 @@
       "android": {
         "q": "Van telefonos alkalmazás?",
         "a": "Van Android-alkalmazás, a webes változat pedig minden korszerű mobilböngészőben működik."
-      }
+      },
+      "lead": "Rövid válaszok a leggyakoribb kérdésekre. Minden másról írjon nekünk.",
+      "contact": "Üzenet küldése"
     },
     "start": {
       "title": "Kezdődhet a félév?",
       "text": "Hozzon létre fiókot, vagy nézze meg, mit kap az intézménye.",
       "register": "Fiók létrehozása"
+    },
+    "eyebrow": "Iskoláknak, karoknak és egyetemeknek",
+    "titleStart": "A teljes félév",
+    "titleAccent": "egy helyen",
+    "facts": {
+      "languages": "Öt nyelv",
+      "android": "Android alkalmazás",
+      "export": "PDF és Excel export",
+      "twoFactor": "Kétlépcsős bejelentkezés"
+    },
+    "steps": {
+      "eyebrow": "A félév menete",
+      "title": "Az első órától a jegyig",
+      "text": "Egyetlen folyamat az egész tárgyhoz. Amit egy szakaszban beírnak, a következőben felhasználják, másolás nélkül.",
+      "before": {
+        "when": "Kezdés előtt",
+        "title": "A tárgy előkészítése",
+        "points": [
+          "Pontozási oszlopok és küszöbök",
+          "A vizsgára bocsátás feltételei",
+          "Tananyagok hetekre osztva"
+        ]
+      },
+      "teaching": {
+        "when": "Minden héten",
+        "title": "Oktatás",
+        "points": [
+          "Jelenlét QR-kóddal",
+          "Hírek és értesítések tárgyanként",
+          "Fogadóórai időpontok"
+        ]
+      },
+      "checks": {
+        "when": "Félév közben",
+        "title": "Számonkérések",
+        "points": [
+          "Automatikusan értékelt kvízek",
+          "Gyakorlati munkák határidőre",
+          "A hallgató látja a pontjait"
+        ]
+      },
+      "end": {
+        "when": "A félév végén",
+        "title": "Jegyek és archívum",
+        "points": [
+          "Vizsgajelentkezés és vizsgaidőszak",
+          "Táblázatok és igazolások exportja",
+          "A tárgy archiválódik, az eredmények maradnak"
+        ]
+      }
+    },
+    "visual": {
+      "next": "A 8-as jegyig",
+      "missing": "még 9 pont",
+      "student": "{{letter}} hallgató",
+      "departments": {
+        "a": "Informatika",
+        "b": "Matematika",
+        "c": "Villamosmérnöki"
+      }
     }
   }
 }

@@ -192,16 +192,21 @@
       }
     ],
     "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs et aux établissements.",
-    "backToLanding": "Retour à l'accueil",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés.",
+    "tagline": "Présences, points, supports et échéances de tout le semestre, au même endroit.",
+    "groups": {
+      "product": "Produit",
+      "account": "Compte",
+      "legal": "État et conditions"
+    }
   },
   "legal": {
     "eyebrow": "Mentions légales",
-    "contents": "Sommaire"
+    "contents": "Sommaire",
+    "sections": "Sections : {{value}}"
   },
   "home": {
     "seoTitle": "Tapiz LMS: tout le semestre au même endroit",
-    "title": "Tout le semestre au même endroit",
     "lead": "Présence, points, supports, quiz, échéances et notifications pour les écoles, facultés et universités. L’étudiant voit ce qui suit, l’enseignant saisit une fois et l’établissement garde un registre vérifiable.",
     "signIn": "Se connecter",
     "preview": {
@@ -224,6 +229,16 @@
           "title": "Examen : Bases de données",
           "when": "22 janvier"
         }
+      },
+      "points": {
+        "title": "Points du cours",
+        "value": "62 sur 100",
+        "threshold": "Il faut 51 points pour réussir"
+      },
+      "attendance": {
+        "title": "Présence",
+        "value": "11 sur 12",
+        "state": "Condition d’examen remplie"
       }
     },
     "roles": {
@@ -254,17 +269,27 @@
           "Journal d’activité et qualité des données",
           "Vue par département et matière"
         ]
-      }
+      },
+      "text": "Chaque rôle voit ce qu’il lui faut, et rien de plus."
     },
     "features": {
-      "title": "Fonctions",
+      "title": "Des outils pour chaque jour de cours",
       "attendance": {
         "title": "Présence",
-        "text": "L’enseignant ouvre la séance, les étudiants scannent le code. Les conditions d’accès à l’examen sont calculées."
+        "text": "L’enseignant ouvre la séance, les étudiants scannent le code. Les conditions d’accès à l’examen sont calculées.",
+        "session": "Séance 12 : bases de données",
+        "count": "38 étudiants présents sur 42"
       },
       "points": {
         "title": "Feuilles de notes",
-        "text": "Une colonne par partie de la note, formules, seuils et versions des modifications."
+        "text": "Une colonne par partie de la note, formules, seuils et versions des modifications.",
+        "columns": {
+          "student": "Étudiant",
+          "lab": "TP",
+          "midterm": "Partiel",
+          "exam": "Examen",
+          "total": "Total"
+        }
       },
       "quizzes": {
         "title": "Quiz",
@@ -289,7 +314,8 @@
       "analytics": {
         "title": "Analyses",
         "text": "Présence et résultats par matière, avec les étudiants à suivre."
-      }
+      },
+      "lead": "Tout ce qu’un cours utilise pendant le semestre, lié à la même liste d’étudiants."
     },
     "records": {
       "title": "Un registre fiable",
@@ -308,6 +334,32 @@
       "export": {
         "title": "Export des données",
         "text": "Feuilles et attestations en PDF et Excel."
+      },
+      "lead": "Les notes sont un document. Chaque modification est consignée et les résultats saisis ne disparaissent pas.",
+      "log": {
+        "title": "Exemple d’historique",
+        "rows": [
+          {
+            "when": "Semaine 12, 14:02",
+            "who": "Assistant",
+            "what": "TP : 8 → 10"
+          },
+          {
+            "when": "Semaine 12, 09:40",
+            "who": "Enseignant",
+            "what": "Colonne Partiel publiée"
+          },
+          {
+            "when": "Semaine 11, 16:15",
+            "who": "Assistant",
+            "what": "Points du projet saisis"
+          },
+          {
+            "when": "Semaine 10, 11:05",
+            "who": "Enseignant",
+            "what": "Seuil de réussite : 51"
+          }
+        ]
       }
     },
     "faq": {
@@ -331,12 +383,74 @@
       "android": {
         "q": "Existe-t-il une application mobile ?",
         "a": "Il existe une application Android, et la version web fonctionne dans tout navigateur mobile récent."
-      }
+      },
+      "lead": "Réponses courtes aux questions les plus fréquentes. Écrivez-nous pour le reste.",
+      "contact": "Envoyer un message"
     },
     "start": {
       "title": "Prêt pour le semestre ?",
       "text": "Créez un compte ou voyez ce que votre établissement obtient.",
       "register": "Créer un compte"
+    },
+    "eyebrow": "Pour les écoles, facultés et universités",
+    "titleStart": "Tout le semestre",
+    "titleAccent": "au même endroit",
+    "facts": {
+      "languages": "Cinq langues",
+      "android": "Application Android",
+      "export": "Export PDF et Excel",
+      "twoFactor": "Connexion en deux étapes"
+    },
+    "steps": {
+      "eyebrow": "Déroulé du semestre",
+      "title": "De la première séance à la note",
+      "text": "Un seul déroulé pour tout le cours. Ce qui est saisi à une étape sert à la suivante, sans recopie.",
+      "before": {
+        "when": "Avant le début",
+        "title": "Préparation du cours",
+        "points": [
+          "Colonnes de points et seuils",
+          "Conditions pour passer l’examen",
+          "Supports répartis par semaine"
+        ]
+      },
+      "teaching": {
+        "when": "Chaque semaine",
+        "title": "Enseignement",
+        "points": [
+          "Présence par code QR",
+          "Annonces et notifications par cours",
+          "Créneaux de permanence"
+        ]
+      },
+      "checks": {
+        "when": "Pendant le semestre",
+        "title": "Évaluations",
+        "points": [
+          "Quiz notés automatiquement",
+          "Travaux pratiques remis à temps",
+          "L’étudiant voit ses points"
+        ]
+      },
+      "end": {
+        "when": "Fin du semestre",
+        "title": "Notes et archive",
+        "points": [
+          "Inscription aux examens et sessions",
+          "Export des tableaux et attestations",
+          "Le cours est archivé, les résultats restent"
+        ]
+      }
+    },
+    "visual": {
+      "next": "Vers la note 8",
+      "missing": "encore 9 points",
+      "student": "Étudiant {{letter}}",
+      "departments": {
+        "a": "Informatique",
+        "b": "Mathématiques",
+        "c": "Électrotechnique"
+      }
     }
   }
 }

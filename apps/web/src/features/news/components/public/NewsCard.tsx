@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from "react";
+import { ArrowRight } from "@tapizlabs/ui";
 import type { NewsPost } from "../../models";
 import { NEWS_TAG_CLASS, getFallbackImageClass, previewSummary } from "../../utils";
 
@@ -60,7 +61,8 @@ export function NewsCard({
         </div>
         <h2 className="mt-3 font-display text-[1.2rem] leading-tight text-txt-1">{post.title}</h2>
         <p className="mt-2 text-[0.92rem] leading-[1.45] text-txt-3">{previewSummary(post.summary)}</p>
-        <span className="mt-3 inline-block text-[0.84rem] font-semibold text-primary-300">
+        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-txt-1">
+          <ArrowRight size={15} aria-hidden="true" />
           {readMoreLabel}
         </span>
       </div>

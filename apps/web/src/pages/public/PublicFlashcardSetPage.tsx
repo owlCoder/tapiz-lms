@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { BookOpen, Button, Eye, Layers, RotateCcw, WarningTriangle, X } from "@tapizlabs/ui";
-import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
+import { PublicNotice } from "../../shared/components/ui/PublicNotice";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";
 import { usePublicFlashcardSet } from "../../features/flashcards/hooks/useFlashcards";
@@ -17,42 +17,30 @@ export default function PublicFlashcardSetPage() {
   const { data: set, isLoading, isError } = usePublicFlashcardSet(token ?? null);
   const [studying, setStudying] = useState(false);
   const session = useStudySession(set?.cards ?? []);
+  const steps = PUBLIC_STEP_ICONS.map((StepIcon, index) => ({ icon: <StepIcon size={16} />, text: t(`public.step${index + 1}`) }));
 
   return (
     <PublicPageShell>
-      <main className="mx-auto max-w-4xl px-6 py-10">
+      <main className="mx-auto max-w-4xl px-4 pb-6">
         {isLoading && <PageLoadingState />}
 
         {isError && (
-          <ThemedSplitEmptyState
-            icon={<WarningTriangle size={24} />}
-            glyph="knowledge"
+          <PublicNotice
+            icon={<WarningTriangle size={26} />}
+            tone="error"
             title={t("public.notFoundTitle")}
-            description={t("public.notFoundMsg")}
-            aside={(
-              <div>
-                <h3 className="font-display text-sm font-semibold text-txt-1">{t("public.stepsTitle")}</h3>
-                <div className="mt-4 grid gap-3">
-                  {PUBLIC_STEP_ICONS.map((StepIcon, index) => (
-                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
-                        <StepIcon size={15} />
-                      </span>
-                      <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            message={t("public.notFoundMsg")}
+            stepsTitle={t("public.stepsTitle")}
+            steps={steps}
           />
         )}
 
         {set && !studying && (
-          <ThemedSplitEmptyState
-            icon={<Layers size={24} />}
-            glyph="knowledge"
+          <PublicNotice
+            icon={<Layers size={26} />}
+            tone="success"
             title={set.name}
-            description={`${set.subjectName} · ${t("public.cardCount", { count: set.cards.length })}`}
+            message={`${set.subjectName} · ${t("public.cardCount", { count: set.cards.length })}`}
             action={(
               <Button
                 type="button"
@@ -64,26 +52,13 @@ export default function PublicFlashcardSetPage() {
                 {t("public.study")}
               </Button>
             )}
-            aside={(
-              <div>
-                <h3 className="font-display text-sm font-semibold text-txt-1">{t("public.stepsTitle")}</h3>
-                <div className="mt-4 grid gap-3">
-                  {PUBLIC_STEP_ICONS.map((StepIcon, index) => (
-                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
-                        <StepIcon size={15} />
-                      </span>
-                      <p className="text-xs leading-relaxed text-txt-3">{t(`public.step${index + 1}`)}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            stepsTitle={t("public.stepsTitle")}
+            steps={steps}
           />
         )}
 
         {set && studying && (
-          <div className="tapiz-card p-6">
+          <div className="tapiz-card mt-8 p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-txt-1">{set.name}</h2>

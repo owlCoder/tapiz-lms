@@ -1,6 +1,6 @@
-import { Check } from "@tapizlabs/ui";
+import { Check, CreditCard } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 import { StatGrid } from "../primitives/StatGrid";
 
 type Plan = { name: string; price: string; period: string; description: string; features: string[]; badge?: string };
@@ -19,7 +19,7 @@ export function PricingSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("pricing.pill")} title={t("pricing.title")} description={t("pricing.description")} align="center" />
+      <SectionTitle icon={<CreditCard size={13} />} eyebrow={t("pricing.pill")} title={t("pricing.title")} text={t("pricing.description")} />
 
       <div className="lp-pricing-grid">
         {plans.map((plan) => (

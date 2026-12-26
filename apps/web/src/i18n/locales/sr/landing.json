@@ -328,16 +328,21 @@
       }
     ],
     "legalIntro": "Detaljna pravila za Tapiz LMS: obrada i zaštita podataka, akademske evidencije, prava korisnika, bezbednost, sadržaj, dostupnost i odgovornosti institucija.",
-    "backToLanding": "Nazad na landing",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Sva prava zadržana."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Sva prava zadržana.",
+    "tagline": "Prisustvo, bodovi, materijali i rokovi za ceo semestar, na jednom mestu.",
+    "groups": {
+      "product": "Proizvod",
+      "account": "Nalog",
+      "legal": "Stanje i pravila"
+    }
   },
   "legal": {
     "eyebrow": "Pravni dokumenti",
-    "contents": "Sadržaj"
+    "contents": "Sadržaj",
+    "sections": "Broj odeljaka: {{value}}"
   },
   "home": {
     "seoTitle": "Tapiz LMS: ceo semestar na jednom mestu",
-    "title": "Ceo semestar na jednom mestu",
     "lead": "Prisustvo, bodovi, materijali, kvizovi, rokovi i obaveštenja za škole, fakultete i univerzitete. Student vidi šta sledi, nastavnik upisuje jednom, a ustanova ima proverljivu evidenciju.",
     "signIn": "Prijava",
     "preview": {
@@ -360,6 +365,16 @@
           "title": "Ispit: Baze podataka",
           "when": "22. januar"
         }
+      },
+      "points": {
+        "title": "Bodovi na predmetu",
+        "value": "62 od 100",
+        "threshold": "Za prolaz je potreban 51 bod"
+      },
+      "attendance": {
+        "title": "Prisustvo",
+        "value": "11 od 12",
+        "state": "Uslov za ispit je ispunjen"
       }
     },
     "roles": {
@@ -390,17 +405,27 @@
           "Dnevnik aktivnosti i kvalitet podataka",
           "Pregled po katedrama i predmetima"
         ]
-      }
+      },
+      "text": "Svaka uloga vidi ono što joj treba, i ništa preko toga."
     },
     "features": {
-      "title": "Funkcije",
+      "title": "Alati za svaki dan nastave",
       "attendance": {
         "title": "Prisustvo",
-        "text": "Nastavnik otvori termin, studenti skeniraju kod. Uslovi za izlazak na ispit računaju se sami."
+        "text": "Nastavnik otvori termin, studenti skeniraju kod. Uslovi za izlazak na ispit računaju se sami.",
+        "session": "Termin 12: Baze podataka",
+        "count": "38 od 42 studenta prisutna"
       },
       "points": {
         "title": "Bodovne tabele",
-        "text": "Kolone po delovima ocene, formule, pragovi za prolaz i verzije izmena."
+        "text": "Kolone po delovima ocene, formule, pragovi za prolaz i verzije izmena.",
+        "columns": {
+          "student": "Student",
+          "lab": "Vežbe",
+          "midterm": "Kolokv.",
+          "exam": "Ispit",
+          "total": "Ukupno"
+        }
       },
       "quizzes": {
         "title": "Kvizovi",
@@ -425,7 +450,8 @@
       "analytics": {
         "title": "Analitika",
         "text": "Prisustvo i uspeh po predmetu, sa studentima kojima treba pažnja."
-      }
+      },
+      "lead": "Sve što predmet koristi tokom semestra, povezano sa istim spiskom studenata."
     },
     "records": {
       "title": "Evidencija kojoj možete verovati",
@@ -444,6 +470,32 @@
       "export": {
         "title": "Izvoz podataka",
         "text": "Tabele i potvrde u PDF i Excel formatu."
+      },
+      "lead": "Ocene su dokument. Zato se svaka izmena beleži, a uneti rezultati ne nestaju.",
+      "log": {
+        "title": "Primer istorije izmena",
+        "rows": [
+          {
+            "when": "12. nedelja, 14:02",
+            "who": "Asistent",
+            "what": "Vežbe: 8 → 10"
+          },
+          {
+            "when": "12. nedelja, 09:40",
+            "who": "Nastavnik",
+            "what": "Objavljena kolona Kolokvijum"
+          },
+          {
+            "when": "11. nedelja, 16:15",
+            "who": "Asistent",
+            "what": "Uneti bodovi za projekat"
+          },
+          {
+            "when": "10. nedelja, 11:05",
+            "who": "Nastavnik",
+            "what": "Prag za prolaz: 51"
+          }
+        ]
       }
     },
     "faq": {
@@ -467,12 +519,74 @@
       "android": {
         "q": "Postoji li aplikacija za telefon?",
         "a": "Postoji Android aplikacija, a veb verzija radi u svakom modernom pregledaču na telefonu."
-      }
+      },
+      "lead": "Kratki odgovori na ono što se najčešće pita. Za ostalo nam pišite.",
+      "contact": "Pošaljite poruku"
     },
     "start": {
       "title": "Spremni za semestar?",
       "text": "Napravite nalog ili pogledajte šta dobija Vaša ustanova.",
       "register": "Napravite nalog"
+    },
+    "eyebrow": "Za škole, fakultete i univerzitete",
+    "titleStart": "Ceo semestar",
+    "titleAccent": "na jednom mestu",
+    "facts": {
+      "languages": "Pet jezika",
+      "android": "Android aplikacija",
+      "export": "Izvoz u PDF i Excel",
+      "twoFactor": "Prijava u dva koraka"
+    },
+    "steps": {
+      "eyebrow": "Tok semestra",
+      "title": "Od prvog termina do ocene",
+      "text": "Jedan tok za ceo predmet. Ono što se upiše u jednom koraku koristi se u sledećem, bez prepisivanja.",
+      "before": {
+        "when": "Pre početka",
+        "title": "Priprema predmeta",
+        "points": [
+          "Kolone bodovanja i pragovi",
+          "Uslovi za izlazak na ispit",
+          "Materijali raspoređeni po nedeljama"
+        ]
+      },
+      "teaching": {
+        "when": "Svake nedelje",
+        "title": "Nastava",
+        "points": [
+          "Prisustvo skeniranjem QR koda",
+          "Objave i obaveštenja po predmetu",
+          "Termini za konsultacije"
+        ]
+      },
+      "checks": {
+        "when": "Tokom semestra",
+        "title": "Provere znanja",
+        "points": [
+          "Kvizovi sa automatskim ocenjivanjem",
+          "Predaja praktičnih radova u roku",
+          "Student vidi svoje bodove"
+        ]
+      },
+      "end": {
+        "when": "Kraj semestra",
+        "title": "Ocene i arhiva",
+        "points": [
+          "Prijava ispita i ispitni rokovi",
+          "Izvoz tabela i potvrda",
+          "Predmet se arhivira, rezultati ostaju"
+        ]
+      }
+    },
+    "visual": {
+      "next": "Do ocene 8",
+      "missing": "još 9 bodova",
+      "student": "Student {{letter}}",
+      "departments": {
+        "a": "Informatika",
+        "b": "Matematika",
+        "c": "Elektrotehnika"
+      }
     }
   }
 }

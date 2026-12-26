@@ -1,6 +1,6 @@
-import { Check } from "@tapizlabs/ui";
+import { Check, Zap } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
+import { SectionTitle } from "../../../landing";
 
 type DetailRow = { label: string; value: string };
 type WorkGroup = { title: string; items: string[] };
@@ -15,7 +15,7 @@ export function PilotSection() {
 
   return (
     <article className="lp-integration-panel">
-      <SectionHeader eyebrow={t("pilot.pill")} title={t("pilot.title")} description={t("pilot.description")} align="center" />
+      <SectionTitle icon={<Zap size={13} />} eyebrow={t("pilot.pill")} title={t("pilot.title")} text={t("pilot.description")} />
 
       <h2>{t("pilot.detailsTitle")}</h2>
       <dl className="lp-integration-detail-list">

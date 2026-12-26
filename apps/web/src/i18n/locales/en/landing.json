@@ -192,16 +192,21 @@
       }
     ],
     "legalIntro": "These documents explain how Tapiz LMS processes data, how the platform may be used and which obligations apply to users and institutions.",
-    "backToLanding": "Back to landing",
-    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | All rights reserved."
+    "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | All rights reserved.",
+    "tagline": "Attendance, points, materials and deadlines for the whole semester, in one place.",
+    "groups": {
+      "product": "Product",
+      "account": "Account",
+      "legal": "Status and terms"
+    }
   },
   "legal": {
     "eyebrow": "Legal",
-    "contents": "Contents"
+    "contents": "Contents",
+    "sections": "Sections: {{value}}"
   },
   "home": {
     "seoTitle": "Tapiz LMS: the whole semester in one place",
-    "title": "The whole semester in one place",
     "lead": "Attendance, points, materials, quizzes, deadlines and notifications for schools, faculties and universities. Students see what comes next, teachers enter things once, and the institution keeps a record it can check.",
     "signIn": "Sign in",
     "preview": {
@@ -224,6 +229,16 @@
           "title": "Exam: Databases",
           "when": "22 January"
         }
+      },
+      "points": {
+        "title": "Course points",
+        "value": "62 of 100",
+        "threshold": "51 points are needed to pass"
+      },
+      "attendance": {
+        "title": "Attendance",
+        "value": "11 of 12",
+        "state": "Exam requirement met"
       }
     },
     "roles": {
@@ -254,17 +269,27 @@
           "Activity log and data quality",
           "Overview by department and subject"
         ]
-      }
+      },
+      "text": "Each role sees what it needs, and nothing beyond that."
     },
     "features": {
-      "title": "Features",
+      "title": "Tools for every teaching day",
       "attendance": {
         "title": "Attendance",
-        "text": "The teacher opens a session, students scan the code. Exam eligibility rules are worked out for you."
+        "text": "The teacher opens a session, students scan the code. Exam eligibility rules are worked out for you.",
+        "session": "Session 12: Databases",
+        "count": "38 of 42 students present"
       },
       "points": {
         "title": "Score sheets",
-        "text": "A column per grade part, formulas, pass thresholds and versions of changes."
+        "text": "A column per grade part, formulas, pass thresholds and versions of changes.",
+        "columns": {
+          "student": "Student",
+          "lab": "Labs",
+          "midterm": "Midterm",
+          "exam": "Exam",
+          "total": "Total"
+        }
       },
       "quizzes": {
         "title": "Quizzes",
@@ -289,7 +314,8 @@
       "analytics": {
         "title": "Analytics",
         "text": "Attendance and results per subject, with the students who need attention."
-      }
+      },
+      "lead": "Everything a course uses during the semester, tied to the same list of students."
     },
     "records": {
       "title": "A record you can trust",
@@ -308,6 +334,32 @@
       "export": {
         "title": "Data export",
         "text": "Sheets and certificates as PDF and Excel."
+      },
+      "lead": "Grades are a record. Every change is logged, and results that were entered do not disappear.",
+      "log": {
+        "title": "Example change history",
+        "rows": [
+          {
+            "when": "Week 12, 14:02",
+            "who": "Assistant",
+            "what": "Labs: 8 → 10"
+          },
+          {
+            "when": "Week 12, 09:40",
+            "who": "Teacher",
+            "what": "Midterm column published"
+          },
+          {
+            "when": "Week 11, 16:15",
+            "who": "Assistant",
+            "what": "Project points entered"
+          },
+          {
+            "when": "Week 10, 11:05",
+            "who": "Teacher",
+            "what": "Pass threshold: 51"
+          }
+        ]
       }
     },
     "faq": {
@@ -331,12 +383,74 @@
       "android": {
         "q": "Is there a phone app?",
         "a": "There is an Android app, and the web version works in any modern phone browser."
-      }
+      },
+      "lead": "Short answers to the most common questions. Write to us about anything else.",
+      "contact": "Send a message"
     },
     "start": {
       "title": "Ready for the semester?",
       "text": "Create an account or see what your institution gets.",
       "register": "Create an account"
+    },
+    "eyebrow": "For schools, faculties and universities",
+    "titleStart": "The whole semester",
+    "titleAccent": "in one place",
+    "facts": {
+      "languages": "Five languages",
+      "android": "Android app",
+      "export": "PDF and Excel export",
+      "twoFactor": "Two-step sign-in"
+    },
+    "steps": {
+      "eyebrow": "Semester flow",
+      "title": "From the first session to the grade",
+      "text": "One flow for the whole course. What is entered in one stage is used in the next, without copying.",
+      "before": {
+        "when": "Before it starts",
+        "title": "Course setup",
+        "points": [
+          "Score columns and thresholds",
+          "Requirements for taking the exam",
+          "Materials laid out by week"
+        ]
+      },
+      "teaching": {
+        "when": "Every week",
+        "title": "Teaching",
+        "points": [
+          "Attendance by scanning a QR code",
+          "Posts and notifications per course",
+          "Office hour slots"
+        ]
+      },
+      "checks": {
+        "when": "During the semester",
+        "title": "Assessment",
+        "points": [
+          "Quizzes graded automatically",
+          "Practical work handed in on time",
+          "Students see their own points"
+        ]
+      },
+      "end": {
+        "when": "End of semester",
+        "title": "Grades and archive",
+        "points": [
+          "Exam registration and exam periods",
+          "Export of sheets and certificates",
+          "The course is archived, results stay"
+        ]
+      }
+    },
+    "visual": {
+      "next": "To grade 8",
+      "missing": "9 more points",
+      "student": "Student {{letter}}",
+      "departments": {
+        "a": "Informatics",
+        "b": "Mathematics",
+        "c": "Electrical eng."
+      }
     }
   }
 }

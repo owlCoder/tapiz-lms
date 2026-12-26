@@ -226,7 +226,9 @@
       "hotfix": "Hotfix"
     },
     "empty": "Changelog unavailable.",
-    "back": "Back"
+    "older": "Older versions",
+    "latest": "Latest release",
+    "byType": "Changes by type"
   },
   "whatsNew": {
     "title": "What's new",
@@ -278,7 +280,7 @@
   "news": {
     "metaTitle": "News",
     "metaDescription": "Tapiz latest news and maintenance announcements.",
-    "label": "// newsroom",
+    "label": "News",
     "title": "News and announcements",
     "listIntro": "A quick overview of recent posts. Click a card to open the full article.",
     "detailIntro": "Full post view.",
@@ -318,5 +320,10 @@
   "featureUnavailable": {
     "tooltip": "Being improved, available again soon",
     "message": "We are making this feature better and have turned it off for a short while. It will be back soon, and nothing you have already set up will be lost."
+  },
+  "publicShell": {
+    "about": "Home page",
+    "privacy": "Privacy",
+    "terms": "Terms of use"
   }
 }

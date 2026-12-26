@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { Navbar } from "../../features/landing/components";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { PageHero, SiteLayout } from "../../features/landing";
 import { NewsCard, NewsDetail, NewsListSkeleton, NewsStateMessage } from "../../features/news/components";
 import type { NewsPost, NewsPostType } from "../../features/news/models";
 import { newsService } from "@tapizlabs/sdk/news";
 import { NEWS_LOCALE_MAP, extractFirstImage } from "../../features/news/utils";
 import { useNamespace } from "../../i18n/useNamespace";
-import { FileText, Search as SearchIcon } from "@tapizlabs/ui";
+import { ArrowLeft, Megaphone, Search as SearchIcon } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { PoweredBy } from "../../shared/components/ui/PoweredBy";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { matchesQuery } from "../../utils/search";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
-import "../../features/landing/styles/effects.css";
+import "../../features/news/styles/public-news.css";
 
 export default function NewsPage() {
   const { t, i18n } = useNamespace("misc");
@@ -111,27 +109,33 @@ export default function NewsPage() {
           },
         } : undefined}
       />
-      <div className="min-h-screen bg-ink-100">
-        <Navbar />
-        <div className="mx-auto max-w-400 px-4 py-10 pt-24 md:px-6">
-          <PageHeader
-            icon={<FileText size={18} />}
+      <SiteLayout>
+        {!isDetail && (
+          <PageHero
+            icon={<Megaphone size={13} />}
+            eyebrow={t("news.label")}
             title={t("news.title")}
-            subtitle={t("news.label")}
-            className="mb-3"
+            intro={t("news.listIntro")}
+            aside={(
+              <label className="news-search">
+                <SearchIcon size={18} aria-hidden="true" />
+                <input
+                  type="search"
+                  placeholder={t("news.searchPlaceholder")}
+                  aria-label={t("news.searchPlaceholder")}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+            )}
           />
-          {!isDetail && <p className="mb-8 mt-2 text-sm text-txt-3">{t("news.listIntro")}</p>}
-
-          {!isDetail && (
-            <div className="relative mb-5 max-w-xl">
-              <SearchIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-txt-4" />
-              <input
-                className="input-field pl-9"
-                placeholder={t("news.searchPlaceholder")}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </div>
+        )}
+        <section className={`site-wrap site-section ${isDetail ? "news-detail" : ""}`}>
+          {isDetail && (
+            <Link to="/news" className="site-button news-back">
+              <ArrowLeft size={17} aria-hidden="true" />
+              {t("news.backToList")}
+            </Link>
           )}
 
           {loading && !isDetail && <NewsListSkeleton />}
@@ -179,11 +183,8 @@ export default function NewsPage() {
               formatPostDate={formatPostDate}
             />
           )}
-          <footer className="mt-10 flex justify-center text-xs text-txt-2">
-            <PoweredBy />
-          </footer>
-        </div>
-      </div>
+        </section>
+      </SiteLayout>
     </>
   );
 }

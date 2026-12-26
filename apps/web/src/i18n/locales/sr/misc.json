@@ -226,7 +226,9 @@
       "hotfix": "Hitna ispravka"
     },
     "empty": "Istorija izmena nije dostupna.",
-    "back": "Nazad"
+    "older": "Starije verzije",
+    "latest": "Najnovije izdanje",
+    "byType": "Izmene po vrsti"
   },
   "whatsNew": {
     "title": "Šta je novo",
@@ -278,7 +280,7 @@
   "news": {
     "metaTitle": "Vesti",
     "metaDescription": "Tapiz najnovije vesti i najave održavanja.",
-    "label": "// newsroom",
+    "label": "Novosti",
     "title": "Vesti i obaveštenja",
     "listIntro": "Kratak pregled vesti. Klik na karticu otvara celu objavu.",
     "detailIntro": "Detaljan prikaz objave.",
@@ -318,5 +320,10 @@
   "featureUnavailable": {
     "tooltip": "Radimo na poboljšanjima, uskoro ponovo dostupno",
     "message": "Unapređujemo ovu funkciju i nakratko smo je isključili. Uskoro se vraća, a ništa što ste do sada podesili neće biti izgubljeno."
+  },
+  "publicShell": {
+    "about": "Početna strana",
+    "privacy": "Privatnost",
+    "terms": "Uslovi korišćenja"
   }
 }

@@ -26,26 +26,24 @@ export function IntegrationTabsNav({ activeId, onChange }: { activeId: Integrati
   const { t } = useNamespace("integration");
 
   return (
-    <div className="lp-integration-tabs-shell">
-      <div className="lp-integration-tabs" role="tablist">
-        {INTEGRATION_SECTION_IDS.map((id) => {
-          const Icon = TAB_ICONS[id];
-          const isActive = id === activeId;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`lp-integration-tab ${isActive ? "is-active" : ""}`}
-              onClick={() => onChange(id)}
-            >
-              <Icon size={15} aria-hidden="true" />
-              <span>{t(`tabs.${id}`)}</span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="int-nav" role="tablist">
+      {INTEGRATION_SECTION_IDS.map((id) => {
+        const Icon = TAB_ICONS[id];
+        const isActive = id === activeId;
+        return (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            className={isActive ? "is-active" : ""}
+            onClick={() => onChange(id)}
+          >
+            <Icon size={17} aria-hidden="true" />
+            <span>{t(`tabs.${id}`)}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
