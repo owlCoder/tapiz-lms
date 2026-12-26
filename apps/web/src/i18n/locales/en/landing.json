@@ -13,7 +13,8 @@
     "dashboard": "Dashboard →",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle theme",
-    "toggleAccessibility": "Accessibility options"
+    "toggleAccessibility": "Accessibility options",
+    "roles": "Roles"
   },
   "hero": {
     "eyebrow": "Built for educational institutions",
@@ -130,60 +131,14 @@
       }
     }
   },
-  "megaMenu": {
-    "ecosystem": {
-      "heading": "Tapiz ecosystem",
-      "viewAllLabel": "View all products"
-    },
-    "solutions": {
-      "heading": "Why Tapiz",
-      "viewAllLabel": "See all features",
-      "oneAccount": {
-        "title": "One account",
-        "description": "Single sign-on across every Tapiz product."
-      },
-      "insights": {
-        "title": "Shared entitlements",
-        "description": "Your plan applies everywhere you go."
-      },
-      "security": {
-        "title": "Security first",
-        "description": "2FA and audit logs on every product."
-      }
-    }
-  },
   "footer": {
-    "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring, built on one shared identity.",
-    "moreHeadline": "Explore the ecosystem",
-    "moreSub": "Every page, your account, and system status in one place.",
-    "railQuickLinks": "Quick Links",
-    "railAccount": "Account",
-    "stripBrandBody": "One ecosystem of connected products for teaching, planning, building and monitoring.",
-    "stripContactLabel": "Contact",
-    "stripContactBody": "Have a question or suggestion? Reach out directly.",
-    "stripContactCta": "Contact us",
-    "stripChangelogLabel": "Product news",
-    "stripChangelogBody": "We track what changes, gets fixed, and gets added in every release.",
-    "stripBrandCta": "See the changelog",
-    "columns": {
-      "product": "Product",
-      "ecosystem": "Ecosystem",
-      "access": "Access",
-      "system": "System"
-    },
     "links": {
-      "features": "Features",
-      "suite": "Forms, Docs & Decks",
-      "ecosystem": "Ecosystem",
-      "pricing": "Pricing",
-      "faq": "FAQ",
       "login": "Sign in",
       "register": "Sign up",
       "forgotPassword": "Forgot password",
       "statusPage": "System status",
       "changelog": "Changelog",
-      "forFaculties": "For institutions",
-      "contactMail": "Email us"
+      "forFaculties": "For institutions"
     },
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
@@ -297,14 +252,151 @@
     "legalIntro": "Detailed rules for Tapiz LMS covering data processing, academic records, user rights, security, content, availability and institutional responsibilities.",
     "backToLanding": "Back to landing",
     "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | All rights reserved.",
-    "ctaKicker": "Next step",
-    "ctaTitle": "Try Tapiz on one course this semester.",
-    "ctaBody": "Create an account, add a course and invite your students. You can take your first QR attendance in the very next class.",
     "ecoCardTitle": "One account for the whole ecosystem",
     "ecoCardBody": "Sign in once and open any Tapiz product."
   },
   "legal": {
     "eyebrow": "Legal",
     "contents": "Contents"
+  },
+  "home": {
+    "seoTitle": "Tapiz LMS — the whole semester in one place",
+    "title": "The whole semester in one place",
+    "lead": "Attendance, points, materials, quizzes, deadlines and notifications for schools, faculties and universities. Students see what comes next, teachers enter things once, and the institution keeps a record it can check.",
+    "signIn": "Sign in",
+    "preview": {
+      "caption": "Sample semester",
+      "week": "week 12 of 15",
+      "label": "Sample semester of 15 weeks",
+      "midterm": "Midterm",
+      "today": "Today",
+      "exam": "Exam",
+      "items": {
+        "quiz": {
+          "title": "Quiz 6: Transactions",
+          "when": "by Friday"
+        },
+        "project": {
+          "title": "Project hand-in, phase 2",
+          "when": "in 9 days"
+        },
+        "exam": {
+          "title": "Exam: Databases",
+          "when": "22 January"
+        }
+      }
+    },
+    "roles": {
+      "title": "What each role gets",
+      "students": {
+        "title": "Students",
+        "points": [
+          "Deadlines and tasks week by week",
+          "Points per part and the distance to each grade",
+          "Attendance by QR code",
+          "Materials, quizzes and hand-ins"
+        ]
+      },
+      "teachers": {
+        "title": "Teaching staff",
+        "points": [
+          "Score sheets with change history",
+          "Attendance by scanning, no roll call",
+          "Quizzes, practical tasks and exam terms",
+          "PDF and Excel export"
+        ]
+      },
+      "institutions": {
+        "title": "Institutions",
+        "points": [
+          "Faculties, departments and study programmes",
+          "Academic calendar and user roles",
+          "Activity log and data quality",
+          "Overview by department and subject"
+        ]
+      }
+    },
+    "features": {
+      "title": "Features",
+      "attendance": {
+        "title": "Attendance",
+        "text": "The teacher opens a session, students scan the code. Exam eligibility rules are worked out for you."
+      },
+      "points": {
+        "title": "Score sheets",
+        "text": "A column per grade part, formulas, pass thresholds and versions of changes."
+      },
+      "quizzes": {
+        "title": "Quizzes",
+        "text": "Question banks, time limits and automatic grading."
+      },
+      "materials": {
+        "title": "Materials",
+        "text": "Files, documents and slide decks per subject, with scheduled release."
+      },
+      "practical": {
+        "title": "Practical tasks",
+        "text": "Hand-ins within a set window and grading in one place."
+      },
+      "announcements": {
+        "title": "Notifications",
+        "text": "Posts per subject and messages sent to exactly those concerned."
+      },
+      "exams": {
+        "title": "Exams and office hours",
+        "text": "Exam terms with registration and bookable office hours."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "Attendance and results per subject, with the students who need attention."
+      }
+    },
+    "records": {
+      "title": "A record you can trust",
+      "history": {
+        "title": "Change history",
+        "text": "Changes to points are recorded, with their time and author."
+      },
+      "kept": {
+        "title": "Points are not deleted",
+        "text": "A subject is archived and its results stay available."
+      },
+      "access": {
+        "title": "Protected access",
+        "text": "Roles, two-factor sign-in and protection against bots."
+      },
+      "export": {
+        "title": "Data export",
+        "text": "Sheets and certificates as PDF and Excel."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "account": {
+        "q": "How do I get an account?",
+        "a": "Your institution creates or approves it. A registration becomes active only once approved."
+      },
+      "attendance": {
+        "q": "How does attendance work?",
+        "a": "The teacher shows the session’s QR code and the student scans it with a phone. It also works the other way: the teacher scans the student’s personal code."
+      },
+      "points": {
+        "q": "Can a student see other people’s points?",
+        "a": "No. A student sees only their own row, and only the columns the teacher has released."
+      },
+      "languages": {
+        "q": "Which languages are supported?",
+        "a": "Serbian (Latin and Cyrillic), English, French and Hungarian."
+      },
+      "android": {
+        "q": "Is there a phone app?",
+        "a": "There is an Android app, and the web version works in any modern phone browser."
+      }
+    },
+    "start": {
+      "title": "Ready for the semester?",
+      "text": "Create an account or see what your institution gets.",
+      "register": "Create an account"
+    }
   }
 }

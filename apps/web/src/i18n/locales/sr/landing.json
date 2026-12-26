@@ -13,7 +13,8 @@
     "dashboard": "Kontrolna tabla →",
     "closeMenu": "Zatvori meni",
     "toggleTheme": "Promeni temu",
-    "toggleAccessibility": "Opcije pristupačnosti"
+    "toggleAccessibility": "Opcije pristupačnosti",
+    "roles": "Uloge"
   },
   "hero": {
     "eyebrow": "Za obrazovne ustanove",
@@ -130,64 +131,14 @@
       }
     }
   },
-  "megaMenu": {
-    "ecosystem": {
-      "heading": "Tapiz ekosistem",
-      "viewAllLabel": "Pogledaj sve proizvode"
-    },
-    "solutions": {
-      "heading": "Zašto Tapiz",
-      "viewAllLabel": "Pogledaj sve funkcionalnosti",
-      "productTour": {
-        "title": "Pregled proizvoda",
-        "description": "Pogledajte ga iz svake uloge, sa primerom podataka."
-      },
-      "oneAccount": {
-        "title": "Jedan nalog",
-        "description": "Jedinstvena prijava na svim Tapiz proizvodima."
-      },
-      "insights": {
-        "title": "Zajednička prava",
-        "description": "Vaš plan važi svuda gde odete."
-      },
-      "security": {
-        "title": "Bezbednost prva",
-        "description": "Dvofaktorska prijava i evidencija aktivnosti u svakom proizvodu."
-      }
-    }
-  },
   "footer": {
-    "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring, izgrađen na zajedničkom identitetu.",
-    "moreHeadline": "Istražite ekosistem",
-    "moreSub": "Sve stranice, nalog i status sistema na jednom mestu.",
-    "railQuickLinks": "Brzi linkovi",
-    "railAccount": "Nalog",
-    "stripBrandBody": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring.",
-    "stripContactLabel": "Kontakt",
-    "stripContactBody": "Imate pitanje ili predlog? Javite nam se direktno.",
-    "stripContactCta": "Pišite nam",
-    "stripChangelogLabel": "Novosti o proizvodu",
-    "stripChangelogBody": "Pratimo šta se menja, popravlja i dodaje u svakom izdanju.",
-    "stripBrandCta": "Pogledajte istoriju izmena",
-    "columns": {
-      "product": "Proizvod",
-      "ecosystem": "Ekosistem",
-      "access": "Pristup",
-      "system": "Sistem"
-    },
     "links": {
-      "features": "Funkcionalnosti",
-      "suite": "Forms, Docs i Decks",
-      "ecosystem": "Ekosistem",
-      "pricing": "Cenovnik",
-      "faq": "FAQ",
       "login": "Prijava",
       "register": "Registracija",
       "forgotPassword": "Zaboravljena lozinka",
       "statusPage": "Status sistema",
       "changelog": "Istorija izmena",
-      "forFaculties": "Za institucije",
-      "contactMail": "Pošaljite nam email"
+      "forFaculties": "Za institucije"
     },
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
@@ -437,14 +388,151 @@
     "legalIntro": "Detaljna pravila za Tapiz LMS: obrada i zaštita podataka, akademske evidencije, prava korisnika, bezbednost, sadržaj, dostupnost i odgovornosti institucija.",
     "backToLanding": "Nazad na landing",
     "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Sva prava zadržana.",
-    "ctaKicker": "Sledeći korak",
-    "ctaTitle": "Probajte Tapiz na jednom predmetu ovog semestra.",
-    "ctaBody": "Napravite nalog, dodajte predmet i pozovite studente. Prvo prisustvo QR kodom možete uzeti već na sledećem času.",
     "ecoCardTitle": "Jedan nalog za ceo ekosistem",
     "ecoCardBody": "Prijavite se jednom i otvorite bilo koji Tapiz proizvod."
   },
   "legal": {
     "eyebrow": "Pravni dokumenti",
     "contents": "Sadržaj"
+  },
+  "home": {
+    "seoTitle": "Tapiz LMS — ceo semestar na jednom mestu",
+    "title": "Ceo semestar na jednom mestu",
+    "lead": "Prisustvo, bodovi, materijali, kvizovi, rokovi i obaveštenja za škole, fakultete i univerzitete. Student vidi šta sledi, nastavnik upisuje jednom, a ustanova ima proverljivu evidenciju.",
+    "signIn": "Prijava",
+    "preview": {
+      "caption": "Primer semestra",
+      "week": "12. nedelja od 15",
+      "label": "Primer semestra od 15 nedelja",
+      "midterm": "Kolokv.",
+      "today": "Danas",
+      "exam": "Ispit",
+      "items": {
+        "quiz": {
+          "title": "Kviz 6: Transakcije",
+          "when": "do petka"
+        },
+        "project": {
+          "title": "Predaja projekta, faza 2",
+          "when": "za 9 dana"
+        },
+        "exam": {
+          "title": "Ispit: Baze podataka",
+          "when": "22. januar"
+        }
+      }
+    },
+    "roles": {
+      "title": "Šta ko dobija",
+      "students": {
+        "title": "Studenti",
+        "points": [
+          "Rokove i obaveze po nedeljama",
+          "Bodove po delovima i koliko nedostaje do ocene",
+          "Evidentiranje prisustva QR kodom",
+          "Materijale, kvizove i predaju radova"
+        ]
+      },
+      "teachers": {
+        "title": "Nastavnici i saradnici",
+        "points": [
+          "Tabele bodova sa istorijom izmena",
+          "Prisustvo skeniranjem, bez prozivke",
+          "Kvizove, praktične zadatke i ispitne rokove",
+          "Izvoz u PDF i Excel"
+        ]
+      },
+      "institutions": {
+        "title": "Ustanove",
+        "points": [
+          "Fakultete, katedre i studijske programe",
+          "Akademski kalendar i korisničke uloge",
+          "Dnevnik aktivnosti i kvalitet podataka",
+          "Pregled po katedrama i predmetima"
+        ]
+      }
+    },
+    "features": {
+      "title": "Funkcije",
+      "attendance": {
+        "title": "Prisustvo",
+        "text": "Nastavnik otvori termin, studenti skeniraju kod. Uslovi za izlazak na ispit računaju se sami."
+      },
+      "points": {
+        "title": "Bodovne tabele",
+        "text": "Kolone po delovima ocene, formule, pragovi za prolaz i verzije izmena."
+      },
+      "quizzes": {
+        "title": "Kvizovi",
+        "text": "Banke pitanja, vremensko ograničenje i automatsko ocenjivanje."
+      },
+      "materials": {
+        "title": "Materijali",
+        "text": "Fajlovi, dokumenti i prezentacije po predmetu, sa zakazanim objavljivanjem."
+      },
+      "practical": {
+        "title": "Praktični zadaci",
+        "text": "Predaja radova u zadatom roku i ocenjivanje na jednom mestu."
+      },
+      "announcements": {
+        "title": "Obaveštenja",
+        "text": "Objave po predmetu i obaveštenja upućena tačno onima kojih se tiču."
+      },
+      "exams": {
+        "title": "Ispiti i konsultacije",
+        "text": "Ispitni rokovi sa prijavom i zakazivanje termina za konsultacije."
+      },
+      "analytics": {
+        "title": "Analitika",
+        "text": "Prisustvo i uspeh po predmetu, sa studentima kojima treba pažnja."
+      }
+    },
+    "records": {
+      "title": "Evidencija kojoj možete verovati",
+      "history": {
+        "title": "Istorija izmena",
+        "text": "Promene bodova ostaju zabeležene, sa vremenom i autorom."
+      },
+      "kept": {
+        "title": "Bodovi se ne brišu",
+        "text": "Predmet se arhivira, a uneti rezultati ostaju dostupni."
+      },
+      "access": {
+        "title": "Zaštićen pristup",
+        "text": "Uloge, dvofaktorska prijava i zaštita od botova."
+      },
+      "export": {
+        "title": "Izvoz podataka",
+        "text": "Tabele i potvrde u PDF i Excel formatu."
+      }
+    },
+    "faq": {
+      "title": "Česta pitanja",
+      "account": {
+        "q": "Kako se dobija nalog?",
+        "a": "Nalog otvara ili odobrava Vaša ustanova. Registracija postaje aktivna tek posle odobrenja."
+      },
+      "attendance": {
+        "q": "Kako radi evidencija prisustva?",
+        "a": "Nastavnik prikaže QR kod termina, a student ga skenira telefonom. Moguće je i obrnuto: nastavnik skenira lični kod studenta."
+      },
+      "points": {
+        "q": "Da li student vidi tuđe bodove?",
+        "a": "Ne. Student vidi samo svoj red u tabeli, i to kolone koje je nastavnik objavio."
+      },
+      "languages": {
+        "q": "Na kojim jezicima radi?",
+        "a": "Srpski (latinica i ćirilica), engleski, francuski i mađarski."
+      },
+      "android": {
+        "q": "Postoji li aplikacija za telefon?",
+        "a": "Postoji Android aplikacija, a veb verzija radi u svakom modernom pregledaču na telefonu."
+      }
+    },
+    "start": {
+      "title": "Spremni za semestar?",
+      "text": "Napravite nalog ili pogledajte šta dobija Vaša ustanova.",
+      "register": "Napravite nalog"
+    }
   }
 }

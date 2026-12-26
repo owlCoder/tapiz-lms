@@ -8,10 +8,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { LandingButton } from "../primitives/LandingButton";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
-import { MegaMenu } from "./MegaMenu";
 import { NavAccessibilityToggle } from "./NavAccessibilityToggle";
-
-type DropdownItem = { id: string; label: string };
 
 const SCROLL_THRESHOLD_PX = 8;
 
@@ -34,17 +31,9 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const dropdowns: DropdownItem[] = [
-    { id: "solutions", label: t("navbar.features") },
-  ];
-
   const items: LandingNavbarItem[] = [
-    ...dropdowns.map(({ id, label }) => ({
-      href: `${anchorPrefix}#${id}`,
-      label,
-      dropdown: (panelId: string) => <MegaMenu id={panelId} />,
-      dropdownMobile: <MegaMenu id={`${id}-mobile`} context="mobile" />,
-    })),
+    { href: `${anchorPrefix}#features`, label: t("navbar.features") },
+    { href: `${anchorPrefix}#roles`, label: t("navbar.roles") },
     { href: `${anchorPrefix}#faq`, label: t("navbar.faq") },
     { href: "/product-tour", label: t("navbar.productTour") },
   ];

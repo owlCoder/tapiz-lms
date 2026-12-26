@@ -13,7 +13,8 @@
     "dashboard": "Irányítópult →",
     "closeMenu": "Menü bezárása",
     "toggleTheme": "Téma váltása",
-    "toggleAccessibility": "Akadálymentesítési beállítások"
+    "toggleAccessibility": "Akadálymentesítési beállítások",
+    "roles": "Szerepkörök"
   },
   "hero": {
     "eyebrow": "Oktatási intézmények számára",
@@ -130,64 +131,14 @@
       }
     }
   },
-  "megaMenu": {
-    "ecosystem": {
-      "heading": "Tapiz ökoszisztéma",
-      "viewAllLabel": "Összes termék megtekintése"
-    },
-    "solutions": {
-      "heading": "Miért a Tapiz",
-      "viewAllLabel": "Összes funkció megtekintése",
-      "productTour": {
-        "title": "Termékbemutató",
-        "description": "Nézze meg minden szerepkörből, minta adatokkal."
-      },
-      "oneAccount": {
-        "title": "Egy fiók",
-        "description": "Egyszeri bejelentkezés minden Tapiz terméken."
-      },
-      "insights": {
-        "title": "Megosztott jogosultságok",
-        "description": "A csomagja mindenhol érvényes, ahová megy."
-      },
-      "security": {
-        "title": "Biztonság elsőként",
-        "description": "2FA és auditnaplók minden terméken."
-      }
-    }
-  },
   "footer": {
-    "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez, egy megosztott identitásra épülve.",
-    "moreHeadline": "Fedezd fel az ökoszisztémát",
-    "moreSub": "Minden oldal, a fiókod és a rendszerállapot egy helyen.",
-    "railQuickLinks": "Gyors linkek",
-    "railAccount": "Fiók",
-    "stripBrandBody": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez.",
-    "stripContactLabel": "Kapcsolat",
-    "stripContactBody": "Kérdésed vagy javaslatod van? Írj nekünk közvetlenül.",
-    "stripContactCta": "Írj nekünk",
-    "stripChangelogLabel": "Termékhírek",
-    "stripChangelogBody": "Nyomon követjük, mi változik, javul és kerül be minden kiadásban.",
-    "stripBrandCta": "Nézd meg a változásnaplót",
-    "columns": {
-      "product": "Termék",
-      "ecosystem": "Ökoszisztéma",
-      "access": "Hozzáférés",
-      "system": "Rendszer"
-    },
     "links": {
-      "features": "Funkciók",
-      "suite": "Forms, Docs és Decks",
-      "ecosystem": "Ökoszisztéma",
-      "pricing": "Árak",
-      "faq": "Gyik",
       "login": "Bejelentkezés",
       "register": "Regisztráció",
       "forgotPassword": "Elfelejtett jelszó",
       "statusPage": "Rendszerállapot",
       "changelog": "Változásnapló",
-      "forFaculties": "Intézményeknek",
-      "contactMail": "Írj nekünk emailt"
+      "forFaculties": "Intézményeknek"
     },
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",
@@ -301,14 +252,151 @@
     "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz ökoszisztéma az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra, csapatokra és intézményekre.",
     "backToLanding": "Vissza a főoldalra",
     "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Minden jog fenntartva.",
-    "ctaKicker": "Következő lépés",
-    "ctaTitle": "Próbálja ki a Tapizt egy tárgyon ebben a félévben.",
-    "ctaBody": "Hozzon létre fiókot, adjon hozzá egy tárgyat, és hívja meg a hallgatókat. Az első QR-kódos jelenlétet már a következő órán rögzítheti.",
     "ecoCardTitle": "Egy fiók a teljes ökoszisztémához",
     "ecoCardBody": "Jelentkezzen be egyszer, és nyisson meg bármely Tapiz terméket."
   },
   "legal": {
     "eyebrow": "Jogi dokumentumok",
     "contents": "Tartalom"
+  },
+  "home": {
+    "seoTitle": "Tapiz LMS — az egész félév egy helyen",
+    "title": "Az egész félév egy helyen",
+    "lead": "Jelenlét, pontok, tananyagok, kvízek, határidők és értesítések iskoláknak, karoknak és egyetemeknek. A hallgató látja, mi következik, az oktató egyszer rögzít, az intézmény pedig ellenőrizhető nyilvántartást kap.",
+    "signIn": "Bejelentkezés",
+    "preview": {
+      "caption": "Példafélév",
+      "week": "12. hét a 15-ből",
+      "label": "15 hetes példafélév",
+      "midterm": "Zh",
+      "today": "Ma",
+      "exam": "Vizsga",
+      "items": {
+        "quiz": {
+          "title": "6. kvíz: Tranzakciók",
+          "when": "péntekig"
+        },
+        "project": {
+          "title": "Projekt leadása, 2. szakasz",
+          "when": "9 nap múlva"
+        },
+        "exam": {
+          "title": "Vizsga: Adatbázisok",
+          "when": "január 22."
+        }
+      }
+    },
+    "roles": {
+      "title": "Ki mit kap",
+      "students": {
+        "title": "Hallgatók",
+        "points": [
+          "Határidők és teendők hetekre bontva",
+          "Részpontok és a jegyekig hiányzó pontok",
+          "Jelenlét QR-kóddal",
+          "Tananyagok, kvízek és beadás"
+        ]
+      },
+      "teachers": {
+        "title": "Oktatók",
+        "points": [
+          "Pontozótáblák változástörténettel",
+          "Jelenlét beolvasással, névsorolvasás nélkül",
+          "Kvízek, gyakorlati feladatok és vizsgaidőpontok",
+          "PDF- és Excel-export"
+        ]
+      },
+      "institutions": {
+        "title": "Intézmények",
+        "points": [
+          "Karok, tanszékek és szakok",
+          "Tanévrend és felhasználói szerepkörök",
+          "Tevékenységnapló és adatminőség",
+          "Áttekintés tanszékenként és tantárgyanként"
+        ]
+      }
+    },
+    "features": {
+      "title": "Funkciók",
+      "attendance": {
+        "title": "Jelenlét",
+        "text": "Az oktató megnyitja az alkalmat, a hallgatók beolvassák a kódot. A vizsgára bocsátás feltételeit a rendszer számolja."
+      },
+      "points": {
+        "title": "Pontozótáblák",
+        "text": "Oszlop minden részértékeléshez, képletek, küszöbök és a változások verziói."
+      },
+      "quizzes": {
+        "title": "Kvízek",
+        "text": "Kérdésbankok, időkorlát és automatikus értékelés."
+      },
+      "materials": {
+        "title": "Tananyagok",
+        "text": "Fájlok, dokumentumok és diasorok tantárgyanként, időzített közzététellel."
+      },
+      "practical": {
+        "title": "Gyakorlati feladatok",
+        "text": "Beadás megadott időn belül, értékelés egy helyen."
+      },
+      "announcements": {
+        "title": "Értesítések",
+        "text": "Tantárgyi bejegyzések és üzenetek pontosan az érintetteknek."
+      },
+      "exams": {
+        "title": "Vizsgák és fogadóórák",
+        "text": "Vizsgaidőpontok jelentkezéssel és foglalható fogadóórák."
+      },
+      "analytics": {
+        "title": "Elemzések",
+        "text": "Jelenlét és eredmény tantárgyanként, a figyelmet igénylő hallgatókkal."
+      }
+    },
+    "records": {
+      "title": "Megbízható nyilvántartás",
+      "history": {
+        "title": "Változástörténet",
+        "text": "A pontmódosítások rögzülnek időponttal és szerzővel."
+      },
+      "kept": {
+        "title": "A pontok nem törlődnek",
+        "text": "A tantárgy archiválódik, az eredmények elérhetők maradnak."
+      },
+      "access": {
+        "title": "Védett hozzáférés",
+        "text": "Szerepkörök, kétfaktoros belépés és robotok elleni védelem."
+      },
+      "export": {
+        "title": "Adatexport",
+        "text": "Táblák és igazolások PDF- és Excel-formátumban."
+      }
+    },
+    "faq": {
+      "title": "Gyakori kérdések",
+      "account": {
+        "q": "Hogyan kapok fiókot?",
+        "a": "Az intézménye hozza létre vagy hagyja jóvá. A regisztráció csak jóváhagyás után válik aktívvá."
+      },
+      "attendance": {
+        "q": "Hogyan működik a jelenlét?",
+        "a": "Az oktató megjeleníti az alkalom QR-kódját, a hallgató telefonnal beolvassa. Fordítva is lehet: az oktató olvassa be a hallgató személyes kódját."
+      },
+      "points": {
+        "q": "Látja-e a hallgató mások pontjait?",
+        "a": "Nem. Csak a saját sorát látja, és csak az oktató által közzétett oszlopokat."
+      },
+      "languages": {
+        "q": "Mely nyelveken érhető el?",
+        "a": "Szerb (latin és cirill), angol, francia és magyar."
+      },
+      "android": {
+        "q": "Van telefonos alkalmazás?",
+        "a": "Van Android-alkalmazás, a webes változat pedig minden korszerű mobilböngészőben működik."
+      }
+    },
+    "start": {
+      "title": "Kezdődhet a félév?",
+      "text": "Hozzon létre fiókot, vagy nézze meg, mit kap az intézménye.",
+      "register": "Fiók létrehozása"
+    }
   }
 }

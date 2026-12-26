@@ -2360,3 +2360,27 @@ html:has(main.lp-page) .tapiz-landing-navbar__drawer-actions {
   font-size: 0.82rem;
   color: var(--color-txt-3);
 }
+
+/* ---------- Stative look (2026-12) ----------
+   One sans family, flat paper and ink, no framed sheet or gradient panel. These rules come last so
+   they replace the editorial-frame values above. */
+.lp-page,
+html:has(main.lp-page) {
+  --lp-frame: var(--color-ink-100);
+  --lp-panel-gradient: linear-gradient(var(--color-ink-300), var(--color-ink-300));
+}
+.lp-page {
+  --lp-font: "Geist Variable", "Inter Variable", system-ui, sans-serif;
+  --lp-font-display: "Geist Variable", "Inter Variable", system-ui, sans-serif;
+  --lp-sheet-radius: 1rem;
+  --lp-panel-radius: 0.875rem;
+  --lp-radius: 0.875rem;
+  --lp-radius-lg: 0.875rem;
+  --lp-radius-pill: 0.625rem;
+}
+.lp-page h1,
+.lp-page h2,
+.lp-page h3 { font-variation-settings: normal; }
+.lp-page .lp-section-head h2,
+.lp-page h1 { font-weight: 750; letter-spacing: -0.035em; }
+.lp-page .lp-brand-name { font-weight: 700; letter-spacing: -0.02em; }

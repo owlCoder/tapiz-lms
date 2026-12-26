@@ -18,8 +18,7 @@ for (const lang of languages) {
     await page.addInitScript(language => localStorage.setItem("ev-lang", language), lang);
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto("/");
-    await expect(page).toHaveURL(/\/login$/);
+    await page.goto("/login");
     await expect(page.locator("input[type=email]")).toBeVisible();
     await expect(page.getByRole("heading", { name: copy(lang, "auth").login.title, exact: true })).toBeVisible();
     expect(errors).toEqual([]);

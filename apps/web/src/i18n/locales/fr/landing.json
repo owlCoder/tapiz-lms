@@ -13,7 +13,8 @@
     "dashboard": "Tableau de bord →",
     "closeMenu": "Fermer le menu",
     "toggleTheme": "Changer de thème",
-    "toggleAccessibility": "Options d'accessibilité"
+    "toggleAccessibility": "Options d'accessibilité",
+    "roles": "Rôles"
   },
   "hero": {
     "eyebrow": "Conçu pour les établissements d’enseignement",
@@ -130,64 +131,14 @@
       }
     }
   },
-  "megaMenu": {
-    "ecosystem": {
-      "heading": "Écosystème Tapiz",
-      "viewAllLabel": "Voir tous les produits"
-    },
-    "solutions": {
-      "heading": "Pourquoi Tapiz",
-      "viewAllLabel": "Voir toutes les fonctionnalités",
-      "productTour": {
-        "title": "Visite du produit",
-        "description": "Découvrez-le sous chaque rôle, avec des données d'exemple."
-      },
-      "oneAccount": {
-        "title": "Un seul compte",
-        "description": "Authentification unique sur tous les produits Tapiz."
-      },
-      "insights": {
-        "title": "Droits partagés",
-        "description": "Votre plan s'applique partout où vous allez."
-      },
-      "security": {
-        "title": "Sécurité avant tout",
-        "description": "2FA et journaux d'audit sur chaque produit."
-      }
-    }
-  },
   "footer": {
-    "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller, basé sur une identité partagée.",
-    "moreHeadline": "Explorez l'écosystème",
-    "moreSub": "Toutes les pages, votre compte et l'état du système au même endroit.",
-    "railQuickLinks": "Liens rapides",
-    "railAccount": "Compte",
-    "stripBrandBody": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller.",
-    "stripContactLabel": "Contact",
-    "stripContactBody": "Une question ou une suggestion ? Contactez-nous directement.",
-    "stripContactCta": "Contactez-nous",
-    "stripChangelogLabel": "Actualités produit",
-    "stripChangelogBody": "Nous suivons ce qui change, est corrigé et ajouté à chaque version.",
-    "stripBrandCta": "Voir le journal des modifications",
-    "columns": {
-      "product": "Produit",
-      "ecosystem": "Écosystème",
-      "access": "Accès",
-      "system": "Système"
-    },
     "links": {
-      "features": "Fonctionnalités",
-      "suite": "Forms, Docs et Decks",
-      "ecosystem": "Écosystème",
-      "pricing": "Tarifs",
-      "faq": "FAQ",
       "login": "Se connecter",
       "register": "S'inscrire",
       "forgotPassword": "Mot de passe oublié",
       "statusPage": "État du système",
       "changelog": "Journal des modifications",
-      "forFaculties": "Pour les institutions",
-      "contactMail": "Envoyez-nous un e-mail"
+      "forFaculties": "Pour les institutions"
     },
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
@@ -301,14 +252,151 @@
     "legalIntro": "Ces documents expliquent comment l'écosystème Tapiz traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs, aux équipes et aux établissements.",
     "backToLanding": "Retour à l'accueil",
     "copyright": "© 2026 Danijel Jovanović (Stative Software Solutions) | Tous droits réservés.",
-    "ctaKicker": "Prochaine étape",
-    "ctaTitle": "Essayez Tapiz sur un cours ce semestre.",
-    "ctaBody": "Créez un compte, ajoutez un cours et invitez vos étudiants. Vous pouvez faire votre premier appel par QR code dès la séance suivante.",
     "ecoCardTitle": "Un seul compte pour tout l'écosystème",
     "ecoCardBody": "Connectez-vous une fois et ouvrez n'importe quel produit Tapiz."
   },
   "legal": {
     "eyebrow": "Mentions légales",
     "contents": "Sommaire"
+  },
+  "home": {
+    "seoTitle": "Tapiz LMS — tout le semestre au même endroit",
+    "title": "Tout le semestre au même endroit",
+    "lead": "Présence, points, supports, quiz, échéances et notifications pour les écoles, facultés et universités. L’étudiant voit ce qui suit, l’enseignant saisit une fois et l’établissement garde un registre vérifiable.",
+    "signIn": "Se connecter",
+    "preview": {
+      "caption": "Exemple de semestre",
+      "week": "semaine 12 sur 15",
+      "label": "Exemple de semestre de 15 semaines",
+      "midterm": "Partiel",
+      "today": "Ce jour",
+      "exam": "Examen",
+      "items": {
+        "quiz": {
+          "title": "Quiz 6 : Transactions",
+          "when": "avant vendredi"
+        },
+        "project": {
+          "title": "Remise du projet, phase 2",
+          "when": "dans 9 jours"
+        },
+        "exam": {
+          "title": "Examen : Bases de données",
+          "when": "22 janvier"
+        }
+      }
+    },
+    "roles": {
+      "title": "Ce que chacun obtient",
+      "students": {
+        "title": "Étudiants",
+        "points": [
+          "Échéances et tâches semaine par semaine",
+          "Points par partie et écart jusqu’à chaque note",
+          "Présence par code QR",
+          "Supports, quiz et remise de travaux"
+        ]
+      },
+      "teachers": {
+        "title": "Enseignants",
+        "points": [
+          "Feuilles de notes avec historique",
+          "Présence par scan, sans appel",
+          "Quiz, travaux pratiques et sessions d’examen",
+          "Export PDF et Excel"
+        ]
+      },
+      "institutions": {
+        "title": "Établissements",
+        "points": [
+          "Facultés, départements et programmes",
+          "Calendrier académique et rôles",
+          "Journal d’activité et qualité des données",
+          "Vue par département et matière"
+        ]
+      }
+    },
+    "features": {
+      "title": "Fonctions",
+      "attendance": {
+        "title": "Présence",
+        "text": "L’enseignant ouvre la séance, les étudiants scannent le code. Les conditions d’accès à l’examen sont calculées."
+      },
+      "points": {
+        "title": "Feuilles de notes",
+        "text": "Une colonne par partie de la note, formules, seuils et versions des modifications."
+      },
+      "quizzes": {
+        "title": "Quiz",
+        "text": "Banques de questions, durée limitée et correction automatique."
+      },
+      "materials": {
+        "title": "Supports",
+        "text": "Fichiers, documents et présentations par matière, avec publication programmée."
+      },
+      "practical": {
+        "title": "Travaux pratiques",
+        "text": "Remise dans un délai fixé et notation au même endroit."
+      },
+      "announcements": {
+        "title": "Notifications",
+        "text": "Annonces par matière et messages adressés aux seules personnes concernées."
+      },
+      "exams": {
+        "title": "Examens et permanences",
+        "text": "Sessions d’examen avec inscription et rendez-vous en permanence."
+      },
+      "analytics": {
+        "title": "Analyses",
+        "text": "Présence et résultats par matière, avec les étudiants à suivre."
+      }
+    },
+    "records": {
+      "title": "Un registre fiable",
+      "history": {
+        "title": "Historique",
+        "text": "Les modifications de points sont enregistrées, avec l’heure et l’auteur."
+      },
+      "kept": {
+        "title": "Les points ne sont pas supprimés",
+        "text": "Une matière est archivée et ses résultats restent disponibles."
+      },
+      "access": {
+        "title": "Accès protégé",
+        "text": "Rôles, double authentification et protection contre les robots."
+      },
+      "export": {
+        "title": "Export des données",
+        "text": "Feuilles et attestations en PDF et Excel."
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "account": {
+        "q": "Comment obtenir un compte ?",
+        "a": "Votre établissement le crée ou l’approuve. Une inscription n’est active qu’après approbation."
+      },
+      "attendance": {
+        "q": "Comment fonctionne la présence ?",
+        "a": "L’enseignant affiche le code QR de la séance et l’étudiant le scanne. L’inverse est possible : l’enseignant scanne le code personnel de l’étudiant."
+      },
+      "points": {
+        "q": "Un étudiant voit-il les points des autres ?",
+        "a": "Non. Il ne voit que sa ligne, et seulement les colonnes publiées par l’enseignant."
+      },
+      "languages": {
+        "q": "Quelles langues sont prises en charge ?",
+        "a": "Serbe (latin et cyrillique), anglais, français et hongrois."
+      },
+      "android": {
+        "q": "Existe-t-il une application mobile ?",
+        "a": "Il existe une application Android, et la version web fonctionne dans tout navigateur mobile récent."
+      }
+    },
+    "start": {
+      "title": "Prêt pour le semestre ?",
+      "text": "Créez un compte ou voyez ce que votre établissement obtient.",
+      "register": "Créer un compte"
+    }
   }
 }
