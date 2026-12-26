@@ -14,7 +14,7 @@ async function buildApp(approval: IStudentApprovalService) {
   const { createAuthRouter } = await import("../src/presentation/routes/auth/authRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.route("/auth", createAuthRouter({} as IAuthService, undefined, undefined, undefined, approval));
+  app.route("/auth", createAuthRouter({} as IAuthService, undefined, undefined, approval));
   return app;
 }
 

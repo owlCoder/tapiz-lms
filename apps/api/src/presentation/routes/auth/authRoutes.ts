@@ -26,10 +26,8 @@ import {
 } from "../../contracts/auth/authContracts";
 import { assertLoginResultShape } from "../../contracts/auth/authResponses";
 import { createAuthTotpRouter } from "./authTotpRoutes";
-import { createWebauthnRouter } from "./webauthnRoutes";
 import { recordSignIn } from "./recordSignIn";
 import { createLoginEventRouter } from "./loginEventRoutes";
-import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
 import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
 import type { IStudentApprovalService } from "../../../Domain/services/student/IStudentApprovalService";
 import type { JwtPayload } from "../../../Domain/types";
@@ -39,7 +37,6 @@ import { ANDROID_ADMIN_CLIENT, isSessionRefreshRole } from "../../../Domain/type
 export function createAuthRouter(
   authService: IAuthService,
   twoFactorService?: ITwoFactorService,
-  webauthnService?: IWebauthnService,
   loginAnomalyService?: ILoginAnomalyService,
   studentApprovalService?: IStudentApprovalService,
 ): Hono {
@@ -317,10 +314,6 @@ export function createAuthRouter(
 
   // Mount TOTP + QR sub-router
   r.route("/", createAuthTotpRouter(svc, twoFactorService));
-
-  // Passkeys (#155). Optional so a deployment without WebAuthn configuration simply has no
-  // passkey endpoints, rather than failing to boot.
-  if (webauthnService) r.route("/", createWebauthnRouter(webauthnService, loginAnomalyService));
   if (loginAnomalyService) r.route("/", createLoginEventRouter(loginAnomalyService));
 
   return r;

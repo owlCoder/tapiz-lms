@@ -738,11 +738,6 @@ docs/TodoCreateRequest.md
 docs/TodoList200ResponseInner.md
 docs/TodoUpdateRequest.md
 docs/TodosApi.md
-docs/WebauthnListCredentials200ResponseInner.md
-docs/WebauthnLoginFinishRequest.md
-docs/WebauthnRegisterBegin200Response.md
-docs/WebauthnRegisterFinishRequest.md
-docs/WebauthnRegisterFinishRequestCredential.md
 docs/WebhookDeliveryList200Response.md
 docs/WebhookDeliveryList200ResponseDataInner.md
 docs/WebhookEndpointCreate201Response.md
@@ -1382,11 +1377,6 @@ model/team-rename-request.ts
 model/todo-create-request.ts
 model/todo-list200-response-inner.ts
 model/todo-update-request.ts
-model/webauthn-list-credentials200-response-inner.ts
-model/webauthn-login-finish-request.ts
-model/webauthn-register-begin200-response.ts
-model/webauthn-register-finish-request-credential.ts
-model/webauthn-register-finish-request.ts
 model/webhook-delivery-list200-response-data-inner.ts
 model/webhook-delivery-list200-response.ts
 model/webhook-endpoint-create-request.ts

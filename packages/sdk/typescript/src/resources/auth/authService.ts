@@ -4,9 +4,6 @@ import apiClient from "../../client/apiClient";
 import { authApi } from "../../client/authApi";
 import { institutionsApi } from "../../client/institutionsApi";
 import { getStoredRefreshToken, storeRefreshToken } from "../../client/tokenRefresh";
-import type {
-  WebauthnLoginFinishRequest, WebauthnRegisterFinishRequest,
-} from "../../generated";
 
 export interface TwoFAStatus {
   enabled: boolean;
@@ -21,19 +18,6 @@ export type DigestCadence = "off" | "daily" | "weekly";
 
 /** The selectable cadences, in the order a preference control should offer them. */
 export const DIGEST_CADENCES: readonly DigestCadence[] = ["off", "daily", "weekly"];
-
-/** A registered passkey as shown to its owner. Carries no verification material. */
-export interface PasskeyDto {
-  id: number;
-  label: string;
-  deviceType: string | null;
-  backedUp: boolean;
-  createdAt: string;
-  lastUsedAt: string | null;
-}
-
-/** WebAuthn ceremony options, consumed directly by the browser. */
-export type PublicKeyOptions = { challenge: string } & Record<string, unknown>;
 
 /** One recorded sign-in, as its owner sees it. `ipPrefix` is a truncated network, not an address. */
 export interface SignInEventDto {
@@ -228,35 +212,6 @@ export const authService = {
       `/auth/qr/poll/${token}`
     ),
 
-  // ── Passkeys / WebAuthn (#155) ───────────────────────────────────────────
-  //
-  // The ceremony options and the browser's response are passed through as opaque objects: their
-  // shape is owned by the WebAuthn spec and `@simplewebauthn`, and re-declaring it here would
-  // duplicate a definition that changes with the library rather than with our API.
-
-  listPasskeys: () =>
-    authApi.webauthnListCredentials() as unknown as Promise<{ data: PasskeyDto[] }>,
-
-  beginPasskeyRegistration: () =>
-    authApi.webauthnRegisterBegin({}) as unknown as Promise<{ data: PublicKeyOptions }>,
-
-  finishPasskeyRegistration: (label: string, credential: unknown) =>
-    authApi.webauthnRegisterFinish({
-      label,
-      credential: credential as WebauthnRegisterFinishRequest["credential"],
-    }) as unknown as Promise<{ data: PasskeyDto }>,
-
-  beginPasskeyLogin: () =>
-    authApi.webauthnLoginBegin({}) as unknown as Promise<{ data: PublicKeyOptions & { handle: string } }>,
-
-  finishPasskeyLogin: (handle: string, assertion: unknown) =>
-    authApi.webauthnLoginFinish({
-      handle,
-      assertion: assertion as WebauthnLoginFinishRequest["assertion"],
-    }) as unknown as Promise<{ data: LoginResult }>,
-
-  deletePasskey: (id: number) =>
-    authApi.webauthnDeleteCredential(id),
 
   listSignIns: () =>
     authApi.authSignInHistory() as unknown as Promise<{ data: SignInEventDto[] }>,

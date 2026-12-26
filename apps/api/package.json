@@ -29,7 +29,6 @@
   "dependencies": {
     "@hono/node-server": "^2.2.0",
     "@hono/swagger-ui": "^0.6.5",
-    "@simplewebauthn/server": "^14.2.1",
     "@tapizlabs/telemetry": "^0.2.1",
     "@vercel/functions": "^4.0.8",
     "altcha-lib": "^2.10.0",

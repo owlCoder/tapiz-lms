@@ -21,12 +21,8 @@ import { readFileSync } from "node:fs";
 const REQUIRED = [
   { name: "JWT_SECRET", production: false, why: "signs access tokens (config.ts:13)" },
   { name: "JWT_REFRESH_SECRET", production: true, why: "signs refresh tokens (config.ts:19)" },
-  { name: "WEBAUTHN_RP_ID", production: true, why: "binds passkeys to a domain (config.ts:80)" },
-  { name: "CLIENT_URL", production: true, why: "CORS allowlist + WebAuthn origins (config.ts:97)" },
+  { name: "CLIENT_URL", production: true, why: "CORS allowlist" },
 ];
-
-/** WEBAUTHN_ORIGINS satisfies the same check as CLIENT_URL — either one is enough. */
-const ALTERNATIVES = { CLIENT_URL: ["WEBAUTHN_ORIGINS"] };
 
 function parseEnvFile(path) {
   const out = {};
@@ -48,15 +44,13 @@ const has = (name) => typeof env[name] === "string" && env[name].trim() !== "";
 
 const missing = REQUIRED
   .filter((v) => !v.production || isProduction)
-  .filter((v) => !has(v.name) && !(ALTERNATIVES[v.name] ?? []).some(has));
+  .filter((v) => !has(v.name));
 
 if (missing.length > 0) {
   const scope = isProduction ? "production" : "development";
   console.error(`Missing ${missing.length} required env variable(s) for ${scope}:\n`);
   for (const v of missing) {
-    const alt = ALTERNATIVES[v.name];
-    const label = alt ? `${v.name} (or ${alt.join(", ")})` : v.name;
-    console.error(`  ${label}\n    ${v.why}`);
+    console.error(`  ${v.name}\n    ${v.why}`);
   }
   console.error("\nThe API would return 500 on every route. Set these before deploying.");
   process.exit(1);

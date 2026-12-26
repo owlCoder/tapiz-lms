@@ -101,12 +101,6 @@ export const MessageCode = {
   INVALID_TOTP_CODE: "INVALID_TOTP_CODE",
   TWO_FA_INTERNAL_ERROR: "TWO_FA_INTERNAL_ERROR",
   TWO_FA_DELIVERY_ERROR: "TWO_FA_DELIVERY_ERROR",
-  WEBAUTHN_CHALLENGE_EXPIRED: "WEBAUTHN_CHALLENGE_EXPIRED",
-  WEBAUTHN_VERIFICATION_FAILED: "WEBAUTHN_VERIFICATION_FAILED",
-  WEBAUTHN_UNKNOWN_CREDENTIAL: "WEBAUTHN_UNKNOWN_CREDENTIAL",
-  WEBAUTHN_CREDENTIAL_EXISTS: "WEBAUTHN_CREDENTIAL_EXISTS",
-  WEBAUTHN_CREDENTIAL_NOT_FOUND: "WEBAUTHN_CREDENTIAL_NOT_FOUND",
-  WEBAUTHN_TOO_MANY_CREDENTIALS: "WEBAUTHN_TOO_MANY_CREDENTIALS",
   CURRENT_PASSWORD_INCORRECT: "CURRENT_PASSWORD_INCORRECT",
   PASSWORD_TOO_SHORT: "PASSWORD_TOO_SHORT",
   EMAIL_DOMAIN_RESTRICTED: "EMAIL_DOMAIN_RESTRICTED",
@@ -467,12 +461,6 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   TWO_FA_DELIVERY_ERROR: 503,
   // 401 rather than 400: an unusable challenge means the sign-in did not happen, and the client
   // should restart the ceremony rather than treat it as a malformed request.
-  WEBAUTHN_CHALLENGE_EXPIRED: 401,
-  WEBAUTHN_VERIFICATION_FAILED: 401,
-  WEBAUTHN_UNKNOWN_CREDENTIAL: 401,
-  WEBAUTHN_CREDENTIAL_EXISTS: 409,
-  WEBAUTHN_CREDENTIAL_NOT_FOUND: 404,
-  WEBAUTHN_TOO_MANY_CREDENTIALS: 409,
   CURRENT_PASSWORD_INCORRECT: 400,
   PASSWORD_TOO_SHORT: 400,
   EMAIL_DOMAIN_RESTRICTED: 400,
@@ -784,12 +772,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   TWO_FA_DELIVERY_ERROR: "Unable to deliver the 2FA code; please try again",
   // Deliberately uniform and vague across the three sign-in failures: distinguishing "no such
   // credential" from "signature did not verify" would tell an attacker which credential IDs exist.
-  WEBAUTHN_CHALLENGE_EXPIRED: "Sign-in request expired — try again",
-  WEBAUTHN_VERIFICATION_FAILED: "Passkey could not be verified",
-  WEBAUTHN_UNKNOWN_CREDENTIAL: "Passkey could not be verified",
-  WEBAUTHN_CREDENTIAL_EXISTS: "This passkey is already registered",
-  WEBAUTHN_CREDENTIAL_NOT_FOUND: "Passkey not found",
-  WEBAUTHN_TOO_MANY_CREDENTIALS: "Maximum number of passkeys reached",
   CURRENT_PASSWORD_INCORRECT: "Current password is incorrect",
   PASSWORD_TOO_SHORT: "Password must be at least 8 characters",
   EMAIL_DOMAIN_RESTRICTED: "Email domain is not allowed",

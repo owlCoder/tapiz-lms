@@ -82,7 +82,6 @@ export function buildAppRouters(
     auth: createAuthRouter(
       services.authService,
       services.twoFactorService,
-      services.webauthnService,
       services.loginAnomalyService,
       services.studentApprovalService,
     ),

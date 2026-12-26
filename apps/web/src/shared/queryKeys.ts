@@ -75,7 +75,6 @@ export const qk = {
   allAssistants:     ()               => ["assistants", "all"]                as const,
   assistantProfile:  ()               => ["profile", "assistant"]             as const,
   studentProfile:    ()               => ["profile", "student"]               as const,
-  passkeys:          ()               => ["profile", "passkeys"]              as const,
   signIns:           ()               => ["profile", "sign-ins"]              as const,
   activeSessions:    ()               => ["profile", "active-sessions"]       as const,
   availableStudents: (subjectId: number, page: number, limit: number, filters: AvailableStudentFilters) => ["available-students", subjectId, page, limit, filters] as const,

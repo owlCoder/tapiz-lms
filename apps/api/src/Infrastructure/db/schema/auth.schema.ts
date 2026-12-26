@@ -123,7 +123,7 @@ export const facultyManagers = mysqlTable("faculty_managers", {
  * already uses to address a user across those four tables.
  *
  * The cost of that choice is explicit: the database cannot cascade a delete, so removing an
- * account leaves its credentials behind. `WebAuthnCredentialRepository.deleteForUser` is the
+ * account leaves its credentials behind. Passkeys are no longer offered; the table is kept. The
  * cleanup path and must be called from the account-deletion flows. An orphan row is inert (it can
  * never authenticate, since login resolves the account first), but it should still be swept.
  */

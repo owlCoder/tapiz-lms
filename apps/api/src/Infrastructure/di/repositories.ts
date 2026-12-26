@@ -7,7 +7,6 @@ import type { IOfficeHoursRepository } from "../../Domain/repositories/officeHou
 import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRepository";
 import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/ILoginCandidateRepository";
-import type { IWebauthnCredentialRepository } from "../../Domain/repositories/auth/IWebauthnCredentialRepository";
 import type { ILoginEventRepository } from "../../Domain/repositories/auth/ILoginEventRepository";
 import type { IRefreshTokenRepository } from "../../Domain/repositories/auth/IRefreshTokenRepository";
 import { buildAuthRepositories } from "./repositories/buildAuthRepositories";
@@ -150,7 +149,6 @@ export interface AppRepositories extends PlanningRepositories, CalendarRepositor
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;
   loginCandidateRepo:     ILoginCandidateRepository;
-  webauthnCredentialRepo: IWebauthnCredentialRepository;
   loginEventRepo:         ILoginEventRepository;
   refreshTokenRepo:       IRefreshTokenRepository;
   universityRepo:         UniversityRepository;
