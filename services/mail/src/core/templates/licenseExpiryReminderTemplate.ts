@@ -12,13 +12,14 @@ import {
 } from "../emailLayout";
 import { messagesFor, pluralize, type EmailLocale } from "../i18n";
 import { licenseExpiryLabel, licensePlanLabel } from "./licenseEmailTemplate";
+import { BRAND } from "../brand";
 
 export function licenseExpiryReminderTemplate(
   key: string,
   plan: "starter" | "pro" | "institution",
   expiresAt: string | null,
   daysUntilExpiry: number,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);
@@ -60,7 +61,7 @@ export function licenseExpiryReminderText(
   plan: "starter" | "pro" | "institution",
   expiresAt: string | null,
   daysUntilExpiry: number,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

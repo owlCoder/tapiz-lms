@@ -340,16 +340,33 @@ describe("digest templates — all locales", () => {
 });
 
 describe("shared shell — all locales", () => {
-  test("every mail keeps the monochrome Tapiz LMS mark and the minimal shell", () => {
+  test("every mail keeps the Tapiz LMS mark and the minimal shell", () => {
     // The design must not vary by language: same logo, same single-card layout.
     for (const locale of LOCALES) {
-      const html = twoFactorTemplate("123456", "Tapiz", locale);
-      assert.ok(html.includes('aria-label="Tapiz LMS"'), `${locale}: logo mark missing`);
-      assert.ok(html.includes("<svg"), `${locale}: inline SVG mark missing`);
-      assert.ok(html.includes("Tapiz Labs"), `${locale}: wordmark missing`);
-      // The mark is drawn with `currentColor` and inherits the ink colour — never a per-locale hue.
-      assert.ok(html.includes('stroke="currentColor"'), `${locale}: mark must stay monochrome`);
+      const html = twoFactorTemplate("123456", "Tapiz LMS", locale);
+      assert.ok(html.includes('role="img" aria-label="Tapiz LMS"'), `${locale}: logo mark missing`);
+      // Mail clients drop inline SVG and block remote images, so the mark is table cells.
+      assert.doesNotMatch(html, /<svg|<img/, `${locale}: mark must not depend on SVG or images`);
+      assert.ok(html.includes("background:#c6ff3d"), `${locale}: lime pill missing`);
+      assert.doesNotMatch(html, /(?<![-\w])color:#c6ff3d/, `${locale}: lime is a fill, never a text colour`);
+      assert.ok(html.includes(">Tapiz LMS</div>"), `${locale}: wordmark missing`);
     }
+  });
+
+  test("every footer names the owner and links to the website and support", () => {
+    for (const locale of LOCALES) {
+      const html = twoFactorTemplate("123456", "Tapiz LMS", locale);
+      assert.ok(html.includes("Powered by Stative Software Solutions"), `${locale}: powered-by line`);
+      assert.ok(html.includes('href="https://stative.nl"'), `${locale}: website link`);
+      assert.ok(html.includes('href="mailto:support@stative.nl"'), `${locale}: support link`);
+      assert.match(html, /© \d{4} (Danijel Jovanović|Данијел Јовановић) \(Stative Software Solutions\)/, locale);
+      assert.doesNotMatch(html, /Tapiz Labs/, `${locale}: old brand`);
+    }
+  });
+
+  test("a caller that sends no app name gets the product name", () => {
+    assert.ok(twoFactorTemplate("123456").includes("Tapiz LMS"));
+    assert.doesNotMatch(twoFactorTemplate("123456"), /Tapiz Labs/);
   });
 
   test("the footer year is the current one in every locale", () => {

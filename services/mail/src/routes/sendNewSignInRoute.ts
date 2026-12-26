@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendNewSignInBody } from "../models/SendNewSignInBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 export const sendNewSignInRouter = new Hono();
 
@@ -26,7 +27,7 @@ sendNewSignInRouter.post("/", async (c) => {
     return c.json({ error: "Invalid email format" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const details = { roleLabel, signedInAt, device, location, method };
   const { locale, t } = localeAndMessages(body.locale);
 

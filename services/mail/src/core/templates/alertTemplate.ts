@@ -26,26 +26,21 @@ export function alertTemplate(params: {
 }): string {
   const { appName, trigger, projectName, issueTitle, issueUrl, timesSeen, locale = "sr" } = params;
   const t = messagesFor(locale);
-  const signalSoftBorder = "#b7e9e3";
-
   return (
     emailDocumentOpen(t.alert.documentTitle(trigger, projectName, appName)) +
     emailHeader(
-      `<span style="color:${LIGHT.signal};">${projectName}</span> · ${trigger}`,
+      `<span style="color:${LIGHT.primary};">${projectName}</span> · ${trigger}`,
       t.alert.badge,
-      LIGHT.signal,
-      LIGHT.signalSoft,
-      signalSoftBorder,
     ) +
     emailContentOpen() +
-    emailInstruction(t.alert.instruction(appName, projectName), LIGHT.signal) +
+    emailInstruction(t.alert.instruction(appName, projectName)) +
     /* html */ `
       <div style="font-size:15px;font-weight:600;color:${LIGHT.textPrimary};background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:14px 16px;margin-bottom:20px;word-break:break-word;">
         ${issueTitle}
         ${timesSeen ? `<br /><span style="color:${LIGHT.textMuted};font-weight:400;font-size:12px;">${t.alert.timesSeen(timesSeen)}</span>` : ""}
       </div>
     ` +
-    emailButton(issueUrl, t.alert.button, LIGHT.signal) +
+    emailButton(issueUrl, t.alert.button) +
     emailContentClose() +
     emailFooter(appName, t.footer) +
     emailDocumentClose()

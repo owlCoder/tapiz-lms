@@ -288,7 +288,7 @@ describe("POST send-student-credentials-batch — message composition", () => {
   test("falls back to the default appName", async () => {
     await post(validBody([recipient()]));
 
-    assert.equal(transporter.sent[0].from, '"Tapiz Labs" <no-reply@test.invalid>');
+    assert.equal(transporter.sent[0].from, '"Tapiz LMS" <no-reply@test.invalid>');
   });
 
   test("sends both an HTML and a plaintext part", async () => {

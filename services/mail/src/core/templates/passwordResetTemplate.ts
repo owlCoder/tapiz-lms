@@ -13,13 +13,14 @@ import {
   emailWarning,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 /** Minutes a reset link stays valid. Mirrors the TTL the LMS applies when issuing it. */
 const LINK_TTL_MINUTES = 30;
 
 export function passwordResetTemplate(
   link: string,
-  appName = "Tapiz",
+  appName = BRAND.product,
   logoUrl?: string | null,
   locale: EmailLocale = "sr",
 ): string {
@@ -42,7 +43,7 @@ export function passwordResetTemplate(
     /* html */ `
       <div style="text-align:left;margin-bottom:20px;">
         <div style="display:inline-block;background:${LIGHT.primarySoft};border:1px solid ${LIGHT.primarySoftBorder};border-radius:999px;padding:7px 16px;font-size:12px;color:${LIGHT.textSecondary};">
-          ${t.passwordReset.expiryNote(LINK_TTL_MINUTES, `color:${LIGHT.warning};`)}
+          ${t.passwordReset.expiryNote(LINK_TTL_MINUTES, `color:${LIGHT.textPrimary};`)}
         </div>
       </div>
     ` +
@@ -54,7 +55,7 @@ export function passwordResetTemplate(
   );
 }
 
-export function passwordResetText(link: string, appName = "Tapiz", locale: EmailLocale = "sr"): string {
+export function passwordResetText(link: string, appName = BRAND.product, locale: EmailLocale = "sr"): string {
   const t = messagesFor(locale);
   return [
     t.common.greetingUser,

@@ -8,6 +8,7 @@ import type { DigestCadence, SendStaffDigestBatchBody } from "../models/SendDige
 import { parseJsonBody } from "../utils/requestBody";
 import { createSendThrottle } from "../utils/sendThrottle";
 import { smtpErrorMessage } from "../utils/smtpErrorUtil";
+import { BRAND } from "../core/brand";
 
 export const sendStaffDigestBatchRouter = new Hono();
 
@@ -57,7 +58,7 @@ sendStaffDigestBatchRouter.post("/", async (c) => {
     }
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const transporter = getTransporter();
   const from = `"${name}" <${getSmtpFrom()}>`;
 

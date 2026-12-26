@@ -184,7 +184,7 @@ Sends a styled HTML email containing a 6-digit 2FA code. The email includes an a
 {
   "to":      "korisnik@uns.ac.rs",
   "code":    "847291",
-  "appName": "Tapiz"
+  "appName": "Tapiz LMS"
 }
 ```
 
@@ -192,7 +192,7 @@ Sends a styled HTML email containing a 6-digit 2FA code. The email includes an a
 |---|---|---|---|
 | `to` | string | ✓ | Recipient email address |
 | `code` | string | ✓ | Exactly 6 digits |
-| `appName` | string | | Application name shown in the email header and subject (default: `"Tapiz"`) |
+| `appName` | string | | Application name shown in the email header and subject (default: `"Tapiz LMS"`) |
 
 **Success response (200)**
 
@@ -225,12 +225,11 @@ Error details are included in the response body only when `NODE_ENV=development`
 
 ## Email Design
 
-The 2FA email uses the Tapiz brand palette:
+All emails share one shell (`src/core/emailLayout.ts`) in the Tapiz LMS palette: ink `#101112`, lime `#c6ff3d`, paper `#f1f1ec`, muted `#53564f`, line `#dcdcd3`. Lime is only a fill behind ink text.
 
-- **Header**: Dark primary background (`#38280c`) with a warm brown bottom accent (`#a08040`) and white text
-- **Code block**: Large letter-spaced digits on a light primary background (`#faf7f2`) with a subtle border
-- **Warning notice**: Orange left-border callout for the "do not share" message
-- **Footer**: Auto-generated year and app name
+- **Header**: the Tapiz LMS mark built from table cells (`src/core/emailLogo.ts`), so it shows without SVG support or remote images, and the product name
+- **Buttons**: lime with ink text
+- **Footer**: "Powered by Stative Software Solutions", links to stative.nl and support@stative.nl, copyright line in the recipient's language
 
 ---
 

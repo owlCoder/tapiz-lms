@@ -9,6 +9,7 @@ import type { SendStudentCredentialsBatchBody } from "../models/SendStudentCrede
 import { parseJsonBody } from "../utils/requestBody";
 import { createSendThrottle } from "../utils/sendThrottle";
 import { smtpErrorMessage } from "../utils/smtpErrorUtil";
+import { BRAND } from "../core/brand";
 
 export const sendStudentCredentialsBatchRouter = new Hono();
 
@@ -74,7 +75,7 @@ sendStudentCredentialsBatchRouter.post("/", async (c) => {
     }
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const transporter = getTransporter();
   const from = `"${name}" <${getSmtpFrom()}>`;
 

@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import type { EmailLocale } from "../core/emailLayout";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 interface SendInvoiceBody {
   to: string;
@@ -39,7 +40,7 @@ sendInvoiceRouter.post("/", async (c) => {
     return c.json({ error: "Invalid email format" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
   const docLabel = isCreditNote ? t.invoice.docLabelCreditNote : t.invoice.docLabelInvoice;
   const pdfBuffer = Buffer.from(pdfBase64, "base64");

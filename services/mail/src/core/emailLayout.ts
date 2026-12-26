@@ -1,4 +1,6 @@
+import { BRAND } from "./brand";
 import { LIGHT } from "./colors";
+import { emailLogo } from "./emailLogo";
 
 export const EMAIL_LOCALES = ["sr", "sr-Cyrl", "en", "hu", "fr"] as const;
 export type EmailLocale = (typeof EMAIL_LOCALES)[number];
@@ -17,7 +19,7 @@ export function resolveEmailLocale(value: unknown): EmailLocale {
 }
 
 // ──────────────────────────────────────────────────────────────────
-//  Shared inline-style email shell — Tapiz LMS "Ocean" (light)
+//  Shared inline-style email shell — Tapiz LMS (light)
 //  Gmail (and many other clients) strip <style> blocks that use CSS
 //  custom properties / `*` selectors, so every visual property here
 //  is applied inline, element by element — the rendering path
@@ -34,11 +36,11 @@ export function emailDocumentOpen(title: string): string {
   <meta name="supported-color-schemes" content="light" />
   <title>${title}</title>
 </head>
-<body style="margin:0;padding:0;background:#f5f7fa;font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:${LIGHT.textPrimary};-webkit-text-size-adjust:100%;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background:#f5f7fa;">
+<body style="margin:0;padding:0;background:${LIGHT.bgPage};font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:${LIGHT.textPrimary};-webkit-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background:${LIGHT.bgPage};">
     <tr>
       <td align="center" style="padding:40px 16px;">
-        <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;border-collapse:separate;background:#ffffff;border:1px solid #e5e9ef;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(16,23,37,0.05);">
+        <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;border-collapse:separate;background:#ffffff;border:1px solid ${LIGHT.border};border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(16,17,18,0.05);">
           <tr>
             <td>`;
 }
@@ -59,17 +61,12 @@ export function emailHeader(titleHtml: string, badgeLabel: string, accent: strin
   const titleParts = titleHtml.split(" · ");
   const messageTitle = titleParts.length > 1 ? titleParts.slice(1).join(" · ") : titleHtml;
   return /* html */ `
-    <div style="padding:24px 32px 22px;background:#ffffff;border-bottom:1px solid #edf0f4;">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
+    <div style="padding:24px 32px 22px;background:#ffffff;border-bottom:1px solid ${LIGHT.border};">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
         <tr>
-          <td style="width:38px;vertical-align:middle;color:${LIGHT.textPrimary};">
-            <svg width="30" height="30" viewBox="0 0 48 48" role="img" aria-label="Tapiz LMS" style="display:block;color:${LIGHT.textPrimary};">
-              <path d="M18 8 V34 H36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M30 14 L40 24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </td>
+          <td style="width:52px;vertical-align:middle;">${emailLogo(BRAND.product)}</td>
           <td style="vertical-align:middle;">
-            <div style="font-size:14px;line-height:1.2;font-weight:750;letter-spacing:-0.015em;color:${LIGHT.textPrimary};">Tapiz Labs</div>
+            <div style="font-size:16px;line-height:1.2;font-weight:750;letter-spacing:-0.015em;color:${LIGHT.textPrimary};">${BRAND.product}</div>
           </td>
         </tr>
       </table>
@@ -96,7 +93,7 @@ export function emailInstruction(html: string, _accent: string = LIGHT.primary):
   return /* html */ `<div style="max-width:480px;color:${LIGHT.textSecondary};font-size:14px;line-height:1.7;margin-bottom:26px;">${html}</div>`;
 }
 
-export function emailButton(href: string, label: string, bg: string = LIGHT.primary, color: string = LIGHT.onPrimary): string {
+export function emailButton(href: string, label: string, bg: string = LIGHT.accent, color: string = LIGHT.textPrimary): string {
   return /* html */ `
     <div style="text-align:left;margin:24px 0;">
       <a href="${href}" style="display:inline-block;background:${bg};color:${color};text-decoration:none;font-size:13px;line-height:1.2;font-weight:700;padding:13px 19px;border:1px solid ${bg};border-radius:6px;">${label}</a>
@@ -112,14 +109,14 @@ export function emailButton(href: string, label: string, bg: string = LIGHT.prim
  */
 export function emailLinkFallback(href: string, label: string): string {
   return /* html */ `
-    <div style="background:#f8fafc;border:1px solid #e8ecf1;border-radius:8px;padding:13px 15px;margin:18px 0;font-size:11px;line-height:1.6;color:${LIGHT.textMuted};word-break:break-all;">
+    <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:13px 15px;margin:18px 0;font-size:11px;line-height:1.6;color:${LIGHT.textMuted};word-break:break-all;">
       ${label}<br />
       <a href="${href}" style="color:${LIGHT.primary};font-weight:600;">${href}</a>
     </div>`;
 }
 
 export function emailWarning(html: string): string {
-  return /* html */ `<div style="background:#fffaf2;border:1px solid #f3e5c9;border-radius:8px;padding:14px 15px;margin:20px 0 14px;font-size:12px;line-height:1.65;color:${LIGHT.textSecondary};">${html}</div>`;
+  return /* html */ `<div style="background:${LIGHT.warningSoft};border:1px solid #f3e5c9;border-radius:8px;padding:14px 15px;margin:20px 0 14px;font-size:12px;line-height:1.65;color:${LIGHT.textSecondary};">${html}</div>`;
 }
 
 /**
@@ -134,9 +131,12 @@ export interface EmailFooterCopy {
 }
 
 export function emailFooter(_appName: string, copy: EmailFooterCopy): string {
+  const link = `color:${LIGHT.textMuted};text-decoration:underline;`;
   return /* html */ `
-    <div style="text-align:left;padding:20px 32px 24px;font-size:10px;line-height:1.65;color:${LIGHT.textMuted};border-top:1px solid #edf0f4;background:#fafbfc;">
+    <div style="text-align:left;padding:20px 32px 24px;font-size:11px;line-height:1.65;color:${LIGHT.textMuted};border-top:1px solid ${LIGHT.border};background:${LIGHT.bgSurface};">
       <p style="margin:2px 0;">${copy.notice}</p>
+      <p style="margin:10px 0 2px;font-weight:700;color:${LIGHT.textPrimary};">${BRAND.poweredBy}</p>
+      <p style="margin:2px 0;"><a href="${BRAND.websiteUrl}" style="${link}">${BRAND.websiteLabel}</a> &nbsp;·&nbsp; <a href="mailto:${BRAND.supportEmail}" style="${link}">${BRAND.supportEmail}</a></p>
       <p style="margin:8px 0 2px;color:${LIGHT.textDisabled};">${copy.copyright(new Date().getFullYear())}</p>
     </div>`;
 }

@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import { Send2faBody } from "../models/Send2faBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 export const send2faRouter = new Hono();
 
@@ -30,7 +31,7 @@ send2faRouter.post("/", async (c) => {
     return c.json({ error: "Code must be 6 digits" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   // Unvalidated input: an unknown or missing value resolves to `sr`, never a 400 — a mistyped
   // locale must not cost someone their sign-in code.
   const { locale, t } = localeAndMessages(body.locale);

@@ -11,6 +11,7 @@ import {
 } from "../emailLayout";
 import { messagesFor, type EmailLocale, type EmailMessages } from "../i18n";
 import type { TimetableChangeNoticeKind } from "../../models/SendTimetableChangeNoticeBody";
+import { BRAND } from "../brand";
 
 /**
  * Names the change type, falling back to the raw value for a type this service does not know.
@@ -28,7 +29,7 @@ export function timetableChangeNoticeTemplate(
   changeType: string,
   /** Free-text note written by the approver — user content, never translated. */
   decisionNote: string | undefined,
-  appName = "Tapiz Labs",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

@@ -1,29 +1,28 @@
 // ──────────────────────────────────────────────────────────────────
-//  Color Palette — Tapiz LMS "Ocean"
-//  Mirrors the @tapizlabs/ui ocean skin. Transactional email has no
-//  per-user skin context, so Ocean is the stable, product-level default.
+//  Color Palette — Tapiz LMS: ink, lime, paper
+//  Lime is only ever a fill behind ink text (`accent`, `primarySoft`),
+//  never a text colour on white or paper.
 // ──────────────────────────────────────────────────────────────────
 
 export const LIGHT = {
-  bgPage: "#f5f7fa",
+  bgPage: "#f1f1ec",
   bgSurface: "#ffffff",
-  bgSurfaceMuted: "#eef2f7",
-  border: "#e2e8f0",
-  borderHi: "#cbd5e1",
-  textPrimary: "#101725",
-  textSecondary: "#414d61",
-  textMuted: "#6b7789",
-  textDisabled: "#9aa4b5",
+  bgSurfaceMuted: "#f1f1ec",
+  border: "#dcdcd3",
+  borderHi: "#c6c6bb",
+  textPrimary: "#101112",
+  textSecondary: "#33352f",
+  textMuted: "#53564f",
+  textDisabled: "#666961",
 
-  primary: "#2f6ab6",
-  primaryHover: "#265593",
-  primaryDark: "#1e4271",
-  primarySoft: "#eff6ff",
-  primarySoftBorder: "#c6dffd",
+  accent: "#c6ff3d",
+
+  primary: "#101112",
+  primaryHover: "#2b2d2a",
+  primaryDark: "#101112",
+  primarySoft: "#c6ff3d",
+  primarySoftBorder: "#c6ff3d",
   onPrimary: "#ffffff",
-
-  signal: "#0f9184",
-  signalSoft: "#e8f8f5",
 
   success: "#327338",
   successSoft: "#eaf5eb",
@@ -31,33 +30,4 @@ export const LIGHT = {
   warningSoft: "#fef3e0",
   danger: "#cb3446",
   dangerSoft: "#fdeced",
-} as const;
-
-export const DARK = {
-  bgPage: "#0a0d15",
-  bgSurface: "#121724",
-  bgSurfaceMuted: "#1a2030",
-  border: "#242b3c",
-  borderHi: "#3a4256",
-  textPrimary: "#ffffff",
-  textSecondary: "#d0d3da",
-  textMuted: "#a0a6b2",
-  textDisabled: "#707786",
-
-  primary: "#7fb5f2",
-  primaryHover: "#5d9be6",
-  primaryDark: "#152e4f",
-  primarySoft: "#1a2940",
-  primarySoftBorder: "#2f527d",
-  onPrimary: "#0d1c31",
-
-  signal: "#17b3a3",
-  signalSoft: "#112c2b",
-
-  success: "#48a651",
-  successSoft: "#16261a",
-  warning: "#ffb800",
-  warningSoft: "#2b2213",
-  danger: "#f24f63",
-  dangerSoft: "#2b171b",
 } as const;

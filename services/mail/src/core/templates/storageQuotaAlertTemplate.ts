@@ -11,12 +11,13 @@ import {
   emailWarning,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 export function storageQuotaAlertTemplate(
   scopeLabel: string,
   usedPct: number,
   state: "warning" | "exceeded",
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

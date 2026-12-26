@@ -25,7 +25,7 @@ export const messagesFr: EmailMessages = {
 
   footer: {
     notice: "Ce message automatique concerne votre compte ou votre activité.",
-    copyright: (year: number) => `© ${year} Tapiz Labs. Tous droits réservés.`,
+    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Tous droits réservés.`,
   },
 
   twoFactor: {

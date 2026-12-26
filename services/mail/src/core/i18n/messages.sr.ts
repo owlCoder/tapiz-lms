@@ -33,7 +33,7 @@ export const messagesSr = {
 
   footer: {
     notice: "Ova automatska poruka odnosi se na Vaš nalog ili aktivnost.",
-    copyright: (year: number) => `© ${year} Tapiz Labs. Sva prava zadržana.`,
+    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Sva prava zadržana.`,
   },
 
   // ── Two-factor authentication ─────────────────────────────────────

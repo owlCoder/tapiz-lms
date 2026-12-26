@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendStorageQuotaAlertBody } from "../models/SendStorageQuotaAlertBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 function isState(value: unknown): value is SendStorageQuotaAlertBody["state"] {
   return value === "warning" || value === "exceeded";
@@ -34,7 +35,7 @@ sendStorageQuotaAlertRouter.post("/", async (c) => {
     return c.json({ error: "Invalid state" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {

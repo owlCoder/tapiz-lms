@@ -24,7 +24,7 @@ export const messagesSrCyrl: EmailMessages = {
 
   footer: {
     notice: "Ова аутоматска порука односи се на Ваш налог или активност.",
-    copyright: (year: number) => `© ${year} Tapiz Labs. Сва права задржана.`,
+    copyright: (year: number) => `© ${year} Данијел Јовановић (Stative Software Solutions). Сва права задржана.`,
   },
 
   twoFactor: {

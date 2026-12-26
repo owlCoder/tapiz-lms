@@ -8,6 +8,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendLicenseExpiryReminderBody } from "../models/SendLicenseExpiryReminderBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 const LICENSE_KEY_REGEX = /^TPZ-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
 function isPlan(value: unknown): value is SendLicenseExpiryReminderBody["plan"] {
@@ -49,7 +50,7 @@ sendLicenseExpiryReminderRouter.post("/", async (c) => {
     }
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {

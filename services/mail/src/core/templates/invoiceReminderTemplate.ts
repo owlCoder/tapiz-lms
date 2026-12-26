@@ -18,6 +18,7 @@ import {
   type EmailLocale,
   type EmailMessages,
 } from "../i18n";
+import { BRAND } from "../brand";
 
 export interface InvoiceReminderData {
   number: string;
@@ -56,7 +57,7 @@ function dueDateLabel(value: string | null | undefined, t: EmailMessages, locale
 
 export function invoiceReminderTemplate(
   data: InvoiceReminderData,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);
@@ -95,7 +96,7 @@ export function invoiceReminderTemplate(
 
 export function invoiceReminderText(
   data: InvoiceReminderData,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

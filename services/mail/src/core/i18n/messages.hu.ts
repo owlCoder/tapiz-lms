@@ -27,7 +27,7 @@ export const messagesHu: EmailMessages = {
 
   footer: {
     notice: "Ez az automatikus üzenet a fiókjával vagy tevékenységével kapcsolatos.",
-    copyright: (year: number) => `© ${year} Tapiz Labs. Minden jog fenntartva.`,
+    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Minden jog fenntartva.`,
   },
 
   twoFactor: {

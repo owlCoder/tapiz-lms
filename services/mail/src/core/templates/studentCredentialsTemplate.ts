@@ -13,6 +13,7 @@ import {
   emailWarning,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 /** Days a one-time set-password link stays valid. Mirrors the TTL the LMS applies when issuing it. */
 const LINK_TTL_DAYS = 7;
@@ -35,7 +36,7 @@ export function studentCredentialsTemplate(
   credentials: StudentCredentials,
   loginUrl: string,
   facultyName?: string | null,
-  appName = "Tapiz",
+  appName = BRAND.product,
   logoUrl?: string | null,
   locale: EmailLocale = "sr",
 ): string {
@@ -79,7 +80,7 @@ export function studentCredentialsText(
   credentials: StudentCredentials,
   loginUrl: string,
   facultyName?: string | null,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

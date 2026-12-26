@@ -6,6 +6,7 @@ import { localeAndMessages } from "../core/i18n";
 import type { SendInvoiceReminderBody } from "../models/SendInvoiceReminderBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 export const sendInvoiceReminderRouter = new Hono();
 
@@ -27,7 +28,7 @@ sendInvoiceReminderRouter.post("/", async (c) => {
     return c.json({ error: "Invalid amount", details: "totalMinor must be a number" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const data = {
     number,
     buyerName,

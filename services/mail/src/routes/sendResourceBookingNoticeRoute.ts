@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendResourceBookingNoticeBody, ResourceBookingNoticeKind } from "../models/SendResourceBookingNoticeBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 function isKind(value: unknown): value is ResourceBookingNoticeKind {
   return value === "rejected" || value === "cancelled" || value === "approved";
@@ -34,7 +35,7 @@ sendResourceBookingNoticeRouter.post("/", async (c) => {
     return c.json({ error: "Invalid kind" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {

@@ -11,6 +11,7 @@ import {
 } from "../emailLayout";
 import { formatShortDate, formatTime, messagesFor, type EmailLocale } from "../i18n";
 import type { ResourceBookingNoticeKind } from "../../models/SendResourceBookingNoticeBody";
+import { BRAND } from "../brand";
 
 /** `31.12.2026. · 09:00–10:30`, in the recipient's locale and in Belgrade time. */
 function formatRange(startTime: string, endTime: string, locale: EmailLocale): string {
@@ -27,7 +28,7 @@ export function resourceBookingNoticeTemplate(
   resourceName: string,
   startTime: string,
   endTime: string,
-  appName = "Tapiz Labs",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

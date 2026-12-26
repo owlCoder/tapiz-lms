@@ -14,6 +14,7 @@ import type {
   StudentDigestDeadlineRow,
   StudentDigestGradeRow,
 } from "../../models/SendDigestBatchBody";
+import { BRAND } from "../brand";
 
 /**
  * Student digest (#71).
@@ -94,7 +95,7 @@ export function studentDigestTemplate(
   firstName: string,
   deadlines: StudentDigestDeadlineRow[],
   grades: StudentDigestGradeRow[],
-  appName = "Tapiz",
+  appName = BRAND.product,
   preferencesUrl?: string | null,
   locale: EmailLocale = "sr",
 ): string {

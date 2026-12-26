@@ -5,6 +5,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendTimetableChangeNoticeBody, TimetableChangeNoticeKind } from "../models/SendTimetableChangeNoticeBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 function isKind(value: unknown): value is TimetableChangeNoticeKind {
   return value === "approved" || value === "rejected";
@@ -34,7 +35,7 @@ sendTimetableChangeNoticeRouter.post("/", async (c) => {
     return c.json({ error: "Invalid kind" }, 400);
   }
 
-  const name = body.appName ?? "Tapiz Labs";
+  const name = body.appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {

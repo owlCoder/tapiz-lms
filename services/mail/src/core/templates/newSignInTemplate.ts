@@ -11,6 +11,7 @@ import {
   emailWarning,
 } from "../emailLayout";
 import { formatDateTime, messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 export interface NewSignInDetails {
   /**
@@ -61,7 +62,7 @@ function detailRows(details: NewSignInDetails, locale: EmailLocale): string {
  */
 export function newSignInTemplate(
   details: NewSignInDetails,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

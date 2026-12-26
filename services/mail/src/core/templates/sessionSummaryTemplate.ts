@@ -8,6 +8,7 @@ import {
   emailHeader,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 export function sessionSummaryTemplate(
   subjectName: string,
@@ -17,7 +18,7 @@ export function sessionSummaryTemplate(
   presentCount: number,
   absentCount: number,
   totalEnrolled: number,
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);

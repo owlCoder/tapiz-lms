@@ -10,6 +10,7 @@ import {
   emailInstruction,
 } from "../emailLayout";
 import { formatLongDate, formatMinorAmount, messagesFor, type EmailLocale } from "../i18n";
+import { BRAND } from "../brand";
 
 export function invoiceTemplate(
   options: {
@@ -30,7 +31,7 @@ export function invoiceTemplate(
     currency,
     dueDate,
     isCreditNote,
-    appName = "Tapiz Labs",
+    appName = BRAND.product,
     locale = "sr",
   } = options;
   const t = messagesFor(locale);

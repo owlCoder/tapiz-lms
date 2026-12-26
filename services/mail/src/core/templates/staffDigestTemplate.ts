@@ -9,6 +9,7 @@ import {
 } from "../emailLayout";
 import { messagesFor, pluralize, type EmailLocale } from "../i18n";
 import type { DigestCadence, StaffDigestSubjectRow } from "../../models/SendDigestBatchBody";
+import { BRAND } from "../brand";
 
 /**
  * Staff digest (#71) — the cadence-aware successor to `weeklyDigestTemplate`.
@@ -33,7 +34,7 @@ function digestPreferencesNote(preferencesUrl: string | null | undefined, note: 
 export function staffDigestTemplate(
   cadence: DigestCadence,
   subjects: StaffDigestSubjectRow[],
-  appName = "Tapiz",
+  appName = BRAND.product,
   preferencesUrl?: string | null,
   locale: EmailLocale = "sr",
 ): string {

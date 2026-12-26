@@ -6,6 +6,7 @@ import { localeAndMessages } from "../core/i18n";
 import { SendResetPasswordBody } from "../models/SendResetPasswordBody";
 import { parseJsonBody } from "../utils/requestBody";
 import { sendMailResponse } from "../utils/sendMailResponse";
+import { BRAND } from "../core/brand";
 
 export const sendResetPasswordRouter = new Hono();
 
@@ -31,7 +32,7 @@ sendResetPasswordRouter.post("/", async (c) => {
     return c.json({ error: "Invalid reset link URL" }, 400);
   }
 
-  const name = appName ?? "Tapiz Labs";
+  const name = appName ?? BRAND.product;
   const { locale, t } = localeAndMessages(body.locale);
 
   return sendMailResponse(c, {

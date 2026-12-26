@@ -9,10 +9,11 @@ import {
 } from "../emailLayout";
 import { messagesFor, pluralize, type EmailLocale } from "../i18n";
 import type { WeeklyDigestSubjectRow } from "../../models/SendWeeklyDigestBody";
+import { BRAND } from "../brand";
 
 export function weeklyDigestTemplate(
   subjects: WeeklyDigestSubjectRow[],
-  appName = "Tapiz",
+  appName = BRAND.product,
   locale: EmailLocale = "sr",
 ): string {
   const t = messagesFor(locale);
